@@ -4,7 +4,7 @@ slug: "sharepoint-ai-overview-for-sharepoint-news-posts-in-the-sharepoint-app-fo
 roadmapId: 562018
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "Users of the SharePoint app for Teams (Viva Connections) can listen to an AI-generated audio summary of SharePoint News posts. Microsoft documents no admin switch or licence for it; tell communicators and decide who has the app."
+summary: "Users of the SharePoint app for Teams (Viva Connections) can listen to an AI-generated audio summary of SharePoint News posts. Microsoft documents no admin switch or audio-specific licence; tell communicators and decide who has the app."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for the audio summary. Learn says the text Copilot news summary in the same News tab is rolling out to users with a Microsoft 365 Copilot license, and that an E, F or A licence type is needed to create a SharePoint app in Teams experience."
+  model: "included"
+  notes: "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one Viva Connections experience. Licensing specific to the audio summary is not yet published. Learn says the text Copilot news summary in the same News tab is rolling out to users with a Microsoft 365 Copilot license."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["sharepoint-news","viva-connections","audio-overview","sharepoint","teams"]
 sources:
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Set up Viva Connections"
     url: "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center"
+    kind: "learn"
+  - title: "Overview of the SharePoint app in Teams"
+    url: "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview"
     kind: "learn"
   - title: "Overview of agent and app management and governance in Teams admin center"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
@@ -43,7 +46,7 @@ sources:
   - title: "Set-SPOTenant"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
     kind: "learn"
-  - title: "Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one (PowerShell)"
+  - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp"
     kind: "learn"
 videos: []
@@ -59,7 +62,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids>"
       docs: "https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp"
-    note: "Governs the whole app, not the audio summary alone. Teams Administrator role. Changes can take up to 24 hours."
+    note: "Governs the whole app, not the audio summary alone. Teams Administrator role. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client."
   - governs: "Tenant-wide or per-user switch for the AI audio summary of News posts"
     scope: "tenant"
     ui: null
@@ -67,26 +70,30 @@ controls:
     note: "Set-SPOTenant lists no such parameter, and Viva feature access management lists no Viva Connections feature, at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-08"
 roadmapModified: "2026-10-09T22:04:35"
 changes:
   - date: "2026-12-07"
     note: "New briefing: AI audio summary of News posts in the SharePoint app for Teams, with app availability as the only documented control."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the app availability timing (up to 24 hours, rarely up to six days), reworded the publication and access sentence and the helpdesk step, and set licensing to the published E, F or A entitlement."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 1
+  status: "verified"
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 36
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "ccf21056a8b13028d2d6499a18570292"
+  claims: 44
+  confirmed: 44
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f8e51cad9ab1e652720f49aa1c651302"
 ---
 
 ## What's changing
@@ -99,7 +106,7 @@ The roadmap item is Launched, with a target of June CY2026, for General Availabi
 
 ## Why it matters
 
-This changes how news is consumed, not where it is published or who can see it. A summary is a generated rendition of the author's text, so internal communications teams that publish legally reviewed, regulated or sensitive announcements should expect some readers to hear an AI version instead of reading the post, and should decide whether to tell authors and readers that the summary is not the authoritative text.
+The roadmap describes a new way to consume SharePoint News posts; it does not describe changes to publication or access. A summary is a generated rendition of the author's text, so internal communications teams that publish legally reviewed, regulated or sensitive announcements should expect some readers to hear an AI version instead of reading the post, and should decide whether to tell authors and readers that the summary is not the authoritative text.
 
 Microsoft has not stated what happens on arrival: whether the option appears for every user of the app, or only for some licences. No source says that existing news, pages or permissions change. The decision an administrator can take today is who has the SharePoint app in Teams at all, because Microsoft Learn documents no switch for the audio summary itself.
 
@@ -121,7 +128,7 @@ Microsoft has not stated what happens on arrival: whether the option appears for
 
 ## Cost and licensing
 
-**Licence.** Not yet published for the audio summary. The [news reader page](https://learn.microsoft.com/sharepoint/homesites/news-reader) says the text Copilot powered news summary is rolling out to users with a Microsoft 365 Copilot license; whether the audio summary carries the same requirement is not stated. The [Set up Viva Connections](https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center) page says an Enterprise (E), Frontline (F), or Academic (A) license type is needed to create a Viva Connections experience, and that creating or using two or more experiences needs a Microsoft Viva Suite or Viva Communications and Communities license for every user.
+**Licence.** Licensing specific to the audio summary is not yet published. The [news reader page](https://learn.microsoft.com/sharepoint/homesites/news-reader) says the text Copilot powered news summary is rolling out to users with a Microsoft 365 Copilot license; whether the audio summary carries the same requirement is not stated. The [Set up Viva Connections](https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center) page says an Enterprise (E), Frontline (F), or Academic (A) license type is needed to create a Viva Connections experience, and that creating or using two or more experiences needs a Microsoft Viva Suite or Viva Communications and Communities license for every user.
 
 **Meter.** No meter is documented for this feature at the time of writing.
 
@@ -144,7 +151,7 @@ Microsoft has not stated what happens on arrival: whether the option appears for
 
 ### At rollout
 - Open a News post in the SharePoint app on Teams desktop and on a phone to see where the audio summary appears and which users get it.
-- Add a helpdesk note on the difference between the text **Summarize top news** button and the audio summary of a single post.
+- Add a helpdesk note on the difference between the text **Summarize top news** button and the planned audio summary of SharePoint News posts.
 
 ### After rollout
 - Watch Message center and the [news reader page](https://learn.microsoft.com/sharepoint/homesites/news-reader) for a licence requirement or an admin setting for the audio summary.
@@ -157,12 +164,12 @@ Microsoft has not stated what happens on arrival: whether the option appears for
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one</strong><br><small>App</small><br><small class="controls__note">Governs the whole app, not the audio summary alone. Teams Administrator role. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;group-ids&gt;</code> <a href="https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one</strong><br><small>App</small><br><small class="controls__note">Governs the whole app, not the audio summary alone. Teams Administrator role. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -AppAssignmentType UsersAndGroups -OperationType Add -Groups &lt;group-ids&gt;</code> <a href="https://learn.microsoft.com/powershell/module/teams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide or per-user switch for the AI audio summary of News posts</strong><br><small>Tenant</small><br><small class="controls__note">Set-SPOTenant lists no such parameter, and Viva feature access management lists no Viva Connections feature, at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Row 1 governs the whole SharePoint app in Teams (Viva Connections), not the audio summary on its own: making the app available to no one also removes News, the dashboard and resources. Learn says changes to app availability, through the UI or PowerShell, take up to 24 hours to apply to all users. Microsoft Learn documents no tenant or per-user setting for the audio summary at the time of writing (December 2026): the Set-SPOTenant reference lists no such parameter, and the Viva feature access management feature table lists no Viva Connections feature.
+Row 1 governs the whole SharePoint app in Teams (Viva Connections), not the audio summary on its own: making the app available to no one also removes News, the dashboard and resources. App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client. Microsoft Learn documents no tenant or per-user setting for the audio summary at the time of writing (December 2026): the Set-SPOTenant reference lists no such parameter, and the Viva feature access management feature table lists no Viva Connections feature.
 
 ## Open questions
 
@@ -176,16 +183,4 @@ Row 1 governs the whole SharePoint app in Teams (Viva Connections), not the audi
 risk: Low. The roadmap describes an audio rendition of News posts inside an app users already have, with no new data access, sharing or action described.
 cost: Low. The licence for the audio summary is not yet published; the known cost is admin and communications time to brief news authors and the helpdesk.
 impact: Medium. Anyone reading News in the SharePoint app for Teams on desktop, iOS or Android may see the option, and corporate communicators need to know readers can hear a summary instead of the post.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls table; Governance controls / behaviour: UI or PowerShell app availability changes take up to 24 hours to apply to all users. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: Replace the timing statement in controls[0].note, the rendered table and Governance controls with 'App availability changes take up to 24 hours to take effect; in rare cases, changes can take up to six days to appear in the client.' | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-- [unsupported, major] Why it matters: first sentence / behaviour: The audio summary does not change where news is published. | Found: Searched: SharePoint News audio summary summary of a single post unchanged permissions. Read the roadmap, news-reader and sharepoint-app-in-teams-overview; none states that this feature leaves publishing unchanged. | Fix: Replace the first sentence with 'The roadmap describes a new way to consume SharePoint News posts; it does not describe changes to publication or access.' This also removes the unsupported assurance about who can see news.
-- [unsupported, major] Why it matters: first sentence / behaviour: The audio summary does not change who can see news. | Found: Searched: SharePoint News audio summary summary of a single post unchanged permissions. Read the roadmap, news-reader and sharepoint-app-in-teams-overview; audience filtering is documented for the reader, but this audio feature's access behaviour is not. | Fix: Replace the first sentence with 'The roadmap describes a new way to consume SharePoint News posts; it does not describe changes to publication or access.' Do not turn the absence of a described access change into an assurance.
-- [unsupported, major] Governance guidance: At rollout / behaviour: The new audio summary is a summary of a single post, unlike the existing top-news summary. | Found: Searched: SharePoint News audio summary summary of a single post unchanged permissions. Read the roadmap and news-reader; the roadmap says 'audio summary of SharePoint News posts' without specifying single-post versus multi-post scope. | Fix: Replace 'the audio summary of a single post' with 'the planned audio summary of SharePoint News posts'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; summary; Cost and licensing; Scope; rationale: cost / licensing: The licensing model is unknown because no requirement specific to the audio summary is published. | Found: An Enterprise (E), Frontline (F), or Academic (A) license type to create a Viva Connections experience. Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience. | Fix: Set licensing.model to included for the published product-level entitlement. Begin the notes with 'Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one Viva Connections experience. Licensing specific to the audio summary is not yet published.' Keep the separate distinction from the existing Microsoft 365 Copilot news summary. Do not claim that the audio summary requires no additional licence. | Source: https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center
-- [supported, minor] controls[0].note; Why it matters; Governance controls / applicability: App availability governs the whole SharePoint app, including its News, dashboard and resources, rather than just the audio summary. | Found: The SharePoint app in Teams is composed of four primary components - News, dashboard, announcements, and resources. | Fix: Add https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview to sources, titled 'Overview of the SharePoint app in Teams', for the statement identifying the components affected by restricting the whole app. | Source: https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview
 -->

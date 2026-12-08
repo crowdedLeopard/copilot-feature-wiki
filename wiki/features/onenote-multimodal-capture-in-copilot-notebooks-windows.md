@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop"]
-targetDate: "November CY2026"
+targetDate: "December CY2026"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -68,7 +68,7 @@ controls:
       kind: "graph"
       call: "POST /beta/admin/configurationManagement/configurationMonitors"
       docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
-    note: "Learn does not say this setting governs capture. API is preview: applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 disables; tenant-level policies only. Fails if the setting is in any group-level policy."
+    note: "Not documented to govern capture. Preview API: request-body mode applyOnce, baseline resourceType microsoft.copilot.copilotpagesnotebooks, properties.value \"0\" disables. Tenant-level policies only; fails if set in a group-level policy."
   - governs: "Policy setting named in MC1405506 to disable multimodal capture"
     scope: "tenant"
     ui: null
@@ -76,8 +76,8 @@ controls:
     note: "MC1405506 says admins can disable the feature using a policy setting but does not name it."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
-roadmapModified: "2026-11-06T23:04:41"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-18"
     note: "New briefing: Windows multimodal capture for Copilot Notebooks, with the rollout moved to end of November 2026 and the unnamed disable policy recorded as an open question."
@@ -91,11 +91,15 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected the Graph row's note to name the request-body mode, resourceType and properties.value that disable the setting, and updated the roadmap target to December CY2026 to match the record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 2
+  status: "verified"
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 68
@@ -103,12 +107,12 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "f7adf88b9a30080efd9172daded93ae4"
+  hash: "f95714956de24b0ed5600cbcaf4b2e8a"
 ---
 
 ## What's changing
 
-Microsoft plans to add multimodal capture to Copilot Notebooks in OneNote on Windows. The roadmap item describes it as capturing audio, images and notes in one experience, then letting Copilot turn them into structured notes with key insights, decisions and action items in a Copilot Notebook the user chooses. The roadmap lists it as In development, for the Desktop platform in the Worldwide (Standard Multi-Tenant) cloud, with a General Availability target of November CY2026.
+Microsoft plans to add multimodal capture to Copilot Notebooks in OneNote on Windows. The roadmap item describes it as capturing audio, images and notes in one experience, then letting Copilot turn them into structured notes with key insights, decisions and action items in a Copilot Notebook the user chooses. The roadmap lists it as In development, for the Desktop platform in the Worldwide (Standard Multi-Tenant) cloud, with a General Availability target of December CY2026.
 
 Microsoft's notice MC1405506 (updated 6 November 2026) gives more detail. Users can capture audio, images and notes directly into Copilot Notebooks. Capture can be suggested or started when a supported browser-based meeting (Zoom, Webex or Google Meet) is detected, and users can also start it manually from the OneNote system tray icon. Copilot then generates a structured Copilot Page with insights, decisions and action items, saved to the selected Copilot Notebook and available across endpoints. The notice says the feature is available by default for eligible users and that no action is required.
 
@@ -118,7 +122,7 @@ The notice moved the rollout to begin at the end of November 2026 (previously th
 
 This is a feature that records and transcribes conversations, and Microsoft's notice says it is on by default for eligible users. Plan for people to start capturing meetings, including meetings run on third-party platforms in a browser, as soon as it reaches their OneNote. The notice itself asks organisations to ensure users follow applicable consent and recording policies before capturing or transcribing conversations, so the main task is communication, not configuration.
 
-The control picture is incomplete. The notice says admins can disable the feature using a policy setting but does not name it, and Learn's Copilot Notebooks policy page documents one Cloud Policy setting for Copilot Pages and Copilot Notebooks. Decide before the end of November 2026 whether that setting is acceptable as your switch and what you tell users.
+The control picture is incomplete. The notice says admins can disable the feature using a policy setting but does not name it, and Learn's Copilot Notebooks policy page documents one Cloud Policy setting for Copilot Pages and Copilot Notebooks. Decide now whether that setting is acceptable as your switch and what you tell users.
 
 ## Risk assessment
 
@@ -151,7 +155,7 @@ No price, meter or credit rate specific to capture is published at the time of w
 
 Eligible users are those with access to Copilot Notebooks in OneNote, a Microsoft 365 Copilot license and a Microsoft Entra ID work or school account, per the notice. They need the Microsoft 365 desktop apps, including OneNote, installed on Windows. The notice says the feature is available to commercial Microsoft 365 users.
 
-The roadmap lists the Worldwide (Standard Multi-Tenant) cloud, the Desktop platform and General Availability. The notice gives a rollout window beginning at the end of November 2026 and completing at the end of November 2026. The roadmap status is In development as of its last modification on 6 November 2026.
+The roadmap lists the Worldwide (Standard Multi-Tenant) cloud, the Desktop platform and General Availability. The notice gives a rollout window beginning at the end of November 2026 and completing at the end of November 2026. The roadmap status is In development as of its last modification on 8 December 2026.
 
 ## Governance guidance
 
@@ -181,7 +185,7 @@ The roadmap lists the Worldwide (Standard Multi-Tenant) cloud, the Desktop platf
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Learn does not say this setting governs capture. API is preview: applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 disables; tenant-level policies only. Fails if the setting is in any group-level policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and view Copilot Pages and Copilot Notebooks</strong><br><small>Tenant</small><br><small class="controls__note">Not documented to govern capture. Preview API: request-body mode applyOnce, baseline resourceType microsoft.copilot.copilotpagesnotebooks, properties.value &quot;0&quot; disables. Tenant-level policies only; fails if set in a group-level policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Policy setting named in MC1405506 to disable multimodal capture</strong><br><small>Tenant</small><br><small class="controls__note">MC1405506 says admins can disable the feature using a policy setting but does not name it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -201,10 +205,4 @@ The Cloud Policy overview lists Office Apps Administrator as the recommended rol
 risk: Medium. Microsoft's notice says the feature is on by default and transcribes captured audio, including from Zoom, Webex and Google Meet meetings in a browser, but names no capture-specific switch, so governance rests on consent policy and a policy setting that is not yet identified.
 cost: Low. The notice says a Microsoft 365 Copilot license is required and publishes no separate price or meter for capture; the indirect costs are admin time, user communication and Copilot Notebook storage counted against a quota.
 impact: Medium. Only users who already have access to Copilot Notebooks in OneNote on Windows are affected, but for them it arrives on by default, and capture can be suggested when a supported browser meeting is detected.
--->
-
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls: first table row / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the desired-state baseline once in applyOnce mode. | Found: POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: `monitorOnly`, `applyOnce`, `unknownFutureValue`. Optional; defaults to `monitorOnly`. | Fix: Keep the endpoint. Replace 'API is preview: applyOnce, resource microsoft.copilot.copilotpagesnotebooks, value 0 disables' in controls[0].note and the rendered table with 'API is preview: set request-body mode to applyOnce and the baseline resourceType to microsoft.copilot.copilotpagesnotebooks with properties.value set to the string "0" to disable'. Retain the tenant-level and group-policy qualifications. The endpoint reference documents mode; https://learn.microsoft.com/graph/utcm-copilot-resources documents resourceType and properties.value. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

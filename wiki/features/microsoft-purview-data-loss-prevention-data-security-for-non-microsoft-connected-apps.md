@@ -68,15 +68,15 @@ controls:
       path: "Solutions > Data Loss Prevention > Policies > + Create policy > What info do you want to protect? > Enterprise applications & devices > Custom > Custom policy > Assign admin units > Full directory > Choose where to apply the policy"
       docs: "https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications"
     api: null
-    note: "Preview page. Custom template and advanced rules only; no simulation mode. Role groups listed under Scope."
+    note: "Path continues: app > Edit > Specific instances > + Include instance. Preview page. Custom template and advanced rules only; no simulation mode. Role groups listed under Scope."
   - governs: "Auto-labeling policy for non-Microsoft connected apps"
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label"
+      path: "Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy"
       docs: "https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps"
     api: null
-    note: "Path continues: Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label. Preview page. Box and Google Workspace only. Labels must be published first."
+    note: "Then: Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label. Preview. Box, Google Workspace only. Publish labels first."
   - governs: "Defender for Cloud Apps app connectors that Purview relies on"
     scope: "tenant"
     ui:
@@ -106,7 +106,7 @@ controls:
     note: "Today's alternative, not a control over the new dedicated locations. Learn says this location retires on 6 January 2027. Cmdlet needs Compliance Administrator or Compliance Data Administrator."
 confidence: "high"
 created: "2026-11-17"
-updated: "2026-11-26"
+updated: "2026-12-08"
 roadmapModified: "2026-11-19T00:53:06"
 changes:
   - date: "2026-11-17"
@@ -135,19 +135,23 @@ changes:
     note: "Correction: removed the statement that the At Rest Protection price is not yet published and pointed readers to the Microsoft Purview pricing page; added the What info do you want to protect? step to the DLP wizard path; dropped the label-publishing clause from the At rollout checklist."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 99 statements not yet confirmed"
-version: 6
+  - date: "2026-12-08"
+    note: "Completed the DLP path to the instance-scoping step and added the policy-type and label-selection steps to the auto-labeling path; rollout updated to MC1449180's 7 December 2026 timeline (General Availability from late March 2027, previously mid-March)."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 6
+  date: "2026-12-08"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 99
-  confirmed: 99
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "a62fc601c58904076a02b0c33855a375"
+  hash: "b942ff36244a78f874ffe88e9770d9ee"
 ---
 
 ## What's changing
@@ -156,7 +160,7 @@ Microsoft Purview is adding dedicated policy locations for non-Microsoft apps, s
 
 Per MC1449180 and Learn, DLP supports Google Workspace, Box, Dropbox, Salesforce, ServiceNow, AWS and Cisco Webex. Auto-labeling supports Google Workspace and Box. The DLP policies detect, monitor and protect sensitive data at rest in these apps. Learn's pages for both capabilities are marked preview and say the apps roll out in phases, so not every app is available in every tenant at the same time.
 
-The roadmap item is In development, with a preview date of October CY2026 and a General Availability target of March CY2027. MC1449180 was updated on 18 November 2026 and gives General Availability for Worldwide beginning in mid-March 2027 (previously late December 2026) and expected to complete by late March 2027. It lists no act-by date and says no action is required before rollout. The roadmap lists Worldwide (Standard Multi-Tenant) only, and the platform as Web.
+The roadmap item is In development, with a preview date of October CY2026 and a General Availability target of March CY2027. MC1449180 was updated on 7 December 2026 and gives Public Preview beginning in mid-March 2027 and expected to complete by late March 2027, and General Availability for Worldwide beginning in late March 2027 (previously mid-March) and expected to complete by early April 2027 (previously late March). It lists no act-by date and says no action is required before rollout. The roadmap lists Worldwide (Standard Multi-Tenant) only, and the platform as Web.
 
 Separately, Learn says file policies in Defender for Cloud Apps retire on 6 January 2027, and that the **Instances** DLP location is retired on the same date. Policies in Purview and in Defender for Cloud Apps cannot coexist, per Learn, so teams that use file policies today have a migration to plan.
 
@@ -204,7 +208,7 @@ Nothing in the sources says existing behaviour changes for tenants that create n
 - **Prerequisites:** each app must first be connected through a Defender for Cloud Apps app connector. For auto-labeling, the sensitivity labels must already be published.
 - **Policy rules:** only the Custom policy template is supported, only advanced DLP rules are supported, administrative units are not supported (scope is Full directory), and non-Microsoft app locations cannot be combined with SharePoint, OneDrive, Exchange, Fabric or Devices in the same DLP policy, per Learn.
 - **Roles:** Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator role group membership, per Learn.
-- **Rollout:** a preview on Learn now; MC1449180 gives General Availability beginning in mid-March 2027. The roadmap's target is March CY2027 and is a plan, not a shipped date.
+- **Rollout:** a preview on Learn now; MC1449180 gives Public Preview beginning in mid-March 2027 and General Availability beginning in late March 2027. The roadmap's target is March CY2027 and is a plan, not a shipped date.
 
 ## Governance guidance
 
@@ -234,8 +238,8 @@ Nothing in the sources says existing behaviour changes for tenants that create n
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>DLP policy for non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Preview page. Custom template and advanced rules only; no simulation mode. Role groups listed under Scope.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Loss Prevention › Policies › + Create policy › What info do you want to protect? › Enterprise applications &amp; devices › Custom › Custom policy › Assign admin units › Full directory › Choose where to apply the policy <a href="https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Auto-labeling policy for non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Path continues: Choose a sensitivity label &gt; Add &gt; Assign admin units &gt; Full directory &gt; Choose locations where you want to apply the label. Preview page. Box and Google Workspace only. Labels must be published first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information protection › Policies › Auto-labeling policies › + Create auto-labeling policy › Automatically apply labels only › Custom › Custom policy › Choose a label to auto-apply › Choose a label <a href="https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>DLP policy for non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Path continues: app &gt; Edit &gt; Specific instances &gt; + Include instance. Preview page. Custom template and advanced rules only; no simulation mode. Role groups listed under Scope.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Loss Prevention › Policies › + Create policy › What info do you want to protect? › Enterprise applications &amp; devices › Custom › Custom policy › Assign admin units › Full directory › Choose where to apply the policy <a href="https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Auto-labeling policy for non-Microsoft connected apps</strong><br><small>Tenant</small><br><small class="controls__note">Then: Choose a label to auto-apply &gt; Choose a label &gt; Choose a sensitivity label &gt; Add &gt; Assign admin units &gt; Full directory &gt; Choose locations where you want to apply the label. Preview. Box, Google Workspace only. Publish labels first.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information protection › Policies › Auto-labeling policies › + Create auto-labeling policy › What type of auto-labeling policy do you want to create? › Automatically apply labels only › Custom › Custom policy <a href="https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Defender for Cloud Apps app connectors that Purview relies on</strong><br><small>Tenant</small><br><small class="controls__note">Prerequisite for any policy on these apps. Each app has its own connector guide.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Settings › Cloud Apps › Connected Apps › App Connectors › + Connect an app <a href="https://learn.microsoft.com/defender-cloud-apps/get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Defender for Cloud Apps file policies that overlap the Purview policies</strong><br><small>Tenant</small><br><small class="controls__note">Where the migration page opens the file policy list. Retiring 6 January 2027. MC1449180 says to turn off or delete overlapping file policies first; the migration page says to disable them only after validating Purview policies.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Cloud apps › Policies › Policy management › All policies <a href="https://learn.microsoft.com/defender-cloud-apps/migrate-file-policies-to-purview" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Instances DLP location for non-Microsoft cloud apps (retiring)</strong><br><small>Tenant</small><br><small class="controls__note">Today's alternative, not a control over the new dedicated locations. Learn says this location retires on 6 January 2027. Cmdlet needs Compliance Administrator or Compliance Data Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data loss prevention › Policies › + Create policy › Custom › Custom policy › Admin units › Locations › Instances › Edit › Specific instances › + Include instances <a href="https://learn.microsoft.com/purview/dlp-use-policies-non-microsoft-cloud-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &lt;policy name&gt; -ThirdPartyAppDlpLocation All</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -254,7 +258,7 @@ The Purview roles that can create these policies are listed under Scope. Creatin
 - Which Enterprise tier Purview licence is required? Learn's feature pages point to licensing guidance without naming a plan.
 - Which cmdlet or API will manage the dedicated app locations? Watch the New-DlpCompliancePolicy and New-AutoSensitivityLabelPolicy references.
 - Will auto-labeling extend beyond Box and Google Workspace, and will further DLP attributes arrive for each app? Watch MC1449180 and the Learn preview pages.
-- General Availability is now given as beginning in mid-March 2027, after the 6 January 2027 Defender for Cloud Apps file policy retirement that Learn gives. How should tenants that rely on file policies cover the period between? Watch Message center and the migration page.
+- General Availability is now given as beginning in late March 2027, after the 6 January 2027 Defender for Cloud Apps file policy retirement that Learn gives. How should tenants that rely on file policies cover the period between? Watch Message center and the migration page.
 
 <!-- rationale
 risk: Medium. Policies can act on data in third-party services (the notice lists quarantine and access controls), simulation mode is not supported, and a policy that overlaps a Defender for Cloud Apps file policy can cause unexpected enforcement.
@@ -262,9 +266,9 @@ cost: Variable. Microsoft's notice MC1449180 says usage is billed through the Mi
 impact: Low. Administrators who create and run the policies notice it first; the roadmap and notice name no end-user experience, and Learn says policy tips and user overrides are not supported for these apps.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview DLP wizard path reaches Choose where to apply the policy through the documented policy-type, template and admin-unit steps. | Found: Go to Solutions > Data Loss Prevention > Policies > + Create policy. ... On What info do you want to protect?, choose the Enterprise applications & devices option. ... On Choose where to apply the policy, select one or more of the supported non-Microsoft apps | Fix: Keep the existing path and append ' > app > Edit > Specific instances > + Include instance' to reach the instance-scoping control recommended by the checklist. This continuation is documented at https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: The printed auto-labeling route and its note follow documented wizard choices, but omit the policy-type page heading. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. ... On Choose a label to auto-apply, choose Choose a label. On Choose a sensitivity label, select all labels to include in the policy | Fix: Use 'Solutions > Information protection > Policies > Auto-labeling policies > + Create auto-labeling policy > What type of auto-labeling policy do you want to create? > Automatically apply labels only > Custom > Custom policy > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label', retaining the existing note's qualifications. Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Purview DLP path through Enterprise applications & devices, Custom policy and Full directory reaches Choose where to apply the policy. | Found: Go to Solutions > Data Loss Prevention > Policies > + Create policy. ... On Choose where to apply the policy, select one or more of the supported non-Microsoft apps | Fix: Append ' > app > Edit > Specific instances > + Include instance' to controls[0].ui.path and the corresponding rendered path, moving the existing continuation out of the note. The cited page documents this continuation to instance scoping. | Source: https://learn.microsoft.com/purview/dlp-non-microsoft-connected-applications
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The auto-labeling path through Automatically apply labels only and Custom policy is documented but leaves the location-selection continuation in its note. | Found: On What type of auto-labeling policy do you want to create?, choose Automatically apply labels only. ... On Choose locations where you want to apply the label, select one or more of the supported non-Microsoft apps | Fix: Append ' > Choose a label to auto-apply > Choose a label > Choose a sensitivity label > Add > Assign admin units > Full directory > Choose locations where you want to apply the label' to controls[1].ui.path and the rendered path, moving its existing continuation out of the note. | Source: https://learn.microsoft.com/purview/information-protection-non-microsoft-connected-apps
 -->

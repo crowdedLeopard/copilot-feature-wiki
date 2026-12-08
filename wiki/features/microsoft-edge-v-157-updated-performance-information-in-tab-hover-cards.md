@@ -91,15 +91,17 @@ changes:
     note: "Corrected the default state to Not stated, since Microsoft has not stated the initial values of the two new settings, and reworded the impact rationale to match the ShowTabPreviewEnabled policy page."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0

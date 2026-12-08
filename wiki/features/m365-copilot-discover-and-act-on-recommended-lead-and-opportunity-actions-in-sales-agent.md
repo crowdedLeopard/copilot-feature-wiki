@@ -113,15 +113,17 @@ changes:
     note: "Corrected after the independent check: Learn now documents recommended actions on Sales agent Home, so the page gives its Dynamics 365-only scope, prerequisites and seller steps, sets cost to variable and licensing to mixed, and removes the unsupported absences."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-08"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
   contradicted: 0
   attempts: 0

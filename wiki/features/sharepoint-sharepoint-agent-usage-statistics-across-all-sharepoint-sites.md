@@ -5,7 +5,7 @@ roadmapId: 480729
 topic: "governance"
 products: ["Microsoft 365 admin center","SharePoint"]
 summary: "Microsoft plans tenant-wide usage statistics for SharePoint agents, aimed at tenant admins. Microsoft has not stated what happens on arrival; the existing Agent Insights report is the nearest control."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Developer","Web"]
@@ -59,7 +59,7 @@ controls:
     note: "Existing report on created agents, not the planned statistics. Needs a SharePoint administrator; PowerShell use needs SharePoint Advanced Management or a Copilot licence. The cmdlet reference says the feature will be rolling out soon."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-08"
 roadmapModified: "2025-07-29T23:15:56"
 changes:
   - date: "2026-11-22"
@@ -76,6 +76,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-08"
+  lastSeen: "2026-12-08"
 version: 3
 verification:
   status: "verified-with-gaps"

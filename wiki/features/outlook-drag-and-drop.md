@@ -22,6 +22,9 @@ licensing:
 audiences: ["m365-admin","end-user","change-adoption"]
 tags: ["outlook","mobile","ios","android","user-experience","gcc","gcc-high"]
 sources:
+  - title: "Release notes for Outlook mobile"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026"
+    kind: "learn"
   - title: "Outlook for iOS and Android in Exchange Online: FAQ"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq"
     kind: "learn"
@@ -39,35 +42,39 @@ controls:
     ui: null
     api: null
     note: "Microsoft documents no switch for this gesture at the time of writing (December 2026). The app configuration reference lists calendar keys for sync, sharing and notifications only."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-08"
 roadmapModified: "2026-09-30T23:31:03"
 changes:
   - date: "2026-12-07"
     note: "New briefing: Outlook for iOS and Android adds drag-to-reschedule in calendar day and multi-day views, listed as launched."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 33 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: the Outlook mobile release notes document drag-to-reschedule for iOS in build 5.2632.0 (August 21, 2026); the rollout note now cites that build."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 1
+  status: "verified"
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 32
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "10b08701f3ef25c9d542b73d943179a6"
+  contradicted: 0
+  attempts: 0
+  hash: "f447dc2491a1dca229b4938765ff3fb8"
 ---
 
 ## What's changing
 
 Outlook for iOS and Android lets users reschedule a calendar event by dragging it to a new time slot. The roadmap item states that this works in the calendar's day and multi-day views.
 
-Microsoft Learn does not describe this feature yet (December 2026), so what this page says about its behaviour comes from the roadmap description. That description does not say how the drag starts, whether the user is asked to confirm, or whether moving a meeting the user organises sends an update to attendees.
+Microsoft Learn documents drag-to-reschedule in single- and multi-day views for iOS in the August 21, 2026 release notes for build 5.2632.0. The roadmap description does not say how the drag starts, whether the user is asked to confirm, or whether moving a meeting the user organises sends an update to attendees.
 
 The roadmap item lists the feature as **Launched**, in General Availability, with a target of August CY2026. It covers Android and iOS in the Worldwide (Standard Multi-Tenant), GCC and GCC High clouds. No Message Center post was supplied for this item.
 
@@ -104,7 +111,7 @@ Microsoft documents no meter for this feature, and no licence or price specific 
 - **Platforms:** Android and iOS, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC and GCC High, as the roadmap record lists them.
 - **Roles:** Microsoft documents no admin role or setting for the feature.
-- **Rollout:** the roadmap item lists it as Launched, General Availability, with a target of August CY2026. Microsoft has not published a minimum app version.
+- **Rollout:** the roadmap item lists it as Launched, General Availability, with a target of August CY2026. The August 21, 2026 iOS release notes list the gesture under build 5.2632.0; this is a documented release build, not an explicit minimum-version guarantee.
 
 ## Governance guidance
 
@@ -143,12 +150,4 @@ Microsoft Learn documents no admin control for this gesture at the time of writi
 risk: Low. The roadmap describes moving events within the user's calendar view, and Microsoft documents no new data access, permission or connection for it.
 cost: Low. It is part of the Outlook for iOS and Android app, which needs a qualifying Microsoft 365 or Office 365 subscription for commercial use; the only cost is telling users and the helpdesk.
 impact: Low. Only Outlook mobile users who choose to drag an event in day or multi-day view notice it; nothing changes for users who keep editing events the existing way.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Microsoft Learn does not describe this feature yet / absence: Microsoft Learn does not describe drag-to-reschedule as of December 2026, so feature behaviour is documented only by the roadmap. | Found: ## August 21, 2026 *Build 5.2632.0* ### Feature updates ### iOS - You can now reschedule events by dragging them to a new time slot in your calendar. This feature is available in single- and multi-day views. | Fix: Replace the first sentence of that paragraph with: 'Microsoft Learn documents drag-to-reschedule in single- and multi-day views for iOS in the August 21, 2026 release notes for build 5.2632.0.' Add https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026 to sources. Retain the following sentence about what the roadmap description does not specify. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Rollout; Open questions: minimum versions / absence: Microsoft has not published an explicit minimum app version for the gesture. | Found: Searched: 'Outlook iOS Android drag drop reschedule calendar day multi day meeting update attendees minimum version'. Read mobile release notes: no explicit minimum stated, but the August 21, 2026 iOS feature update identifies build 5.2632.0. | Fix: Replace 'Microsoft has not published a minimum app version' with 'The August 21, 2026 iOS release notes list the gesture under build 5.2632.0; this is a documented release build, not an explicit minimum-version guarantee.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-21,-2026.
 -->

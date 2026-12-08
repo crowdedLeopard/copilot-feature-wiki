@@ -84,15 +84,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,4 +198,10 @@ This row governs the Cowork plugin only. The Learn pages read do not describe a 
 risk: Medium. Accountants will point Copilot at ledgers, bank statements and journal entries, and Microsoft's own page says its output must be verified before entries are posted; the plugin can be blocked, but no Excel-side control is documented.
 cost: Variable. Cowork skill calls consume Copilot Credits under usage-based billing; admin and finance review time add indirect cost. No accounting-specific tariff was found.
 impact: Medium. Finance and accounting staff notice it, with roadmap figures of more than 8,000 Insiders users in seven days; most other users do not.
+-->
+
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: dated description of Learn research / absence: The briefing's November research description says the cited Learn material did not describe built-in Excel accounting skills. | Found: Searched: "accounting skills" "Excel". Opened Cowork catalog, Excel custom-skills overview and Finance Agent reconciliation overview. The cited material covers Cowork or custom skills; the additional reconciliation page now describes the Excel accounting audit trail. | Fix: Replace the dated sentence beginning 'At the time of writing (November 2026), the Learn pages found' with: 'Microsoft Learn now describes starting the Excel accounting audit trail from a capability invocation; its Reconciliation in Excel page distinguishes the Finance Agent reconciliation workflow from the broader accounting skills. Other Excel behaviour described here follows the roadmap.' Cite https://learn.microsoft.com/copilot/finance/reconcile/reconcile-overview.
 -->

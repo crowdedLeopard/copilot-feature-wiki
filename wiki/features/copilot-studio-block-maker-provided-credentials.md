@@ -5,7 +5,7 @@ roadmapId: 566997
 topic: "copilot-studio"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Copilot Studio"]
 summary: "Admins can stop makers authenticating agent tools with their own credentials, so each user signs in as themselves. Nothing changes until an admin sets it, and the change takes effect at once."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -89,7 +89,7 @@ controls:
     note: "Maker-side. Learn says By default, user authentication applies."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-11-24"
+updated: "2026-12-08"
 roadmapModified: "2026-07-02T23:12:48"
 changes:
   - date: "2026-11-13"
@@ -114,6 +114,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-08"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-08"
+  lastSeen: "2026-12-08"
 version: 6
 verification:
   status: "verified"

@@ -2,50 +2,30 @@
   "slug": "microsoft-teams-malicious-url-protection-for-teams-chat-and-channels-for-gov-clouds",
   "roadmapId": 569421,
   "title": "Microsoft Teams: malicious URL warnings in chats and channels for GCC, GCC High and DoD",
-  "status": "held",
-  "date": "2026-12-07",
-  "version": 1,
+  "status": "verified",
+  "date": "2026-12-08",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 43: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page",
-    "claim 44: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-07",
-    "reasons": [
-      "1 blocking finding (claim 37)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 41,
-    "unconfirmed": 3,
+    "claims": 47,
+    "confirmed": 47,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
+    "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 0
   },
-  "summary": "Hold: the checklist directs administrators to filter the Security detections report by detection type, but Microsoft documents no such filter in the sources checked. The rollout, default, licensing and main controls are supported; the risk rationale also makes unsupported assurances about data access and autonomous actions.",
+  "summary": "The briefing passes: the roadmap facts, government-cloud default, baseline licensing and documented controls are supported. It correctly distinguishes warnings from Safe Links blocking and identifies the government-cloud limitation on ZAP.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans malicious URL detection and warnings for Teams chats and channels in government clouds.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Teams can now detect and warn users on malicious URLs sent in Teams chat and channels in Gov clouds, increasing protection against malware attacks for Gov clouds customers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -56,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -67,19 +47,8 @@
       "fix": null
     },
     {
-      "n": 4,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; title; Scope",
+      "n": 3,
+      "where": "title; front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists GCC, GCC High and DoD.",
       "status": "supported",
@@ -89,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
@@ -100,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -111,8 +91,30 @@
       "fix": null
     },
     {
+      "n": 7,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "The roadmap change brings malicious URL detection and warnings to Teams chats and channels in government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams can now detect and warn users on malicious URLs sent in Teams chat and channels in Gov clouds, increasing protection against malware attacks for Gov clouds customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 8,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; rationales",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-10-01T23:00:07.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-10-01T23:00:07\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; rationales",
       "type": "default",
       "claim": "Malicious URL protection is enabled by default for GCC, GCC High and DoD tenants.",
       "status": "supported",
@@ -122,87 +124,32 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: licensing; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The feature is included as baseline protection for all Teams users and requires no additional licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Is available for all Teams users as part of baseline protection.\nDoesn't require an additional license.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The feature qualifies for the none cost rating because it is included in Teams baseline protection.",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Malicious URL protection is included as baseline protection for all Teams users without an additional license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Is available for all Teams users as part of baseline protection.\nDoesn't require an additional license.",
+      "quote": "Is available for all Teams users as part of baseline protection. ... Doesn't require an additional license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
-      "type": "admin-path",
-      "claim": "The tenant toggle is at Teams admin center > Messaging > Messaging settings > Messaging safety > Malicious URL protection.",
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because the feature is included with Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Sign in to the Teams admin center.\nIn the left navigation, go to Messaging > Messaging settings.\nUnder Messaging safety, turn off or turn on Malicious URL protection.",
+      "quote": "Is available for all Teams users as part of baseline protection. ... Doesn't require an additional license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "controls[0].api; rendered controls table",
-      "type": "command",
-      "claim": "The MicrosoftTeams cmdlet Set-CsTeamsMessagingConfiguration -UrlReputationCheck Disabled disables tenant malicious URL detection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "Module: MicrosoftTeams PowerShell module\n-UrlReputationCheck\nThis setting enables malicious URL detection in Teams messages in the tenant.\nPossible Values:\nEnabled\nDisabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Set-CsTeamsMessagingConfiguration -UrlReputationCheck Enabled enables tenant malicious URL detection.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "-UrlReputationCheck\nThis setting enables malicious URL detection in Teams messages in the tenant.\nPossible Values:\nEnabled\nDisabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].note; rendered controls table",
-      "type": "default",
-      "claim": "The UrlReputationCheck parameter defaults to Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "-UrlReputationCheck\nThis setting enables malicious URL detection in Teams messages in the tenant.\nDefault value: Enabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0].scope; controls[0].note; Scope; Governance controls; rationale: impact",
-      "type": "applicability",
-      "claim": "The protection is a tenant-level setting that applies to all organisational users' Teams messages when enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "This is a tenant-level setting. When enabled, all users in your organization have malicious URL protection applied to their Teams messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "What's changing; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "The protection covers meeting messages as well as chats and channels.",
+      "claim": "Protection covers URLs in Teams chats, channels and meeting messages.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
       "quote": "Malicious URL protection helps safeguard users from malicious URLs shared in Teams chats, channels, and meeting messages, including URLs in QR codes.",
@@ -210,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 13,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The protection covers URLs embedded in QR codes.",
+      "claim": "Protection includes URLs embedded in QR codes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
       "quote": "A user sends a message that contains a URL directly or embedded in a QR code in a chat, channel, or meeting conversation.",
@@ -221,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 14,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Teams automatically scans URLs against threat intelligence databases.",
@@ -232,21 +179,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 15,
       "where": "summary; What's changing; Risk assessment: Change & support; rationale: impact",
       "type": "behaviour",
-      "claim": "The sender sees a warning when a URL is identified as potentially harmful.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "When a user sends a message that contains a potentially malicious URL, the user:\nSees a warning that the URL is identified as potentially harmful.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
-      "type": "behaviour",
-      "claim": "All recipients in the conversation see warnings when the URL is flagged.",
+      "claim": "A potentially malicious URL triggers warnings to the sender and all recipients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
       "quote": "If the URL is detected as potentially malicious, Teams displays warnings to both the sender and all recipients in the conversation.",
@@ -254,21 +190,32 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 16,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The sender can edit or delete the message.",
+      "claim": "The sender can edit the flagged message.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Sender experience\nCan edit or delete the message.",
+      "quote": "Can edit or delete the message.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 17,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The sender can remove or replace the problematic URL.",
+      "claim": "The sender can delete the flagged message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "Can edit or delete the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The sender can remove the flagged URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
       "quote": "Can remove or replace the problematic URL in the message.",
@@ -276,10 +223,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 19,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The sender can replace the flagged URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "Can remove or replace the problematic URL in the message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Recipients see a warning before interacting with the flagged URL.",
+      "claim": "The recipient sees a warning before interacting with the flagged URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
       "quote": "Sees a warning before any interaction with the flagged URL.",
@@ -287,7 +245,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 21,
       "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "behaviour",
       "claim": "Recipients can choose to proceed with caution or avoid the link.",
@@ -298,21 +256,32 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
       "claim": "Malicious URL protection displays warnings rather than blocking URLs on click.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Doesn't block URLs on click.\nAdds warnings to messages to inform users about URLs identified as potentially malicious.",
+      "quote": "Doesn't block URLs on click. ... Adds warnings to messages to inform users about URLs identified as potentially malicious.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
+      "where": "What's changing; Scope; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The tenant-level setting applies protection to all users' Teams messages when enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "This is a tenant-level setting. When enabled, all users in your organization have malicious URL protection applied to their Teams messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "What's changing; Risk assessment; Scope; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "In external conversations, protection applies to all participants if any participating organisation enables it.",
+      "claim": "In external conversations, protection applies to everyone if any participating organization enables it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
       "quote": "If any organization in the conversation has malicious URL protection enabled, the protection applies to all participants.",
@@ -320,76 +289,76 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Why it matters; Risk assessment; Cost and licensing; Governance guidance",
-      "type": "behaviour",
-      "claim": "Safe Links provides blocking at the time of click rather than message warnings.",
+      "n": 25,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Teams admin center toggle is at Messaging > Messaging settings > Messaging safety > Malicious URL protection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
-      "quote": "Depending on how the Let users click through to the original URL setting in the policy is configured, the user is or isn't allowed to click through to the original URL",
-      "severity": "minor",
-      "fix": "Qualify the Safe Links comparison once: 'Safe Links checks URLs at click time; whether a user can continue past a malicious-link warning depends on the policy's Let users click through to the original URL setting.' The cited Safe Links page documents this qualification."
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "In the left navigation, go to Messaging > Messaging settings. ... Under Messaging safety, turn off or turn on Malicious URL protection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingConfiguration -UrlReputationCheck Disabled disables tenant malicious URL detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "-UrlReputationCheck ... This setting enables malicious URL detection in Teams messages in the tenant. Possible Values: Enabled; Disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingConfiguration -UrlReputationCheck Enabled enables tenant malicious URL detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "-UrlReputationCheck ... This setting enables malicious URL detection in Teams messages in the tenant. Possible Values: Enabled; Disabled.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 28,
-      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing; Governance guidance",
-      "type": "licensing",
-      "claim": "Safe Links requires Microsoft Defender for Office 365 Plan 1 or Plan 2.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "default",
+      "claim": "UrlReputationCheck accepts Enabled and Disabled and defaults to Enabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Safe Links:\nBlocks URLs at the time of click based on your Defender portal settings.\nRequires a Microsoft Defender for Office 365 Plan 1 or Plan 2 license.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "Possible Values: Enabled; Disabled. ... Default value: Enabled",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "Risk assessment: Autonomy & actions; Cost and licensing; Governance controls",
-      "type": "behaviour",
-      "claim": "ZAP for Teams is the separate Defender feature that removes malicious content.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The report is in Teams admin center at Analytics & reports > Protection reports > View reports > Report > Security detections.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Zero-hour auto purge (ZAP):\nRemoves malicious URLs and content entirely for internal messages.\nActions are based on your Defender portal settings.",
-      "severity": "minor",
-      "fix": "Keep the general comparison, but add: 'ZAP for Teams is not currently available in GCC, GCC High or DoD.' Cite https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge#zero-hour-auto-purge-zap-in-microsoft-teams, which explicitly gives that cloud limitation."
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "In the left navigation of the Teams admin center, go to Analytics & reports > Protection reports. ... On the View reports tab, under Report, select Security detections.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "ZAP for Teams requires Microsoft Defender for Office 365 Plan 1 or Plan 2.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Automation for the Teams Security detections report is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "Zero-hour auto purge (ZAP):\nRequires a Microsoft Defender for Office 365 Plan 1 or Plan 2 license.",
+      "source": null,
+      "quote": "Searched: Teams Security detections report API PowerShell Microsoft Graph export GCC GCC High DoD; security-detections-report Teams report automation Microsoft Graph reports API. Read the report page and Graph reports API overview search excerpt; no matching automation documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Governance controls",
+      "where": "controls[1].governs and note; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "The comparison page identifies the Microsoft Defender portal as the configuration surface for Safe Links and ZAP.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
-      "quote": "| Configuration | Automatic | Microsoft Defender portal | Microsoft Defender portal |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[1].ui; rendered controls table; Why it matters",
-      "type": "admin-path",
-      "claim": "Security detections is selected at Teams admin center > Analytics & reports > Protection reports > View reports > Report > Security detections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "In the left navigation of the Teams admin center, go to Analytics & reports > Protection reports.\nOn the View reports tab, under Report, select Security detections.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[1].note; Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "The Security detections report includes Impersonation, Malicious URL and Weaponizable File detections.",
+      "claim": "The Security detections report contains malicious URL, impersonation and weaponizable file detections.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "The report includes detections generated by Teams security protections, such as impersonation, malicious URL, and weaponizable file detections.",
@@ -397,10 +366,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[1].note; Governance guidance: After rollout",
+      "n": 32,
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Table export produces a CSV with Sender MRI, Recipient email, Recipient ID and Thread ID in addition to the displayed columns.",
+      "claim": "Detection type is a report column with Malicious URL among its values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "Detection type | The type of the security detection triggered, such as Impersonation, Malicious URL, or Weaponizable File.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance guidance: After rollout; Governance controls table",
+      "type": "behaviour",
+      "claim": "The report table exports to CSV with additional Sender MRI, Recipient email, Recipient ID and Thread ID fields.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
       "quote": "The exported CSV file includes all columns shown in the report, as well as additional investigation fields such as Sender MRI, Recipient email, Recipient ID, and Thread ID.",
@@ -408,120 +388,164 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Why it matters; Governance guidance: After rollout",
+      "n": 34,
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
       "claim": "Thread ID can locate the conversation during an investigation such as Microsoft Purview eDiscovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Unique identifier of the conversation thread. Admins can use this value to locate the conversation during investigations, such as Microsoft Purview eDiscovery.",
+      "quote": "Thread ID ... Unique identifier of the conversation thread. Admins can use this value to locate the conversation during investigations, such as Microsoft Purview eDiscovery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The report can be run for the last seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "Under Date range, select a predefined time range. For example, Last 7 days or Last 30 days. ... Select Run report.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Governance guidance: At rollout",
+      "where": "Why it matters; Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "The report can be run for Last 7 days.",
+      "claim": "Safe Links for Teams checks and can block malicious URLs at click time.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
-      "quote": "Under Date range, select a predefined time range. For example, Last 7 days or Last 30 days.\nSelect Run report.",
+      "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
+      "quote": "URLs in Teams are checked against a list of known malicious links when the protected user clicks the link (time-of-click protection).",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Governance guidance: After rollout",
-      "type": "admin-path",
-      "claim": "Administrators can filter the Security detections report on the Malicious URL detection type.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams Security detections report Graph API PowerShell export filtering detection type GCC GCC High DoD; \"Security detections\" \"Teams\" \"filter\". Read the report page in full; it documents Date range and a Detection type column, not a detection-type filter.",
-      "severity": "blocker",
-      "fix": "Replace 'Review the Security detections report on a schedule, filtering on the Malicious URL detection type.' with 'Review the Security detections report on a schedule, looking for entries whose Detection type is Malicious URL.'"
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Safe Links permits or prevents continuing past the warning according to Let users click through to the original URL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/safe-links-about",
+      "quote": "Depending on how the Let users click through to the original URL setting in the policy is configured, the user is or isn't allowed to click through to the original URL",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
-      "where": "controls[1].api; rendered controls table",
-      "type": "absence",
-      "claim": "Microsoft has not documented automation for the Teams admin center Security detections report.",
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; Governance guidance",
+      "type": "licensing",
+      "claim": "Safe Links is a separate feature requiring Microsoft Defender for Office 365 Plan 1 or Plan 2.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Security detections report Graph API PowerShell export filtering detection type GCC GCC High DoD; \"Security detections\" \"Teams\" \"API\" \"PowerShell\". Read the Security detections report page and search excerpts; no matching report operation found.",
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "Safe Links: ... Requires a Microsoft Defender for Office 365 Plan 1 or Plan 2 license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Open questions: report availability",
-      "type": "absence",
-      "claim": "The Security detections report page does not specify government-cloud availability.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "ZAP for Teams is a separate protection that removes malicious content.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Security detections report Graph API PowerShell export filtering detection type GCC GCC High DoD. Read the Security detections report page in full; it does not name GCC, GCC High or DoD.",
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "Zero-hour auto purge (ZAP): Removes malicious URLs and content entirely for internal messages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Open questions: incorrect warnings",
-      "type": "availability",
-      "claim": "The ReportIncorrectSecurityDetections reference marks the setting as unavailable in GCC, GCCH and DOD.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "ZAP for Teams requires Microsoft Defender for Office 365 Plan 1 or Plan 2.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
-      "quote": "-ReportIncorrectSecurityDetections\nNote\nThis cmdlet is not available in GCC, GCCH and DOD.\nThis setting enables the end users to Report incorrect security detections in Teams messages in the tenant.",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "ZAP for Teams protection requires Microsoft Defender for Office 365 Plan 1 or Plan 2 licenses.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "Governance controls; Open questions: per-user or per-group scoping",
-      "type": "absence",
-      "claim": "The feature documentation describes no per-user or per-group policy for malicious URL protection.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "availability",
+      "claim": "ZAP for Teams is not currently available in GCC, GCC High or DoD.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams malicious URL protection per user group policy URL domain exclusions UrlReputationCheck. Read malicious-url-protection-teams and Set-CsTeamsMessagingConfiguration; both describe tenant-wide configuration, with no user/group scoping parameter.",
+      "source": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+      "quote": "Currently, ZAP for Microsoft Teams isn't available in Microsoft 365 GCC, GCC High, or DoD.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The malicious URL protection page describes no meter.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Safe Links and ZAP for Teams are configured in the Microsoft Defender portal.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams malicious URL protection licensing meter pricing baseline protection. Read malicious-url-protection-teams in full and the Teams Defender support licensing excerpts; the feature page describes baseline entitlement and no meter.",
+      "source": "https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams",
+      "quote": "Configuration | Automatic | Microsoft Defender portal | Microsoft Defender portal",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The feature does not read new data.",
-      "status": "unsupported",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The malicious URL protection page describes no meter.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"malicious URL protection\" \"data\" \"automatically\". Read malicious-url-protection-teams and the returned excerpts; Microsoft describes scanning message URLs but does not establish that the change reads no new data.",
-      "severity": "minor",
-      "fix": "Remove 'read new data' from the risk rationale. The supported description is: 'The feature scans URLs in Teams messages and displays warnings rather than blocking links.'"
+      "quote": "Searched: Teams malicious URL protection licensing billing meter charge. Read the complete malicious-url-protection-teams page, including its availability table and licensing details; it describes baseline inclusion without a meter.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 44,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The feature does not act on its own.",
-      "status": "unsupported",
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The feature page documents no per-user or per-group policy as of December 2026.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: \"malicious URL protection\" \"data\" \"automatically\". Read malicious-url-protection-teams; it describes automatic scanning and warnings, not a categorical assurance that the feature does not act on its own.",
-      "severity": "minor",
-      "fix": "Remove 'or act on its own'. With the unsupported data-access assurance also removed, use: 'Low. The feature adds warnings and is enabled by default for GCC, GCC High and DoD tenants; it does not block links.'"
+      "quote": "Searched: Teams malicious URL protection per user per group policy UrlReputationCheck exceptions allowed domains URLs; UrlReputationCheck Teams messaging per-user group malicious URL protection policy. Read feature and Set-CsTeamsMessagingConfiguration pages; only tenant-level scope documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Open questions",
+      "type": "availability",
+      "claim": "The Set-CsTeamsMessagingConfiguration reference marks ReportIncorrectSecurityDetections as unavailable in GCC, GCCH and DOD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration",
+      "quote": "-ReportIncorrectSecurityDetections ... This cmdlet is not available in GCC, GCCH and DOD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The Security detections report page does not name its cloud availability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Security detections report API PowerShell Microsoft Graph export GCC GCC High DoD. Read the complete security-detections-report page; it contains no cloud availability statement or GCC, GCC High or DoD qualification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Security detections report helps identify who shared a flagged link and in which conversation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-analytics-and-reports/security-detections-report",
+      "quote": "Sender name | Display name of the detected sender. ... Sender email | Email address of the sender, if available. ... Thread ID | Unique identifier of the conversation thread.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T20:10:37.209Z",
+    "at": "2026-12-08T02:05:19.016Z",
     "summary": {
-      "links": 6,
+      "links": 8,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -552,6 +576,16 @@
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/safe-links-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge#zero-hour-auto-purge-zap-in-microsoft-teams",
         "ok": true,
         "status": 200
       },
@@ -603,5 +637,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-07",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

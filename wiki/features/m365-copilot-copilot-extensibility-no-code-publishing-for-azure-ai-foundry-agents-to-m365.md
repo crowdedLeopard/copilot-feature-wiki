@@ -98,15 +98,17 @@ changes:
     note: "Corrected the block control: for Foundry agents, the admin centre's Block action only affects availability in Microsoft Copilot Chat. Added the Publish options step to the Foundry path and narrowed a checklist item."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -214,10 +216,11 @@ cost: Variable. Foundry bills the agent's model calls and tools on Azure meters;
 impact: Medium. Developers choose to publish and admins approve, so only those roles act; tenant users notice when an approved agent appears under Built by your org in the agent store.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Agents > All agents > Requests > agent > Publish to store in Microsoft 365 admin center reaches the approval wizard for audience and policy-template selection. | Found: Select Agents > All agents > Requests. ... When you're ready, select Publish to store within the agent details pane to view the agent publishing wizard. | Fix: Keep the path and add this note: 'Publish to store opens the wizard. Select users or groups that can install the agent, optionally select a preinstallation audience, choose an existing, default or custom policy template, and review permissions before publishing.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests
-- [supported, minor] controls[2].api; Governance controls table; Scope / command: POST {{endpoint}}/agents/<agent-name>/microsoft365/publish?api-version=v1 is the documented Foundry REST publishing operation. | Found: Publish the agent by calling the Microsoft 365 publish API ... POST {{endpoint}}/agents/<agent-name>/microsoft365/publish?api-version=v1 | Fix: Keep the REST call. Add and cite this qualification: 'The REST publishing page documents this public API, while the migration guide says publishing is portal-only with no public publish API.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/migrate-agent-applications, whose Path 3 says 'You can only publish through the Foundry portal—there's no public publish API.' | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot-virtual-network
-- [supported, minor] What's changing; Why it matters; Risk assessment: Security & identity; rationale: risk and impact / behaviour: The Foundry publishing page says an approved organisation-scope agent is discoverable and usable by anyone in the tenant. | Found: After approval, the agent appears for everyone in your tenant under Built by your org, and anyone in the tenant can discover and use it. | Fix: After the first all-tenant statement add: 'The Foundry publishing page describes tenant-wide visibility, while the admin requests page says administrators can scope the audience to specific users or groups, or everyone, and publishing makes the agent available for installation to that selected audience.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests, which is already in sources. | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance / admin-path: Microsoft 365 admin center > Agents > All agents > Requests > agent > Publish to store opens the approval wizard for audience and policy-template selection. | Found: Select Agents > All agents > Requests. ... When you're ready, select Publish to store within the agent details pane to view the agent publishing wizard. | Fix: Keep the path and add: 'Publish to store opens the wizard. Select the users or groups that can install the agent, optionally select a preinstallation audience, choose an existing, default or custom policy template, and review permissions before publishing.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests
+- [supported, minor] controls[2].api; Governance controls table; Scope / command: POST {{endpoint}}/agents/<agent-name>/microsoft365/publish?api-version=v1 is the documented Foundry REST publishing operation. | Found: Publish the agent by calling the Microsoft 365 publish API ... POST {{endpoint}}/agents/<agent-name>/microsoft365/publish?api-version=v1 | Fix: Keep the REST call. Add: 'The REST publishing page documents this API, while the migration guide says publishing is portal-only with no public publish API.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/migrate-agent-applications, whose Path 3 states: 'You can only publish through the Foundry portal—there's no public publish API.' | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot-virtual-network
+- [supported, minor] What's changing / availability: The Foundry publishing page describes Just you as available immediately after publishing. | Found: Just you: Available immediately after publishing — no admin approval required. | Fix: After the immediate-availability statement add: 'The troubleshooting page notes that store discovery can be delayed by a cache refresh on about a one-hour cycle; it recommends clearing the cache or signing out and back in for Just you publications.' Cite https://learn.microsoft.com/azure/foundry/agents/how-to/troubleshoot-publish-copilot. | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot
+- [supported, minor] What's changing; Why it matters; Risk assessment; rationale: risk and impact / availability: The Foundry publishing page says approved organisation-scope agents appear under Built by your org for all tenant users to discover and use. | Found: After approval, the agent appears for everyone in your tenant under Built by your org, and anyone in the tenant can discover and use it. | Fix: After the first all-tenant statement add: 'The Foundry publishing page describes tenant-wide visibility, while the admin requests page says administrators can scope the audience to specific users or groups, or everyone, and publishing makes the agent available for installation to that selected audience.' Use the already-cited https://learn.microsoft.com/microsoft-agent-365/admin/agent-requests. | Source: https://learn.microsoft.com/azure/foundry/agents/how-to/publish-copilot
 -->

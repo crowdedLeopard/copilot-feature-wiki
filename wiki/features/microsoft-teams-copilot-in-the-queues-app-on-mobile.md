@@ -5,7 +5,7 @@ roadmapId: 578859
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Copilot will answer questions about recorded call queue calls in the Queues app on Teams for Android and iOS. Needs Teams Premium and Microsoft 365 Copilot licences; Microsoft says no admin action is required."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -80,7 +80,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/users/{id | userPrincipalName}/assignLicense"
       docs: "https://learn.microsoft.com/graph/api/user-assignlicense"
-    note: "General licence assignment. Delegated Graph requests need a Microsoft Entra role such as License Administrator or User Administrator, or microsoft.directory/users/assignLicense. Application: LicenseAssignment.ReadWrite.All."
+    note: "General licence assignment. The request body sets addLicenses and removeLicenses (required, can be empty). Delegated: a Microsoft Entra role such as License Administrator or User Administrator. Application: LicenseAssignment.ReadWrite.All."
   - governs: "Which call queues record calls, and who can access the recordings"
     scope: "other"
     ui:
@@ -118,8 +118,8 @@ controls:
     note: "No such control is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-06"
-roadmapModified: "2026-11-04T00:02:09"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-16"
     note: "First briefing for roadmap item 578859, using Message Center post MC1552391 and the Queues app, call queue recording and Copilot in Teams calls pages on Microsoft Learn."
@@ -149,19 +149,23 @@ changes:
     note: "Corrected the controls: the recording row now notes the private-preview limit on -AutoRecordingTemplateId, and the Queues app row is narrowed to the org-wide Microsoft apps setting, with Update-M365TeamsApp named for per-app availability."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
-version: 6
+  - date: "2026-12-08"
+    note: "Named the assignLicense request-body properties (addLicenses, removeLicenses) in the licence assignment row, and updated the roadmap status in the text to Rolling out to match the record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 6
+  status: "verified"
+  date: "2026-12-08"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "2fd6fb7935d286c0e7bc7bbcd0b7ed9b"
+  hash: "02064fdc9abee5bc6c286cedd0548dbd"
 ---
 
 ## What's changing
@@ -170,7 +174,7 @@ Microsoft plans to bring Copilot to the Queues app on Teams for Android and iOS.
 
 Microsoft's notice MC1552391 (published 2026-11-13) says Copilot is available for recorded call queue calls, as it is on desktop, and that the feature does not change how call recordings are created, stored or accessed. Microsoft Learn's Microsoft 365 Copilot release notes for October 27, 2026 describe the same flow in the Queues app: open a recorded call from unified call history, select the **Recap** tab and launch the Copilot Chat sidecar. Microsoft Learn has no page for the mobile feature itself at the time of writing (November 2026).
 
-The roadmap record shows status In development, a target of December CY2026, release phase General Availability, Worldwide (Standard Multi-Tenant) only, on Android and iOS. The notice gives the rollout window: Targeted Release begins late November 2026 and is expected to complete by early December 2026; General Availability begins early December 2026 and is expected to complete by mid December 2026. The notice sets no act-by date and says no admin action is required before rollout.
+The roadmap record shows status Rolling out, a target of December CY2026, release phase General Availability, Worldwide (Standard Multi-Tenant) only, on Android and iOS. The notice gives the rollout window: Targeted Release begins late November 2026 and is expected to complete by early December 2026; General Availability begins early December 2026 and is expected to complete by mid December 2026. The notice sets no act-by date and says no admin action is required before rollout.
 
 ## Why it matters
 
@@ -239,7 +243,7 @@ No price, meter or Copilot Credits charge is stated for this feature in the road
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs</strong><br><small>User</small><br><small class="controls__note">General licence assignment. Delegated Graph requests need a Microsoft Entra role such as License Administrator or User Administrator, or microsoft.directory/users/assignLicense. Application: LicenseAssignment.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold the Teams Premium, Teams Phone and Microsoft 365 Copilot licences the feature needs</strong><br><small>User</small><br><small class="controls__note">General licence assignment. The request body sets addLicenses and removeLicenses (required, can be empty). Delegated: a Microsoft Entra role such as License Administrator or User Administrator. Application: LicenseAssignment.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id | userPrincipalName}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which call queues record calls, and who can access the recordings</strong><br><small class="controls__note">Not Copilot-specific. Teams admin must also be SharePoint site admin for the template's site. Reference: -AutoRecordingTemplateId is for Voice applications private preview customers only; saving the queue in Teams admin center removes it.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queue › call queue › Templates › Automatic recording template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AutoRecordingTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot can be used in Teams calls (documented for one-to-one and group calls)</strong><br><small>User</small><br><small class="controls__note">General control: its page covers 1:1 and PSTN calls; Microsoft has not confirmed it applies to Copilot in the Queues app.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -Copilot Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Org-wide default availability of Microsoft apps, including the Queues app</strong><br><small>Tenant</small><br><small class="controls__note">Off also turns off Insights and Tasks, not Copilot alone. Per-app availability is scriptable with Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Noone; this does not set the org-wide Microsoft apps toggle.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -261,10 +265,4 @@ The Teams calling policy **Copilot** setting is documented for one-to-one and gr
 risk: Low. Copilot works on call recordings that users can already open in shared call history, and Microsoft's notice says recording creation, storage and access do not change.
 cost: Medium. Users need a Teams Premium licence for the Queues app and a Microsoft 365 Copilot licence for Copilot, so each agent or supervisor who wants the feature needs both entitlements.
 impact: Low. Only calling reps and supervisor leads in call queues, with the right licences and recorded calls, will see it; most Teams users are unaffected.
--->
-
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /v1.0/users/{id | userPrincipalName}/assignLicense assigns or removes a user's licences. | Found: POST /users/{id | userPrincipalName}/assignLicense ... addLicenses ... licenses to add. ... removeLicenses ... skuIds that identify the licenses to remove. ... POST https://graph.microsoft.com/v1.0/me/assignLicense | Fix: Keep the call unchanged. Add to controls[0].note: 'The request body sets addLicenses (with skuId and optional disabledPlans) and removeLicenses; removeLicenses is required and can be empty.' Reference: https://learn.microsoft.com/graph/api/user-assignlicense. | Source: https://learn.microsoft.com/graph/api/user-assignlicense
 -->

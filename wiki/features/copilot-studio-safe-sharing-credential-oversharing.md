@@ -5,7 +5,7 @@ roadmapId: 566873
 topic: "copilot-studio"
 products: ["Microsoft Copilot (Microsoft 365)","Microsoft Copilot Studio"]
 summary: "An environment setting in Copilot Studio detects agents that run connections under the maker's own credentials and can block them from being shared or published. Makers are affected; admins should choose a mode."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -81,7 +81,7 @@ controls:
     note: "Sharing limits only apply to agents that require authentication. Retrieve governanceConfiguration first, then update settings.extendedSettings (bot-limitSharingMode, bot-maxLimitUserSharing, bot-authoringSharingDisabled)."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-11-26"
+updated: "2026-12-08"
 roadmapModified: "2026-07-01T23:03:18"
 changes:
   - date: "2026-11-13"
@@ -106,6 +106,12 @@ changes:
     note: "Corrected after verification: the sharing-limits row now says those limits only apply to agents that require authentication, and the environment-group path ends at the blocking option."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+  - date: "2026-12-08"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-08"
+  lastSeen: "2026-12-08"
 version: 6
 verification:
   status: "verified"

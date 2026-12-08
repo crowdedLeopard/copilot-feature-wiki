@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "low"
 defaultState: "on"
-action: "prepare"
+action: "act-now"
 licensing:
   model: "included"
   notes: "The panel is part of Insider Risk Management, which Learn says needs a supported Microsoft 365 subscription; some indicators also need pay-as-you-go billing. A licence or meter specific to the panel is not yet published."
@@ -46,6 +46,12 @@ sources:
   - title: "Add-RoleGroupMember"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps"
     kind: "learn"
+  - title: "Manage pay-as-you-go and per-user licensing usage"
+    url: "https://learn.microsoft.com/purview/purview-billing-usage"
+    kind: "learn"
+  - title: "Learn about Microsoft Purview billing models"
+    url: "https://learn.microsoft.com/purview/purview-billing-models"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -58,7 +64,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Insider Risk Management > Insider risk settings > Analytics"
+      path: "Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks"
       docs: "https://learn.microsoft.com/purview/insider-risk-management-settings-analytics"
     api: null
     note: "Existing capability. Whether the new panel relies on this setting is not stated. Requires Insider Risk Management, Insider Risk Management Admins or Microsoft 365 Global admin role group membership."
@@ -75,8 +81,8 @@ controls:
     note: "Which role groups see the panel is not documented. Role groups Insider Risk Management and Insider Risk Management Admins can configure policies and settings. API: Security & Compliance PowerShell."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-09-29T23:05:21"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-19"
     note: "First briefing for roadmap item 560600: Policy Recommendation panel in Insider Risk Management, with the notice's updated January and February CY2027 timeline."
@@ -90,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 80 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected the first sentence of Why it matters, marked the Usage center as preview, extended the analytics admin path to its switch, and changed the action to act-now as the January CY2027 preview is within 60 days."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
-  version: 2
+  status: "verified"
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 74
-  unconfirmed: 1
-  contradicted: 1
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
   attempts: 0
-  hash: "dae66537f11fd742af272b15db166beb"
+  hash: "c218042fed08ddcfbb4b6ba47256f339"
 ---
 
 ## What's changing
@@ -117,7 +127,7 @@ The roadmap item is In development. It targets Preview in January CY2027 and Gen
 
 ## Why it matters
 
-This is a new view over your existing insider risk policies, not a new detection. If nobody acts, Microsoft's notice says the panel arrives enabled and existing policies stay as they are, so the realistic outcome is that administrators start seeing suggestions to add policies. The wiki's view is that the first weeks matter: a recommendation to add a policy for risky AI usage or data theft is a prompt to change what your organisation monitors, which has privacy, legal and HR implications beyond the Purview team.
+Microsoft's notice describes a new recommendation view over existing insider risk policies. If nobody acts, Microsoft's notice says the panel arrives enabled and existing policies stay as they are, so the realistic outcome is that administrators start seeing suggestions to add policies. The wiki's view is that the first weeks matter: a recommendation to add a policy for risky AI usage or data theft is a prompt to change what your organisation monitors, which has privacy, legal and HR implications beyond the Purview team.
 
 The notice's own compliance answers state that the feature introduces additional processing of customer data signals and uses analytics-driven intelligence. Agree in advance who may act on a recommendation, so that policies are not created simply because the panel suggested them.
 
@@ -142,7 +152,7 @@ The notice's own compliance answers state that the feature introduces additional
 
 Learn says IRM is offered as part of a wide selection of Microsoft 365 licensing subscriptions (Plan for Insider Risk Management), and that administrators need a supported subscription with the appropriate licences assigned to users (Get started with Insider Risk Management). The roadmap item and Microsoft's notice name no licence for the panel itself, so the wiki treats it as part of IRM and rates the cost as the administrator time to review recommendations.
 
-Learn also says some IRM indicators are only available if you enable the pay-as-you-go billing model, and that features using it show usage in the Usage center in the Microsoft Purview portal. Whether the panel or its recommendations use a meter is not yet published, and neither is any licence or price specific to the panel.
+Learn also says some IRM indicators are only available if you enable the pay-as-you-go billing model, and that features using it show usage in the Usage center (preview) in the Microsoft Purview portal. Whether the panel or its recommendations use a meter is not yet published, and neither is any licence or price specific to the panel.
 
 If a recommendation suggests a policy that uses a pay-as-you-go indicator, that policy, not the panel, is what Learn ties to billing.
 
@@ -177,7 +187,7 @@ The notice names IRM administrators and organisations using IRM policies as the 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Policy Recommendation panel is shown</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's notice MC1387681 says the panel is enabled by default. Learn documents no switch for it at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Insider risk analytics scanning, the documented source of policy recommendations today</strong><br><small>Tenant</small><br><small class="controls__note">Existing capability. Whether the new panel relies on this setting is not stated. Requires Insider Risk Management, Insider Risk Management Admins or Microsoft 365 Global admin role group membership.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Analytics <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-analytics" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Insider risk analytics scanning, the documented source of policy recommendations today</strong><br><small>Tenant</small><br><small class="controls__note">Existing capability. Whether the new panel relies on this setting is not stated. Requires Insider Risk Management, Insider Risk Management Admins or Microsoft 365 Global admin role group membership.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Insider Risk Management › Insider risk settings › Analytics › Scan your tenant's user activity to identify potential insider risks <a href="https://learn.microsoft.com/purview/insider-risk-management-settings-analytics" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can configure Insider Risk Management policies and settings, through role group membership</strong><br><small>Group</small><br><small class="controls__note">Which role groups see the panel is not documented. Role groups Insider Risk Management and Insider Risk Management Admins can configure policies and settings. API: Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and groups › Roles groups › Insider Risk Management › Edit › Choose users <a href="https://learn.microsoft.com/purview/insider-risk-management-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-RoleGroupMember -Identity &quot;Insider Risk Management&quot; -Member &lt;user-UPN&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-rolegroupmember?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -199,15 +209,4 @@ Configuring policies and settings is open to members of the Insider Risk Managem
 risk: Medium. Microsoft's notice says the panel is enabled by default and adds processing of existing signals, and Learn documents no switch for it. It changes no policy and no user workflow.
 cost: Low. No charge specific to the panel is published; the known cost is administrator time to review recommendations, on top of the subscription Insider Risk Management already needs.
 impact: Low. Insider Risk Management administrators see the panel; Microsoft's notice says there is no impact to user workflows and existing policies stay unchanged.
--->
-
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: The change is not a new detection. | Found: Searched: "Policy Recommendation panel" "Insider Risk" detection PowerShell Graph; read roadmap, MC1387681, Learn insider-risk-management-configure, -policies and -settings-analytics. Recommendations and additional processing are described; absence of new detection is not established. | Fix: Replace the first sentence with: "Microsoft's notice describes a new recommendation view over existing insider risk policies."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: second paragraph / behaviour: The Usage center in the Microsoft Purview portal shows pay-as-you-go usage. | Found: The Microsoft Purview Usage center feature is in preview. ... You can view your pay-as-you-go billing usage and your per-user licensing usage for Microsoft Purview capabilities. | Fix: Change "Usage center" to "Usage center (preview)" in this paragraph and cite https://learn.microsoft.com/purview/purview-billing-usage. | Source: https://learn.microsoft.com/purview/purview-billing-usage
-- [supported, minor] Cost and licensing: final paragraph / cost: When a recommended policy uses a pay-as-you-go indicator, Microsoft ties billing to that policy's indicator processing rather than documenting a panel charge. | Found: Insider Risk Management processes user activities corresponding to the non-Microsoft 365 indicators selected in data theft and data leak policies to generate insights, alerts, and cases. | Fix: Add https://learn.microsoft.com/purview/purview-billing-models to sources for the existing conditional statement about billing for a recommended policy's pay-as-you-go indicators. | Source: https://learn.microsoft.com/purview/purview-billing-models
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The analytics control is reached in Microsoft Purview portal through Settings > Insider Risk Management > Insider risk settings > Analytics. | Found: Select Settings in the upper-right corner of the page. ... Select Insider Risk Management ... Under Insider risk settings, select Analytics, and then turn off the setting. | Fix: Set controls[1].ui.path and the rendered path to "Settings > Insider Risk Management > Insider risk settings > Analytics > Scan your tenant's user activity to identify potential insider risks". The final switch label is documented at https://learn.microsoft.com/purview/insider-risk-management-configure#step-3-optional-enable-and-view-insider-risk-analytics-insights. | Source: https://learn.microsoft.com/purview/insider-risk-management-settings-analytics
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the action scale for the verified facts on 7 December 2026. | Found: action: "prepare"; risk: "medium"; previewDate: "January CY2027"; "enabled by default and available automatically as part of the rollout"; "Agree in advance who may act on a recommendation" | Fix: Set action to "act-now". Under the standard, the month-only preview target is counted from 1 January 2027, 25 days after this run; the panel arrives automatically, risk is medium, and the briefing identifies an approval decision before arrival.
 -->

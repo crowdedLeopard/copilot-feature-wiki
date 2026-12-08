@@ -64,26 +64,30 @@ controls:
     note: "The Assignments settings Learn lists (guardian digest, MakeCode, Turnitin) and Set-CsTeamsEducationAssignmentsAppPolicy have nothing for group content."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-08"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-12-07"
     note: "New briefing: launched Assignments feature for per-group content; no admin switch documented, with the Assignments app block as the only lever."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected an open question: the August 2026 education blog says moving a student between groups preserves existing student work, so the question now asks only about access to the first group's content."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-12-07"
-  version: 1
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
+  claims: 56
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f9afe2c8e2b374b5d0bb4df2eddfd1e7"
+  contradicted: 2
+  attempts: 2
+  hash: "78d350a1bb5e6d7ab909f63eb616e8bd"
 ---
 
 ## What's changing
@@ -166,7 +170,7 @@ The documented lever closest to this feature is the Assignments app itself. Bloc
 
 - Are files mapped to one group restricted in the class team's *Class Files* library, or can any class member open them there? Watch the *Assignments in Teams for Education* Learn page.
 - Can students see other groups' names or the group they are in?
-- When an educator moves a student to another group after publishing, does the student lose access to the first group's content and keep any work already started?
+- When an educator moves a student to another group after publishing, does the student lose access to the first group's differentiated content?
 - Where is the group-to-content mapping stored, and is it covered by the existing Assignments export and delete scripts for data subject requests?
 - Will Microsoft add a tenant setting for this feature in Education > Assignment settings? Watch Message center.
 
@@ -176,8 +180,10 @@ cost: Low. Assignments is part of the Teams classroom experience that Microsoft 
 impact: Medium. Educators who choose to differentiate notice it, and so do their students, who each see only the content mapped to their group.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: moving a student between groups / absence: Whether a student moved between groups keeps work already started remains an open documentation question. | Found: After publishing an assignment, educators can move students between groups without recreating the assignment. ... A single "move member" action handles it cleanly while preserving existing student work. | Fix: Replace the third Open questions bullet with: 'When an educator moves a student to another group after publishing, does the student lose access to the first group's differentiated content?' Remove 'and keep any work already started': the cited August 2026 Microsoft education blog explicitly says the move preserves existing student work. | Source: https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu---back-to-school-august-2026/4516292
+- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls table / command: Update-M365TeamsApp -Id <app ID> -IsBlocked $true is the automation equivalent of blocking the app tenant-wide. | Found: PS C:\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b). | Fix: Replace controls[0].api.call with 'Update-M365TeamsApp -Id <app ID> -AppAssignmentType Noone'. Replace its note with 'The UI blocks Assignments as a whole, not group-differentiated content alone. The PowerShell call sets app availability to No one, which makes the app unavailable to any user.' Keep the existing API reference and cite https://learn.microsoft.com/microsoftteams/app-centric-management, whose No one option is 'Not available to any user' and has the same effect as a blocked app. Do not infer the blocking value of -IsBlocked from its name: the cited reference explicitly describes $true as unblocking. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks the teacher to check the group-to-content mapping, but the controls table has no corresponding row. | Found: At rollout: 'the teacher should check the group-to-content mapping before escalating.' The controls table contains only the Assignments app availability control and the undocumented tenant switch. | Fix: The At rollout instruction to check the educator's group-to-content mapping has no controls-table row. Remove 'and the teacher should check the group-to-content mapping before escalating' from that checklist bullet; do not add an unverified control row.
 -->

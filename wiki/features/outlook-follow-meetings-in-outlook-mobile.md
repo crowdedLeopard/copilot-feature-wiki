@@ -25,6 +25,9 @@ sources:
   - title: "Outlook: Follow meetings in Outlook mobile"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557347"
     kind: "roadmap"
+  - title: "Release notes for Outlook Mobile"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-07,-2026"
+    kind: "learn"
   - title: "Outlook for iOS and Android in Exchange Online: FAQ"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq"
     kind: "learn"
@@ -45,35 +48,39 @@ controls:
     ui: null
     api: null
     note: "Microsoft documents no admin setting, app configuration key or cmdlet parameter for the Follow response at the time of writing (December 2026)."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-08"
 roadmapModified: "2026-09-30T23:31:03"
 changes:
   - date: "2026-12-07"
     note: "New briefing: Follow meeting response in Outlook for iOS and Android, launched; no admin setting documented."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 30 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected What's changing: Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 (7 August 2026); cited the release notes."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 1
+  status: "verified"
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 29
+  claims: 36
+  confirmed: 36
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "28120fe6b7694ba1f2b50e15d2142672"
+  contradicted: 0
+  attempts: 0
+  hash: "58252d3d86778cc4c4b32bf2b0945061"
 ---
 
 ## What's changing
 
 Outlook for iOS and Android gains a new meeting response, **Follow**, for invitees who cannot attend. The roadmap item states that an invitee who is unable to attend can select Follow as their response to stay informed of the meeting, and that following a meeting reminds the organiser to record it and to alert the follower to any follow-up items.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not documented how a Follow response appears to the organiser, whether it counts as a decline or a tentative acceptance in the organiser's tracking, or what the follower receives after the meeting. Each invitee chooses whether to use it when responding to an invitation.
+Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 on 7 August 2026; the reminder behaviour described here comes from the roadmap. Microsoft has not documented how a Follow response appears to the organiser, whether it counts as a decline or a tentative acceptance in the organiser's tracking, or what the follower receives after the meeting. Each invitee chooses whether to use it when responding to an invitation.
 
 The roadmap item lists the feature as Launched, in General Availability, with a target of June CY2026, for Android and iOS in the Worldwide (Standard Multi-Tenant) cloud. No Message center post was supplied for this item.
 
@@ -155,10 +162,4 @@ Microsoft documents no tenant, policy or app configuration setting for the Follo
 risk: Low. Follow is a meeting response each invitee chooses; the roadmap item describes no new data access, only a reminder to the organiser to record and share follow-up items.
 cost: Low. No separate licence or charge is published for Follow; it sits inside Outlook for iOS and Android, which needs a qualifying Microsoft 365 or Office 365 subscription for commercial use. The only other cost is user communication.
 impact: Medium. Outlook mobile users see a new response option, and meeting organisers start receiving Follow responses and the prompt to record.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet. | Found: ## August 07, 2026 *Build 5.2630.0* ### Feature updates ### iOS - If you're unable to attend a meeting, you can select Follow as your response to help you stay informed of the meeting events. | Fix: Replace the first sentence of the second paragraph with: "Microsoft Learn's Outlook mobile release notes list Follow for iOS in build 5.2630.0 on 7 August 2026; the reminder behaviour described here comes from the roadmap." Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-07,-2026 in sources. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile#august-07,-2026
 -->

@@ -61,10 +61,12 @@ changes:
     note: "Corrected after the independent check: default state set to Not stated, the fuller July 15, 2026 design description added, and claims about data, spend, roles and affected surfaces narrowed to what Microsoft says."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 33 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 33 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

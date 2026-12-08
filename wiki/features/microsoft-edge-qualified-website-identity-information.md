@@ -50,15 +50,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 30 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 31 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 30 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-08"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 29
+  claims: 30
+  confirmed: 28
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -147,9 +149,9 @@ cost: Low. The only cost the sources show is admin and service desk time; licens
 impact: Low. Users notice it only when they open Page Info on a website that completes qualified certificate verification.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters, first sentence / behaviour: Most users rarely open Page Info. | Found: Searched: Microsoft Edge Page Info usage frequency users rarely open. Read returned privacy and browser usage report excerpts and per-site configuration excerpt; no Page Info usage frequency stated. The latter says users rarely use Settings, not Page Info. | Fix: Replace 'This is a display change in a part of the browser most users rarely open.' with 'The roadmap describes additional identity information in Page Info.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action. | Found: Searched: Microsoft Edge qualified website identity QWAC takes no action browsing behavior data collection. Read roadmap, TLS verification page and privacy excerpts; searched Beta notes and Policies. None states that the feature takes no action. | Fix: Replace 'No change: the feature displays information and takes no action.' with 'No action on the user's behalf is described in the roadmap item; it describes additional identity information in Page Info.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action. | Found: Searched: Microsoft Edge QWAC qualified certificate verification browsing behavior actions data collection. Read roadmap, TLS verification, Beta notes, Policies and returned privacy excerpts; none states that this feature takes no action. | Fix: Replace 'No change: the feature displays information and takes no action.' with 'The roadmap item describes additional identity information in Page Info; it describes no action taken on behalf of the user.'
+- [unsupported, major] Why it matters: first sentence / behaviour: Most users rarely open Page Info. | Found: Searched: Microsoft Edge Page Info users rarely open usage frequency. Read per-site configuration, privacy and browser usage report excerpts; none establishes Page Info usage frequency. The per-site page says users rarely use Settings directly, not Page Info. | Fix: Replace 'This is a display change in a part of the browser most users rarely open.' with 'The roadmap describes additional identity information in Page Info.'
 -->

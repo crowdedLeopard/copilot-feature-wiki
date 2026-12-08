@@ -1756,3 +1756,18 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-07 lint: 1660 briefings ok, 0 errors (0 quarantined), 30 warnings, 2234 notes; 1746 checked, 0 awaiting correction, 20 held
 - 2026-12-07 index: 1655 briefings, 5 archived, 86 concepts indexed
 - 2026-12-07 digest: 2026-w50 written (640 updated briefings)
+- 2026-12-08 message-center: 815 posts read (federated credential (GitHub Actions OIDC)), 563 in scope and published, 4 new, 6 changed, 228 outside the topics, 24 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 724 in the ledger, 22 with an act-by date ahead (2s)
+- 2026-12-08 ingest: 2448 roadmap items fetched, 1904 in scope, 6 new, 36 changed, 303 queued for compile (copilot-studio 5, power-platform 4, governance 6, m365-copilot 7, modern-work 281; 0 review due; 4 refresh after a Message Center post), 257 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 6 archived, 19 briefed item(s) missing from the feed (1s)
+- 2026-12-08 archive: copilot-studio-block-maker-provided-credentials (cancelled by Microsoft)
+- 2026-12-08 archive: copilot-studio-safe-sharing-credential-oversharing (cancelled by Microsoft)
+- 2026-12-08 archive: microsoft-edge-adding-contextual-nudges-to-the-m365-copilot-chat-icon (cancelled by Microsoft)
+- 2026-12-08 archive: microsoft-viva-sharepoint-agent-analytics-on-viva-insights (cancelled by Microsoft)
+- 2026-12-08 archive: sharepoint-sharepoint-agent-usage-statistics-across-all-sharepoint-sites (cancelled by Microsoft)
+- 2026-12-08 archive: sharepoint-sharepoint-agents-in-teams-mobile (cancelled by Microsoft)
+- 2026-12-08 source watch: 800 of 4148 Microsoft pages cited by 1735 live pages re-read in 147s, 26 read for the first time, 9 changed (33 briefings queued for a re-check), 3348 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-08 compile: 22 briefings written, 1 concept page written and 1 declined, 0 rejected by schema, 0 not reached, 24 attempted (copilot, claude-opus-5.5, 2,091 AI credits)
+- 2026-12-08 verify: 47 checked (22 verified, 16 verified with gaps, 7 held, 2 not reached, 3 live page(s) held on re-check (source-changed 3; blockers: applicability 2, behaviour 1, absence 1, date 1)) on copilot gpt-6.1-sol; stopped early: the run budget of 2000 AI credits was spent (VERIFY_MAX_RUN_CREDITS); 19 page(s) held in total
+- 2026-12-08 spend: 4,099 AI credits this run (2,091 writing, 2,008 checking); 4,099 of 15,000 today over 1 run; next run starts when this one finishes
+- 2026-12-08 lint: 1660 briefings ok, 0 errors (0 quarantined), 41 warnings, 2310 notes; 1747 checked, 0 awaiting correction, 19 held
+- 2026-12-08 index: 1649 briefings, 11 archived, 87 concepts indexed
+- 2026-12-08 digest: 2026-w50 written (580 updated briefings)

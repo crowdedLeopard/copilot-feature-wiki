@@ -4,12 +4,12 @@ slug: "m365-copilot-add-m365-copilot-to-teams-workflows"
 roadmapId: 582104
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let Teams workflows use Microsoft 365 Copilot to summarise, generate and transform content, with optional human review steps. Target January CY2027. Default and licensing for this item are not yet published; review Workflows app access now."
+summary: "Microsoft plans to let Teams workflows use Microsoft 365 Copilot to summarise, generate and transform content, with optional human review steps. Target February CY2027. Default and licensing for this item are not yet published; review Workflows app access now."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
-platforms: ["Android","Desktop","iOS","Mac"]
-targetDate: "January CY2027"
+platforms: ["Android","Desktop","iOS","Mac","Web"]
+targetDate: "February CY2027"
 previewDate: null
 risk: "medium"
 cost: "medium"
@@ -34,14 +34,17 @@ sources:
   - title: "Create flows in Microsoft Teams"
     url: "https://learn.microsoft.com/power-automate/teams/teams-app-create"
     kind: "learn"
-  - title: "Overview of agent and app management and governance in Teams admin center"
-    url: "https://learn.microsoft.com/microsoftteams/manage-apps"
+  - title: "Microsoft Copilot"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
     kind: "learn"
-  - title: "Use app centric management to manage access to apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+  - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
+    kind: "learn"
+  - title: "Which users and groups the Workflows app is available to (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -97,8 +100,8 @@ controls:
     note: "For AI workflow templates. Learn states the environment has a fixed data policy and tenant or environment-level policies don't apply to it."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
-roadmapModified: "2026-12-04T23:10:39"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-12-05"
     note: "New briefing: Microsoft 365 Copilot steps planned for Teams workflows, with the Workflows app, licence and environment controls Learn documents today."
@@ -108,19 +111,23 @@ changes:
     note: "Corrected: allowing or blocking the Workflows app now notes the Microsoft 365 admin center Integrated apps step for organisations not migrated to unified app management; refined the availability path and timing and the Environment Maker wording; removed an untabled checklist step."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected the connections wording to 'do not have direct access', reworded the human-review checklist step and added the Microsoft 365 Copilot service description as a source; target date (February CY2027) and platforms (now including Web) follow the updated roadmap record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
-  version: 2
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
+  claims: 66
   confirmed: 66
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "39e95c70b40d7fc0fcb9bc21081d3aa8"
+  hash: "355c9e4142b440c8dc55034f255d81a5"
 ---
 
 ## What's changing
@@ -129,13 +136,13 @@ Microsoft plans to add Microsoft 365 Copilot to workflows in Microsoft Teams. Th
 
 It builds on two things Learn already documents. The Workflows app in Teams creates flows from a template or from scratch, and flows created in it are always created in the organisation's default Power Platform environment. Separately, the Microsoft 365 Copilot release notes for November 4, 2026 describe **AI Workflows in Workflows app** (roadmap item 500379) as Copilot-powered scheduled prompts, controlled through Teams app management settings and "off by default unless the Workflows app is enabled". Learn's page on the Microsoft 365 environment for recurring Copilot prompts lists AI workflow templates from the Workflows app among the features that run there. Microsoft has not said whether the custom workflows in this item run in that environment or in the default environment.
 
-The roadmap record lists the item as **In development**, targeted for general availability in January CY2027, in Worldwide (Standard Multi-Tenant) only, on Android, Desktop, iOS and Mac. Microsoft has not stated what happens on arrival for this item.
+The roadmap record lists the item as **In development**, targeted for general availability in February CY2027, in Worldwide (Standard Multi-Tenant) only, on Android, Desktop, iOS, Mac and Web. Microsoft has not stated what happens on arrival for this item.
 
 ## Why it matters
 
 This puts Copilot's output into automated processes in Teams, and the roadmap presents human review as a step added when needed rather than a fixed gate. The governance question is less whether Copilot is allowed than which environment and which data policy cover each workflow. For the existing AI workflow templates, Learn says the Microsoft 365 environment has a fixed data policy that tenant-level and environment-level policies do not touch, so a tenant's own Power Platform data policies would not shape those runs.
 
-Microsoft has not stated whether this item is on by default. Until it does, treat access to the Workflows app in the Teams admin center and Microsoft 365 Copilot licence assignment as the levers Learn documents today, and check them before January CY2027.
+Microsoft has not stated whether this item is on by default. Until it does, treat access to the Workflows app in the Teams admin center and Microsoft 365 Copilot licence assignment as the levers Learn documents today, and check them before February CY2027.
 
 ## Risk assessment
 
@@ -145,7 +152,7 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 
 **Security & identity**
 - Learn states that if Conditional Access policies target Teams and Power Automate individually with differing requirements, users see an authentication error when they view or run flows from Teams.
-- In the Microsoft 365 environment, users get the **Microsoft 365 Copilot Actions Access** role and are not given **Environment Maker** permissions by default, and cannot create, execute or share connections. Whose identity Copilot steps use in custom workflows is not yet documented.
+- In the Microsoft 365 environment, users get the **Microsoft 365 Copilot Actions Access** role and are not given **Environment Maker** permissions by default, and do not have direct access to create, execute or share connections. Whose identity Copilot steps use in custom workflows is not yet documented.
 
 **Autonomy & actions**
 - The roadmap item describes human review steps to include "when needed". Microsoft has not said whether any Copilot step requires review, or which actions a Copilot step may trigger without one.
@@ -166,9 +173,9 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 - **Users:** the roadmap does not say which users; for the existing AI workflow templates Learn requires a Microsoft 365 Copilot licence.
 - **Roles:** the Teams Administrator role manages apps in the Teams admin center.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the record lists.
-- **Platforms:** Android, Desktop, iOS and Mac.
+- **Platforms:** Android, Desktop, iOS, Mac and Web.
 - **Prerequisite:** Learn states the Workflows app must be enabled in the Teams admin center for flows to be created in Teams.
-- **Rollout:** general availability targeted for January CY2027; status In development.
+- **Rollout:** general availability targeted for February CY2027; status In development.
 
 ## Governance guidance
 
@@ -179,7 +186,7 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 
 ### At rollout
 - Watch Message center for a post on roadmap item 582104 that states the default and the licence.
-- Ask owners of workflows that post to shared channels or send mail to add a human review step before the Copilot output leaves the workflow.
+- Identify workflows whose Copilot output would be posted to shared channels or sent by mail, and review the need for human oversight with their owners.
 
 ### After rollout
 - Narrow the Workflows app's availability to specific users or groups if Copilot workflows reach channels you did not intend.
@@ -215,10 +222,8 @@ cost: Medium. Learn requires a Microsoft 365 Copilot licence for users of the Wo
 impact: Medium. Users of the Teams Workflows app who hold Microsoft 365 Copilot licences notice it, along with the people and channels their workflows post to.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: Users cannot create, execute or share connections in the Microsoft 365 environment. | Found: Users don't have direct access to: Create, execute, or share Connections. Runtime operations are strictly limited to Microsoft-owned, first-party apps. | Fix: Replace 'and cannot create, execute or share connections' with 'and do not have direct access to create, execute or share connections', preserving the qualification in https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts. | Source: https://learn.microsoft.com/power-platform/admin/recurring-copilot-prompts
-- [supported, minor] front matter: cost; rationale: cost / cost: The medium cost rating is based on the known Microsoft 365 Copilot add-on licensing for the existing-template user subset, not a published meter for this new item. | Found: Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites. | Fix: Add https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot to sources to support the add-on cost premise. Keep the explicit distinction between existing-template licensing and unpublished requirements for this item. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
-- [contradicted, minor] Governance guidance: At rollout / consistency: Every control the governance checklist asks readers to set appears in the controls table. | Found: Ask owners of workflows that post to shared channels or send mail to add a human review step before the Copilot output leaves the workflow. The controls table has app access, app availability, licence assignment, separate-setting and data-policy rows, but no human-review row. | Fix: The At rollout instruction to add a human review step has no controls-table row. Replace it with 'Identify workflows whose Copilot output would be posted to shared channels or sent by mail, and review the need for human oversight with their owners.' Do not add a control row.
+- [supported, minor] Open questions: first question / applicability: Tenant data policies can apply to the default Power Platform environment. | Found: A tenant-wide restrictive data policy that applies to all environments in the tenant except some specific environments that they exclude from the policy scope. ... This policy also applies to the default environment. | Fix: Add https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy (Implement a data policy strategy) to sources for the first Open questions item's statement about tenant data policies applying to the default environment. | Source: https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy
 -->

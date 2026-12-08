@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "March CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -77,8 +77,8 @@ controls:
     note: "Microsoft Learn documents no such policy at the time of writing (November 2026)."
 confidence: "low"
 created: "2026-11-18"
-updated: "2026-11-18"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-18"
     note: "New briefing: planned Unsubscribe button on Edge website notifications, with the existing notification policies as the documented controls."
@@ -86,19 +86,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the cost rationale, attributed the policy fallback rule to the two site-list policy pages, and updated the target date to March CY2027 to match the roadmap record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 1
+  status: "verified"
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
+  claims: 49
   confirmed: 49
-  unconfirmed: 1
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "250e1028bc912986f73f5572fae2c634"
+  hash: "65895d7f9eacfbfe495f78ba2df35aa1"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ Microsoft Edge plans to add an Unsubscribe button to eligible website push notif
 
 Microsoft Learn does not describe this feature yet (November 2026), so what this page says about its behaviour is the roadmap's description. Microsoft has not said which notifications are eligible, where the button appears, or what the button changes in the browser's stored site permission.
 
-The roadmap item states that administrators can continue to manage website notification permissions through existing enterprise policies. The item is listed as In development, with a target date of January CY2027, release phase General Availability, platform Web and the Worldwide (Standard Multi-Tenant) cloud. The dates are Microsoft's targets, not commitments.
+The roadmap item states that administrators can continue to manage website notification permissions through existing enterprise policies. The item is listed as In development, with a target date of March CY2027, release phase General Availability, platform Web and the Worldwide (Standard Multi-Tenant) cloud. The dates are Microsoft's targets, not commitments.
 
 ## Why it matters
 
@@ -180,7 +184,7 @@ The roadmap item gives no release channel, Edge version, prerequisite or user gr
 
 The roadmap item says administrators can continue to manage website notification permissions through existing enterprise policies. Microsoft has not confirmed that these policies govern the Unsubscribe button itself, and Microsoft Learn documents no policy named for the button at the time of writing (November 2026).
 
-The three policies are documented as mandatory-only (they cannot be set as recommended). Each page says that when NotificationsAllowedForUrls or NotificationsBlockedForUrls is not set, the global default applies, taken from DefaultNotificationsSetting if it is set or from the user's personal configuration. The rows below are general controls for website notifications, not controls for the new button.
+The three policies are documented as mandatory-only (they cannot be set as recommended). The NotificationsAllowedForUrls and NotificationsBlockedForUrls reference pages say that when NotificationsAllowedForUrls or NotificationsBlockedForUrls is not set, the global default applies, taken from DefaultNotificationsSetting if it is set or from the user's personal configuration. The rows below are general controls for website notifications, not controls for the new button.
 
 ## Open questions
 
@@ -191,14 +195,6 @@ The three policies are documented as mandatory-only (they cannot be set as recom
 
 <!-- rationale
 risk: Low. The change is a user-facing button on notifications Edge already shows, and the roadmap item says existing enterprise policies still manage website notification permissions.
-cost: Low. The only cost the roadmap record shows is admin and helpdesk time to brief users; Microsoft has not published a licence or meter for this feature.
+cost: Low. Expect admin and helpdesk time to brief users; Microsoft has not published a licence or meter for this feature.
 impact: Low. Users who receive website push notifications in Edge would see a new button; Microsoft has not said which notifications are eligible, so how many people notice is not yet known.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] rationale: cost / cost: The roadmap record shows admin and helpdesk time to brief users as the only cost. | Found: Searched: the complete supplied roadmap record for cost, admin time, helpdesk and briefing requirements; Microsoft Edge notifications unsubscribe button licensing license price meter. The record describes the button and enterprise policies, not support effort or costs. | Fix: Replace the cost rationale with 'Low. Expect admin and helpdesk time to brief users; Microsoft has not published a licence or meter for this feature.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: sentence beginning 'Each page says' / behaviour: When NotificationsBlockedForUrls is unset, the global default comes from DefaultNotificationsSetting if set, otherwise personal configuration; the briefing attributes this to each policy page. | Found: If you don't set this policy, the global default value is used for all sites. This default value is from the DefaultNotificationsSetting policy if it's set, or from the user's personal configuration. | Fix: Replace 'Each page says that when' with 'The NotificationsAllowedForUrls and NotificationsBlockedForUrls reference pages say that when'. The DefaultNotificationsSetting reference does not contain this fallback statement. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls
 -->

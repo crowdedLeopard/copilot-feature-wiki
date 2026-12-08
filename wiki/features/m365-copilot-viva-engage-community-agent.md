@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "November CY2026"
+targetDate: "March CY2027"
 previewDate: "September CY2025"
 risk: "medium"
 cost: "medium"
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Use the Microsoft Graph API to work with Viva Engage"
     url: "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Permission levels in SharePoint"
+    url: "https://learn.microsoft.com/sharepoint/understanding-permission-levels"
     kind: "learn"
 videos: []
 related: ["knowledge-grounding","sensitivity-labels","auditing","microsoft-viva-engage-community-feed-improvements"]
@@ -83,8 +86,8 @@ controls:
     note: "General licence assignment, not specific to Community Agent. The request body sets addLicenses and removeLicenses. Needs at least License Administrator or User Administrator."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
-roadmapModified: "2026-10-09T22:04:35"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:17:32"
 changes:
   - date: "2026-11-20"
     note: "First briefing for roadmap item 499898, based on the public preview documentation for Community Agent."
@@ -92,11 +95,15 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Target date updated to March CY2027 to match the roadmap record; removed the sensitivity-label check from the Before rollout inventory step; added the SharePoint permission levels page as a source."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 1
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 101
@@ -104,7 +111,7 @@ verification:
   unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "0a1cde271da13941bd8855f10b56ac6b"
+  hash: "27c238939019ae06aa718b1f7f70e4d4"
 ---
 
 ## What's changing
@@ -113,7 +120,7 @@ Community Agent is an AI agent for Viva Engage communities. It drafts answers to
 
 The Microsoft Learn page describes the behaviour as it stands in public preview. Admins choose whether the agent posts automatically or requires admin or expert review; the page states that by default the agent posts answers automatically. The agent skips questions that already have a Best or Verified answer and questions older than 14 days, and does not respond if it finds no relevant information. If **Require review before posting** is on, or the agent has low confidence in its answer, a community admin or expert must approve the answer before it is posted. Reviewers can approve, edit or dismiss a draft.
 
-The roadmap item is In development with a target of November CY2026, release phase General Availability, Worldwide (Standard Multi-Tenant) and Web, and lists a preview date of September CY2025. The Learn page is marked public preview and says a network admin must first turn on the **Community Agent preview** toggle in the Engage admin center. It adds that at general availability a new network-wide Community Agent setting will replace the toggle, with at least 30 days' notice and the new setting available from the start of that notice period. The preview page is not necessarily the final design.
+The roadmap item is In development with a target of March CY2027, release phase General Availability, Worldwide (Standard Multi-Tenant) and Web, and lists a preview date of September CY2025. The Learn page is marked public preview and says a network admin must first turn on the **Community Agent preview** toggle in the Engage admin center. It adds that at general availability a new network-wide Community Agent setting will replace the toggle, with at least 30 days' notice and the new setting available from the start of that notice period. The preview page is not necessarily the final design.
 
 ## Why it matters
 
@@ -163,7 +170,7 @@ The preview supports SharePoint team and communication sites only. The community
 ### Before rollout
 
 - Decide which communities should have an agent and which community admins and experts will review drafts, and confirm those people hold a Microsoft 365 Copilot licence.
-- Inventory the SharePoint sites and public websites community admins are likely to connect, and check their sensitivity labels against the label on the community or its Microsoft 365 group.
+- Inventory the SharePoint sites and public websites community admins are likely to connect.
 - Review the SharePoint sites for reliance on Restricted Content Discovery, Information Barriers, Data Loss Prevention, Conditional Access or Information Rights Management, which Learn lists as unsupported for the agent.
 - Agree who in the network team will watch for the notice that the network-wide setting is replacing the preview toggle.
 
@@ -212,9 +219,9 @@ cost: Medium. The preview page requires a Microsoft 365 Copilot licence for comm
 impact: Medium. Community admins and experts set it up and review drafts, and community members see agent answers posted as replies to their questions.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / role: Site owners can remove the access granted to the community. | Found: Full Control | Contains all available SharePoint permissions. By default, the Owners group has this permission level. You can't customize or delete it. | Fix: Add https://learn.microsoft.com/sharepoint/understanding-permission-levels to sources for the site-owner permissions claim. | Source: https://learn.microsoft.com/sharepoint/understanding-permission-levels
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to check sensitivity labels, but that control has no corresponding controls-table row. | Found: check their sensitivity labels against the label on the community or its Microsoft 365 group. | Controls rows cover the preview toggle, answer review, agent knowledge sources and user licence assignment. | Fix: Remove 'and check their sensitivity labels against the label on the community or its Microsoft 365 group' from the Before rollout inventory bullet. Do not add a control row in this correction.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Knowledge settings are under Viva Engage > community > More items (...) > Settings > Agent settings > Knowledge. | Found: To change the agent's settings, open the **More items (...)** menu in the community header, select **Settings** > **Agent settings**. Manage the sources and settings below in the **Knowledge** section of **Agent settings**. | Fix: The path reaches the right section but stops before a control. Extend it to 'community > More items (...) > Settings > Agent settings > Knowledge > Add SharePoint site', retaining the existing note about the other knowledge controls, as documented at https://learn.microsoft.com/viva/engage/community-agent. | Source: https://learn.microsoft.com/viva/engage/community-agent
+- [contradicted, minor] Governance guidance: After rollout / consistency: The monitoring checklist names controls that are absent from the controls table. | Found: Checklist: 'Search the Microsoft Purview audit log'; 'Use the network analytics view'; 'run the Network Data Export'. Table: preview toggle, review mode, knowledge sources and licence assignment only. | Fix: The three After rollout steps reference monitoring controls without table rows. Remove those three checklist bullets, retaining the existing monitoring explanation in Governance controls; this corrects the checklist/table mismatch without adding unverified rows.
 -->

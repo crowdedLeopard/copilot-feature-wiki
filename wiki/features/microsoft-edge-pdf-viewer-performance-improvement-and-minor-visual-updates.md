@@ -96,15 +96,17 @@ changes:
     note: "New briefing: planned performance and visual update to the Edge PDF viewer, with the existing PDF viewer policies and no policy yet documented for the update."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-08"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

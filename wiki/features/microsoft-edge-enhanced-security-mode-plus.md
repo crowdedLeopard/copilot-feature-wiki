@@ -1,15 +1,15 @@
 ---
-title: "Microsoft Edge: Enhanced Security Mode Plus adds admin-set restrictions on top of Enhanced Security Mode"
+title: "Microsoft Edge: Lockdown Mode adds admin-set restrictions on top of Enhanced Security Mode"
 slug: "microsoft-edge-enhanced-security-mode-plus"
 roadmapId: 566871
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Microsoft plans optional, admin-configurable Edge restrictions (network protocols, hardware-access web APIs, WebGL, external protocol launches) for Enhanced Security Mode. Targeted December CY2026; no admin action documented yet."
+summary: "Microsoft plans Lockdown Mode, optional admin-configured Edge restrictions on network protocols, hardware-access web APIs, WebGL and external protocol launches. Targeted February CY2027; no policy is documented yet."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "February CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -18,9 +18,9 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "unknown"
-  notes: "Not yet published for Enhanced Security Mode Plus. Microsoft Learn's Enhanced Security Mode page names no licence at the time of writing (November 2026)."
+  notes: "Not yet published for Lockdown Mode. Microsoft Learn's Enhanced Security Mode page names no licence at the time of writing (December 2026), and the roadmap record lists none."
 audiences: ["m365-admin","security"]
-tags: ["microsoft-edge","enhanced-security-mode","policy","admin-controls"]
+tags: ["microsoft-edge","enhanced-security-mode","group-policy","policy","admin-controls"]
 sources:
   - title: "Microsoft 365 Roadmap 566871"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=566871"
@@ -38,39 +38,39 @@ sources:
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies"
     kind: "learn"
 videos: []
-related: []
+related: ["group-policy"]
 controls:
-  - governs: "Enhanced Security Mode Plus preset or custom modes"
+  - governs: "Lockdown Mode preset or custom modes"
     scope: "other"
     ui: null
     api: null
-    note: "The roadmap describes admin-configurable preset and custom modes; Microsoft Learn documents no setting or policy for them at the time of writing (November 2026). The scope of the Plus control is not yet documented."
+    note: "The roadmap describes admin-configurable preset and custom modes; the Edge policy reference lists no Lockdown Mode policy at the time of writing (December 2026)."
   - governs: "Whether Enhanced Security Mode is on, and in which mode"
     scope: "other"
     ui:
-      surface: "Group Policy (ADMX)"
+      surface: "Group Policy (Administrative Templates)"
       path: "Administrative Templates > Microsoft Edge > Enhance the security state in Microsoft Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/enhancesecuritymode"
     api:
       kind: "other"
       call: "Registry: SOFTWARE\\Policies\\Microsoft\\Edge, value EnhanceSecurityMode (REG_DWORD)"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/enhancesecuritymode"
-    note: "Existing ESM policy: 0 = StandardMode (off), 1 = BalancedMode, 2 = StrictMode. Roadmap says Plus applies when ESM is enabled. This existing policy is per profile."
-  - governs: "WebGL access for web pages (existing alternative to a Plus WebGL restriction)"
+    note: "Existing ESM policy: 0 = StandardMode (enhanced mode off), 1 = BalancedMode, 2 = StrictMode. The roadmap says Lockdown Mode builds on ESM. Per profile."
+  - governs: "WebGL access for web pages (existing alternative to a Lockdown Mode WebGL restriction)"
     scope: "other"
     ui:
-      surface: "Group Policy (ADMX)"
+      surface: "Group Policy (Administrative Templates)"
       path: "Administrative Templates > Microsoft Edge > Disable support for 3D graphics APIs"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/disable3dapis"
     api:
       kind: "other"
       call: "Registry: SOFTWARE\\Policies\\Microsoft\\Edge, value Disable3DAPIs (REG_DWORD)"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/disable3dapis"
-    note: "Existing policy, not a Plus setting. Covers WebGL and the Pepper 3D API only. This existing policy is per profile and does not apply to a profile signed in with a Microsoft account."
+    note: "Existing policy, not a Lockdown Mode setting. Covers WebGL and the Pepper 3D API only. Per profile; does not apply to a profile signed in with a Microsoft account."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-08-07T21:45:15"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-21"
     note: "New briefing: Plus is known only from the roadmap; the existing ESM and WebGL policies are listed as today's controls."
@@ -84,34 +84,38 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Roadmap item is now titled Lockdown Mode and its target moved to February CY2027; the page now uses that name and says the roadmap does not state whether ESM must be on."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-12-03"
-  version: 2
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "8cb3ffc33bc2ee6c235295da6a510e9f"
+  hash: "b2ae1e37d8affb6a8d66383d129ae1f9"
 ---
 
 ## What's changing
 
-Enhanced Security Mode Plus is a planned addition to Microsoft Edge's Enhanced Security Mode (ESM). The roadmap item says it adds optional, admin-configurable protections on top of ESM. Admins can configure preset or custom modes to restrict selected network protocols and compression behaviour, hardware-access web APIs, WebGL and external protocol launches when ESM is enabled. The roadmap does not name the protocols or APIs, or say what each preset contains.
+Lockdown Mode is a planned set of extra browser restrictions for Microsoft Edge. The roadmap item says it adds optional, admin-configurable protections on top of Enhanced Security Mode (ESM) to further reduce the browser's attack surface. Admins can configure preset or custom modes to restrict selected network protocols and compression behaviour, hardware-access web APIs, WebGL and external protocol launches when Lockdown Mode is enabled. The roadmap does not name the protocols or APIs, or say what each preset contains.
 
-Microsoft Learn does not describe Plus yet, so the paragraph above is the roadmap's description and nothing more is stated here about how Plus behaves. Learn does document ESM itself: it disables just-in-time (JIT) JavaScript compilation and enables additional operating system protections. Learn's ESM page describes a user setting, **Enhance your security on the web**, with Off (default), Balanced and Strict choices, and notes that some users might see ESM turned on by default because of ongoing development and testing.
+Microsoft Learn does not describe Lockdown Mode yet, so what is said here about its behaviour is the roadmap's description. Learn does document ESM itself: it disables just-in-time (JIT) JavaScript compilation and enables additional operating system protections. Learn's ESM page describes a user setting, **Enhance your security on the web**, with Off (default), Balanced and Strict choices, and notes that some users might see ESM turned on by default because of ongoing development and testing.
 
-The roadmap lists the item as In development, with a target of December CY2026, release phase General Availability, for Worldwide (Standard Multi-Tenant) on the Web platform. These dates are Microsoft's targets, not commitments.
+The roadmap lists the item as In development, with a target of February CY2027, release phase General Availability, for Worldwide (Standard Multi-Tenant) on the Web platform. These dates are Microsoft's targets, not commitments.
 
 ## Why it matters
 
-Plus, as the roadmap describes it, would let administrators narrow more of the browser's attack surface than ESM's JIT restriction does. Restrictions on WebGL, hardware-access web APIs and external protocol launches are the kind that can change how line-of-business sites behave, so expect compatibility testing to be the main work once the settings are documented.
+Lockdown Mode, as the roadmap describes it, would let administrators remove more of the browser's capabilities than ESM's JIT restriction does. Blocking WebGL, hardware-access web APIs or external protocol launches is the kind of change that alters how line-of-business sites behave (3D viewers, device-connected web apps, links that open desktop apps), so expect compatibility testing to be the main work once the settings are documented.
 
-Microsoft has not stated what happens on arrival, and no source says existing ESM settings change. Nothing in the sources requires action before the settings are published, but a security team that already runs ESM should plan a pilot.
+Microsoft has not stated what happens on arrival, and no source says existing ESM settings change. The roadmap calls the protections optional, so there is nothing to configure before the policy appears, but a security team that already runs ESM in Strict mode for high-risk users should plan a pilot.
 
 ## Risk assessment
 
@@ -121,8 +125,8 @@ Microsoft has not stated what happens on arrival, and no source says existing ES
 
 **Security & identity**
 
-- On the roadmap's wording, Plus applies when ESM is enabled. A tenant that leaves the EnhanceSecurityMode policy at StandardMode, which Learn says turns the enhanced mode off, would not be covered by Plus.
-- Microsoft has not stated what happens if Plus is left unconfigured. For this risk assessment, assume today's behaviour continues.
+- The roadmap says Lockdown Mode sits on top of ESM, but does not say whether ESM must be on for it to apply. Today, an EnhanceSecurityMode policy left at StandardMode turns the enhanced mode off, so record where ESM is set before planning Lockdown Mode.
+- Microsoft has not stated what happens if Lockdown Mode is left unconfigured. This assessment assumes today's behaviour continues.
 
 **Autonomy & actions**
 
@@ -130,38 +134,38 @@ Microsoft has not stated what happens on arrival, and no source says existing ES
 
 **Change & support**
 
-- Restricting WebGL, hardware-access web APIs or external protocol launches can break sites that depend on them. Learn already warns that Strict ESM means users "may report some challenges accomplishing their usual tasks".
+- Restricting WebGL, hardware-access web APIs, network protocols or external protocol launches can break sites that depend on them. Learn already warns that Strict ESM means users "may report some challenges accomplishing their usual tasks".
 - The presets' contents and the policy names are not published, so help-desk guidance and scripted deployment cannot be prepared yet.
 
 ## Cost and licensing
 
-Not yet published: no licence, price or meter for Enhanced Security Mode Plus is published at the time of writing (November 2026), and Learn's ESM page names no licence. The roadmap record lists no licence either.
+Not yet published: Microsoft has published no licence, price or meter for Lockdown Mode at the time of writing (December 2026). Learn's Enhanced Security Mode page (Browse more safely with Microsoft Edge) names no licence, and the roadmap record lists none.
 
-The cost the sources show is indirect: admin time to choose a preset or custom mode, test business sites and brief the help desk. Learn's Enhanced Security Mode pages document no meter or spending control.
+The cost the sources show is indirect: admin time to choose a preset or custom mode, test business sites and brief the help desk.
 
 ## Scope
 
 The roadmap item lists Worldwide (Standard Multi-Tenant) as the cloud and Web as the platform, with release phase General Availability. No other cloud is listed on the item.
 
-The roadmap says the protections apply when ESM is enabled, so ESM is the stated prerequisite. Learn lists the existing EnhanceSecurityMode policy for Windows and macOS from version 98 and marks Android and iOS as not supported; whether Plus has the same limits is not stated. The role needed to configure Plus is not stated.
+The roadmap describes Lockdown Mode as protections on top of ESM. Learn lists the existing EnhanceSecurityMode policy for Windows and macOS from version 98 and marks Android and iOS as not supported; whether Lockdown Mode has the same platform limits, which Edge version introduces it and which role configures it are not stated.
 
 ## Governance guidance
 
 ### Before rollout
 
-- Record where the EnhanceSecurityMode policy is set today and to which value, because the roadmap ties Plus to ESM being enabled.
-- List the business sites that use WebGL, hardware-access web APIs or external protocol launches, so they can be tested as soon as Plus settings are documented.
-- Watch the Microsoft Edge policy reference and the roadmap item for the Plus settings; none is documented at the time of writing.
+- Record where the EnhanceSecurityMode policy is set today and to which value, because the roadmap describes Lockdown Mode as building on ESM.
+- List the business sites that use WebGL, hardware-access web APIs or external protocol launches, so they can be tested as soon as Lockdown Mode settings are documented.
+- Watch the Microsoft Edge policy reference and the roadmap item for the Lockdown Mode policy; none is documented at the time of writing (December 2026).
 
 ### At rollout
 
 - Pilot with a small group that already runs ESM, using a preset before building a custom mode.
-- Use the existing Disable3DAPIs policy only if WebGL must be blocked now; it is a separate policy and not a Plus setting.
+- Use the existing Disable3DAPIs policy only if WebGL must be blocked now; it is a separate policy and not a Lockdown Mode setting.
 
 ### After rollout
 
 - Review help-desk reports of broken sites against the pilot's test list before widening the group.
-- Update the ratings and the controls table here once Microsoft documents the Plus settings.
+- Check whether users in scope still reach line-of-business apps that launch desktop applications through external protocols.
 
 ## Governance controls
 
@@ -170,23 +174,23 @@ The roadmap says the protections apply when ESM is enabled, so ESM is the stated
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Enhanced Security Mode Plus preset or custom modes</strong><br><small class="controls__note">The roadmap describes admin-configurable preset and custom modes; Microsoft Learn documents no setting or policy for them at the time of writing (November 2026). The scope of the Plus control is not yet documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Enhanced Security Mode is on, and in which mode</strong><br><small class="controls__note">Existing ESM policy: 0 = StandardMode (off), 1 = BalancedMode, 2 = StrictMode. Roadmap says Plus applies when ESM is enabled. This existing policy is per profile.</small></td><td data-label="Admin UI"><strong>Group Policy (ADMX)</strong><br>Administrative Templates › Microsoft Edge › Enhance the security state in Microsoft Edge <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/enhancesecuritymode" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value EnhanceSecurityMode (REG_DWORD)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/enhancesecuritymode" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>WebGL access for web pages (existing alternative to a Plus WebGL restriction)</strong><br><small class="controls__note">Existing policy, not a Plus setting. Covers WebGL and the Pepper 3D API only. This existing policy is per profile and does not apply to a profile signed in with a Microsoft account.</small></td><td data-label="Admin UI"><strong>Group Policy (ADMX)</strong><br>Administrative Templates › Microsoft Edge › Disable support for 3D graphics APIs <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/disable3dapis" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value Disable3DAPIs (REG_DWORD)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/disable3dapis" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Lockdown Mode preset or custom modes</strong><br><small class="controls__note">The roadmap describes admin-configurable preset and custom modes; the Edge policy reference lists no Lockdown Mode policy at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Enhanced Security Mode is on, and in which mode</strong><br><small class="controls__note">Existing ESM policy: 0 = StandardMode (enhanced mode off), 1 = BalancedMode, 2 = StrictMode. The roadmap says Lockdown Mode builds on ESM. Per profile.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Enhance the security state in Microsoft Edge <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/enhancesecuritymode" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value EnhanceSecurityMode (REG_DWORD)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/enhancesecuritymode" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>WebGL access for web pages (existing alternative to a Lockdown Mode WebGL restriction)</strong><br><small class="controls__note">Existing policy, not a Lockdown Mode setting. Covers WebGL and the Pepper 3D API only. Per profile; does not apply to a profile signed in with a Microsoft account.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Disable support for 3D graphics APIs <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/disable3dapis" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value Disable3DAPIs (REG_DWORD)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/disable3dapis" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No Plus setting is documented, so the first row is empty. The EnhanceSecurityMode policy is the existing ESM control that the roadmap names as the condition for Plus; Learn's policy page does not mention Plus. Disable3DAPIs is an existing, separate policy listed as today's alternative for WebGL only: it does not cover network protocols, hardware-access web APIs or external protocol launches. The role required to set these policies is not stated on the pages cited.
+Microsoft Learn's Edge policy reference lists no Lockdown Mode policy at the time of writing (December 2026), so the first row is empty. The EnhanceSecurityMode policy is the existing ESM control that the roadmap says Lockdown Mode builds on; its Learn page does not mention Lockdown Mode. Disable3DAPIs is an existing, separate policy listed as today's alternative for WebGL only: it covers WebGL and the Pepper 3D API, not network protocols, hardware-access web APIs or external protocol launches. Both existing policies are per profile; Disable3DAPIs does not apply to a profile signed in with a Microsoft account.
 
 ## Open questions
 
-- Which Edge policy or setting configures the Plus preset and custom modes, and when will it appear in the Edge policy reference?
+- Which Edge policy configures the Lockdown Mode preset and custom modes, and in which Edge version will it appear in the Edge policy reference?
 - Which network protocols, compression behaviours and hardware-access web APIs does each preset restrict?
-- Does Plus apply under both Balanced and Strict ESM, and do ESM's exception lists apply to it?
-- Will Plus need a licence, which Edge versions and platforms will support it, and what is its default state? Watch the Edge policy reference and Message center.
+- Does Lockdown Mode require ESM to be on, does it apply under both Balanced and Strict, and do ESM's site exception lists apply to it?
+- Will Lockdown Mode need a licence, which platforms will support it, and what is its default state? Watch the Edge policy reference, the Edge release notes and Message center.
 
 <!-- rationale
-risk: Low. The roadmap describes the protections as optional and admin-configurable, and no source says existing behaviour changes on arrival, so the exposure left at default is today's behaviour.
-cost: Low. The only cost the sources show is admin time to pilot and communicate; a licence for Plus is not yet published.
-impact: Low. Admins configure it, so users notice only where restrictions on WebGL, hardware-access web APIs or external protocol launches are enabled.
+risk: Low. The roadmap describes the protections as optional and admin-configurable, and no source says existing browser behaviour changes on arrival, so the exposure left at default is today's behaviour.
+cost: Low. The only cost the sources show is admin time to test sites and brief the help desk; a licence for Lockdown Mode is not yet published.
+impact: Low. Admins configure it, so users notice only where an admin turns on restrictions on WebGL, hardware-access web APIs, network protocols or external protocol launches.
 -->

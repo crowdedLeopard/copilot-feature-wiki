@@ -5,7 +5,7 @@ roadmapId: 537284
 topic: "m365-copilot"
 products: ["Microsoft Edge","Microsoft Copilot (Microsoft 365)"]
 summary: "Edge for Business plans to attach contextual nudges to the Copilot icon in the toolbar, offering actions on the open page. No nudge-specific policy is documented; the existing icon and page-content policies are the controls to review."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -81,7 +81,7 @@ controls:
     note: "No setting or Edge policy for the nudges is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-08"
 roadmapModified: "2026-10-07T23:01:35"
 changes:
   - date: "2026-11-27"
@@ -94,6 +94,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-08"
+  lastSeen: "2026-12-08"
 version: 1
 verification:
   status: "verified-with-gaps"

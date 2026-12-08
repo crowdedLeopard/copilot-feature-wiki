@@ -4,8 +4,8 @@ slug: "microsoft-purview-endpoint-data-loss-prevention-archive-file-classificati
 roadmapId: 570965
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Endpoint DLP on Windows will classify .zip and .rar files as one object and report only the outer archive, not each file inside. No admin action is required, but event reports and alert rules may change."
-status: "in-development"
+summary: "Endpoint DLP on Windows now classifies .zip and .rar files as one object and reports only the outer archive, not each file inside. No admin action is required, but event reports, queries and alert rules may change."
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "The Microsoft Purview service description lists Endpoint DLP as included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite and the other plans named there. A licence or charge specific to this change is not published."
 audiences: ["security","compliance","m365-admin"]
-tags: ["purview","dlp","endpoint-dlp","auditing","monitoring"]
+tags: ["purview","dlp","endpoint-dlp","auditing","activity-explorer","monitoring"]
 sources:
   - title: "Microsoft 365 Roadmap 570965"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570965"
@@ -30,6 +30,9 @@ sources:
     kind: "message-center"
   - title: "Learn about Endpoint data loss prevention"
     url: "https://learn.microsoft.com/purview/endpoint-dlp-learn-about"
+    kind: "learn"
+  - title: "Configure endpoint data loss prevention settings"
+    url: "https://learn.microsoft.com/purview/dlp-configure-endpoint-settings"
     kind: "learn"
   - title: "Microsoft Purview service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description"
@@ -44,7 +47,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog"
     kind: "learn"
 videos: []
-related: ["microsoft-purview-endpoint-data-loss-prevention-policy-sync-and-device-health-ai-powered-i","microsoft-purview-endpoint-data-loss-prevention-ability-to-protect-files-stored-in-the-exc","auditing","sensitivity-labels"]
+related: ["endpoint-dlp","microsoft-purview-data-loss-prevention-endpoint-dlp-now-detects-sensitivity-labels-on-file","auditing","microsoft-purview-compliance-portal-data-loss-prevention-for-endpoints-optical-character-r"]
 controls:
   - governs: "Search of Endpoint DLP audit records before and after the change"
     scope: "tenant"
@@ -59,8 +62,8 @@ controls:
     note: "Read-only review, not a switch for the change. Needs the Audit Logs or View-Only Audit Logs role; the cmdlet runs in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-09-10T23:01:27"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-19"
     note: "First briefing: Endpoint DLP on Windows will classify archives as one object and report only the outer archive file."
@@ -74,45 +77,49 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Status moved to Launched; added Activity explorer's 30-day window and the admin-unit limit on Endpoint DLP audit records, and a question on macOS."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
-  version: 2
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 49
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "fb2c5d6776a1ab72cb0312c01555486e"
+  hash: "9672dce4fc259dcae486d122fe76043f"
 ---
 
 ## What's changing
 
-Microsoft is changing how Microsoft Purview Endpoint Data Loss Prevention (DLP) on Windows endpoints classifies archive files such as .zip and .rar. According to Message Center post MC1474107, the archive is classified directly, as a single atomic operation, and only the outer archive file is reported in Endpoint DLP events. Files inside an archive no longer generate separate classification events. Microsoft says the change aligns Windows endpoints with classification behaviour across its cloud workloads, improves consistency, reduces event-reporting noise and improves performance.
+Microsoft Purview Endpoint Data Loss Prevention (DLP) on Windows endpoints now classifies archive files such as .zip and .rar as a single object and reports only the outer archive in Endpoint DLP events. According to Microsoft's notice MC1474107, archive files are classified directly, as a single, atomic operation, and individual files contained within an archive no longer generate separate classification events. Microsoft says the change aligns Windows endpoints with classification behaviour across its cloud workloads, improves consistency, reduces event-reporting noise and improves performance when processing archive files.
 
-Microsoft's notice says context-based and sensitivity label-based policy evaluation continue to apply to content within archive files, and that existing DLP policy behaviour for evaluating content within archives is unchanged. It says no administrator configuration changes and no user action are required. The notice names organisations that use Endpoint DLP on Windows endpoints with archive file classification enabled as the ones affected.
+The notice says context-based and sensitivity label-based policy evaluation continue to apply to content within archive files, and that existing DLP policy behaviour for evaluating content within archive files is unchanged. It says no administrator configuration changes and no user action are required, and names organisations using Endpoint DLP on Windows endpoints with archive file classification enabled as those affected. Microsoft Learn's Endpoint DLP page lists archive formats among the monitored file types but does not describe the new behaviour at the time of writing (December 2026), so what follows about behaviour is the notice's description.
 
-The roadmap item (ID 570965) has status In development, with a preview target of September CY2026 and a general availability target of October CY2026. MC1474107, published 2026-09-18, gives a Public Preview from late September 2026 to mid-October 2026 and a Worldwide General Availability rollout from late October 2026 to early November 2026, with an end date of 2026-12-07 and no act-by date. The roadmap record still read In development when it was last fetched, so confirm the rollout state in your own tenant. Microsoft Learn's Endpoint DLP page lists archive formats among the monitored files but does not describe the new behaviour at the time of writing (November 2026), so the behaviour above is taken from the notice and the roadmap description.
+The roadmap item (ID 570965) now has status Launched, with a preview target of September CY2026 and a general availability target of October CY2026. MC1474107, published 2026-09-18, gives a Public Preview beginning in late September 2026 and expected to complete in mid-October 2026, and a Worldwide General Availability rollout beginning in late October 2026 and expected to complete in early November 2026. The notice sets no act-by date; its end date was 2026-12-07.
 
 ## Why it matters
 
-The change reaches organisations using Endpoint DLP on Windows with archive file classification enabled without anyone choosing the update, and it alters what analysts see rather than what policies decide. Anything that relies on one event per file inside an archive, such as saved Activity explorer views, SIEM queries, alert thresholds or incident write-ups, will now see a single event for the outer archive.
+The change reaches affected tenants without anyone choosing it, and it alters what analysts see rather than what policies decide. Anything built on one event per file inside an archive (saved Activity explorer filters, SIEM queries, alert thresholds, incident write-ups) now sees a single event for the outer archive. Expect lower event counts for archive activity from the rollout onwards, and read them as the notice's intended behaviour rather than a change in what users do.
 
-If nobody acts, the policies keep evaluating archive content as before according to Microsoft's notice, but your monitoring and audit evidence will describe archives differently from older records. Brief your compliance and security teams before the new behaviour appears in their reports, and keep a note of the cut-over so that before-and-after event counts are not misread as a change in user behaviour.
+If nobody acts, policies keep evaluating archive content as before, according to the notice, but monitoring and audit evidence describe archives differently from older records. Activity explorer reports on up to 30 days of data, so by December 2026 it no longer shows events from before the late-October rollout window; a before-and-after comparison now has to come from Audit search.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Microsoft's notice says policy evaluation of content inside archives is unchanged, and describes the change as affecting how archives are classified and reported. The notice does not say that any new data is read.
-- Event detail narrows: the notice says only the outer archive file is reported, so an investigator can no longer expect a separate event naming a sensitive file inside the archive.
+- Microsoft's notice says existing DLP policy behaviour for evaluating content within archive files is unchanged, and describes the change as affecting how archives are classified and reported. It does not describe any new data being read.
+- Event detail narrows: only the outer archive file is reported, so an investigator can no longer expect a separate event naming a sensitive file inside the archive. Which inner file matched is an open question below.
 
 **Security & identity**
 
-- No change to identity or roles is described. Reviewing the new events still needs the roles the Purview portal already requires for the tool you use.
+- No change to identity or roles is described. Searching the resulting audit records still needs the Audit Logs or View-Only Audit Logs role (see the controls table).
 
 **Autonomy & actions**
 
@@ -120,40 +127,40 @@ If nobody acts, the policies keep evaluating archive content as before according
 
 **Change & support**
 
-- Reports, saved filters and alert rules that count or match events for files inside archives can return fewer or different results after the change. Microsoft's notice recommends updating monitoring procedures that reference individual event generation for files contained within archives.
-- Helpdesk and incident teams may be asked why events for files inside an archive disappeared. Tell them the notice describes this as intended behaviour, and point them at MC1474107.
+- Reports, saved filters and alert rules that count or match events for files inside archives can return fewer or different results. MC1474107 recommends updating operational and monitoring procedures that reference individual event generation for files contained within archives.
+- Incident and helpdesk teams may be asked why events for files inside an archive stopped appearing. Point them at MC1474107, which describes this as the new behaviour.
 
 ## Cost and licensing
 
-The Microsoft Purview service description lists Endpoint Data Loss Prevention (DLP) as included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and in Microsoft 365 E5/A5/F5/G5 Information Protection & Governance. That is the licence entitlement for Endpoint DLP as a whole; a licence or charge specific to this change is not published.
+The Microsoft Purview service description lists Endpoint Data Loss Prevention (DLP) as included in Microsoft 365 E5/A5/G5, Microsoft Purview Suite/EDU/GOV/FLW and Microsoft Defender + Purview Suite FLW, and Microsoft 365 E5/A5/F5/G5 Information Protection & Governance. That is the entitlement for Endpoint DLP as a whole; a licence or charge specific to this change is not published.
 
-The cost the sources show is indirect: admin time to update documentation, saved searches and alert rules, and the time to brief compliance and security teams. No meter or consumption charge is described in the roadmap record or the Message Center post.
+No meter or consumption charge is described in the roadmap record or MC1474107. The cost the sources show is indirect: admin time to update documentation, saved searches and alert rules, and to brief compliance and security teams.
 
 ## Scope
 
-- **Who is affected:** per MC1474107, organisations using Endpoint DLP on Windows endpoints with archive file classification enabled. Microsoft's notice names .zip and .rar as examples.
+- **Who is affected:** per MC1474107, organisations using Endpoint DLP on Windows endpoints with archive file classification enabled. The notice gives .zip and .rar as examples.
 - **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant).
-- **Platform:** the roadmap record lists the platform as Web, while MC1474107 describes Windows endpoints and Endpoint DLP. Treat the notice as the more specific statement.
-- **Release phase:** the roadmap record lists both Preview and General Availability; the notice gives a Public Preview and then a Worldwide General Availability rollout, with the dates given above.
+- **Platform:** the roadmap record lists Web, while MC1474107 describes Windows endpoints. Treat the notice as the more specific statement.
+- **Release phase:** the roadmap record lists Preview and General Availability and status Launched; the notice gives the rollout windows above.
 - **Configuration:** the notice says no administrator configuration changes and no user action are required.
 
 ## Governance guidance
 
 ### Before rollout
 
-- Identify reports that depend on separate classification events for files inside .zip or .rar archives.
-- Review internal documentation that describes archive file classification, as MC1474107 recommends.
-- Tell compliance and security teams that Endpoint DLP reporting will show events for the outer archive file instead of the individual files within it.
+- Identify reports, SIEM queries and alert rules that depend on separate classification events for files inside .zip or .rar archives.
+- Review internal documentation that describes archive file classification behaviour, as MC1474107 recommends.
+- Tell compliance and security teams that Endpoint DLP reporting shows events for the outer archive file instead of the individual files within it.
 
 ### At rollout
 
-- Record the date the new behaviour reaches your tenant so that later event counts can be read against it.
-- Run an Audit search (see the controls table) over a period either side of the change and compare Endpoint DLP activity for archive files, then confirm the results match what Microsoft's notice describes.
+- Run an Audit search (see the controls table) over a date range that spans late October 2026 and compare Endpoint DLP activity for archive files before and after the change.
+- Confirm the results match what MC1474107 describes: one event for the outer archive and none for the files inside it.
 
 ### After rollout
 
-- Revise the monitoring procedures that referred to individual events for files contained within archives, as the notice recommends.
-- Document any reduction in archive event counts in your change log.
+- Update operational and monitoring procedures that reference individual event generation for files contained within archives, as the notice recommends.
+- Record the date the change reached your tenant in your change log, so later reviewers read lower archive event counts against it.
 
 ## Governance controls
 
@@ -166,18 +173,19 @@ The cost the sources show is indirect: admin time to update documentation, saved
 </tbody>
 </table>
 
-Microsoft's notice says no administrator configuration changes are required, and this briefing does not list a setting that turns the new classification on or off. The control that bears on this change is the audit trail: use Audit search to review Endpoint DLP activity before and after the change.
+MC1474107 says no administrator configuration changes are required, and it names no setting for the new classification behaviour. Microsoft Learn's Configure endpoint data loss prevention settings page does not mention archive files at the time of writing (December 2026). The control that bears on this change is the audit trail.
 
-Activity explorer, the other place analysts read endpoint events, takes its data from the Microsoft 365 unified audit logs (see its Learn page). The roles to search the audit log are the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal.
+Activity explorer, where analysts usually read endpoint events, takes its activity information from the Microsoft 365 unified audit logs and reports on up to 30 days of data, so use Audit search for comparisons that reach further back. The audit search page sets a maximum date range of 180 days per search. It also lists Endpoint DLP operations (FileCreated, FileCreatedOnNetworkShare, FileCreatedOnRemovableMedia, FileDeleted) among those only unrestricted admins can query, so an admin scoped to administrative units will not see them.
 
 ## Open questions
 
-- Which Endpoint DLP fields, such as the file name and matched content, will the event for an outer archive carry, and will it still show which file inside the archive matched a rule? Watch the Endpoint DLP pages on Microsoft Learn and MC1474107.
-- On which date did the Worldwide rollout reach your tenant, given that the roadmap item read In development when last fetched and the notice gives late October to early November 2026? Watch the roadmap item for the status change.
-- Does the same single-object behaviour apply to archive formats other than .zip and .rar, such as .7z and .tar, which the Learn Endpoint DLP page lists as monitored archive types? The notice gives .zip and .rar as examples.
+- Will the event for an outer archive still show which file inside it matched a rule or sensitive information type? Watch the Endpoint DLP pages on Microsoft Learn.
+- Which setting does MC1474107 mean by "archive file classification enabled", and how can a tenant tell whether it is in scope? Watch the Configure endpoint data loss prevention settings page.
+- Does the single-object behaviour cover archive formats other than .zip and .rar, such as .7z, .tar and .cab, which the Learn Endpoint DLP page lists as monitored? The notice gives .zip and .rar as examples.
+- Will macOS devices, where Learn lists archive files as supported, get the same change? The notice covers Windows endpoints only.
 
 <!-- rationale
 risk: Low. Microsoft's notice says policy evaluation of content inside archives is unchanged; what changes is that events name the outer archive instead of the files inside it.
-cost: Low. The only cost the sources show is admin time to update monitoring procedures and brief compliance teams; Endpoint DLP itself is listed as included in Microsoft 365 E5 and the other plans on the service description.
-impact: Medium. Security and compliance analysts who read Endpoint DLP events will see one event for the outer archive where they may have seen events for files inside it; end users are asked to do nothing.
+cost: Low. The only cost the sources show is admin time to update monitoring procedures and brief compliance teams; Endpoint DLP itself is listed as included in Microsoft 365 E5 and the other plans on the Purview service description.
+impact: Medium. Security and compliance analysts who read Endpoint DLP events see one event for the outer archive where they may have seen events for files inside it; end users are asked to do nothing.
 -->

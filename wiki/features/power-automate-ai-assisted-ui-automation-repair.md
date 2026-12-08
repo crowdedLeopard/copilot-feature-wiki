@@ -40,9 +40,6 @@ sources:
   - title: "Track, manage, and scale Copilot adoption in the Power Platform"
     url: "https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings"
     kind: "learn"
-  - title: "Copilot in Power Automate"
-    url: "https://learn.microsoft.com/power-automate/copilot-overview#enable-or-disable-copilot-in-power-automate"
-    kind: "learn"
   - title: "Governance in Power Automate for desktop"
     url: "https://learn.microsoft.com/power-automate/desktop-flows/governance#prevent-users-from-sending-copilot-related-feedback"
     kind: "learn"
@@ -65,7 +62,7 @@ controls:
     api: null
 confidence: "medium"
 created: "2026-11-14"
-updated: "2026-11-17"
+updated: "2026-12-08"
 roadmapModified: "2026-10-27T23:05:02"
 changes:
   - date: "2026-11-14"
@@ -90,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-08"
+    note: "Correction: removed unsupported statements attributed to the Copilot in Power Automate overview (default state, tenant-level scope, cross-geo dependency); the scope note now cites only the Copilot hub page."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 6
 verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 5
+  status: "verified-with-gaps"
+  date: "2026-12-08"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 42
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "51416a32b9051eabeb127b2f2aee8aa6"
+  claims: 52
+  confirmed: 52
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "85390f28467791fc4067179b6e850735"
 ---
 
 ## What's changing
@@ -117,7 +118,7 @@ The roadmap lists a preview from July CY2026 and general availability in March C
 
 Broken selectors are a common cause of failed UI automation after an application or web page changes. A guided repair loop at design time can reduce the support effort for maintaining desktop flows.
 
-For service owners the question is data handling and consistency: the feature analyses the failing selector and a newly captured selector, so confirm the data-handling implications before allowing sensitive captures. Selector changes are permanently saved when the maker saves the flow. The repair article does not specify the initial state of its required setting; the broader Copilot in Power Automate overview says Copilot is on by default, but describes tenant-level rather than environment-level controls.
+For service owners the question is data handling and consistency: the feature analyses the failing selector and a newly captured selector, so confirm the data-handling implications before allowing sensitive captures. Selector changes are permanently saved when the maker saves the flow. The repair article does not specify the initial state of its required setting.
 
 ## Risk assessment
 
@@ -170,9 +171,9 @@ Makers building UI and browser automation in Power Automate for desktop, version
 
 The repair article documents the admin-center path for the Copilot in Power Automate setting; an API equivalent for this setting is not yet documented. AI-assisted repair requires this shared setting, so assess the effect on other Power Automate Copilot capabilities before changing it. Microsoft's desktop governance page directs administrators who want to prevent users from using any Copilot capability to contact Microsoft Support.
 
-The pages disagree on scope. The [Copilot hub](https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings) page says settings can be configured at the environment level, with most also configurable through environment groups, while the [Copilot in Power Automate overview](https://learn.microsoft.com/power-automate/copilot-overview#enable-or-disable-copilot-in-power-automate) says disabling Copilot is done at tenant level and environment-level support isn't available. Confirm which applies to your tenant.
+The [Copilot hub](https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings) page says settings can be configured at the environment level, with most also configurable through environment groups.
 
-Runtime repair has its own flag and a separate [self-healing](https://learn.microsoft.com/power-automate/desktop-flows/self-healing#how-to-turn-on-the-feature) setting. In regions without local GPU capacity, Copilot depends on the cross-geo data movement toggle described in the [Copilot overview](https://learn.microsoft.com/power-automate/copilot-overview#enable-or-disable-copilot-in-power-automate).
+Runtime repair has its own flag and a separate [self-healing](https://learn.microsoft.com/power-automate/desktop-flows/self-healing#how-to-turn-on-the-feature) setting.
 
 For Copilot feedback, the desktop Copilot page names a "Copilot feedback" tenant setting, while the governance page names disableSurveyFeedback. Microsoft does not state that they are the same setting, so confirm before relying on either.
 
@@ -188,11 +189,8 @@ cost: Low. The preview is documented as available for organization premium accou
 impact: Low. It affects makers who build UI and browser automation in desktop flows, not end users or flow consumers.
 -->
 
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / default: The broader Copilot in Power Automate overview says Copilot is on by default. | Found: Searched: "Power Automate" "Copilot" "on by default"; "power-automate/copilot-overview" "disable". Read the complete current Copilot in Power Automate overview through Learn fetch and web fetch; neither returned any statement of its default. | Fix: Remove ', the broader Copilot in Power Automate overview says Copilot is on by default, but describes tenant-level rather than environment-level controls' and end the preceding statement as 'The repair article does not specify the initial state of its required setting.'
-- [unsupported, blocker] Why it matters; Governance controls: scope disagreement / applicability: The Copilot in Power Automate overview describes disabling Copilot through tenant-level rather than environment-level controls. | Found: Searched: "power-automate/copilot-overview" "disable"; "Power Automate" "Copilot" "environment-level support". Opened Copilot in Power Automate twice; its current text has no enable-or-disable section or tenant-level configuration guidance. | Fix: Remove the overview's claimed tenant-level scope from Why it matters. Replace the Governance controls paragraph beginning 'The pages disagree on scope' with 'The Copilot hub page says settings can be configured at the environment level, with most also configurable through environment groups.' Keep the existing Copilot hub citation.
-- [contradicted, blocker] Governance controls: scope disagreement / absence: Environment-level support for disabling Copilot is unavailable, according to the Power Automate overview. | Found: You can configure settings at the environment level, with most settings also configurable through environment groups and rules. When you select a setting, a panel opens where you can select your environment or group, select Edit setting, and configure the control. | Fix: Remove the assertion that environment-level support is unavailable and the assertion that the current pages disagree. Use 'The Copilot hub page says settings can be configured at the environment level, with most also configurable through environment groups.' with the existing Copilot hub citation. | Source: https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings
-- [unsupported, blocker] Governance controls: runtime repair and cross-geo / applicability: In regions without local GPU capacity, Copilot depends on the cross-geo toggle described in the cited Power Automate overview. | Found: Searched: "Power Automate" "Copilot" "GPU capacity"; "Power Automate" "Copilot" "cross-geo" "tenant" disable. Read the overview and Move data across regions: the overview has no such guidance; the latter names cloud designer Copilot, not this debugging feature. | Fix: Remove 'In regions without local GPU capacity, Copilot depends on the cross-geo data movement toggle described in the Copilot overview.' The current cited overview does not state it, and the general data-movement article does not establish this prerequisite for AI-assisted designer repair.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The feature article gives Power Platform admin center > Copilot > Settings > Power Automate > Copilot in Power Automate > On. | Found: In Power Platform admin center, go to Copilot > Settings. Under the Power Automate section, select Copilot in Power Automate, and then enable the On check box in the displayed pane. | Fix: Keep the feature article's supported path, but add: 'The Copilot hub overview additionally describes selecting an environment or group, then Edit setting, before configuring the control.' Cite https://learn.microsoft.com/power-platform/admin/copilot/copilot-hub#settings for that qualification. | Source: https://learn.microsoft.com/power-automate/desktop-flows/ai-assisted-ui-automation-repair#how-to-turn-on-and-use-the-feature
 -->

@@ -5,7 +5,7 @@ roadmapId: 480726
 topic: "modern-work"
 products: ["SharePoint","Microsoft Viva"]
 summary: "Microsoft plans analytics in Viva Insights on how employees use SharePoint agent features. Learn does not yet describe it; the related Agent Dashboard has admin controls. Nothing to do yet beyond checking them."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -75,7 +75,7 @@ controls:
     note: "Path is for tenants without a Viva Insights licence; with one, a Viva Insights Administrator changes it in Viva Insights privacy settings. Default 10, at least five."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-12-06"
+updated: "2026-12-08"
 roadmapModified: "2026-01-06T00:15:27"
 changes:
   - date: "2026-11-25"
@@ -96,6 +96,12 @@ changes:
     note: "Corrected the Purview audit log statement: SharePoint admins need Compliance admin permissions and Purview access to use it; removed the After rollout bullet comparing figures with reports that have no controls-table row."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-08"
+  lastSeen: "2026-12-08"
 version: 4
 verification:
   status: "verified-with-gaps"

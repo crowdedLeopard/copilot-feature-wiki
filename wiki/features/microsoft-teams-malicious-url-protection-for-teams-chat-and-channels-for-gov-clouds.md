@@ -37,6 +37,9 @@ sources:
   - title: "Safe Links in Microsoft Defender for Office 365"
     url: "https://learn.microsoft.com/defender-office-365/safe-links-about"
     kind: "learn"
+  - title: "Zero-hour auto purge (ZAP) in Microsoft Defender for Office 365"
+    url: "https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-near-real-time-detection-of-malicious-qr-codes-in-messages","microsoft-defender-for-office-365-introducing-a-new-url-click-alert-in-teams-via-microsoft","microsoft-teams-report-a-message-or-an-external-user-for-security-concern-in-gov-clouds","microsoft-defender-for-office-365-zero-hour-auto-purge-zap-teams-protection-capabilities-t","user-reported-messages"]
 controls:
@@ -61,26 +64,30 @@ controls:
     note: "Lists Impersonation, Malicious URL and Weaponizable File detections; table export to CSV adds Sender MRI, Recipient email, Recipient ID and Thread ID."
 confidence: "high"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-08"
 roadmapModified: "2026-10-01T23:00:07"
 changes:
   - date: "2026-12-07"
     note: "New briefing: malicious URL warnings in Teams for GCC, GCC High and DoD, with the tenant toggle, its PowerShell parameter and the Security detections report."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 44 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: the Security detections report has a Detection type column rather than a filter; Safe Links click-through depends on policy; ZAP for Teams is not available in GCC, GCC High or DoD; risk rationale narrowed."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-07"
-  version: 1
+  status: "verified"
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 41
-  unconfirmed: 3
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "4d27dfa2991e5c33dc09dbb01f46f146"
+  attempts: 0
+  hash: "0e243b2386c3690e7d7a4ea5a2fb877f"
 ---
 
 ## What's changing
@@ -105,11 +112,11 @@ The warning is advice, not a block: a recipient can still proceed. Tenants that 
 - Nothing new to report: Microsoft describes the feature as scanning URLs in messages and adding warnings to them.
 
 **Security & identity**
-- Recipients can choose to proceed past the warning, so a user can still open a malicious link. Safe Links for Teams, licensed separately, blocks at the time of click.
+- Recipients can choose to proceed past the warning, so a user can still open a malicious link. Safe Links for Teams, licensed separately, checks URLs at click time; whether a user can continue past a malicious-link warning depends on the policy's **Let users click through to the original URL** setting.
 - Turning the toggle off does not remove warnings from every conversation: in external chats, the protection applies to all participants if any organisation in the conversation has it enabled.
 
 **Autonomy & actions**
-- The Learn page gives the feature's action as displaying a warning. Removing content is what zero-hour auto purge (ZAP) for Teams does, under Defender for Office 365.
+- The Learn page gives the feature's action as displaying a warning. Removing content is what zero-hour auto purge (ZAP) for Teams does, under Defender for Office 365. [ZAP for Teams is not currently available in GCC, GCC High or DoD](https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge#zero-hour-auto-purge-zap-in-microsoft-teams).
 
 **Change & support**
 - Users see a new warning on flagged messages, and senders are told their own link is potentially harmful. Expect questions to the help desk when a trusted colleague's link is flagged.
@@ -143,7 +150,7 @@ The indirect cost is admin and support time: checking the setting, briefing the 
 - Run the Security detections report in the Teams admin center for the last 7 days to confirm that Malicious URL detections appear.
 
 ### After rollout
-- Review the Security detections report on a schedule, filtering on the Malicious URL detection type.
+- Review the Security detections report on a schedule, looking for entries whose Detection type is Malicious URL.
 - Export the table to CSV when investigating, and use the Thread ID to locate the conversation, for example in Microsoft Purview eDiscovery.
 - Record who may turn the toggle off, and note that warnings still appear in external conversations where another organisation has the protection on.
 
@@ -173,18 +180,7 @@ Safe Links for Teams and zero-hour auto purge are separate Defender for Office 3
 - Will Microsoft offer per-user or per-group scoping of this protection, or will it stay a tenant-wide setting? Watch Message center and the Learn page.
 
 <!-- rationale
-risk: Low. The feature adds warnings and is enabled by default for GCC, GCC High and DoD tenants; it does not block links, read new data or act on its own.
+risk: Low. The feature adds warnings and is enabled by default for GCC, GCC High and DoD tenants; it does not block links.
 cost: None. Microsoft's Teams page says malicious URL protection is available for all Teams users as baseline protection and doesn't require an additional licence.
 impact: High. It is a tenant-wide change to default behaviour: any user who sends or receives a flagged link in a chat, channel or meeting conversation sees a warning.
--->
-
-<!-- verifier-findings (2026-12-07, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout / admin-path: Administrators can filter the Security detections report on the Malicious URL detection type. | Found: Searched: Teams Security detections report Graph API PowerShell export filtering detection type GCC GCC High DoD; "Security detections" "Teams" "filter". Read the report page in full; it documents Date range and a Detection type column, not a detection-type filter. | Fix: Replace 'Review the Security detections report on a schedule, filtering on the Malicious URL detection type.' with 'Review the Security detections report on a schedule, looking for entries whose Detection type is Malicious URL.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Why it matters; Risk assessment; Cost and licensing; Governance guidance / behaviour: Safe Links provides blocking at the time of click rather than message warnings. | Found: Depending on how the Let users click through to the original URL setting in the policy is configured, the user is or isn't allowed to click through to the original URL | Fix: Qualify the Safe Links comparison once: 'Safe Links checks URLs at click time; whether a user can continue past a malicious-link warning depends on the policy's Let users click through to the original URL setting.' The cited Safe Links page documents this qualification. | Source: https://learn.microsoft.com/defender-office-365/safe-links-about
-- [supported, minor] Risk assessment: Autonomy & actions; Cost and licensing; Governance controls / behaviour: ZAP for Teams is the separate Defender feature that removes malicious content. | Found: Zero-hour auto purge (ZAP): Removes malicious URLs and content entirely for internal messages. Actions are based on your Defender portal settings. | Fix: Keep the general comparison, but add: 'ZAP for Teams is not currently available in GCC, GCC High or DoD.' Cite https://learn.microsoft.com/defender-office-365/zero-hour-auto-purge#zero-hour-auto-purge-zap-in-microsoft-teams, which explicitly gives that cloud limitation. | Source: https://learn.microsoft.com/microsoftteams/malicious-url-protection-teams
-- [unsupported, minor] rationale: risk / behaviour: The feature does not read new data. | Found: Searched: "malicious URL protection" "data" "automatically". Read malicious-url-protection-teams and the returned excerpts; Microsoft describes scanning message URLs but does not establish that the change reads no new data. | Fix: Remove 'read new data' from the risk rationale. The supported description is: 'The feature scans URLs in Teams messages and displays warnings rather than blocking links.'
-- [unsupported, minor] rationale: risk / behaviour: The feature does not act on its own. | Found: Searched: "malicious URL protection" "data" "automatically". Read malicious-url-protection-teams; it describes automatic scanning and warnings, not a categorical assurance that the feature does not act on its own. | Fix: Remove 'or act on its own'. With the unsupported data-access assurance also removed, use: 'Low. The feature adds warnings and is enabled by default for GCC, GCC High and DoD tenants; it does not block links.'
 -->

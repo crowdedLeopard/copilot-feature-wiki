@@ -106,18 +106,20 @@ changes:
     note: "Corrected: version 146 rollout note now attributed to the Stable notes only; user scope, impact rationale and the content settings policy description narrowed to what Microsoft states; removed unsupported data-access and autonomy statements."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 66
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "1315b197eca1bd9079ad1c6f8a97e0af"
 ---
 
@@ -205,4 +207,10 @@ These are existing policies that set what users may grant; none of them turns th
 risk: Low. This is a redesign of where users see and change site permissions; the existing content settings policies that set those permissions still apply, and version 156 deprecates none of them.
 cost: Low. The only cost the sources show is admin and helpdesk time to update guidance; Microsoft publishes no licence or charge for this change.
 impact: High. The roadmap describes changes to the permission interfaces users encounter on websites and in Settings.
+-->
+
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].governs; Governance guidance: After rollout / applicability: The guidance presents Block notifications on specific sites as blocking listed sites without stating its Microsoft-account profile exclusion. | Found: Applies to a profile that is signed in with a Microsoft account: No | Fix: Append 'Does not apply to a profile signed in with a Microsoft account.' to controls[2].note and its rendered table note. In the Governance controls paragraph, replace the sentence contrasting the two default policies with: 'Default notification setting and Block notifications on specific sites do not apply to a profile signed in with a Microsoft account, while Default geolocation setting does.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls
 -->

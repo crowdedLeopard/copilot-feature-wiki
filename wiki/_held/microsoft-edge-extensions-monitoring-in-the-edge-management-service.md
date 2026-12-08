@@ -125,18 +125,20 @@ changes:
     note: "Added that force-installing extensions from outside Edge Add-ons on Windows needs an Active Directory domain or Azure AD join, and removed the email-notification step from the At rollout checklist."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-08"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 81
+  claims: 82
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "8d985ad30a7a1e85c63fd926833b6b42"
 ---
 
@@ -236,8 +238,12 @@ cost: Low. No licence or meter specific to extensions monitoring is published; t
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Scope: Extension requests; Governance guidance: At rollout / behaviour: Enabling Manage request settings allows policy users to request blocked extensions, without qualifying the blocking method. | Found: Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules. Extensions explicitly blocked by extension ID can't be requested; blocking an extension by ID rejects the request and shows it as blocked in the store. | Fix: Qualify the request-setting note and Scope statement: 'Set Manage request settings to Enabled. Starting in Edge 160, users can request extensions blocked by default block-all or store-level rules, but not extensions explicitly blocked by extension ID; blocking by ID rejects the request and shows it as blocked in the store.' Keep the Cloud-policy qualification. Use this same restriction when explaining the request process in the rollout guidance. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions
+- [contradicted, blocker] controls[1].api; Governance controls table / absence: An automation control for allowing blocked-extension installation requests is not documented. | Found: Controls whether Microsoft Edge lets users send extension installation requests to the Microsoft Edge management service when an extension is blocked. Value name: EdgeManagementExtensionsFeedbackEnabled Value type: REG_DWORD | Fix: Replace controls[1].api null with kind 'other', call 'Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge', and docs https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled. Qualify the note: 'Enabling this policy blocks extensions by default unless overridden in ExtensionSettings. EdgeManagementEnabled must be enabled, and ExtensionSettings or BlockExternalExtensions must be configured through the Edge management service; requests are not sent when either blocking policy is set through Group Policy or Intune, even if also configured in the service or merged with PolicyDictionaryMultipleSourceMergeList.' Retain the Edge 160 request restriction described in the request-setting correction. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled
+- [contradicted, blocker] controls[4].governs, note; Governance controls table and notes / applicability: Row 5 presents the feedback policy as a blocked-extension reporting switch with EdgeManagementEnabled as its stated prerequisite. | Found: 'ExtensionSettings' or 'BlockExternalExtensions' must also be configured through the Microsoft Edge management service. Requests aren't sent if either policy is set through Group Policy or Microsoft Intune | Fix: Narrow controls[4].governs and the matching prose to 'Whether users can send extension installation requests to the Edge management service'. Keep the EdgeManagementEnabled requirement and add: 'ExtensionSettings or BlockExternalExtensions must be configured through the Edge management service. Requests are not sent when either is set through Group Policy or Intune, even if also configured in the service or merged with PolicyDictionaryMultipleSourceMergeList. Enabling feedback blocks extensions by default unless overridden in ExtensionSettings.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Autonomy & actions / applicability: On Windows, force-installing extensions outside Edge Add-ons requires Active Directory domain join or Microsoft Azure Active Directory join. | Found: On Windows instances, apps and extensions from outside the Microsoft Edge Add-ons website can only be forced installed if the instance is joined to a Microsoft Active Directory domain or joined to Microsoft Azure Active Directory | Fix: Keep the ExtensionSettings qualification, but append to that sentence and controls[2].note: 'For self-hosted extensions, Microsoft's separate guidance says Entra-joined devices must be hybrid joined; the two pages differ.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore, whose prerequisites state: 'Self-hosted extensions won't work for Microsoft Entra joined devices unless they're Microsoft Entra hybrid joined.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
+- [supported, minor] controls[2].note; Risk assessment: Autonomy & actions / applicability: On Windows, force-installing extensions outside Edge Add-ons requires Active Directory domain join or Microsoft Azure Active Directory join. | Found: On Windows instances, apps and extensions from outside the Microsoft Edge Add-ons website can only be forced installed if the instance is joined to a Microsoft Active Directory domain or joined to Microsoft Azure Active Directory | Fix: Append to this sentence and controls[2].note: 'For self-hosted extensions, Microsoft's separate guidance says Entra-joined devices must be hybrid joined; the two pages differ.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore, which states: 'Self-hosted extensions won't work for Microsoft Entra joined devices unless they're Microsoft Entra hybrid joined.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
 -->

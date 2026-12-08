@@ -84,18 +84,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-08"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
+  claims: 65
   confirmed: 63
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c4a10811ef1a2f1c484f76e30ebd08e2"
 ---
 
@@ -189,8 +191,9 @@ cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included w
 impact: Medium. Users who open Copilot Chat in the Edge for Business side pane while watching YouTube notice it; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: second paragraph / behaviour: The content Copilot reads here is a public video rather than organisational data. | Found: Searched: Copilot Edge YouTube videos public organisational data video transcript contextual queries. Read roadmap, Beta and Stable YouTube passages, page-context policy and page-content article; none establishes that open YouTube videos must be public or exclude organisational content. | Fix: Remove the sentence 'The content Copilot reads here is a public video rather than organisational data, so the exposure is small.' Microsoft describes open YouTube videos without restricting their content to public, non-organisational material.
+- [contradicted, blocker] Scope: Rollout / date: The controlled rollout was first noted in Edge Beta 146.0.3856.13. | Found: Version 143.0.3650.7: November 6, 2025 Ground Microsoft 365 Copilot Chat in Edge for Business in your open YouTube videos. Get relevant answers and insights about your open YouTube videos in Copilot Chat in Edge. | Fix: Replace the Scope rollout bullet with 'Controlled feature rollout, documented in Edge Beta 146.0.3856.13 and listed in Edge Stable 146.0.3856.72.' Remove 'first noted': Microsoft's archived Beta notes already list this feature under version 143.0.3650.7, November 6, 2025, at https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel
+- [unsupported, major] Why it matters: second paragraph / behaviour: The content read from the open YouTube video is public rather than organisational data. | Found: Searched: Copilot Chat YouTube transcript public organizational; Edge YouTube Copilot public transcript license policy. Read roadmap, Beta/Stable YouTube notes, policy and Copilot overview; none restricts open YouTube videos to public, non-organisational content. | Fix: Remove 'The content Copilot reads here is a public video rather than organisational data, so the exposure is small.' Microsoft describes open YouTube videos without establishing that they contain only public, non-organisational material.
 -->

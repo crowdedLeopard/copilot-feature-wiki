@@ -4,13 +4,13 @@ slug: "microsoft-teams-meeting-shared-files"
 roadmapId: 570427
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Planned for January CY2027: users add files and links to a Teams meeting, which are shared with all participants and used by Facilitator for grounding. Default and controls are not yet documented."
+summary: "Preview targeted for January CY2027, release for February CY2027: users add files and links to a Teams meeting, which are shared with all participants and used by Facilitator for grounding. Default and controls are not yet documented."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Mac","Web"]
-targetDate: "January CY2027"
-previewDate: null
+targetDate: "February CY2027"
+previewDate: "January CY2027"
 risk: "medium"
 cost: "low"
 impact: "medium"
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Licensing specific to Meeting Shared Files is not yet published."
+  notes: "Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before using Teams, according to Manage Teams licenses. Licensing specific to Meeting Shared Files is not yet published."
 audiences: ["m365-admin","service-owner","security"]
 tags: ["teams","facilitator","m365-copilot","knowledge-grounding","microsoft-365-files","sharing","oversharing","meeting-policy"]
 sources:
@@ -33,6 +33,9 @@ sources:
     kind: "learn"
   - title: "Use app centric management to manage access to apps"
     url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
+  - title: "Manage Teams licenses"
+    url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-facilitator-in-gcc","teams-ai-generated-meeting-memory","meeting-policy","microsoft-teams-default-meeting-templates","meeting-transcripts"]
@@ -55,8 +58,8 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026); the feature is still In development."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-21"
-roadmapModified: "2026-10-19T23:15:15"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-20"
     note: "New briefing: Meeting Shared Files is known only from the roadmap item (target January CY2027); Facilitator's allow or block control is the only documented lever."
@@ -68,19 +71,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected after the independent check: added the Teams licence requirement from Manage Teams licenses; the After rollout step now refers to the tenant-level Facilitator control. Dates now match the roadmap: preview January CY2027, target February CY2027."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 2
+  status: "verified"
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 64
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "99d392c801e87cc0a928614a837b6bc2"
+  hash: "b72f47ff62e0318c168bc7de04afca9b"
 ---
 
 ## What's changing
@@ -89,7 +96,7 @@ Meeting Shared Files lets users add files and links to a Teams meeting so they a
 
 Microsoft Learn does not describe Meeting Shared Files yet, so what follows about its behaviour is the roadmap's description. Which file locations are supported, how sharing is granted, whether sensitivity labels or external participants are handled, and where users add the files are not stated at the time of writing (November 2026).
 
-The roadmap item lists the status as In development, with a target of January CY2027. Release phases are General Availability and Targeted Release, platforms are Desktop, Mac and Web, and the cloud is Worldwide (Standard Multi-Tenant). These dates are targets, not commitments.
+The roadmap item lists the status as In development, with a preview target of January CY2027 and a target of February CY2027. Release phases are General Availability, Preview and Targeted Release, platforms are Desktop, Mac and Web, and the cloud is Worldwide (Standard Multi-Tenant). These dates are targets, not commitments.
 
 Facilitator itself is documented. Microsoft's Facilitator page describes it as an agent that acts like an assistant in meetings: if a user prompts Facilitator, all users can view that communication and Facilitator's response in the meeting conversation.
 
@@ -120,6 +127,8 @@ Microsoft has not stated what happens on arrival, so plan on the basis that no s
 
 Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Its prerequisites are an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, and the page says only licensed users can initiate Facilitator; unlicensed users can see others' prompts and Facilitator's responses.
 
+Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before using Teams, according to Manage Teams licenses.
+
 A price, meter or licence specific to Meeting Shared Files is not yet published. The roadmap item names Microsoft Teams and Microsoft Copilot (Microsoft 365) as the products. The known indirect cost is admin and communication time for users and organisers.
 
 ## Scope
@@ -140,7 +149,7 @@ The roadmap describes users adding files and links, meeting participants receivi
 - Pilot with a small group of Copilot-licensed organisers and test who can open a shared file, including an invited guest.
 
 ### After rollout
-- Review support requests about files visible to the wrong participants and decide whether to restrict Facilitator for those groups.
+- Review support requests about files visible to the wrong participants and decide whether to allow or block Facilitator for the organisation.
 - Re-read the Facilitator and meeting policy pages for a setting that governs the feature, and add it to your runbook if one appears.
 
 ## Governance controls
@@ -170,11 +179,4 @@ Per the Facilitator page, Facilitator is allowed by default, and if all apps are
 risk: Medium. The roadmap says content added to a meeting is shared automatically with all participants and used by AI in the meeting, and Microsoft Learn documents no setting for the feature yet.
 cost: Low. The only documented cost is admin time; Facilitator is included with a Microsoft Copilot licence, and licensing specific to Meeting Shared Files is not yet published.
 impact: Medium. Users who add files and every participant who receives them notice it, and Facilitator answers in the meeting for everyone to see.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing.notes; Cost and licensing / licensing: The licensing model is included for a new option within Teams, with feature-specific licensing unpublished. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Keep licensing.model as 'included'. Add to licensing.notes and Cost and licensing: 'Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before using Teams, according to Manage Teams licenses.' Add https://learn.microsoft.com/microsoftteams/user-access to sources. Retain the distinct Facilitator prerequisites and feature-specific licensing gap. | Source: https://learn.microsoft.com/microsoftteams/user-access
-- [contradicted, minor] Governance guidance: After rollout; controls[0] / consistency: The checklist recommends restricting Facilitator for groups, but no group-availability control appears in the controls table. | Found: After rollout: 'decide whether to restrict Facilitator for those groups.' controls[0]: 'Whether Facilitator is allowed or blocked for the organisation'; scope: 'tenant'. | Fix: Replace the After rollout bullet with: 'Review support requests about files visible to the wrong participants and decide whether to allow or block Facilitator for the organisation.' This uses the existing tenant-level row without adding a control.
 -->

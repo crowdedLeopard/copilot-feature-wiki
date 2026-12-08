@@ -4,12 +4,12 @@ slug: "microsoft-teams-improved-device-settings-experience-on-teams-rooms-on-and
 roadmapId: 581965
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft plans to reorganise the on-device admin settings on Teams Rooms on Android. It affects admins who configure rooms at the console. Microsoft has not stated a default or any admin action; target January CY2027."
+summary: "Microsoft plans to reorganise the on-device admin settings on Teams Rooms on Android. It affects admins who configure rooms at the console. Microsoft has not stated a default or any admin action; target February CY2027."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -46,6 +46,9 @@ sources:
   - title: "teamworkDevice resource type"
     url: "https://learn.microsoft.com/graph/api/resources/teamworkdevice?view=graph-rest-beta"
     kind: "learn"
+  - title: "Transitioning Teams Android Device Management from Teams Admin Center to the Teams Rooms Pro Management Portal"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-one-stop-admin-portal-for-teams-devices-with-teams-rooms-pro-management"]
 controls:
@@ -73,8 +76,8 @@ controls:
     note: "Path is as Learn documents it today; navigation will change. Set on the device. Licence comparison lists Show meeting names under Pro only. Historical documentation only: Graph beta APIs unsupported after November 2025."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-12-02"
-roadmapModified: "2026-12-01T23:59:32"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-11-24"
     note: "New briefing on the planned redesign of the on-device admin settings for Teams Rooms on Android; Microsoft Learn does not describe the redesign yet."
@@ -92,19 +95,23 @@ changes:
     note: "Corrected the portal path in the risk assessment to end at category and setting, removed the licence stocktaking checklist step, and updated the cloud list to match the roadmap record, which now includes GCC, GCC High and DoD."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
-version: 4
+  - date: "2026-12-08"
+    note: "Added Microsoft's schedule for retiring Teams Rooms on Android administration in the Teams admin center and the option to import configuration profiles as settings templates; updated the target to February CY2027 to match the roadmap record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 4
+  date: "2026-12-08"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "7cb5dd5a48c79cb51c0612a5d951eb49"
+  hash: "7d6893d73d1c361e31b0cea25c992cd9"
 ---
 
 ## What's changing
@@ -113,7 +120,7 @@ Microsoft plans to redesign the on-device admin settings on Teams Rooms on Andro
 
 Microsoft Learn does not describe this redesign yet, so what follows about its behaviour is the roadmap's description. Learn documents the current on-device settings as **Teams Admin Settings** on a Teams Rooms on Android device, with sections such as General (for example Bluetooth beaconing) and Meetings (for example Show meeting names).
 
-The roadmap item gives the status as In development and the target as January CY2027. The release phase is General Availability, the clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and the platform is Android. The target date is Microsoft's plan, not a commitment.
+The roadmap item gives the status as In development and the target as February CY2027. The release phase is General Availability, the clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and the platform is Android. The target date is Microsoft's plan, not a commitment.
 
 ## Why it matters
 
@@ -158,7 +165,7 @@ The roadmap names no prerequisite. Learn documents that changing settings from t
 ### Before rollout
 
 - Record the current value of Show meeting names in Teams Admin Settings on a representative Teams Rooms on Android device.
-- Tell room technicians that the roadmap targets the settings layout change for January CY2027.
+- Tell room technicians that the roadmap targets the settings layout change for February CY2027.
 
 ### At rollout
 
@@ -182,7 +189,7 @@ The roadmap names no prerequisite. Learn documents that changing settings from t
 </tbody>
 </table>
 
-Learn documents two places to change these settings: on the device under Teams Admin Settings, and remotely from the Teams Rooms Pro Management portal. Learn also says some Android settings can be updated with the Teams Rooms on Android configuration profile in the Teams admin center; it has no row in the table.
+Learn documents two places to change these settings: on the device under Teams Admin Settings, and remotely from the Teams Rooms Pro Management portal. Learn also says some Android settings can be updated with the Teams Rooms on Android configuration profile in the Teams admin center; it has no row in the table. Microsoft's [transition guidance](https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1), however, schedules retirement of Teams Rooms on Android administration in Teams admin center by the end of November 2026 in public clouds, by December 15th in GCC-H and DoD, and by January 30th in GCC; existing configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal.
 
 Remote changes from the portal need role-based access control permissions for Rooms Management, and Learn says settings management is available only for signed-in devices. Learn retains documentation for Update-MgBetaTeamworkDeviceConfiguration, including Bluetooth beaconing and hiding meeting names. The underlying Graph teamworkDevice APIs are deprecated and no longer supported after November 2025; this is not supported automation for the redesign. Nothing in the sources says whether the redesign can be deferred or switched off.
 
@@ -199,8 +206,8 @@ cost: Low. The only cost the sources show is admin time to relearn the layout; t
 impact: Low. The roadmap item is about admins finding and changing device settings at the console, so the people who notice are those who configure Teams Rooms on Android devices.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls; Open questions / applicability: Learn says some Android settings can also be updated through the Teams Rooms on Android configuration profile in Teams admin center. | Found: You can also update this setting using the Teams Rooms on Android configuration profile in the Teams admin center. | Fix: After this sentence add: 'Microsoft's transition guidance, however, schedules retirement of Teams Rooms on Android administration in Teams admin center by the end of November 2026 in public clouds, by December 15th in GCC-H and DoD, and by January 30th in GCC; existing configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal.' Cite https://learn.microsoft.com/microsoftteams/rooms/aboutunifieddevicemanagement-pmp1, which states 'SIP, MTR-A and Panels devices administration experience in TAC will start deprecating by Mid-November and will complete by end of November' and gives the government-cloud dates in its Migration Timeline. | Source: https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh
+- [supported, minor] Governance controls / behaviour: Existing Teams admin center configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal. | Found: If your organization already uses configuration profiles in Teams Admin Center (TAC) for Teams Rooms on Android devices, IP phones, or Teams Panels, you can import those profiles as settings templates ... Settings > Device settings > Templates (Preview) tab > Import Configuration Profiles | Fix: Replace the final clause of the transition paragraph with: 'existing configuration profiles can be imported as settings templates in the Teams Rooms Pro Management portal, where the settings documentation labels the Templates tab as Preview.' The documentation is https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings. | Source: https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings
 -->

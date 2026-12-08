@@ -5,7 +5,7 @@ roadmapId: 481823
 topic: "m365-copilot"
 products: ["SharePoint","Microsoft Copilot (Microsoft 365)"]
 summary: "The roadmap plans SharePoint agents in Teams mobile group chats and meetings. Microsoft has not stated the default or a feature-specific control, so existing agent controls are what an administrator has today."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -90,7 +90,7 @@ controls:
     note: "Requires at least the License Administrator or User Administrator role. Users without a Microsoft Copilot licence can instead be covered by pay-as-you-go billing for SharePoint agents."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-08"
 roadmapModified: "2025-04-01T23:30:25"
 changes:
   - date: "2026-11-22"
@@ -111,6 +111,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-08"
+  lastSeen: "2026-12-08"
 version: 3
 verification:
   status: "verified-with-gaps"
