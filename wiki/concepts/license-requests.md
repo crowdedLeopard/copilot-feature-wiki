@@ -5,7 +5,7 @@ slug: "license-requests"
 summary: "The Microsoft 365 admin center process through which users ask an administrator for a product licence instead of buying it themselves, and where administrators approve, reject, share or redirect those requests."
 created: "2026-12-08"
 updated: "2026-12-08"
-version: 1
+version: 2
 tags: ["license-requests","licensing","m365-admin-center","m365-copilot","admin-controls","cost-management","planner","powershell","self-service-purchases"]
 covers: []
 sources:
@@ -55,7 +55,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Licenses > Requests > request > Select a product > Turn apps and services on or off"
+      path: "Billing > Licenses > Requests > request > Approve > Select a product > Turn apps and services on or off"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests"
     api: null
     note: "Set during approval. Approval can instead license users through Assign license by adding people to the following security group."
@@ -63,7 +63,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Billing > Licenses > Requests > Connect your request process > Use my organization's request process"
+      path: "Billing > Licenses > Requests > Connect your request process > Use your request process > Use my organization's request process"
       docs: "https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests"
     api: null
     note: "When on, the Requests tab displays no new requests."
@@ -90,18 +90,22 @@ changes:
     note: "New concept page explaining self-service license requests, the self-service purchase setting that routes users to them, and where requests are approved."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-08"
+    note: "Corrected the approval path to put Approve before Select a product, added the take-over exception to licence assignment in user-bought subscriptions, and added the Use your request process pane to its path."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "7a2aec66324341f46be5b94c2f3b0bac"
+  contradicted: 0
+  attempts: 0
+  hash: "148f67b64340c881d2e6590501a648ed"
 ---
 
 ## What it is
@@ -120,7 +124,7 @@ Assigning licences outside the request flow is explained on [Licensing and licen
 
 ## Why it matters
 
-The request queue is where the decision on who receives a paid product is taken, so it is the point at which licence spend and access are approved. Its counterpart is self-service purchase: Microsoft states that all new products are set by default to allow users to make a self-service purchase, and that an administrator cannot assign or unassign licences in a subscription a user bought. Blocking self-service purchase for a product is what moves users from buying it themselves to asking.
+The request queue is where the decision on who receives a paid product is taken, so it is the point at which licence spend and access are approved. Its counterpart is self-service purchase: Microsoft states that all new products are set by default to allow users to make a self-service purchase, and that an administrator cannot assign or unassign licences in a subscription a user bought unless the administrator first takes over the subscription. Blocking self-service purchase for a product is what moves users from buying it themselves to asking.
 
 Where the queue is not watched, requests wait and users go without the product; where it is approved in bulk, licences are spent without a check on need. Microsoft also describes requests arriving after a Planner 30-day trial and from Copilot Chat limit notices, so expect volume to follow trials and usage limits as well as blocked purchases ([Planner task history](/features/planner-task-history/) is one example).
 
@@ -148,8 +152,8 @@ The cost of each product requested is set on that product's licensing page, not 
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can buy or trial a product themselves, which decides whether they buy it or request it</strong><br><small>Tenant</small><br><small class="controls__note">Set per product. Admin center: Global Administrator. MSCommerce: Global or Billing Administrator. Can take up to 72 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Org settings › Services › Self-service trials and purchases › product › Do not allow <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId &lt;ProductID&gt; -Value &quot;Disabled&quot;</code> <a href="https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users' licence requests are approved or rejected</strong><br><small>User</small><br><small class="controls__note">User Administrator or License Administrator. Unticked users are rejected by Approve x - Reject y.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Approve <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which product, and which of its apps and services, an approved user receives</strong><br><small>User</small><br><small class="controls__note">Set during approval. Approval can instead license users through Assign license by adding people to the following security group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Select a product › Turn apps and services on or off <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users are sent to the organisation's own request process instead of the built-in queue</strong><br><small>Tenant</small><br><small class="controls__note">When on, the Requests tab displays no new requests.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › Connect your request process › Use my organization's request process <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which product, and which of its apps and services, an approved user receives</strong><br><small>User</small><br><small class="controls__note">Set during approval. Approval can instead license users through Assign license by adding people to the following security group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › request › Approve › Select a product › Turn apps and services on or off <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users are sent to the organisation's own request process instead of the built-in queue</strong><br><small>Tenant</small><br><small class="controls__note">When on, the Requests tab displays no new requests.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › Connect your request process › Use your request process › Use my organization's request process <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who outside the admin center is asked to decide on a request</strong><br><small class="controls__note">One request per share. The recipient replies by email; an administrator then approves or denies.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › Requests › Share request › request › Share request <a href="https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Where admins review and approve or deny Microsoft 365 Copilot licence requests</strong><br><small>User</small><br><small class="controls__note">Described in the Microsoft 365 Copilot release notes for September 23, 2026.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>License Requests <a href="https://learn.microsoft.com/microsoft-365/copilot/release-notes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -177,11 +181,8 @@ Microsoft documents no audit event specific to approving a request. The audit lo
 - Is there a Microsoft Graph or PowerShell interface to list, approve or reject licence requests?
 - What happens when a request is approved for a product with no available licences?
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].ui / admin-path: The product and apps control is reached through Billing > Licenses > Requests > request > Select a product > Turn apps and services on or off. | Found: Select all checkboxes, then select Approve. ... If you have more than one product, under Select a product, select the one that you want to use to assign licenses for. ... To deny users access to certain apps and services, expand Turn apps and services on or off | Fix: In controls[2].ui.path and its rendered table cell, insert the approval action before product selection: 'Billing > Licenses > Requests > request > Approve > Select a product > Turn apps and services on or off'. The cited page places Approve (or Approve x - Reject y for partial approval) before Select a product. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests
-- [contradicted, blocker] Why it matters / behaviour: An administrator cannot assign or unassign licences in a subscription a user bought. | Found: As an admin, you can't assign or unassign licenses for a purchase or trial subscription bought by a user in your organization. However, you can Take over a self-service purchase or trial subscription, and then assign or unassign licenses. | Fix: Replace the clause with 'an administrator cannot assign or unassign licences in a subscription a user bought unless the administrator first takes over the subscription', preserving the exception documented at https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins. | Source: https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: The organisation's request process is selected through Billing > Licenses > Requests > Connect your request process > Use my organization's request process. | Found: Select Connect your request process. ... In the Use your request process pane, select the Use my organization's request process check box. | Fix: Include the intervening pane heading in controls[3].ui.path and its rendered table cell: 'Billing > Licenses > Requests > Connect your request process > Use your request process > Use my organization's request process'. This is an omitted pane heading, not a missing choice. | Source: https://learn.microsoft.com/microsoft-365/commerce/licenses/manage-license-requests
+- [supported, minor] What it is; title; summary / behaviour: Users can request a product licence from an administrator directly inside the product instead of buying it themselves. | Found: You can request a license from your admin directly in the product. | Fix: Add https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license to sources to support the in-product request description. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/request-premium-license
 -->

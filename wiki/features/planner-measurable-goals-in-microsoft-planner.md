@@ -111,7 +111,21 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 55 statements contradicted, 4 unconfirmed; taken offline until corrected"
   - date: "2026-12-08"
     note: "Corrected held statements: removed claims that progress notes are exported and that goal values are visible to every plan member; narrowed the Excel export wording; clarified trial-setting roles and licence-request costs."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
 version: 2
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-08"
+  version: 2
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "51b5dbcb793408fe5a149db2348b5990"
 ---
 
 ## What's changing
@@ -204,4 +218,10 @@ The admin centre steps for self-service trial settings require Global Administra
 risk: Low. This is a user-entered extension to goals in existing plans; assess the sensitivity of the figures and their planned Excel export.
 cost: Low. Goals already needs Planner Plan 1, Planner and Project Plan 3 or Microsoft 365 Copilot; no separate licence or meter for measurable values is published, so the cost is admin and adoption time.
 impact: Low. Only people licensed for Goals who track goals in their plans notice the new fields; Microsoft 365 suite licences do not include Goals.
+-->
+
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].api / command: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service purchases and trials. | Found: Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False | Fix: Add to the row note: 'The MSCommerce reference instead documents Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value "Disabled" for the same setting.' The reference is https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell, already in sources. | Source: https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups
 -->

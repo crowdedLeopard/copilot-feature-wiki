@@ -73,15 +73,17 @@ changes:
     note: "Correction: Company Portal is now described as optional with Setup Assistant with modern authentication, the Entra role requirement and Profiles path are completed, the factory-reset exception is added, and Azure Government now covers GCC High and DoD."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 91 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 91
-  confirmed: 90
+  claims: 80
+  confirmed: 79
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -181,9 +183,9 @@ cost: Low. The only cost the sources show is admin time to migrate policies; an 
 impact: Medium. Intune administrators who create enrolment policies notice first, and people setting up new corporate iPhones and iPads see different authentication choices and a locked wait at the end of setup.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Device group control is reached through Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Device group in Microsoft Intune admin center. | Found: Choose a token, and then select Enrollment policies. / Select Create policy > iOS/iPadOS. / For Basics, give the policy a Name and Description / Select Next. / On the Device group tab, optionally select a Microsoft Entra security group | Fix: Include the pass-through Basics wizard page: Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Basics > Device group. Apply this to controls[0].ui.path and its rendered table text; the cited setup page documents the sequence. | Source: https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios
-- [contradicted, minor] Governance guidance versus Governance controls table / consistency: The governance checklist asks readers to check or configure several controls that do not appear in the controls table. | Found: set one as the default / Review Await final configuration / Review the Enrollment time grouping failures report. The table has only: Entra security group used for enrollment time grouping in an iOS/iPadOS policy. | Fix: The checklist controls with no table row are the Profiles inventory, authentication method, Company Portal deployment, security group creation and ownership, custom-role permission assignment, default enrollment policy, Await final configuration, failures report and device policy reassignment. These checklist steps are not represented by the existing Device group row; do not add control rows as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Device group is reached in Intune through Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Device group. | Found: Select Create policy > iOS/iPadOS. For Basics, give the policy a Name and Description for administrative purposes. Select Next. On the Device group tab, optionally select a Microsoft Entra security group | Fix: Include the pass-through Basics page in controls[0].ui.path and the rendered table: Devices > Device onboarding > Enrollment > Apple mobile > Enrollment program tokens > token > Enrollment policies > Create policy > iOS/iPadOS > Basics > Device group. The cited setup page documents this sequence. | Source: https://learn.microsoft.com/intune/device-enrollment/apple/setup-automated-ios
+- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Every control the governance checklist tells readers to configure or review is represented in the controls table. | Found: Checklist: Inventory existing profiles; Decide the authentication method; deploy it explicitly; grant a policy author; set one as the default; Review Await final configuration; Review the Enrollment time grouping failures report. Table: only the enrollment time grouping security group. | Fix: The checklist steps for Profiles inventory, authentication method, Company Portal deployment, security group creation and ownership, custom-role permission assignment, default enrollment policy, Await final configuration, failures reporting and device policy reassignment have no corresponding controls-table rows. These steps are not represented by the Device group row; do not add rows as part of this correction.
 -->

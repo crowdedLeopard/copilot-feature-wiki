@@ -1,0 +1,476 @@
+{
+  "slug": "outlook-print-calendar-events-in-new-outlook-and-teams",
+  "roadmapId": 551199,
+  "title": "Outlook and Teams: print calendar events with a choice of full or shortened attendee list",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 35,
+    "confirmed": 33,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The final open question incorrectly says the roadmap lists Outlook on the web as the platform: the record says Web, while its description names new Outlook for Windows and the Teams calendar. Keep Outlook on the web coverage explicitly unconfirmed. The assertion that nothing ever prints automatically also goes beyond the evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes basic calendar event printing options in new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have basic options for printing calendar events in #newoutlookforwindows and Teams calendar",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap also describes these print options in the Teams calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have basic options for printing calendar events in #newoutlookforwindows and Teams calendar",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "A checkbox lets the user choose to show all attendees on the printout.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including choosing whether to show all attendees or display a shortened list of up to 10 attendees via a checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The alternative attendee list contains up to 10 attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "display a shortened list of up to 10 attendees via a checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), with no US Government cloud listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The platform field in the roadmap record is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The capability is user-opt-in: users choose to use the print options, with no feature-specific admin switch documented.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "including choosing whether to show all attendees or display a shortened list of up to 10 attendees via a checkbox. Searched: Outlook calendar event printing admin enable disable switch default automatic; checked EAC, OWA PowerShell and Teams policy references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; Why it matters; Scope: Roles",
+      "type": "absence",
+      "claim": "No feature-specific administrator action or configuration role is documented for these print options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar event printing admin enable disable switch default automatic; Teams calendar print policy. Opened EAC mailbox-policy creation, Set-OwaMailboxPolicy and Teams settings and policies reference; no printing prerequisite or feature-specific role found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included, based on the existing Exchange Online entitlement for Outlook calendar access rather than a separately published printing entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Microsoft Exchange Online is a hosted messaging solution that delivers email, calendar, contacts, and tasks from PCs, the web, and mobile devices. Each user who accesses the Exchange Online service must be assigned to a subscription plan",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Exchange Online feature table lists Outlook on the web in every named Business, Enterprise, F3 and standalone Exchange plan column, subject to footnotes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "| Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence or add-on specific to the calendar print options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar print license charge meter; Outlook Teams calendar print events attendees 10 checkbox admin policy disable printing licensing. Opened Exchange Online service description and new Outlook overview; no printing-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no charge specific to these calendar print options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar print license charge meter. Opened Exchange Online service description and new Outlook overview; neither states a calendar-printing charge, and search results supplied none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented specifically for these calendar print options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook calendar print license charge meter. Opened Exchange Online service description; no calendar-printing meter found. Search results about Universal Print and Power Platform meters did not establish a meter for this Outlook feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the feature-specific calendar print options at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook print calendar attendees; new Outlook Teams print calendar events user select Print all attendees checkbox. Opened new Outlook overview and release notes; results described other printing scenarios, not this checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The cited new Outlook release notes do not mention these calendar event print options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: print in the fetched Release notes for Outlook for Windows (new). The two matches concern the File tab when composing email and a popped-out message window, not calendar event printing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not specify the other basic print options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have basic options for printing calendar events in #newoutlookforwindows and Teams calendar, including choosing whether to show all attendees or display a shortened list of up to 10 attendees via a checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions: first question",
+      "type": "absence",
+      "claim": "The initial selection of the attendee checkbox is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Teams print calendar events user select Print all attendees checkbox; Outlook calendar event printing admin enable disable switch default automatic. Read roadmap, new Outlook overview and release notes; no initial checkbox value found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui and controls[0].api; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No dedicated admin UI or automation control is documented for calendar event printing or its attendee-list contents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: calendar printing policy Outlook; Teams calendar print policy; Set-OwaMailboxPolicy print calendar. Opened EAC mailbox-policy creation, Set-OwaMailboxPolicy and Teams settings and policies reference. Found calendar-wide and attachment controls, but no dedicated calendar-printing control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The EAC mailbox-policy feature list contains no printing-specific setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: calendar printing policy Outlook. Read the full EAC feature list in Create a mailbox policy in Exchange Online for Outlook on the web and the new Outlook for Windows; it lists Calendar under Time management, but no printing-specific feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "PrintWithoutDownloadEnabled is the only print-named parameter in the cited Set-OwaMailboxPolicy reference.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: print throughout the fetched Set-OwaMailboxPolicy reference and Set-OwaMailboxPolicy print calendar in Learn. The syntax and parameter headings show only PrintWithoutDownloadEnabled as a print-named parameter; the other match is a blocked file extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "PrintWithoutDownloadEnabled controls printing supported attachments without downloading them in Outlook on the web, rather than calendar events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The PrintWithoutDownloadEnabled specifies whether to allow printing of supported files without downloading the attachment in Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Outlook on the web mailbox policies also affect new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "All mailbox policies set for Outlook on the web will also affect new Outlook for Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Teams settings and policies reference lists no printing setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams calendar print policy; print throughout the fetched Teams settings and policies reference. No print match occurred in that reference, including its PowerShell-only policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "New Outlook functionality is flighted to different release rings as for Microsoft 365 for the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
+      "quote": "New functionality is flighted to different release rings, as is the case for Microsoft 365 for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Tenants or individual users enrolled in Targeted release can receive new Outlook features early.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
+      "quote": "Some tenants or individual users in organizations could opt to get early access to features by enrolling in the Targeted release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes changing what a printout can contain, not granting access to additional calendar data.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "basic options for printing calendar events in #newoutlookforwindows and Teams calendar, including choosing whether to show all attendees or display a shortened list of up to 10 attendees via a checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description concerns print options rather than a new sign-in, permission or connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will now have basic options for printing calendar events in #newoutlookforwindows and Teams calendar, including choosing whether to show all attendees or display a shortened list of up to 10 attendees via a checkbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The user starts every print and nothing prints on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: new Outlook Teams print calendar events user select Print all attendees checkbox; Outlook calendar event printing admin enable disable switch default automatic. Read roadmap, new Outlook overview and release notes; none states this universal behaviour guarantee.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'The roadmap describes users choosing the attendee list through a checkbox.'"
+    },
+    {
+      "n": 34,
+      "where": "Open questions: final question",
+      "type": "record",
+      "claim": "The roadmap record lists Outlook on the web as the platform.",
+      "status": "contradicted",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]; description: \"printing calendar events in #newoutlookforwindows and Teams calendar\"",
+      "severity": "blocker",
+      "fix": "Replace the final question with: 'Does the same print option reach Outlook on the web? The record lists the platform as Web but names new Outlook for Windows and the Teams calendar in its description. Watch the roadmap item.'"
+    },
+    {
+      "n": 35,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-08-26T22:50:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-26T22:50:58\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:38.812Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=551199",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

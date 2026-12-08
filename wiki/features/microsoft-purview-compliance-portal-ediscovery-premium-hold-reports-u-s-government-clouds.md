@@ -88,15 +88,17 @@ changes:
     note: "Correction: role-assignment path now includes the Role groups for Microsoft Purview solutions heading; target date updated to May CY2027 to match the current roadmap record."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

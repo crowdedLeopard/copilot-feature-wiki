@@ -101,18 +101,20 @@ changes:
     note: "Corrected after the independent check: who can grant System Administrator, the Owner-team role call, risk rating, licence wording and a few paths; removed checklist steps that had no controls row."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 76
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "96c00512dcbeaa9d83bf43c54fd0ae01"
 ---
 
@@ -225,8 +227,10 @@ cost: Low. The preview page names no licence or meter for this feature, so the k
 impact: Low. Only administrators who hold System Administrator or Environment Admin access in finance and operations environments notice the change; end users see nothing documented.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Preview prerequisites / admin-path: The solution-update route is Power Platform admin center > Manage > Environments > environment > Settings > Resources > Dynamics 365 apps. | Found: On the Environments page, select an environment. 5. In the command bar, expand Resources, and then select Dynamics 365 apps. | Fix: Replace the solution-update path in Scope with 'Power Platform admin center > Manage > Environments > environment > Resources > Dynamics 365 apps'; remove 'Settings >'. Keep the existing instruction to find Unified User Management and select Update when available. The route is documented at https://learn.microsoft.com/power-platform/admin/manage-apps. | Source: https://learn.microsoft.com/power-platform/admin/manage-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Users and permissions > Teams > team > Manage security roles > System Administrator reaches the team role control. | Found: Select the three dots next to the team that has the System Administrator role. 2. Select Manage security roles. 3. Scroll to System Administrator and then check or clear the System Administrator selection. | Fix: Replace controls[2].ui.path and the rendered path with 'Manage > Environments > environment > Settings > Users and permissions > Teams > team > three dots > Manage security roles > System Administrator'. The cited preview page gives the three-dot menu step. | Source: https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management
+- [supported, minor] controls[2].ui; rendered controls table / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Users and permissions > Teams > team > Manage security roles > System Administrator reaches the team-role control. | Found: Select the three dots next to the team that has the System Administrator role. 2. Select Manage security roles. 3. Scroll to System Administrator and then check or clear the System Administrator selection. | Fix: Replace controls[2].ui.path and the rendered route with 'Manage > Environments > environment > Settings > Users and permissions > Teams > team > three dots > Manage security roles > System Administrator'. The omitted three-dot menu is documented at https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management. | Source: https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management
 -->

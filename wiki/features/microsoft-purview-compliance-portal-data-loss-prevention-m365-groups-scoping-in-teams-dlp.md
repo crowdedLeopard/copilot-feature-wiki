@@ -76,15 +76,17 @@ changes:
     note: "Corrected the Set-DlpCompliancePolicy row: -AddTeamsLocation edits the Teams inclusion list, not the location choice; the admin path now starts after the portal name."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 45
+  confirmed: 44
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -186,9 +188,9 @@ cost: Low. The roadmap item names no new meter or licence; the Learn page says T
 impact: Medium. Users in tenants with group-scoped Teams DLP policies are the ones who may notice blocked or flagged messages in chats; tenants without such policies see no change.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: second paragraph / cost: The OCR cost estimator can estimate scanning charges. | Found: You can use the OCR cost estimator tool (preview) to estimate your optical character recognition (OCR) scanning costs. The tool scans your selected locations ... and projects how much OCR processing will cost before you enable it. | Fix: Change 'through the OCR cost estimator' to 'through the OCR cost estimator (preview)'. The preview designation is stated at https://learn.microsoft.com/purview/ocr-cost-estimator. | Source: https://learn.microsoft.com/purview/ocr-cost-estimator
-- [contradicted, minor] Governance guidance; controls / consistency: The checklist names OCR settings, simulation mode, DLP alerts and Activity explorer without corresponding controls-table rows. | Found: 'Check whether OCR is enabled for Teams chat'; 'Test the rules ... in simulation'; 'Review DLP alerts and Activity explorer'. The only controls-table row is 'Whether a DLP policy applies to Teams chat and channel messages'. | Fix: The Before rollout steps checking OCR and using simulation mode, and the After rollout step reviewing DLP alerts and Activity explorer, have no corresponding controls-table rows. Do not treat the Teams location row as documenting those controls.
+- [supported, minor] Cost and licensing: second paragraph / cost: The OCR cost estimator estimates OCR scanning charges. | Found: You can use the OCR cost estimator tool (preview) to estimate your optical character recognition (OCR) scanning costs. | Fix: Replace 'through the OCR cost estimator' with 'through the OCR cost estimator (preview)' and cite https://learn.microsoft.com/purview/ocr-cost-estimator. | Source: https://learn.microsoft.com/purview/ocr-cost-estimator
+- [contradicted, minor] Governance guidance; controls / consistency: The checklist names OCR configuration, simulation mode, DLP alerts and Activity explorer without corresponding controls-table rows. | Found: 'Check whether OCR is enabled for Teams chat'; 'Test the rules ... in simulation'; 'Review DLP alerts and Activity explorer'. The only row governs whether a DLP policy applies to Teams chat and channel messages. | Fix: The Before rollout steps checking OCR and using simulation mode, and the After rollout step reviewing DLP alerts and Activity explorer, have no corresponding controls-table rows. Remove 'using the Teams location row in the controls table' from the simulation step: that row does not document simulation mode.
 -->

@@ -119,19 +119,23 @@ changes:
     note: "New briefing: Planner tab launched in Teams shared and private channels, on by default, with a tenant-wide PowerShell switch to turn it off."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 69 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: removed the claim that channel plan tasks reach external participants (Microsoft Learn does not say whether they can open the tab) and reworded the premium licensing clause from the Planner service description."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "f02f4b94dda3b0f8651cb6f78348ed32"
+  claims: 67
+  confirmed: 66
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "3c485f19fe39d5db24ae891b56db62ac"
 ---
 
 ## What's changing
@@ -146,7 +150,7 @@ The roadmap item is **Launched**, release phase General Availability, with a tar
 
 ## Why it matters
 
-Private and shared channels exist to limit who sees their content, and a shared channel can include people outside the organisation through Microsoft Entra B2B direct connect. A plan in one of these channels follows the channel's membership, not the parent team's, so the tasks, assignees and due dates in it reach whoever is in the channel, including external participants where a shared channel has them.
+Private and shared channels exist to limit who sees their content, and a shared channel can include people outside the organisation through Microsoft Entra B2B direct connect. A plan in one of these channels uses the membership defined by that channel. Microsoft Learn does not state whether external participants can open or edit its Planner tab.
 
 Because Microsoft Learn says the tab is enabled by default, users can create plans in these channels without an administrator acting. The decision for the service owner is whether to leave the tab on tenant-wide, and what to tell owners of shared channels with external participants before they put work there. Deciding early matters: turning the tab off later also blocks access to plans already created in these channels.
 
@@ -169,7 +173,7 @@ Because Microsoft Learn says the tab is enabled by default, users can create pla
 
 ## Cost and licensing
 
-- **Licence:** the [Planner admin page for Teams](https://learn.microsoft.com/microsoftteams/manage-planner-app) says 'Users with a Microsoft 365 license are entitled to the Planner app'; premium capabilities need a Planner premium licence such as Planner Plan 1, Project Plan 3 or Project Plan 5. The [Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) says Planner can be added as a tab in a channel or chat and that Teams integration requires a Microsoft Teams licence.
+- **Licence:** the [Planner admin page for Teams](https://learn.microsoft.com/microsoftteams/manage-planner-app) says 'Users with a Microsoft 365 license are entitled to the Planner app'. Premium entitlements depend on the user's licence; the [Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists Microsoft 365 Copilot alongside Planner Plan 1 and Planner and Project Plan 3. The Planner service description says Planner can be added as a tab in a channel or chat and that Teams integration requires a Microsoft Teams licence.
 - **Meter:** Microsoft publishes no meter or separate price for the Planner tab in shared and private channels at the time of writing (December 2026).
 - **Indirect costs:** admin time to decide on the tenant switch and brief shared channel owners. The Planner security page says Purview integration depends on an appropriate Purview licence (like the E5 licence).
 
@@ -236,7 +240,5 @@ impact: Medium. Owners and members of shared and private channels notice the new
 <!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: tasks, assignees and due dates reach external participants / availability: Tasks, assignees and due dates in a channel plan reach external participants whenever the shared channel has them. | Found: Searched: Planner shared channel external participants B2B direct connect open edit tasks attachments; Planner tab shared channel external participants support tasks B2B direct connect Planner tab. Read Planner security, shared-channels and B2B direct-connect excerpts; none establishes this Planner  | Fix: Replace the sentence with: "A plan in one of these channels uses the membership defined by that channel. Microsoft Learn does not state whether external participants can open or edit its Planner tab." The current assertion also conflicts with the uncertainty stated under Risk assessment and Open questions.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: premium capabilities / licensing: The cited Planner admin page requires a Planner premium licence, such as Planner Plan 1, Project Plan 3 or Project Plan 5, for premium capabilities. | Found: Users with a Planner premium license such as Planner Plan 1, Project Plan 3, or Project Plan 5, can use the premium capabilities in Planner. | Fix: Replace the premium-licensing clause with: "Premium entitlements depend on the user's licence; the Planner service description lists Microsoft 365 Copilot alongside Planner Plan 1 and Planner and Project Plan 3." Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description alongside the admin page. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
+- [contradicted, blocker] Scope: Admin requirements; controls[0].note / role: The channel-tab disable instructions identify the required credentials as Microsoft Entra admin credentials without specifying the prerequisite global admin role. | Found: You must be a global admin to run the Planner Tenant Admin Powershell Commands. | Fix: In Scope's Admin requirements and controls[0].note, replace 'Microsoft Entra admin credentials' with 'Microsoft Entra credentials for a global admin'. Cite https://learn.microsoft.com/planner/prerequisites-for-powershell for the role requirement; preserve the local PowerShell and prerequisite instructions. | Source: https://learn.microsoft.com/planner/prerequisites-for-powershell
 -->

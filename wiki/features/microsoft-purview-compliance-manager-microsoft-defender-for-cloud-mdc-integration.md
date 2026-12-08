@@ -74,17 +74,19 @@ changes:
     note: "Corrected after verification: removed the unsupported 'optional until you set it up' wording from the summary and dropped two After rollout checklist items that had no row in the controls table."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-11-25"
+  status: "verified-with-gaps"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "7cafdab2dc12f59bebc2e22fefe1a0fa"
 ---
@@ -176,4 +178,10 @@ The one row is today's Compliance Manager setting for automatic testing. It does
 risk: Low. Learn describes setup steps in Azure and Defender for Cloud before cloud signals reach Compliance Manager, and the data is compliance test status. What happens on arrival in the US Government clouds is not stated.
 cost: Variable. The meter is the Defender for Cloud plan: Foundational CSPM is free, Defender CSPM is billed on enabled resources, and the compliance dashboard page says non-default standards need a paid plan. Compliance Manager licensing depends on your agreement.
 impact: Low. Compliance and security administrators who build assessments and improvement actions notice it; Learn does not describe a change for end users.
+-->
+
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist instructs the reader to select assessment services and subscription scope, but the controls table has no corresponding row. | Found: Create the assessment in Compliance Manager, choose the service and the subscriptions in scope ... Controls: Automatic testing of improvement actions (does not cover actions for services Defender for Cloud supports). | Fix: Replace the At rollout bullet with: 'Allow up to 24 hours for data from connected AWS or GCP accounts before comparing results.' This removes the unmatched configuration instruction without adding a control row.
 -->

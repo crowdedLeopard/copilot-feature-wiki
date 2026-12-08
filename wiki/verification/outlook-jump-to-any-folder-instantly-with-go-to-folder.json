@@ -1,0 +1,427 @@
+{
+  "slug": "outlook-jump-to-any-folder-instantly-with-go-to-folder",
+  "roadmapId": 559801,
+  "title": "Outlook: Go to Folder finds and opens any mail folder by name, with Ctrl+Y",
+  "status": "verified",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 32,
+    "confirmed": 32,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing matches the roadmap and Microsoft's release notes. The product-level licensing and user-chosen navigation behaviour support its assessments, and independent searches found no documented Go to Folder administrative control or feature-specific charge.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Go to Folder searches for and navigates to folders in the user's mailbox by name.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now quickly search for and navigate to any folder in your mailbox using the new Go to Folder feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Typing a few letters of the folder name lets the user jump to the folder instead of scrolling.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Instead of scrolling through long folder lists, just press Ctrl+Y or access it from your accounts context menu to instantly find what you need. Type a few letters of the folder name and jump straight there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "The user can open Go to Folder with Ctrl+Y.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes opening Go to Folder from the accounts context menu.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Instead of scrolling through long folder lists, just press Ctrl+Y or access it from your accounts context menu to instantly find what you need.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Scope",
+      "type": "availability",
+      "claim": "The release notes document Go to Folder in new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "# Release notes for Outlook for Windows (new)\n\n## August 14, 2026\n\n- You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap includes Web as well as Desktop, supporting the briefing's Outlook on the web scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web and tags new Outlook for Windows, without naming classic Outlook, Mac or mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]\n#newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-12T22:47:48.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-12T22:47:48\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope; changes",
+      "type": "date",
+      "claim": "The new Outlook release notes list Go to Folder under August 14, 2026, later than the roadmap's May target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## August 14, 2026\n\n- You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release notes call the entry point the mailbox context menu, rather than the roadmap's accounts context menu.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Beyond the release-note entry, Learn does not describe this feature's behaviour in detail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"Go to Folder\"; new Outlook \"Ctrl+Y\" \"Go\" folder release notes. Opened release-notes-outlook-new; results supplied the same entry in regular and Targeted Release notes, not a detailed feature description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The default state is user-opt-in: each user chooses to invoke the navigation dialog.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook \"Go to Folder\" disable enable policy Cloud Policy. Opened policy-management and both cited Exchange references; no feature switch found. Release notes say: \"You can now open the Go to Folder dialog with Ctrl+Y or from the mailbox context menu.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under Outlook's existing product licensing, rather than a published feature-specific entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Using desktop Outlook with a Microsoft 365 organisational email address requires a plan including the desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Business Basic provides web and mobile Outlook access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "The licensing page requires Microsoft 365 Frontline users to use web and mobile Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "### Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\n\nNo.\n\nUsers with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to Go to Folder is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook \"Go to Folder\" licensing cost price. Opened licensing-options and release-notes-outlook-new; they document product licensing and the navigation feature, but no feature-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or separate charge specific to Go to Folder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook \"Go to Folder\" licensing cost price; \"Go to Folder\" Outlook license pricing shared mailbox archive keyboard shortcuts. Opened licensing-options and release-notes-outlook-new; no feature-specific meter or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0] (both null sides); summary; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrative UI setting or automation control specifically governing Go to Folder as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook \"Go to Folder\" disable enable policy Cloud Policy; \"Go to Folder\" Outlook policy admin Set-OwaMailboxPolicy Set-MailboxMessageConfiguration. Opened policy-management and both cited cmdlet references; no feature-specific control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-OwaMailboxPolicy reference has no parameter for Go to Folder or keyboard shortcuts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Go to Folder\" Outlook policy admin Set-OwaMailboxPolicy Set-MailboxMessageConfiguration. Opened the cited Set-OwaMailboxPolicy reference and searched its full fetched text for keyboard, shortcut and Go to Folder; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-MailboxMessageConfiguration reference has no parameter for Go to Folder or keyboard shortcuts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Go to Folder\" Outlook policy admin Set-OwaMailboxPolicy Set-MailboxMessageConfiguration. Opened the cited Set-MailboxMessageConfiguration reference and searched its full fetched text for keyboard, shortcut and Go to Folder; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The cited release notes state that new Outlook for Windows is currently not available in Azure Government.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Outlook for Windows (new) is currently not available in Azure Government. Please check the roadmap for any future announcements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes mailbox-folder navigation, not newly granted access to folders or mailboxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now quickly search for and navigate to any folder in your mailbox using the new Go to Folder feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap description nor the release-note entry mentions changes to sign-in, permissions or delegation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"Go to Folder\"; new Outlook \"Ctrl+Y\" \"Go\" folder release notes. Read the full roadmap description and the release-note entry; both describe opening or navigating to folders, without sign-in, permissions or delegation changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The described operation navigates to a folder; the roadmap does not describe moving, deleting or sharing mail as part of Go to Folder.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now quickly search for and navigate to any folder in your mailbox using the new Go to Folder feature.\nType a few letters of the folder name and jump straight there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether Go to Folder searches shared or delegate mailboxes and other added accounts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Go to Folder\" Outlook license pricing shared mailbox archive keyboard shortcuts; Outlook \"Go to Folder\" \"Ctrl+Y\" admin policy keyboard shortcuts licensing shared archive. Opened release-notes-outlook-new; no feature-specific shared/delegate or cross-account search scope found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:38.375Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559801",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxmessageconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

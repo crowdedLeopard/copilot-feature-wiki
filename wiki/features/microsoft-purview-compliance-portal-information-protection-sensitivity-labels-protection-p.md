@@ -97,15 +97,17 @@ changes:
     note: "Corrected the roles: policy authors need the Information Protection role group plus four reader roles; enabling Data policy enforcement needs Data source admin plus IAM roles. Risk lowered to low; asset-count and pricing wording narrowed; edit/delete path completed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 73
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -210,9 +212,9 @@ cost: Variable. Microsoft's prerequisite is a Microsoft 365 E5 licence plus the 
 impact: Medium. Information Protection admins and data source administrators set it up, and anyone who reads labelled blobs or Data Lake files in scope notices when access is restricted.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: Microsoft separately lists sensitivity label protection policy support for Microsoft Fabric as roadmap item 420331. | Found: "id": 420331, "title": "Microsoft Purview compliance portal: Information Protection - Sensitivity labels protection policy support for Microsoft Fabric" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=420331 to sources for this sentence, or remove the sentence about the separate Fabric roadmap item.
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: The governance checklist instructs role assignment and source registration/scanning without corresponding controls-table rows. | Found: Assign the Information Protection role-group roles plus Data Map Reader, Insights Reader, Scan Reader and Source Reader to policy authors. ... Register and scan one non-production storage account first ... Where each control lives. | Fix: The Before rollout role-assignment step and At rollout source-registration/scanning step have no corresponding controls-table rows. Remove these checklist instructions; retain the verified permissions and prerequisites in Risk assessment and Scope. Do not add new control rows in this correction.
+- [supported, minor] What's changing / record: Microsoft separately lists protection-policy support for Microsoft Fabric as roadmap item 420331. | Found: "id": 420331, "title": "Microsoft Purview compliance portal: Information Protection - Sensitivity labels protection policy support for Microsoft Fabric" | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=420331 to sources for this sentence, or remove the sentence.
+- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls / consistency: The checklist instructs role assignment and source registration/scanning without corresponding controls-table rows. | Found: Assign the Information Protection role-group roles plus Data Map Reader, Insights Reader, Scan Reader and Source Reader to policy authors. ... Register and scan one non-production storage account first ... Where each control lives. | Fix: Remove the Before rollout role-assignment instruction. Replace the At rollout registration/scanning instruction with 'Enable Data policy enforcement on the non-production storage source selected for the pilot.' Keep the permissions and prerequisites in Risk assessment and Scope; do not add control rows.
 -->

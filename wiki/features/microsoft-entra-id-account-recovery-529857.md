@@ -120,15 +120,17 @@ changes:
     note: "Corrected after the independent check: the profile control now covers issuer, validation rules and purpose (the API documents no user-group assignment), and three control paths now reach the setting."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 104 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 104
+  confirmed: 104
   unconfirmed: 0
   contradicted: 0
   attempts: 0

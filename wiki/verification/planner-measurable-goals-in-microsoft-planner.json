@@ -2,37 +2,813 @@
   "slug": "planner-measurable-goals-in-microsoft-planner",
   "roadmapId": 581741,
   "title": "Planner: measurable values for goals, with progress notes and Excel export",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-08",
   "version": 2,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 1,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-08",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 57,
+    "confirmed": 57,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
+  "summary": "The roadmap details, Goals licensing and actionable governance controls are supported. Microsoft gives two different parameter forms for blocking self-service purchases; the briefing's cited form is documented, but the alternative in the MSCommerce reference should be acknowledged.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to let users set an initial value on a Planner goal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set initial, target, current, and aspirational values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to let users set a target value on a Planner goal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set initial, target, current, and aspirational values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to let users set a current value on a Planner goal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set initial, target, current, and aspirational values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to let users set an aspirational value on a Planner goal.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set initial, target, current, and aspirational values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes capturing progress updates in a goal's Notes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "capture progress updates in Notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Current values will appear directly in the Goals grid.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "View current values directly in the Goals grid",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Users will open goal details to make updates.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "open goal details to make updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap includes the new value fields when goals are exported to Excel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "include the new fields when exporting goals to Excel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026, not a committed launch date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; controls[1].note; rationales",
+      "type": "licensing",
+      "claim": "The Planner service description lists Goals with Planner Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Goals | No | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; controls[1].note; rationales",
+      "type": "licensing",
+      "claim": "The Planner service description lists Goals with Planner and Project Plan 3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Goals | No | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; licensing.notes; What's changing; Cost and licensing; Scope; controls[1].note; rationales",
+      "type": "licensing",
+      "claim": "The Planner service description lists Goals with Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Goals | No | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "licensing.notes; What's changing; Why it matters; Cost and licensing; rationale: impact",
+      "type": "licensing",
+      "claim": "A Microsoft 365 or Office 365 suite licence alone does not include Goals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "In this service description, Microsoft 365 refers to Planner capabilities included with eligible Microsoft 365 and Office 365 suites for Commercial and Academic audiences.\n|  | Goals | No | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Licence; Governance guidance; Governance controls",
+      "type": "licensing",
+      "claim": "As new fields within Goals, measurable values fall within the documented Goals licence entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Goals | No | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "licensing",
+      "claim": "The service description lists Export to Excel for every licence column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| **Plan analysis and reporting** | Export to Excel | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the measurable goal values.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/planner \"measurable\" \"goals\"; \"Planner\" \"measurable goals\" \"licensing\". Opened Planner service description, Planner for admins and plannerGoal reference; none describes the four measurable-value fields.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide admin UI or API switch specific to Goals or measurable goal values is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Goals admin center setting enable disable measurable goal values; Planner Goals Set-PlannerConfiguration Microsoft Graph configuration disable goals. Opened disable-planner, turn-off-outlook-calendar-sync, turn-off-planner-agent and plannerGoal; no Goals switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration documents a parameter for turning off Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Set-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration documents a parameter for turning off calendar sync.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync",
+      "quote": "Set-PlannerConfiguration -AllowCalendarSharing $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration documents a parameter for turning off Planner Agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+      "quote": "To turn off Planner Agent and Planner Agent chat for all users:\nSet-PlannerConfiguration -AllowPlannerCopilot $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The capability is user-opt-in: users choose to enter goal values, with no documented feature-specific admin enablement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner Goals admin center setting enable disable measurable goal values; Planner Goals Set-PlannerConfiguration Microsoft Graph configuration disable goals. Read Planner admin/configuration pages and roadmap: \"Set initial, target, current, and aspirational values\"; no admin switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Goals has an add-on entitlement relative to Planner included in Microsoft 365 suites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner includes capabilities available through Microsoft 365 and Office 365 suites, with additional capabilities available through Planner Plan 1, Planner and Project Plan 3 subscriptions, and Microsoft 365 Copilot, depending on licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to measurable values is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"measurable goals\" \"licensing\"; Planner measurable goal values price licensing initial aspirational. Opened Planner service description and Planner for admins; Goals has entitlements, but no separate measurable-values licence is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "No price specific to measurable values is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner measurable goal values price licensing initial aspirational; site:learn.microsoft.com \"Planner\" \"goals\" \"price\" \"metered\". Opened Planner service description, Planner for admins and Planner trial/licence page; no measurable-values price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is described for the measurable-values feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"Planner\" \"goals\" \"price\" \"metered\". Opened Planner service description, plannerGoal and List goals. The service description mentions metered Planner APIs generally, but no meter for measurable goal values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The service description says some Planner APIs in Microsoft Graph are metered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Some Planner APIs in Microsoft Graph are metered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "In Microsoft Graph beta, applications with Tasks.Read.All can list a plan's goals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/plannerplan-list-goals?view=graph-rest-beta",
+      "quote": "Retrieve the plannerGoal objects associated with a plannerPlan object.\n| Application | Tasks.Read.All | Tasks.ReadWrite.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The Graph beta plannerGoal resource lists no measurable-value properties.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph \"plannerGoal\" \"currentValue\". Opened plannerGoal and List goals beta references; properties are displayName, finishDate, id, notes, planId, priority, startDate and status, with no initial, target, current or aspirational value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes fields on goals, not a new sign-in, connection or permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Define and track measurable outcomes for your goals in Planner. Set initial, target, current, and aspirational values, and capture progress updates in Notes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes users setting values and does not describe automatic calculation of the current value.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Set initial, target, current, and aspirational values, and capture progress updates in Notes. View current values directly in the Goals grid, open goal details to make updates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "licensing",
+      "claim": "Users in the same unified plan can have different capabilities depending on their assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "A unified plan doesn't require every member of the plan to have the same license. Users can collaborate in the same plan, while the capabilities available to each user depend on their assigned license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Users can start a 30-day Planner and Project Plan 3 trial.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "By signing up for a Planner and Project Plan 3 trial, they can experience the advanced features in Planner for 30 days at no cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "The documented 30-day Planner and Project Plan 3 trial is at no cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "By signing up for a Planner and Project Plan 3 trial, they can experience the advanced features in Planner for 30 days at no cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The Planner and Project Plan 3 trial includes managing goals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "Plan 3 includes features such as task history, advanced dependencies, custom calendars, timeline (Gantt) view, sprints, custom fields, people view, and managing goals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "At the end of the trial, users can request a Planner and Project Plan 3 licence from their admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "At the end of the 30-day trial, they can request a Planner and Project Plan 3 license from their Microsoft 365 administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "An approved request can be fulfilled with an existing available licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "Select a request and then choose from an available license via the drop-down menu under Select a product. You can see the number of available licenses, so you can manage these requests by plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "cost",
+      "claim": "Extra subscriptions are an alternative to assigning existing licences, not an unavoidable cost of every request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "You can assign existing licenses or buy extra subscriptions through existing agreements for users assigned to self-service purchases or trials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Plan type",
+      "type": "availability",
+      "claim": "The Planner admin overview describes Goals among the capabilities Microsoft Copilot users get in unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Additional capabilities in unified plans are available based on whether the user has Microsoft Copilot\nFor example, users with Microsoft Copilot can use premium and AI-powered capabilities included with that license, such as Planner Agent, Goals, task scheduling, task history, and task dependencies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Plan type",
+      "type": "availability",
+      "claim": "The downgrade page instead says Goals are only available in premium plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/plan-downgrade",
+      "quote": "Features such as Timelines, Custom fields, and Goals are only available in premium plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Admin roles",
+      "type": "absence",
+      "claim": "No admin role specific to Goals is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/planner \"Goals\" \"administrator\"; Planner Goals admin center setting enable disable measurable goal values. Opened Planner for admins and Planner security/privacy/compliance; the latter says there are no special administrative roles for Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses assigns the selected licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The self-service control is at Microsoft 365 admin center > Settings > Org settings > Services > Self-service trials and purchases > product > Do not allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "go to the Settings > Org settings page.\n2. On the Services tab of the Org settings page, select Self-service trials and purchases.\n4. To manage the settings for a specific product, select the product name.\n5. ... select Allow, Allow for trials only, or Do not allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False disables a product's self-service purchases and trials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+      "quote": "Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Enabled $False",
+      "severity": "minor",
+      "fix": "Add to the row note: 'The MSCommerce reference instead documents Update-MSCommerceProductPolicy -PolicyId AllowSelfServicePurchase -ProductId <ProductId> -Value \"Disabled\" for the same setting.' The reference is https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell, already in sources."
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The admin centre steps for the self-service setting require Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "You must be a Global Administrator to do the following steps. Partners who are Admins On Behalf Of (AOBO) a customer must have a role that is set to Global Administrator to do the following steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "The MSCommerce module permits Global or Billing Administrators to change product policies for their tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
+      "quote": "The Global or Billing Administrator role for your tenant to change the MSCommerce product policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the self-service policy can take up to 72 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+      "quote": "It can take up to 72 hours for the policy to be disabled and changes to occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].note; Cost and licensing; Governance guidance",
+      "type": "applicability",
+      "claim": "The self-service control is documented for Project trials, and disabling those trials leaves users able to request a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/project-for-the-web/manage-self-service-purchases-org-trials-for-msproject",
+      "quote": "If trials are disabled, users won't be allowed to start a trial, but rather will be given the ability to request a license for Microsoft Project.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Planner trials page says admins can turn licence requests on or off in the Microsoft 365 admin center, without giving a navigation path.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+      "quote": "Enable or disable license requests: To control who can access the trial and when, you can use the Microsoft 365 Admin Center, you can turn the option for people in your organization to request a license on or off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The service description does not identify the goals API as one of its metered APIs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"Planner\" \"goals\" \"price\" \"metered\". Read the Planner service description's API row and entitlement footnote: it says some Planner APIs are metered, without naming the goals API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not say existing goals or plans change on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/planner \"measurable\" \"goals\"; \"Planner\" \"measurable goals\" \"licensing\". Read the roadmap description, Planner for admins and service description; none describes migration or automatic changes to existing goals or plans.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:31.005Z",
+    "summary": {
+      "links": 16,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581741",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/understand-planner-trial-and-license-assignments",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/plan-downgrade",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/turn-off-planner-agent",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/plannergoal?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/plannerplan-list-goals?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/allowselfservicepurchase-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/project-for-the-web/manage-self-service-purchases-org-trials-for-msproject",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a licence that includes Goals",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a licence that includes Goals",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can start self-service trials or purchases of a product",
+        "docs": "https://learn.microsoft.com/microsoft-365/commerce/subscriptions/manage-self-service-purchases-admins",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Self-service trials and purchases",
+          "product",
+          "Do not allow"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can start self-service trials or purchases of a product",
+        "docs": "https://learn.microsoft.com/microsoft-copilot-studio/admin-block-viral-signups",
+        "reachable": true,
+        "token": "Update-MSCommerceProductPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
   "history": [
     {
       "date": "2026-12-08",
       "status": "held",
       "version": 1,
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "held",
+      "version": 2,
+      "model": "none"
     }
   ]
 }

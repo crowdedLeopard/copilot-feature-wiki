@@ -85,10 +85,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -195,8 +197,9 @@ cost: Low. The only cost the sources show is administrator time to review scope 
 impact: Low. Purview administrators who create adaptive scopes would notice; the roadmap item describes no change for end users.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist asks readers to confirm Scope Manager role assignments without representing that review in the controls table. | Found: Confirm who holds the Scope Manager role ... Controls: Whether a scope evaluates recipient and site owner lifecycle status; Scope query, including excluding or targeting inactive mailboxes today; Scope membership review, including added and removed members. | Fix: Replace the third Before rollout bullet with: "Decide which team will own the new setting once Microsoft names the role that manages it."
+- [supported, minor] What's changing; Scope / record: Roadmap item 568785 describes the same feature for Worldwide with separate dates. | Found: 568785: "title": "Microsoft Purview: Adaptive Scope evaluation control with recipient and site owner lifecycle status"; "targetDate": "April CY2027"; "previewDate": "December CY2026"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=568785 to sources as 'Microsoft 365 Roadmap item 568785', kind roadmap, for the comparison verified against that item's raw roadmap record.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist requests a review of Scope Manager role assignments without a corresponding control row. | Found: Confirm who holds the Scope Manager role ... Controls: Whether a scope evaluates recipient and site owner lifecycle status; Scope query, including excluding or targeting inactive mailboxes today; Scope membership review, including added and removed members. | Fix: Replace the third Before rollout bullet with: "Decide which team will own the new setting once Microsoft names the role that manages it."
 -->

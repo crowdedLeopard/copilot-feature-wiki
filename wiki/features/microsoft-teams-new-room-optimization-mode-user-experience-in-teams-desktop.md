@@ -12,13 +12,13 @@ platforms: ["Desktop","Teams and Surface Devices"]
 targetDate: "August CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "medium"
 impact: "medium"
-defaultState: "unknown"
-action: "prepare"
+defaultState: "on"
+action: "act-now"
 licensing:
   model: "add-on"
-  notes: "Speaker recognition in BYOD rooms needs the room host to hold a Microsoft Teams Premium or Copilot licence. Microsoft's support article names no licence for the rest of meeting room mode. Associating peripherals to rooms in the Pro Management portal needs at least one Pro, Premium or Teams Shared Device licence."
+  notes: "Speaker recognition in BYOD rooms needs the room host to hold a Microsoft Teams Premium or Copilot licence. Microsoft's support article names no licence for the rest of meeting room mode. Associating peripherals to rooms in the Pro Management portal needs at least one Pro, Premium or Teams Shared Space (formerly Teams Shared Device) licence."
 audiences: ["m365-admin","service-owner","security","change-adoption"]
 tags: ["teams","byod-rooms","pro-management-portal","speaker-attribution","voice-and-face-recognition","teams-premium","telemetry","powershell"]
 sources:
@@ -45,6 +45,12 @@ sources:
     kind: "learn"
   - title: "Admins - Manage transcription and captions for Teams meetings"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions"
+    kind: "learn"
+  - title: "Microsoft Teams add-on licenses"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing"
+    kind: "learn"
+  - title: "Microsoft Teams Premium - Overview for admins"
+    url: "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-dod-envir","microsoft-teams-teams-shared-display-mode-and-peripheral-detection-available-for-gcc-h-and","voice-and-face-recognition","teams-premium"]
@@ -106,19 +112,23 @@ changes:
     note: "New briefing: room optimisation mode in Teams desktop, with the peripheral data, speaker attribution and transcription policies that govern it."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the default state to on (the mode activates automatically for recognised or admin-associated room peripherals), raised cost to medium for the add-on licence BYOD speaker recognition needs, set action to act-now, and gave the Teams Shared Space licence its current name."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 60
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "f21f064d15f1535841a2fd7660c1fe0f"
+  contradicted: 0
+  attempts: 0
+  hash: "4808e69bee19ce4de82e90f901d50dca"
 ---
 
 ## What's changing
@@ -135,13 +145,13 @@ The support article says that turning the mode on:
 
 The mode can start without the user choosing it. When a laptop is connected to a room's audio peripheral by USB, Teams suggests **Room Audio** on the pre-join screen if the peripheral is known to be in a shared space. It moves the user to Room Audio automatically if the peripheral is a device Microsoft knows is common in meeting rooms, or if an admin has associated it with a BYOD (bring your own device) room in the Teams Rooms Pro Management portal. Disconnecting the laptop ends the mode.
 
-The roadmap item lists the change as Launched, General Availability, with a target of August CY2026, for the Worldwide cloud on Desktop and Teams and Surface Devices. Microsoft has not stated whether the redesigned experience reaches every user on arrival.
+The roadmap item lists the change as Launched, General Availability, with a target of August CY2026, for the Worldwide cloud on Desktop and Teams and Surface Devices. Meeting room mode can activate automatically when a connected audio peripheral is recognised by Microsoft as common in meeting rooms, or has been associated with a BYOD room by an administrator; users can also activate it manually.
 
 ## Why it matters
 
 The roadmap item presents this as the replacement for shared display mode, in a new place and covering more room features. The change to watch is attribution: once the mode is on, Teams can name the people speaking in the room in transcripts, using voice profiles stored in your tenant, and the Teams AI policy setting that governs this in BYOD rooms defaults to Enabled. Tenants that never decided on speaker attribution in BYOD rooms should decide now.
 
-Automatic activation also depends on peripheral data the Teams client sends to Microsoft's cloud. Turning that data off for a group stops admin-associated rooms from activating the experience for those users. Microsoft has not stated what happens on arrival if nobody acts, but no source says the existing policies stop applying, so the policies you set for shared display mode and speaker attribution remain the levers.
+Automatic activation also depends on peripheral data the Teams client sends to Microsoft's cloud. Turning that data off for a group stops admin-associated rooms from activating the experience for those users. Meeting room mode can activate automatically when a connected audio peripheral is recognised by Microsoft as common in meeting rooms, or has been associated with a BYOD room by an administrator; users can also activate it manually. No source says the existing policies stop applying, so the policies you set for shared display mode and speaker attribution remain the levers.
 
 ## Risk assessment
 
@@ -163,7 +173,7 @@ Automatic activation also depends on peripheral data the Teams client sends to M
 
 **Licence.** Microsoft's support article for meeting room mode names no licence for the mode. For speaker recognition in BYOD rooms, the [voice recognition page](https://learn.microsoft.com/microsoftteams/rooms/voice-recognition) says the room host, the person who connects their laptop to the speaker, should have a Teams Premium or Copilot licence.
 
-**Portal.** Associating peripherals with rooms, which makes Teams switch users to Room Audio automatically, is done in the Pro Management portal; the [BYOD rooms page](https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device) says portal access needs at least one Pro, Premium or Teams Shared Device licence.
+**Portal.** Associating peripherals with rooms, which makes Teams switch users to Room Audio automatically, is done in the Pro Management portal; the [BYOD rooms page](https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device) says portal access needs at least one Pro, Premium or Teams Shared Space (formerly Teams Shared Device) licence.
 
 **Meter.** No meter is documented for this feature.
 
@@ -221,16 +231,6 @@ Both Teams policies are per-user and set in PowerShell; Microsoft Learn gives no
 
 <!-- rationale
 risk: Medium. The mode can turn on speaker attribution in BYOD rooms, where the Teams AI policy setting is Enabled by default, and relies on peripheral data the Teams client sends; both have PowerShell policy controls.
-cost: Low. Microsoft names no licence for the room mode itself; speaker recognition in BYOD rooms needs the room host to hold Teams Premium or a Copilot licence. The main cost is admin time and user communication.
+cost: Medium. BYOD speaker recognition requires the room host to hold Teams Premium or Copilot; hosts without either entitlement need an add-on licence. Policy configuration and user communication also take admin time.
 impact: Medium. People who take meetings from their laptop in focus or huddle rooms without a Teams Rooms system notice it: their audio device, room screen output and attribution change.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters / default: The default state is unknown because Microsoft has not stated what happens on arrival if nobody acts. | Found: If a connected peripheral is known to Microsoft as a device commonly found in meeting rooms, Teams will automatically transition you to the Room Audio option. This optimizes room mode when you join. | Fix: Set defaultState to on: the standard asks what happens for the intended users without admin action, not whether every user receives the redesign at once. Replace both statements that arrival behaviour is unstated with: 'Meeting room mode can activate automatically when a connected audio peripheral is recognised by Microsoft as common in meeting rooms, or has been associated with a BYOD room by an administrator; users can also activate it manually.' Cite https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214. | Source: https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: A low cost rating describes the change despite its documented add-on entitlement for room hosts using speaker recognition. | Found: cost: "low"; licensing.model: "add-on"; "speaker recognition in BYOD rooms needs the room host to hold Teams Premium or a Copilot licence." | Fix: Set cost to medium under the standard's 'add-on licences for a subset of users' definition. Replace the cost rationale with: 'Medium. BYOD speaker recognition requires the room host to hold Teams Premium or Copilot; hosts without either entitlement need an add-on licence. Policy configuration and user communication also take admin time.' The requirement is documented at https://learn.microsoft.com/microsoftteams/rooms/voice-recognition.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Portal / licensing: Access to the Pro Management portal needs at least one Pro, Premium or Teams Shared Device licence. | Found: To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license. | Fix: Keep the cited portal requirement but change 'Teams Shared Device' to 'Teams Shared Space (formerly Teams Shared Device)' in the licensing notes and Portal paragraph. Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing, which states that the licence was named Microsoft Teams Shared Devices before April 2026. | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is add-on, reflecting the premium entitlement for BYOD speaker recognition. | Found: Teams Premium is an add-on license that provides the following enhancements to Teams: | Fix: Add https://learn.microsoft.com/microsoftteams/enhanced-teams-experience to sources as 'Microsoft Teams Premium - Overview for admins'; it documents the add-on classification, while the already cited voice recognition article establishes its BYOD applicability. | Source: https://learn.microsoft.com/microsoftteams/enhanced-teams-experience
 -->

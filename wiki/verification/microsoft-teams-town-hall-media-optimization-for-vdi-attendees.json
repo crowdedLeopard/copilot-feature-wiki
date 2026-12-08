@@ -1,0 +1,672 @@
+{
+  "slug": "microsoft-teams-town-hall-media-optimization-for-vdi-attendees",
+  "roadmapId": 561648,
+  "title": "Microsoft Teams: town hall audio and video offloaded to the local device for VDI attendees",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 47)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 50,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the checklist incorrectly tells administrators that Get-CsTeamsVdiPolicy identifies affected users; it returns policy definitions, not user assignments. The roadmap facts, minimum versions and two policy-changing commands are supported, and the briefing correctly exposes Microsoft's conflicting preview and eCDN descriptions.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
+      "type": "record",
+      "claim": "Town hall attendee audio and video are offloaded from the virtual desktop to the local device with the new VDI optimisation, reducing virtual desktop resource usage.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Media streams are offloaded directly to the user’s local device, improving performance and delivering a high definition viewing experience while reducing virtual desktop resource usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap limits the change to Windows endpoints using the new VDI optimisation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Windows endpoints only using the new VDI optimization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Azure Virtual Desktop and Windows 365, Citrix, Omnissa and Amazon WorkSpaces.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Supported VDI platforms:\no\tAzure Virtual Desktop and Windows 365\no\tCitrix\no\tOmnissa\no\tAmazon WorkSpaces",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Captions remain supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All attendee interactivity features remain supported, including captions, DVR, reactions, streaming chat, and Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "DVR remains supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All attendee interactivity features remain supported, including captions, DVR, reactions, streaming chat, and Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Reactions remain supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All attendee interactivity features remain supported, including captions, DVR, reactions, streaming chat, and Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Streaming chat remains supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All attendee interactivity features remain supported, including captions, DVR, reactions, streaming chat, and Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Q&A remains supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "All attendee interactivity features remain supported, including captions, DVR, reactions, streaming chat, and Q&A.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "First-party and third-party eCDNs remain supported.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "First party and third party eCDNs are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Why it matters; Open questions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes eCDN peer-to-peer connections using the attendee endpoint's local network.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When enabled, the attendee’s endpoint establishes a direct peer to peer connection using the local device network, avoiding virtual desktop double hop traffic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The change arrives without additional administrator action for eligible users already using the new optimisation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "No action is required if the new optimization for Microsoft Teams is already enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "Learn describes town hall optimisation as public preview for Windows endpoints, unlike the roadmap's GA rollout classification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Townhall optimization is now in public preview for Windows endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The minimum Teams version for town hall optimisation is 26225.1803.5037.3180.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Minimum requirements: Teams 26225.1803.5037.3180.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The minimum Windows app version for town hall optimisation is 2.0.1186.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Windows app 2.0.1186.0",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The minimum Citrix Plugin version for town hall optimisation is 2026.15.1.1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Citrix Plugin 2026.15.1.1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The minimum Omnissa Horizon Client version for town hall optimisation is 2606.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Omnissa Horizon Client 2606",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The minimum Amazon WorkSpaces Client version for town hall optimisation is 5.33.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Amazon WorkSpaces Client 5.33.0.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Learn's large-scale events section still describes unoptimised attendee server-side rendering with high virtual desktop CPU, RAM and virtual channel consumption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Attendees joining these types of events aren't optimized (WebRTC or SlimCore), hence they default to server-side rendering, incurring in high resource consumption on the virtual desktop (mostly CPU, RAM, and virtual channel bandwidth).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "MsTeamsVdi.exe is the endpoint SlimCore media engine that executes the new optimisation's network activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The VDI Client app spawns a new process called MsTeamsVdi.exe, which is the new media engine (SlimCore) used for the new optimization. All the network activities are executed by this process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; What's changing",
+      "type": "default",
+      "claim": "VDI2Optimization defaults to Enabled at the Global org-wide level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Enable Teams policy**if necessary** for a specific user group (it's enabled by default at a Global org-wide level).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Once minimum requirements are met, Teams attempts to load in SlimCore optimised mode by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Once you meet all the minimum requirements, launching Teams for the first time will attempt to load in SlimCore optimized mode, by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Open questions",
+      "type": "behaviour",
+      "claim": "The Microsoft eCDN VDI page says client-side peering between thin clients is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+      "quote": "At this time, client-side peering, where peering works directly between thin clients, is not a supported scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "The Microsoft eCDN VDI page says town hall P2P traffic runs between VMs regardless of Teams VDI optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+      "quote": "As such, regardless of whether or not Microsoft Teams is VDI-optimized or browsers have Multimedia Redirection technology enabled, P2P for the TLE or Town Hall streams will be between VMs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The SlimCore media engine is delivered as an MSIX package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "SlimCore | Media engine (operating system specific, not VDI vendor specific). | Auto-updated to a new version with each new Teams version. | Approximately 50 MB. | MSIX package hosted on Microsoft's public Content Delivery Network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "The plugin automatically downloads and installs the appropriate SlimCore version without user or administrator intervention by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "By default, the MsTeamsPlugin automatically downloads and installs the right SlimCore media engine version without user or Admin intervention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Endpoint Group Policy must not block MSIX installations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "GPOs must not block MSIX installations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "AppLocker or App Control for Business can prevent MSIX package installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "AppLocker or App Control for Business can also prevent MSIX package installation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Scope; Open questions",
+      "type": "availability",
+      "claim": "Learn lists town hall attendee optimisation as unsupported on Mac endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "#### Unsupported Features in Mac\n\n- Townhall optimization as an attendee",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Disabled to prevent assigned users using VDI 2.0 optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "Set-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; controls[2].note; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "VDI2Optimization controls access to the whole SlimCore optimisation, including calls and meetings, and VDI partners' policy engines do not control that mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore. In other words, the VDI Partner's policy engines don't control the new optimization mode:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Teams admin center path for configuring VDI2Optimization.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams VDI policy VDI2Optimization Teams admin center UI assign policy'; opened learn.microsoft.com/microsoftteams/vdi-2 and the Set-CsTeamsVdiPolicy reference. Only PowerShell configuration was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].api; Governance controls; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Grant-CsTeamsVdiPolicy -Identity <user> -PolicyName <policy name> to assign a VDI policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+      "quote": "Grant-CsTeamsVdiPolicy -identity \"Ken Myer\" -PolicyName RestrictedUserPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy supports group assignment using -Group and -Rank.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+      "quote": "Grant-CsTeamsVdiPolicy\n    [[-PolicyName] <String>]\n    [-Group] <String>\n    -Rank <Int32>\n    [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy supports tenant-wide assignment using -Global.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+      "quote": "When you use this cmdlet without specifying a user identity, the policy applies to all users in your tenant. To skip a warning when you do this operation, specify \"-Global\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Teams admin center path specifically for assigning a Teams VDI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams VDI policy\" \"admin center\" assign'; opened vdi-2 and Grant-CsTeamsVdiPolicy. Results document VDI assignments through PowerShell; the generic Teams policy-assignment result does not identify VDI as an available admin-center policy type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].ui and api; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or API switch for town hall attendee offloading alone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams town hall VDI offloading optimization separate disable switch PowerShell policy'; opened vdi-2 and Set-CsTeamsVdiPolicy. No town-hall-specific parameter or UI control appeared; VDI2Optimization controls the whole mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on supported Teams subscriptions providing access to Teams desktop clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists town halls across Business, Enterprise, GCC, GCC High, DoD and Education plan categories.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Town halls (Teams events) | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specifically for town hall optimisation in VDI.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"townhall\" \"VDI\" \"license\" \"optimization\"' and 'Teams town hall VDI media optimization metered billing license fee'; opened vdi-2 and the Teams service description. No separate VDI town hall optimisation entitlement was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter or charge specifically for this optimisation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"VDI\" \"optimization\" \"price\" Teams SlimCore' and 'Teams town hall VDI media optimization metered billing license fee'; opened vdi-2 and the Teams service description. No optimisation-specific meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: Before rollout, second bullet",
+      "type": "command",
+      "claim": "Get-CsTeamsVdiPolicy can be used to check which users have VDI2Optimization set to Disabled.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy?view=teams-ps",
+      "quote": "Unique identifier of the policy to be returned. To refer to the global policy, use this syntax: -Identity global. To refer to a per-user policy, use syntax similar to this: -Identity SalesDepartmentPolicy.",
+      "severity": "blocker",
+      "fix": "Replace the bullet with: 'Use Get-CsTeamsVdiPolicy to inspect which VDI policies have VDI2Optimization set to Disabled.' The cmdlet retrieves policy definitions, not users or their effective assignments; the existing vdi-2 source also documents this narrower operation."
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: At rollout, first bullet",
+      "type": "behaviour",
+      "claim": "The VDI Status Indicator identifies whether the user is using SlimCore optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "It also shows if they're using the WebRTC optimization or the new Slimcore-based one by hovering their cursor over the **Optimized** banner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout, second bullet",
+      "type": "behaviour",
+      "claim": "eCDN analytics identifies users in nonoptimised VDI environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+      "quote": "In the eCDN Analytics Dashboard, users with nonoptimized VDI environments are identified with their corresponding VDI tech (Citrix, VMware, AVD). This identification appears in the OS field of the breakdown analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's VDI Status Indicator and eCDN analytics checks have matching controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'check the VDI Status Indicator' and 'Review eCDN analytics'. Table: optimisation policy, policy assignment and separate town hall switch only.",
+      "severity": "minor",
+      "fix": "The At rollout VDI Status Indicator check and After rollout eCDN analytics check have no controls-table rows. Remove those two monitoring clauses from the checklist to resolve the mismatch without adding control rows."
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "VDI optimisation shifts networking requirements to SlimCore on the user's device, requiring endpoint network planning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "VDI Administrators must discuss the following topics with their Networking teams since VDI optimization shifts some of the networking requirements to SlimCore running on the user's device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing: eCDN definition",
+      "type": "behaviour",
+      "claim": "Enterprise content delivery networks share live video between viewers to reduce corporate network load.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+      "quote": "With Microsoft eCDN enabled, VMs peer with each other and reduce the amount of bandwidth needed from the Internet (HTTP traffic from the video CDN).",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:37.630Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561648",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can be optimised with the new SlimCore-based VDI optimisation, which town hall offloading depends on",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users, groups or tenant a Teams VDI policy applies to",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Grant-CsTeamsVdiPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

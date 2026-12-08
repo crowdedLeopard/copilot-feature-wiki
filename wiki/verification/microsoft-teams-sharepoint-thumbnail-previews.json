@@ -1,0 +1,571 @@
+{
+  "slug": "microsoft-teams-sharepoint-thumbnail-previews",
+  "roadmapId": 561321,
+  "title": "Microsoft Teams: thumbnail preview cards for shared SharePoint page links",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 41)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 40,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The admin path, PowerShell command, licensing model and roadmap details are supported. However, the prose discounts a documented control whose stated scope is automatic URL previews in messages, and the assertion that everyone sees the card goes beyond the evidence about viewers without access.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Teams shows rich link preview cards when SharePoint pages are shared.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams on desktop now shows rich link previews when you share SharePoint pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The preview card contains a thumbnail image.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Links automatically expand into a visually appealing card with a thumbnail image and page description",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The preview card contains the page description.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Links automatically expand into a visually appealing card with a thumbnail image and page description",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature is on, with links expanding automatically without an administrator enabling the feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams on desktop now shows rich link previews when you share SharePoint pages. Links automatically expand into a visually appealing card",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Scope: Platforms not listed",
+      "type": "record",
+      "claim": "The record lists no mobile platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The description specifically names Teams on desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams on desktop now shows rich link previews when you share SharePoint pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-17T22:52:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-17T22:52:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not explain how the thumbnail and description are chosen.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Links automatically expand into a visually appealing card with a thumbnail image and page description, making it easier to understand and engage with shared SharePoint content directly in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not say whether this card also appears for SharePoint files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams on desktop now shows rich link previews when you share SharePoint pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not say what someone without page access sees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Links automatically expand into a visually appealing card with a thumbnail image and page description, making it easier to understand and engage with shared SharePoint content directly in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams on desktop now shows rich link previews when you share SharePoint pages. Links automatically expand into a visually appealing card with a thumbnail image and page description",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a display change for a shared link, not an action taken on the SharePoint page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Links automatically expand into a visually appealing card with a thumbnail image and page description, making it easier to understand and engage with shared SharePoint content directly in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "No Microsoft Learn description of this specific SharePoint page preview feature was found at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"SharePoint\" \"page\" \"thumbnail\" \"preview\"' and '\"561321\"'; read results for Share to Teams from web apps and SharePoint app dashboard cards, and opened Manage messaging policies in Teams. No description of this specific change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Messaging policies > policy > Edit > URL previews reaches the automatic URL preview setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "In the left navigation of the Microsoft Teams admin center, go to Messaging policies. Select the policy by clicking to the left of the policy name, and then select Edit. URL previews - Use this setting to turn automatic URL previewing on or off in messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowUrlPreviews $false disables automatic URL previewing for the identified messaging policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "Identity for the teams messaging policy you're modifying. Use this setting to turn automatic URL previewing on or off in messages. Set this to TRUE to turn on. Set this to FALSE to turn off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].governs; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "URL previews is a messaging policy setting controlling automatic URL previewing in messages for users assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "Messaging policies are used to control which chat and channel messaging features are available to users (owners and members) in Microsoft Teams. URL previews - Use this setting to turn automatic URL previewing on or off in messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Why it matters; Governance controls table",
+      "type": "default",
+      "claim": "URL previews is On in the default messaging policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| URL previews | On | Controls automatic URL previewing in messages. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users automatically receive the global (Org-wide default) messaging policy unless a custom policy is assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "You can use the global (Org-wide default) policy that's created automatically or create and assign custom messaging policies. Users in your organization will automatically get the global policy, unless you create and assign a custom policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A user can have only one messaging policy assigned at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "A user can only be assigned one messaging policy at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Scope: Configuring roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator can manage messaging policies through the Teams admin center and associated PowerShell controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including: ... Manage messaging, including messaging policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The command reference states that Optional Connected Experiences must also be enabled to allow URL previews.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+      "quote": "Note that Optional Connected Experiences must be also enabled for URL previews to be allowed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says a reboot may be necessary in certain instances to sync a messaging policy change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "To ensure syncing after a policy change, a reboot may be necessary for certain instances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model uses Teams' existing product entitlement for this new chat display option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | ... | Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Teams service description lists Chat in Teams Business, Enterprise and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | ... | Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to SharePoint page thumbnail previews in Teams.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams SharePoint thumbnail previews licensing pricing meter'; opened Microsoft Teams service description and read results for SharePoint service description. No feature-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft documents no meter specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams SharePoint thumbnail previews licensing pricing meter'; opened Teams service description; read Metered APIs and services in Microsoft Graph and SharePoint Embedded Billing meters search excerpts. None meters these Teams page preview cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; controls[1].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No separate SharePoint page preview card switch is documented in the Teams admin UI or PowerShell.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams SharePoint page previews separate admin setting PowerShell AllowUrlPreviews'; opened Manage messaging policies in Teams and searched Set-CsTeamsMessagingPolicy and Teams settings and policies reference for SharePoint and preview settings. No separate switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this page preview card renders its content for a recipient without access to the page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SharePoint\" \"page\" \"Teams\" \"previews\" \"permissions\"'; opened messaging policy docs; read SharePoint permissions search excerpts. Results on file previews and SharePoint app permissions do not establish this page-card behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented which page fields determine this card's thumbnail and description or how authors change them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"SharePoint\" \"page\" \"thumbnail\" \"preview\"'; opened messaging policy docs; read Share to Teams from web apps and Available dashboard cards search excerpts. Those other card mechanisms do not document this feature's field selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The correctly documented general URL previews control is presented with a note saying its effect on these cards needs confirmation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "URL previews - Use this setting to turn automatic URL previewing on or off in messages.",
+      "severity": "minor",
+      "fix": "Replace the note in front matter and the rendered table with: 'On in the default policy. Controls automatic URL previewing in messages. Teams Administrator.' The cited control's published reach already covers automatic message URL previews; retain testing as the wiki's advice rather than as an undocumented applicability requirement."
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether URL previews or any other setting governs these automatically expanded SharePoint page links.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "URL previews - Use this setting to turn automatic URL previewing on or off in messages.",
+      "severity": "blocker",
+      "fix": "Replace the prose caveats about undocumented URL previews applicability with: 'Microsoft documents URL previews as turning automatic URL previewing on or off in messages.' Remove the second Open questions bullet about whether this general control applies. The roadmap describes automatically expanded page links, which are within that published scope; keep the narrower absence of a separate SharePoint-specific switch."
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Data exposure; Scope: Who sees it; rationale: impact",
+      "type": "behaviour",
+      "claim": "Everyone in the Teams conversation, including anyone who receives the shared link, sees the page thumbnail and description.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"SharePoint\" \"page\" \"Teams\" \"previews\" \"permissions\"'; read the roadmap, messaging policy docs and SharePoint permissions results. No source establishes visibility to every recipient regardless of page access or messaging policy.",
+      "severity": "major",
+      "fix": "In Why it matters and Data exposure, replace the unconditional audience statement with: 'The roadmap describes a preview card containing the page thumbnail and description when a SharePoint page link is shared in Teams.' In Scope use 'People sharing SharePoint page links in Teams; recipient visibility without page access is not documented.' In the impact rationale replace 'Anyone who shares or receives SharePoint page links in Teams chats and channels sees the new card' with 'The roadmap describes new preview cards for SharePoint page links shared in Teams'."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:36.375Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561321",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/deploy-chat-teams-channels-microsoft-teams-landing-page",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether automatic URL previews appear in messages for users assigned a messaging policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+        "reachable": true,
+        "segments": [
+          "Messaging policies",
+          "Edit",
+          "URL previews"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether automatic URL previews appear in messages for users assigned a messaging policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMessagingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

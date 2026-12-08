@@ -1,0 +1,536 @@
+{
+  "slug": "microsoft-teams-support-human-interpreter-listening-mode-in-microsoft-teams-rooms-on-windo",
+  "roadmapId": 562050,
+  "title": "Microsoft Teams Rooms on Windows: listen to human interpreters in meetings with language interpretation",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 22)"
+    ]
+  },
+  "counts": {
+    "claims": 37,
+    "confirmed": 36,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The room licensing, release details and documented policy commands check out. However, the page goes beyond the documentation by ruling out a room-side setting: the sources establish an organiser policy, not that no room setting can affect listening mode. Narrow that statement to the documented organiser control.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Teams Rooms on Windows supports listening to human interpreter audio in a selected language.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams Rooms on Windows now supports human interpreter listening mode in meetings where organizers enable language interpretation in Meeting options, allowing room participants to select a language and hear interpreter audio.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: risk",
+      "type": "record",
+      "claim": "The room listening capability is used in meetings where the organiser enables language interpretation in Meeting options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "in meetings where organizers enable language interpretation in Meeting options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The meeting organiser designates attendees to act as human interpreters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Allows meeting organizers to configure a meeting for language interpretation, selecting attendees of the meeting to become interpreters that other attendees can select and listen to the real-time translation they provide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Room participants can select and change interpretation languages pre-set by the organiser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Languages, pre-set by the meeting organizer, can be selected and changed by participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Human interpreter listening mode was introduced in Teams Rooms on Windows version 5.6.135.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 5.6.135.0 (5/27/2026)\n\nIntroduced in this update:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The release notes date version 5.6.135.0 to 27 May 2026, earlier than the roadmap target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 5.6.135.0 (5/27/2026)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; controls[1].note",
+      "type": "licensing",
+      "claim": "Human interpreter listening mode is included with, and requires, Teams Rooms Pro on the room.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with the ![](../media/mtr-pro-icon.png) icon are available only with Teams Rooms Pro license.\nHuman interpreter listening mode support",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Rooms licensed with Teams Rooms Basic need Teams Rooms Pro to use this room listening feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with the ![](../media/mtr-pro-icon.png) icon are available only with Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Human interpreter listening mode is distinct from the automated Interpreter agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "The Interpreter agent, which enables real-time interpretation in up to nine languages so each participant can speak and listen in the language of their choice",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The release notes introduced Interpreter agent support on Teams Rooms on Windows in version 5.5.129.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 5.5.129.0 (1/28/2026)\n\nIntroduced in this update:\n\n- **Interpreter agent support during meetings**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices, and its description names Teams Rooms on Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "Listening is user-opt-in: the organiser enables interpretation and participants choose a language, without a documented room-side enablement prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Languages, pre-set by the meeting organizer, can be selected and changed by participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -LiveInterpretationEnabledType Disabled prevents enabling interpretation in Meeting Options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy\n    [[-Identity] <XdsIdentity>]\n[-LiveInterpretationEnabledType <String>]\n**Disabled**, prevents the option to be enabled in Meeting Options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents the language interpretation policy as PowerShell-only, not as a Teams admin center setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "**PowerShell-only recording & transcription policies**\n| LiveInterpretationEnabledType | DisabledUserOverride | This setting allows meeting organizers to configure a meeting for language interpretation and select attendees to become interpreters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "The default interpretation policy value is DisabledUserOverride, which allows users to enable interpretation although it is disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**DisabledUserOverride**, if you would like users to be able to use interpretation in meetings but by default it is disabled.\n| Default value: | DisabledUserOverride |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "LiveInterpretationEnabledType governs the organiser's ability to configure interpretation for the meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Allows meeting organizers to configure a meeting for language interpretation, selecting attendees of the meeting to become interpreters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance controls: second bullet",
+      "type": "applicability",
+      "claim": "Whether a room is offered listening mode depends on the organiser's policy, not on a setting for the room.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'human interpreter room policy', 'Teams Rooms human interpreter listening mode admin switch Pro Management Portal language interpretation configuration'. Opened Set-CsTeamsMeetingPolicy, rooms-release-note, pro-portal-settings, device-settings-available and xml-config-file.",
+      "severity": "blocker",
+      "fix": "Replace the second Governance controls bullet with: \"LiveInterpretationEnabledType governs whether the meeting organiser can turn on language interpretation in Meeting options.\" The supporting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. It does not establish that no room-side setting can affect listening mode."
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "Licences can be assigned at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Billing** > Licenses page.\n2. Select a product.\n3. On the product details page, select **Assign licenses**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Licence assignment requires at least the License Administrator or User Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing; controls[1]; Governance guidance",
+      "type": "licensing",
+      "claim": "Teams Rooms licences are assigned to room resource accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "This will allow you to assign the new license to your existing resource accounts, allow 24 hours, and then remove the legacy license from the accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Rooms Pro can be purchased through the Microsoft 365 admin center or a preferred sales channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Teams Rooms Pro licenses can be purchased through the Microsoft 365 admin center or your preferred sales channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Rooms",
+      "type": "availability",
+      "claim": "Teams Rooms Pro segment availability includes Commercial, Education, Non-Profit, GCC, GCC-High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| **Segment availability** | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Updates",
+      "type": "behaviour",
+      "claim": "The release notes describe Teams Rooms app updates through the Pro Management Portal or manually.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Teams Rooms app updates happen using the Pro Management Portal or manually. Updates are applied to the Teams Room application that is installed locally on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The release notes publish no separate charge or meter for human interpreter listening mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms human interpreter listening mode LiveInterpretationEnabledType licensing'. Opened rooms-release-note and rooms-licensing; the human interpreter entry specifies Pro licensing but no separate charge or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing: Organiser licence; Open questions",
+      "type": "absence",
+      "claim": "The Microsoft Learn administration and licensing documentation checked does not state a licence specific to organisers enabling human language interpretation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams language interpretation meeting organizer license requirement standard Teams Premium', 'language interpretation Teams license'. Opened plan-meetings, settings-policies-reference, Set-CsTeamsMeetingPolicy and Teams Premium licensing; no organiser licence stated for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Organiser licence",
+      "type": "absence",
+      "claim": "The Teams Premium licensing page does not list human language interpretation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams language interpretation meeting organizer license requirement standard Teams Premium'. Opened licensing-enhance-teams and searched its full fetched text for 'interpret' and 'multilingual'; no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The release notes describe no new storage or data source for human interpreter listening mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms human interpreter listening mode LiveInterpretationEnabledType licensing'. Opened rooms-release-note and read the complete Human interpreter listening mode support entry; it describes listening and language selection, not storage or a new data source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The release notes add no new room sign-in or permission requirement for human interpreter listening mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms human interpreter listening mode admin switch Pro Management Portal language interpretation configuration'. Opened rooms-release-note, pro-portal-settings and device-settings-available; no feature-specific room sign-in or permission prerequisite documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The release notes do not explain how one room accommodates participants needing different interpretation languages simultaneously.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms human interpreter multiple languages'. Opened rooms-release-note and the linked Use language interpretation in Microsoft Teams meetings article; the release entry does not explain simultaneous different language choices within one room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Listening mode is participant-selected, rather than an autonomous action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Languages, pre-set by the meeting organizer, can be selected and changed by participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Plan for Teams meetings lists no administrator control over language interpretation, in contrast to the documented PowerShell policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
+      "quote": "| Language interpretation | No control | Can turn on language interpretation settings for a meeting, add interpreters before the meeting, and designate interpreters during the meeting. |",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:37.080Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=562050",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether organisers can turn on language interpretation in Meeting options",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which room resource accounts hold a Teams Rooms Pro licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which room resource accounts hold a Teams Rooms Pro licence",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

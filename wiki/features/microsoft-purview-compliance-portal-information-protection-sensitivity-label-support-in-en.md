@@ -112,15 +112,17 @@ changes:
     note: "Corrected the Viva compliance overview statement: that page documents sensitivity label support in Viva Engage, so the page no longer says it disagrees."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,9 +223,9 @@ cost: Low. The Purview service description lists Manual Sensitivity Labeling as 
 impact: Medium. Community admins and anyone creating a Viva Engage community see the label choices and the default label; members see the label in the community banner.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: Purview Solutions > Information Protection > Sensitivity labels reaches the page used to configure label privacy and guest access. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: For an existing label, extend the path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Groups & sites > Define protection settings for groups and sites > Privacy and external user access settings > Privacy / External user access'. The last wizard steps are documented at https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites, already cited by the briefing. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
-- [supported, minor] controls[2].ui / admin-path: Purview Solutions > Information Protection > Publishing policies reaches the label publishing policy page. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. | Fix: Extend the path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish', where the labels are selected. Keep recipient and policy-setting choices described in the existing note. See https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Purview Solutions > Information Protection > Sensitivity labels reaches the page used to configure label privacy and guest access. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Sensitivity labels ... To edit an existing label, select it, and then select the Edit label icon. | Fix: For editing an existing label, extend the path to 'Solutions > Information Protection > Sensitivity labels > label > Edit label > Define the scope for this label > Groups & sites > Define protection settings for groups and sites > Privacy and external user access settings > Privacy / External user access'. The container-wizard steps are documented at https://learn.microsoft.com/purview/sensitivity-labels-teams-groups-sites, already cited. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Purview Solutions > Information Protection > Publishing policies reaches the label publishing policy page. | Found: Sign in to the Microsoft Purview portal > Solutions > Information Protection > Publishing policies. ... On the Label policies page, select Publish label to start the Create policy configuration. | Fix: Extend the path to 'Solutions > Information Protection > Publishing policies > Publish label > Choose sensitivity labels to publish > Choose sensitivity labels to publish', where the labels are selected. Keep recipient and policy-setting choices described in the existing note. See https://learn.microsoft.com/purview/create-sensitivity-labels#publish-sensitivity-labels-by-creating-a-label-policy. | Source: https://learn.microsoft.com/purview/create-sensitivity-labels
 -->

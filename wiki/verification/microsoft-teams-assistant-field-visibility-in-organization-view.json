@@ -1,0 +1,633 @@
+{
+  "slug": "microsoft-teams-assistant-field-visibility-in-organization-view",
+  "roadmapId": 565221,
+  "title": "Microsoft Teams: assistant shown in the Organization view of the profile card and in Org Explorer",
+  "status": "verified-with-gaps",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 46,
+    "confirmed": 43,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 2,
+    "minor": 3
+  },
+  "summary": "The briefing passes: the roadmap facts, Assistant privacy settings and source-precedence command are supported. Remove the unsupported claims about where assistant relationships were previously held and universal Teams usage, and clarify the scope of Org Explorer app controls.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Teams displays assistant information in the Organization view of the profile card and in Org Explorer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams now displays assistant information in the Organization view on the profile card and in the Org Explorer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The assistant designation is informational only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This designation is informational only",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Naming an assistant grants no permissions or access, including calendar or mailbox access.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "The Assistant designation doesn't depend on the organization’s reporting hierarchy, nor does it grant any special permissions, access, or capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The designation does not change roles.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "does not grant permissions, change roles, or affect organizational hierarchy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The designation does not affect the organisational hierarchy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "does not grant permissions, change roles, or affect organizational hierarchy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Profile owners add or update an assistant through the profile editor, subject to tenant restrictions.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Why don’t I see the Assistant field in Profile Editor? Your tenant administrator may have: Disabled the Assistant field. Restricted user editability. Hidden the field from the Profile Editor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "role",
+      "claim": "Only the profile owner can manage their user-entered assistant.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Can someone else manage my Assistant for me? No. Only profile owner can manage Assistant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Only one assistant can be added and displayed on a profile at a time.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "No. Only one Assistant can be added and displayed on a profile at a time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "An assistant can be an internal user or a guest user with a directory profile.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "The Assistant field allows adding either an internal tenant user or a guest user with an Azure AD profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "Setting or updating the field does not notify the designated assistant.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Setting or updating the Assistant field doesn't send any notification to the person listed as the assistant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Changes can take up to 24 hours to appear.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Changes may take up to 24 hours to take effect automatically and don't require IT or HR intervention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The stored assistant value is cleared when the assistant leaves the organisation.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "When an Assistant exits the organization, the stored Assistant value is cleared from the profile, and the field isn't displayed on the profile anymore.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "default",
+      "claim": "The assistant is visible to everyone in the organisation by default.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "By default, the Assistant is visible to everyone in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "The Assistant field is optional by default and users choose whether to populate it, represented as user-opt-in.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Disable the Assistant feature by marking it ‘disabled’ or set it as ‘optional’ or as a ‘required’ property. Default is ‘optional’.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Why it matters; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Tenant admins can disable the Assistant field or make it optional or required in the SharePoint admin center.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "In SharePoint admin center, tenant admins can: 1. Disable the Assistant feature by marking it ‘disabled’ or set it as ‘optional’ or as a ‘required’ property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0]; Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Admins can choose Everyone or Only Me as the Assistant property's default privacy and decide whether users can override it.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Set the default privacy of Assistant property to ‘Everyone’ or ‘Only Me’ and specify if user can override this value. Default is ‘Everyone’.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Users cannot override the default privacy setting by default.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Set if the ‘Default Privacy Setting’ can be overridden/changed by the user. Default is to not provide the override capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Admins can ingest assistant information through the Custom People Connector, SAP SuccessFactors connector or Workday connector.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Admins can ingest Assistant information from third-party systems into Microsoft 365 using any of the following connectors: Custom People Connector; SAP SuccessFactors connector; Workday connector",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft_AssistantsEmail is an Organizational Data Service reserved attribute for an employee's designated support person.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/orgdata-attributes",
+      "quote": "Microsoft_AssistantsEmail | Designated support person for an employee, who is typically an executive or senior leader. Responsible for calendar management, coordination, and administrative support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The support article lists profile cards in Outlook Web, New Outlook, SharePoint and Copilot, but not Teams.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Profile card (Contact and Organization sections) in Outlook Web, New Outlook, SharePoint and Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The support article lists assistant information in Org Explorer in Outlook Web, New Outlook, Copilot Hub, the Copilot Windows app and Teams.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "The standalone Org Explorer App in Outlook Web, New Outlook, Copilot Hub, Copilot Windows app, and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A user from an external tenant can be assigned as an assistant.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "A user from an external tenant can be assigned as an Assistant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Users in the profile owner's tenant can see the external assistant relationship, but the assistant in the other tenant cannot.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Users in Dave’s tenant can see John listed as Dave’s Assistant. John can't view this Assistant value on Dave’s profile despite being the assigned Assistant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Copilot can reason over all assistant values associated with a user.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "However, Copilot can reason over all Assistant values associated with a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; controls[1].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The support article says the highest-priority connector-ingested assistant value wins over a user-entered value.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "If both user-entered and connector-ingested Assistant values exist, the value from the highest-priority connecter-ingested source is used for display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; controls[1].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The Graph precedence page instead says the people card prioritises the user-entered assistant and that this order cannot be changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting",
+      "quote": "if a user configures an executive assistant through the people card and the HR system defines a different executive assistant for the same user, the people card prioritizes the user-entered value when the values differ. This order can't be changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The SharePoint route to profile-property Policy Settings is More features > User profiles > Open > People > Manage User Properties > property > Edit > Policy Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Select User profiles, and then select Open. Under People, choose Manage User Properties. ... select the profile property that you want to change, and then select Edit or Delete. ... In the Policy Settings section, select the policy setting and default privacy setting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell or API equivalent for the Assistant property's policy settings as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Online Assistant profile property policy settings PowerShell Microsoft Graph API privacy disabled optional; SharePoint Online CSOM user profile property policy default privacy. Read SharePoint property settings, bulk-update and CSOM search results; none sets this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "Data precedence is reached in the Microsoft 365 admin center through Microsoft 365 Organizational Data Service > Settings > Data prioritization > Edit data prioritization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "navigate to Microsoft 365 Organizational Data Service. ... select Settings. ... Under Data prioritization, select Edit data prioritization. ... Use the arrows in the table to re-order the list of connectors",
+      "severity": "minor",
+      "fix": "Keep the path and add to controls[1].note: 'Use the arrows in the table to re-order connectors.' This completes the instruction at the documented control without adding a fictitious navigation label."
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api; controls[1].note; Governance guidance",
+      "type": "command",
+      "claim": "PATCH /v1.0/admin/people/profilePropertySettings/{id} updates tenant source precedence using prioritizedSourceUrls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/admin/people/profilePropertySettings/00000000-0000-0000-0000-000000000001 ... \"prioritizedSourceUrls\": [ ... ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Scope",
+      "type": "role",
+      "claim": "The SharePoint route requires an account with SharePoint admin permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+      "quote": "Go to More features in the new SharePoint admin center, and sign in with an account that has admin permissions for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Scope",
+      "type": "role",
+      "claim": "The Organizational Data Service precedence UI is documented for the Microsoft 365 Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+      "quote": "How to assign data precedence ... Applies to: Microsoft 365 Global Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included on the basis that Org Explorer is available to all Microsoft 365 enterprise customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer",
+      "quote": "Org Explorer helps you visualize and explore your company’s internal structure, its teams, and people. It's available to all Microsoft 365 enterprise customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The Assistant support article names no licence specific to the Assistant field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Assistant profile field licensing price meter charge Org Explorer. Read the full Assistant support article, Introducing Org Explorer and Organizational Data Service licensing search results; no Assistant-field-specific licence was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or separate charge for the Assistant field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Assistant profile field licensing price meter charge Org Explorer; \"Assistant\" \"profile\" \"meter\" \"license\". Read Assistant support and Org Explorer pages and licensing search results; no field-specific meter or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The assistant relationship was previously mostly held in HR systems or people's heads.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Assistant\" \"profile\" \"previously\" Teams Organization view. Read Assistant support, People relationships in Microsoft 365, Introducing Org Explorer and Graph precedence pages; none establishes this historical distribution.",
+      "severity": "major",
+      "fix": "Replace the first sentence of Why it matters with: 'This makes an assistant relationship easier to find in Teams.'"
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Every Teams user opens the surface receiving this information.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Assistant\" \"profile\" \"previously\" Teams Organization view. Read Introducing Org Explorer and the Assistant support article; they describe availability and surfaces, not universal user behaviour.",
+      "severity": "major",
+      "fix": "Replace the first sentence of Why it matters with: 'This makes an assistant relationship easier to find in Teams.'"
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The designation itself is informational rather than an autonomous workflow action.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+      "quote": "Assistant designation is informational only, not a workflow action. The designation is informational and doesn't modify roles, tasks, or access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: Org Explorer visibility",
+      "type": "applicability",
+      "claim": "Admins can hide Org Explorer for the whole organisation from the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer",
+      "quote": "Admins can manage visibility of Org Explorer for their entire organization in the Microsoft Admin Center.",
+      "severity": "minor",
+      "fix": "Remove the Org Explorer visibility bullet. Although Introducing Org Explorer supports it, its linked controls page qualifies Microsoft 365 admin center app controls as affecting Outlook and the Microsoft Copilot application, not Teams: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365."
+    },
+    {
+      "n": 46,
+      "where": "front matter: action",
+      "type": "consistency",
+      "claim": "The action rating review describes an optional capability rather than a change to an existing display.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "action: \"review\"; \"Teams now shows a person's assistant in the Organization view of the profile card and in Org Explorer\". The standard assigns prepare to a change that arrives anyway and needs communication, even when risk and cost are low.",
+      "severity": "minor",
+      "fix": "Set action to 'prepare': this roadmap change adds visibility to existing Teams surfaces, and the briefing recommends communication and privacy decisions, rather than describing only a new optional editor capability."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:33.850Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=565221",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/add-an-assistant-on-your-profile-in-microsoft-365-66080b84-e98b-40bb-baa6-f5acdca2b28f",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/people-relationships-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/people-in-viva/introducing-org-explorer",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/orgdata-attributes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Assistant field is disabled, optional or required, its default privacy and whether users can override it",
+        "docs": "https://learn.microsoft.com/sharepoint/add-and-edit-user-profile-properties",
+        "reachable": true,
+        "segments": [
+          "More features",
+          "User profiles",
+          "Open",
+          "People",
+          "Manage User Properties",
+          "property",
+          "Edit",
+          "Policy Settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which source's profile data is displayed when HR connectors and Microsoft Entra ID overlap",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/org-data-service/manage/manage-data-precedence",
+        "reachable": true,
+        "segments": [
+          "Microsoft 365 Organizational Data Service",
+          "Settings",
+          "Data prioritization",
+          "Edit data prioritization"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which source's profile data is displayed when HR connectors and Microsoft Entra ID overlap",
+        "docs": "https://learn.microsoft.com/graph/profilepriority-configure-profilepropertysetting",
+        "reachable": true,
+        "token": "/v1.0/admin/people",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

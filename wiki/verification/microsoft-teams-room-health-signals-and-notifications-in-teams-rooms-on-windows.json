@@ -1,0 +1,694 @@
+{
+  "slug": "microsoft-teams-room-health-signals-and-notifications-in-teams-rooms-on-windows",
+  "roadmapId": 508521,
+  "title": "Microsoft Teams Rooms on Windows: room health banner warns users of critical faults",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 47: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "2 blocking findings (claims 39, 42)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 46,
+    "unconfirmed": 4,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 3,
+    "minor": 3
+  },
+  "summary": "Hold: Microsoft documents a PowerShell command for checking the Teams Rooms app version, despite the table saying automation is not documented. The signal-settings role requirement is too restrictive, and the assurances about data handling and automatic behaviour go beyond Microsoft's description.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Teams Rooms on Windows displays the room health banner on both the front-of-room display and room console.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Teams Rooms on Windows proactively surfaces critical room health issues through banner notifications displayed on both the front-of-room display and room console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "The banner warns users when critical issues affect core meeting functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "When critical issues impact core meeting functionality, the banner informs users that the room may not support a reliable hybrid meeting experience and recommends moving to another room if needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note",
+      "type": "default",
+      "claim": "The room health banner is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "The room health banner is enabled by default and can’t be disabled and can't be controlled through signal suppression in the Pro Management Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Risk assessment; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The room health banner cannot be disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "The room health banner is enabled by default and can’t be disabled and can't be controlled through signal suppression in the Pro Management Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment; controls[0].note; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Signal suppression in the Pro Management portal does not control the room health banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "The room health banner is enabled by default and can’t be disabled and can't be controlled through signal suppression in the Pro Management Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The banner tells users that the room may not support a reliable hybrid meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "the banner informs users that the room may not support a reliable hybrid meeting experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The banner recommends moving to another room if needed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "recommends moving to another room if needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Sign-in failures or room authentication issues can cause a banner visible on room screens.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Depending on the room health state, banner notifications can appear for the following issues:\n\n- Sign-in failed or room authentication issues",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Network connectivity issues can cause the banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Depending on the room health state, banner notifications can appear for the following issues:\n\n- Sign-in failed or room authentication issues\n- Network connectivity issues",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An unavailable, disconnected or misconfigured console can cause the banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Console unavailable, disconnected, or misconfigured",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "An unavailable, disconnected or misconfigured display can cause the banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Display unavailable, disconnected, or misconfigured",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An unavailable, disconnected or misconfigured microphone can cause the banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Microphone unavailable, disconnected, or misconfigured",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An unavailable, disconnected or misconfigured speaker can cause the banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Speaker unavailable, disconnected, or misconfigured",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An unavailable, disconnected or misconfigured camera can cause the banner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Camera unavailable, disconnected, or misconfigured",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is included with Teams Rooms Pro according to the roadmap.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available with Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; controls[2].note; rationale: cost",
+      "type": "behaviour",
+      "claim": "Room health signals and notifications were introduced in Teams Rooms app version 5.6.135.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 5.6.135.0 (5/27/2026)\n\nIntroduced in this update:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: App version",
+      "type": "date",
+      "claim": "The release notes date version 5.6.135.0 to 5/27/2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "### 5.6.135.0 (5/27/2026)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The release notes use an icon to mark features available only with Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Features with the ![](../media/mtr-pro-icon.png) icon are available only with Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "The room health signals and notifications entry lacks the Pro-only icon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "- **Room health signals and notifications:** When critical issues impact room functionality, users see a banner notification on both the front-of-room display and console in Teams Rooms on Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly stated whether Basic-licensed devices show this banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"room health banner\" \"Basic\"'; 'Teams Rooms room health banner Basic Pro licensing price meter'. Opened rooms-licensing, rooms-release-note and mtr-home-refresh on Learn; none explicitly assigns this banner to Basic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams Rooms licence feature comparison does not list the room health banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms room health banner Basic Pro licensing price meter'. Opened learn.microsoft.com/microsoftteams/rooms/rooms-licensing and read its complete feature comparison; the room health banner is not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service-plan comparison includes Teams Rooms Pro Management in Pro and not Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Microsoft Teams Rooms Pro Management** |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft says Teams Rooms Basic is provided at no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Microsoft Teams Rooms Basic provides core meeting experiences to organizations that purchase a certified Microsoft Teams Rooms system, at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is published specifically for the room health banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"room health banner\" \"price\" meter'; 'Teams Rooms room health banner Basic Pro licensing price meter'. Opened Learn rooms-licensing and mtr-home-refresh and checked the release notes; no banner-specific meter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price is published for the room health banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"room health banner\" \"price\" meter'; 'Teams Rooms room health banner Basic Pro licensing price meter'. Opened Learn rooms-licensing and mtr-home-refresh and checked the release notes; no banner-specific price is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].ui; controls[0].api",
+      "type": "absence",
+      "claim": "No UI or automation control is documented to disable the room health banner.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms room health banner disable XML PowerShell Microsoft Graph signal suppression'. Opened Learn mtr-home-refresh, rooms-release-note and signal-settings; the feature page expressly says the banner cannot be disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Signals can be disabled at Teams Rooms Pro Management portal > Settings > Signals > signal > Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "In the left navigation of the Microsoft Teams Rooms Pro Management portal, go to Settings > Signals.\n2. On the Signal settings page, select one or more signals from the list.\n3. Select Disable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No automation operation is documented to enable or disable Pro Management signals.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms Pro Management signal settings enable disable API PowerShell Microsoft Graph'. Opened Learn signal-settings and teamworkdevicehealth-get; results document portal signal settings, not a signal-state write operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].governs; controls[1].scope",
+      "type": "applicability",
+      "claim": "Disabling a signal affects all applicable devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Disabling a signal closes that signal's active tickets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices, closing active tickets of the respective signal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Disabling a signal prevents further tickets for that signal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices, closing active tickets of the respective signal and prevent further tickets or remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling a signal prevents further remediation for that signal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+      "quote": "Disabling a signal turns it off for all applicable devices, closing active tickets of the respective signal and prevent further tickets or remediation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Modifying Settings > Signals requires Global Administrator or Teams Administrator among the portal's built-in roles.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Teams Rooms Pro Manager: Has full access to the Microsoft Teams Rooms Pro Management portal.",
+      "severity": "blocker",
+      "fix": "Replace the role requirement in controls[1].note, Scope and Governance controls with: 'Global Administrator and tenant-wide Teams Administrator can view and modify Settings > Signals; Teams Rooms Pro Manager has full access to the portal.' The cited RBAC page also says Teams Administrator scoped to an administrative unit cannot access the portal; do not describe all Teams Administrator assignments as sufficient."
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Entra built-in roles table gives Teams Devices Administrator neither View nor Modify for Settings > Signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "| Features | Permissions | Global Administrator | Teams Administrator | Teams Devices Administrator | Global Reader |\n| Settings -> Signals | View | ✔ | ✔ |  |  |\n|  | Modify | ✔ | ✔ |  |  |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The installed app version can be checked at Teams admin center > Teams devices > Teams Rooms on Windows > device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/new-teams-rooms-feature-not-available",
+      "quote": "In the Teams admin center, go to Teams devices > Teams Rooms on Windows, select the device, and then review the software health information.",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path to 'Teams devices > Teams Rooms on Windows > device > software health information' and use that route in the checklist. The current path reaches the correct device page but omits the section to review."
+    },
+    {
+      "n": 42,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "No command or automation is documented for checking the installed Teams Rooms app version.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/teams-rooms-device-windows-update-issues",
+      "quote": "To check the Teams Rooms app version, run the following cmdlet in an elevated PowerShell prompt window:\n\nGet-AppxPackage -AllUsers Microsoft.SkypeRoomSystem",
+      "severity": "blocker",
+      "fix": "Set controls[2].api.kind to 'powershell', call to 'Get-AppxPackage -AllUsers Microsoft.SkypeRoomSystem', and docs to 'https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/teams-rooms-device-windows-update-issues'. Add to the row note: 'Run the version-check command in an elevated PowerShell prompt on the Teams Rooms device.' This is a read operation matching the row's explicit read-only purpose and does not depend on the deprecated Graph APIs."
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "date",
+      "claim": "The Graph beta teamworkDevice management APIs, including the health read operation, are documented as deprecated by November 2025 and unsupported thereafter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/teamworkdevicehealth-get?view=graph-rest-beta",
+      "quote": "The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Seeing the room-screen banner does not require the room user to hold an administrative role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Teams Rooms on Windows proactively surfaces critical room health issues through banner notifications displayed on both the front-of-room display and room console.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Pro Management portal monitors room faults through incidents that can be raised and closed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
+      "quote": "Each incident that is created identifies the issue that has been detected and the corrective action that needs to be taken to restore the room to a healthy state.",
+      "severity": "minor",
+      "fix": "Add 'Microsoft Teams Rooms Pro Management Portal', https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal, to sources. Its incident and room-health sections support this background statement."
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The banner reads no meeting content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"room health banner\" \"meeting content\" data actions'; 'Teams Rooms room health banner meeting content data automatic action disconnected second display critical'. Opened Learn mtr-home-refresh and managed-meeting-rooms-portal; neither states this data-access guarantee.",
+      "severity": "major",
+      "fix": "Remove 'No change:' and 'and reads no meeting content' from the Data exposure bullet, leaving: 'The banner reports device and connectivity faults on the room's own screens.'"
+    },
+    {
+      "n": 47,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The banner moves no data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"room health banner\" \"meeting content\" data actions'. Opened Learn mtr-home-refresh and managed-meeting-rooms-portal; neither specifies the banner's data flows or says that it moves no data.",
+      "severity": "minor",
+      "fix": "Remove 'it moves no data' from the risk rationale. Retain the supported description that the banner tells people in the room about critical room health issues."
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The banner takes no action on the device or meeting, including changing meeting or security settings.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"room health banner\" \"takes\" \"action\"'; '\"room health banner\" \"meeting content\" data actions'. Opened Learn mtr-home-refresh and rooms-release-note; they describe a notification and recommendation, not an assurance excluding every other action.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'The banner recommends moving to another room if needed.' Remove 'and changes no meeting or security setting' from the risk rationale. Together with the data-flow correction, the rationale can read: 'Low. The banner tells people in the room about critical room health issues and recommends moving to another room if needed.'"
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Every listed fault necessarily displays a banner that persists until corrected, including a deliberately disconnected second display.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Rooms room health banner meeting content data automatic action disconnected second display critical'. Opened Learn mtr-home-refresh and release notes; Microsoft says banners 'can appear' depending on room health, not that every listed fault always displays one.",
+      "severity": "major",
+      "fix": "Replace 'so rooms that have it show it whenever one of the listed faults occurs' with 'and says notifications can appear for the listed faults depending on the room health state'. Replace the first Change & support bullet with 'The banner cannot be turned off, and signal suppression in the Pro Management portal does not control it.' Remove the guaranteed persistence and deliberately disconnected second-display example."
+    },
+    {
+      "n": 50,
+      "where": "Scope: Devices",
+      "type": "availability",
+      "claim": "The Learn section describing this banner names Teams Rooms on Windows only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "## Room health banner\n\nTeams Rooms on Windows proactively surfaces critical room health issues through banner notifications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because this is a feature available within the existing Teams Rooms Pro licence.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available with Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The app-version route is a read-only check, not an operation changing the installed version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/new-teams-rooms-feature-not-available",
+      "quote": "Verify the app version that's installed on the affected device.\n\nYou can verify the version in one of the following ways:\n\n- In the Teams admin center, go to Teams devices > Teams Rooms on Windows, select the device, and then review the software health information.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T14:21:36.118Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=508521",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/teamworkdevicehealth-get?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/new-teams-rooms-feature-not-available",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether each health signal raises tickets and remediation on all applicable devices",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/signal-settings",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Signals",
+          "signal",
+          "Disable"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Teams Rooms app version, and so whether the banner, each device has",
+        "docs": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/new-teams-rooms-feature-not-available",
+        "reachable": true,
+        "segments": [
+          "Teams devices",
+          "Teams Rooms on Windows",
+          "device"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
