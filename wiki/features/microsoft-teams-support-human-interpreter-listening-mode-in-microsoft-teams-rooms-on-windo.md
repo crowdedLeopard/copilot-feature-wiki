@@ -80,19 +80,23 @@ changes:
     note: "New briefing: human interpreter listening mode in Teams Rooms on Windows, a Teams Rooms Pro feature, with the organiser meeting policy setting and licence assignment controls."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the Governance controls note that said a room's access to listening mode depends only on the organiser's policy; it now says what LiveInterpretationEnabledType governs."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
-  unconfirmed: 1
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "2897ffb7577247545170ee892b4274c6"
+  attempts: 0
+  hash: "03c20b0f09fbfa21f12e58883c642d2f"
 ---
 
 ## What's changing
@@ -173,7 +177,7 @@ Nothing changes for a room unless an organiser turns on language interpretation 
 </table>
 
 - Microsoft documents no Teams admin center setting for language interpretation: the settings reference lists LiveInterpretationEnabledType among the PowerShell-only meeting policy settings. Its default, DisabledUserOverride, lets organisers turn interpretation on for a meeting.
-- The setting governs organisers, not rooms. Whether a room is offered listening mode depends on the policy of the meeting's organiser, not on a setting for the room.
+- LiveInterpretationEnabledType governs whether the meeting organiser can turn on language interpretation in Meeting options.
 - The Plan for Teams meetings page lists "No control" for admins over language interpretation; the Set-CsTeamsMeetingPolicy reference says Disabled "prevents the option to be enabled in Meeting Options". Test the setting before relying on it.
 - Licence assignment needs at least the License Administrator or User Administrator role.
 
@@ -190,8 +194,8 @@ cost: Low. The Teams Rooms release notes make it a Teams Rooms Pro feature and n
 impact: Low. Only people in Pro-licensed Teams Rooms on Windows rooms who join meetings where the organiser has turned on language interpretation notice the change.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: second bullet / applicability: Whether a room is offered listening mode depends on the organiser's policy, not on a setting for the room. | Found: Searched: 'human interpreter room policy', 'Teams Rooms human interpreter listening mode admin switch Pro Management Portal language interpretation configuration'. Opened Set-CsTeamsMeetingPolicy, rooms-release-note, pro-portal-settings, device-settings-available and xml-config-file. | Fix: Replace the second Governance controls bullet with: "LiveInterpretationEnabledType governs whether the meeting organiser can turn on language interpretation in Meeting options." The supporting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. It does not establish that no room-side setting can affect listening mode.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing: distinction from Interpreter agent / behaviour: The separate Interpreter agent uses automated interpretation rather than designated human interpreters. | Found: participants can choose to have Interpreter simulate their own voice when translating to others or select one of the following preset automated voices: Ava (female), Andrew (male), Fable Turbo (neutral). | Fix: Add https://learn.microsoft.com/microsoftteams/interpreter-agent-teams to sources to support the description of the separate AI-based Interpreter agent. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

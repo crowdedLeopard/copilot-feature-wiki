@@ -106,15 +106,17 @@ changes:
     note: "Correction: Defender portal roles now stated as Learn lists them, stop-billing route added, and purge, role-group and billing-prerequisite statements narrowed to their sources."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 96
+  claims: 94
+  confirmed: 92
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -226,9 +228,9 @@ cost: Variable. Data Security Investigations is billed pay-as-you-go: a storage 
 impact: Low. Security and compliance administrators and the investigators they assign are the people who would notice; nothing in the sources shows a change for end users.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist's Defender and Insider Risk Management role review has corresponding controls-table coverage. | Found: Confirm who holds the Security Administrator and Security Operator roles ... and who holds the Insider Risk Management or Insider Risk Management Investigator role for cases. The role-membership row governs only DSI Admins, Investigators and Reviewers. | Fix: Remove the third Before rollout bullet; its Defender and Insider Risk Management role reviews have no corresponding table row. Keep the supported role requirements in Scope.
-- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist's investigation-deletion spend control has corresponding controls-table coverage. | Found: Delete completed investigations to stop their storage charge, after exporting any results that must be kept. The table covers the proactive toggle, DSI roles, billing setup and usage dashboard, not investigation deletion. | Fix: Remove the second After rollout bullet, whose deletion control has no table row. Keep the supported deletion and stop-billing information in Cost and licensing.
+- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist's Defender and Insider Risk Management role review has corresponding controls-table coverage. | Found: Confirm who holds the Security Administrator and Security Operator roles ... and who holds the Insider Risk Management or Insider Risk Management Investigator role for cases. The membership row covers only the DSI Admins, Investigators and Reviewers roles. | Fix: Remove the third Before rollout bullet, beginning 'Confirm who holds the Security Administrator and Security Operator roles'; its role reviews have no corresponding controls-table row. Keep the supported role requirements in Scope.
+- [contradicted, minor] Governance guidance: After rollout, second bullet / consistency: The checklist's investigation-deletion spend control has corresponding controls-table coverage. | Found: Delete completed investigations to stop their storage charge, after exporting any results that must be kept. The table covers the proactive toggle, DSI roles, billing setup and usage dashboard, not investigation deletion. | Fix: Remove the second After rollout bullet, beginning 'Delete completed investigations to stop their storage charge'; deletion has no corresponding controls-table row. Keep the supported deletion and stop-billing information in Cost and licensing.
 -->

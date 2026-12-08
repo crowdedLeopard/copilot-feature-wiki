@@ -5,7 +5,7 @@ slug: "survey-results-access"
 summary: "The Viva Glint rules that decide who sees survey results: User Roles, each program's reporting roles, Live or Phased release, confidentiality thresholds and raw response export. Admins use them to keep feedback confidential."
 created: "2026-12-08"
 updated: "2026-12-08"
-version: 1
+version: 2
 tags: ["survey-results-access","viva-glint","privacy","least-privilege","data-export"]
 covers: []
 sources:
@@ -42,6 +42,9 @@ sources:
   - title: "Create unifiedRoleAssignment"
     url: "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0"
     kind: "learn"
+  - title: "Key roles for Viva Glint"
+    url: "https://learn.microsoft.com/viva/glint/start/role-definitions"
+    kind: "learn"
 related: ["microsoft-viva-viva-glint-new-survey-owner-role-provides-access-to-survey-results","microsoft-viva-viva-glint-survey-designer-role","microsoft-viva-viva-glint-new-permissions","microsoft-viva-viva-glint-topic-assignments-included-in-comment-report-export","auditing"]
 controls:
   - governs: "Who holds Viva Glint Service Admin, with access to all survey data"
@@ -62,7 +65,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/roleManagement/directory/roleAssignments"
       docs: "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0"
-    note: "Assigned by the Global Administrator. With PIM, assign directly, not through a group."
+    note: "Assigned by the Global Administrator. With PIM, assign directly, not through a group. Body: roleDefinitionId for the Viva Glint Tenant Administrator role, principalId for the assignee, directoryScopeId / for tenant-wide scope."
   - governs: "Who is a member of a User Role"
     scope: "other"
     ui:
@@ -118,12 +121,12 @@ controls:
       path: "Configuration > Service Configuration > Advanced Configuration > Details"
       docs: "https://learn.microsoft.com/viva/glint/setup/manage-confidentiality-thresholds"
     api: null
-    note: "Not applied to closed and active surveys. Survey-level values (Advanced Configuration > Surveys > survey > Survey Details) override them and are fixed once a program collects responses."
+    note: "Changes to overall thresholds do not apply to closed and active surveys. Survey-level values (Advanced Configuration > Surveys > survey > Survey Details) override them and are fixed once a program collects responses."
   - governs: "Whether admins can export raw survey responses for a program"
     scope: "other"
     ui:
       surface: "Viva Glint admin dashboard"
-      path: "Configuration > Survey Programs > program > Program Setup > Confidentiality > Enable Raw Survey Response Export"
+      path: "Configuration > Survey Programs > program > Program Summary > Program Setup > Confidentiality > Enable Raw Survey Response Export"
       docs: "https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export"
     api: null
     note: "YES by default for each new program. Applies to future cycles only; can't be enabled while the program is Approved."
@@ -134,18 +137,22 @@ changes:
     note: "New page: how Viva Glint User Roles, program reporting roles, Live or Phased release, confidentiality thresholds and raw response export decide who sees survey results."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 98 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-08"
+    note: "Corrected: the overall-threshold note now says changes to thresholds don't apply to closed and active surveys; removed the claim that the admin center governs only Service Admins; added the raw export path's Program Summary step and the Graph request body; trimmed two checklist items."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 98
-  confirmed: 94
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "2e0ce7de2f00540dcc1e66b932821bf2"
+  contradicted: 0
+  attempts: 0
+  hash: "b07b9fa32a62b4cab65125f2ddd78578"
 ---
 
 ## What it is
@@ -196,19 +203,19 @@ Survey results access is part of Viva Glint. The [Viva Glint licensing](https://
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who holds Viva Glint Service Admin, with access to all survey data</strong><br><small>Tenant</small><br><small class="controls__note">Only a Global Administrator or Viva Glint Tenant Administrator can add or remove Service Admins. Do not add support users this way.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Assign Glint service admin › Add users <a href="https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who holds Viva Glint Tenant Administrator, which can assign or remove Service Admins</strong><br><small>Tenant</small><br><small class="controls__note">Assigned by the Global Administrator. With PIM, assign directly, not through a group.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Roles › Role assignments › Viva Glint Tenant Administrator › Assigned › Add users <a href="https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who holds Viva Glint Tenant Administrator, which can assign or remove Service Admins</strong><br><small>Tenant</small><br><small class="controls__note">Assigned by the Global Administrator. With PIM, assign directly, not through a group. Body: roleDefinitionId for the Viva Glint Tenant Administrator role, principalId for the assignee, directoryScopeId / for tenant-wide scope.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Roles › Role assignments › Viva Glint Tenant Administrator › Assigned › Add users <a href="https://learn.microsoft.com/viva/glint/setup/post-provisioning-next-steps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who is a member of a User Role</strong><br><small class="controls__note">Members are added by attribute rules, which change with employee data uploads, or by CSV or XLSX import.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Employees › User Roles › role › Add/Edit Employees <a href="https://learn.microsoft.com/viva/glint/setup/set-up-user-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which Viva Glint features a role's members can use, including viewing dashboards and reports</strong><br><small class="controls__note">Without the View Dashboard and Reports permission, users cannot view dashboards and reports.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Employees › User Roles › role › Permissions <a href="https://learn.microsoft.com/viva/glint/setup/set-up-user-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which attributes a role can filter results and comments by</strong><br><small class="controls__note">Microsoft advises one filterable attribute for managers.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Employees › User Roles › role › Report Attributes <a href="https://learn.microsoft.com/viva/glint/setup/set-up-user-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which User Roles can view a survey program's results</strong><br><small class="controls__note">Only User Roles already set up in Viva Glint can be added.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Survey Programs › program › Program Summary › Reporting › Program roles › Add role <a href="https://learn.microsoft.com/viva/glint/setup/reporting-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a role sees results live or only after release (Live or Phased access)</strong><br><small class="controls__note">Default is Live. Can't be switched while a survey is live. Service Admins always have Live access.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Survey Programs › program › Program Summary › Reporting › Program roles › role › Reporting view <a href="https://learn.microsoft.com/viva/glint/setup/reporting-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a role can export verbatim comments from reports</strong><br><small class="controls__note">On by default. Off hides the Export and Share button in reports.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Survey Programs › program › Program Summary › Reporting › Program roles › role › Export comments <a href="https://learn.microsoft.com/viva/glint/setup/reporting-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Minimum responses before scores, response rates and comments display (overall thresholds)</strong><br><small>Tenant</small><br><small class="controls__note">Not applied to closed and active surveys. Survey-level values (Advanced Configuration &gt; Surveys &gt; survey &gt; Survey Details) override them and are fixed once a program collects responses.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Service Configuration › Advanced Configuration › Details <a href="https://learn.microsoft.com/viva/glint/setup/manage-confidentiality-thresholds" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether admins can export raw survey responses for a program</strong><br><small class="controls__note">YES by default for each new program. Applies to future cycles only; can't be enabled while the program is Approved.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Survey Programs › program › Program Setup › Confidentiality › Enable Raw Survey Response Export <a href="https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Minimum responses before scores, response rates and comments display (overall thresholds)</strong><br><small>Tenant</small><br><small class="controls__note">Changes to overall thresholds do not apply to closed and active surveys. Survey-level values (Advanced Configuration &gt; Surveys &gt; survey &gt; Survey Details) override them and are fixed once a program collects responses.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Service Configuration › Advanced Configuration › Details <a href="https://learn.microsoft.com/viva/glint/setup/manage-confidentiality-thresholds" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether admins can export raw survey responses for a program</strong><br><small class="controls__note">YES by default for each new program. Applies to future cycles only; can't be enabled while the program is Approved.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Survey Programs › program › Program Summary › Program Setup › Confidentiality › Enable Raw Survey Response Export <a href="https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-- Viva Glint Service Admins create and edit User Roles and program reporting settings inside Viva Glint. The Microsoft 365 admin center governs only who is a Service Admin, and the Viva Glint Tenant Administrator role governs who may assign them.
+- Viva Glint Service Admins create and edit User Roles and program reporting settings inside Viva Glint. Service Admins are assigned in the Microsoft 365 admin center, and the Viva Glint Tenant Administrator role governs who may assign them.
 - Each role's data access (All, Custom, Manager Roll-Up Hierarchy or Attribute) is part of the role definition; see [Set up Viva Glint User Roles](https://learn.microsoft.com/viva/glint/setup/set-up-user-roles).
 - Program roles can only add User Roles that already exist. Within a program role, **Report Template Access** sets the reports the role can view and **Question reporting access** hides chosen questions, though Key outcomes and questions in aggregate indices can't be removed.
 - Survey-level thresholds override overall ones. The **Advanced Configuration** permission that reaches thresholds can cause permanent changes to the app and needs further permissions alongside it.
@@ -218,11 +225,10 @@ Survey results access is part of Viva Glint. The [Viva Glint licensing](https://
 ## What to check
 
 - List who holds Viva Glint Service Admin in the Microsoft 365 admin center and reduce it to the people who need all survey data.
-- Review each User Role's data access, permissions and report attributes, and find users who hold more than one role.
+- Review each User Role's permissions and report attributes, and find users who hold more than one role.
 - Open each active program's Program roles and check Reporting view and Export comments for every role.
 - Check the overall thresholds in Advanced Configuration, and any survey-level values, before the next program launches.
 - Decide on Enable Raw Survey Response Export for each new program before its first cycle launches.
-- Read the Activity Audit Log for User Role changes, raw survey data exports and View as user events.
 
 ## Open questions
 
@@ -230,14 +236,12 @@ Survey results access is part of Viva Glint. The [Viva Glint licensing](https://
 - Is a grant of Phased access, or a change to a program's Program roles, recorded in the Activity Audit Log? Its event list names neither.
 - Is an Extreme Circumstances disclosure request recorded anywhere an administrator can audit it?
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[8].note; Governance controls table; Risks and limits: Thresholds are fixed early / consistency: The overall-threshold note says they are not applied to closed and active surveys, while the body correctly limits that statement to changes to thresholds. | Found: Not applied to closed and active surveys. Changes to overall thresholds don't apply to closed and active surveys | Fix: Replace the first sentence of controls[8].note and its rendered table note with 'Changes to overall thresholds do not apply to closed and active surveys.' Keep the body statement about changes. Microsoft describes frozen threshold changes, not surveys being exempt from thresholds: https://learn.microsoft.com/viva/glint/setup/manage-confidentiality-thresholds.
-- [contradicted, blocker] Governance controls: First note / applicability: The Microsoft 365 admin center governs only who is a Service Admin. | Found: Read and configure Viva Glint settings in the Microsoft 365 admin center 2. Assign or remove Viva Glint service admins 3. Create and manage Viva Feature Access Management policies 4. View and manage Viva Glint experiences (if applicable) | Fix: Replace 'The Microsoft 365 admin center governs only who is a Service Admin' with 'Service Admins are assigned in the Microsoft 365 admin center'. Retain the rest of the sentence about who may assign them. This removes the false exclusivity without adding neighbouring controls; the page's own controls[1] also assigns Tenant Administrators there. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/permissions-reference#viva-glint-tenant-administrator
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments creates a directory role assignment, including for the Viva Glint Tenant Administrator role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments | Fix: Keep the call unchanged. Append to controls[1].note: 'The request body uses roleDefinitionId for the Viva Glint Tenant Administrator role, principalId for the assignee, and directoryScopeId set to / for tenant-wide scope.' These properties are documented at https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0
-- [supported, minor] controls[9].ui; Governance controls table / admin-path: Raw export is controlled at Configuration > Survey Programs > program > Program Setup > Confidentiality > Enable Raw Survey Response Export. | Found: Select the survey and then **Program Setup** on the *Program Summary* page. 3. Find the Confidentiality section of the Program Setup page. 4. Here you find a control entitled **Enable Raw Survey Response Export**. | Fix: Include the omitted page heading in controls[9].ui.path and the rendered row: 'Configuration > Survey Programs > program > Program Summary > Program Setup > Confidentiality > Enable Raw Survey Response Export'. The current path's printed steps are correct; Program Summary is the page reached by choosing the program. | Source: https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export
-- [contradicted, minor] What to check: Review each User Role's data access / consistency: The checklist asks readers to review User Role data access, but no controls row governs data access. | Found: Review each User Role's data access, permissions and report attributes | Fix: The 'Review each User Role's data access' checklist instruction has no controls-table row: controls[2] governs membership, controls[3] feature permissions and controls[4] report attributes. Remove 'data access, ' from this checklist bullet to align it with the existing rows; do not add a row in this correction.
-- [contradicted, minor] What to check: Read the Activity Audit Log / consistency: The checklist asks readers to read the Activity Audit Log, but no controls row covers that monitoring surface. | Found: Read the Activity Audit Log for User Role changes, raw survey data exports and View as user events. | Fix: The Activity Audit Log checklist step has no controls-table row. Remove this bullet from What to check; retain the independently supported Monitoring note and its path. Do not add a row in this correction.
+- [supported, minor] controls[5].ui; Governance controls table / admin-path: Program results access is reached at Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > Add role. | Found: In the Program roles section, view which roles have access and use the Add role option to add User Roles to view this survey's results. | Fix: Include the omitted Surveys heading: Configuration > Surveys > Survey Programs > program > Program Summary > Reporting > Program roles > Add role. The entry route is documented at https://learn.microsoft.com/viva/glint/setup/program-summary-overview; existing cited Communications and raw-export pages also establish the way into Program Summary. | Source: https://learn.microsoft.com/viva/glint/setup/reporting-setup
+- [supported, minor] controls[6].ui; Governance controls table / admin-path: Live or Phased reporting access is reached at Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > role > Reporting view. | Found: After adding a new role, it expands to reveal role settings ... Reporting view | Choose whether the role is granted Live View or Phased access. | Fix: Include the omitted heading: Configuration > Surveys > Survey Programs > program > Program Summary > Reporting > Program roles > role > Reporting view. See https://learn.microsoft.com/viva/glint/setup/program-summary-overview for Configuration > Surveys > Survey Programs. | Source: https://learn.microsoft.com/viva/glint/setup/reporting-setup
+- [supported, minor] controls[7].ui; Governance controls table / admin-path: Comment export permission is reached at Configuration > Survey Programs > program > Program Summary > Reporting > Program roles > role > Export comments. | Found: After adding a new role, it expands to reveal role settings ... Export comments | The setting is on by default and allows users to export verbatim comments | Fix: Include the omitted heading: Configuration > Surveys > Survey Programs > program > Program Summary > Reporting > Program roles > role > Export comments. See https://learn.microsoft.com/viva/glint/setup/program-summary-overview for the entry route. | Source: https://learn.microsoft.com/viva/glint/setup/reporting-setup
+- [supported, minor] controls[9].ui; Governance controls table / admin-path: The raw-response export switch is reached at Configuration > Survey Programs > program > Program Summary > Program Setup > Confidentiality > Enable Raw Survey Response Export. | Found: Select Survey Programs in the Survey section. ... Select the survey and then Program Setup on the Program Summary page. ... Find the Confidentiality section ... Enable Raw Survey Response Export. | Fix: Restore the omitted survey navigation heading: Configuration > Surveys > Survey Programs > program > Program Summary > Program Setup > Confidentiality > Enable Raw Survey Response Export. The cited raw-export page calls the heading Survey; https://learn.microsoft.com/viva/glint/setup/program-summary-overview calls it Surveys. | Source: https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export
+- [supported, minor] Risks and limits: Release is one-way; Why it matters; What it is: Program roles / behaviour: Phased roles see no results for a cycle until the survey ends and an administrator grants access. | Found: Prohibits reporting access during that cycle until the survey ends and the admin grants access | Fix: Qualify the sentence: 'Phased access withholds a role's own cycle results until the survey ends and an admin grants access; Broader Team Insights can nevertheless give a manager access to a leader's live results even when the manager's own access is Phased.' The exception is explicit at https://learn.microsoft.com/viva/glint/reports/broader-team-insights#live-and-phased-access-in-broader-team-insights. Add that URL and https://learn.microsoft.com/viva/glint/setup/program-summary-overview to sources together: these additional pages support the access caveat and survey navigation respectively. | Source: https://learn.microsoft.com/viva/glint/setup/live-versus-phased-access
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 566528,
   "title": "Microsoft Purview: network data security with Entra Internet Access (Global Secure Access)",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-08",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,161 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 89,
-    "confirmed": 88,
+    "claims": 94,
+    "confirmed": 93,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 5
   },
-  "summary": "The briefing passes: the network protection controls, licensing and administrator-configured default are supported by Microsoft's current documentation. The earlier fetch failures were not missing pages; only minor path abbreviations, a missing source citation and checklist/table coverage need correction.",
+  "summary": "The briefing passes: its rollout, administrator-configured enforcement, licensing and documented limitations are supported. Minor corrections should complete abbreviated navigation paths, cite the Global Secure Access overview and acknowledge controls mentioned in the checklist but absent from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "controls[0].ui; Governance controls: first row",
-      "type": "admin-path",
-      "claim": "The printed Microsoft Purview wizard path reaches Network and non-Microsoft secure browsers.",
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
-      "quote": "Select Custom from the Categories list and then select Custom policy from the Regulations list.",
-      "severity": "minor",
-      "fix": "Use the full path: Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Choose where to enforce the policy > Network and non-Microsoft secure browsers. The omitted cloud-app and user-scope selections are permissible abbreviations."
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 2,
-      "where": "controls[0].api; Governance controls: first row",
-      "type": "command",
-      "claim": "New-DlpCompliancePolicy -Name <policy name> -EnforcementPlanes @(\"Network\") creates a DLP policy with network enforcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
-      "quote": "The EnforcementPlanes parameter defines the layer where policy actions are run. This parameter uses the following syntax: -EnforcementPlanes @(\"<Value>\"). Valid values are: ... Network",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "controls[1].ui; Governance controls: second row",
-      "type": "admin-path",
-      "claim": "The printed Entra Content policies creation path reaches Action > Scan with Purview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "On the Basics tab: ... On the Rules tab: ... Select the appropriate option for the Action menu: ... To use data policies configured in Microsoft Purview, select Scan with Purview.",
-      "severity": "minor",
-      "fix": "Use Global Secure Access > Secure > Content policies > + Create Policy > Basics > Rules > Add rule > Action > Scan with Purview. Add rule is explicitly documented in the already-cited https://learn.microsoft.com/entra/global-secure-access/tutorial-internet-access-content-policies."
-    },
-    {
-      "n": 4,
-      "where": "controls[1].api; Governance controls: second row; Open questions",
-      "type": "absence",
-      "claim": "An API for configuring the Entra content-policy rule's Scan with Purview action is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Graph Global Secure Access content policies Scan with Purview API; site:learn.microsoft.com/graph/api networkaccess contentFilteringPolicy contentPolicy ScanWithPurview create; read content-filtering guide, Graph Internet Access tutorial and filteringPolicy create/resource references.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[2].ui; Governance controls: third row",
-      "type": "admin-path",
-      "claim": "The printed Entra Conditional Access creation path reaches Use Global Secure Access Security Profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Set the Target resources to All internet resources with Global Secure Access. ... Under Session, select Use Global Secure Access Security Profile and select the security profile you created.",
-      "severity": "minor",
-      "fix": "Use Identity > Protection > Conditional Access > + Create new policy > Target resources > All internet resources with Global Secure Access > Session > Use Global Secure Access Security Profile. The omitted resource-scope selection is a permissible abbreviation, not a wrong route."
-    },
-    {
-      "n": 6,
-      "where": "controls[2].api; Governance controls: third row",
-      "type": "command",
-      "claim": "POST /beta/identity/conditionalAccess/policies creates a Conditional Access policy assigning the security profile to scoped users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies ... In the request body, supply a JSON representation of a conditionalAccessPolicy object.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: risk",
-      "type": "default",
-      "claim": "The control is admin-opt-in and does not enforce until administrators create and deploy policies.",
-      "status": "supported",
-      "source": "Message Center post MC1419797",
-      "quote": "The capability is administrator-configured and is not enabled for enforcement until policies are created and deployed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Entra Global Secure Access integration has a per-user licensing model.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Microsoft 365 E7 per-seat licenses ... Purview E5 (or equivalent) per-seat licenses and Entra Internet Access (or equivalent) licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft 365 E7 per-seat licenses are one qualifying license combination for network data security with Entra GSA.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Network data security with Microsoft Entra Global Secure Access requires one of the following license combinations: Microsoft 365 E7 per-seat licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
-      "type": "licensing",
-      "claim": "Purview E5 or equivalent plus Entra Internet Access or equivalent is the other qualifying license combination.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Purview E5 (or equivalent) per-seat licenses and Entra Internet Access (or equivalent) licenses",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Open questions; rationale: cost",
-      "type": "cost",
-      "claim": "Pay-as-you-go setup is not required for the Entra Global Secure Access integration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Pay-as-you-go is not required to be set up for integration with Microsoft Entra Global Secure Access or Azure Firewall.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "Roadmap item 566528 has status Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview as release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is September CY2026.",
@@ -179,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 3,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview date is July CY2026.",
@@ -190,8 +58,19 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: clouds; Scope: Cloud and platform",
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
@@ -201,8 +80,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: platforms; Scope: Cloud and platform",
+      "n": 6,
+      "where": "front matter: platforms; Scope",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
@@ -212,10 +91,32 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing: rollout paragraph",
+      "n": 7,
+      "where": "What's changing: first paragraph",
       "type": "record",
-      "claim": "MC1419797 gives public preview beginning early July 2026 and expected to complete by late July 2026.",
+      "claim": "The roadmap describes risky-user activity detection through Insider Risk Management.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "detect risky user activity through Insider Risk Management",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing: first paragraph",
+      "type": "record",
+      "claim": "The roadmap describes managing alerts and incidents through Purview and Microsoft Defender.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "while managing alerts and incidents through Purview and Microsoft Defender",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "MC1419797 gives the public preview beginning early July 2026.",
       "status": "supported",
       "source": "Message Center post MC1419797",
       "quote": "Public Preview: Beginning early July 2026; expected to complete by late July 2026",
@@ -223,10 +124,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing: rollout paragraph",
+      "n": 10,
+      "where": "What's changing: second paragraph",
       "type": "record",
-      "claim": "MC1419797 gives Worldwide GA beginning late September 2026 and expected to complete by late October 2026.",
+      "claim": "MC1419797 gives public preview completion by late July 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1419797",
+      "quote": "Public Preview: Beginning early July 2026; expected to complete by late July 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "MC1419797 gives Worldwide general availability beginning late September 2026.",
       "status": "supported",
       "source": "Message Center post MC1419797",
       "quote": "General Availability (Worldwide): Beginning late September 2026; expected to complete by late October 2026",
@@ -234,10 +146,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Scope: Rollout",
+      "n": 12,
+      "where": "What's changing: second paragraph",
       "type": "record",
-      "claim": "MC1419797 says the integration becomes available automatically in eligible tenants as rollout completes.",
+      "claim": "MC1419797 gives Worldwide general availability completion by late October 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1419797",
+      "quote": "General Availability (Worldwide): Beginning late September 2026; expected to complete by late October 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: second paragraph; Scope: Rollout",
+      "type": "record",
+      "claim": "The integration becomes available automatically in eligible tenants as rollout completes.",
       "status": "supported",
       "source": "Message Center post MC1419797",
       "quote": "The integration will become available automatically in eligible tenants as rollout completes.",
@@ -245,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Cost and licensing; Open questions",
+      "n": 14,
+      "where": "What's changing: final paragraph; Cost and licensing; Open questions",
       "type": "record",
-      "claim": "MC1419797 recommends reviewing pay-as-you-go billing requirements for Purview network data security.",
+      "claim": "MC1419797 recommends reviewing pay-as-you-go billing requirements for Purview Network Data Security.",
       "status": "supported",
       "source": "Message Center post MC1419797",
       "quote": "Review pay-as-you-go billing requirements associated with Microsoft Purview Network Data Security.",
@@ -256,7 +179,18 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 15,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope; rationale: risk",
+      "type": "default",
+      "claim": "Enforcement is administrator opt-in and does not begin until policies are created and deployed.",
+      "status": "supported",
+      "source": "Message Center post MC1419797",
+      "quote": "The capability is administrator-configured and is not enabled for enforcement until policies are created and deployed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "title; What's changing: first paragraph",
       "type": "behaviour",
       "claim": "Microsoft Entra Internet Access is part of Global Secure Access.",
@@ -267,21 +201,10 @@
       "fix": "Add https://learn.microsoft.com/entra/global-secure-access/overview-what-is-global-secure-access to sources for this product relationship."
     },
     {
-      "n": 23,
-      "where": "summary; What's changing; Why it matters; rationale: impact",
+      "n": 17,
+      "where": "summary; What's changing: first paragraph",
       "type": "behaviour",
-      "claim": "The Entra integration inspects text, prompts and files from managed endpoints using Purview network data security.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "These controls apply to content shared from managed endpoints ... It inspects files and text for sensitive information and helps prevent data loss by blocking its sharing based on your Purview DLP policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "The integration covers traffic through browsers, applications, add-ins and APIs.",
+      "claim": "The integration inspects text and prompts shared from managed endpoints through browsers, apps, add-ins and APIs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "These controls apply to content shared from managed endpoints through browsers, applications, add-ins, APIs, and more.",
@@ -289,98 +212,65 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "What's changing; Why it matters",
+      "n": 18,
+      "where": "summary; What's changing: first paragraph",
       "type": "behaviour",
-      "claim": "Generative AI interactions are supported network data security targets.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Interactions with generative AI through browsers, apps, and add-ins, such as ChatGPT, Gemini, and Claude.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Network data security can protect files uploaded to unsanctioned cloud storage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Files uploaded to unsanctioned cloud storage providers, including Dropbox, Box, and Google Drive.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Cloud webmail is a supported network data security destination.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Emails and file attachments shared with cloud email providers, such as Gmail.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Social media posts are supported network data security interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Social media posts on common services like Facebook and X.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap description includes detecting risky user activity through Insider Risk Management.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "detect risky user activity through Insider Risk Management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "What's changing: first paragraph",
-      "type": "record",
-      "claim": "The roadmap describes managing alerts and incidents through Purview and Microsoft Defender.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "while managing alerts and incidents through Purview and Microsoft Defender.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "An Entra content-policy rule using Scan with Purview sends matching file and text content to Purview for inspection.",
+      "claim": "Scan with Purview can inspect files shared over the network.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "For Scan with Purview, select the file content types and text content types that you want Microsoft Purview to inspect. ... Global Secure Access forwards matching upload traffic to Microsoft Purview for content inspection.",
+      "quote": "It inspects files and text for sensitive information and helps prevent data loss by blocking its sharing based on your Purview DLP policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; Governance controls: paragraph after table",
+      "n": 19,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Network data security covers interactions with generative AI, cloud storage, webmail, forms and social media destinations.",
+      "status": "supported",
+      "source": "Message Center post MC1419797",
+      "quote": "Support extends to unmanaged AI applications, cloud storage providers, webmail, social media, forms, and other internet destinations supported by the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "The integrated network solution sends matching content to Purview for classification and policy evaluation using existing classifiers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Network data security utilizes the same classifiers already configured in other Microsoft Purview policies, extending discovery and protection to the network layer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: third paragraph; Governance guidance",
       "type": "applicability",
-      "claim": "Scan with Purview requires a matching Inline web traffic Purview DLP policy to inspect content and enforce decisions.",
+      "claim": "An Entra content policy's Scan with Purview action sends selected file and text content to Purview for inspection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Without a matching Purview DLP policy, the content policy can't inspect selected file or text content or enforce audit or block decisions.",
+      "quote": "For Scan with Purview, select the file content types and text content types that you want Microsoft Purview to inspect.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "What's changing",
+      "n": 22,
+      "where": "What's changing: third paragraph; Governance guidance",
+      "type": "applicability",
+      "claim": "A corresponding Purview DLP policy targeting Inline web traffic determines inspection outcomes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "If you choose the Scan with Purview action in a content policy rule, you must also configure a corresponding DLP policy in Microsoft Purview that targets inline web traffic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing: third paragraph",
       "type": "behaviour",
-      "claim": "Purview network DLP supports Audit only actions.",
+      "claim": "Network DLP supports the Audit only action.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Actions - Network data security supports Audit only and Block actions.",
@@ -388,54 +278,54 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 24,
       "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "behaviour",
-      "claim": "The Block action prevents the matching activity.",
+      "claim": "The Block action can stop matching uploads, downloads and text sharing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Verify that the upload is blocked. ChatGPT displays an error message because Global Secure Access prevented the file transfer.",
+      "quote": "Test the configuration by attempting to upload or download files, or send text content, that matches the content policy conditions. Verify that the policy settings audit or block the actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing: policy paragraph",
+      "n": 25,
+      "where": "What's changing: third paragraph",
       "type": "applicability",
-      "claim": "Sensitive information types can be conditions in network DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
-      "quote": "Under Conditions ... Select Add and choose Sensitive info types.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "What's changing: policy paragraph",
-      "type": "applicability",
-      "claim": "Sensitivity labels can be conditions in network DLP policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
-      "quote": "Select Add and choose Sensitivity labels",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "What's changing: policy paragraph",
-      "type": "applicability",
-      "claim": "Scan with Purview can audit or block based on the user's risk level.",
+      "claim": "Network DLP conditions can detect sensitive information types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Using this, you can audit and block selected file and text content based on conditions such as: ... The user's risk level",
+      "quote": "Add the sensitive information types or sensitivity labels that match your organization's data protection requirements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 26,
+      "where": "What's changing: third paragraph",
       "type": "applicability",
-      "claim": "Network data security can target unmanaged apps in the Defender for Cloud Apps catalogue.",
+      "claim": "Network DLP can apply decisions based on sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Using this, you can audit and block selected file and text content based on conditions such as: Microsoft Purview sensitivity labels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing: third paragraph",
+      "type": "applicability",
+      "claim": "Scan with Purview conditions can use the user's risk level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Using this, you can audit and block selected file and text content based on conditions such as: Microsoft Purview sensitivity labels; Sensitive content in files or text; The user's risk level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: third paragraph; Governance guidance",
+      "type": "behaviour",
+      "claim": "Unmanaged cloud app targeting uses Microsoft Defender for Cloud Apps catalogue sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Unmanaged cloud apps - Network data security collection policies support all the sources that are in the Microsoft Defender for Cloud Apps Cloud app catalog",
@@ -443,9 +333,9 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing: policy paragraph",
-      "type": "applicability",
+      "n": 29,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
       "claim": "Adaptive app scopes include generative AI, cloud storage, collaboration, social network and webmail categories.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
@@ -454,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing: policy paragraph",
+      "n": 30,
+      "where": "What's changing: third paragraph",
       "type": "availability",
-      "claim": "Some features in the Learn DLP scenario are marked preview.",
+      "claim": "Some features used in the Learn DLP scenario are marked preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
       "quote": "Some features used in this scenario are in preview.",
@@ -465,21 +355,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "Network data security reuses classifiers already configured in other Purview policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Network data security utilizes the same classifiers already configured in other Microsoft Purview policies, extending discovery and protection to the network layer",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Collection-policy content capture sends the full user conversation with the AI app to Purview.",
+      "claim": "A collection policy with content capture captures the full conversation with the AI app and sends it to Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "If you configure content capture in the collection policy, the full conversation that happens between the user and the AI app is captured and sent to Microsoft Purview as well.",
@@ -487,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 32,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Traffic is allowed fail-open if Purview inspection cannot complete because of a large payload or internal error.",
+      "claim": "Traffic is allowed when Purview inspection cannot complete, including oversized payloads or internal errors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "In scenarios where Purview inspection is unable to complete, such as a payload that is too large to inspect, or an internal error, the traffic is allowed (fail-open).",
@@ -498,9 +377,9 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 33,
       "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
-      "type": "applicability",
+      "type": "behaviour",
       "claim": "The PurviewStatus field in GSA traffic logs identifies transactions that skipped inspection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
@@ -509,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 34,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "The GSA page specifies a Scan with Purview maximum of 3 MB for both file and text content.",
+      "claim": "The GSA page gives a 3 MB maximum for both file and text Scan with Purview content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "The maximum supported content size for Scan with Purview is 3 MB for both file and text content types.",
@@ -520,32 +399,32 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 35,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "The Purview page specifies inline evaluation of up to 4 MB of text.",
+      "claim": "The Purview page gives a 4 MB inline evaluation limit for uploadText and downloadText.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Inline evaluation size limits: Microsoft Purview evaluates up to 4 MB of content for uploadText and downloadText",
+      "quote": "Inline evaluation size limits: Microsoft Purview evaluates up to 4 MB of content for uploadText and downloadText, and files up to 3 MB for uploadFile and downloadFile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 36,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "The Purview page specifies inline evaluation of files up to 3 MB.",
+      "claim": "The Purview page gives a 3 MB inline evaluation limit for uploaded and downloaded files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "and files up to 3 MB for uploadFile and downloadFile.",
+      "quote": "Inline evaluation size limits: Microsoft Purview evaluates up to 4 MB of content for uploadText and downloadText, and files up to 3 MB for uploadFile and downloadFile.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 37,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "OCR is not yet supported for traffic sent to Purview.",
+      "claim": "OCR is not supported for traffic sent to Purview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "OCR is not yet supported for traffic sent to Purview.",
@@ -553,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 38,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Encoded content and dynamically generated endpoints used by some unmanaged AI apps can affect enforcement.",
+      "claim": "Encoded content or dynamic endpoints used by unmanaged AI apps such as ChatGPT can affect enforcement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Some unmanaged AI apps like ChatGPT, Runway and Meta AI might intermittently send content in encoded form or through dynamically generated endpoints, which can impact policy enforcement.",
@@ -564,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 50,
-      "where": "Risk assessment: Security & identity; Scope: Who is covered",
+      "n": 39,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "applicability",
       "claim": "Scan with Purview applies only to traffic mapped to an Entra user identity.",
       "status": "supported",
@@ -575,8 +454,8 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Security & identity; Scope: Who is covered",
+      "n": 40,
+      "where": "Risk assessment: Security & identity; Scope",
       "type": "applicability",
       "claim": "Purview network data security policies do not apply to B2B guest users.",
       "status": "supported",
@@ -586,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 41,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Policies targeting unmanaged apps can capture consumer and enterprise instances sharing the same app URL.",
+      "claim": "Unmanaged app policies can capture consumer and enterprise interactions when those instances share the app URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Policies that target unmanaged apps can capture interactions from both the consumer and enterprise versions of an app when the app's URL is shared across instances",
@@ -597,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Blocking HTML or JSON text types can unintentionally block ordinary web and API traffic.",
+      "claim": "Blocking HTML or JSON text types can unintentionally block normal web and API traffic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Web requests and responses commonly use HTML or JSON payloads, so blocking these text types can unintentionally block normal web and API traffic, including GET, POST, and PUT operations.",
@@ -608,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 43,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Exceeding API rate limits blocks network content-filtering traffic fail-closed.",
+      "claim": "Exceeding GSA network content filtering API rate limits blocks traffic, failing closed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Requests are subject to API rate limiting based on usage. When limits are exceeded, traffic is automatically blocked (fail-closed).",
@@ -619,7 +498,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 44,
       "where": "Risk assessment: Autonomy & actions",
       "type": "applicability",
       "claim": "The Session type condition can scope a content rule to AI agent traffic.",
@@ -630,21 +509,21 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: Before rollout",
+      "n": 45,
+      "where": "Risk assessment: Change & support; Why it matters; Governance guidance",
       "type": "applicability",
-      "claim": "TLS inspection is required for the content-policy deployment.",
+      "claim": "The deployment requires a TLS inspection policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/tutorial-internet-access-content-policies",
-      "quote": "Content policies require Transport Layer Security (TLS) inspection to be enabled. Security service edge (SSE) can't detect file types within encrypted uploads unless the traffic is decrypted.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Configure the Transport Layer Security (TLS) inspection policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Change & support; Scope; Governance guidance: Before rollout",
+      "n": 46,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "applicability",
-      "claim": "The Internet Access traffic forwarding profile must be enabled with correct user assignments.",
+      "claim": "The deployment requires the Internet Access traffic forwarding profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Enable the Internet Access traffic forwarding profile and ensure correct user assignments.",
@@ -652,21 +531,21 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Risk assessment: Change & support; Why it matters; Governance guidance: Before rollout",
+      "n": 47,
+      "where": "Risk assessment: Change & support; Why it matters; Governance guidance",
       "type": "applicability",
-      "claim": "The described deployment requires the Global Secure Access client to be installed and configured.",
+      "claim": "The documented deployment requires installing and configuring the GSA client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Install and configure the Global Secure Access client: ... Before you continue, test and ensure your client's internet traffic is routed through Global Secure Access.",
+      "quote": "Install and configure the Global Secure Access client",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Change & support; Scope: Who is covered; Governance guidance: Before rollout",
+      "n": 48,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance",
       "type": "applicability",
-      "claim": "The GSA client prerequisite permits Entra ID joined or hybrid joined devices.",
+      "claim": "The client requires a device that is Microsoft Entra ID joined or hybrid joined.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "The Global Secure Access client requires a device (or virtual machine) that is either Microsoft Entra ID joined or Microsoft Entra ID Hybrid joined.",
@@ -674,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 49,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "QUIC over UDP is not supported by the described content-filtering deployment.",
+      "claim": "QUIC over UDP is not supported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "User Datagram Protocol (UDP) traffic (that is, QUIC) isn't supported.",
@@ -685,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 50,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Policy distribution to the network security solution can take up to 24 hours.",
+      "claim": "Microsoft says to allow up to 24 hours for policies to reach the network security solution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "allow up to 24 hours for your policies to be distributed to the network security solution and for the first data to show up.",
@@ -696,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 62,
+      "n": 51,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Once services communicate, request data can take up to 30 minutes to appear in audit logs and Activity explorer.",
+      "claim": "Once communication is established, a request can take up to 30 minutes to appear in the audit log and activity explorer.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
       "quote": "Once the two services fully communicate with each other, it can take up to 30 minutes for data about a request from a client to a website or cloud app to appear in the audit log and activity explorer.",
@@ -707,10 +586,65 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "Cost and licensing",
+      "n": 52,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
       "type": "licensing",
-      "claim": "Basic content filtering can be used without a Purview license.",
+      "claim": "The Entra integration has per-user, per-seat licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Microsoft 365 E7 per-seat licenses; Purview E5 (or equivalent) per-seat licenses and Entra Internet Access (or equivalent) licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "summary; licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E7 is one qualifying licence combination for the Entra GSA integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Network data security with Microsoft Entra Global Secure Access requires one of the following license combinations: Microsoft 365 E7 per-seat licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "summary; licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Purview E5 or equivalent plus Entra Internet Access or equivalent is the other qualifying combination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Purview E5 (or equivalent) per-seat licenses and Entra Internet Access (or equivalent) licenses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: first paragraph",
+      "type": "licensing",
+      "claim": "The GSA content policy page lists a valid Entra Internet Access licence as a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "A valid Microsoft Entra Internet Access license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: first paragraph",
+      "type": "licensing",
+      "claim": "Scan with Purview requires a valid Purview licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "A valid Microsoft Purview license, required for Scan with Purview inspection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: first paragraph",
+      "type": "licensing",
+      "claim": "Basic content filtering works without a Purview licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "You can use basic content filtering without a Purview license.",
@@ -718,10 +652,65 @@
       "fix": null
     },
     {
-      "n": 64,
+      "n": 58,
+      "where": "licensing.notes; What's changing; Cost and licensing; Open questions; rationale: cost",
+      "type": "cost",
+      "claim": "Learn says pay-as-you-go setup is not required for the Entra Global Secure Access integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Pay-as-you-go is not required to be set up for integration with Microsoft Entra Global Secure Access or Azure Firewall.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing: final paragraph; Cost and licensing",
+      "type": "licensing",
+      "claim": "Non-Microsoft SASE and secure browser integrations require Purview E5 or equivalent plus Purview pay-as-you-go.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Network data security with non-Microsoft SASE and secure browser solutions requires: Purview E5 (or equivalent) per-seat licenses and the Microsoft Purview pay-as-you-go billing model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: second paragraph",
+      "type": "cost",
+      "claim": "The non-Microsoft SASE and secure browser pay-as-you-go meter is requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "Network data security uses the request as unit of measure for pay-as-you-go billing purposes when using non-Microsoft SASE and secure browser integrations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing: second paragraph",
+      "type": "cost",
+      "claim": "A request is each network call from a device or browser to a website or API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "A request is each network call made from a device or browser to a website or API. This definition doesn't include the responses to the requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: enterprise pricing link",
+      "type": "cost",
+      "claim": "Microsoft points to Compare Microsoft 365 Enterprise plans for enterprise plan pricing and features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-platform-service-description",
+      "quote": "For specific information about pricing and features in the plans for various business types, see the following pages: Enterprise: Compare Office 365 Enterprise plans, and Compare Microsoft 365 Enterprise plans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Scope: Who is covered",
       "type": "availability",
-      "claim": "The GSA content-policy setup guide lists Windows and macOS client installation.",
+      "claim": "The content filtering setup instructions list Windows and macOS GSA clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Install the Global Secure Access client on Windows or macOS.",
@@ -729,10 +718,10 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "n": 64,
+      "where": "controls[1].note; Scope: Roles",
       "type": "role",
-      "claim": "The Global Secure Access Administrator role configures GSA settings and content policies.",
+      "claim": "Global Secure Access Administrator configures GSA settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "A user with the Global Secure Access Administrator role in Microsoft Entra ID to configure Global Secure Access settings.",
@@ -740,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 66,
+      "n": 65,
       "where": "Scope: Roles; Governance guidance: At rollout",
       "type": "role",
-      "claim": "The Conditional Access Administrator role can configure Conditional Access policies for this deployment.",
+      "claim": "Conditional Access Administrator configures the Conditional Access policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "A Conditional Access Administrator role to configure Conditional Access policies.",
@@ -751,32 +740,21 @@
       "fix": null
     },
     {
+      "n": 66,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Learn names DLP Compliance Management and Information Protection Admin as roles for accessing Data loss prevention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "You need a role such as DLP Compliance Management or Information Protection Admin, and a Microsoft 365 E5/A5 subscription or a Microsoft Purview DLP add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 67,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Learn lists DLP Compliance Management among the roles needed to see Data loss prevention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "If you don't see Data loss prevention in Microsoft Purview ... You need a role such as DLP Compliance Management or Information Protection Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Learn lists Information Protection Admin among the roles needed to see Data loss prevention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "You need a role such as DLP Compliance Management or Information Protection Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
       "where": "Scope: Rollout",
       "type": "applicability",
-      "claim": "Network content filtering supports the Internet Access profile only.",
+      "claim": "Network content filtering supports only the Internet Access profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "Network content filtering is supported with the Internet access profile only",
@@ -784,10 +762,21 @@
       "fix": null
     },
     {
-      "n": 70,
+      "n": 68,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Apps with multiple catalogue entries require including all entries to avoid coverage gaps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "When multiple catalog entries exist for the same app with differences in the entry name (for example, QwenAI and Qwen Chat), include all entries for the app to avoid unintended coverage gaps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "Governance guidance: At rollout",
-      "type": "applicability",
-      "claim": "The network DLP policy can be run in simulation mode before enforcement.",
+      "type": "behaviour",
+      "claim": "The Purview DLP policy can first run in simulation mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "On the Policy mode page, choose Turn the policy on immediately or run in simulation mode first to test.",
@@ -795,10 +784,10 @@
       "fix": null
     },
     {
-      "n": 71,
+      "n": 70,
       "where": "Governance guidance: At rollout",
       "type": "applicability",
-      "claim": "Purview DLP rule actions should match the content types and activities selected in the GSA content policy.",
+      "claim": "The DLP rule's actions should match the activities and content types in the GSA content policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
       "quote": "The actions you select in the Purview DLP rule should match the content types and activities you selected in the Global Secure Access content policy.",
@@ -806,20 +795,20 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 71,
       "where": "Governance guidance: After rollout",
       "type": "admin-path",
-      "claim": "Purview network DLP alerts can be reviewed at Data loss prevention > Alerts.",
+      "claim": "Purview DLP alerts are under Data loss prevention > Alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Sign in to the Microsoft Purview portal. ... To review DLP alerts and their associated events, go to Data loss prevention > Alerts.",
+      "quote": "To review DLP alerts and their associated events, go to Data loss prevention > Alerts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 73,
+      "n": 72,
       "where": "Governance guidance: After rollout",
-      "type": "applicability",
+      "type": "admin-path",
       "claim": "Activity explorer can be filtered for Network DLP activities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
@@ -828,79 +817,90 @@
       "fix": null
     },
     {
-      "n": 74,
-      "where": "Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "Purview investigation data applies to Scan with Purview, while basic Allow or Block content rules use GSA traffic logs.",
+      "n": 73,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The printed Purview wizard path reaches Network and non-Microsoft secure browsers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Purview alerts and Activity explorer apply only when you use Scan with Purview. If you use basic content policy with Allow or Block actions, review the Global Secure Access traffic logs instead.",
+      "source": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
+      "quote": "Select Custom from the Categories list and then select Custom policy from the Regulations list.",
+      "severity": "minor",
+      "fix": "Use Data loss prevention > Policies > + Create policy > Inline web traffic > Categories > Custom > Regulations > Custom policy > Choose where to enforce the policy > Network and non-Microsoft secure browsers. Categories and Regulations are omitted list headings; omitted app and user scope selections are permissible abbreviations."
+    },
+    {
+      "n": 74,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "New-DlpCompliancePolicy -Name <policy name> -EnforcementPlanes @(\"Network\") creates a policy with network enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "The EnforcementPlanes parameter defines the layer where policy actions are run. This parameter uses the following syntax: -EnforcementPlanes @(\"<Value>\"). Valid values are: Browser; CopilotExperiences; Application; Network",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Governance controls: paragraph after table; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "The printed Security profiles > profile > Link policies > + Link a policy > Existing Content policy > Policy name path links the content policy.",
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "New-DlpCompliancePolicy creates the policy only and is available in Security & Compliance PowerShell.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Browse to Global Secure Access > Secure > Security profiles. ... Switch to the Link policies view. ... Select + Link a policy > Existing Content policy. ... From the Policy name menu, select the content policy you created.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell. Use the New-DlpCompliancePolicy cmdlet to create data loss prevention (DLP) policies",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Governance controls: paragraph after table",
-      "type": "behaviour",
-      "claim": "Network collection policies provide discovery and monitoring without DLP enforcement.",
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The printed Entra Content policies path reaches the Scan with Purview action.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "through collection policies for data discovery, data loss prevention policies for protection, or both ... If you are using network data security for monitoring only via collection policies, the communication is asynchronous.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "On the Basics tab: ... On the Rules tab: ... Select the appropriate option for the Action menu: ... To use data policies configured in Microsoft Purview, select Scan with Purview.",
+      "severity": "minor",
+      "fix": "Use Global Secure Access > Secure > Content policies > + Create Policy > Basics > Rules > Add rule > Action > Scan with Purview. Basics contains the omitted name and description fields. Add rule is documented in the already-cited https://learn.microsoft.com/entra/global-secure-access/tutorial-internet-access-content-policies."
     },
     {
       "n": 77,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Non-Microsoft SASE and secure browser integrations require Purview E5 or equivalent plus pay-as-you-go.",
+      "where": "controls[1].api; Governance controls: second row; Open questions",
+      "type": "absence",
+      "claim": "An API for configuring a GSA content policy rule with Scan with Purview is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Network data security with non-Microsoft SASE and secure browser solutions requires: Purview E5 (or equivalent) per-seat licenses and the Microsoft Purview pay-as-you-go billing model.",
+      "source": null,
+      "quote": "Searched: 'graph networkAccess content policy filtering rule scan Purview API'; 'graph/api networkAccess contentFilteringPolicy contentFilteringRule Purview'. Opened GSA content policy guide and Graph beta networkAccessRoot, filteringPolicy and filteringRule references; no Scan with Purview operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 78,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "Non-Microsoft integrations use requests as the billing unit, each being a network call from a device or browser to a website or API.",
+      "where": "controls[2].ui; Governance controls: third row",
+      "type": "admin-path",
+      "claim": "The printed Conditional Access path reaches Use Global Secure Access Security Profile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Network data security uses the request as unit of measure for pay-as-you-go billing purposes when using non-Microsoft SASE and secure browser integrations. A request is each network call made from a device or browser to a website or API.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Set the Target resources to All internet resources with Global Secure Access. ... Under Session, select Use Global Secure Access Security Profile and select the security profile you created.",
+      "severity": "minor",
+      "fix": "Use Identity > Protection > Conditional Access > + Create new policy > Target resources > All internet resources with Global Secure Access > Session > Use Global Secure Access Security Profile. The omitted target-resource scope selection is a permissible abbreviation."
+    },
+    {
+      "n": 79,
+      "where": "controls[2].api; Governance controls: third row",
+      "type": "command",
+      "claim": "POST /beta/identity/conditionalAccess/policies creates a Conditional Access policy with group and session controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/identity/conditionalAccess/policies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance guidance compared with Governance controls",
-      "type": "consistency",
-      "claim": "Every control the governance checklist asks administrators to check, set or monitor has a corresponding table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Checklist: Internet Access forwarding profile; TLS inspection policy; link it to a security profile; Alerts and Activity explorer; GSA traffic logs. Table: Purview DLP policy; Entra content policy rule; security-profile user assignment.",
-      "severity": "minor",
-      "fix": "Checklist/table coverage mismatch: the forwarding profile, TLS inspection policy, content-policy link to a security profile, Purview alerts/Activity explorer and GSA traffic logs have no corresponding table rows. Do not add rows as part of this correction."
-    },
-    {
       "n": 80,
-      "where": "controls[0].note; Governance controls: first row",
+      "where": "controls[2].note; Governance controls: Graph beta paragraph",
       "type": "command",
-      "claim": "New-DlpCompliancePolicy is available only in Security & Compliance PowerShell and creates the policy rather than its DLP rules.",
+      "claim": "conditions.users.includeGroups supplies the group IDs targeted by the policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell. ... Use the New-DlpCompliancePolicy cmdlet to create data loss prevention (DLP) policies ... DLP policies contain DLP rules",
+      "source": "https://learn.microsoft.com/graph/api/resources/conditionalaccessusers?view=graph-rest-beta",
+      "quote": "includeGroups | String collection | Group IDs in scope of policy unless explicitly excluded.",
       "severity": null,
       "fix": null
     },
@@ -908,10 +908,10 @@
       "n": 81,
       "where": "controls[2].note; Governance controls: Graph beta paragraph",
       "type": "command",
-      "claim": "conditions.users.includeGroups supplies group IDs included in the Conditional Access policy scope.",
+      "claim": "sessionControls.globalSecureAccessFilteringProfile links the Conditional Access policy to a GSA security profile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-      "quote": "\"conditions\": { ... \"users\": { \"includeGroups\": [\"ba8e7ded-8b0f-4836-ba06-8ff1ecc5c8ba\"] }",
+      "source": "https://learn.microsoft.com/graph/api/resources/conditionalaccesssessioncontrols?view=graph-rest-beta",
+      "quote": "globalSecureAccessFilteringProfile | globalSecureAccessFilteringProfileSessionControl | Session control to link to Global Secure Access security profiles or filtering profiles.",
       "severity": null,
       "fix": null
     },
@@ -919,18 +919,7 @@
       "n": 82,
       "where": "controls[2].note; Governance controls: Graph beta paragraph",
       "type": "command",
-      "claim": "sessionControls.globalSecureAccessFilteringProfile links a Conditional Access policy to a GSA security profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/conditionalaccesssessioncontrols?view=graph-rest-beta",
-      "quote": "globalSecureAccessFilteringProfile ... Session control to link to Global Secure Access security profiles or filtering profiles.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "controls[2].note; Governance controls: Graph beta paragraph",
-      "type": "command",
-      "claim": "The globalSecureAccessFilteringProfile session control is enabled through isEnabled.",
+      "claim": "The filtering-profile session control's isEnabled property enables the control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/globalsecureaccessfilteringprofilesessioncontrol?view=graph-rest-beta",
       "quote": "isEnabled | Boolean | Specifies whether the session control is enabled.",
@@ -938,10 +927,10 @@
       "fix": null
     },
     {
-      "n": 84,
+      "n": 83,
       "where": "controls[2].note; Governance controls: Graph beta paragraph",
       "type": "command",
-      "claim": "The globalSecureAccessFilteringProfile session control's profileId identifies the security profile.",
+      "claim": "The filtering-profile session control's profileId property identifies the security profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/globalsecureaccessfilteringprofilesessioncontrol?view=graph-rest-beta",
       "quote": "profileId | String | Specifies the distinct identifier that is assigned to the security profile or filtering profile.",
@@ -949,10 +938,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 84,
       "where": "controls[2].note; Governance controls: Graph beta paragraph",
       "type": "availability",
-      "claim": "Graph beta APIs are subject to change and unsupported for production use.",
+      "claim": "Graph beta APIs are subject to change and not supported for production use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
       "quote": "APIs under the /beta version in Microsoft Graph are subject to change. Use of these APIs in production applications is not supported.",
@@ -960,59 +949,125 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Multiple catalogue entries for one app can cause coverage gaps if not all entries are included.",
+      "n": 85,
+      "where": "Governance controls: paragraph after table; controls[1].note; Governance guidance",
+      "type": "admin-path",
+      "claim": "A content policy is linked through Global Secure Access > Secure > Security profiles > profile > Link policies > + Link a policy > Existing Content policy > Policy name > content policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "When multiple catalog entries exist for the same app with differences in the entry name (for example, QwenAI and Qwen Chat), include all entries for the app to avoid unintended coverage gaps.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Browse to Global Secure Access > Secure > Security profiles. ... Switch to the Link policies view. ... Select + Link a policy > Existing Content policy. ... From the Policy name menu, select the content policy you created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "Without a matching Purview inline web traffic DLP policy, the content policy cannot inspect content or enforce audit or block decisions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Without a matching Purview DLP policy, the content policy can't inspect selected file or text content or enforce audit or block decisions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 87,
-      "where": "Open questions: Insider Risk Management",
+      "where": "Governance controls: paragraph after table",
       "type": "applicability",
-      "claim": "The network data security page lists Activity explorer, DSPM and DLP alerts as places where network data appears.",
+      "claim": "Purview alerts and Activity explorer apply to GSA content policies only when Scan with Purview is used.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-      "quote": "Data from network data security appear in activity explorer, Data Security Posture Management activity explorer events, and if alerts are enabled, DLP alerts.",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "Purview alerts and Activity explorer apply only when you use Scan with Purview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 88,
-      "where": "Cost and licensing: enterprise pricing link",
-      "type": "cost",
-      "claim": "The linked Microsoft 365 Enterprise comparison page provides enterprise plan pricing.",
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Microsoft directs administrators to GSA traffic logs for basic Allow or Block content policies.",
       "status": "supported",
-      "source": "https://www.microsoft.com/microsoft-365/compare-microsoft-365-enterprise-plans",
-      "quote": "Microsoft 365 E7 ... $99.00 ... user/month, paid yearly ... Microsoft 365 E5 ... $60.00 ... user/month, paid yearly",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "If you use basic content policy with Allow or Block actions, review the Global Secure Access traffic logs instead.",
       "severity": null,
       "fix": null
     },
     {
       "n": 89,
-      "where": "Scope: Who is covered; Governance controls: paragraph after table",
-      "type": "applicability",
-      "claim": "The described deployment covers users whose traffic flows through Internet Access and whose Conditional Access policy applies the linked security profile.",
+      "where": "Governance controls: paragraph after table",
+      "type": "behaviour",
+      "claim": "Collection policies can collect network data for discovery without enforcement.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-      "quote": "Enable the Internet Access traffic forwarding profile and ensure correct user assignments. ... Select the users and groups to apply the policy to. ... Under Session, select Use Global Secure Access Security Profile and select the security profile you created.",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "extending discovery and protection to the network layer through collection policies for data discovery, data loss prevention policies for protection, or both",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Open questions: Insider Risk Management",
+      "type": "behaviour",
+      "claim": "The network data security page lists activity explorer as a place where classified network data appears.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "After the data is classified, it's available in activity explorer and activity explorer in Data Security Posture Management (DSPM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Open questions: Insider Risk Management",
+      "type": "behaviour",
+      "claim": "The network data security page lists DSPM activity explorer as a place where classified data appears.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "After the data is classified, it's available in activity explorer and activity explorer in Data Security Posture Management (DSPM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Open questions: Insider Risk Management",
+      "type": "behaviour",
+      "claim": "The network data security page lists DLP alerts as a destination for matching policy alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
+      "quote": "If a data loss prevention policy is matched, and you have configured alerts, they will be available in DLP alerts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Scope: Who is covered; controls[2].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The documented deployment applies the GSA security profile to users and groups through Conditional Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
+      "quote": "To enforce the Global Secure Access security profile, create a Conditional Access policy ... Select the users and groups to apply the policy to. ... Under Session, select Use Global Secure Access Security Profile",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance guidance compared with Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks administrators to check, set or monitor has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: Internet Access forwarding profile; a TLS inspection policy; link it to a security profile; Alerts and Activity explorer; GSA traffic logs. Table: Purview DLP policy; Entra content policy rule; security-profile user assignment.",
+      "severity": "minor",
+      "fix": "The checklist's forwarding-profile, TLS-inspection, content-policy-to-security-profile link, Purview alerts/Activity explorer and GSA traffic-log steps have no corresponding table rows. Record this coverage gap; do not add rows as part of this correction."
     }
   ],
   "precheck": {
-    "at": "2026-11-25T07:21:15.433Z",
+    "at": "2026-12-08T20:05:17.382Z",
     "summary": {
       "links": 13,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1028,23 +1083,23 @@
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-network-data-security-learn",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/entra/global-secure-access/tutorial-internet-access-content-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
@@ -1053,28 +1108,28 @@
       },
       {
         "url": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/conditionalaccesssessioncontrols?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/globalsecureaccessfilteringprofilesessioncontrol?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/conditionalaccessusers?view=graph-rest-beta",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-platform-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/compare-microsoft-365-enterprise-plans",
@@ -1088,7 +1143,7 @@
         "side": "ui",
         "governs": "Purview DLP policy that enforces on network traffic",
         "docs": "https://learn.microsoft.com/purview/dlp-create-policy-ai-network-data-security",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Data loss prevention",
           "Policies",
@@ -1099,16 +1154,7 @@
           "Choose where to enforce the policy",
           "Network and non-Microsoft secure browsers"
         ],
-        "missing": [
-          "Data loss prevention",
-          "Policies",
-          "+ Create policy",
-          "Inline web traffic",
-          "Custom",
-          "Custom policy",
-          "Choose where to enforce the policy",
-          "Network and non-Microsoft secure browsers"
-        ]
+        "missing": []
       },
       {
         "index": 0,
@@ -1124,7 +1170,7 @@
         "side": "ui",
         "governs": "Entra content policy rule that sends content to Purview for inspection",
         "docs": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Global Secure Access",
           "Secure",
@@ -1136,14 +1182,7 @@
           "Scan with Purview"
         ],
         "missing": [
-          "Global Secure Access",
-          "Secure",
-          "Content policies",
-          "+ Create Policy",
-          "Rules",
-          "Add rule",
-          "Action",
-          "Scan with Purview"
+          "Add rule"
         ]
       },
       {
@@ -1151,7 +1190,7 @@
         "side": "ui",
         "governs": "Which users the Global Secure Access security profile applies to",
         "docs": "https://learn.microsoft.com/entra/global-secure-access/how-to-network-content-filtering",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Identity",
           "Protection",
@@ -1160,23 +1199,16 @@
           "Session",
           "Use Global Secure Access Security Profile"
         ],
-        "missing": [
-          "Identity",
-          "Protection",
-          "Conditional Access",
-          "+ Create new policy",
-          "Session",
-          "Use Global Secure Access Security Profile"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Which users the Global Secure Access security profile applies to",
         "docs": "https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-beta",
-        "reachable": false,
+        "reachable": true,
         "token": "/beta/identity/conditionalAccess",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1190,6 +1222,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

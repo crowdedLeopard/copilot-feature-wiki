@@ -12,7 +12,7 @@ platforms: ["Desktop","Mac","Web"]
 targetDate: "July CY2026"
 previewDate: null
 risk: "low"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "on"
 action: "prepare"
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: the launched Meeting Recaps app, its licensing, pinning control and the meeting policy settings that decide what it shows."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: transcription must be on for both the organiser and the user who starts it; removed the claim that the app adds no new content; cost raised to medium for AI recap licences."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 63
-  confirmed: 60
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "a50dbee6974e23c890412526e15d79d0"
+  contradicted: 0
+  attempts: 0
+  hash: "0185df8183c1de59fdca41558372aec7"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ The roadmap item is **Launched**, with a target of July CY2026, for Teams on des
 
 ## Why it matters
 
-This is a new place to read existing content, not new content. The app shows recaps that already exist because a meeting was recorded or transcribed, so your transcription, recording and intelligent recap policies remain the controls that matter. If nobody acts, users can find the app in Teams and open it; nothing is pinned for them.
+The app centralises meeting recaps and supports audio recap, which can combine multiple meetings into a single podcast-style summary. If nobody acts, users can find the app in Teams and open it; nothing is pinned for them.
 
 Expect questions from users without the right licence. The homepage is open to everyone, but AI recaps (text, audio and video) need a Microsoft Copilot or Teams Premium licence, so unlicensed users can open the app but not its AI summaries. Audio recap also writes new files to each user's OneDrive, which retention and storage owners should know about.
 
@@ -152,7 +156,7 @@ Expect questions from users without the right licence. The homepage is open to e
 ## Governance guidance
 
 ### Before rollout
-- Check the **Transcription** and **Intelligent recap** settings in the meeting policies assigned to organisers, because they decide which meetings and recaps the app can show.
+- Check **Intelligent recap** in the meeting policies assigned to organisers. Check **Transcription** for both the organiser and the user who starts the recording or transcript; both must have it enabled.
 - Confirm with records owners how long audio recap files kept in users' OneDrive under **Recordings** > **AudioRecaps** fit your retention rules.
 - Prepare a short user note explaining that the AI summaries in the app need a Microsoft Copilot or Teams Premium licence.
 
@@ -177,7 +181,7 @@ Expect questions from users without the right licence. The homepage is open to e
 </tbody>
 </table>
 
-The Meeting Recaps admin article documents one app-specific control, pinning through app setup policies. What the app can show is governed by existing meeting policy settings: intelligent recap and transcription apply to meetings created by organisers assigned the policy. Microsoft says intelligent recap is enabled by default in Teams meeting policies, that policy changes apply to newly created meetings, and that existing recaps from meetings with saved transcripts are not affected. Microsoft's cmdlet reference for app setup policies asks admins to create and modify those policies in the Teams admin center rather than with PowerShell.
+The Meeting Recaps admin article documents one app-specific control, pinning through app setup policies. Intelligent recap is controlled by the organiser's assigned meeting policy. Transcription must be enabled for both the organiser and the user who starts the recording or transcript ([Admins - Manage transcription and captions for Teams meetings](https://learn.microsoft.com/microsoftteams/meeting-transcription-captions)). Microsoft says intelligent recap is enabled by default in Teams meeting policies, that policy changes apply to newly created meetings, and that existing recaps from meetings with saved transcripts are not affected. Microsoft's cmdlet reference for app setup policies asks admins to create and modify those policies in the Teams admin center rather than with PowerShell.
 
 ## Open questions
 
@@ -188,16 +192,13 @@ The Meeting Recaps admin article documents one app-specific control, pinning thr
 
 <!-- rationale
 risk: Low. The app surfaces recaps of meetings that were already recorded or transcribed, and the meeting policy settings for transcription and intelligent recap still decide what exists to show.
-cost: Low. The homepage is open to all Teams users; AI recaps need a Microsoft Copilot licence (or Teams Premium for text recap), so the main cost is user requests for licences and support time.
+cost: Medium. All Teams users can open the homepage, but AI recaps require additional licences: Microsoft Copilot for audio and video, or Teams Premium or Microsoft Copilot for text. Users who lack those entitlements need licences to use those experiences.
 impact: Medium. Every Teams user can open the app, but it is not pinned by default, so most people notice it only if they look for it or an admin pins it.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls prose; Governance guidance: Before rollout / applicability: The transcription policy requirement is presented only as a check of the meeting organiser's assigned policy. | Found: Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on. | Fix: Replace the Before rollout transcription/intelligent recap bullet with 'Check Intelligent recap in the meeting policies assigned to organisers. Check Transcription for both the organiser and the user who starts the recording or transcript; both must have it enabled.' Replace the Governance controls sentence beginning 'What the app can show' with 'Intelligent recap is controlled by the organiser's assigned meeting policy. Transcription must be enabled for both the organiser and the user who starts the recording or transcript.' Cite https://learn.microsoft.com/microsoftteams/meeting-transcription-captions. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
-- [contradicted, blocker] Why it matters: opening paragraph / behaviour: The app is a place to read existing content, not new content, and shows recaps that already exist. | Found: Audio recaps create a single content summary of up to eight meetings. Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients. | Fix: Replace the first two sentences of Why it matters with 'The app centralizes meeting recaps and supports audio recap, which can combine multiple meetings into a single podcast-style summary.' This removes the read-only/no-new-content assertion while preserving the documented purpose; the later OneDrive paragraph already explains the generated files. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating treats the documented AI recap licence requirements as indirect support costs only. | Found: cost: "low"; rationale: 'the main cost is user requests for licences and support time'; Cost and licensing: 'audio recap and video recap need a Microsoft Copilot licence; intelligent text recap needs Teams Premium or a Microsoft Copilot licence.' | Fix: Set cost to 'medium' under the schema's add-on-licences-for-a-subset definition. Replace the cost rationale with 'Medium. All Teams users can open the homepage, but AI recaps require additional licences: Microsoft Copilot for audio and video, or Teams Premium or Microsoft Copilot for text. Users who lack those entitlements need licences to use those experiences.' The requirements are stated at https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Teams apps > Setup policies > policy > Pinned apps > Add apps is the route to pinning Meeting Recaps. | Found: Under Pinned apps, select Add apps. Search for and select Meeting Recaps, and then select Add. | Fix: Extend controls[1].ui.path and the matching table path to 'Teams apps > Setup policies > policy > Pinned apps > Add apps > Meeting Recaps > Add'. The printed route is correct but stops before choosing the app and adding its pin. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app
+- [supported, minor] What's changing; Governance guidance: After rollout; Open questions / availability: Microsoft's intelligent recap article still labels audio recap Public preview. | Found: Audio recap Note This feature is currently in Public preview. | Fix: Replace 'the intelligent recap admin article' with 'Intelligent recap for Teams calls, meetings, and events' in What's changing, Governance guidance and Open questions, linking to https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings#audio-recap. The similarly named Manage intelligent recap for Teams meetings article does not contain this preview notice. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] controls[1].ui / admin-path: The pinning route is Teams admin center > Teams apps > Setup policies > policy > Pinned apps > Add apps. | Found: go to Teams apps > Setup policies. 2. Select the Global (Org-wide default) policy or select Add to create a new policy. 3. Under Pinned apps, select Add apps. 4. Search for and select Meeting Recaps, and then select Add. | Fix: Complete controls[1].ui.path and its rendered table cell as 'Teams apps > Setup policies > policy > Pinned apps > Add apps > Meeting Recaps'. The printed route reaches the correct app-selection surface but stops before choosing the app. | Source: https://learn.microsoft.com/microsoftteams/manage-meeting-recaps-app
 -->

@@ -82,26 +82,30 @@ changes:
     note: "New briefing: Copilot Notebooks rolling out to OneNote on Mac, with the Cloud Policy setting, licence requirement and storage location."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected storage, quota and recycle-bin statements to distinguish new OneDrive notebooks from legacy ones created before November 2025; removed the WebSocket and audit-log checklist steps."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 42
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "7e7c02e709ac958af1a9431f8855974c"
+  contradicted: 0
+  attempts: 0
+  hash: "a9381a2c84e67ca02c8b30cb0556073f"
 ---
 
 ## What's changing
 
 Copilot Notebooks are coming to OneNote on Mac. The roadmap item describes a Copilot Notebook as an AI-powered workspace for a project or topic built on reference materials, so that a user can bring together the work context behind a project in one place.
 
-Microsoft Learn documents Copilot Notebooks as a service across apps but has no page on the Mac app's version of it at the time of writing (December 2026), so what follows about the Mac experience is the roadmap's description. What Learn does say applies to Notebooks wherever they are opened: notebooks are stored in OneDrive for Business, and the Cloud Policy setting **Create and view Copilot Pages and Copilot Notebooks** decides whether users can create them. Microsoft gives that setting's default as Enabled, and when it is **Not configured** Notebooks are available to users.
+Microsoft Learn documents Copilot Notebooks as a service across apps but has no page on the Mac app's version of it at the time of writing (December 2026), so what follows about the Mac experience is the roadmap's description. What Learn does say applies to Notebooks wherever they are opened: new Copilot Notebooks are stored in OneDrive for Business; notebooks created before November 2025 remain in SharePoint Embedded. The Cloud Policy setting **Create and view Copilot Pages and Copilot Notebooks** decides whether users can create them. Microsoft gives that setting's default as Enabled, and when it is **Not configured** Notebooks are available to users.
 
 The roadmap record lists the item as Rolling out, General Availability, for the Worldwide (Standard Multi-Tenant) cloud on Mac, with a target of August CY2026. No Message Center post was supplied for this item.
 
@@ -114,7 +118,7 @@ The support load is the more likely cost: Mac users will ask why Notebooks appea
 ## Risk assessment
 
 **Data exposure**
-- Notebooks are stored in OneDrive for Business and count against the user's OneDrive storage limit, so the content they hold sits under the OneDrive retention, deletion and recycle-bin rules the tenant already applies.
+- New Copilot Notebooks are stored in OneDrive for Business and count against the user's OneDrive storage limit, so their content sits under the OneDrive retention, deletion and recycle-bin rules the tenant already applies. Notebooks created before November 2025 remain in SharePoint Embedded and count against the organisation's SharePoint storage quota, and individually deleted legacy notebooks cannot be recovered.
 - Microsoft has not described which sources the Mac app lets a user add as references; confirm before telling users what they can attach.
 
 **Security & identity**
@@ -133,7 +137,7 @@ The support load is the more likely cost: Mac users will ask why Notebooks appea
 
 **Meter.** Microsoft documents no meter for Copilot Notebooks on these pages.
 
-**Indirect costs.** Notebooks count against each user's OneDrive storage limit, according to the [storage page](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage). Expect some helpdesk time explaining who gets Notebooks on Mac.
+**Indirect costs.** New notebooks count against the user's OneDrive storage limit; notebooks created before November 2025 count against the organisation's SharePoint storage quota, according to the [storage page](https://learn.microsoft.com/microsoft-365/loop/cpcn-storage). Expect some helpdesk time explaining who gets Notebooks on Mac.
 
 **Not yet published.** A licence or price specific to OneNote on Mac.
 
@@ -153,11 +157,9 @@ The support load is the more likely cost: Mac users will ask why Notebooks appea
 - Confirm which licence your Mac users hold against the requirements page, and list who will and will not see Notebooks.
 
 ### At rollout
-- Tell Mac users of OneNote where Notebooks are stored (their OneDrive) and that deleted notebooks go to the OneDrive recycle bin.
-- Allow WebSocket traffic to `*.svc.ms` and `*.office.com` on Mac network filtering, so that live collaboration works.
+- Tell Mac users that new notebooks are stored in OneDrive and deleted new notebooks can be found in the OneDrive recycle bin. Legacy notebooks created before November 2025 remain in SharePoint Embedded and individually deleted legacy notebooks cannot be recovered.
 
 ### After rollout
-- Search the audit log in the Microsoft Purview portal for Cloud Policy changes, so that a change to the Notebooks setting has a recorded owner.
 - Watch the Microsoft 365 Copilot release notes and Message center for a Mac-specific post on this item.
 
 ## Governance controls
@@ -183,20 +185,14 @@ Microsoft documents the Cloud Policy setting as the control over creating and vi
 - Which minimum OneNote for Mac version carries Notebooks? No version is published.
 
 <!-- rationale
-risk: Low. This brings an existing Copilot feature to one more client; notebooks are stored in the user's OneDrive and the existing Cloud Policy setting for Copilot Notebooks governs creation.
+risk: Low. This brings an existing Copilot feature to one more client; new notebooks are stored in the user's OneDrive and the existing Cloud Policy setting for Copilot Notebooks governs creation.
 cost: Low. Copilot Notebooks already require a Microsoft Copilot licence per Microsoft's requirements page, and no Mac-specific charge is published; the indirect cost is OneDrive storage and user communication.
 impact: Medium. Mac users of OneNote who hold the licence Copilot Notebooks require will notice a new workspace; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout; Risk assessment: Data exposure / behaviour: Deleted Copilot Notebooks go to the OneDrive recycle bin. | Found: Copilot Pages and Copilot Notebooks created before November 2025 ... haven't moved to OneDrive for Business. ... There is no end-user recycle bin for Copilot Notebooks. Neither administrators nor end users can recover individually deleted Copilot Notebooks. | Fix: Replace the rollout advice with 'Tell Mac users that new notebooks are stored in OneDrive and deleted new notebooks can be found in the OneDrive recycle bin. Legacy notebooks created before November 2025 remain in SharePoint Embedded and individually deleted legacy notebooks cannot be recovered.' Narrow the Data exposure recycle-bin statement the same way. Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api / absence: No group-scoped API or automation is documented for the Copilot Pages and Copilot Notebooks creation control. | Found: Searched: 'Cloud Policy Create and view Copilot Pages Copilot Notebooks Microsoft Graph API PowerShell officeClientConfiguration'; opened utcm-remediation-applyonce-resources and read utcm-copilot-resources excerpts. TCM supports tenant-level policies only, not group-level policies. | Fix: Qualify this group-scoped row rather than imply no automation exists: keep api null and add to its note, 'No group-scoped automation is documented. Preview Tenant Configuration Management supports tenant-level microsoft.copilot.copilotpagesnotebooks through remediation and applyOnce, but fails if this setting is configured in any group-level policy.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. These pages document properties.value as the strings '0' (disabled) and '1' (enabled), not group-targeted policy changes.
-- [supported, minor] What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk / behaviour: Copilot Notebooks are stored in OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: Narrow the storage statements to 'New Copilot Notebooks are stored in OneDrive for Business; notebooks created before November 2025 remain in SharePoint Embedded.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. Add: 'The requirements and admin policies pages still describe SharePoint Embedded storage, in contrast to the storage page's newer-versus-legacy distinction.' | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [supported, minor] Risk assessment: Data exposure; Cost and licensing / cost: Copilot Notebooks count against the user's OneDrive storage limit. | Found: Quota | Counts against user's OneDrive storage limit | Fix: Replace both unqualified quota statements with 'New notebooks count against the user's OneDrive storage limit; notebooks created before November 2025 count against the organisation's SharePoint storage quota.' The distinction is documented at https://learn.microsoft.com/microsoft-365/loop/cpcn-storage. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
-- [supported, minor] Governance guidance: After rollout / behaviour: Cloud Policy configuration changes can be searched in the Microsoft Purview audit log. | Found: When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked. | Fix: Begin the audit-log checklist item 'When auditing is enabled, search the audit log in the Microsoft Purview portal for Cloud Policy changes'. The cited overview explicitly conditions recording on auditing being enabled. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The governance checklist tells readers to search Cloud Policy audit records, but the controls table has no audit-search row. | Found: Search the audit log in the Microsoft Purview portal for Cloud Policy changes ... Controls rows: Notebooks creation; licence assignment; Mac-specific setting. | Fix: The After rollout audit-search step has no corresponding controls-table row. Remove this checklist step to resolve the mismatch without adding an unverified control row.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist instructs administrators to allow WebSocket traffic, but the controls table has no network-control row. | Found: Allow WebSocket traffic to *.svc.ms and *.office.com on Mac network filtering ... Controls rows: Notebooks creation; licence assignment; Mac-specific setting. | Fix: The At rollout network-filtering step has no corresponding controls-table row. Remove it from the checklist; keep the verified endpoint requirement in Risk assessment.
+- [supported, minor] What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk / behaviour: New Copilot Notebooks are stored in the user's OneDrive for Business. | Found: Pages and Notebooks are stored in OneDrive for Business: the same visible file system where Word, Excel, and PowerPoint files live. | Fix: After the storage distinction, add: 'Microsoft documentation is inconsistent: the storage page distinguishes new OneDrive notebooks from legacy SharePoint Embedded notebooks, but the admin policies and requirements pages still describe notebooks generally as SharePoint Embedded content using SharePoint quota, and the compliance summary still reports no end-user notebook recycle bin.' Cite https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary alongside the already cited admin policies, requirements and storage pages. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-storage
+- [supported, minor] Risk assessment: Data exposure / applicability: New notebook content stored in OneDrive is covered by applicable OneDrive retention rules. | Found: All files stored in SharePoint (and SharePoint Embedded) or OneDrive sites can be retained by applying a retention policy or retention label. | Fix: Cite https://learn.microsoft.com/purview/retention-policies-sharepoint for the statement about OneDrive retention and add that URL to sources. | Source: https://learn.microsoft.com/purview/retention-policies-sharepoint
 -->

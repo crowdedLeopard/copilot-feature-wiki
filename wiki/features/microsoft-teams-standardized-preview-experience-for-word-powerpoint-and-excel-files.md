@@ -65,19 +65,23 @@ changes:
     note: "New briefing on the standardised Word, PowerPoint and Excel preview in Teams for Android and iOS, launched with a June CY2026 target."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 33 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the cost rationale: time spent telling users and preparing the help desk is now described as a known indirect cost, not the only cost."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 32
+  claims: 43
+  confirmed: 42
   unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "3b091a6f1449870730439efb1ac9a770"
+  attempts: 0
+  hash: "2b42e21354070ec9bda3f33c9df9b06f"
 ---
 
 ## What's changing
@@ -167,15 +171,14 @@ Intune app protection policies are a general control. Their page says they defin
 
 <!-- rationale
 risk: Low. The roadmap item describes a new way of showing Word, PowerPoint and Excel files that users already open in Teams mobile. It does not describe new access to data, and Intune app protection policies still cover Teams as an app.
-cost: Low. Teams subscription plans include the mobile apps, and Microsoft publishes no separate licence or meter for this preview. The only cost is the time spent telling users and preparing the help desk.
+cost: Low. Teams subscription plans include the mobile apps, and Microsoft publishes no separate licence or meter for this preview. Known indirect costs are the time spent telling users and preparing the help desk.
 impact: Medium. Teams users on Android and iOS who open Word, PowerPoint or Excel files from Teams see a different viewer. Desktop and web users are outside the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] rationale: cost / cost: The only cost is the time spent telling users and preparing the help desk. | Found: Searched: 'Teams Android iOS Word PowerPoint Excel file preview licensing price meter prerequisites'; '"Teams" "standardized preview"'. Opened Teams service description: it states mobile app eligibility, not that communication time is the only cost of this preview. | Fix: Replace 'The only cost is the time spent telling users and preparing the help desk.' with 'Known indirect costs are the time spent telling users and preparing the help desk.' Keep the preceding statement that Microsoft publishes no separate licence or meter for this preview.
+- [unsupported, major] Why it matters / behaviour: For most tenants, the new viewer does not change who can reach which file. | Found: Searched: Teams mobile standardized preview Intune app protection save copy protected files editing open Office apps; Teams Android iOS "standardized preview" Word PowerPoint Excel 558679. Read the roadmap, Teams service description and configure-teams-mobile; none states unchanged file access. | Fix: Replace 'For most tenants the effect is a different viewer screen, not a change to who can reach which file.' with 'The roadmap describes a different file viewer; it does not describe a change to file access.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Intune route Apps > Protection > Create Policy > platform > Apps > Select public apps > Microsoft Teams > Data Protection reaches the policy's data-protection page. | Found: On the Apps page, click Select public apps, then find and select the Microsoft Teams apps. Click Next. On the Data Protection page, find the Org data notifications setting and select the Block org Data option. | Fix: The path stops on the right page. For the specific setting documented by this source, complete it as 'Apps > Protection > Create Policy > platform > Apps > Select public apps > Microsoft Teams > Data Protection > Org data notifications > Block org Data', and describe that example in the note. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-teams-mobile
-- [supported, minor] controls[1].api; Governance controls table / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections creates an iOS app protection policy with data-protection settings. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections saveAsBlocked: Indicates whether users may use the "Save As" menu item to save a copy of protected files. | Fix: Keep the call unchanged. Add to controls[1].note: 'The request body sets data-protection properties such as saveAsBlocked and allowedOutboundDataTransferDestinations.' These properties are documented in the cited v1.0 reference. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
+- [supported, minor] controls[1].api / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections creates an iOS app protection policy with data-protection settings. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections saveAsBlocked: Indicates whether users may use the "Save As" menu item to save a copy of protected files. | Fix: Append to controls[1].note: 'The request body sets saveAsBlocked to control whether users can save a copy of protected files.' The v1.0 reference at https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0 documents this property. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
 -->

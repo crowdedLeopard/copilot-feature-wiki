@@ -2,108 +2,37 @@
   "slug": "microsoft-teams-enhanced-copilot-and-ai-controls-for-meetings",
   "roadmapId": 577399,
   "title": "Microsoft Teams: MeetingAI and TranscriptionWithMeetingAI replace the Copilot meeting policy",
-  "status": "verified-with-gaps",
-  "date": "2026-12-03",
-  "version": 8,
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 9,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "2 blocking findings (claims 26, 72)"
+    ]
+  },
   "counts": {
-    "claims": 80,
-    "confirmed": 80,
+    "claims": 76,
+    "confirmed": 73,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 3,
+    "blocker": 2,
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing is supported by Microsoft's notice, the roadmap and the cited documentation, including the corrected intelligent recap controls. The transcription UI path stops at the correct section but should name the Transcription toggle.",
+  "summary": "Hold: the briefing calls the December rollout Targeted Release, but Microsoft's notice specifies Public Preview. It also incorrectly says the PowerShell reference still describes AllowIntelligentRecap as having no effect; the reference now documents enforcement for newly created meetings.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: targetDate; What's changing; Open questions",
-      "type": "record",
-      "claim": "January CY2027 is the roadmap target, not a committed availability date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant), without listing GCC, GCC High or DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "title; summary; What's changing",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
       "claim": "Microsoft plans to replace the Copilot meeting policy with MeetingAI and TranscriptionWithMeetingAI.",
       "status": "supported",
@@ -113,10 +42,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 2,
       "where": "What's changing; Scope",
       "type": "record",
-      "claim": "MeetingAI controls availability of Copilot, Facilitator, Intelligent Recap and other AI features in meetings.",
+      "claim": "MeetingAI controls whether Copilot, Facilitator, Intelligent Recap and other AI features are available in meetings.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "MeetingAI - controls whether Copilot, Facilitator, Intelligent Recap, and other AI features are available in meetings.",
@@ -124,8 +53,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Risk assessment: Autonomy & actions; controls[1].note",
+      "n": 3,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "TranscriptionWithMeetingAI controls whether transcription starts automatically when meeting AI is turned on.",
       "status": "supported",
@@ -135,7 +64,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 4,
       "where": "What's changing",
       "type": "record",
       "claim": "The current Copilot policy combines AI availability and whether a saved transcript is required.",
@@ -146,21 +75,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Why it matters",
+      "n": 5,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The new model separates those decisions and adds the ability to enforce Copilot off.",
+      "claim": "The replacement policy model adds the ability to enforce Copilot off.",
       "status": "supported",
       "source": "Message Center post MC1532253",
-      "quote": "This gives administrators clearer, more predictable control over whether AI is available and whether it requires (or works without) transcription, including the ability to enforce Copilot off.",
+      "quote": "including the ability to enforce Copilot off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 6,
       "where": "front matter: defaultState; What's changing",
       "type": "default",
-      "claim": "The change arrives automatically without administrator migration action, supporting defaultState on for the policy replacement.",
+      "claim": "The replacement policy model arrives automatically without administrator migration action, represented by defaultState on.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "No admin action is required to migrate existing configurations.",
@@ -168,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "summary; What's changing; rationale: risk; rationale: impact",
+      "n": 7,
+      "where": "summary; What's changing; rationales: risk and impact",
       "type": "record",
-      "claim": "A one-time mapping of existing Copilot values preserves current effective behaviour rather than resetting policies to parameter defaults.",
+      "claim": "A one-time mapping of existing Copilot values preserves current effective behaviour rather than resetting existing policies to parameter defaults.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Microsoft will perform a one-time update mapping each existing Copilot value to the corresponding MeetingAI and TranscriptionWithMeetingAI values, preserving the current effective behavior for your organization.",
@@ -179,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 8,
       "where": "What's changing",
       "type": "record",
       "claim": "Administrators do not need to recreate existing policies.",
@@ -190,7 +119,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 9,
       "where": "What's changing",
       "type": "default",
       "claim": "The Set-CsTeamsMeetingPolicy reference gives EnabledAllowOrganizerOverride as the MeetingAI parameter default.",
@@ -201,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 10,
       "where": "What's changing",
       "type": "default",
-      "claim": "The reference gives EnabledNoOverride as the TranscriptionWithMeetingAI parameter default.",
+      "claim": "The Set-CsTeamsMeetingPolicy reference gives EnabledNoOverride as the TranscriptionWithMeetingAI parameter default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "### -TranscriptionWithMeetingAI\n| Default value: | EnabledNoOverride |",
@@ -212,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 11,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "The MeetingAI reference warns that the feature is not fully released and the setting has no effect yet.",
+      "claim": "The reference says MeetingAI has not been fully released and has no effect yet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "### -MeetingAI\nNote\nThis feature has not been fully released yet, so the setting will have no effect.",
@@ -223,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 12,
       "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "The TranscriptionWithMeetingAI reference carries the same unreleased and no-effect warning.",
+      "claim": "The reference says TranscriptionWithMeetingAI has not been fully released and has no effect yet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "### -TranscriptionWithMeetingAI\nNote\nThis feature has not been fully released yet, so the setting will have no effect.",
@@ -234,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 13,
       "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "The notice places the planned settings under Recording and transcription and Copilot and other AI in the Teams admin center meeting policy.",
+      "claim": "The notice places the new admin settings under Recording and transcription and Copilot and other AI in a Teams admin center meeting policy.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "The new settings will appear in the Teams admin center meeting policy under Recording and transcription and Copilot and other AI:",
@@ -245,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 14,
       "where": "What's changing",
       "type": "record",
-      "claim": "Allow AI in meetings has On, Off with organizer override, and enforced Off options.",
+      "claim": "The notice lists Allow AI in meetings as On, Off but organisers can change, or Off and organisers cannot change.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Allow AI in meetings: On / Off, but organizers can change / Off, and organizers cannot change",
@@ -256,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 15,
       "where": "What's changing",
       "type": "record",
-      "claim": "Start transcription when AI is turned on has On with organizer override, enforced On, and Off options.",
+      "claim": "The notice lists Start transcription when AI is turned on as On but organisers can change, On and organisers cannot change, or Off.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Start transcription when AI is turned on: On, but organizers can change / On, and organizers cannot change / Off",
@@ -267,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; controls[1].governs; controls[1].note",
+      "n": 16,
+      "where": "What's changing; controls[1].note",
       "type": "record",
-      "claim": "The Transcription policy remains and still controls whether transcription is allowed.",
+      "claim": "The existing Transcription policy remains and continues to control whether transcription is allowed.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "The Transcription policy remains available and continues to control whether transcription is allowed.",
@@ -278,7 +207,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 17,
       "where": "What's changing; Governance controls",
       "type": "record",
       "claim": "Who can manage AI replaces the Allow Copilot and Facilitator meeting option.",
@@ -289,10 +218,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 18,
       "where": "What's changing",
       "type": "record",
-      "claim": "Turning Meeting AI off administratively sets Who can manage AI to No one.",
+      "claim": "Who can manage AI is set to No one if an administrator turns Meeting AI off.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "If an admin turns Meeting AI off, this option is set to No one.",
@@ -300,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Who can use AI gives organizers more granular control over which participants can use Copilot and other AI capabilities.",
+      "claim": "Who can use AI gives organisers finer control over which participants can use Copilot and other AI capabilities.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Who can use AI - provides more granular control over which meeting participants can use Copilot and other AI capabilities.",
@@ -311,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 20,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "Start Transcription with AI lets organizers choose whether transcription starts with AI, where policy permits changes.",
+      "claim": "Start Transcription with AI lets organisers choose whether transcription starts with AI where policy allows a choice.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Start Transcription with AI - lets organizers choose whether transcription starts with AI.",
@@ -322,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 21,
       "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "The notice explicitly says administrators can control Start Transcription with AI through Teams admin center.",
+      "claim": "Administrators can also control Start Transcription with AI through Teams admin center.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Administrators can also control this option through Teams admin center.",
@@ -333,10 +262,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; rationale: impact",
+      "n": 22,
+      "where": "What's changing; rationale: risk",
       "type": "record",
-      "claim": "New organizer Intelligent Recap controls decide whether a recap is created when Copilot is turned on, including without a transcript.",
+      "claim": "The new Intelligent Recap meeting options let organisers decide whether a recap is created when Copilot is turned on.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Intelligent Recap controls - lets organizers decide whether an Intelligent Recap is created when Copilot is turned on, including for meetings where a transcript is not created.",
@@ -344,32 +273,54 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
+      "n": 23,
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "MC1532253 was updated on 19 November 2026.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
-      "source": "Message Center post MC1532253",
-      "quote": "Updated November 19, 2026: We have updated the content.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing",
+      "n": 24,
+      "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The notice targets Worldwide Targeted Release from early December to mid-December 2026.",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
-      "source": "Message Center post MC1532253",
-      "quote": "Targeted Release (Worldwide): We will begin rolling out in early December 2026 (previously mid-November) and expect to complete by mid-December 2026 (previously early December).",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 25,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied notice contains an update dated 19 November 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1532253",
+      "quote": "Updated November 19, 2026: We have updated the content. Thank you for your patience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: rollout paragraph",
+      "type": "record",
+      "claim": "MC1532253 gives Targeted Release starting early December 2026 and completing mid-December 2026.",
+      "status": "contradicted",
+      "source": "Message Center post MC1532253",
+      "quote": "Public Preview (Worldwide): We will begin rolling out in early December 2026 (previously mid-November) and expect to complete by mid-December 2026 (previously early December).",
+      "severity": "blocker",
+      "fix": "Replace 'Targeted Release starting early December 2026 and completing mid-December 2026' with 'Public Preview (Worldwide) starting early December 2026 and expected to complete by mid-December 2026'. Keep the roadmap's separately attributed releasePhase values unchanged."
+    },
+    {
+      "n": 27,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The notice targets Worldwide General Availability from early January to mid-January 2027.",
+      "claim": "MC1532253 gives a Worldwide General Availability rollout starting early January 2027 and expected to complete by mid-January 2027.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "General Availability (Worldwide): We will begin rolling out in early January 2027 (previously late November 2026) and expect to complete by mid-January 2027 (previously early December 2026).",
@@ -377,7 +328,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 28,
       "where": "What's changing",
       "type": "record",
       "claim": "The supplied notice sets no act-by date.",
@@ -388,10 +339,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "summary; Why it matters; Governance guidance; controls[0].note; rationale: risk",
+      "n": 29,
+      "where": "summary; Why it matters; controls[0].note; Governance guidance; rationale: risk",
       "type": "record",
-      "claim": "Once the new controls are enabled, direct Copilot policy updates are rejected with guidance to use the replacement policies.",
+      "claim": "Once the new controls are enabled, direct Copilot policy updates stop working and return guidance to use the replacement policies.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Once the new controls are enabled, the Copilot policy can no longer be updated directly - attempts will return guidance to use the new policies.",
@@ -399,7 +350,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "record",
       "claim": "The notice says the change does not alter how existing customer data is processed or stored.",
@@ -410,29 +361,29 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 31,
       "where": "Risk assessment: Data exposure; controls[3].note",
       "type": "applicability",
-      "claim": "Work IQ real-time transcript access requires AI to be allowed; with Allow AI in all meetings Off, neither Work IQ setting yields a transcript.",
+      "claim": "Apps receive no Work IQ real-time transcript when Allow AI in all meetings is Off, regardless of the Work IQ access setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "| Off | Off or On | No transcript is available. |",
+      "quote": "| Allow AI in all meetings | Work IQ access | Result |\n| Off | Off or On | No transcript is available. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "The notice describes no change to identity, permissions or roles.",
+      "claim": "The supplied notice describes no change to identity, permissions or roles.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: read supplied MC1532253 in full for identity, permissions and roles; searched Learn for 'MeetingAI role' and opened using-admin-roles and Set-CsTeamsMeetingPolicy. No such change is described in the notice.",
+      "quote": "Searched: read MC1532253 in full for identity, permissions and role changes; it describes policy migration and AI meeting options, not changes to identity or administrator roles.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 33,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Teams Administrators can manage meeting policies through Teams admin center and PowerShell.",
@@ -443,40 +394,29 @@
       "fix": null
     },
     {
-      "n": 39,
+      "n": 34,
       "where": "Risk assessment: Security & identity",
       "type": "role",
       "claim": "Teams Communications Administrators can manage meeting policies through Teams admin center and PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
-      "quote": "| Teams Communications Administrator | Manage calling and meetings features within the Teams service. | Manage meetings, including meeting policies, configurations, and conference bridges.^1,2^",
+      "quote": "Teams Communications Administrator | Manage calling and meetings features within the Teams service. | Manage meetings, including meeting policies, configurations, and conference bridges.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 35,
       "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No separate role requirement is stated for the new parameters.",
+      "claim": "No separate administrator role requirement is stated for MeetingAI and TranscriptionWithMeetingAI.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'MeetingAI role'; opened using-admin-roles and Set-CsTeamsMeetingPolicy, including MeetingAI and TranscriptionWithMeetingAI entries; read MC1532253. General meeting-policy roles are documented, but no parameter-specific role is stated.",
+      "quote": "Searched: 'MeetingAI role administrator'; read using-admin-roles, Set-CsTeamsMeetingPolicy parameter entries and MC1532253. No separate role requirement for these two parameters was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Autonomy & actions; Governance controls",
-      "type": "absence",
-      "claim": "The notice names no administrator control over the Who can use AI meeting option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read MC1532253 in full; 'Who can use AI Teams administrator'; opened Set-CsTeamsMeetingPolicy and copilot-teams-transcription. The notice explicitly names admin control for Start Transcription with AI, not Who can use AI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 36,
       "where": "Risk assessment: Change & support",
       "type": "record",
       "claim": "Setting MeetingAI to enforced off also turns transcription off.",
@@ -487,10 +427,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 37,
       "where": "Risk assessment: Change & support",
       "type": "record",
-      "claim": "Turning transcription back on removes the enforced-off state of MeetingAI.",
+      "claim": "Turning transcription back on removes MeetingAI enforced off.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "if transcription is then turned back on, MeetingAI will no longer be enforced off.",
@@ -498,7 +438,18 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "The supplied notice names no separate administrator control over Who can use AI.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Who can use AI admin meeting policy Teams' and 'MeetingAI Who can use AI permissions role licensing'; read MC1532253 and Set-CsTeamsMeetingPolicy. No separate administrator setting for that option was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Teams is licensed through qualifying Microsoft 365 offerings or a standalone Teams SKU.",
@@ -509,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 40,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "Included is the entitlement model for replacement policy settings inside the already licensed Teams product.",
+      "claim": "The replacement settings use the included licensing model of their Teams product rather than an independently published entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -520,32 +471,10 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence requirement for the replacement policy settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams MeetingAI TranscriptionWithMeetingAI licensing price admin center Who can use AI'; 'TranscriptionWithMeetingAI license price'. Opened Teams service description, copilot-teams-transcription and Set-CsTeamsMeetingPolicy; read MC1532253. No separate policy-setting licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter is documented for these policy settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'MeetingAI TranscriptionWithMeetingAI license meter role intelligent recap'; 'TranscriptionWithMeetingAI license price'. Opened Teams service description, copilot-teams-transcription and Set-CsTeamsMeetingPolicy; read MC1532253. No setting-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
+      "n": 41,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Manage Teams meeting transcription lists an add-on Microsoft Copilot licence for intended users.",
+      "claim": "Manage Teams meeting transcription lists an add-on Microsoft Copilot licence for intended users as a prerequisite.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "## Prerequisites\n- An add-on Microsoft Copilot license for intended users.",
@@ -553,21 +482,76 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Cost and licensing",
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Neither the roadmap record nor MC1532253 mentions a charge for the policy replacement.",
+      "claim": "No separate licence requirement for the replacement policy settings is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: read the entire supplied roadmap record and MC1532253 for charge, price, licensing and billing; neither mentions a charge. Also searched 'TranscriptionWithMeetingAI license price' and opened the Teams service description.",
+      "quote": "Searched: 'MeetingAI licensing price meter IntelligentRecap', 'TranscriptionWithMeetingAI license charge', and 'MeetingAI TranscriptionWithMeetingAI pricing licensing meter'; read Teams service description, policy reference and Copilot prerequisites. No setting-specific entitlement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 43,
+      "where": "front matter: licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter is documented for the replacement policy settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'MeetingAI licensing price meter IntelligentRecap' and 'MeetingAI TranscriptionWithMeetingAI pricing licensing meter'; read Teams service description, Copilot prerequisites and Set-CsTeamsMeetingPolicy. No meter for configuring the settings found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor MC1532253 mentions a charge for the replacement settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: read the complete roadmap record and MC1532253 supplied with this task for charges, pricing and metering. Neither mentions a charge for the policy replacement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record; GCC, GCC High and DoD are not listed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Scope",
       "type": "record",
-      "claim": "The notice names Microsoft Teams and Microsoft Copilot (Microsoft 365) as its services.",
+      "claim": "The supplied Message Center record names Microsoft Teams and Microsoft Copilot (Microsoft 365) as its services.",
       "status": "supported",
       "source": "Message Center post MC1532253",
       "quote": "Services: Microsoft Teams, Microsoft Copilot (Microsoft 365)",
@@ -575,10 +559,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope; controls[0].scope; controls[1].scope",
+      "n": 49,
+      "where": "Scope; controls[0].scope; controls[1].scope; controls[2].scope",
       "type": "applicability",
-      "claim": "Teams Copilot meeting policies can be applied to groups or individual users.",
+      "claim": "Teams meeting policies can be assigned to groups or individual users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "You can apply your Copilot meeting policies to groups or individual users.",
@@ -586,7 +570,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 50,
       "where": "Scope",
       "type": "availability",
       "claim": "Copilot in Teams meetings and events is not available in end-to-end encrypted meetings.",
@@ -597,43 +581,43 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 51,
       "where": "Scope",
       "type": "absence",
-      "claim": "The replacement policy's coverage of post-meeting experiences is not detailed beyond the roadmap description.",
+      "claim": "MeetingAI's coverage of post-meeting experiences is not detailed beyond the roadmap description.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'MeetingAI post-meeting'; read MC1532253 and opened Set-CsTeamsMeetingPolicy and copilot-teams-transcription. The roadmap mentions post-meeting experiences; the parameter reference describes AI use in meetings but does not detail the replacement policy's post-meeting coverage.",
+      "quote": "Searched: 'MeetingAI post-meeting'; read roadmap description, MC1532253 and Set-CsTeamsMeetingPolicy MeetingAI entry. The roadmap names post-meeting experiences; the other texts do not detail MeetingAI enforcement over those experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "command",
+      "claim": "MeetingAI and TranscriptionWithMeetingAI must be used together in Set-CsTeamsMeetingPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This parameter must be used together with -TranscriptionWithMeetingAI.\nThis parameter must be used together with -MeetingAI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Microsoft has already moved the rollout dates.",
+      "status": "supported",
+      "source": "Message Center post MC1532253",
+      "quote": "General Availability (Worldwide): We will begin rolling out in early January 2027 (previously late November 2026) and expect to complete by mid-January 2027 (previously early December 2026).",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
-      "where": "Governance controls: replacement-parameter example",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy accepts the three printed MeetingAI values and the three printed TranscriptionWithMeetingAI values.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Possible values are:\n- EnabledAllowOrganizerOverride\n- DisabledAllowOrganizerOverride\n- DisabledNoOverride\n...\nPossible values are:\n- EnabledAllowOrganizerOverride\n- DisabledAllowOrganizerOverride\n- EnabledNoOverride",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Governance guidance: Before rollout; Governance controls",
-      "type": "command",
-      "claim": "MeetingAI and TranscriptionWithMeetingAI must be used together.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "This parameter must be used together with -TranscriptionWithMeetingAI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].ui; Governance controls: first row",
+      "where": "controls[0].ui; Governance controls: first table row",
       "type": "admin-path",
-      "claim": "The current Copilot UI path is Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "claim": "The current Copilot control is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nGo to the Recording & transcription section and find the Copilot setting.",
@@ -641,10 +625,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[0].api; Governance guidance: Before rollout; Governance controls: first row",
+      "n": 55,
+      "where": "controls[0].api; Governance controls: first table row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot accepts Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn and Disabled for the current control.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot accepts Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn and Disabled on the cited feature page.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
       "quote": "| On | Enabled |\n| On with saved transcript required | EnabledWithTranscript |\n| On with transcript saved by default | EnabledWithTranscriptDefaultOn |\n| Off | Disabled |",
@@ -652,21 +636,21 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "controls[1].ui; Governance controls: second row",
+      "n": 56,
+      "where": "controls[1].ui; Governance controls: second table row",
       "type": "admin-path",
-      "claim": "The transcription UI path reaches Teams admin center > Meetings > Meeting policies > policy > Recording & transcription.",
+      "claim": "The transcription control is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Transcription.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "You can use the Recording & Transcription section in the Teams admin center or the -AllowTranscription parameter in the CsTeamsMeetingPolicy PowerShell cmdlet to manage your transcription policy.",
-      "severity": "minor",
-      "fix": "Complete controls[1].ui.path and its rendered counterpart as 'Meetings > Meeting policies > policy > Recording & transcription > Transcription'. The already cited https://learn.microsoft.com/microsoftteams/meeting-transcription-captions names the Transcription toggle; the present path stops in the correct section."
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nToggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[1].api; Governance controls: second row",
+      "n": 57,
+      "where": "controls[1].api; Governance controls: second table row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription <$true|$false> controls transcription permission.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription <$true|$false> controls whether transcription is allowed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
       "quote": "### -AllowTranscription\nDetermines whether post-meeting captions and transcriptions are allowed in a user's meetings. Set this to TRUE to allow. Set this to FALSE to prohibit.",
@@ -674,19 +658,19 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[2].ui; Governance controls: third row",
+      "n": 58,
+      "where": "controls[2].ui; Governance controls: third table row",
       "type": "admin-path",
-      "claim": "The intelligent recap UI path is Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
+      "claim": "Intelligent recap options are at Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "go to Meetings > Meeting policies.\nSelect the policy you want to change.\nUnder Copilot and other AI, choose one of the Intelligent recap options: For all meetings, Only for transcribed meetings, or Off.",
+      "quote": "go to Meetings > Meeting policies.\nSelect the policy you want to change.\nUnder Copilot and other AI, choose one of the Intelligent recap options",
       "severity": null,
       "fix": null
     },
     {
-      "n": 61,
-      "where": "controls[2].api; Governance controls: third row; Governance guidance: After rollout",
+      "n": 59,
+      "where": "controls[2].api; Governance controls: third table row; Governance guidance: After rollout",
       "type": "command",
       "claim": "Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false turns off intelligent recap for both meeting types.",
       "status": "supported",
@@ -696,10 +680,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[3].ui; Governance controls: fourth row",
+      "n": 60,
+      "where": "controls[3].ui; Governance controls: fourth table row",
       "type": "admin-path",
-      "claim": "The Work IQ UI path is Teams admin center > Meetings > Meeting settings > Transcript API access > WorkIQ access.",
+      "claim": "Work IQ transcript access is at Teams admin center > Meetings > Meeting settings > Transcript API access > WorkIQ access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "In the Teams admin center, go to Meetings > Meeting settings. Under Transcript API access, turn the WorkIQ access toggle On.",
@@ -707,32 +691,21 @@
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[3].api; Governance controls: fourth row",
+      "n": 61,
+      "where": "controls[3].api; controls[3].scope; Governance controls: fourth table row",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global enables Work IQ transcript access.",
+      "claim": "Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global enables organisation-level Work IQ real-time transcript access for agents and apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global",
+      "quote": "When set to true, agents and apps can access real-time transcripts through Work IQ.\nSet-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The cmdlet reference lists only Enabled and EnabledWithTranscript for Copilot, unlike the four values on the management page.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -Copilot\nThis setting allows the admin to choose whether Copilot will be enabled with a persisted transcript or a non-persisted transcript.\nPossible values are:\n- Enabled\n- EnabledWithTranscript",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].note; Governance controls",
+      "n": 62,
+      "where": "controls[2].note",
       "type": "availability",
-      "claim": "The intelligent recap meeting-type UI controls are rolling out and might not be available in every tenant.",
+      "claim": "The intelligent recap meeting-type UI controls are rolling out and might not yet be available in a tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "The meeting type controls are currently rolling out and might not be available in your tenant yet.",
@@ -740,32 +713,32 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "controls[2].note; Governance controls; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Intelligent recap policy changes, including disabling recap, apply to newly created meetings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "Changes to the intelligent recap policy apply to newly created meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
+      "n": 63,
       "where": "controls[2].note",
-      "type": "applicability",
-      "claim": "The meeting-type controls apply when AllowIntelligentRecap is true.",
+      "type": "behaviour",
+      "claim": "The intelligent recap meeting-type controls apply to newly created meetings when AllowIntelligentRecap is true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "The meeting type controls apply when AllowIntelligentRecap is $true.",
+      "quote": "These controls apply to newly created meetings when AllowIntelligentRecap is $true.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 68,
+      "n": 64,
+      "where": "controls[2].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning AllowIntelligentRecap off applies to newly created meetings with or without saved transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "You can enable or disable intelligent recap for meetings with or without a saved transcript without changing the Copilot setting in the policy.\nChanges to the intelligent recap policy apply to newly created meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Existing recaps from meetings with saved transcripts are unaffected by policy changes.",
+      "claim": "Existing recaps from meetings with saved transcripts are unaffected by intelligent recap policy changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
       "quote": "Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
@@ -773,32 +746,10 @@
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The intelligent recap option is unavailable in Meeting options when policy turns it off.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "The intelligent recap option isn't available in Meeting options for meetings where the policy turns it off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Set-CsTeamsMeetingPolicy reference still warns that AllowIntelligentRecap is not fully released and has no effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -AllowIntelligentRecap\nNote\nThis feature has not been fully released yet, so the setting will have no effect. Controls whether Intelligent Recap is allowed for the user's meetings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
+      "n": 66,
       "where": "controls[3].note",
       "type": "default",
-      "claim": "Work IQ transcript access is off by default.",
+      "claim": "Work IQ access is off by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "Work IQ access is also off by default.",
@@ -806,10 +757,10 @@
       "fix": null
     },
     {
-      "n": 72,
+      "n": 67,
       "where": "controls[3].note",
       "type": "command",
-      "claim": "EnableWorkIQTranscriptAccess requires the latest Teams PowerShell module.",
+      "claim": "EnableWorkIQTranscriptAccess requires the latest version of the Teams PowerShell module.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
       "quote": "This parameter requires the latest version of the Teams PowerShell module.",
@@ -817,96 +768,107 @@
       "fix": null
     },
     {
+      "n": 68,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet give the complete admin UI navigation path for MeetingAI and TranscriptionWithMeetingAI.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'MeetingAI TranscriptionWithMeetingAI Teams admin center'; read Copilot transcription, Set-CsTeamsMeetingPolicy, intelligent recap and transcript API access pages. No complete UI route for the replacement settings was found; MC1532253 gives planned sections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: replacement-policy PowerShell example",
+      "type": "command",
+      "claim": "The printed Set-CsTeamsMeetingPolicy example uses the documented MeetingAI and TranscriptionWithMeetingAI parameter names and allowed values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -MeetingAI\nPossible values are:\n- EnabledAllowOrganizerOverride\n- DisabledAllowOrganizerOverride\n- DisabledNoOverride\n### -TranscriptionWithMeetingAI\nPossible values are:\n- EnabledAllowOrganizerOverride\n- DisabledAllowOrganizerOverride\n- EnabledNoOverride",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The cmdlet reference lists only Enabled and EnabledWithTranscript for Copilot, unlike the feature page's four values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -Copilot\nPossible values are:\n- Enabled\n- EnabledWithTranscript",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: intelligent recap paragraph",
+      "type": "behaviour",
+      "claim": "The intelligent recap meeting option is unavailable where policy turns recap off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "The intelligent recap option isn't available in Meeting options for meetings where the policy turns it off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: intelligent recap paragraph",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsMeetingPolicy reference still says AllowIntelligentRecap has not been fully released and has no effect.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "For newly created meetings that save a transcript, Teams honors the configured value of this policy. This behavior doesn't apply retroactively to meetings created earlier.",
+      "severity": "blocker",
+      "fix": "Remove 'The Set-CsTeamsMeetingPolicy reference still says AllowIntelligentRecap is not fully released and has no effect, so check behaviour before relying on it.' The current AllowIntelligentRecap entry documents enforcement for newly created meetings with saved transcripts and no longer contains that warning. Leave the separate unreleased warnings for MeetingAI and TranscriptionWithMeetingAI unchanged."
+    },
+    {
       "n": 73,
-      "where": "Governance guidance: At rollout",
+      "where": "Governance controls: organiser options paragraph",
       "type": "record",
-      "claim": "Microsoft has already moved the rollout dates.",
+      "claim": "Who can manage AI and Who can use AI are meeting options configured by organisers per meeting.",
       "status": "supported",
       "source": "Message Center post MC1532253",
-      "quote": "early December 2026 (previously mid-November) and expect to complete by mid-December 2026 (previously early December).",
+      "quote": "Organizers also gain more visibility into, and in some cases control over, these settings directly from the meeting options.",
       "severity": null,
       "fix": null
     },
     {
       "n": 74,
-      "where": "Governance controls; Open questions",
+      "where": "Open questions: AllowIntelligentRecap interaction",
       "type": "absence",
-      "claim": "Learn does not yet give the complete replacement-policy admin UI navigation path and exact setting labels.",
+      "claim": "The detailed interaction between AllowIntelligentRecap and MeetingAI has not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'MeetingAI Teams admin center'; 'MeetingAI Who can use AI Teams admin center'. Opened copilot-teams-transcription and Set-CsTeamsMeetingPolicy. The former still gives the current Copilot UI; the latter gives replacement parameters, not a complete UI route.",
+      "quote": "Searched: 'AllowIntelligentRecap MeetingAI precedence' and 'MeetingAI IntelligentRecap interaction admin MeetingAI policy'; read both parameter entries, manage-intelligent-recap-meetings and MC1532253. No detailed interaction or precedence rule for this pair found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 75,
-      "where": "Open questions",
+      "where": "Open questions: tenant enablement and Copilot retirement",
       "type": "absence",
-      "claim": "Microsoft has not detailed the AllowIntelligentRecap interaction with MeetingAI.",
+      "claim": "Microsoft has not specified a tenant enablement signal or whether direct Copilot policy updates are retired per tenant or per policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'MeetingAI AllowIntelligentRecap interaction'. Opened manage-intelligent-recap-meetings, intelligent-recap-without-saving-transcripts and Set-CsTeamsMeetingPolicy; read MC1532253. No detailed interaction between the two named parameters was found.",
+      "quote": "Searched: 'Copilot MeetingAI tenant enabled retirement'; read MC1532253 and Set-CsTeamsMeetingPolicy. The notice says 'Once the new controls are enabled' without defining the enablement signal or retirement granularity.",
       "severity": null,
       "fix": null
     },
     {
       "n": 76,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published administrator controls specifically for Who can use AI.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Who can use AI Teams administrator'; 'MeetingAI Who can use AI Teams admin center'. Opened Set-CsTeamsMeetingPolicy and copilot-teams-transcription; read MC1532253. No admin control specifically for the Who can use AI option was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[2].scope",
-      "type": "applicability",
-      "claim": "Intelligent recap meeting policy controls apply through the assigned organizer's policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
-      "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 78,
-      "where": "controls[3].scope",
-      "type": "applicability",
-      "claim": "Work IQ transcript access is a tenant-level control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access",
-      "quote": "The organizer's organization decides. Work IQ uses the setting of the organization that organized the meeting, not the setting of the app's organization or of the user the app acts for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 79,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-11-19T00:53:06.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-19T00:53:06\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 80,
-      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft recommends reviewing automation that reads or updates Copilot meeting policy and updating it to the replacement parameters.",
-      "status": "supported",
-      "source": "Message Center post MC1532253",
-      "quote": "Review any automation or scripts that read or update the Copilot meeting policy, and update them to use MeetingAI and TranscriptionWithMeetingAI.",
-      "severity": null,
-      "fix": null
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist directs readers to review replacement-policy and organiser controls that have no corresponding controls-table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'plan changes to -MeetingAI and -TranscriptionWithMeetingAI' and 'review organiser guidance for Who can manage AI and Who can use AI'. Table: current Copilot, Transcription, AllowIntelligentRecap and Work IQ access only.",
+      "severity": "minor",
+      "fix": "The Before rollout direction to plan changes to MeetingAI and TranscriptionWithMeetingAI, and the After rollout direction to review Who can manage AI and Who can use AI, have no table rows. Remove those clauses from the checklist, leaving the replacement settings and organiser options explained in Governance controls; do not add unverified rows."
     }
   ],
   "precheck": {
-    "at": "2026-12-03T03:55:03.872Z",
+    "at": "2026-12-08T20:04:47.789Z",
     "summary": {
       "links": 11,
       "unreachable": 0,
@@ -1006,7 +968,8 @@
         "segments": [
           "Meetings",
           "Meeting policies",
-          "Recording & transcription"
+          "Recording & transcription",
+          "Transcription"
         ],
         "missing": []
       },
@@ -1127,6 +1090,12 @@
       "date": "2026-12-03",
       "status": "held",
       "version": 7,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 8,
       "model": "gpt-6.1-sol"
     }
   ]

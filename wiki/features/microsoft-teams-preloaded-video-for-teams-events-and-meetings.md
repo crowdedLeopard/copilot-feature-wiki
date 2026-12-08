@@ -15,7 +15,7 @@ risk: "low"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "included"
   notes: "Learn lists Manage what attendees see under Advanced event features, which need an Enterprise, EDU faculty or Teams Premium Legacy licence. A price or licence specific to OneDrive video is not yet published."
@@ -25,7 +25,7 @@ sources:
   - title: "Microsoft 365 Roadmap 562340"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=562340"
     kind: "roadmap"
-  - title: "MC1506734"
+  - title: "MC1506734: (Updated) Microsoft Teams: Video sharing from OneDrive in Teams events"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1506734"
     kind: "message-center"
   - title: "Teams events licensing overview"
@@ -43,8 +43,11 @@ sources:
   - title: "Get-CsTeamsMeetingTemplateConfiguration"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsmeetingtemplateconfiguration"
     kind: "learn"
+  - title: "Plan sharing and collaboration options in SharePoint and OneDrive"
+    url: "https://learn.microsoft.com/sharepoint/collaboration-options"
+    kind: "learn"
 videos: []
-related: ["microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events","microsoft-teams-default-meeting-templates","microsoft-teams-ability-to-separate-out-the-townhall-attendee-invites","meeting-policy"]
+related: ["microsoft-teams-specify-who-has-control-of-production-tools-in-teams-meetings-and-events","microsoft-teams-default-meeting-templates","meeting-policy"]
 controls:
   - governs: "Default and lock of Manage what attendees see in a custom meeting template"
     scope: "tenant"
@@ -53,7 +56,7 @@ controls:
       path: "Meetings > Meeting templates > Add > Meeting engagement > Manage what attendees see"
       docs: "https://learn.microsoft.com/microsoftteams/create-custom-meeting-template"
     api: null
-    note: "Custom meeting templates require Teams Premium. The page describes this option for meetings; its use for events is not stated."
+    note: "Custom meeting templates require Teams Premium. The page describes this option for meetings; its use for events is not stated. To lock the setting, select Manage what attendees see, then select lock."
   - governs: "Admin policy for organisers using Manage what attendees see in events"
     scope: "tenant"
     ui: null
@@ -61,7 +64,7 @@ controls:
     note: "Learn's Plan for Teams events page lists Admins: No control. Organisers choose the option themselves."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
+updated: "2026-12-08"
 roadmapModified: "2026-11-11T00:52:46"
 changes:
   - date: "2026-11-22"
@@ -70,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Action changed to review; added how to lock the template option; cited OneDrive sharing guidance; removed a checklist step with no control; GA completion now end December 2026 per MC1506734."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 1
+  status: "verified"
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 2
+  contradicted: 0
   attempts: 0
-  hash: "6b5ae913d3773f0bf4d8b3e1c20a6652"
+  hash: "9d36fdb949935b7e2e76bdec46935b7a"
 ---
 
 ## What's changing
@@ -91,7 +98,7 @@ Organisers and producers of Teams events can load a video from OneDrive and pres
 
 Microsoft's notice MC1506734 gives the scope more narrowly than the roadmap title: events optimized for scale (previously called town halls), where organisers and producers use Manage what attendees see. It also says they get built-in controls to start and pause playback. Microsoft Learn does not yet describe this feature, so the behaviour above is the roadmap's and the notice's description.
 
-The roadmap record shows status Rolling out, target date November CY2026, release phases General Availability and Targeted Release, clouds Worldwide (Standard Multi-Tenant) and GCC, and platforms Desktop and Mac. MC1506734 says Targeted Release (Worldwide) begins in mid-November 2026 and ends in early December 2026, and General Availability (Worldwide, GCC) begins and is expected to complete in early December 2026. The notice says tenants in GCCH or DoD are not impacted.
+The roadmap record shows status Rolling out, target date November CY2026, release phases General Availability and Targeted Release, clouds Worldwide (Standard Multi-Tenant) and GCC, and platforms Desktop and Mac. MC1506734, updated on 8 December 2026, says Targeted Release (Worldwide) begins in mid-November 2026 and ends in early December 2026, and General Availability (Worldwide, GCC) begins in early December 2026 and is expected to complete by end December 2026. The notice says tenants in GCCH or DoD are not impacted.
 
 ## Why it matters
 
@@ -125,7 +132,7 @@ The feature's own licence requirement is not yet published, so treat the Advance
 - **Who:** Teams event organisers and producers using events configured with Manage what attendees see (MC1506734). The roadmap item also mentions meetings; the notice does not.
 - **Clouds:** The roadmap record lists Worldwide (Standard Multi-Tenant) and GCC. MC1506734 says GCCH and DoD tenants are not impacted.
 - **Platforms:** Desktop and Mac, per the roadmap record.
-- **Rollout:** Targeted Release (Worldwide) mid-November to early December 2026; General Availability (Worldwide, GCC) early December 2026, per MC1506734.
+- **Rollout:** Targeted Release (Worldwide) mid-November to early December 2026; General Availability (Worldwide, GCC) from early December 2026, expected to complete by end December 2026, per MC1506734.
 - **Prerequisites:** Manage what attendees see turned on by the organiser, and a video stored in OneDrive. The licence for the feature itself is not yet published.
 
 ## Governance guidance
@@ -138,7 +145,6 @@ The feature's own licence requirement is not yet published, so treat the Advance
 
 ### At rollout
 - Run a test event with a OneDrive video that has restricted permissions, to see what producers and attendees experience.
-- Ask producers to store videos in OneDrive with the appropriate permissions before using them, as the notice advises.
 - Watch Message center for MC1506734 updates, which says it will be updated with new documentation.
 
 ### After rollout
@@ -152,14 +158,14 @@ The feature's own licence requirement is not yet published, so treat the Advance
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Default and lock of Manage what attendees see in a custom meeting template</strong><br><small>Tenant</small><br><small class="controls__note">Custom meeting templates require Teams Premium. The page describes this option for meetings; its use for events is not stated.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting templates › Add › Meeting engagement › Manage what attendees see <a href="https://learn.microsoft.com/microsoftteams/create-custom-meeting-template" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Default and lock of Manage what attendees see in a custom meeting template</strong><br><small>Tenant</small><br><small class="controls__note">Custom meeting templates require Teams Premium. The page describes this option for meetings; its use for events is not stated. To lock the setting, select Manage what attendees see, then select lock.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting templates › Add › Meeting engagement › Manage what attendees see <a href="https://learn.microsoft.com/microsoftteams/create-custom-meeting-template" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Admin policy for organisers using Manage what attendees see in events</strong><br><small>Tenant</small><br><small class="controls__note">Learn's Plan for Teams events page lists Admins: No control. Organisers choose the option themselves.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Learn's Plan for Teams events page lists Manage what attendees see as an organiser control with no admin control, and the presentation-experience page shows no admin policy for it. The one admin route Learn documents is a custom meeting template, which can turn the option on or off, and can lock it so the organiser cannot change it. Custom meeting templates require Teams Premium, and the template page describes the option for meetings; whether a template applies to events optimized for scale is not stated, so test it.
 
-Nothing in Learn at the time of writing (November 2026) describes a control specific to OneDrive video in events. OneDrive sharing permissions on the file remain the existing control over the file itself.
+Nothing in Learn at the time of writing (November 2026) describes a control specific to OneDrive video in events. [OneDrive sharing permissions](https://learn.microsoft.com/sharepoint/collaboration-options) on the file remain the existing control over the file itself.
 
 ## Open questions
 
@@ -172,13 +178,4 @@ Nothing in Learn at the time of writing (November 2026) describes a control spec
 risk: Low. The change adds a way to present a OneDrive file inside an option organisers already choose to use; Microsoft's notice asks for no admin action and Learn documents no admin policy for that option.
 cost: Low. The only cost the sources show is admin time and communication; Learn lists Manage what attendees see under Advanced event features licences, and no separate price or meter for OneDrive video is published.
 impact: Medium. Event organisers and producers who use Manage what attendees see will notice it; attendees see the playback, and other users are not affected.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first row / admin-path: Teams admin center > Meetings > Meeting templates > Add > Meeting engagement > Manage what attendees see reaches the template option for its default and lock. | Found: In the Teams admin center, expand Meetings and select Meeting templates. ... Select Add. ... To prevent the meeting organizer from changing an option, select the option and then select lock. | Fix: Keep the path, which reaches the default setting. Add to controls[0].note and the rendered row note: 'To lock the setting, select Manage what attendees see, then select lock.' | Source: https://learn.microsoft.com/microsoftteams/create-custom-meeting-template
-- [supported, minor] Governance controls: final paragraph / applicability: OneDrive sharing permissions remain a control over access to the file itself. | Found: When users share a file or folder, they can choose from several types of sharing links that offer different levels of permissions. ... Specific people links require the user to specify a list of people who will have access to the file or folder. | Fix: Cite https://learn.microsoft.com/sharepoint/collaboration-options for 'OneDrive sharing permissions on the file remain the existing control over the file itself' and add the URL to sources. Do not extend the statement to attendee playback permissions. | Source: https://learn.microsoft.com/sharepoint/collaboration-options
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this user-opt-in capability. | Found: action: "prepare" ... defaultState: "user-opt-in" ... The notice states that no action is required. | Fix: Change action from 'prepare' to 'review': the verified change is an optional video-sharing capability, with no stated replacement of existing behaviour or required admin action.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every checklist instruction to configure a control is represented in the controls table. | Found: Ask producers to store videos in OneDrive with the appropriate permissions before using them, as the notice advises. ... Default and lock of Manage what attendees see in a custom meeting template ... Admin policy for organisers using Manage what attendees see in events | Fix: Remove the 'Ask producers to store videos in OneDrive with the appropriate permissions before using them, as the notice advises' bullet from Governance guidance: At rollout. Keep the permissions recommendation in explanatory prose; do not add a control row.
 -->

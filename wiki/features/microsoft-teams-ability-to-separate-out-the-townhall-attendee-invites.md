@@ -4,7 +4,7 @@ slug: "microsoft-teams-ability-to-separate-out-the-townhall-attendee-invites"
 roadmapId: 476488
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams town hall invites will be split by role, so presenters get their own calendar invite and attendee invites can be managed separately. Rolls out automatically from January 2027; Microsoft says no admin action is required."
+summary: "Teams town hall invites will be split by role, so presenters get their own calendar invite and attendee invites can be managed separately. Automatic rollout is expected to begin in February 2027; Microsoft says no admin action is required."
 status: "in-development"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Neither the roadmap item nor MC1009930 names a licence or meter for this change. Teams events capacity licensing is on the Plan for Teams events page."
+  model: "included"
+  notes: "Teams events are included in eligible licences, including Office 365 E3 and Microsoft 365 E3. Microsoft has not published licensing specific to role-separated invites."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","gcc","gcc-high"]
 sources:
@@ -30,6 +30,12 @@ sources:
     kind: "learn"
   - title: "Plan for Teams events"
     url: "https://learn.microsoft.com/microsoftteams/plan-events"
+    kind: "learn"
+  - title: "Teams events licensing overview"
+    url: "https://learn.microsoft.com/microsoftteams/events-licensing"
+    kind: "learn"
+  - title: "Set-CsTeamsEventsPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 476488"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=476488"
@@ -52,10 +58,10 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/manage-email-communications"
-    note: "General control: Microsoft has not confirmed it applies to the separated invites. It governs editing of email templates, not who receives which invite."
+    note: "General control: Microsoft has not confirmed it applies to the separated invites. It governs editing of email templates, not who receives which invite. The Set-CsTeamsEventsPolicy reference labels this policy as preview."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-11-18"
+updated: "2026-12-08"
 roadmapModified: "2026-11-17T18:36:41"
 changes:
   - date: "2026-11-18"
@@ -64,11 +70,15 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected licensing to included (Teams events licensing overview), noted the events policy is in preview, and updated rollout dates to MC1009930's 8 December 2026 timeline (February 2027)."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 1
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 49
@@ -76,7 +86,7 @@ verification:
   unconfirmed: 1
   contradicted: 0
   attempts: 0
-  hash: "5f76c0951b1437736bc49c47e39be994"
+  hash: "82d3c5bc37c889ca0a9caf974073444b"
 ---
 
 ## What's changing
@@ -85,13 +95,13 @@ Microsoft Teams will send town hall invite emails according to each participant'
 
 The roadmap item describes this as a backend change that addresses the "separation of attendee" invites from the events crew. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's and the notice's description. Neither says what each invite contains or how the roles are set in the invite, and neither names a setting.
 
-The roadmap lists the item as In development, with a target date of January CY2027, for Worldwide (Standard Multi-Tenant), GCC and GCC High, on Desktop and Mac, in Targeted Release and General Availability. MC1009930 was updated on 16 November 2026 with a later timeline. Targeted Release: rollout begins early January 2027 (previously early December 2026) and is expected to complete by mid-January 2027 (previously mid-December 2026). General Availability (Worldwide, GCC, GCC High): rollout begins mid-January 2027 (previously mid-December 2026) and is expected to complete by late January 2027 (previously mid-January). The notice has no act-by date.
+The roadmap lists the item as In development, with a target date of January CY2027, for Worldwide (Standard Multi-Tenant), GCC and GCC High, on Desktop and Mac, in Targeted Release and General Availability. MC1009930 was updated on 8 December 2026 with a later timeline than the roadmap's January target. Public Preview: rollout begins early February 2027 (previously early January) and is expected to complete by mid-February 2027 (previously mid-January). General Availability (Worldwide, GCC, GCC High): rollout begins mid-February 2027 (previously mid-January) and is expected to complete by late February 2027 (previously late January). The notice has no act-by date.
 
 ## Why it matters
 
-The roadmap item frames this as separating attendee invites from the events crew. It matters to service owners mainly because event teams will see different mail and calendar items from January 2027, and the helpdesk may be asked why a presenter's invite differs from an attendee's.
+The roadmap item frames this as separating attendee invites from the events crew. It matters to service owners mainly because event teams will see different mail and calendar items, with rollout expected to begin in February 2027, and the helpdesk may be asked why a presenter's invite differs from an attendee's.
 
-Microsoft states the rollout is automatic and that no admin action is required, so if nobody acts the change still arrives. Microsoft's notice suggests notifying users and updating documentation. This briefing's view is that the people to brief are event organizers and presenters, ahead of the Targeted Release window opening in early January 2027.
+Microsoft states the rollout is automatic and that no admin action is required, so if nobody acts the change still arrives. Microsoft's notice suggests notifying users and updating documentation. This briefing's view is that the people to brief are event organizers and presenters, ahead of the Public Preview window opening in early February 2027.
 
 ## Risk assessment
 
@@ -110,11 +120,11 @@ Microsoft states the rollout is automatic and that no admin action is required, 
 **Change & support**
 
 - Presenters receive a separate calendar invite, so existing instructions that tell presenters to forward or reuse the attendee invite may no longer match what they see. Update event runbooks and helpdesk scripts for town halls.
-- MC1009930 gives Targeted Release an earlier rollout window than General Availability, so users in Targeted Release may see the new invites first. Tell event teams which window applies to them.
+- MC1009930 gives Public Preview an earlier rollout window than General Availability, so users who get Teams Public Preview features may see the new invites first. Tell event teams which window applies to them.
 
 ## Cost and licensing
 
-No licence or meter is named for this change in the roadmap item or in MC1009930, and Microsoft has not published a licence for it. The cost known today is indirect: admin time to brief event organizers and update documentation.
+No licence or meter is named for this change in the roadmap item or in MC1009930. The Teams events licensing overview states that all eligible Teams licences include the foundational capabilities needed to create and run events, and lists Office 365 E3 and Microsoft 365 E3 among the licences with Teams events features. No licensing specific to role-separated invites is published. The cost known today is indirect: admin time to brief event organizers and update documentation.
 
 The Plan for Teams events page states that with an Attendee Capacity Pack add-on licence, organizers can scale events up to 100,000 attendees. That is the licensing for event capacity, and Microsoft has not said it relates to this change.
 
@@ -128,8 +138,8 @@ The roadmap item and the notice name no prerequisite, role or licence. Rollout i
 
 ### Before rollout
 
-- Brief town hall organizers and presenters that presenters will get a separate calendar invite from January 2027, using the dates in MC1009930.
-- Identify which users are in Targeted Release, since Microsoft's notice gives them an earlier window than General Availability.
+- Brief town hall organizers and presenters that presenters will get a separate calendar invite, with rollout expected to begin in February 2027, using the dates in MC1009930.
+- Identify which users receive Teams Public Preview features, since Microsoft's notice gives Public Preview an earlier window than General Availability.
 - Review any internal town hall runbooks that describe how invites reach presenters and attendees, and mark the steps to confirm after rollout.
 
 ### At rollout
@@ -140,7 +150,7 @@ The roadmap item and the notice name no prerequisite, role or licence. Rollout i
 ### After rollout
 
 - Collect questions from event teams and update helpdesk guidance for town hall invites.
-- Read MC1009930 again for further date changes, as the notice has already been updated once with a later timeline.
+- Read MC1009930 again for further date changes, as the notice has already been updated with a later timeline.
 
 ## Governance controls
 
@@ -150,7 +160,7 @@ The roadmap item and the notice name no prerequisite, role or licence. Rollout i
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether role-based town hall invites are used</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's notice says the rollout is automatic with no admin action required; no switch is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether organizers and co-organizers can edit event email templates</strong><br><small>User</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to the separated invites. It governs editing of email templates, not who receives which invite.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Customize event emails <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowEmailEditing Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organizers and co-organizers can edit event email templates</strong><br><small>User</small><br><small class="controls__note">General control: Microsoft has not confirmed it applies to the separated invites. It governs editing of email templates, not who receives which invite. The Set-CsTeamsEventsPolicy reference labels this policy as preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Customize event emails <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowEmailEditing Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/manage-email-communications" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -166,17 +176,13 @@ The event email page says organizers and co-organizers can edit a listed set of 
 - Is any licence required for this change, or does it follow the existing town hall licensing? Watch the Teams events licensing overview.
 
 <!-- rationale
-risk: Low. The change alters which invite each participant role receives and adds no new data access; no setting for it is documented, so the exposure is mainly confusion if users are not told.
-cost: Low. The roadmap item and Microsoft's notice MC1009930 name no licence or meter; the known cost is admin and communications time. Licensing for this change is not yet published.
-impact: Medium. Town hall organizers, co-organizers and presenters get different invites from January 2027, so event teams notice; Microsoft's notice says the change arrives automatically.
+risk: Low. The change alters which invite each participant role receives and describes no new data access; no setting for it is documented, so the exposure is mainly confusion if users are not told.
+cost: Low. The roadmap item and Microsoft's notice MC1009930 name no licence or meter; the known cost is admin and communications time. No licensing specific to role-separated invites is published.
+impact: Medium. Town hall organizers, co-organizers and presenters get different invites, with rollout expected to begin in February 2027, so event teams notice; Microsoft's notice says the change arrives automatically.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because Microsoft has not published licensing specific to separated town hall invites. | Found: All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings. | Fix: Set licensing.model to 'included'. Replace the licensing notes with 'Teams events are included in eligible licences, including Office 365 E3 and Microsoft 365 E3. Microsoft has not published licensing specific to role-separated invites.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. In Cost and licensing and the cost rationale, replace the blanket unpublished-licensing statement with 'No licensing specific to role-separated invites is published.' | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled turns off event email-template editing. | Found: The following example turns off -AllowEmailEditing so organizers and co-organizers can't edit email templates: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled | Fix: Keep the command. Add 'The Set-CsTeamsEventsPolicy reference labels this policy as preview' to controls[1].note and the rendered row note. Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps, which says 'Note that this policy is currently still in preview.' The email-management guide does not state that qualification. | Source: https://learn.microsoft.com/microsoftteams/manage-email-communications
-- [supported, minor] controls[1].scope; Governance controls table / applicability: The event email-editing policy has user-level scope. | Found: User-level policy for tenant admin to configure options for customizing Teams events experiences. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps to sources; keep the user scope. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps
-- [supported, minor] summary; Why it matters; Governance guidance: Before rollout; rationale: impact / date: The changed invitations arrive from January 2027. | Found: Targeted Release: We will begin rolling out early January 2027 General Availability (Worldwide, GCC, GCC High): We will begin rolling out mid-January 2027 | Fix: In the summary replace 'Rolls out automatically from January 2027' with 'Automatic rollout is expected to begin in January 2027'. In Why it matters, Before rollout and the impact rationale, replace 'from January 2027' with 'with rollout expected to begin in January 2027'. Keep the detailed attributed notice windows unchanged.
-- [unsupported, minor] rationale: risk / behaviour: The change adds no new data access. | Found: Searched: Teams town hall separate role invitations new data access security permissions change. Read the roadmap, MC1009930, Plan for Teams events, Manage email communications and Graph town hall API use cases; none establishes that data access is unchanged. | Fix: Replace 'adds no new data access' with 'describes no new data access' in the risk rationale, matching the body's narrower description of what the notices say.
+- [unsupported, minor] rationale: impact / behaviour: Co-organizers will get different invites as a result of this change. | Found: Searched: "town hall" "co-organizers" "separate" "invite". Read MC1009930, roadmap, Plan for Teams events and Manage email communications; no passage specifies a new co-organizer invitation experience. | Fix: Replace the impact rationale's first sentence with: "Medium. Town hall organizers receive an email explaining participant roles and presenters receive separate calendar invites, with rollout expected to begin in February 2027, so event teams notice."
 -->

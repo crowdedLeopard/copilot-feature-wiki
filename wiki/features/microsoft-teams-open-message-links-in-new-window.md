@@ -65,19 +65,23 @@ changes:
     note: "New briefing: Teams Desktop and Mac users can open message links in a new window; no admin setting is documented."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the Roles line to say no administrator role specific to this option is documented, and removed the claim that users who skip the option see no change in link behaviour."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 36
-  unconfirmed: 2
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "9cee95e461078266a946a252a7135e57"
+  attempts: 0
+  hash: "066c740d07f986e5e64914a7cd061a19"
 ---
 
 ## What's changing
@@ -90,7 +94,7 @@ The roadmap item lists the feature as **Launched**, with a target of July CY2026
 
 ## Why it matters
 
-For most tenants this is a convenience change. The roadmap presents it as an option each user picks when opening a link, and nothing in its description says that a plain click on a link changes behaviour, so a user who never uses the option sees no difference. Expect a small number of how-to questions rather than configuration work.
+For most tenants this is a convenience change. The roadmap describes a menu option and a shortcut, but does not state whether ordinary link clicks change behaviour. Expect a small number of how-to questions rather than configuration work.
 
 The service-owner interest is in link safety. Malicious URL protection in Teams already scans URLs shared in chats and channels and shows warnings in the conversation. What is still open is how those warnings and any Safe Links time-of-click check behave when a link is opened through the new option, which is worth a quick test rather than an assumption.
 
@@ -121,7 +125,7 @@ The service-owner interest is in link safety. Malicious URL protection in Teams 
 - **Users:** Teams users on the platforms the roadmap lists, Desktop and Mac. Teams on the web and on mobile are not listed on the roadmap item.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
 - **Release phase:** General Availability and Targeted Release; status Launched.
-- **Roles:** no admin role is involved, because Microsoft Learn documents no admin setting for the feature.
+- **Roles:** no administrator role specific to configuring this new-window option is documented at the time of writing (December 2026).
 - **Prerequisites:** none are stated beyond the Teams client on Desktop or Mac.
 
 ## Governance guidance
@@ -164,12 +168,5 @@ Malicious URL protection is a tenant-level setting. Its page says that for new t
 <!-- rationale
 risk: Low. The roadmap describes a new way to open links already in a conversation, chosen by the user each time; the roadmap describes no access to new data and no automated action.
 cost: Low. Microsoft publishes no licence or meter specific to this feature; it sits inside Teams, which is licensed through qualifying Microsoft 365 offerings or a standalone SKU. The only cost shown is telling users about it.
-impact: Low. Desktop and Mac users see a new option, but nothing in the roadmap description says a plain click on a link behaves differently, so only people who choose the option notice a change.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Roles / role: No administrator role is involved because no administrator setting is documented for the feature. | Found: Searched: "Teams" "open message links" roles prerequisites admin. Read Teams administrator-role results and the cited settings and cmdlet references. No source states that no administrator role is involved; an undocumented switch does not establish that conclusion. | Fix: Replace the Roles bullet with: '**Roles:** no administrator role specific to configuring this new-window option is documented at the time of writing (December 2026).'
-- [unsupported, blocker] Why it matters; rationale: impact / default: A user who does not use the new option sees no difference, and only people who choose it notice a change. | Found: Searched: Teams "open" "links" "new window" "click" default existing behavior. Read roadmap and Web links from Outlook and Teams open in Microsoft Edge in side-by-side view. Neither states that this release leaves plain-click behaviour or other users' experience unchanged. | Fix: In Why it matters, replace the sentence ending 'sees no difference' with: 'The roadmap describes a menu option and a shortcut, but does not state whether ordinary link clicks change behaviour.' Replace the impact rationale with: 'Low. The roadmap describes a user-selected option for opening message links in a new window.'
+impact: Low. The roadmap describes a user-selected option for opening message links in a new window.
 -->

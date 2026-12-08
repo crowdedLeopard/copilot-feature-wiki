@@ -2,30 +2,537 @@
   "slug": "planner-task-details-side-pane-experience",
   "roadmapId": 566866,
   "title": "Planner: task details open in a side pane beside Board, Grid and My Tasks views",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-08",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
   "attempts": 0,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-08",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
+    "claims": 38,
+    "confirmed": 36,
+    "unconfirmed": 2,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 2,
     "minor": 0
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "The roadmap details, licensing basis and administrative controls are supported. Two unqualified assurances about unchanged data and access should be narrowed to say that Microsoft describes no such changes; neither assurance is expressly documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Planner's Task Details Side Pane allows viewing and editing task details beside Board, Grid or My Tasks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Task Details Side Pane lets you view and edit task details in a side pane while keeping your Board, Grid, or My Tasks view visible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes updating tasks without losing context or switching back and forth from modal dialogs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Update tasks without losing context or switching back and forth from modal dialogs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and does not list a US Government cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-01T23:00:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-01T23:00:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft's September post says assignees, dates, notes and checklists can be updated without leaving the view.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/plannerblog/whats-new-in-microsoft-planner--september-2026/4560866",
+      "quote": "Assignees, dates, notes, and checklists can be updated without leaving that view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Planner remembers the preferred task details layout when the app is reopened.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/plannerblog/whats-new-in-microsoft-planner--september-2026/4560866",
+      "quote": "Planner now also remembers the preferred task details layout when the app is reopened.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "On smaller screens, task details automatically open in a dialog.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/plannerblog/whats-new-in-microsoft-planner--september-2026/4560866",
+      "quote": "On smaller screens, task details automatically open in a dialog for a better fit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions; rationale: impact",
+      "type": "absence",
+      "claim": "The first task details layout users receive on arrival is not explicitly stated, so the default is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner \"side pane\" \"default\"; opened the September Planner blog and Use the Task Details Side Pane in Microsoft Planner. Both describe remembering a chosen layout; neither explicitly states the initial layout on arrival.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this side pane at the time of writing in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Task Details Side Pane\"; Planner \"task details\" \"side pane\" default admin layout PowerShell. Read Planner admin and service-description pages; results concerned Graph Toolkit or a distinct Project Operations pane. A Support article, not Learn, describes this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI or automation is documented to disable this side pane or enforce its layout tenant-wide or per user.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"side pane\" \"admin\" \"setting\"; \"Planner\" \"side pane\" \"Set-PlannerConfiguration\". Opened Planner for admins, manage-planner-app, disable-planner and the side-pane Support article; found no admin layout control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The layout is an included option within Planner's existing Microsoft 365 entitlement to task editing and views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Users with a qualifying Microsoft 365 license have access to a rich set of capabilities for individual and team work management. These capabilities include basic plan creation and editing capabilities, task creation and editing capabilities, various plan views",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Planner admin page includes Grid, Board and My Tasks among qualifying Microsoft 365 capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "task creation and editing capabilities, various plan views - including Grid, Board, Schedule, and Charts - My Day, My Tasks, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The listed qualifying plans include Microsoft 365 Business Basic, Office 365 E1, Office 365 E3, Office 365 E5 and Microsoft 365 A1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:\n\n- Microsoft 365 Business Basic\n- Microsoft 365 Business Standard with Copilot\n- Microsoft 365 Business Premium with Copilot\n- Office 365 E1\n- Office 365 E3\n- Office 365 E5\n- Microsoft 365 A1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Fields by licence",
+      "type": "licensing",
+      "claim": "Planner capabilities depend on assigned licences, with additional unified-plan capabilities for Microsoft Copilot, Planner Plan 1 or Planner and Project Plan 3 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Additional capabilities in unified plans are available based on whether the user has Microsoft Copilot, Planner Plan 1 or Planner and Project Plan 3.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence, price or meter specifically for the Task Details Side Pane in the material checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"side pane\" license price premium Teams Outlook; \"Planner\" \"side pane\" \"price\" \"meter\". Opened Planner for admins, Microsoft Planner service description, the September blog and the side-pane Support article; none names a pane-specific licence, price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Fields by licence",
+      "type": "absence",
+      "claim": "Microsoft has not described pane-specific handling of licence-dependent editable fields.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"side pane\" \"permissions\" \"license\". Opened Planner for admins, the service description, the September blog and Use the Task Details Side Pane in Microsoft Planner; none specifies pane-specific field entitlements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off the Planner app for the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "MicrosoftTeams Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes a Teams app's tenant blocking state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp\n    -Id <String>\n    [-IsBlocked <Boolean>]\n\n-Id\nApplication ID of Microsoft Teams app.\n\n-IsBlocked\nThe state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "The Teams app block is an organization-wide app restriction, not a side-pane-only setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "You can turn off or turn on the app at the org level on the Manage apps page in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The cited Teams app block is not described as disabling Planner for the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"IsPlannerAllowed\" \"admin center\". Opened Manage the Planner app for your organization in Microsoft Teams and Turn off Planner for your organization; the Teams page does not say its app block disables the web app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin UI is documented for the organization-wide Planner restriction represented by IsPlannerAllowed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"IsPlannerAllowed\" \"admin center\". Opened Turn off Planner for your organization and Manage the Planner app for your organization in Microsoft Teams; the former documents PowerShell, while the latter documents a distinct Teams app block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].api; Governance controls table and prose",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented command to turn off Planner for the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Turn off Planner for your organization using PowerShell\n\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "role",
+      "claim": "The documented organization-wide PowerShell procedure is for a global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "The disable-Planner article applies to basic plans in Teams and Web and all plans in other Planner endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to:\n\n- Basic plans in the Planner app in Teams and Web\n- All plans in other Planner endpoints (including Planner mobile, and Planner connectors).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Governance controls prose",
+      "type": "applicability",
+      "claim": "The disable-Planner article directs readers to a separate page for premium plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "The change does not change what Planner stores.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Task Details Side Pane\" \"storage\" \"permissions\". Opened the September blog, side-pane Support article and Planner service description; they describe a layout and editing existing fields, not an assurance of unchanged stored data.",
+      "severity": "major",
+      "fix": "Replace 'This changes where task details appear, not what Planner stores or who can reach it.' with 'This changes where task details appear; Microsoft describes no change to task data or access permissions.'"
+    },
+    {
+      "n": 32,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "The change does not change who can reach Planner data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Task Details Side Pane\" \"storage\" \"permissions\"; \"Planner\" \"side pane\" \"sign-in\" \"sharing\". Opened the September blog and side-pane Support article; neither expressly guarantees unchanged access boundaries.",
+      "severity": "major",
+      "fix": "Replace 'This changes where task details appear, not what Planner stores or who can reach it.' with 'This changes where task details appear; Microsoft describes no change to task data or access permissions.'"
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment: Data exposure and Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft's descriptions do not state new task-data exposure, sign-in, permission or sharing behaviour for the pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Task Details Side Pane\" \"storage\" \"permissions\"; \"Planner\" \"side pane\" \"sign-in\" \"sharing\". Opened the September blog and side-pane Support article; neither describes new exposure, sign-in, permission or sharing behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes no automated action tied to the side pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"Task Details Side Pane\". Opened the September blog and Use the Task Details Side Pane in Microsoft Planner; their pane sections describe user viewing, editing and selecting layouts, not automated task actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Assignments, dates, notes and checklists are existing task-editing fields.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Simple task editing includes creating and assigning tasks and editing title, bucket, start and due date, priority, status, percent complete, labels, checklists, notes (rich text), attachments and recurrence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Not stated; Open questions",
+      "type": "absence",
+      "claim": "The checked documentation does not specify whether this side pane applies to premium plans.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"side pane\" \"premium\" \"Outlook\" \"Teams\". Opened the September blog, side-pane Support article, Planner for admins and the service description; none specifically assigns the Task Details Side Pane to premium plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Not stated; Open questions",
+      "type": "absence",
+      "claim": "The checked sources do not explicitly identify Teams or Outlook as surfaces for this side pane.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"side pane\" \"premium\" \"Outlook\" \"Teams\". Opened the September blog and side-pane Support article; neither pane section names Teams or Outlook. General Planner availability in those apps does not explicitly establish pane availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Open questions: screen size",
+      "type": "absence",
+      "claim": "The screen-size threshold for automatically using the dialog is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"side pane\" \"screen size\". Opened the September blog and side-pane Support article; the blog says 'On smaller screens' without specifying a threshold.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T20:04:32.989Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566866",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/plannerblog/whats-new-in-microsoft-planner--september-2026/4560866",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative; removes Planner in Teams, not only the pane)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Planner app is available in Teams (coarse alternative; removes Planner in Teams, not only the pane)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether Planner is allowed for the organisation (coarse alternative; turns off Planner, not only the pane)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-08",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

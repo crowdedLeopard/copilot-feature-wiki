@@ -3,8 +3,8 @@
   "roadmapId": 476488,
   "title": "Microsoft Teams: separate invites for town hall attendees, presenters and co-organizers",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
-  "version": 1,
+  "date": "2026-12-08",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -12,7 +12,7 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 49: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 49: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
@@ -22,23 +22,56 @@
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 1
   },
-  "summary": "The roadmap facts, Message Center rollout windows and both published control paths are supported. Corrections should qualify the data-access assurance and rollout wording, acknowledge the existing Teams events licensing, and cite the policy reference with its preview qualification.",
+  "summary": "The briefing passes: its rollout dates, automatic default, general licensing and email-editing controls are supported. The impact rationale overstates what is known about co-organizers receiving different invites; Microsoft names that role but does not explain its new invitation experience.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title",
+      "where": "title; summary; What's changing; Scope; rationale: risk",
       "type": "record",
-      "claim": "This roadmap change is for Microsoft Teams.",
+      "claim": "Teams town hall invitation emails will be separated according to participant role.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "source": "Message Center post MC1009930",
+      "quote": "Microsoft Teams Events invite emails will be separated based on the role of the participant.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Event organizers will receive an email explaining participants' specific roles.",
+      "status": "supported",
+      "source": "Message Center post MC1009930",
+      "quote": "Event organizers will get an email explaining the specific roles of participants in the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Each presenter will receive a separate calendar invite.",
+      "status": "supported",
+      "source": "Message Center post MC1009930",
+      "quote": "Similarly, each presenter will get a separate calendar invite, allowing the organizers of town halls to maintain separate invites for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The change allows town hall organizers to maintain separate invites for attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature allows the organizers of Townhalls to maintain separate invites for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap describes a backend change separating attendee invites from the events crew.",
@@ -49,51 +82,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Town hall invitation emails will be separated according to participant role, including the organizer, co-organizer, presenter and attendee roles.",
-      "status": "supported",
-      "source": "Message Center post MC1009930",
-      "quote": "Microsoft Teams: Distinguish invites among Attendee, Presenter, and Co-organizer emails\nMicrosoft Teams Events invite emails will be separated based on the role of the participant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "Event organizers will receive an email explaining participants' specific event roles.",
-      "status": "supported",
-      "source": "Message Center post MC1009930",
-      "quote": "Event organizers will get an email explaining the specific roles of participants in the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; What's changing; Risk assessment: Change & support; Governance guidance",
-      "type": "record",
-      "claim": "Each presenter will receive a separate calendar invite.",
-      "status": "supported",
-      "source": "Message Center post MC1009930",
-      "quote": "Similarly, each presenter will get a separate calendar invite, allowing the organizers of town halls to maintain separate invites for attendees.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 6,
-      "where": "summary; What's changing; Why it matters",
-      "type": "record",
-      "claim": "Organizers can maintain separate invites for town hall attendees.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature allows the organizers of Townhalls to maintain separate invites for attendees.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -104,10 +93,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target date is January CY2027.",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -115,18 +104,7 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap has no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC and GCC High.",
@@ -137,10 +115,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
+      "claim": "Desktop is a listed roadmap platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -148,7 +126,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is a listed roadmap platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap lists General Availability and Targeted Release.",
@@ -159,117 +148,117 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: roadmapModified",
+      "n": 12,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record was modified on 17 November 2026 at 18:36:41.",
+      "claim": "The roadmap provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-11-17T18:36:41\"",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; front matter: changes; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "Microsoft updated MC1009930's timeline on 8 December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1009930",
+      "quote": "Updated December 8, 2026: We have updated the timeline. Thank you for your patience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; front matter: changes; Governance guidance: After rollout",
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "MC1009930 was updated on 16 November 2026 with a later rollout timeline.",
+      "claim": "Public Preview rollout is planned to begin early February 2027.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "Updated November 16, 2026: We have updated the timeline. Thank you for your patience.",
+      "quote": "Public Preview: We will begin rolling out early February 2027 (previously early January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "where": "What's changing: Public Preview",
       "type": "record",
-      "claim": "The notice gives early January 2027 as the Targeted Release rollout start.",
+      "claim": "The previous Public Preview rollout start was early January.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "Targeted Release: We will begin rolling out early January 2027",
+      "quote": "We will begin rolling out early February 2027 (previously early January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing: Public Preview",
       "type": "record",
-      "claim": "The notice expects Targeted Release rollout completion by mid-January 2027.",
+      "claim": "Microsoft expects Public Preview rollout to complete by mid-February 2027.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "expect to complete by mid-January 2027",
+      "quote": "expect to complete by mid-February 2027 (previously mid-January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
+      "where": "What's changing: Public Preview",
       "type": "record",
-      "claim": "The previous Targeted Release start was early December 2026.",
+      "claim": "The previous Public Preview completion target was mid-January.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "early January 2027 (previously early December 2026)",
+      "quote": "expect to complete by mid-February 2027 (previously mid-January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "What's changing: General Availability",
       "type": "record",
-      "claim": "The previous Targeted Release completion was mid-December 2026.",
+      "claim": "General Availability rollout is planned to begin mid-February 2027.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "mid-January 2027 (previously mid-December 2026)",
+      "quote": "General Availability (Worldwide, GCC, GCC High): We will begin rolling out mid-February 2027 (previously mid-January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Risk assessment: Change & support",
+      "where": "What's changing: General Availability",
       "type": "record",
-      "claim": "The notice gives mid-January 2027 as the General Availability rollout start.",
+      "claim": "The previous General Availability rollout start was mid-January.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "General Availability (Worldwide, GCC, GCC High): We will begin rolling out mid-January 2027",
+      "quote": "We will begin rolling out mid-February 2027 (previously mid-January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
+      "where": "What's changing: General Availability",
       "type": "record",
-      "claim": "The notice expects General Availability rollout completion by late January 2027.",
+      "claim": "Microsoft expects General Availability rollout to complete by late February 2027.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "expect to complete by late January 2027",
+      "quote": "expect to complete by late February 2027 (previously late January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing",
+      "where": "What's changing: General Availability",
       "type": "record",
-      "claim": "The previous General Availability rollout start was mid-December 2026.",
+      "claim": "The previous General Availability completion target was late January.",
       "status": "supported",
       "source": "Message Center post MC1009930",
-      "quote": "mid-January 2027 (previously mid-December 2026)",
+      "quote": "expect to complete by late February 2027 (previously late January)",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The previous General Availability rollout completion was mid-January.",
-      "status": "supported",
-      "source": "Message Center post MC1009930",
-      "quote": "late January 2027 (previously mid-January)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "What's changing; Scope",
       "type": "record",
       "claim": "The notice's General Availability rollout covers Worldwide, GCC and GCC High.",
@@ -280,10 +269,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "What's changing",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "MC1009930 has no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1009930",
       "quote": "Act by: none",
@@ -291,10 +280,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "front matter: defaultState; summary; Why it matters; Scope; controls[0].note; rationale: impact",
       "type": "default",
-      "claim": "The default state is on: the change rolls out automatically even if nobody acts.",
+      "claim": "The default state is on because the rollout is automatic and requires no administrator action.",
       "status": "supported",
       "source": "Message Center post MC1009930",
       "quote": "This rollout will happen automatically with no admin action required.",
@@ -302,18 +291,7 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "summary; Why it matters; controls[0].note",
-      "type": "record",
-      "claim": "Microsoft says no administrator action is required.",
-      "status": "supported",
-      "source": "Message Center post MC1009930",
-      "quote": "This rollout will happen automatically with no admin action required.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 25,
       "where": "Why it matters",
       "type": "record",
       "claim": "Microsoft suggests notifying users about the change.",
@@ -324,7 +302,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "Why it matters",
       "type": "record",
       "claim": "Microsoft suggests updating relevant documentation.",
@@ -335,175 +313,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor MC1009930 names a licence or meter for this change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: licence, license, meter and prerequisites in the supplied roadmap record and complete MC1009930 post; neither names a licence or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing is unknown because Microsoft has not published licensing specific to separated town hall invites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included'. Replace the licensing notes with 'Teams events are included in eligible licences, including Office 365 E3 and Microsoft 365 E3. Microsoft has not published licensing specific to role-separated invites.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. In Cost and licensing and the cost rationale, replace the blanket unpublished-licensing statement with 'No licensing specific to role-separated invites is published.'"
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Plan for Teams events states that an Attendee Capacity Pack add-on licence allows organizers to scale events up to 100,000 attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "With an Attendee Capacity Pack add-on license, organizers can scale events up to 100,000 attendees.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not said that the event capacity add-on relates to the invite-separation change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"town hall\" \"separate\" \"invites\" \"license\". Read Plan for Teams events, Teams events licensing overview, the roadmap and MC1009930; none connects the capacity add-on to role-separated invites.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No admin UI or API switch is documented for choosing whether the role-separated invite behaviour is used.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams town hall separated invites admin switch PowerShell disable separation role emails. Read Set-CsTeamsEventsPolicy, Manage email communications, Plan for Teams events and Graph town hall API use cases; none documents a separation switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The email-editing control is at Teams admin center > Meetings > Events policies > policy > Customize event emails.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies.\nSelect an existing policy or create a new one.\nTurn the Customize event emails toggle On or Off.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled turns off event email-template editing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "The following example turns off -AllowEmailEditing so organizers and co-organizers can't edit email templates:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled",
-      "severity": "minor",
-      "fix": "Keep the command. Add 'The Set-CsTeamsEventsPolicy reference labels this policy as preview' to controls[1].note and the rendered row note. Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps, which says 'Note that this policy is currently still in preview.' The email-management guide does not state that qualification."
-    },
-    {
-      "n": 36,
-      "where": "controls[1].scope; Governance controls table",
-      "type": "applicability",
-      "claim": "The event email-editing policy has user-level scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
-      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps to sources; keep the user scope."
-    },
-    {
-      "n": 37,
-      "where": "controls[1].governs; Governance controls",
-      "type": "behaviour",
-      "claim": "The existing control determines whether organizers and co-organizers can edit event email templates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "You can control whether event organizers and co-organizers can edit email templates for their events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The event email page lists the templates organizers and co-organizers can edit.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "Organizers and co-organizers can edit the following email communication templates:\n- Registration confirmation\n- Pending approval\n- Waitlisting\n- Registration rejected\n- Registration cancellation\n- Event cancellation\n- Date and time update\n- Event reminder\n- Event recording available",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The domain used to send event emails can be configured in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "Admins can configure this setting in the Microsoft 365 admin center by selecting a verified domain for sending system notifications.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "controls[1].note; Governance guidance: At rollout; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not confirmed that Customize event emails covers the newly separated invites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/microsoftteams \"town hall\" \"separate invites\". Read Manage email communications, Plan for Teams events and the policy reference; the listed editable templates do not identify the new role-separated invitations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The documented email-editing and sender-domain controls govern templates and the sending domain, rather than separation of invites by recipient role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-      "quote": "You can control whether event organizers and co-organizers can edit email templates for their events.\nYou can also configure the domain used to send event emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular roadmap change.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"476488\"; site:learn.microsoft.com/microsoftteams \"town hall\" \"separate invites\". Read Plan for Teams events, Manage email communications and Graph town hall API use cases; no feature-specific description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
+      "n": 27,
       "where": "What's changing; Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "The roadmap and notice do not specify the complete contents of each invite or how roles are represented within it.",
+      "claim": "The supplied sources do not detail the contents of every role's invitation or how roles are represented inside the invites.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: invite contents and role representation in the complete roadmap description and MC1009930. The notice describes an organizer email explaining participant roles, but supplies no full template or invite-field details.",
+      "quote": "Searched: \"town hall\" \"separate\" \"invites\"; \"476488\". Read roadmap, MC1009930, Plan for Teams events and Manage email communications; the notice describes the organizer email generally, not the contents of every invitation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Risk assessment: Data exposure",
+      "n": 28,
+      "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "No new data source is described in the supplied feature notices.",
+      "claim": "Neither the roadmap record nor MC1009930 names a setting for role-separated invites.",
+      "status": "supported",
+      "source": "Message Center post MC1009930",
+      "quote": "This rollout will happen automatically with no admin action required. You may want to notify your users about this change and update any relevant documentation as appropriate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "Neither the roadmap record nor MC1009930 names a licence or meter for this change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This backend change will now address the 'separation of attendee' invites from the events crew. This feature allows the organizers of Townhalls to maintain separate invites for attendees.",
@@ -511,21 +346,43 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor MC1009930 says this change alters who can attend or present.",
+      "n": 30,
+      "where": "Scope",
+      "type": "record",
+      "claim": "The roadmap and notice specify no prerequisite or administrator role needed to enable the change.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: attendance and presenter eligibility changes in the supplied roadmap record and complete MC1009930; both describe invitation separation, not changes to attendance or presentation permissions.",
+      "source": "Message Center post MC1009930",
+      "quote": "This rollout will happen automatically with no admin action required.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The feature description identifies no new data source or new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This backend change will now address the 'separation of attendee' invites from the events crew. This feature allows the organizers of Townhalls to maintain separate invites for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "Neither supplied record says the change alters who may attend or present.",
+      "status": "supported",
+      "source": "Message Center post MC1009930",
+      "quote": "This feature update allows the organizers of town halls to maintain separate invites for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The notice describes participant invitations rather than any additional autonomous action on a user's behalf.",
+      "claim": "The notice describes participant invitations rather than an autonomous action taken on a user's behalf.",
       "status": "supported",
       "source": "Message Center post MC1009930",
       "quote": "Microsoft Teams Events invite emails will be separated based on the role of the participant.",
@@ -533,48 +390,191 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Scope",
+      "n": 34,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The roadmap and supplied notice name no prerequisite or required administrator role for this rollout.",
+      "claim": "Microsoft Learn does not yet describe the specific role-separated invitation change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: prerequisites and required administrator roles in the supplied roadmap record and complete MC1009930; neither specifies them, and MC1009930 says no admin action is required.",
+      "quote": "Searched: \"476488\"; \"town hall\" \"separate\" \"invites\". Opened Plan for Teams events and Manage email communications; neither describes this specific change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Included is the applicable general licensing model because eligible Teams licences include foundational event capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E3 and Microsoft 365 E3 are among the licences providing Teams events features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
+      "type": "absence",
+      "claim": "No licensing specific to role-separated invitations has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams role separated invites licensing 476488 price. Read Teams events licensing overview, Plan for Teams events, Manage email communications, roadmap and MC1009930; none names a separate entitlement or meter for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Plan for Teams events page says an Attendee Capacity Pack add-on licence allows organizers to scale events up to 100,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "With an Attendee Capacity Pack add-on license, organizers can scale events up to 100,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not connected the Attendee Capacity Pack requirement to role-separated invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams role separated invites licensing 476488 price. Read Plan for Teams events and Teams events licensing overview: packs govern attendee capacity, and neither page mentions role-separated invitations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0]; Governance controls; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "No UI or automation switch is documented to enable, disable or retain the previous behaviour of role-separated town hall invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"town hall\" \"separate invites\" \"policy\"; \"Set-CsTeamsEventsPolicy\" \"invites\" \"separate\". Read Set-CsTeamsEventsPolicy, Manage email communications and Plan for Teams events invitation matches; no separation switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The email-editing setting is at Teams admin center > Meetings > Events policies > policy > Customize event emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies.\n2. Select an existing policy or create a new one.\n3. Turn the Customize event emails toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled disables organizers' and co-organizers' template editing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
+      "quote": "The following example turns off -AllowEmailEditing so organizers and co-organizers can't edit email templates:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowEmailEditing Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "Teams events policy is a user-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
+      "quote": "User-level policy for tenant admin to configure options for customizing Teams events experiences. Use this cmdlet to update an existing policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsEventsPolicy reference labels the policy as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
+      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not specifically confirm that Customize event emails governs the new role-separated invitations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams town hall separate attendee presenter invites role 476488 admin switch licensing AllowEmailEditing. Read Manage email communications and Set-CsTeamsEventsPolicy; neither identifies new presenter calendar invites as editable templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The documented Customize event emails control governs template editing rather than which role receives which invite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
+      "quote": "You can control whether event organizers and co-organizers can edit email templates for their events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft documents a listed set of event email templates that organizers and co-organizers can edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
+      "quote": "Organizers and co-organizers can edit the following email communication templates:\n- Registration confirmation\n- Pending approval\n- Waitlisting\n- Registration rejected\n- Registration cancellation\n- Event cancellation\n- Date and time update\n- Event reminder\n- Event recording available",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "summary; Why it matters; Governance guidance: Before rollout; rationale: impact",
-      "type": "date",
-      "claim": "The changed invitations arrive from January 2027.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can configure the event email sending domain in the Microsoft 365 admin center.",
       "status": "supported",
-      "source": "Message Center post MC1009930",
-      "quote": "Targeted Release: We will begin rolling out early January 2027\nGeneral Availability (Worldwide, GCC, GCC High): We will begin rolling out mid-January 2027",
-      "severity": "minor",
-      "fix": "In the summary replace 'Rolls out automatically from January 2027' with 'Automatic rollout is expected to begin in January 2027'. In Why it matters, Before rollout and the impact rationale, replace 'from January 2027' with 'with rollout expected to begin in January 2027'. Keep the detailed attributed notice windows unchanged."
+      "source": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
+      "quote": "Admins can configure this setting in the Microsoft 365 admin center by selecting a verified domain for sending system notifications.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 49,
-      "where": "rationale: risk",
+      "where": "rationale: impact",
       "type": "behaviour",
-      "claim": "The change adds no new data access.",
+      "claim": "Co-organizers will get different invites as a result of this change.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Teams town hall separate role invitations new data access security permissions change. Read the roadmap, MC1009930, Plan for Teams events, Manage email communications and Graph town hall API use cases; none establishes that data access is unchanged.",
+      "quote": "Searched: \"town hall\" \"co-organizers\" \"separate\" \"invite\". Read MC1009930, roadmap, Plan for Teams events and Manage email communications; no passage specifies a new co-organizer invitation experience.",
       "severity": "minor",
-      "fix": "Replace 'adds no new data access' with 'describes no new data access' in the risk rationale, matching the body's narrower description of what the notices say."
+      "fix": "Replace the impact rationale's first sentence with: \"Medium. Town hall organizers receive an email explaining participant roles and presenters receive separate calendar invites, with rollout expected to begin in February 2027, so event teams notice.\""
     }
   ],
   "precheck": {
-    "at": "2026-11-25T10:15:41.212Z",
+    "at": "2026-12-08T20:04:42.692Z",
     "summary": {
-      "links": 4,
-      "unreachable": 2,
+      "links": 6,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -585,13 +585,23 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/plan-events",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=476488",
@@ -605,26 +615,22 @@
         "side": "ui",
         "governs": "Whether organizers and co-organizers can edit event email templates",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Meetings",
           "Events policies",
           "Customize event emails"
         ],
-        "missing": [
-          "Meetings",
-          "Events policies",
-          "Customize event emails"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether organizers and co-organizers can edit event email templates",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-email-communications",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsEventsPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -632,6 +638,12 @@
   "history": [
     {
       "date": "2026-11-18",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

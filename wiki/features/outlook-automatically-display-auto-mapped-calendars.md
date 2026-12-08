@@ -12,7 +12,7 @@ platforms: ["Desktop"]
 targetDate: "May CY2026"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "low"
 impact: "medium"
 defaultState: "on"
 action: "prepare"
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: auto-mapped calendars in new Outlook for Windows, with the Full Access and AutoMapping controls that decide what delegates see."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected after the independent check: removed unsupported claims about earlier support calls and re-adding calendars, and changed the cost rating to low (admin time; no feature-specific price or meter is published)."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 43
-  unconfirmed: 3
+  claims: 47
+  confirmed: 47
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f6e04a5bdc043bdd76e407efff1cae2d"
+  attempts: 0
+  hash: "1946538ce2d3e827e70eac57b8d65564"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ The roadmap item is **Launched**, with a target of May CY2026, for Desktop in th
 
 ## Why it matters
 
-For organisations moving people from classic Outlook to new Outlook, this removes a gap that generated support calls: delegates and shared mailbox users no longer have to re-add calendars they relied on. The calendars appear without anyone choosing them, and auto-mapping in Exchange Online follows individual Full Access grants, so the grants that exist today are the place to look before users switch.
+For organisations moving people from classic Outlook to new Outlook, auto-mapped calendars appear automatically when users switch to new Outlook. The calendars appear without anyone choosing them, and auto-mapping in Exchange Online follows individual Full Access grants, so the grants that exist today are the place to look before users switch.
 
 That makes stale or broad Full Access grants more visible. An administrator account that holds Full Access to many mailboxes, or a former assistant who still holds it, may see those calendars appear once they use new Outlook. Tidying the grants before the switch is cheaper than handling the calls afterwards.
 
@@ -185,14 +189,6 @@ Microsoft documents auto-mapping in terms of Autodiscover and the delegate's Out
 
 <!-- rationale
 risk: Low. The calendars shown belong to mailboxes an administrator has already given the user Full Access to; the roadmap item describes a display change, not a new permission.
-cost: None. The feature sits inside new Outlook for Windows, which needs a Microsoft 365 plan that includes the desktop apps; no separate licence or meter is published for it.
+cost: Low. Reviewing Full Access grants and communicating the calendar-display change take admin time; Microsoft publishes no feature-specific price or meter.
 impact: Medium. Delegates, assistants and shared mailbox users moving to new Outlook notice extra calendars in their calendar list; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: The previous calendar-display gap generated support calls. | Found: Searched: new Outlook calendars manually add Full Access migration support calls. Read the roadmap record, new Outlook release notes and search results on migration and shared mailboxes; none establishes historical support calls caused by this feature gap. | Fix: Remove 'that generated support calls' from the first sentence of Why it matters.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Before this change, delegates and shared mailbox users had to re-add their existing calendars after switching to new Outlook. | Found: Searched: new Outlook calendars manually add Full Access migration support calls; "new Outlook" "auto-mapped calendars". Read the roadmap and June 5 release-note entry; they announce automatic display but do not state that users previously had to re-add these calendars. | Fix: Replace 'delegates and shared mailbox users no longer have to re-add calendars they relied on' with 'auto-mapped calendars appear automatically when users switch to new Outlook'.
-- [unsupported, blocker] front matter: cost; rationale: cost / cost: The feature has a verified cost rating of none. | Found: Searched: new Outlook automatically display auto-mapped calendars licensing price meter. Opened licensing-options and release-notes-outlook-new; the general desktop-app licence requirement and absence of a feature price do not explicitly establish this feature's no-additional-cost inclusion. | Fix: Set cost to 'low'. Replace the cost rationale with 'Low. Reviewing Full Access grants and communicating the calendar-display change take admin time; Microsoft publishes no feature-specific price or meter.' Keep the documented product-level licensing requirement.
 -->

@@ -56,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap"
     kind: "learn"
 videos: []
-related: ["teams-intelligent-recap-without-saving-transcript","work-iq-real-time-transcripts","teams-ai-generated-meeting-memory"]
+related: ["meeting-policy","intelligent-recap","meeting-transcripts","work-iq"]
 controls:
   - governs: "Current Copilot meeting policy, which Microsoft says the new policies replace"
     scope: "user"
@@ -73,7 +73,7 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Meetings > Meeting policies > policy > Recording & transcription"
+      path: "Meetings > Meeting policies > policy > Recording & transcription > Transcription"
       docs: "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription"
     api:
       kind: "powershell"
@@ -104,7 +104,7 @@ controls:
     note: "Adjacent control. Learn says AI must be allowed in the meeting for an app to receive a transcript; Work IQ access is off by default. The PowerShell parameter requires the latest version of the Teams PowerShell module."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-03"
+updated: "2026-12-08"
 roadmapModified: "2026-11-19T00:53:06"
 changes:
   - date: "2026-11-16"
@@ -139,19 +139,23 @@ changes:
     note: "Corrected after verification: the intelligent recap row now gives the Teams admin center path and cites Manage intelligent recap for Teams meetings; turning recap off is now described as applying to newly created meetings, with existing recaps unaffected."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
-version: 8
+  - date: "2026-12-08"
+    note: "Corrected after verification: the transcription row's admin path now ends at the Transcription toggle (Recording & transcription > Transcription)."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 9
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 8
+  status: "held"
+  date: "2026-12-08"
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 76
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "667b0b2fb942e6dfd89d12fe5bd54075"
+  contradicted: 3
+  attempts: 1
+  hash: "dee9cb354342429f971211207ef0cc7c"
 ---
 
 ## What's changing
@@ -229,7 +233,7 @@ The settings sit in Teams meeting policies, which Learn says can be applied to g
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Current Copilot meeting policy, which Microsoft says the new policies replace</strong><br><small>User</small><br><small class="controls__note">Today's control. Per MC1532253 it can no longer be updated directly once the new controls are enabled. The cmdlet reference lists only Enabled and EnabledWithTranscript for -Copilot.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -Copilot &lt;Enabled|EnabledWithTranscript|EnabledWithTranscriptDefaultOn|Disabled&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether transcription is allowed (Transcription policy, which remains)</strong><br><small>User</small><br><small class="controls__note">MC1532253 says this policy remains and still controls whether transcription is allowed; TranscriptionWithMeetingAI only controls whether it starts with AI.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription &lt;$true|$false&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether transcription is allowed (Transcription policy, which remains)</strong><br><small>User</small><br><small class="controls__note">MC1532253 says this policy remains and still controls whether transcription is allowed; TranscriptionWithMeetingAI only controls whether it starts with AI.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Transcription <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription &lt;$true|$false&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether intelligent recap is allowed in meetings (AllowIntelligentRecap)</strong><br><small>User</small><br><small class="controls__note">UI options are rolling out and might not be in your tenant yet; they apply to newly created meetings when AllowIntelligentRecap is $true. $false turns recap off for newly created meetings; existing transcribed recaps are unaffected.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policyname&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether agents and apps receive real-time transcripts through Work IQ</strong><br><small>Tenant</small><br><small class="controls__note">Adjacent control. Learn says AI must be allowed in the meeting for an app to receive a transcript; Work IQ access is off by default. The PowerShell parameter requires the latest version of the Teams PowerShell module.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › WorkIQ access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -EnableWorkIQTranscriptAccess $true -Identity Global</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -256,8 +260,11 @@ cost: Low. The only cost the sources show is admin time to update scripts and ru
 impact: Medium. Teams administrators see two settings where there was one, and organisers get new AI options in their meeting options; Microsoft says the one-time mapping preserves each policy's current effective behaviour.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: rollout paragraph / record: MC1532253 gives Targeted Release starting early December 2026 and completing mid-December 2026. | Found: Public Preview (Worldwide): We will begin rolling out in early December 2026 (previously mid-November) and expect to complete by mid-December 2026 (previously early December). | Fix: Replace 'Targeted Release starting early December 2026 and completing mid-December 2026' with 'Public Preview (Worldwide) starting early December 2026 and expected to complete by mid-December 2026'. Keep the roadmap's separately attributed releasePhase values unchanged.
+- [contradicted, blocker] Governance controls: intelligent recap paragraph / behaviour: The Set-CsTeamsMeetingPolicy reference still says AllowIntelligentRecap has not been fully released and has no effect. | Found: For newly created meetings that save a transcript, Teams honors the configured value of this policy. This behavior doesn't apply retroactively to meetings created earlier. | Fix: Remove 'The Set-CsTeamsMeetingPolicy reference still says AllowIntelligentRecap is not fully released and has no effect, so check behaviour before relying on it.' The current AllowIntelligentRecap entry documents enforcement for newly created meetings with saved transcripts and no longer contains that warning. Leave the separate unreleased warnings for MeetingAI and TranscriptionWithMeetingAI unchanged. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: The transcription UI path reaches Teams admin center > Meetings > Meeting policies > policy > Recording & transcription. | Found: You can use the Recording & Transcription section in the Teams admin center or the -AllowTranscription parameter in the CsTeamsMeetingPolicy PowerShell cmdlet to manage your transcription policy. | Fix: Complete controls[1].ui.path and its rendered counterpart as 'Meetings > Meeting policies > policy > Recording & transcription > Transcription'. The already cited https://learn.microsoft.com/microsoftteams/meeting-transcription-captions names the Transcription toggle; the present path stops in the correct section. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [contradicted, minor] Governance guidance: Before rollout and After rollout / consistency: The checklist directs readers to review replacement-policy and organiser controls that have no corresponding controls-table rows. | Found: Checklist: 'plan changes to -MeetingAI and -TranscriptionWithMeetingAI' and 'review organiser guidance for Who can manage AI and Who can use AI'. Table: current Copilot, Transcription, AllowIntelligentRecap and Work IQ access only. | Fix: The Before rollout direction to plan changes to MeetingAI and TranscriptionWithMeetingAI, and the After rollout direction to review Who can manage AI and Who can use AI, have no table rows. Remove those clauses from the checklist, leaving the replacement settings and organiser options explained in Governance controls; do not add unverified rows.
 -->

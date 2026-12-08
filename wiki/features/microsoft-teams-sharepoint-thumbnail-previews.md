@@ -56,7 +56,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMessagingPolicy -Identity <policy name> -AllowUrlPreviews $false"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy"
-    note: "On in the default policy. Microsoft describes it as covering automatic URL previewing in messages and does not name SharePoint pages; test its effect on these cards. Teams Administrator."
+    note: "On in the default policy. Controls automatic URL previewing in messages. Teams Administrator."
   - governs: "Separate switch for SharePoint page preview cards in Teams"
     scope: "tenant"
     ui: null
@@ -71,19 +71,23 @@ changes:
     note: "New briefing: SharePoint page links in Teams expand into thumbnail preview cards; covers the URL previews messaging policy setting."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: URL previews is now described by its documented reach (automatic URL previewing in messages); the card's audience is stated as the roadmap describes it, without claiming every recipient sees it."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 40
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "32e1a69be3431c670ae939044195f868"
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "d264067afeaf2e42fb3954d09eeaba67"
 ---
 
 ## What's changing
@@ -96,14 +100,14 @@ The roadmap item is marked **Launched**, with a target of June CY2026, for Gener
 
 ## Why it matters
 
-The change puts a SharePoint page's thumbnail and description in front of everyone in a Teams conversation where the link is shared. For intranet, news and communication site owners this makes the page's thumbnail and description part of how the page is promoted in Teams, and authors will want to check what their pages show. Because the roadmap says links expand automatically, expect the cards to appear without any admin action.
+The roadmap describes a preview card containing the page thumbnail and description when a SharePoint page link is shared in Teams. For intranet, news and communication site owners this makes the page's thumbnail and description part of how the page is promoted in Teams, and authors will want to check what their pages show. Because the roadmap says links expand automatically, expect the cards to appear without any admin action.
 
-The nearest existing control is the **URL previews** setting in Teams messaging policies, which Microsoft describes as turning automatic URL previewing on or off in messages and which is **On** in the default policy. Microsoft has not documented whether that setting, or any other, governs these SharePoint cards, and has not described whether a card reveals the page's title, image or description to a chat member who has no access to the page. Tenants that share links to restricted pages in chats with broad membership should test this before relying on page permissions alone.
+The nearest existing control is the **URL previews** setting in Teams messaging policies, which Microsoft describes as turning automatic URL previewing on or off in messages and which is **On** in the default policy. Microsoft has not described whether a card reveals the page's title, image or description to a chat member who has no access to the page. Tenants that share links to restricted pages in chats with broad membership should test this before relying on page permissions alone.
 
 ## Risk assessment
 
 **Data exposure**
-- The card shows a page's thumbnail and description to the people in the conversation. Microsoft has not documented whether the card is rendered for people who cannot open the page; test with an account that has no access to a restricted page before relying on page permissions.
+- The roadmap describes a preview card containing the page thumbnail and description when a SharePoint page link is shared in Teams. Microsoft has not documented whether the card is rendered for people who cannot open the page; test with an account that has no access to a restricted page before relying on page permissions.
 
 **Security & identity**
 - No change documented: the roadmap describes no new sign-in, permission or identity behaviour.
@@ -113,7 +117,7 @@ The nearest existing control is the **URL previews** setting in Teams messaging 
 
 **Change & support**
 - Expect page authors to ask how to change what the card shows; Microsoft has not yet documented this.
-- If **URL previews** is turned off in a user's messaging policy, results may differ from users on the default policy; Microsoft has not documented how that setting interacts with these cards, so test before answering helpdesk questions.
+- Microsoft documents **URL previews** as turning automatic URL previewing on or off in messages; check which messaging policy a user has before answering helpdesk questions about missing cards.
 
 ## Cost and licensing
 
@@ -123,7 +127,7 @@ The nearest existing control is the **URL previews** setting in Teams messaging 
 
 ## Scope
 
-- **Who sees it:** people who share or receive SharePoint page links in Teams, per the roadmap. The description names Teams on desktop; the record lists Desktop, Mac and Web.
+- **Who sees it:** people sharing SharePoint page links in Teams; recipient visibility without page access is not documented. The description names Teams on desktop; the record lists Desktop, Mac and Web.
 - **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud the record lists.
 - **Rollout:** General Availability and Targeted Release, status Launched, target June CY2026.
 - **Configuring roles:** the Teams Administrator role's documented capabilities include managing messaging policies, where the **URL previews** setting lives.
@@ -149,12 +153,12 @@ The nearest existing control is the **URL previews** setting in Teams messaging 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether automatic URL previews appear in messages for users assigned a messaging policy</strong><br><small>User</small><br><small class="controls__note">On in the default policy. Microsoft describes it as covering automatic URL previewing in messages and does not name SharePoint pages; test its effect on these cards. Teams Administrator.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Edit › URL previews <a href="https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -AllowUrlPreviews $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether automatic URL previews appear in messages for users assigned a messaging policy</strong><br><small>User</small><br><small class="controls__note">On in the default policy. Controls automatic URL previewing in messages. Teams Administrator.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Edit › URL previews <a href="https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -AllowUrlPreviews $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for SharePoint page preview cards in Teams</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to SharePoint page previews is documented in the Teams messaging policy settings or the Set-CsTeamsMessagingPolicy reference at the time of writing.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-- **URL previews** is a per-policy setting: a user has one messaging policy at a time, and users get the Global (Org-wide default) policy unless a custom one is assigned. Microsoft describes it as turning automatic URL previewing on or off in messages; its pages do not name SharePoint pages, so whether it governs these cards is for each tenant to test.
+- **URL previews** is a per-policy setting: a user has one messaging policy at a time, and users get the Global (Org-wide default) policy unless a custom one is assigned. Microsoft describes it as turning automatic URL previewing on or off in messages.
 - The Set-CsTeamsMessagingPolicy reference notes that Optional Connected Experiences must also be enabled for URL previews to be allowed.
 - Microsoft notes that a reboot may be necessary in certain instances for a messaging policy change to sync.
 - Managing messaging policies is among the documented capabilities of the Teams Administrator role.
@@ -163,21 +167,11 @@ The nearest existing control is the **URL previews** setting in Teams messaging 
 ## Open questions
 
 - Does a SharePoint page card show its title, thumbnail or description to a chat member who has no access to the page? Watch the Teams and SharePoint documentation on Microsoft Learn.
-- Does turning off **URL previews** in a messaging policy stop SharePoint page cards, or are they handled separately? Watch the Manage messaging policies in Teams page.
 - Which page fields decide the thumbnail and description on the card, so authors know what to change? Watch the SharePoint pages documentation.
 - Does the card also appear for links to SharePoint files, or only pages, and when does it reach Teams mobile?
 
 <!-- rationale
 risk: Low. The roadmap describes a change to how a shared SharePoint page link is displayed; Microsoft has not documented whether the card shows anything to people who cannot open the page, which is worth confirming.
 cost: Low. Microsoft publishes no licence or meter specific to this feature; the cost is admin time to check the URL previews messaging policy setting and to brief SharePoint page authors.
-impact: Medium. Anyone who shares or receives SharePoint page links in Teams chats and channels sees the new card; intranet and news authors notice most, because their page thumbnail and description now appear in Teams.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Change & support; Governance controls; Open questions / absence: Microsoft has not documented whether URL previews or any other setting governs these automatically expanded SharePoint page links. | Found: URL previews - Use this setting to turn automatic URL previewing on or off in messages. | Fix: Replace the prose caveats about undocumented URL previews applicability with: 'Microsoft documents URL previews as turning automatic URL previewing on or off in messages.' Remove the second Open questions bullet about whether this general control applies. The roadmap describes automatically expanded page links, which are within that published scope; keep the narrower absence of a separate SharePoint-specific switch. | Source: https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; Scope: Who sees it; rationale: impact / behaviour: Everyone in the Teams conversation, including anyone who receives the shared link, sees the page thumbnail and description. | Found: Searched: '"SharePoint" "page" "Teams" "previews" "permissions"'; read the roadmap, messaging policy docs and SharePoint permissions results. No source establishes visibility to every recipient regardless of page access or messaging policy. | Fix: In Why it matters and Data exposure, replace the unconditional audience statement with: 'The roadmap describes a preview card containing the page thumbnail and description when a SharePoint page link is shared in Teams.' In Scope use 'People sharing SharePoint page links in Teams; recipient visibility without page access is not documented.' In the impact rationale replace 'Anyone who shares or receives SharePoint page links in Teams chats and channels sees the new card' with 'The roadmap describes new preview cards for SharePoint page links shared in Teams'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: The correctly documented general URL previews control is presented with a note saying its effect on these cards needs confirmation. | Found: URL previews - Use this setting to turn automatic URL previewing on or off in messages. | Fix: Replace the note in front matter and the rendered table with: 'On in the default policy. Controls automatic URL previewing in messages. Teams Administrator.' The cited control's published reach already covers automatic message URL previews; retain testing as the wiki's advice rather than as an undocumented applicability requirement. | Source: https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams
+impact: Medium. The roadmap describes new preview cards for SharePoint page links shared in Teams; intranet and news authors notice most, because their page thumbnail and description now appear in Teams.
 -->

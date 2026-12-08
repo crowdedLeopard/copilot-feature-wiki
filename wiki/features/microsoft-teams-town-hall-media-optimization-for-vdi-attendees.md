@@ -34,6 +34,9 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
+  - title: "Get-CsTeamsVdiPolicy"
+    url: "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy?view=teams-ps"
+    kind: "learn"
   - title: "Whether users can be optimised with the new SlimCore-based VDI optimisation, which town hall offloading depends on (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps"
     kind: "learn"
@@ -73,19 +76,23 @@ changes:
     note: "New briefing: town hall attendee media offloading for Teams in VDI, with the Teams VDI policy controls and the eCDN peering discrepancy."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the Get-CsTeamsVdiPolicy checklist step, which lists VDI policies rather than users, and removed two monitoring checks that had no control rows."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "d9a88de7f266a28a3f409e87534f4e17"
+  claims: 58
+  confirmed: 57
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "8326d2353c792cbea052d21f278b1b23"
 ---
 
 ## What's changing
@@ -142,17 +149,16 @@ If nobody acts, eligible Windows users already on the new optimisation get this 
 
 ### Before rollout
 - Inventory which town hall attendees use virtual desktops from Windows endpoints, and which Teams and VDI client versions they run against the town hall minimums.
-- Check with Get-CsTeamsVdiPolicy which users have VDI2Optimization set to Disabled, since they will not get town hall offloading.
+- Use Get-CsTeamsVdiPolicy to inspect which VDI policies have VDI2Optimization set to Disabled.
 - Ask the network team to plan for town hall media on endpoint networks, following the networking considerations on the New VDI solution for Teams page.
 - Confirm with Microsoft or your eCDN provider where peer-to-peer traffic flows for optimised VDI attendees before the next large town hall.
 
 ### At rollout
-- Pilot with a group whose Teams VDI policy has VDI2Optimization set to Enabled, and check the VDI Status Indicator shows SlimCore optimisation during a test town hall.
+- Pilot with a group whose Teams VDI policy has VDI2Optimization set to Enabled.
 - Assign a policy with VDI2Optimization set to Disabled, using Grant-CsTeamsVdiPolicy, to users who must stay on the current optimisation.
 
 ### After rollout
 - Compare virtual desktop CPU and RAM during town halls before and after the change.
-- Review eCDN analytics after large events to see whether VDI attendees still appear as unoptimised.
 
 ## Governance controls
 
@@ -182,10 +188,10 @@ cost: Low. Town halls and the Teams desktop clients come with all supported Team
 impact: Medium. Only people who attend town halls from Teams in a virtual desktop on a Windows endpoint notice it: playback moves to their device and the virtual desktop does less work.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, second bullet / command: Get-CsTeamsVdiPolicy can be used to check which users have VDI2Optimization set to Disabled. | Found: Unique identifier of the policy to be returned. To refer to the global policy, use this syntax: -Identity global. To refer to a per-user policy, use syntax similar to this: -Identity SalesDepartmentPolicy. | Fix: Replace the bullet with: 'Use Get-CsTeamsVdiPolicy to inspect which VDI policies have VDI2Optimization set to Disabled.' The cmdlet retrieves policy definitions, not users or their effective assignments; the existing vdi-2 source also documents this narrower operation. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy?view=teams-ps
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action of its own beyond playing the stream the user chose to join. | Found: Searched: Teams town hall VDI offloading autonomous actions stream user joins. Opened vdi-2 and eCDN VDI documentation. They describe media processing, automatic installation and networking, but do not state the absolute no-autonomous-action guarantee. | Fix: Replace 'No change: the feature plays a stream the user chose to join and takes no action of its own.' with 'The roadmap describes a change to audio and video offloading for town hall attendees.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist's VDI Status Indicator and eCDN analytics checks have matching controls-table rows. | Found: Checklist: 'check the VDI Status Indicator' and 'Review eCDN analytics'. Table: optimisation policy, policy assignment and separate town hall switch only. | Fix: The At rollout VDI Status Indicator check and After rollout eCDN analytics check have no controls-table rows. Remove those two monitoring clauses from the checklist to resolve the mismatch without adding control rows.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence; rationale: cost / licensing: The service description lists town halls across Business, Enterprise, GCC, GCC High, DoD and Education plan categories. | Found: | Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | | Town halls (Teams events) | Yes | Yes | Yes | Yes | Yes | Yes | | Fix: In rationale: cost, replace 'Town halls and the Teams desktop clients come with all supported Teams plans' with 'The Teams service description lists town halls across its plan categories and makes desktop clients available to all supported subscription plans'. The table describes plan categories, not an unrestricted entitlement for every individual SKU. | Source: https://learn.microsoft.com/office365/servicedescriptions/teams-service-description
 -->

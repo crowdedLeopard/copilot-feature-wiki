@@ -37,6 +37,15 @@ sources:
   - title: "Turn off Planner for your organization"
     url: "https://learn.microsoft.com/planner/disable-planner"
     kind: "learn"
+  - title: "Security, privacy, and compliance in Microsoft Planner"
+    url: "https://learn.microsoft.com/planner/planner-security-privacy-compliance"
+    kind: "learn"
+  - title: "Turn off Outlook calendar sync in Planner for your organization"
+    url: "https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync"
+    kind: "learn"
+  - title: "Turn off or restrict access to Planner Agent and Planner Agent chat in Planner"
+    url: "https://learn.microsoft.com/planner/turn-off-planner-agent"
+    kind: "learn"
   - title: "Whether the Planner app is available in Teams (coarse alternative; not specific to templates) (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
@@ -76,19 +85,23 @@ changes:
     note: "New briefing: Planner custom templates, stored as .plat files in the group's SharePoint site, with the coarse Planner controls."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: replaced unsupported statements on how templates are published and on attachment storage costs; narrowed the .plat search step to sites you can access; added sources for Planner sign-in, calendar sync and Planner Agent settings."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 47
-  unconfirmed: 3
-  contradicted: 2
-  attempts: 1
-  hash: "3dac6ae70d92fc8616e57999776a1d7b"
+  claims: 57
+  confirmed: 56
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "462ef88b36179ffa32c898593f18ddfe"
 ---
 
 ## What's changing
@@ -103,7 +116,7 @@ The roadmap item lists the feature as Launched, at General Availability, with a 
 
 Templates move plan content into SharePoint files. Task notes and attachments that were written for one project become part of a file that every member of the group can use to start new plans, and the file outlives the plan it came from. That is useful for standard project structures, and it is also a way for an old attachment or a note with names and figures to be copied into many new plans without anyone looking at it again.
 
-The feature is used one plan owner at a time: nothing is published until a user selects **Publish as template**. Microsoft documents no setting that turns templates off on their own, so governance rests on the SharePoint site's permissions and lifecycle and on what plan owners are told before they publish.
+Users can publish a template from an existing plan with **Publish as template**, or create a template by authoring a `.plat` file directly in SharePoint. Microsoft documents no setting that turns templates off on their own, so governance rests on the SharePoint site's permissions and lifecycle and on what plan owners are told before they publish.
 
 ## Risk assessment
 
@@ -117,7 +130,7 @@ The feature is used one plan owner at a time: nothing is published until a user 
 - Users can author `.plat` files directly in a document library, so a template's content may not have come from a Planner plan at all.
 
 **Autonomy & actions**
-- No change: templates are created and used by people; nothing runs on its own.
+- Users can publish templates from existing plans or author `.plat` files directly in SharePoint.
 
 **Change & support**
 - Copying or moving template files out of their original folder may affect whether the template still works, which is likely to reach the help desk as "my template disappeared".
@@ -127,7 +140,7 @@ The feature is used one plan owner at a time: nothing is published until a user 
 
 The [Microsoft Planner service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description) lists **Templates and duplicate plan** as available with Microsoft Planner included in Microsoft 365, with Planner Plan 1, with Planner and Project Plan 3 and with Microsoft 365 Copilot. Its footnote says the capability is currently available only in unified plans, and that all users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3 or Microsoft 365 Copilot can use unified plans.
 
-No meter is documented for this feature. Indirect costs are the SharePoint storage the `.plat` files and copied attachments take up in each group site, and the time to brief plan owners.
+No meter is documented for this feature. Indirect costs are the SharePoint storage the `.plat` files take up in each group site, and the time to brief plan owners.
 
 ## Scope
 
@@ -146,7 +159,7 @@ No meter is documented for this feature. Indirect costs are the SharePoint stora
 - Decide whether the only documented off-switches, blocking the Planner app in Teams or turning off Planner with `Set-PlannerConfiguration -IsPlannerAllowed $false`, are proportionate; neither targets templates alone.
 
 ### At rollout
-- Search SharePoint for `*.plat` to see which group sites already hold templates, remembering that OneDrive locations are not searched and new templates appear only after indexing.
+- Search the SharePoint sites you have access to for `*.plat` to locate existing templates, remembering that OneDrive locations are not searched and new templates appear only after indexing.
 - Ask site owners not to move or copy files out of the `Planner – Custom templates` folder, since that may break the template.
 
 ### After rollout
@@ -183,17 +196,8 @@ cost: Low. The Planner service description lists templates as included with Micr
 impact: Medium. Plan owners and project leads who reuse plan structures notice it; other users meet it only when someone shares a template with their group.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing involving templates runs on its own. | Found: Searched: '"Planner" "custom templates" "automatically"' and '"Planner" "custom templates" "PowerShell" "Graph"'; opened Export and manage Planner custom template data and the Planner Graph API overview. Neither states this blanket absence of automation. | Fix: Replace the Autonomy & actions bullet with: 'Users can publish templates from existing plans or author .plat files directly in SharePoint.'
-- [unsupported, major] Why it matters: second paragraph / behaviour: Nothing is published until a user selects Publish as template on a plan. | Found: Searched: '"Planner" "custom templates" "automatically"'. Read Export and manage Planner custom template data: it documents both Publish as template and direct .plat authoring, but does not state that selecting Publish as template is necessary for every publication. | Fix: Replace 'The feature is used one plan owner at a time: nothing is published until a user selects **Publish as template**.' with 'Users can publish a template from an existing plan with **Publish as template**, or create a template by authoring a .plat file directly in SharePoint.'
-- [unsupported, major] Cost and licensing: indirect costs / behaviour: Publishing creates additional copies of attachment files that consume SharePoint storage alongside the .plat files. | Found: Searched: '"Planner" ".plat" "attachment" storage copied' and '"Planner" "custom templates" "attachments" copy content'. Read the template data page and Planner API overview; they describe serialized content and SharePoint attachments, not whether attachment binaries are duplicated. | Fix: Replace the indirect-cost sentence with 'Indirect costs are the SharePoint storage the .plat files take up in each group site, and the time to brief plan owners.' The source does not establish additional attachment-file copies.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: The feature uses existing identity and access arrangements rather than introducing a new sign-in mechanism. | Found: Users authenticate via Microsoft Entra ID, and you can use many of the controls provided by Entra to manage things like token lifetime. | Fix: Add https://learn.microsoft.com/planner/planner-security-privacy-compliance to sources for Planner's sign-in mechanism; the already-cited custom-template page supports group membership and SharePoint permissions. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
-- [supported, minor] Governance controls: documented Set-PlannerConfiguration settings / behaviour: Documented Set-PlannerConfiguration settings include Outlook calendar sync. | Found: run the following command to turn off Outlook calendar sync for Planner: Set-PlannerConfiguration -AllowCalendarSharing $false | Fix: Add https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync to sources, or remove 'Outlook calendar sync' from the sentence listing documented settings. | Source: https://learn.microsoft.com/planner/turn-off-outlook-calendar-sync
-- [supported, minor] Governance controls: documented Set-PlannerConfiguration settings / behaviour: Documented Set-PlannerConfiguration settings include Planner Agent. | Found: To turn off Planner Agent and Planner Agent chat for all users: Set-PlannerConfiguration -AllowPlannerCopilot $false | Fix: Add https://learn.microsoft.com/planner/turn-off-planner-agent to sources, or remove 'and Planner Agent' from the sentence listing documented settings. | Source: https://learn.microsoft.com/planner/turn-off-planner-agent
-- [supported, minor] Governance guidance: At rollout / behaviour: A SharePoint *.plat search shows which group sites hold templates. | Found: Users can locate Planner custom templates by using SharePoint search to find .plat files in the sites they have access to. | Fix: Change 'Search SharePoint for `*.plat` to see which group sites already hold templates' to 'Search the SharePoint sites you have access to for `*.plat` to locate existing templates'. This preserves the source's search-permission qualification. | Source: https://learn.microsoft.com/planner/export-manage-custom-template
-- [contradicted, minor] Governance guidance: At rollout and After rollout; Governance controls / consistency: The checklist's template-discovery control is represented in the controls table. | Found: Checklist: 'Search SharePoint for `*.plat`' and 'Repeat the `*.plat` search periodically'. Controls table: template-specific switch, Teams app availability, organisation-wide Planner availability. | Fix: The template-discovery checklist steps have no corresponding controls row. No additional row is requested by this correction.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist's site-sharing review control is represented in the controls table. | Found: Checklist: 'Check group sites with widened sharing for `.plat` files'. Controls table: template-specific switch, Teams app availability, organisation-wide Planner availability. | Fix: The step to check group sites with widened sharing has no corresponding site-permissions control row. No additional row is requested by this correction.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every governance-checklist control has a corresponding controls-table row. | Found: Check group sites with widened sharing for .plat files, as templates take the site's permissions. The controls table lists only a template-switch gap, Teams app availability and organization-wide Planner availability. | Fix: The After rollout instruction 'Check group sites with widened sharing for .plat files, as templates take the site's permissions' has no corresponding SharePoint permissions control row.
 -->

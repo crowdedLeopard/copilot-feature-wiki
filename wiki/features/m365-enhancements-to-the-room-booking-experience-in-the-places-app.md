@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Booking rooms is a Places core feature for users on the listed Microsoft 365, Office 365 and Teams plans, with no additional licence. Autorelease and occupancy reports for rooms need an MTR, MTSS or MTSS-SS space licence."
+  notes: "Booking rooms is a Places core feature for users on the listed Microsoft 365, Office 365 and Teams plans, with no additional licence. Under the new licensing model, room autorelease and occupancy reports need an MTR, MTSS or MTSS-SS space licence; customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal."
 audiences: ["m365-admin","service-owner","change-adoption","end-user"]
 tags: ["microsoft-places","room-booking","exchange"]
 sources:
@@ -79,19 +79,23 @@ changes:
     note: "New briefing: Places app room booking redesign, with licensing, Places app access setting and per-room booking controls."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: space-licence requirements for room autorelease, occupancy reports and desk booking now carry the Teams Premium renewal exception; Quick book sentence and the hierarchy-check checklist step removed."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 57
+  claims: 67
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 5
-  attempts: 1
-  hash: "6832714d19aaeed5c77ea42f44022083"
+  contradicted: 1
+  attempts: 0
+  hash: "1af59ea97241c28c4affeb903b7c859a"
 ---
 
 ## What's changing
@@ -128,7 +132,7 @@ Microsoft has not stated what happens on arrival. The item is marked Launched, s
 
 **Licence.** Microsoft's Places licence page lists "Book room and workspaces" among the core features available to all users with Microsoft 365 Business Basic, Standard or Premium; Microsoft 365 or Office 365 E1, E3 or E5; A1, A3 or A5; F1 or F3; Microsoft Teams Enterprise; Microsoft Teams Essentials; or Microsoft Teams standalone. The Places FAQ says users can continue to book rooms and workspaces without any additional licence.
 
-**Related paid features.** Autorelease and occupancy reports for rooms need the room to have a space licence (Microsoft Teams Room, Microsoft Teams Shared Space, or Microsoft Teams Shared Space – Single Space). Individual desk booking needs a space licence too; that requirement is about desks, not about this room flow. Quick book needs a Microsoft Copilot licence.
+**Related paid features.** Under the new licensing model, autorelease and occupancy reports for rooms need the room to have a space licence (Microsoft Teams Room, Microsoft Teams Shared Space, or Microsoft Teams Shared Space – Single Space). Individual desk booking uses a space licence under the new model; that requirement is about desks, not about this room flow. The Places FAQ says customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal, after which Places premium features will no longer be included in Teams Premium and will transition to a per-space license.
 
 **Meter.** The Places licence page names no meter for room booking.
 
@@ -147,7 +151,6 @@ Microsoft has not stated what happens on arrival. The item is marked Launched, s
 
 ### Before rollout
 - Decide whether the Places app stays on for the tenant; access is set with Set-PlacesSettings -EnablePlacesWebApp and is on by default (row 1).
-- Check that every bookable room sits under a building and floor in the Places directory, using the Places management web app or Get-PlaceV3.
 - Review the reservation settings of restricted rooms (who can book, booking horizon, maximum duration, recurring reservations) in the Places management web app, or the room mailbox's BookInPolicy with Set-CalendarProcessing (row 2).
 
 ### At rollout
@@ -186,18 +189,13 @@ Learn documents no setting that turns the redesigned room flow on or off separat
 
 <!-- rationale
 risk: Low. The roadmap describes a redesign of an existing booking screen; rooms remain Exchange resource mailboxes whose booking policies decide what is accepted.
-cost: None. Microsoft's Places licensing FAQ says users can book rooms without any additional licence; a space licence is needed only for autorelease and occupancy reports.
+cost: None. Microsoft's Places licensing FAQ says users can book rooms without any additional licence. Under the new licensing model a space licence is needed for room autorelease and occupancy reports; customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal.
 impact: Medium. Staff who book meeting rooms through the Places app notice a different flow; booking from the Outlook or Teams calendar is not the subject of this item.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost / licensing: Room autorelease requires the room to have an MTR, MTSS or MTSS-SS space licence, without an existing-customer exception. | Found: Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal. | Fix: Qualify the room autorelease requirement in licensing.notes, Cost and licensing and the cost rationale: 'Under the new licensing model, room autorelease requires an MTR, MTSS or MTSS-SS space licence. Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal.' The transition is documented at https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions. | Source: https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Related paid features; rationale: cost / licensing: Room occupancy reports require the room to have an MTR, MTSS or MTSS-SS space licence, without an existing-customer exception. | Found: Customers who purchased Teams Premium before April 1, 2026 can continue using Places premium capabilities until renewal. | Fix: Qualify the occupancy-report requirement wherever it appears: 'Under the new licensing model, room occupancy reports require an MTR, MTSS or MTSS-SS space licence; customers who purchased Teams Premium before April 1, 2026 retain Places premium capabilities until renewal.' Cite https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions. One shared transition sentence can qualify both room paid-feature requirements. | Source: https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions
-- [contradicted, blocker] Cost and licensing: Related paid features / licensing: Individual desk booking requires a space licence, without an existing-customer exception. | Found: Individual desk booking shifts from a per-user to a per-space licensing model. To ensure a smooth transition, customers with active Teams Premium subscriptions continue to enjoy premium features until renewal. | Fix: Replace the individual-desk licensing sentence with 'Individual desk booking uses a space licence under the new model; customers who purchased Teams Premium before April 1, 2026 retain Places premium capabilities until renewal.' The cited licence page and https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions document the exception. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [contradicted, blocker] Cost and licensing: Related paid features / licensing: Quick book requires a Microsoft Copilot licence, without an existing-customer exception. | Found: Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access to all the previously included Teams Premium features and product experiences included with these licenses until they expire. | Fix: Remove 'Quick book needs a Microsoft Copilot licence.' Alternatively replace it with 'Quick book requires a Microsoft Copilot licence under the new model; customers who purchased Teams Premium before April 1, 2026 retain their previously included experiences until those licences expire.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams as well as the existing Places licence page, whose table lists Quick book as formerly Teams Premium. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: The cited reference limits OID-based scoping to PlacesFinderEnabled, leaving EnablePlacesWebApp tenant-wide. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: Keep the cited reference's scoping statement, but append: 'The turn-off guide also describes per-user EnablePlacesWebApp configuration, which conflicts with the cmdlet reference's OID-scoping restriction.' Cite https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places, whose 'Turn off core features for specific users' section names EnablePlacesWebApp and EnableBuildings. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks administrators to check room placement in the Places hierarchy, but no controls-table row covers that task. | Found: Check that every bookable room sits under a building and floor in the Places directory, using the Places management web app or Get-PlaceV3. The controls table instead covers app access, booking restrictions and the absent old-flow switch. | Fix: Remove the Before rollout bullet beginning 'Check that every bookable room sits under a building and floor' to resolve the checklist/table mismatch without adding a control row. The existing Scope prerequisites can remain.
+- [supported, minor] controls[0].scope; Governance controls: Row 1 / applicability: EnablePlacesWebApp is tenant-wide because the cmdlet reference supports OID-based scoping only for PlacesFinderEnabled. | Found: OID-based scoping is currently supported only for the -PlacesFinderEnabled setting. | Fix: Append to the Row 1 bullet: "The 'How to turn off Microsoft Places' guide also describes turning off EnablePlacesWebApp for specific users, which conflicts with the cmdlet reference's scoping restriction." Add https://learn.microsoft.com/microsoft-365/places/powershell/turn-off-places to sources; its specific-users section says to turn off EnablePlacesWebApp and EnableBuildings for specific users. | Source: https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs administrators to configure room hierarchy membership, but no controls-table row covers that operation. | Found: Track tickets about rooms missing from the Places app and add those rooms to the Places hierarchy. ... The controls available are access to the Places app as a whole and per-room booking rules. | Fix: Replace the After rollout bullet with: "Track tickets about rooms missing from the Places app." This removes the configuration instruction that has no corresponding controls-table row without adding a control.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 565215,
   "title": "Microsoft Teams: automatic recording and transcription for call queues",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-08",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,40 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 96,
-    "confirmed": 95,
+    "claims": 98,
+    "confirmed": 97,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 4
+    "minor": 7
   },
-  "summary": "The briefing passes: the recording controls, prerequisites, licensing and rollout facts are supported. Minor corrections should acknowledge conflicting command documentation, distinguish recording-specific pricing from general SharePoint capacity costs, and remove a checklist instruction without a corresponding control row.",
+  "summary": "The briefing passes: its licensing, default state and rollout claims are supported. Minor corrections concern control-path detail, inconsistent Microsoft references, SharePoint capacity costs and a checklist command without a corresponding control row.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "This feature introduces automatic recording and transcription for Microsoft Teams call queues.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Administrators can enable automatic recording and transcription for Teams call queues.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is August CY2026.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The record gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -69,175 +58,186 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists GCC.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\"\n  ]",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists General Availability.",
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Voice > Templates and resources > Templates > Automatic Recording > Add opens template creation.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "go to Voice > Templates and resources. 2. Select Templates. 3. Select Automatic Recording as the template type. 4. Select Add to create a new Automatic Recording template.",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Targeted Release.",
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed MicrosoftTeams New-CsAutoRecordingTemplate call creates a template with the specified location, owner, recording and transcription.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "-Name <String> -Description <String> -SharePointHostName <String> -SharePointSiteName <String> -RecordingDocumentOwner <String> [-TranscriptionEnabled <Boolean>] [-RecordingEnabled <Boolean>]",
+      "severity": "minor",
+      "fix": "Add to controls[0].note: 'The New-CsAutoRecordingTemplate syntax lists the announcement parameters as optional, but the parameter tables mark both as mandatory; the reference is inconsistent.' This also qualifies the template-creation calls in controls[2] and controls[3]."
     },
     {
       "n": 9,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Voice > Call queue > call queue > Templates > Automatic recording template reaches template assignment.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\"\n  ]",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "go to Voice > Call queue. 2. Select the call queue you want to have automatic recording for. 3. On the Templates tab, scroll to find the Automatic recording template section.",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Mac.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsCallQueue -Identity <queue GUID> -AutoRecordingTemplateId <template id> assigns the automatic recording template.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\n    \"Desktop\",\n    \"Mac\"\n  ]",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
+      "quote": "Set-CsCallQueue -Identity <Guid> ... [-AutoRecordingTemplateId <String>] ... The AutoRecordingTemplateId parameter indicates the Auto Recording template to apply to the call queue.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 2 September 2026 at 22:56:59.",
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed template-creation path reaches the page containing representative recording-access settings.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-09-02T22:56:59\"",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Select Add to create a new Automatic Recording template. ... Select which call recordings call queue representatives (agents) can access.",
+      "severity": "minor",
+      "fix": "Extend controls[2].ui.path to 'Voice > Templates and resources > Templates > Automatic Recording > Add > Select which call recordings call queue representatives (agents) can access', using the setup page's wording for the final selection. Make the same change in the rendered table."
     },
     {
       "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1401299 was last updated on 30 June 2026.",
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed New-CsAutoRecordingTemplate call sets representative access with -AgentViewPermission All.",
       "status": "supported",
-      "source": "Message Center post MC1401299",
-      "quote": "Updated June 30, 2026: We have updated the timeline.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "[-AgentViewPermission <Object>] ... Are agents allowed to access the recordings or transcriptions. Supported values: None | All",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1401299 gave a Targeted Release rollout window from early to mid-August 2026.",
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed template-creation path reaches the page containing the recording announcement choice.",
       "status": "supported",
-      "source": "Message Center post MC1401299",
-      "quote": "Targeted Release: We will begin rolling out in early August 2026 (previously mid-July) and expect to complete by mid-August 2026 (previously late July).",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Select Add to create a new Automatic Recording template. ... Use the Default announcement or configure a Custom announcement.",
+      "severity": "minor",
+      "fix": "Extend controls[3].ui.path to 'Voice > Templates and resources > Templates > Automatic Recording > Add > Custom announcement'. Make the same change in the rendered table."
     },
     {
       "n": 14,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1401299 gave a Worldwide and GCC General Availability rollout window from mid to late August 2026.",
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "The printed New-CsAutoRecordingTemplate call sets the caller announcement with -AutoRecordingAnnouncementTextToSpeechPrompt <t>.",
       "status": "supported",
-      "source": "Message Center post MC1401299",
-      "quote": "General Availability (Worldwide, GCC): We will begin rolling out in mid-August 2026 (previously early August) and expect to complete by late August 2026 (previously mid-August).",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "[-AutoRecordingAnnouncementTextToSpeechPrompt <String>] ... The text to speech prompt that will be played to callers telling them their call is being recorded.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1401299 sets no act-by date.",
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The cited Shared Call History setup page places assignment under Voice > Call queues > call queue > General info > Shared call history template.",
       "status": "supported",
-      "source": "Message Center post MC1401299",
-      "quote": "Act by: none",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
+      "quote": "go to Voice > Call queues. 2. Select the call queue you want to have shared call history for. 3. On the General info tab, scroll to find the Shared call history template section.",
+      "severity": "minor",
+      "fix": "Add to controls[4].note: 'The Shared Call History setup page places assignment under General info, while the main Call Queue setup page places Shared call history for call queue under Step 7: Templates; Microsoft documents both routes.' Add https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue to sources."
     },
     {
       "n": 16,
-      "where": "front matter: defaultState; summary; Why it matters; rationales",
-      "type": "default",
-      "claim": "Automatic call queue recording is admin-opt-in and requires an administrator to configure and assign a template.",
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsCallQueue -Identity <queue GUID> -SharedCallQueueHistoryTemplateId <template id> assigns Shared Call History.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Assign the template to the call queue\n1. In the Teams admin center, go to Voice > Call queue.\n2. Select the call queue you want to have automatic recording for.\n3. On the Templates tab, scroll to find the Automatic recording template section.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
+      "quote": "The SharedCallQueueHistoryTemplateId parameter indicates the Shared Call History template to apply to the call queue. ... Shared call history is not availble when using a Teams channel for queue membership",
+      "severity": "minor",
+      "fix": "Add to controls[4].note: 'The Set-CsCallQueue reference says Shared Call History is unavailable with Teams-channel queue membership, whereas the automatic-recording setup page permits group or channel membership and requires Shared Call History; these pages disagree.' Both pages are already cited."
     },
     {
       "n": 17,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is add-on because access through the required Queues app needs Teams Premium.",
+      "where": "front matter: defaultState; summary; Why it matters; rationales: risk and impact",
+      "type": "default",
+      "claim": "Automatic call-queue recording is administrator opt-in through template configuration and assignment.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Create the automatic recording template for Call Queue ... Assign the template to the call queue ... Select the automatic recoding template template from the dropdown.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "where": "front matter: licensing.model; rationale: cost",
       "type": "licensing",
-      "claim": "Automatic Recording for Call Queue requires no extra Teams Phone licensing.",
+      "claim": "The licensing model is add-on because the recording-access experience requires Teams Premium.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "Automatic Recording for Call Queue\n- No extra Teams Phone licensing is required.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Microsoft Teams Premium is a Teams add-on license ... Teams Premium continues to offer ... advanced communication (like the Queues app)",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The automatic recording licensing reference points to the SharePoint service description.",
+      "claim": "Automatic Recording for Call Queue needs no extra Teams Phone licensing, and the reference links to the SharePoint service description.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "Automatic Recording for Call Queue\n- No extra Teams Phone licensing is required.\n- See SharePoint service description.",
+      "quote": "Automatic Recording for Call Queue - No extra Teams Phone licensing is required. - See SharePoint service description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "summary; licensing.notes; controls[4].note; Cost and licensing; Governance guidance; rationale: cost",
+      "where": "summary; licensing.notes; Cost and licensing; controls[4].note; Governance guidance",
       "type": "licensing",
-      "claim": "Each Queues app user needs a Teams Phone licence.",
+      "claim": "Each Queues app user needs Teams Phone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "summary; licensing.notes; controls[4].note; Cost and licensing; Governance guidance; rationale: cost",
+      "where": "summary; licensing.notes; Cost and licensing; controls[4].note; rationale: cost",
       "type": "licensing",
-      "claim": "Each Queues app user needs a Teams Premium licence.",
+      "claim": "Each Queues app user needs Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
@@ -257,20 +257,9 @@
     },
     {
       "n": 22,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Teams Premium is a per-user add-on, so the licensing requirement follows the people using the Queues app to open recordings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-      "quote": "Teams Premium licenses are assigned to your organization's users",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Base call queue licensing requires at least one Teams Phone licence.",
+      "claim": "The base requirement to enable call queue services is at least one Teams Phone licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
       "quote": "At least one Teams Phone license to enable Teams Phone Agent, Auto Attendant, and Call Queue services.",
@@ -278,7 +267,7 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 23,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Each resource account requires a free Teams Phone Resource Account licence.",
@@ -289,117 +278,7 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "An Automatic Recording template is created in Teams admin center at Voice > Templates and resources > Templates > Automatic Recording > Add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "1. In the Teams admin center, go to Voice > Templates and resources.\n2. Select Templates.\n3. Select Automatic Recording as the template type.\n4. Select Add to create a new Automatic Recording template.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed New-CsAutoRecordingTemplate call creates a template with the specified name, description, SharePoint location, owner, recording and transcription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-Name <String>\n-Description <String>\n-SharePointHostName <String>\n-SharePointSiteName <String>\n-RecordingDocumentOwner <String>\n[-TranscriptionEnabled <Boolean>]\n[-RecordingEnabled <Boolean>]",
-      "severity": "minor",
-      "fix": "Add to controls[0].note: 'The New-CsAutoRecordingTemplate syntax lists the announcement parameters as optional, but the parameter tables mark both as mandatory; the reference is inconsistent.' This discrepancy remains on https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate."
-    },
-    {
-      "n": 27,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "A recording template is assigned in Teams admin center at Voice > Call queue > call queue > Templates > Automatic recording template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "1. In the Teams admin center, go to Voice > Call queue.\n2. Select the call queue you want to have automatic recording for.\n3. On the Templates tab, scroll to find the Automatic recording template section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].api; Governance controls table; Open questions",
-      "type": "command",
-      "claim": "Set-CsCallQueue -Identity <queue GUID> -AutoRecordingTemplateId <template id> assigns an automatic recording template, subject to the stated private-preview caveat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-      "quote": "Voice applications private preview customers only.\n\nSaving a call queue configuration through Teams admin center will remove this setting.\n\nThe AutoRecordingTemplateId parameter indicates the Auto Recording template to apply to the call queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Automatic Recording creation form reached through Voice > Templates and resources > Templates > Automatic Recording > Add configures representatives' recording access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Select Add to create a new Automatic Recording template.\n...\nSelect which call recordings call queue representatives (agents) can access. Authorized users have access by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed New-CsAutoRecordingTemplate call uses -AgentViewPermission All to grant representatives access to recordings and transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-AgentViewPermission\n\nAre agents allowed to access the recordings or transcriptions.\n\nSupported values: None | All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Automatic Recording creation form reached through Voice > Templates and resources > Templates > Automatic Recording > Add configures the caller announcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Select Add to create a new Automatic Recording template.\n...\nUse the Default announcement or configure a Custom announcement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "The printed New-CsAutoRecordingTemplate call uses -AutoRecordingAnnouncementTextToSpeechPrompt <t> to set the caller's recording announcement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-AutoRecordingAnnouncementTextToSpeechPrompt\n...\nThe text to speech prompt that will be played to callers telling them their call is being recorded.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The cited assignment instructions put Shared Call History in Teams admin center at Voice > Call queues > call queue > General info > Shared call history template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-      "quote": "1. In the Teams admin center, go to Voice > Call queues.\n2. Select the call queue you want to have shared call history for.\n3. On the General info tab, scroll to find the Shared call history template section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[4].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsCallQueue -Identity <queue GUID> -SharedCallQueueHistoryTemplateId <template id> applies the Shared Call History template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-      "quote": "The SharedCallQueueHistoryTemplateId parameter indicates the Shared Call History template to apply to the call queue.\n...\nShared call history is not availble when using a Teams channel for queue membership",
-      "severity": "minor",
-      "fix": "Add to controls[4].note: 'The Set-CsCallQueue reference says Shared Call History is unavailable with Teams-channel queue membership, whereas the automatic-recording setup page permits group or channel membership and requires Shared Call History; these pages disagree.' Both pages are already cited."
-    },
-    {
-      "n": 35,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Automatic Recording for Call Queue is a first-party Microsoft Teams solution.",
@@ -410,21 +289,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "n": 25,
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "When enabled, recording starts automatically when a representative answers an inbound call queue call.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
-      "quote": "When enabled, all inbound call queue calls are automatically recorded when a representative (agent) answers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "summary; What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Administrators can enable automatic transcription for call queue calls.",
+      "claim": "Administrators can enable automatic recording per call queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
       "quote": "Admins can enable/disable automatic recording and transcription per call queue.",
@@ -432,18 +300,29 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Recording enabled on a queue requires no manual recording action from representatives.",
+      "n": 26,
+      "where": "title; summary; What's changing",
+      "type": "behaviour",
+      "claim": "Administrators can enable automatic transcription per call queue.",
       "status": "supported",
-      "source": "Message Center post MC1401299",
-      "quote": "This feature enables administrators to automatically record and transcribe calls handled by call queue representatives without manual action",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
+      "quote": "Admins can enable/disable automatic recording and transcription per call queue.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 27,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "For an enabled queue, recording starts automatically when a representative answers an inbound queue call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
+      "quote": "When enabled, all inbound call queue calls are automatically recorded when a representative (agent) answers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Recording stops when the call ends.",
@@ -454,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 29,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Call queue recordings are stored in SharePoint.",
+      "claim": "Recordings are stored in SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
       "quote": "All recordings are stored in SharePoint.",
@@ -465,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Call queue transcripts are stored in SharePoint.",
+      "claim": "Transcripts are stored in SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "An automatic recording template for Call Queue defines where, in SharePoint, recordings and transcripts will be stored",
@@ -476,65 +355,76 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0]; What's changing; Risk assessment: Data exposure",
+      "n": 31,
+      "where": "What's changing; Cost and licensing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The template specifies the SharePoint host and site for recordings and transcripts.",
+      "claim": "Recordings are accessed by authorized users and representatives through Queues app call history.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "The SharePoint hostname where the recordings and transcripts are stored.\n...\nSpecifies the name of the SharePoint site used to store automatic recording and transcription.",
+      "source": "Message Center post MC1401299",
+      "quote": "Recordings are automatically stored in SharePoint and accessible through the Queues app call history.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing; controls[0]",
-      "type": "behaviour",
-      "claim": "The template controls whether recording is enabled.",
+      "n": 32,
+      "where": "What's changing; controls[2].note; controls[4].note; Scope",
+      "type": "applicability",
+      "claim": "Shared Call History must be enabled for authorized users and representatives to access queue recordings in Queues app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-RecordingEnabled\n\nIs recording enabled.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
+      "quote": "Shared Call History must also be enabled on the call queue so that authorized users and representatives can access the recordings in Queues App.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; controls[0]",
-      "type": "behaviour",
-      "claim": "The template controls whether transcription is enabled.",
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The recording template controls whether representatives can view recordings and transcripts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-TranscriptionEnabled\n\nIs transcription enabled.",
+      "quote": "-AgentViewPermission ... Are agents allowed to access the recordings or transcriptions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "What's changing; Risk assessment: Data exposure; controls[2]",
+      "n": 34,
+      "where": "What's changing; controls[3].governs",
       "type": "behaviour",
-      "claim": "The template controls representatives' access to recordings and transcripts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-AgentViewPermission\n\nAre agents allowed to access the recordings or transcriptions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing; controls[3]; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The template controls the announcement played to callers.",
+      "claim": "The template defines the prompt played to callers to announce recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "An automatic recording template for Call Queue defines ... the prompts played to callers to let them know that recording is enabled",
+      "quote": "the prompts played to callers to let them know that recording is enabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 35,
+      "where": "What's changing; Risk assessment: Data exposure; controls[0].governs",
+      "type": "behaviour",
+      "claim": "The template specifies the SharePoint host used to store recordings and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "The SharePoint hostname where the recordings and transcripts are stored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Risk assessment: Data exposure; controls[0].governs",
+      "type": "behaviour",
+      "claim": "The template specifies the SharePoint site used to store recordings and transcripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "Specifies the name of the SharePoint site used to store automatic recording and transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The template specifies a Recording Document Owner.",
+      "claim": "Template creation includes selecting a Recording Document Owner.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Select a user, preferably a Teams administrator, to be the Recording Document Owner.",
@@ -542,65 +432,98 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What's changing; Cost and licensing; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Authorized users and representatives access recordings through Queues app call history.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
-      "quote": "Queues App is required for authorized users and representatives.\n...\nShared Call History must also be enabled on the call queue so that authorized users and representatives can access the recordings in Queues App.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing; controls[2].note; controls[4].note; Risk assessment; Scope",
-      "type": "behaviour",
-      "claim": "Shared Call History must be enabled on the queue for the documented recording experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Shared Call History in enabled on the call queue.\n- With Shared Call History enabled, authorized users and representatives (agents) will be able to access the recordings and transcriptons through Queues App.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1401299 lists default, custom audio and text-to-speech recording-announcement options.",
-      "status": "supported",
-      "source": "Message Center post MC1401299",
-      "quote": "Options include the default system announcement, a custom audio file, or text-to-speech.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "What's changing; controls[0].note; Open questions",
+      "n": 38,
+      "where": "controls[0].note; What's changing; Open questions",
       "type": "date",
       "claim": "Learn dates availability of PowerShell configuration to 13 August 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "August 13, 2026\n- Automatic Recording for Call Queue can be configured via PowerShell.",
+      "quote": "August 13, 2026 - Automatic Recording for Call Queue can be configured via PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "What's changing; controls[0].note",
+      "n": 39,
+      "where": "controls[0].note; What's changing",
       "type": "date",
-      "claim": "Learn dates availability of Teams admin center configuration to 30 September 2026.",
+      "claim": "Learn dates Teams admin center configuration to 30 September 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "September 30, 2026\n- Automatic Recording for Call Queue can be configured in Teams admin center.",
+      "quote": "September 30, 2026 - Automatic Recording for Call Queue can be configured in Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 40,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1401299 was last updated on 30 June 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "Updated June 30, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1401299 gave early August 2026 as the Targeted Release rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "Targeted Release: We will begin rolling out in early August 2026 (previously mid-July)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1401299 expected Targeted Release completion by mid-August 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "expect to complete by mid-August 2026 (previously late July).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1401299 gave mid-August 2026 as the Worldwide and GCC General Availability rollout start.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "General Availability (Worldwide, GCC): We will begin rolling out in mid-August 2026 (previously early August)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1401299 expected Worldwide and GCC General Availability completion by late August 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "expect to complete by late August 2026 (previously mid-August).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1401299 sets no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Why it matters",
       "type": "record",
-      "claim": "MC1401299 describes previously ephemeral customer interactions becoming stored recordings and transcripts when the feature is enabled.",
+      "claim": "MC1401299 describes previously ephemeral customer call interactions becoming recordings and transcripts when enabled.",
       "status": "supported",
       "source": "Message Center post MC1401299",
       "quote": "Customer call interactions that were previously ephemeral are now captured as recordings and transcripts and stored for later access, if feature is enabled.",
@@ -608,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Why it matters; Governance guidance: After rollout; Open questions",
+      "n": 47,
+      "where": "Why it matters; Open questions",
       "type": "record",
-      "claim": "MC1401299 says recorded calls and transcripts may be subject to eDiscovery, retention and audit policies depending on configuration.",
+      "claim": "Microsoft says recorded calls and transcripts may become subject to retention policies depending on configuration.",
       "status": "supported",
       "source": "Message Center post MC1401299",
       "quote": "Recorded calls and transcripts may become subject to eDiscovery, retention, and audit policies depending on organization configuration.",
@@ -619,109 +542,76 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "n": 48,
+      "where": "Why it matters; Open questions",
       "type": "record",
-      "claim": "MC1401299 warns that recordings may contain personal data requiring export, deletion or access-request handling.",
+      "claim": "Microsoft says recorded calls and transcripts may become subject to eDiscovery depending on configuration.",
       "status": "supported",
       "source": "Message Center post MC1401299",
-      "quote": "Recorded calls may contain personal data, which could require handling for export, deletion, or access requests depending on organizational processes.",
+      "quote": "Recorded calls and transcripts may become subject to eDiscovery, retention, and audit policies depending on organization configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 49,
+      "where": "Why it matters; Open questions",
+      "type": "record",
+      "claim": "Microsoft says recorded calls and transcripts may become subject to audit policies depending on configuration.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "Recorded calls and transcripts may become subject to eDiscovery, retention, and audit policies depending on organization configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Recorded calls may contain personal data.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "Recorded calls may contain personal data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Changing the SharePoint site structure, file names or permissions can cause access issues, permission errors or recording failures.",
+      "type": "record",
+      "claim": "Personal data in recordings may require handling for export requests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Changes to the SharePoint site structure, file names, or permissions can cause access issues, permission errors, or automatic recording failures.",
+      "source": "Message Center post MC1401299",
+      "quote": "which could require handling for export, deletion, or access requests depending on organizational processes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[2].note; Risk assessment: Data exposure",
-      "type": "command",
-      "claim": "The supported -AgentViewPermission values are None and All.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "Supported values: None | All",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
+      "n": 52,
       "where": "Risk assessment: Data exposure",
-      "type": "default",
-      "claim": "Authorized users have access by default in the template creation experience.",
+      "type": "record",
+      "claim": "Personal data in recordings may require handling for deletion requests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Select which call recordings call queue representatives (agents) can access. Authorized users have access by default.",
+      "source": "Message Center post MC1401299",
+      "quote": "which could require handling for export, deletion, or access requests depending on organizational processes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 59,
-      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "The representatives' access setting in the admin center cannot be modified after the template is created.",
+      "n": 53,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Personal data in recordings may require handling for access requests.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Select which call recordings call queue representatives (agents) can access.\n...\nThis setting can't be modified once the template is created.",
+      "source": "Message Center post MC1401299",
+      "quote": "which could require handling for export, deletion, or access requests depending on organizational processes.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Risk assessment: Security & identity",
-      "type": "role",
-      "claim": "The Teams administrator creating the template becomes the SharePoint site admin of the associated site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "The Teams administrator creating the automatic recording template becomes the SharePoint site admin of the template's associated site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "The Teams administrator must also be the template site's SharePoint site administrator to assign the template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "role",
-      "claim": "The Teams administrator must also be the template site's SharePoint site administrator to manage the queue's authorized users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The Recording Document Owner's documented access is for upload-failure situations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "This user can access the recording if there's a problem uploading it to SharePoint.\n- This access is only for upload failure situations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
+      "n": 54,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Agents do not control recording; administrators control their access to recordings and transcripts.",
+      "claim": "Agents do not control recording.",
       "status": "supported",
       "source": "Message Center post MC1401299",
       "quote": "Agents do not control recording, but admins can control whether agents can access recordings and transcripts.",
@@ -729,10 +619,164 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risk assessment: Change & support; rationale: impact",
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The Teams administrator creating the template becomes its associated SharePoint site's administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "The Teams administrator creating the automatic recording template becomes the SharePoint site admin of the template's associated site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "A Teams administrator must also be administrator of the template's SharePoint site to assign the template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "A Teams administrator must also be administrator of the template's SharePoint site to manage the queue's authorized users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Changes to SharePoint site structure, file names or permissions can cause recording access issues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Changes to the SharePoint site structure, file names, or permissions can cause access issues, permission errors, or automatic recording failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Changes to SharePoint site structure, file names or permissions can cause permission errors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Changes to the SharePoint site structure, file names, or permissions can cause access issues, permission errors, or automatic recording failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Changes to SharePoint site structure, file names or permissions can cause automatic recording failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Changes to the SharePoint site structure, file names, or permissions can cause access issues, permission errors, or automatic recording failures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The Recording Document Owner can access a recording when uploading it to SharePoint fails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "This user can access the recording if there's a problem uploading it to SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The documented Recording Document Owner access is only for upload failure situations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "This access is only for upload failure situations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "command",
+      "claim": "AgentViewPermission supports None and All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "-AgentViewPermission ... Supported values: None | All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Data exposure",
       "type": "default",
-      "claim": "The admin center's default caller announcement is 'This call will be recorded.'.",
+      "claim": "Authorized users have recording access by default in the Teams admin center template configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Select which call recordings call queue representatives (agents) can access. Authorized users have access by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "The representative access setting in the admin center cannot be modified after template creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Select which call recordings call queue representatives (agents) can access. ... This setting can't be modified once the template is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The SharePoint host name cannot be modified after template creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Enter the SharePoint host name. ... This setting can't be modified once the template is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The SharePoint site name cannot be modified after template creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Enter the SharePoint site name. ... This setting can't be modified once the template is created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "The text-to-speech prompt must be entered in the language configured for the queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "This text needs to be entered in the same language that is set for the call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The default announcement is 'This call will be recorded.'.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "The default announcement is: This call will be recorded.",
@@ -740,10 +784,43 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risk assessment: Change & support; Scope",
+      "n": 70,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "record",
+      "claim": "MC1401299 documents default, custom audio file and text-to-speech announcement options.",
+      "status": "supported",
+      "source": "Message Center post MC1401299",
+      "quote": "Options include the default system announcement, a custom audio file, or text-to-speech.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "availability",
+      "claim": "The Set-CsCallQueue reference still restricts AutoRecordingTemplateId to Voice applications private preview customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
+      "quote": "### -AutoRecordingTemplateId\nVoice applications private preview customers only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Explicit recording consent must be Off.",
+      "claim": "The reference warns that saving a queue through Teams admin center removes its AutoRecordingTemplateId setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
+      "quote": "### -AutoRecordingTemplateId ... Saving a call queue configuration through Teams admin center will remove this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "applicability",
+      "claim": "Explicit recording consent must be Off for automatic queue recording.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Explicit recording consent must be Off.",
@@ -751,10 +828,10 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 74,
       "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "Conference mode must be enabled on the queue.",
+      "type": "applicability",
+      "claim": "Conference mode must be enabled on the call queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Conference mode is enabled on the call queue.",
@@ -762,10 +839,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 75,
       "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "The automatic-recording setup page permits group or channel call answering.",
+      "type": "applicability",
+      "claim": "The setup page requires call answering through a group or channel.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Call answering must use a group or channel.",
@@ -773,21 +850,10 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 76,
       "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The setup page says direct Users call answering is unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Call answering must use a group or channel.\n- Users and Shifts are not supported",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Shifts call answering is unsupported.",
+      "type": "applicability",
+      "claim": "The setup page says Users membership is unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Users and Shifts are not supported",
@@ -795,75 +861,31 @@
       "fix": null
     },
     {
-      "n": 71,
-      "where": "controls[0].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The template's SharePoint host name cannot be changed after creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Enter the SharePoint host name.\n...\nThis setting can't be modified once the template is created.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "controls[0].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The template's SharePoint site name cannot be changed after creation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-      "quote": "Enter the SharePoint site name.\n...\nThis setting can't be modified once the template is created.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "availability",
-      "claim": "The Set-CsCallQueue reference still restricts -AutoRecordingTemplateId to Voice applications private-preview customers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-      "quote": "-AutoRecordingTemplateId\n\nVoice applications private preview customers only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
-      "type": "behaviour",
-      "claim": "The Set-CsCallQueue reference warns that saving the queue through Teams admin center removes its AutoRecordingTemplateId setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-      "quote": "Saving a call queue configuration through Teams admin center will remove this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Call queue representatives must be Enterprise Voice enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "Representatives (agents) who receive calls from a call queue must be Enterprise Voice enabled online or on-premises users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Authorized users must be Enterprise Voice enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "All authorized users must be Enterprise Voice enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 77,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Shifts membership is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
+      "quote": "Users and Shifts are not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "applicability",
+      "claim": "The prerequisites reference instead requires Microsoft 365 security groups, a disagreement the briefing explicitly reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "Automatic Recording for Call Queue ... Use Microsoft 365 security groups to assign representatives to the queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
       "where": "Scope",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "SharePoint site creation must be enabled in the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
@@ -872,10 +894,10 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 80,
       "where": "Scope",
       "type": "default",
-      "claim": "The setup page states that SharePoint site creation is on by default.",
+      "claim": "SharePoint site creation is on by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Ensure SharePoint site creation is enabled in the tenant (default is on).",
@@ -883,9 +905,9 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 81,
       "where": "Scope",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "The SharePoint host must have been visited at least once before template creation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
@@ -894,18 +916,40 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 82,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Queue representatives must be Enterprise Voice enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "Representatives (agents) who receive calls from a call queue must be Enterprise Voice enabled online or on-premises users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Authorized users must be Enterprise Voice enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "All authorized users must be Enterprise Voice enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
       "where": "Scope",
       "type": "behaviour",
       "claim": "Compliance Recording for Call Queue is a separate third-party option.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "Compliance Recording for Call Queue\n- Third party licensing - For more information on compliance recording, see Introduction to Microsoft Teams third-party compliance recording",
+      "quote": "Compliance Recording for Call Queue - Third party licensing - For more information on compliance recording, see Introduction to Microsoft Teams third-party compliance recording",
       "severity": null,
       "fix": null
     },
     {
-      "n": 81,
+      "n": 85,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "An automatic recording template can be reused across multiple call queues.",
@@ -916,32 +960,10 @@
       "fix": null
     },
     {
-      "n": 82,
+      "n": 86,
       "where": "Governance controls",
       "type": "default",
-      "claim": "New-CsAutoRecordingTemplate documents False as the default for -RecordingEnabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-RecordingEnabled\n\nIs recording enabled.\n...\nDefault value: | False",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "New-CsAutoRecordingTemplate documents False as the default for -TranscriptionEnabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "-TranscriptionEnabled\n\nIs transcription enabled.\n...\nDefault value: | False",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Governance controls",
-      "type": "default",
-      "claim": "Recording is enabled by default in the admin center's template creation form.",
+      "claim": "Recording is enabled by default in the Teams admin center template form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Call recording is enabled by default. Disable call recording if required.",
@@ -949,10 +971,10 @@
       "fix": null
     },
     {
-      "n": 85,
+      "n": 87,
       "where": "Governance controls",
       "type": "default",
-      "claim": "Transcription is enabled by default in the admin center's template creation form.",
+      "claim": "Transcription is enabled by default in the Teams admin center template form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
       "quote": "Transcription is enabled by default. Disable transcription if required.",
@@ -960,76 +982,109 @@
       "fix": null
     },
     {
-      "n": 86,
-      "where": "Governance controls; Governance guidance: After rollout",
-      "type": "command",
-      "claim": "Get-CsAutoRecordingTemplate lists templates and optionally accepts -Id to retrieve a particular template.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csautorecordingtemplate",
-      "quote": "Use the Get-CsAutoRecordingTemplate cmdlet to list the Auto Recording templates.\n...\nGet-CsAutoRecordingTemplate\n    [-Id <string>]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no tenant-wide automatic call queue recording switch at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams call queue automatic recording tenant-wide switch enable disable default template; \"Automatic Recording for Call Queue\" \"tenant\" \"disable\". Read recording planning, automatic-template setup and Set-CsCallQueue; no tenant-wide feature switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 88,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited feature pages state no recording-specific consumption meter.",
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "New-CsAutoRecordingTemplate documents False as the default for RecordingEnabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams automatic recording call queue recording transcripts pricing meter SharePoint storage charge GCC. Read recording planning, automatic-template setup, voice licensing, Queues app and Teams Premium licensing; no recording-specific meter found.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "-RecordingEnabled ... Type: Boolean ... Default value: False",
       "severity": null,
       "fix": null
     },
     {
       "n": 89,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited feature pages state no recording-specific price.",
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "New-CsAutoRecordingTemplate documents False as the default for TranscriptionEnabled.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams automatic recording call queue recording transcripts pricing meter SharePoint storage charge GCC. Read recording planning, automatic-template setup, voice licensing, Queues app and Teams Premium licensing; no separate automatic-recording price found.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
+      "quote": "-TranscriptionEnabled ... Type: Boolean ... Default value: False",
       "severity": null,
       "fix": null
     },
     {
       "n": 90,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The cited feature pages state no SharePoint storage charge specifically for these recordings and transcripts.",
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "Get-CsAutoRecordingTemplate lists automatic recording templates.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams automatic recording call queue recording transcripts pricing meter SharePoint storage charge GCC; SharePoint storage planning additional charges apply capacity pay as you go GCC recording. Read feature/licensing pages, SharePoint service description and storage management.",
-      "severity": "minor",
-      "fix": "Replace the absence sentence with: 'No recording-specific meter or price is stated on the cited feature pages at the time of writing (November 2026). General SharePoint capacity costs still apply: additional capacity can incur charges.' Add https://learn.microsoft.com/sharepoint/sharepoint-storage-planning to sources; it states 'Necessary active content exceeds available capacity after optimization' and 'Additional charges apply.'"
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csautorecordingtemplate",
+      "quote": "Use the Get-CsAutoRecordingTemplate cmdlet to list the Auto Recording templates.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 91,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The cited recording pages do not give GCC-specific rollout or configuration differences.",
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Get-CsAutoRecordingTemplate can optionally select a template with -Id.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Automatic Recording for Call Queue\" \"GCC\". Read recording planning, automatic-template setup, voice prerequisites/licensing, shared-history setup and Manage Queues app; found app availability in GCC, not recording-specific GCC configuration differences.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csautorecordingtemplate",
+      "quote": "Get-CsAutoRecordingTemplate [-Id <string>] ... The Id of the auto recording template.",
       "severity": null,
       "fix": null
     },
     {
       "n": 92,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited feature pages state no recording-specific meter at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call queue automatic recording transcription SharePoint storage pricing meter charges. Opened automatic-recording setup, recording planning, voice licensing and Queues app pages; none specifies a recording-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited feature pages state no recording-specific price at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call queue automatic recording transcription SharePoint storage pricing meter charges. Read automatic-recording setup, recording planning, voice licensing and Queues app pages; no recording-specific price is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The cited feature pages state no SharePoint storage charge specifically for these recordings and transcripts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call queue automatic recording transcription SharePoint storage pricing meter charges; SharePoint storage planning additional charges apply capacity recording. Read feature/licensing pages, SharePoint service description and storage management.",
+      "severity": "minor",
+      "fix": "Replace the absence sentence with: 'No recording-specific meter or price is stated on the cited feature pages at the time of writing (November 2026). General SharePoint capacity costs still apply: additional capacity can incur charges.' Add https://learn.microsoft.com/sharepoint/sharepoint-storage-planning to sources; its capacity table says 'Additional charges apply.'"
+    },
+    {
+      "n": 95,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide switch specifically for automatic call-queue recording.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams call queue automatic recording tenant wide disable switch AutoRecordingTemplate recording policy GCC differences. Read setup, planning, New-CsAutoRecordingTemplate, Set-CsCallQueue and call-recording-transcription-captions; no feature-specific tenant switch is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "The cited Learn pages give no GCC-specific differences for the automatic call-queue recording experience.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Automatic Recording for Call Queue\" \"GCC\". Read setup, recording planning, licensing and Queues app pages. Queues app cloud availability is documented, but no GCC-specific automatic-recording rollout or admin-center differences are stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 97,
       "where": "Governance guidance: Before rollout",
       "type": "record",
-      "claim": "MC1401299 recommends reviewing call recording and transcription policies and deciding which queues should enable automatic recording.",
+      "claim": "MC1401299 recommends reviewing recording policy and deciding which queues should enable recording.",
       "status": "supported",
       "source": "Message Center post MC1401299",
       "quote": "Review your organization’s call recording and transcription policies.- Determine which Call Queues should enable automatic recording.",
@@ -1037,59 +1092,26 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 98,
       "where": "Governance guidance: After rollout",
       "type": "consistency",
-      "claim": "The checklist instruction to inspect the template with Get-CsAutoRecordingTemplate has a corresponding controls-table row.",
+      "claim": "The checklist instruction to inspect templates with Get-CsAutoRecordingTemplate is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: 'Re-check the template with Get-CsAutoRecordingTemplate'. The table covers template creation, queue assignment, representative access, announcements and Shared Call History; no row covers template inspection.",
+      "quote": "Checklist: 'Re-check the template with Get-CsAutoRecordingTemplate'. The table covers template creation, assignment, representative access, announcements and Shared Call History, not template inspection.",
       "severity": "minor",
       "fix": "Replace the final After rollout bullet with 'Re-check the queue assignment after any change made in the Teams admin center.' Keep the separate Get-CsAutoRecordingTemplate explanation in Governance controls."
-    },
-    {
-      "n": 94,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "A medium cost rating reflects add-on licensing for the subset of users accessing recordings through the Queues app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 95,
-      "where": "controls[3].note; Governance controls table",
-      "type": "command",
-      "claim": "The text-to-speech announcement must use the language set for the call queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-      "quote": "This text needs to be entered in the same language that is set for the call queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 96,
-      "where": "Risk assessment: Change & support; Scope",
-      "type": "behaviour",
-      "claim": "The prerequisites reference specifies Microsoft 365 security groups for representative assignment, a difference the briefing explicitly reports.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-      "quote": "Use Microsoft 365 security groups to assign representatives to the queue.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T07:21:15.731Z",
+    "at": "2026-12-08T20:05:24.936Z",
     "summary": {
       "links": 11,
-      "unreachable": 9,
+      "unreachable": 0,
       "uiPaths": 5,
-      "uiPathsWithMissingWords": 5,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 5,
-      "apiCallsNotOnPage": 5,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -1100,48 +1122,48 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-recording",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csautorecordingtemplate",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1401299",
@@ -1155,7 +1177,7 @@
         "side": "ui",
         "governs": "Which queues record and transcribe, and where files are stored (Automatic Recording template)",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Templates and resources",
@@ -1163,29 +1185,23 @@
           "Automatic Recording",
           "Add"
         ],
-        "missing": [
-          "Voice",
-          "Templates and resources",
-          "Templates",
-          "Automatic Recording",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Which queues record and transcribe, and where files are stored (Automatic Recording template)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-        "reachable": false,
+        "reachable": true,
         "token": "New-CsAutoRecordingTemplate",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Which call queue uses an automatic recording template",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Call queue",
@@ -1193,29 +1209,23 @@
           "Templates",
           "Automatic recording template"
         ],
-        "missing": [
-          "Voice",
-          "Call queue",
-          "call queue",
-          "Templates",
-          "Automatic recording template"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which call queue uses an automatic recording template",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsCallQueue",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether representatives can view recordings and transcripts",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Templates and resources",
@@ -1223,29 +1233,23 @@
           "Automatic Recording",
           "Add"
         ],
-        "missing": [
-          "Voice",
-          "Templates and resources",
-          "Templates",
-          "Automatic Recording",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether representatives can view recordings and transcripts",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-        "reachable": false,
+        "reachable": true,
         "token": "New-CsAutoRecordingTemplate",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "The recording announcement callers hear",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Templates and resources",
@@ -1253,29 +1257,23 @@
           "Automatic Recording",
           "Add"
         ],
-        "missing": [
-          "Voice",
-          "Templates and resources",
-          "Templates",
-          "Automatic Recording",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "The recording announcement callers hear",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautorecordingtemplate",
-        "reachable": false,
+        "reachable": true,
         "token": "New-CsAutoRecordingTemplate",
-        "found": false
+        "found": true
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Shared Call History, which lets users reach recordings in the Queues app",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Call queues",
@@ -1283,22 +1281,16 @@
           "General info",
           "Shared call history template"
         ],
-        "missing": [
-          "Voice",
-          "Call queues",
-          "call queue",
-          "General info",
-          "Shared call history template"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Shared Call History, which lets users reach recordings in the Queues app",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsCallQueue",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1318,6 +1310,12 @@
     },
     {
       "date": "2026-11-19",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

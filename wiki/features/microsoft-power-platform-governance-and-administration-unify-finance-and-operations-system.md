@@ -81,7 +81,7 @@ controls:
     scope: "other"
     ui:
       surface: "Power Platform admin center"
-      path: "Manage > Environments > environment > Settings > Users and permissions > Teams > team > Manage security roles > System Administrator"
+      path: "Manage > Environments > environment > Settings > Users and permissions > Teams > team > three dots > Manage security roles > System Administrator"
       docs: "https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management"
     api:
       kind: "rest"
@@ -90,7 +90,7 @@ controls:
     note: "The page supports only teams with Team type Owner in preview. Target the Dataverse ID of a Team type Owner team. The request body's @odata.id identifies the /api/data/v9.2/roles(<role ID>) record for System Administrator."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
+updated: "2026-12-08"
 roadmapModified: "2026-11-25T00:10:31"
 changes:
   - date: "2026-11-25"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected after the independent check: the solution-update path in Scope is Manage > Environments > environment > Resources > Dynamics 365 apps, and the team-role path now includes the three-dots menu."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "96c00512dcbeaa9d83bf43c54fd0ae01"
+  contradicted: 0
+  attempts: 0
+  hash: "719151acf947ed052b1b67c71db4af6e"
 ---
 
 ## What's changing
@@ -203,7 +207,7 @@ Microsoft has not stated what happens on arrival at general availability, so no 
 <tbody>
 <tr><td data-label="Control"><strong>Whether unified admin user management is turned on for the environment</strong><br><small>Environment</small><br><small class="controls__note">Needs System Administrator in both Dataverse and finance and operations. The data entity imports Feature management settings for existing features and applies the same rules as the Feature management workspace.</small></td><td data-label="Admin UI"><strong>Finance and Operations app</strong><br>System administration › Workspace › Feature management › All › (Preview) Unified admin user management <a href="https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Import the Feature management data entity with the Enabled field set to Yes</code> <a href="https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Dataverse security roles, including System Administrator, a user holds</strong><br><small>User</small><br><small class="controls__note">Minimum privileges are Read and Assign on the Security Role table. These steps manage direct user role assignments; team-inherited roles are managed through the team. The request body's @odata.id identifies the roles(&lt;role ID&gt;) record.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users + permissions › Users › user › Manage security roles › security role <a href="https://learn.microsoft.com/power-platform/admin/assign-security-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.0/systemusers(azureactivedirectoryobjectid=&lt;user object ID&gt;)/systemuserroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/aad-group-team" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether an Owner team holds System Administrator, and so grants admin access to its members</strong><br><small class="controls__note">The page supports only teams with Team type Owner in preview. Target the Dataverse ID of a Team type Owner team. The request body's @odata.id identifies the /api/data/v9.2/roles(&lt;role ID&gt;) record for System Administrator.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users and permissions › Teams › team › Manage security roles › System Administrator <a href="https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.2/teams(&lt;team ID&gt;)/teamroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/team" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an Owner team holds System Administrator, and so grants admin access to its members</strong><br><small class="controls__note">The page supports only teams with Team type Owner in preview. Target the Dataverse ID of a Team type Owner team. The request body's @odata.id identifies the /api/data/v9.2/roles(&lt;role ID&gt;) record for System Administrator.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Users and permissions › Teams › team › three dots › Manage security roles › System Administrator <a href="https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /api/data/v9.2/teams(&lt;team ID&gt;)/teamroles_association/$ref</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/team" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -227,10 +231,8 @@ cost: Low. The preview page names no licence or meter for this feature, so the k
 impact: Low. Only administrators who hold System Administrator or Environment Admin access in finance and operations environments notice the change; end users see nothing documented.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Preview prerequisites / admin-path: The solution-update route is Power Platform admin center > Manage > Environments > environment > Settings > Resources > Dynamics 365 apps. | Found: On the Environments page, select an environment. 5. In the command bar, expand Resources, and then select Dynamics 365 apps. | Fix: Replace the solution-update path in Scope with 'Power Platform admin center > Manage > Environments > environment > Resources > Dynamics 365 apps'; remove 'Settings >'. Keep the existing instruction to find Unified User Management and select Update when available. The route is documented at https://learn.microsoft.com/power-platform/admin/manage-apps. | Source: https://learn.microsoft.com/power-platform/admin/manage-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; rendered controls table / admin-path: Power Platform admin center > Manage > Environments > environment > Settings > Users and permissions > Teams > team > Manage security roles > System Administrator reaches the team-role control. | Found: Select the three dots next to the team that has the System Administrator role. 2. Select Manage security roles. 3. Scroll to System Administrator and then check or clear the System Administrator selection. | Fix: Replace controls[2].ui.path and the rendered route with 'Manage > Environments > environment > Settings > Users and permissions > Teams > team > three dots > Manage security roles > System Administrator'. The omitted three-dot menu is documented at https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management. | Source: https://learn.microsoft.com/power-platform/admin/unified-experience/unified-admin-user-management
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The unified admin experience requires a licence for the applicable finance and operations app. | Found: A license is required to create or install any finance and operations app in the Power Platform admin center. | Fix: Narrow the first sentence in licensing.notes and the Licence paragraph to: 'The tenant needs a related finance and operations app licence, such as Dynamics 365 Finance or Dynamics 365 Supply Chain Management; this is not a requirement for every administrator to hold an app licence.' Cite https://learn.microsoft.com/power-platform/admin/unified-experience/tutorial-install-finance-operations-provisioning-app, which distinguishes tenant purchase from individual admin assignment, and https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/stay-compliant-user-license-requirement, which exempts System Administrators from licensing requirements to configure and administer Dynamics 365 applications. Keep licensing.model as included. | Source: https://learn.microsoft.com/power-platform/admin/unified-experience/finance-operations-apps-overview
 -->

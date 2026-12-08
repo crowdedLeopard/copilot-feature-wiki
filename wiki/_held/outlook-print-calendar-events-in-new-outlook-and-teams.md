@@ -63,19 +63,23 @@ changes:
     note: "New briefing: print options for calendar events in new Outlook and Teams, with no admin control documented."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 35 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the autonomy bullet to the roadmap's wording and reworded the last open question: the record lists the platform as Web, not Outlook on the web."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 4 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 33
-  unconfirmed: 1
+  claims: 44
+  confirmed: 39
+  unconfirmed: 4
   contradicted: 1
-  attempts: 1
-  hash: "1c3aa40abe82d4f223d3d48cc6ef6842"
+  attempts: 2
+  hash: "fd01a30052ffc417ae7c6eee147f477b"
 ---
 
 ## What's changing
@@ -101,7 +105,7 @@ The one governance angle is the attendee list. A user printing a large meeting c
 - No change: the roadmap describes a print option, not a new sign-in, permission or connection.
 
 **Autonomy & actions**
-- No change: the user starts every print; nothing prints on its own.
+- The roadmap describes users choosing the attendee list through a checkbox.
 
 **Change & support**
 - Expect questions about why a printed attendee list stops at 10 names; the roadmap places that choice in a checkbox in the print options.
@@ -152,7 +156,7 @@ Microsoft Learn documents no admin control for calendar event printing at the ti
 - Which attendee option, all attendees or the shortened list of up to 10, is selected when a user opens the print options? Watch the Outlook support articles and Message center.
 - Does the printout show attendees' names only, or their email addresses as well? Check in your own tenant once the option reaches you.
 - Will Microsoft add an Outlook on the web mailbox policy setting or a Teams policy that limits calendar printing? Watch the Set-OwaMailboxPolicy reference.
-- Does the same print option reach Outlook on the web, which the record lists as the platform? Watch the roadmap item.
+- Does the same print option reach Outlook on the web? The record lists the platform as Web but names new Outlook for Windows and the Teams calendar in its description. Watch the roadmap item.
 
 <!-- rationale
 risk: Low. The roadmap describes a print option, not new access to calendar data; what changes is what a printout can contain, and Microsoft Learn documents no admin setting for it.
@@ -163,6 +167,9 @@ impact: Low. Only users who print calendar events notice the new options; nothin
 <!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The user starts every print and nothing prints on its own. | Found: Searched: new Outlook Teams print calendar events user select Print all attendees checkbox; Outlook calendar event printing admin enable disable switch default automatic. Read roadmap, new Outlook overview and release notes; none states this universal behaviour guarantee. | Fix: Replace the bullet with: 'The roadmap describes users choosing the attendee list through a checkbox.'
-- [contradicted, blocker] Open questions: final question / record: The roadmap record lists Outlook on the web as the platform. | Found: "platforms": ["Web"]; description: "printing calendar events in #newoutlookforwindows and Teams calendar" | Fix: Replace the final question with: 'Does the same print option reach Outlook on the web? The record lists the platform as Web but names new Outlook for Windows and the Teams calendar in its description. Watch the roadmap item.'
+- [contradicted, blocker] controls[0]; Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk / absence: Microsoft Learn documents no admin control restricting calendar-event printing or what a printed event may contain. | Found: Use the following options to control who can access email, meeting invites (if enabled), or documents to which this label is applied. ... You don't mind who views the content, but you want to restrict how it's used. For example, you don't want the content to be edited, copied, or printed. | Fix: Narrow controls[0].governs to 'Feature-specific switch for the new calendar-event print options and attendee-list checkbox'. Replace broad no-control statements in Why it matters, Risk assessment, Governance controls and the risk rationale with 'At the time of writing (December 2026), no feature-specific switch for these print options was found in the Exchange admin center mailbox-policy documentation, Set-OwaMailboxPolicy or the Teams settings and policies reference.' Remove 'that is a matter for user guidance rather than configuration'. Do not imply that this finding excludes existing content protection: Microsoft documents sensitivity-label encryption for meeting invites at https://learn.microsoft.com/purview/sensitivity-labels-meetings and the Print usage right at https://learn.microsoft.com/purview/rights-management-usage-rights. No new control row is required. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
+- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The feature does not give access to calendar data that the user cannot already see. | Found: Searched: new Outlook print permission calendar; print calendar events sign-in. Read roadmap, Outlook overview and policy management, and calendar-permission search excerpts; none states this feature's access boundary. | Fix: Replace 'The roadmap describes a print option, not access to calendar data the user does not already see' with 'The roadmap describes calendar-event print options but does not state their data-access boundaries'. Remove 'not new access to calendar data' from the risk rationale.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no change to sign-in for this feature. | Found: Searched: print calendar events sign-in; new Outlook print permission calendar. Read roadmap and Outlook overview; no passage establishes unchanged sign-in behaviour for this feature. | Fix: Replace the Security & identity bullet with 'The roadmap describes calendar-event print options and does not specify any sign-in, permission or connection changes.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no new permission associated with this feature. | Found: Searched: new Outlook print permission calendar; print calendar events sign-in. Read roadmap, Outlook policy management and calendar-permission search excerpts; none states this feature's permission requirements. | Fix: Replace the Security & identity bullet with 'The roadmap describes calendar-event print options and does not specify any sign-in, permission or connection changes.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no new connection associated with this feature. | Found: Searched: print calendar events sign-in; new Outlook print permission calendar. Read roadmap and Outlook architecture overview; neither describes connections used by these print options. | Fix: Replace the Security & identity bullet with 'The roadmap describes calendar-event print options and does not specify any sign-in, permission or connection changes.'
 -->

@@ -93,15 +93,17 @@ changes:
     note: "Corrected after verification: completed the Copilot policy portal path, noted the cmdlet reference's preview syntax, named the licences in the service description, set impact to low, reworded the billing checklist item and updated the MC1481313 date."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -201,8 +203,8 @@ cost: Low. The main cost is admin time to create a Copilot policy. Learn says th
 impact: Low. Compliance and records management administrators must maintain Copilot retention coverage; Teams retention behaviour remains unchanged.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed portal route opens a new static retention policy and selects Microsoft Copilot experiences. | Found: For the Assign admin units page, keep the default of Full directory. ... For the Choose the type of retention policy to create page, select Adaptive or Static ... On the Choose locations to apply the policy page ... Microsoft Copilot experiences | Fix: Set controls[1].ui.path and its rendered copy to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences'. The omitted wizard page keeps its default and does not invalidate the route. | Source: https://learn.microsoft.com/purview/create-retention-policies
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed new static retention policy route reaches the Microsoft Copilot experiences location. | Found: For the **Assign admin units** page, keep the default of **Full directory**. Currently, admin units aren't supported for this policy. | Fix: Set controls[1].ui.path and its rendered table copy to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Microsoft Copilot experiences'. The omitted administrative-unit page retains its documented default, so the existing route is usable. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

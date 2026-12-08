@@ -55,6 +55,9 @@ sources:
   - title: "Whether users can create private channels (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy"
     kind: "learn"
+  - title: "Prerequisites for making Planner changes in Windows PowerShell"
+    url: "https://learn.microsoft.com/planner/prerequisites-for-powershell"
+    kind: "learn"
 videos: []
 related: ["planner-tab-support-for-shared-and-private-channels-in-microsoft-teams-in-gcc-gcc-h-and-do","planner-custom-templates-in-shared-and-private-channels-in-microsoft-teams","microsoft-teams-apps-in-shared-channels-for-microsoft-teams","microsoft-teams-apps-in-private-channels-for-microsoft-teams","app-management"]
 controls:
@@ -65,7 +68,7 @@ controls:
       kind: "powershell"
       call: "Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false"
       docs: "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels"
-    note: "Enabled by default. Disabling blocks existing plans created from these channels and new ones. Needs Microsoft Entra admin credentials in a local PowerShell window, not Azure Cloud Shell."
+    note: "Enabled by default. Disabling blocks existing plans created from these channels and new ones. Needs Microsoft Entra credentials for a global admin in a local PowerShell window, not Azure Cloud Shell."
   - governs: "Whether the Planner app is available in Teams for the organisation"
     scope: "tenant"
     ui:
@@ -123,19 +126,23 @@ changes:
     note: "Corrected: removed the claim that channel plan tasks reach external participants (Microsoft Learn does not say whether they can open the tab) and reworded the premium licensing clause from the Planner service description."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected the role needed for the Planner tab disable command: it needs Microsoft Entra credentials for a global admin, per the Planner PowerShell prerequisites page."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 66
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "3c485f19fe39d5db24ae891b56db62ac"
+  contradicted: 0
+  attempts: 0
+  hash: "c6d2fe598d93bf3cbf5d40358008f7aa"
 ---
 
 ## What's changing
@@ -183,7 +190,7 @@ Because Microsoft Learn says the tab is enabled by default, users can create pla
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Platforms:** Desktop, Mac and Web, per the record.
 - **Prerequisites:** the Planner app must be allowed in Teams; the Planner admin page says Planner 'is enabled by default for all Teams users in your organization'.
-- **Admin requirements:** the disable command needs Microsoft Entra admin credentials and a local PowerShell window, not Azure Cloud Shell, after the steps in Prerequisites for making Planner changes in Windows PowerShell, which the disable page links to.
+- **Admin requirements:** the disable command needs Microsoft Entra credentials for a global admin and a local PowerShell window, not Azure Cloud Shell, after the steps in [Prerequisites for making Planner changes in Windows PowerShell](https://learn.microsoft.com/planner/prerequisites-for-powershell), which the disable page links to.
 
 ## Governance guidance
 
@@ -209,7 +216,7 @@ Because Microsoft Learn says the tab is enabled by default, users can create pla
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Planner tab can be used in shared and private channels across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Disabling blocks existing plans created from these channels and new ones. Needs Microsoft Entra admin credentials in a local PowerShell window, not Azure Cloud Shell.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false</code> <a href="https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Planner tab can be used in shared and private channels across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default. Disabling blocks existing plans created from these channels and new ones. Needs Microsoft Entra credentials for a global admin in a local PowerShell window, not Azure Cloud Shell.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false</code> <a href="https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Planner app is available in Teams for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Coarse: turns Planner off across Teams, not only in these channels. The PowerShell switch covers basic plans in Teams and Web and all plans in other Planner endpoints.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create private channels</strong><br><small>User</small><br><small class="controls__note">Governs the channel type, not the Planner tab.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Create private channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowPrivateChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether team owners can create shared channels</strong><br><small>User</small><br><small class="controls__note">Governs the channel type, not the Planner tab.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Create shared channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowSharedChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -235,10 +242,4 @@ Teams policy changes may take 24 hours to take effect. In the new admin experien
 risk: Medium. The tab is enabled by default and a plan in a channel uses that channel's membership, which in a shared channel can include people from other organisations; a tenant-wide PowerShell switch turns it off.
 cost: None. Microsoft's Planner admin page for Teams says users with a Microsoft 365 licence are entitled to the Planner app; Microsoft publishes no separate charge or meter for the channel tab.
 impact: Medium. Owners and members of shared and private channels notice the new tab option; it is not a change for every Teams user.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Admin requirements; controls[0].note / role: The channel-tab disable instructions identify the required credentials as Microsoft Entra admin credentials without specifying the prerequisite global admin role. | Found: You must be a global admin to run the Planner Tenant Admin Powershell Commands. | Fix: In Scope's Admin requirements and controls[0].note, replace 'Microsoft Entra admin credentials' with 'Microsoft Entra credentials for a global admin'. Cite https://learn.microsoft.com/planner/prerequisites-for-powershell for the role requirement; preserve the local PowerShell and prerequisite instructions. | Source: https://learn.microsoft.com/planner/prerequisites-for-powershell
 -->
