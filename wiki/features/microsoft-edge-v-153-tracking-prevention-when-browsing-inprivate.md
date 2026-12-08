@@ -59,7 +59,7 @@ controls:
     ui: null
     api: null
     note: "The user toggle for Strict in InPrivate was removed in Edge 153; Microsoft Learn documents no policy that replaces it."
-  - governs: "Whether users can open InPrivate windows"
+  - governs: "InPrivate availability, subject to InPrivateModeUrlAllowlist taking precedence"
     scope: "user"
     ui:
       surface: "Group Policy (Administrative Templates)"
@@ -69,7 +69,7 @@ controls:
       kind: "other"
       call: "Registry value InPrivateModeAvailability (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability"
-    note: "Existing control: 0 available, 1 disabled, 2 forced. Decides access to InPrivate, not its tracking prevention level."
+    note: "Existing control: 0 available, 1 disabled, 2 forced. InPrivateModeUrlAllowlist takes precedence and can permit matching URLs even when InPrivate is disabled. Does not set the tracking prevention level."
 confidence: "medium"
 created: "2026-12-08"
 updated: "2026-12-08"
@@ -79,19 +79,23 @@ changes:
     note: "New briefing: Edge 153 removed the Strict-for-InPrivate toggle; covers the TrackingPrevention and InPrivate availability policies."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: InPrivateModeUrlAllowlist takes precedence over InPrivate availability; risk now notes InPrivate can use Off; removed unsupported site-behaviour claims; narrowed the prerequisites statement."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 46
-  confirmed: 42
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "92d1248113f89923858792d95632e240"
+  confirmed: 45
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "7180930e00004c3e8aece6a447e64bc1"
 ---
 
 ## What's changing
@@ -108,7 +112,7 @@ The sources disagree on one point. At the time of writing (December 2026), Micro
 
 For most tenants this is a privacy-setting tidy-up, not a governance event. It matters where people, or your own guidance, relied on InPrivate as a stricter mode: anyone who had turned on Strict for InPrivate alone now gets their normal level there, which is Balanced unless they or a policy changed it. Balanced blocks fewer tracker resource loads than Strict, according to Microsoft's tracking prevention table, so those users see slightly more third-party tracking content in InPrivate than before.
 
-It also simplifies support. One setting now decides tracking prevention in every window, so a site that breaks under Strict breaks the same way in InPrivate and normal windows, and a site that works in one works in the other. If nobody acts, the change has already reached users on Edge 153 or later.
+If nobody acts, the change has already reached users on Edge 153 or later.
 
 ## Risk assessment
 
@@ -116,14 +120,13 @@ It also simplifies support. One setting now decides tracking prevention in every
 - Users who had forced Strict in InPrivate now get their normal level there. Under Balanced, Microsoft's table shows advertising and analytics trackers are no longer blocked from loading, as they are under Strict. Where that matters, the TrackingPrevention policy can enforce Strict for the whole profile (see the controls table).
 
 **Security & identity**
-- No change for the most harmful trackers: Microsoft's table blocks cryptomining and fingerprinting trackers at Basic, Balanced and Strict alike, so the loss of the InPrivate toggle does not remove that protection.
+- Microsoft’s table gives Basic, Balanced and Strict the same cryptomining and fingerprinting blocking entries; this does not cover tracking prevention being turned off.
 
 **Autonomy & actions**
 - No change: the feature takes no action on its own beyond applying the existing setting to InPrivate windows.
 
 **Change & support**
 - Internal guidance or training that tells users to switch on Strict for InPrivate is now out of date, as is Microsoft's own developer page describing that option. Expect a few help desk questions from users who look for the toggle.
-- Sites that misbehave under Strict tracking prevention will now behave the same way in InPrivate windows as in normal ones for users who run Strict everywhere.
 
 ## Cost and licensing
 
@@ -137,7 +140,7 @@ The indirect cost is small: updating any internal guidance that mentions the InP
 - **Clouds**: the roadmap item lists Worldwide (Standard Multi-Tenant).
 - **Platforms**: the roadmap item lists Web. The TrackingPrevention policy page lists Windows and macOS (version 78 or later) as supported and Android and iOS as not supported.
 - **Rollout**: shipped in Edge Stable 153.0.4234.32 on September 10, 2026; earlier Edge 146 notes described a controlled feature rollout.
-- **Prerequisites**: none beyond running Edge 153 or later, per the release notes.
+- **Prerequisites**: the Edge 153 release-note entry lists no additional prerequisites.
 
 ## Governance guidance
 
@@ -162,11 +165,11 @@ The indirect cost is small: updating any internal guidance that mentions the InP
 <tbody>
 <tr><td data-label="Control"><strong>Tracking prevention level users get, enforced for the profile</strong><br><small>User</small><br><small class="controls__note">0 Off, 1 Basic, 2 Balanced, 3 Strict. Windows and macOS 78 or later. Not applied to profiles signed in with a Microsoft account. The page does not mention InPrivate.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Block tracking of users' web-browsing activity <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value TrackingPrevention (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate tracking prevention level for InPrivate windows</strong><br><small>User</small><br><small class="controls__note">The user toggle for Strict in InPrivate was removed in Edge 153; Microsoft Learn documents no policy that replaces it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can open InPrivate windows</strong><br><small>User</small><br><small class="controls__note">Existing control: 0 available, 1 disabled, 2 forced. Decides access to InPrivate, not its tracking prevention level.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Configure InPrivate mode availability <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value InPrivateModeAvailability (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>InPrivate availability, subject to InPrivateModeUrlAllowlist taking precedence</strong><br><small>User</small><br><small class="controls__note">Existing control: 0 available, 1 disabled, 2 forced. InPrivateModeUrlAllowlist takes precedence and can permit matching URLs even when InPrivate is disabled. Does not set the tracking prevention level.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Configure InPrivate mode availability <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value InPrivateModeAvailability (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no policy that sets a separate tracking prevention level for InPrivate windows at the time of writing (December 2026); with the toggle removed, the TrackingPrevention policy is the documented way to enforce one level. Its page does not mention InPrivate, so confirm in a pilot that the enforced level applies in InPrivate windows. Its page also says it does not apply to a profile signed in with a Microsoft account. InPrivateModeAvailability decides whether users can open InPrivate windows at all; it does not set the tracking prevention level.
+Microsoft Learn documents no policy that sets a separate tracking prevention level for InPrivate windows at the time of writing (December 2026); with the toggle removed, the TrackingPrevention policy is the documented way to enforce one level. Its page does not mention InPrivate, so confirm in a pilot that the enforced level applies in InPrivate windows. Its page also says it does not apply to a profile signed in with a Microsoft account. InPrivateModeAvailability controls InPrivate availability, subject to InPrivateModeUrlAllowlist taking precedence; it does not set the tracking prevention level.
 
 ## Open questions
 
@@ -175,16 +178,13 @@ Microsoft Learn documents no policy that sets a separate tracking prevention lev
 - Does the removed toggle still apply on Edge for Android or iOS, which the TrackingPrevention policy does not support? Watch the Edge release notes.
 
 <!-- rationale
-risk: Low. Tracking prevention stays on in InPrivate at the user's normal level; only users who had chosen Strict for InPrivate alone get less blocking there, and the TrackingPrevention policy still sets the level centrally.
+risk: Low. InPrivate now uses the normal tracking prevention setting, including Off if tracking prevention is disabled. Only users who had chosen Strict for InPrivate alone get less blocking there, and the TrackingPrevention policy still sets the level centrally.
 cost: Low. The only cost the sources show is admin time to answer questions about the missing toggle; Microsoft publishes no licence specific to this change.
 impact: Low. The visible change is one removed toggle in Edge privacy settings and on the InPrivate new tab page; users who never turned it on see no difference.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Change & support / behaviour: Using the same tracking prevention level guarantees that sites work or break identically in normal and InPrivate windows. | Found: Searched: 'Microsoft Edge tracking prevention InPrivate same level site compatibility cookies site engagement differences'; opened tracking-prevention, Stable notes and legal/microsoft-edge/privacy. None guarantees identical site behavior. | Fix: Remove the sentence beginning 'One setting now decides' and the Risk assessment bullet beginning 'Sites that misbehave under Strict'. The verified statement that InPrivate now uses the normal tracking prevention setting already appears elsewhere.
-- [contradicted, blocker] controls[2].governs; controls[2].note; Governance controls / applicability: InPrivateModeAvailability decides whether users can open InPrivate windows at all, without a stated exception. | Found: The InPrivateModeUrlAllowlist policy takes precedence over this policy and can allow specific URLs to open in InPrivate mode. | Fix: Replace 'decides whether users can open InPrivate windows at all' with 'controls InPrivate availability, subject to InPrivateModeUrlAllowlist taking precedence'. Add to controls[2].note and its rendered counterpart: 'InPrivateModeUrlAllowlist takes precedence and can permit matching URLs even when InPrivate is disabled.' See https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability
-- [unsupported, blocker] Scope: Prerequisites / availability: There are no prerequisites beyond running Edge 153 or later, according to the release notes. | Found: Searched: 'Microsoft Edge 153 InPrivate tracking prevention prerequisites Android iOS'; read Stable 153 entry, Beta notes and tracking-prevention. They describe the change but do not state that Edge 153 is its only prerequisite. | Fix: Replace the Prerequisites bullet with: '**Prerequisites**: the Edge 153 release-note entry lists no additional prerequisites.' This states only the verified absence in https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel.
-- [contradicted, blocker] rationale: risk; Risk assessment: Security & identity / default: Tracking prevention stays on in InPrivate, so losing the separate Strict toggle does not remove harmful-tracker protection. | Found: TrackingPreventionOff (0) = Off (no tracking prevention) If you disable this policy or don't configure it, users set their own level of tracking prevention. | Fix: Replace the risk rationale's first sentence with: 'Low. InPrivate now uses the normal tracking prevention setting, including Off if tracking prevention is disabled.' Replace the Security & identity bullet with: 'Microsoft’s table gives Basic, Balanced and Strict the same cryptomining and fingerprinting blocking entries; this does not cover tracking prevention being turned off.' The Off value is documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: action; Governance guidance / consistency: The action rating is none, although the briefing identifies a policy decision and communication work for the automatic change. | Found: action: "none" Decide, with your privacy or security lead, whether users who relied on Strict in InPrivate should have Strict enforced for the whole profile through that policy. Remove references to the "Always use Strict tracking prevention when browsing InPrivate" option | Fix: Change action from "none" to "prepare": the standard assigns prepare to an automatic low-risk change requiring a decision or communication, while none means awareness only with nothing to configure or decide.
 -->

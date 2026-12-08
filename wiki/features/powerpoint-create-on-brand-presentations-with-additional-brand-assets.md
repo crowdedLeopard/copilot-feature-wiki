@@ -4,7 +4,7 @@ slug: "powerpoint-create-on-brand-presentations-with-additional-brand-assets"
 roadmapId: 566351
 topic: "modern-work"
 products: ["PowerPoint"]
-summary: "PowerPoint users get access to their organisation's brand colours, images, icons and logos while building slides. The item is launched; administrators should check which asset library and brand kits feed it."
+summary: "PowerPoint users get access to their organisation's brand colours, images, icons and logos while building slides. The item is launched; its asset sources and default are not yet documented."
 status: "launched"
 releasePhase: ["Current Channel","General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this item. Microsoft's Brand Images page says a user must have an Office 365 E3 or E5 licence to see the organisation's asset library in PowerPoint for the web."
+  model: "included"
+  notes: "PowerPoint desktop use requires an appropriate Microsoft 365 Apps licence. Requirements specific to this roadmap item are not yet published. Microsoft's Brand Images page says a user must have an Office 365 E3 or E5 licence to see the organisation's asset library in PowerPoint for the web."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["powerpoint","brand-kits","sharepoint","cloud-policy","microsoft-365-apps"]
 sources:
@@ -42,6 +42,9 @@ sources:
     kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+    kind: "learn"
+  - title: "Overview of licensing and activation in Microsoft 365 Apps"
+    url: "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps"
     kind: "learn"
 videos: []
 related: ["brand-kits","powerpoint-skills-in-brand-kit","m365-copilot-copilot-can-edit-your-document-in-powerpoint-557177","m365-copilot-copilot-uses-enterprise-assets-hosted-on-adobe-experience-manager-when-creati"]
@@ -92,19 +95,23 @@ changes:
     note: "New briefing: Brand Images and brand kit controls that feed brand assets into PowerPoint; licence and default for this item not yet published."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: the controls are now described as governing Brand Images and brand kits, not this item; licensing set to the Microsoft 365 Apps licence; noted the Private CDN deprecation; dropped the CDN origin removal step."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 60
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "7ff38a7a9305e0df2fe4db810e800484"
+  claims: 68
+  confirmed: 68
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "4d9d326ff5f927c87240fbf924ebb2a0"
 ---
 
 ## What's changing
@@ -127,7 +134,7 @@ Microsoft has not stated what happens on arrival. No source says existing PowerP
 
 **Data exposure**
 - Designating a library makes its contents available across the tenant: the Add-SPOOrgAssetsLibrary reference says assets stored in the library are available to sites across the tenant. Keep only approved, public-facing brand material there.
-- Adding a library enables a content delivery network (CDN) for it; the cmdlet enables a private CDN unless a public one is requested with -CdnType. Removing the library later leaves the CDN enabled for it until Remove-SPOTenantCdnOrigin is run.
+- Adding a library enables a content delivery network (CDN) for it; the cmdlet enables a private CDN unless a public one is requested with -CdnType. Removing the library later leaves the CDN enabled for it until Remove-SPOTenantCdnOrigin is run. The Add-SPOOrgAssetsLibrary reference warns that manually configured Private CDN is in the process of being deprecated.
 
 **Security & identity**
 - Users need at least read permission on the organisation's root site for the asset library to appear in the desktop apps, so root-site permissions decide who sees it there.
@@ -142,7 +149,7 @@ Microsoft has not stated what happens on arrival. No source says existing PowerP
 
 ## Cost and licensing
 
-**Licence.** A licence for this roadmap item is not yet published. For Brand Images, the asset library page states that a user must have an Office 365 E3 or E5 licence to see the organisation's asset library in PowerPoint for the web. The brand kit governance page names no licence for brand kits.
+**Licence.** PowerPoint desktop use requires an appropriate Microsoft 365 Apps licence ([Overview of licensing and activation in Microsoft 365 Apps](https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps)). Requirements specific to this roadmap item are not yet published. For Brand Images, the asset library page states that a user must have an Office 365 E3 or E5 licence to see the organisation's asset library in PowerPoint for the web. The brand kit governance page names no licence for brand kits.
 
 **Meter.** No meter is documented for this feature at the time of writing (December 2026).
 
@@ -169,7 +176,7 @@ Microsoft has not stated what happens on arrival. No source says existing PowerP
 - Tell presentation authors where Brand Images sits (Insert → Pictures → Brand Images) and that desktop apps can take up to 24 hours to show the library.
 
 ### After rollout
-- Withdraw a library that should no longer supply assets with Remove-SPOOrgAssetsLibrary, then remove its CDN origin with Remove-SPOTenantCdnOrigin.
+- Withdraw a library that should no longer supply assets with Remove-SPOOrgAssetsLibrary.
 - Watch Message center for a notice on this item that states its default and licence.
 
 ## Governance controls
@@ -190,7 +197,7 @@ Microsoft has not stated what happens on arrival. No source says existing PowerP
 - The two brand kit policies are independent: to publish a personal brand kit as an official one, a user must pass both. Microsoft's guidance is a tenant-scoped policy configuration at priority 0, and changes can take up to 24 hours.
 - Microsoft's Brand Images page says to connect as SharePoint Administrator or higher to designate the library. The Add-SPOOrgAssetsLibrary reference also offers -CopilotSearchable, which makes the library available to Microsoft 365 Copilot Search; that is a Copilot setting, not a PowerPoint one.
 - Cloud Policy service records creation and modification of policy configurations in Microsoft Purview auditing when auditing is enabled.
-- Microsoft Learn documents no tenant switch for this PowerPoint capability at the time of writing (December 2026); the controls above govern its sources.
+- Microsoft Learn documents no tenant switch for this PowerPoint capability at the time of writing (December 2026); the controls above govern Brand Images and brand kits, not a confirmed implementation of this roadmap item.
 
 ## Open questions
 
@@ -201,17 +208,12 @@ Microsoft has not stated what happens on arrival. No source says existing PowerP
 
 <!-- rationale
 risk: Low. The roadmap describes access to brand assets the organisation already curates; the documented image source is a SharePoint library an administrator designates, and no new data reach or automated action is described.
-cost: Low. The only costs the sources show are curation and admin time. A licence for this item is not yet published; Brand Images in PowerPoint for the web needs an Office 365 E3 or E5 licence.
+cost: Low. The only costs the sources show are curation and admin time. PowerPoint desktop use requires an appropriate Microsoft 365 Apps licence; requirements specific to this item are not yet published, and Brand Images in PowerPoint for the web needs an Office 365 E3 or E5 licence.
 impact: Medium. Presentation authors notice it, along with the brand and communications teams who must keep the asset library and brand kits current.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: final bullet; summary / applicability: The listed Brand Images and brand kit controls govern the sources of this roadmap item's PowerPoint capability. | Found: Searched: 'PowerPoint 566351 additional brand assets brand pane colors logos default license admin disable'; '"Access your brand assets in PowerPoint"'. Read Brand Images and brand kit governance plus Brand Kit support; none connects this roadmap item to those controls. | Fix: Replace 'the controls above govern its sources' with 'the controls above govern Brand Images and brand kits, not a confirmed implementation of this roadmap item'. In the summary replace 'administrators should check which asset library and brand kits feed it' with 'its asset sources and default are not yet documented'. Retain the existing distinction between this item and the documented background experiences.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no requirement specific to this roadmap item is published. | Found: To use Microsoft 365 Apps, your users need the appropriate license. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Begin the notes and licence paragraph: 'PowerPoint desktop use requires an appropriate Microsoft 365 Apps licence. Requirements specific to this roadmap item are not yet published.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps and retain the separate Brand Images web requirement. | Source: https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps
-- [supported, minor] controls[0].note; Risk assessment: Data exposure; Governance guidance: Before rollout / default: Add-SPOOrgAssetsLibrary defaults to a private CDN unless -CdnType Public is specified. | Found: Default value: | Private Note: The manually configured Private CDN is in the process of being deprecated. | Fix: Retain the documented default, but add to the CDN guidance: 'The Add-SPOOrgAssetsLibrary reference warns that manually configured Private CDN is in the process of being deprecated.' The reference is already cited. | Source: https://learn.microsoft.com/powershell/module/sharepoint-online/add-spoorgassetslibrary
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: The checklist instructs readers to remove the CDN origin, but no controls row represents that separate operation. | Found: After rollout: 'then remove its CDN origin with Remove-SPOTenantCdnOrigin'. The withdrawing-library row only supplies Remove-SPOOrgAssetsLibrary and explicitly notes that the CDN stays enabled. | Fix: Remove ', then remove its CDN origin with Remove-SPOTenantCdnOrigin' from the After rollout checklist bullet. Keep the existing CDN persistence warning in the removal row's note; do not add a control row as part of this correction.
-- [supported, minor] What's changing: opening paragraph / behaviour: Brand kits are an existing brand-asset mechanism used in PowerPoint. | Found: After a Brand Kit is configured and published, you can select it in PowerPoint and use Copilot to generate on-brand content. | Fix: Cite https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc for the statement that PowerPoint already uses brand kits. Do not equate that Copilot integration with this roadmap item. | Source: https://support.microsoft.com/topic/create-and-manage-official-brand-kits-in-microsoft-365-copilot-app-6bc8a5a7-5697-466b-9e1f-302a38d44afc
+- [supported, minor] What's changing: opening paragraph / behaviour: Brand kits are an existing brand-asset mechanism used in PowerPoint, alongside Brand Images. | Found: Copilot in PowerPoint can create on-brand presentations using images from your organization's Brand Kits. | Fix: Add https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot to sources to support the statement that PowerPoint already uses brand kits. Retain the distinction from this particular roadmap item's unconfirmed implementation. | Source: https://learn.microsoft.com/sharepoint/enable-enterprise-brand-images-powerpoint-copilot
 -->

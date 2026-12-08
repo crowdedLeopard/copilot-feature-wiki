@@ -129,15 +129,17 @@ changes:
     note: "Corrected after verification: Learn documents require_justification_tags and custom_messages in the paste, upload and print connector policies, so the justification and guidance rows now show their fields and Group Policy paths."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,8 +249,8 @@ cost: Low. Learn says Edge for Business connectors extend security investments a
 impact: Low. Admins who run a Symantec, Trellix or Cisco Secure Access connector configure it. Learn documents user-entered bypass justification and custom_messages guidance for non-clean results; the roadmap does not explain how its planned change relates to those fields.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Settings > Microsoft Edge > Connectors reaches the page listing connector configurations. | Found: In the main left navigation bar, go to Settings > Microsoft Edge. Navigate to the Connectors tab. | Fix: For the Symantec example, give the remaining route in controls[0].note: 'Settings > Microsoft Edge > Connectors > Discover Connectors > Symantec DLP Connector > Set up > Chosen policy > Enable data loss prevention for browser actions'. The setup and action-selection steps are documented at https://learn.microsoft.com/deployedge/microsoft-edge-connectors-symantec. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-connectors-overview
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Microsoft 365 admin center > Settings > Microsoft Edge > Connectors reaches the connector configuration page. | Found: In the main left navigation bar, go to Settings > Microsoft Edge. Navigate to the Connectors tab. | Fix: Extend controls[0].note's Symantec example to: 'For Symantec: Settings > Microsoft Edge > Connectors > Discover Connectors > Symantec DLP Connector > Set up > Chosen policy > Enable data loss prevention for browser actions'. This completes the route documented at https://learn.microsoft.com/deployedge/microsoft-edge-connectors-symantec without changing the general connector-list path. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-connectors-overview
 -->

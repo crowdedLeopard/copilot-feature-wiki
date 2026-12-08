@@ -43,7 +43,7 @@ sources:
   - title: "Set up Viva Glint User Roles"
     url: "https://learn.microsoft.com/viva/glint/setup/set-up-user-roles"
     kind: "learn"
-  - title: "Whether Copilot in Viva Glint, and with it Copilot-enhanced topic assignment, is on for the organisation (PowerShell)"
+  - title: "Add-VivaModuleFeaturePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
     kind: "learn"
 videos: []
@@ -59,7 +59,7 @@ controls:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId <ModuleId for Viva Glint> -FeatureId <FeatureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -Everyone"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
-    note: "Also turns off comment summarisation and Copilot Highlights. On by default. Changes can take up to 24 hours. The VFAM table lists Copilot in Viva Glint under module Viva Glint."
+    note: "Turning off the org-wide setting disables topic assignment. For comment summarisation and Copilot Highlights, custom On policies can retain access for eligible users even when the org-wide setting is Off. On by default."
   - governs: "Which people or groups can use Copilot in Viva Glint features (not topic assignment)"
     scope: "group"
     ui:
@@ -70,7 +70,7 @@ controls:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId <ModuleId for Viva Glint> -FeatureId <FeatureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -GroupIds <group email addresses or object IDs>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
-    note: "The Comments report page says topic assignment does not apply to custom Glint policies. Up to 10 policies per feature; up to 20 users or groups per policy."
+    note: "The Comments report page says topic assignment does not apply to custom Glint policies. Up to 10 user/group policies per feature, plus one additional tenant-wide policy; up to 20 users or groups per policy."
   - governs: "Separate switch for Copilot-enhanced topic assignment"
     scope: "tenant"
     ui: null
@@ -93,19 +93,23 @@ changes:
     note: "New briefing: Copilot-enhanced topic assignment in the Viva Glint Comments report, governed by the org-wide Copilot in Viva Glint setting."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: the org-wide switch is no longer said to remove comment summarisation and Copilot Highlights (custom On policies can keep them); policy limit now includes the extra tenant-wide policy; dropped the VFAM change-log checklist step."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 58
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "b724d803bf65c44f776ff5136beedbf0"
+  contradicted: 0
+  attempts: 0
+  hash: "8079fad1b4e244b79dd0b8514c30ddbb"
 ---
 
 ## What's changing
@@ -122,7 +126,7 @@ The roadmap item is **Launched** for General Availability on the web in the worl
 
 The visible risk is a break in topic trends. Microsoft warns that the same comments may be mapped differently under the new approach, so a rise or fall in a topic between the last cycle and the next may reflect the change in mapping rather than a change in what employees said. Leaders who compare topic shares across cycles, or who set focus areas from them, need to hear that before the next results land.
 
-The governance point is that employee feedback is now classified by a large language model unless the organisation has turned Copilot in Viva Glint off, and the documented switch is all or nothing: the org-wide setting decides it, custom policies for groups do not, and turning the setting off also removes Copilot comment summarisation and Copilot Highlights. If nobody acts and the org-wide setting is at its default of on, comment reports for supported surveys use Copilot-enhanced topic assignment.
+The governance point is that employee feedback is now classified by a large language model unless the organisation has turned Copilot in Viva Glint off, and the documented switch is all or nothing: the org-wide setting decides it and custom policies for groups do not. Turning off the org-wide setting disables topic assignment. For comment summarisation and Copilot Highlights, custom On policies can retain access for eligible users even when the org-wide setting is Off. If nobody acts and the org-wide setting is at its default of on, comment reports for supported surveys use Copilot-enhanced topic assignment.
 
 ## Risk assessment
 
@@ -161,7 +165,7 @@ The governance point is that employee feedback is now classified by a large lang
 
 ### Before rollout
 - Check the org-wide setting for Copilot in Viva Glint in the Microsoft 365 admin center, so the tenant knows whether comment reports use Copilot-enhanced topic assignment.
-- Decide with HR, legal and, where required, employee representatives whether model-based classification of employee comments is acceptable, bearing in mind that the switch is tenant-wide and also controls comment summarisation and Copilot Highlights.
+- Decide with HR, legal and, where required, employee representatives whether model-based classification of employee comments is acceptable, bearing in mind that the switch is tenant-wide; for comment summarisation and Copilot Highlights, custom On policies can retain access for eligible users even when the org-wide setting is Off.
 - Review any custom VFAM policies that turn Copilot off for groups, and record that the Comments report page says they do not govern topic assignment.
 
 ### At rollout
@@ -172,7 +176,6 @@ The governance point is that employee feedback is now classified by a large lang
 ### After rollout
 - Spot-check topic results against the underlying comments in the first recurring survey cycle after the change.
 - Review Viva Glint user roles for users with more than one role, since comment access is cumulative across roles.
-- Review the VFAM change logs in Microsoft Purview for changes to the Copilot in Viva Glint policies.
 
 ## Governance controls
 
@@ -181,8 +184,8 @@ The governance point is that employee feedback is now classified by a large lang
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot in Viva Glint, and with it Copilot-enhanced topic assignment, is on for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Also turns off comment summarisation and Copilot Highlights. On by default. Changes can take up to 24 hours. The VFAM table lists Copilot in Viva Glint under module Viva Glint.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Org-wide setting › Manage › Off <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId &lt;ModuleId for Viva Glint&gt; -FeatureId &lt;FeatureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which people or groups can use Copilot in Viva Glint features (not topic assignment)</strong><br><small>Group</small><br><small class="controls__note">The Comments report page says topic assignment does not apply to custom Glint policies. Up to 10 policies per feature; up to 20 users or groups per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Custom policies for people or groups › Create policy › Off for specific people <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId &lt;ModuleId for Viva Glint&gt; -FeatureId &lt;FeatureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;group email addresses or object IDs&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot in Viva Glint, and with it Copilot-enhanced topic assignment, is on for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Turning off the org-wide setting disables topic assignment. For comment summarisation and Copilot Highlights, custom On policies can retain access for eligible users even when the org-wide setting is Off. On by default.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Org-wide setting › Manage › Off <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId &lt;ModuleId for Viva Glint&gt; -FeatureId &lt;FeatureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which people or groups can use Copilot in Viva Glint features (not topic assignment)</strong><br><small>Group</small><br><small class="controls__note">The Comments report page says topic assignment does not apply to custom Glint policies. Up to 10 user/group policies per feature, plus one additional tenant-wide policy; up to 20 users or groups per policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Viva Glint › Manage settings for Microsoft Copilot in Viva Glint › Custom policies for people or groups › Create policy › Off for specific people <a href="https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId &lt;ModuleId for Viva Glint&gt; -FeatureId &lt;FeatureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -GroupIds &lt;group email addresses or object IDs&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for Copilot-enhanced topic assignment</strong><br><small>Tenant</small><br><small class="controls__note">The Comments report page says there is no separate toggle; the org-wide Copilot in Viva Glint setting decides it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which survey comments, and so which topic results, each Viva Glint user role can view</strong><br><small>Group</small><br><small class="controls__note">Set by a Viva Glint Service Admin. Access is cumulative across a user's roles. Data access and comment filters are set on the same role.</small></td><td data-label="Admin UI"><strong>Viva Glint admin dashboard</strong><br>Configuration › Employees › User Roles › role › Permissions › Reporting <a href="https://learn.microsoft.com/viva/glint/setup/set-up-user-roles" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -205,13 +208,4 @@ The governance point is that employee feedback is now classified by a large lang
 risk: Medium. Employee comments are classified by a large language model by default, and the only documented switch is the tenant-wide Copilot in Viva Glint setting; custom group policies do not apply to topic assignment.
 cost: Low. Copilot in Viva Glint comes with the Viva Glint, Viva Suite or Workplace Analytics and Employee Feedback licence and needs no Copilot licence; the cost is HR time explaining topic changes.
 impact: Medium. Managers, HR leaders and survey owners who read the Comments report see topic results produced a new way, and topic shares may shift between survey cycles.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Why it matters; Governance guidance: Before rollout; Governance controls table / applicability: Turning off the organisation-wide setting also removes comment summarisation and Copilot Highlights. | Found: Scenario 2: Disable at tenant level and enable only for specific people and groups ... Only users in the specified Microsoft Entra security groups (and meeting Viva Glint user role prerequisites) can access Copilot features | Fix: Replace the unqualified collateral-disable statements in the note, table and prose with: 'Turning off the org-wide setting disables topic assignment. For comment summarisation and Copilot Highlights, custom On policies can retain access for eligible users even when the org-wide setting is Off.' The distinction is documented at https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access under Scenario 2. | Source: https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access
-- [contradicted, blocker] controls[1].note; Governance controls table / behaviour: The maximum is 10 policies per feature. | Found: You can assign up to 10 policies per feature. An additional one policy per feature can be assigned to the entire tenant. | Fix: Replace 'Up to 10 policies per feature' in the note and rendered table with 'Up to 10 user/group policies per feature, plus one additional tenant-wide policy', preserving the separate 20-users-or-groups limit. Source: https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review VFAM change logs has a corresponding controls-table row. | Found: Checklist: 'Review the VFAM change logs in Microsoft Purview for changes to the Copilot in Viva Glint policies.' The table contains only org-wide access, custom access, a separate topic switch and user-role permissions. | Fix: Remove the final After rollout checklist bullet, 'Review the VFAM change logs in Microsoft Purview for changes to the Copilot in Viva Glint policies.' The supported Audit paragraph can remain as reference information without adding a control row.
 -->

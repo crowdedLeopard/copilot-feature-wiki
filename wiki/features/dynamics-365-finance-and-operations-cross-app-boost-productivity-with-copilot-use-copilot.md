@@ -131,15 +131,17 @@ changes:
     note: "Corrected the availability sentence in Why it matters: enabling the Business apps plugin disables the Dynamics 365 ERP apps plugin."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 116 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 107 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-08"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 116
-  confirmed: 116
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
   contradicted: 0
   attempts: 0

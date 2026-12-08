@@ -1,0 +1,967 @@
+{
+  "slug": "planner-microsoft-planner-tab-support-for-shared-and-private-channels-in-microsoft-teams",
+  "roadmapId": 558928,
+  "title": "Planner: add Planner as a tab in Teams shared and private channels",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 22)"
+    ]
+  },
+  "counts": {
+    "claims": 69,
+    "confirmed": 68,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the briefing says channel tasks reach external participants, but the sources checked do not establish that Planner access and the briefing itself calls it undocumented. The roadmap facts, default state, tenant-wide disable command and listed administrative controls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users can add Planner as a tab in shared and private Teams channels to create and manage tasks there.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can add Microsoft Planner as a tab in shared and private channels in Microsoft Teams, which allows to create and manage tasks directly within the channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-04T22:03:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-04T22:03:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: separate government-cloud item",
+      "type": "record",
+      "claim": "A separate roadmap item covers Planner tab support in shared and private channels for GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "581866: \"title\": \"Planner: Tab support for shared and private channels in Microsoft Teams in GCC, GCC-H and DoD\"; \"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: Planner app and tab",
+      "type": "behaviour",
+      "claim": "Microsoft documents Planner both as a Teams app and as a channel tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Users can access Planner as an app on the left side of Teams and as a tab in a channel within individual teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; controls[0].note; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The Planner tab in shared and private channels is enabled by default without administrator action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "Open PowerShell and run the following command to disable the Planner tab for shared and private channels in your tenant. The Planner tab is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; What's changing; Governance guidance; Governance controls; rationale: risk",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -AllowTeamsChannelContainerAccess $false disables this Planner tab across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "You can disable the Planner tab in shared and private channels for your tenant by using Windows PowerShell.\nSet-PlannerConfiguration -AllowTeamsChannelContainerAccess $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance controls: PowerShell-only switch",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Teams admin center setting specifically for the shared/private-channel Planner tab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner shared private channels tab Teams admin center AllowTeamsChannelContainerAccess setting. Opened disable-planner-tab-shared-private-channels, manage-planner-app and teams-policies on Learn; found the specific PowerShell switch and general app controls, not a feature-specific UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What's changing; Why it matters; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the tab blocks access to existing plans created in shared and private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "Disabling this tab blocks users from accessing existing plans created in shared and private channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the tab prevents creation of new plans in shared and private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "and prevents them from creating new plans in those channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Scope: Admin requirements",
+      "type": "role",
+      "claim": "The tab disable command requires Microsoft Entra admin credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "You need to sign in by using your Microsoft Entra admin credentials",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Scope: Admin requirements",
+      "type": "behaviour",
+      "claim": "The command must run in a local PowerShell window rather than Azure Cloud Shell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "and use a local PowerShell window, not Azure Cloud Shell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Admin requirements",
+      "type": "behaviour",
+      "claim": "The disable page links to prerequisite steps for making Planner changes in Windows PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "Ensure you've completed the steps in Prerequisites for making Planner changes in Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Governance controls: re-enable",
+      "type": "command",
+      "claim": "Setting AllowTeamsChannelContainerAccess to $true re-enables the tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "If you change your mind and want to enable the Planner tab for shared and private channels in your tenant, run the following command:\nSet-PlannerConfiguration -AllowTeamsChannelContainerAccess $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Microsoft gives Get-PlannerConfiguration to verify the settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+      "quote": "To verify your settings, run the following command in PowerShell:\nGet-PlannerConfiguration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "A plan contained by a channel uses that channel's membership rather than the parent team's membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Within Planner, each Plan is inside a container, and access to the plan is defined by the container.\nPlans can be inside other types of containers, like a Meeting or a Channel, and will use the membership defined by those containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters: tasks, assignees and due dates reach external participants",
+      "type": "availability",
+      "claim": "Tasks, assignees and due dates in a channel plan reach external participants whenever the shared channel has them.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Planner shared channel external participants B2B direct connect open edit tasks attachments; Planner tab shared channel external participants support tasks B2B direct connect Planner tab. Read Planner security, shared-channels and B2B direct-connect excerpts; none establishes this Planner access.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: \"A plan in one of these channels uses the membership defined by that channel. Microsoft Learn does not state whether external participants can open or edit its Planner tab.\" The current assertion also conflicts with the uncertainty stated under Risk assessment and Open questions."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: private channels restrict visibility",
+      "type": "behaviour",
+      "claim": "Private channels restrict access to their owners and members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Only the users on the team who are owners or members of the private channel can access the channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Shared channels can include external people using Microsoft Entra B2B direct connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Only the users who are owners or members of the shared channel can access the channel.\nyou can invite people outside your organization to participate in a shared channel by using Microsoft Entra B2B direct connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Open questions: external participants",
+      "type": "absence",
+      "claim": "Microsoft Learn does not document whether external participants can open or edit the Planner tab in a shared channel.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner shared channel external participants B2B direct connect open edit tasks attachments; Planner tab shared channel external participants support tasks B2B direct connect Planner tab. Opened Planner security and shared-channels; read B2B direct-connect excerpts; no Planner-specific answer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure, attachments",
+      "type": "behaviour",
+      "claim": "The Planner security page says file attachments are stored in SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "File attachments are stored in SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure, attachments",
+      "type": "behaviour",
+      "claim": "Attachments and conversations are available only on certain container types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Some features, like attachments and conversations, are only available on certain container types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions: attachments",
+      "type": "absence",
+      "claim": "Channel-plan attachment support and its particular storage location are not specified by the cited documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner shared private channels attachments supported channel container file attachments storage. Opened Planner security, shared-channels, private-channels and planner-in-purview; read channel app-storage excerpts. No Planner channel-attachment support or plan-specific library was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure, shared-channel site",
+      "type": "behaviour",
+      "claim": "Each shared channel has its own SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Each shared channel has its own SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure, compliance",
+      "type": "applicability",
+      "claim": "Purview eDiscovery and history support covers basic plans contained by groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview eDiscovery and history are supported for basic plans contained by groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Governance guidance: compliance check; Open questions: eDiscovery",
+      "type": "applicability",
+      "claim": "The Planner security page excludes non-group plans from current eDiscovery and history support, and lists channels as a container type distinct from groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Plans can be inside other types of containers, like a Meeting or a Channel\nPurview eDiscovery and history are supported for basic plans contained by groups. Premium plans and non-group plans aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure, retention",
+      "type": "applicability",
+      "claim": "The Planner security page says retention policy is not currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Retention policy isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure, audit",
+      "type": "applicability",
+      "claim": "Purview integrated audit logs are supported across plan types and containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview's integrated audit logs are supported across plan types and containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Planner users authenticate through Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Users authenticate via Microsoft Entra ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Planner has no special administrative roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "There are no special administrative roles for Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Microsoft instructs administrators to join a plan's container using Microsoft Entra controls to take administrative action on the plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "To take administrative action on a plan, use controls in Microsoft Entra to join the container (such as by adding yourself to a group).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new Planner option within Microsoft 365 and Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Microsoft Planner includes capabilities available through Microsoft 365 and Office 365 suites\nPlanner is available as an app in Microsoft Teams and can be added as a tab in a channel or chat.\nTeams integration requires a Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Planner admin page says users with a Microsoft 365 licence are entitled to the Planner app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Users with a Microsoft 365 license are entitled to the Planner app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Planner integration with Teams requires a Microsoft Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Teams integration requires a Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: premium capabilities",
+      "type": "licensing",
+      "claim": "The cited Planner admin page requires a Planner premium licence, such as Planner Plan 1, Project Plan 3 or Project Plan 5, for premium capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Users with a Planner premium license such as Planner Plan 1, Project Plan 3, or Project Plan 5, can use the premium capabilities in Planner.",
+      "severity": "minor",
+      "fix": "Replace the premium-licensing clause with: \"Premium entitlements depend on the user's licence; the Planner service description lists Microsoft 365 Copilot alongside Planner Plan 1 and Planner and Project Plan 3.\" Cite https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description alongside the admin page."
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or meter specifically for the shared/private-channel Planner tab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner tab shared private channels licensing price meter premium plans; \"Planner\" \"shared\" \"private\" \"price\". Opened Planner service description and manage-planner-app; read licensing excerpts. No tab-specific price or meter found; Graph API metering is a separate capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "No licence specific to the shared/private-channel tab is published beyond the product-level requirements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner tab shared private channels licensing price meter premium plans. Opened manage-planner-app and Planner service description; read Learn about Planner subscriptions excerpts. Found Microsoft 365 and Teams requirements, not a separate channel-tab licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Purview integration depends on an appropriate Purview licence, with E5 given as an example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+      "quote": "Purview integration depends on an appropriate license for Purview (like the E5 license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Users",
+      "type": "role",
+      "claim": "Shared-channel owners can manage tabs and apps when the apps are installed for the team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "| Manage tabs and apps | No | N/A | N/A | Yes, apps must be installed for the team | Channel owner controlled | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Users",
+      "type": "role",
+      "claim": "Shared-channel members' ability to manage tabs and apps is channel-owner controlled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "| Action | Team owner | Team member | Team guest | Shared channel owner | Shared channel member | Shared channel external participant |\n| Manage tabs and apps | No | N/A | N/A | Yes, apps must be installed for the team | Channel owner controlled | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Users",
+      "type": "role",
+      "claim": "Shared-channel external participants cannot manage tabs and apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "| Action | Team owner | Team member | Team guest | Shared channel owner | Shared channel member | Shared channel external participant |\n| Manage tabs and apps | No | N/A | N/A | Yes, apps must be installed for the team | Channel owner controlled | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The Planner app must be allowed in Teams for users to use it there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "To turn off Planner for your organization, search for the Planner app, select it, and then select Block.\nTo turn on Planner for your organization, search for the Planner app, select it, and then select Allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Prerequisites",
+      "type": "default",
+      "claim": "The Planner app is enabled by default for all Teams users in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Planner is enabled by default for all Teams users in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block turns off Planner for the organisation rather than only these channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false turns off Planner for the organisation within the documented plan scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The organisation-wide PowerShell disable page applies to basic plans in Teams and Web and all plans in other Planner endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to:\n- Basic plans in the Planner app in Teams and Web\n- All plans in other Planner endpoints (including Planner mobile, and Planner connectors).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: organisation-wide disable role",
+      "type": "role",
+      "claim": "The organisation-wide Planner disable instructions are addressed to a global admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: specific users",
+      "type": "behaviour",
+      "claim": "The Planner admin page directs administrators to enable Planner on Manage apps and assign a custom app permission policy to allow or block particular users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "To allow or block specific users in your organization from using Planner, make sure Planner is turned on for your organization on the Manage apps page, and then create a custom policy for app permissions and assign it to those users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams > Teams policies > policy > Edit > Create private channels controls private-channel creation for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "go to Teams > Teams policies.\nSelect the policy by clicking to the left of the policy name, and then click Edit.\nCreate private channels | When On, team owners and members can create private channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowPrivateChannelCreation $false prohibits private-channel creation under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "-AllowPrivateChannelCreation\nDetermines whether a user is allowed to create a private channel. Set this to TRUE to allow. Set this FALSE to prohibit.\n-Identity\nUse this parameter to specify the name of the policy being updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams > Teams policies > policy > Edit > Create shared channels controls whether team owners may create shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "go to Teams > Teams policies.\nSelect the policy by clicking to the left of the policy name, and then click Edit.\nCreate shared channels | When On, team owners can create shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowSharedChannelCreation $false disables shared-channel creation under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "[-AllowSharedChannelCreation <Boolean>]\nTeam owners can create shared channels for people within and outside the organization.\n-Identity\nUse this parameter to specify the name of the policy being updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].ui; Risk assessment; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams > Teams policies > policy > Edit > Invite external users to shared channels controls owners' and members' invitations to external participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "go to Teams > Teams policies.\nSelect the policy by clicking to the left of the policy name, and then click Edit.\nInvite external users to shared channels | When On, owners and members of shared channels can invite external participants",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowChannelSharingToExternalUser $false controls new external sharing invitations under the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "[-AllowChannelSharingToExternalUser <Boolean>]\nOwners of a shared channel can invite external users to join the channel if Microsoft Entra external sharing policies are configured.\nUse this parameter to specify the name of the policy being updated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[4].note",
+      "type": "applicability",
+      "claim": "External shared-channel invitations require a configured cross-organisation trust.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "When On, owners and members of shared channels can invite external participants from organizations where a cross-organization trust has been configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: policy propagation",
+      "type": "behaviour",
+      "claim": "Teams policy changes may take 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "After you edit the global policy or assign a policy, it may take 24 hours for changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: new admin experience",
+      "type": "admin-path",
+      "claim": "The new Teams admin experience places these policies under Settings & policies > Custom Policies for users and groups > Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "To access this policy in the new experience, navigate to Settings & policies -> Custom Policies for users and groups -> Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: available Teams apps",
+      "type": "applicability",
+      "claim": "The channel-policy page says available organisational Teams apps are also available in shared channels when Create shared channels is on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "Create shared channels | When On, team owners can create shared channels. Teams apps that are available for your organization are also available in shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: cross-tenant access",
+      "type": "applicability",
+      "claim": "Sharing a channel externally requires Microsoft Entra cross-tenant access configuration in both organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Sharing channels with people outside your organization also requires that you configure cross-tenant access settings in Microsoft Entra ID. Each organization that you want to share channels with must also complete this configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "What's changing: private-channel documentation conflict; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "The cited private-channel admin page still says private channels do not support Planner tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Private channels don't support connectors and tabs in Stream, Planner, Tasks by Planner and To Do, and Forms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Cost none is grounded in existing Microsoft 365 Planner entitlement, with Teams licensing required for Teams integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Users with a Microsoft 365 license are entitled to the Planner app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing: Teams service description conflict; Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "The Teams service description still says Planner cannot currently be accessed in private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Planner isn't currently available to access in private channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "What's changing: shared-channel app list; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Planner is absent from the shared-channel page's supported-app list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner shared channel external participants B2B direct connect open edit tasks attachments. Opened https://learn.microsoft.com/microsoftteams/shared-channels and read its complete Supported apps in shared channels list; Planner is not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Why it matters: shared channels restrict visibility",
+      "type": "behaviour",
+      "claim": "Shared channels restrict channel access to their owners and members rather than all members of the parent team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Only the users who are owners or members of the shared channel can access the channel.\nOther members of the team to which the shared channel is connected can't see the channel.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T07:36:31.366Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558928",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-security-privacy-compliance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/shared-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/private-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether the Planner tab can be used in shared and private channels across the tenant",
+        "docs": "https://learn.microsoft.com/planner/disable-planner-tab-shared-private-channels",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Planner app is available in Teams for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Planner app is available in Teams for the organisation",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can create private channels",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Create private channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can create private channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether team owners can create shared channels",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Create shared channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether team owners can create shared channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether shared channel owners and members can invite people from other organisations",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Invite external users to shared channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether shared channel owners and members can invite people from other organisations",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

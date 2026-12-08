@@ -15,7 +15,7 @@ risk: "low"
 cost: "low"
 impact: "medium"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "included"
   notes: "Microsoft's Copilot overview lists 'Outlook: Draft emails, summarize threads, and use the coaching tips' among in-app features of Microsoft 365 Copilot (Basic), and Premium includes everything in Basic. Nothing licence-specific to this item is published."
@@ -77,19 +77,23 @@ changes:
     note: "New briefing: launched highlight-and-rewrite for Outlook on the web, with licensing context, the missing web switch and Copilot audit coverage."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the connected-experiences statements: Microsoft's privacy page describes the control for Windows, Mac, iOS and Android and does not state its effect on Outlook on the web; removed the related helpdesk step; action changed to review."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 37
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "373d4606211884a9a860583417908a52"
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "f69d030f5406dfdc9210634e8ece4dc7"
 ---
 
 ## What's changing
@@ -118,7 +122,7 @@ For compliance teams the useful fact is that Copilot help inside Outlook compose
 - The roadmap describes Copilot changing the selected section when the user asks. Whether the user approves each rewrite before it replaces their text is not described; check this in a pilot.
 
 **Change & support**
-- A new rewrite option appears for users. The connected-experiences privacy control that removes Copilot from Outlook is documented for Windows, Mac, iOS and Android devices, not for the web, so it is not a way to withhold this capability in Outlook on the web.
+- A new rewrite option appears for users. The connected-experiences privacy control can remove Copilot from Outlook, but [Microsoft's Copilot privacy page](https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy) describes this control for current Outlook apps on Windows, Mac, iOS and Android; it does not state its effect on Outlook on the web.
 - Copilot interactions in Outlook compose are logged in Purview Audit (AppHost **OutlookOnCanvas**: "Copilot inline in Outlook compose"), which supports investigations into what users asked Copilot to write.
 
 ## Cost and licensing
@@ -148,7 +152,6 @@ For compliance teams the useful fact is that Copilot help inside Outlook compose
 
 ### At rollout
 - Run a test rewrite in Outlook on the web and search Purview Audit for the CopilotInteraction operation to see which AppHost value it records.
-- Note for the helpdesk that the connected-experiences policy does not withhold Copilot in Outlook on the web.
 
 ### After rollout
 - Review CopilotInteraction audit records for Outlook as part of existing Copilot monitoring.
@@ -166,7 +169,7 @@ For compliance teams the useful fact is that Copilot help inside Outlook compose
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant or per-user switch for Copilot rewriting in Outlook on the web at the time of writing (December 2026). The Microsoft 365 admin center's Copilot settings page lists user access, data access, Copilot actions and other settings, none for Outlook drafting. The connected-experiences privacy control that removes Copilot from Outlook applies, in Microsoft's words, to the most current apps on Windows, Mac, iOS or Android devices, so it does not reach Outlook on the web. Audit needs auditing to be enabled for the organisation; Microsoft states no extra configuration is needed for Copilot once it is.
+Microsoft Learn documents no tenant or per-user switch for Copilot rewriting in Outlook on the web at the time of writing (December 2026). The Microsoft 365 admin center's Copilot settings page lists user access, data access, Copilot actions and other settings, none for Outlook drafting. For the connected-experiences privacy control that removes Copilot from Outlook, [Microsoft's Copilot privacy page](https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy) describes this control for current Outlook apps on Windows, Mac, iOS and Android; it does not state its effect on Outlook on the web. Audit needs auditing to be enabled for the organisation; Microsoft states no extra configuration is needed for Copilot once it is.
 
 ## Open questions
 
@@ -180,12 +183,4 @@ Microsoft Learn documents no tenant or per-user switch for Copilot rewriting in 
 risk: Low. Copilot works on text the user selects in their own draft at the user's request, and Copilot interactions in Outlook compose are recorded in the Purview audit log.
 cost: Low. Microsoft's Copilot overview lists Outlook email drafting among in-app features of Microsoft 365 Copilot (Basic); no separate licence or meter is published for this item, so the known cost is user communication.
 impact: Medium. People who write email in Outlook on the web and have Copilot in Outlook gain a new rewrite option in the compose window; admins see no new setting.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support; Governance guidance: At rollout; Governance controls / applicability: Connected-experiences policy does not reach Outlook on the web and cannot withhold this capability there. | Found: Searched: '"Outlook on the web" "connected experiences" Copilot policy'. Read microsoft-365-copilot-privacy, office-web-privacy-controls and blueprint-copilot-reqconfig. None expressly establishes this Outlook web exclusion; the last discusses Cloud Policy for web experiences. | Fix: Replace the categorical web-exclusion statements in Risk assessment and Governance controls with: 'Microsoft's Copilot privacy page describes this control for current Outlook apps on Windows, Mac, iOS and Android; it does not state its effect on Outlook on the web.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. Remove the At rollout bullet telling the helpdesk that connected-experiences policy does not withhold Copilot in Outlook on the web.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional rewrite capability. | Found: action: "prepare"; defaultState: "user-opt-in"; "It acts only when a user selects text and asks Copilot". The standard assigns review to optional new capabilities where no source says existing behaviour changes. | Fix: Change action from prepare to review: this is an optional new capability, and no supplied notice or verified source says it replaces existing behaviour or sets an administrator deadline.
 -->

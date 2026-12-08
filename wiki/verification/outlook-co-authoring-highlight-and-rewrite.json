@@ -2,39 +2,44 @@
   "slug": "outlook-co-authoring-highlight-and-rewrite",
   "roadmapId": 564605,
   "title": "Outlook on the web: highlight part of an email draft and ask Copilot to rewrite it",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-08",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-08",
-    "reasons": [
-      "1 blocking finding (claim 22)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 39,
-    "confirmed": 37,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
+    "claims": 41,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the briefing turns documentation limited to installed Outlook apps into an assurance that connected-experiences policy cannot restrict Outlook on the web. Microsoft's cited text does not establish that exclusion. The roadmap facts and the audit search path and command are supported.",
+  "summary": "The briefing passes: its roadmap facts, audit controls and product-level licensing statements are supported. It appropriately leaves feature-specific licensing, additional grounding and web-specific disable controls unresolved rather than inventing answers.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "where": "front matter: title, products, roadmapId; What's changing",
       "type": "record",
-      "claim": "Users can select a section of an Outlook email draft and ask Copilot to change it.",
+      "claim": "This briefing concerns Outlook's Co-Authoring Highlight and Rewrite feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 564605, \"title\": \"Outlook: Co-Authoring Highlight and Rewrite\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationales",
+      "type": "record",
+      "claim": "Users select a section of an email draft and ask Copilot to change that section.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now collaborate with Copilot to make improvements to email drafts. Select a section of the draft and ask Copilot to make changes, like changing its length, tone, or structure.",
@@ -42,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 3,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "A user can ask Copilot to change the selected text's length.",
@@ -53,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "A user can ask Copilot to change the selected text's tone.",
@@ -64,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "summary; What's changing",
       "type": "record",
       "claim": "A user can ask Copilot to change the selected text's structure.",
@@ -75,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap item is Launched.",
+      "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
@@ -86,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -97,18 +102,18 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; title; What's changing; Scope",
+      "n": 8,
+      "where": "front matter: platforms; title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [\"Web\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
@@ -119,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -130,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -141,43 +146,54 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no description specifically identifying this co-authoring roadmap item.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"564605\" \"Co-Authoring\"'; 'Outlook co-authoring highlight rewrite Copilot web licensing meter approval selected text context 564605'. Read the returned release-note excerpts; they describe earlier rewrite capabilities, not this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "October 2024 release notes describe rewriting selected email text in new Outlook and list Web among the platforms.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-09-11T22:10:10.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive#october,-2024",
-      "quote": "Rewrite selected text in emails using Copilot [Windows, Web, Android, iOS, Mac]\nSelect specific parts of your drafted email and ask Copilot in new Outlook to rewrite it or provide more information to rewrite it.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-11T22:10:10\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
       "where": "What's changing",
-      "type": "date",
-      "claim": "September 2025 release notes describe highlight-and-rewrite for classic Outlook for Windows.",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular roadmap item separately from earlier rewrite capabilities.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-30,-2025",
-      "quote": "Highlight and rewrite email drafts with Copilot [Windows]\nIn classic Outlook for Windows, select parts of your email draft and use Copilot to rewrite with precision.",
+      "source": null,
+      "quote": "Searched: 'Outlook Co-Authoring Copilot' and 'Outlook Copilot highlight rewrite'; opened current, archived and 2025 Copilot release notes. Searched current notes for 564605, co-authoring and highlight/rewrite; no matching entry.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The October 2024 release notes list Rewrite selected text in emails using Copilot for new Outlook, including Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
+      "quote": "Rewrite selected text in emails using Copilot [Windows, Web, Android, iOS, Mac]\nSelect specific parts of your drafted email and ask Copilot in new Outlook to rewrite it or provide more information to rewrite it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The September 2025 release notes list Highlight and rewrite email drafts with Copilot for classic Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Highlight and rewrite email drafts with Copilot [Windows]\nIn classic Outlook for Windows, select parts of your email draft and use Copilot to rewrite with precision. Modify tone and length according to your needs, optimizing communication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap does not explain how co-authoring differs from the earlier rewrite option.",
+      "claim": "The roadmap does not explain how its co-authoring version differs from the earlier rewrite option.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now collaborate with Copilot to make improvements to email drafts. Select a section of the draft and ask Copilot to make changes, like changing its length, tone, or structure.",
@@ -185,29 +201,73 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: defaultState; Why it matters",
+      "n": 17,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
       "type": "default",
-      "claim": "The capability is user-opt-in: a user chooses selected text and asks Copilot to change it.",
+      "claim": "The capability is user-opt-in: an eligible user chooses to use it by selecting text and asking Copilot.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Select a section of the draft and ask Copilot to make changes, like changing its length, tone, or structure.",
+      "quote": "Select a section of the draft and ask Copilot to make changes, like changing its length, tone, or structure. Searched: 'manage Copilot Outlook web disable policy' and 'Outlook web Copilot rewrite disable Set-OwaMailboxPolicy'; no feature-specific enabling switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 18,
       "where": "controls[0]; summary; Why it matters; Scope; Governance controls; rationale: impact",
       "type": "absence",
-      "claim": "No tenant or per-user UI switch or PowerShell control specific to this web rewrite capability is documented.",
+      "claim": "No tenant or per-user UI or API switch specific to web highlight-and-rewrite is documented as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook on the web Copilot rewrite disable admin Set-OwaMailboxPolicy Set-CASMailbox CopilotEnabled'. Read configure-copilot-admin-center; searched fetched Set-OwaMailboxPolicy and Set-CASMailbox references for Copilot/rewrite/Draft: no matches.",
+      "quote": "Searched: 'manage Copilot Outlook web disable policy'; 'Outlook web Copilot rewrite disable Set-OwaMailboxPolicy'. Opened configure-copilot-admin-center, microsoft-365-copilot-privacy and Set-OwaMailboxPolicy; no feature-specific switch or parameter found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
+      "where": "Why it matters; Risk assessment; controls[1].note; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot interactions within Outlook compose fall within Microsoft Purview's Copilot auditing coverage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "The system automatically generates audit logs when a user interacts with Copilot, Cowork, or an AI application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The AppHost value OutlookOnCanvas identifies Copilot inline in Outlook compose.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "OutlookOnCanvas | Copilot inline in Outlook compose. This refers to Copilot's assistance directly in the email canvas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Microsoft does not use prompts, responses or data accessed through Microsoft Graph to train foundation models.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation LLMs, including those used by Microsoft Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified what additional content this particular rewrite capability draws on beyond the selected text.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook rewrite context draft thread' and 'Copilot Outlook rewrite selected text context approval'. Read roadmap, Copilot privacy and release-note rewrite entries; none specifies additional grounding for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Risk assessment: Security & identity",
       "type": "record",
       "claim": "The roadmap describes no new identity, permission or sharing behaviour.",
@@ -218,43 +278,32 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Prompts, responses and data accessed through Microsoft Graph are not used to train foundation models.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "Prompts, responses, and data accessed through Microsoft Graph aren't used to train foundation LLMs, including those used by Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not described what additional context this particular rewrite capability uses beyond selected text.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook co-authoring highlight rewrite Copilot web licensing meter approval selected text context 564605'. Read release-note excerpts and microsoft-365-copilot-privacy; general Graph grounding is described, but this item's context selection is not.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 24,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The documentation does not specify whether this item's user approves each rewrite before it replaces selected text.",
+      "claim": "Microsoft has not described whether a user approves each rewrite before it replaces text for this particular co-authoring item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook co-authoring highlight rewrite Copilot web licensing meter approval selected text context 564605'. Read returned rewrite release-note excerpts and the roadmap; neither specifies an approval-before-replacement step for this item.",
+      "quote": "Searched: 'Outlook highlight rewrite Copilot selected text approval before replacing' and 'Copilot Outlook rewrite selected text context approval'; read roadmap, privacy page and rewrite release notes. No item-specific replacement/approval sequence found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "The Copilot privacy page describes disabling content-analyzing connected experiences as removing Copilot from current Outlook apps on Windows, Mac, iOS and Android.",
+      "claim": "Turning off connected experiences that analyze content can make Copilot unavailable in Outlook on the apps and devices Microsoft's privacy page specifies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel; OneNote; Outlook; PowerPoint; Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The privacy page scopes that connected-experiences restriction to current apps on Windows, Mac, iOS and Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
@@ -262,54 +311,21 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout; Governance controls",
-      "type": "applicability",
-      "claim": "Connected-experiences policy does not reach Outlook on the web and cannot withhold this capability there.",
-      "status": "unsupported",
+      "n": 27,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "The cited Copilot privacy page does not state that control's effect on Outlook on the web.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook on the web\" \"connected experiences\" Copilot policy'. Read microsoft-365-copilot-privacy, office-web-privacy-controls and blueprint-copilot-reqconfig. None expressly establishes this Outlook web exclusion; the last discusses Cloud Policy for web experiences.",
-      "severity": "blocker",
-      "fix": "Replace the categorical web-exclusion statements in Risk assessment and Governance controls with: 'Microsoft's Copilot privacy page describes this control for current Outlook apps on Windows, Mac, iOS and Android; it does not state its effect on Outlook on the web.' Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. Remove the At rollout bullet telling the helpdesk that connected-experiences policy does not withhold Copilot in Outlook on the web."
-    },
-    {
-      "n": 23,
-      "where": "Why it matters; Risk assessment: Change & support; controls[1].note; rationale: risk",
-      "type": "applicability",
-      "claim": "Copilot assistance inside Outlook compose falls within documented Copilot auditing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "OutlookOnCanvas | **Copilot inline in Outlook compose.** This refers to Copilot's assistance directly in the email canvas.",
+      "quote": "Searched: 'Copilot connected experiences Outlook on web analyze content privacy'; opened microsoft-365-copilot-privacy and searched its connected-experiences section for web/Outlook. The stated scope lists Windows, Mac, iOS and Android, not Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[1].note; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "OutlookOnCanvas is the documented AppHost value for Copilot inline in Outlook compose.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "OutlookOnCanvas | **Copilot inline in Outlook compose.** This refers to Copilot's assistance directly in the email canvas.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 28,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Copilot overview lists Outlook drafting, thread summaries and coaching among Microsoft 365 Copilot (Basic) in-app features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on licence who have access to Copilot capabilities inside apps.",
+      "claim": "Microsoft 365 Copilot (Basic) describes users without the Copilot add-on licence who have in-app Copilot capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
@@ -317,7 +333,18 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Copilot overview lists Outlook email drafting, thread summaries and coaching among Basic's in-app features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "In-app features you can use:\nOutlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot (Premium) includes everything in Basic.",
@@ -328,51 +355,51 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The included licensing model reflects the product-level Outlook drafting entitlement described in the Copilot overview, not a separately published entitlement for this item.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost; Open questions",
-      "type": "absence",
-      "claim": "Licensing specific to this co-authoring highlight-and-rewrite item is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"highlight\" \"rewrite\" \"license\" Copilot web prerequisites'; 'Outlook web Copilot highlight rewrite selected text admin disable licensing prerequisites meter'. Read copilot-overview and rewrite release-note excerpts; no item-specific entitlement was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this item is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"highlight\" \"rewrite\" \"Copilot\" \"billing\" Outlook'; 'Outlook web Copilot highlight rewrite selected text admin disable licensing prerequisites meter'. Read copilot-overview and returned release-note excerpts; no meter for this item was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 31,
-      "where": "Cost and licensing: Audit",
-      "type": "cost",
-      "claim": "Copilot interactions are logged automatically as part of Audit (Standard).",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing requirement or separate licence specific to this web highlight-and-rewrite item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "The system automatically logs these activities as part of Audit (Standard).",
+      "source": null,
+      "quote": "Searched: 'Outlook highlight rewrite license' and 'Copilot Outlook rewrite license requirements'. Read copilot-overview, the Copilot service description and licensing/requirements search excerpts; found product-level licensing, not an entitlement specific to this item.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "front matter: licensing.model; Scope: Users",
+      "type": "licensing",
+      "claim": "The included licensing model uses existing Copilot-in-Outlook entitlement, with Basic and Premium given as product-level context rather than a confirmed feature-specific entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).\nOutlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook rewrite meter pricing' and 'Outlook coauthoring highlight rewrite Copilot credits cost meter'. Read Copilot overview and usage-based billing search excerpts; none identifies web highlight-and-rewrite as a metered service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Audit",
+      "type": "behaviour",
+      "claim": "Copilot interactions are logged automatically as part of Audit (Standard).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "This article provides an overview of audit logs generated for user interactions and admin activities related to Microsoft Copilot and AI applications. The system automatically logs these activities as part of Audit (Standard).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Scope: Admin roles",
       "type": "role",
       "claim": "An appropriate role such as AI Administrator can manage Copilot settings in the Microsoft 365 admin center.",
@@ -383,46 +410,13 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Scope: Prerequisites",
       "type": "absence",
-      "claim": "No prerequisites specific to this item are stated beyond access to Copilot in Outlook.",
+      "claim": "No prerequisites specific to this roadmap item are stated beyond access to Copilot in Outlook.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"highlight\" \"rewrite\" \"license\" Copilot web prerequisites'. Read roadmap, copilot-overview, rewrite release-note excerpts and the returned Microsoft Copilot requirements excerpt; none states additional prerequisites specifically for this item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Copilot audit searches are reached through Microsoft Purview portal > Audit > Activities – operation names.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit.\nTo search for specific Copilot or AI application scenarios, use the Activities – operation names field in the Microsoft Purview portal",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Exchange PowerShell supports Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations CopilotInteraction to search these interactions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n...\n    [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance guidance: At rollout; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "CopilotInteraction is the audit operation for interactions with Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-log-activities",
-      "quote": "Interacted with Copilot | CopilotInteraction | A user (or admin or system on behalf of a user) entered prompts in Copilot.",
+      "quote": "Searched: 'Outlook co-authoring highlight rewrite 564605 prerequisites' and 'Copilot Outlook rewrite license requirements'. Read roadmap, overview, service description and requirements excerpts; found general product requirements, not prerequisites specific to this item.",
       "severity": null,
       "fix": null
     },
@@ -430,38 +424,60 @@
       "n": 37,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "With organisation auditing enabled, no additional Copilot audit configuration is needed.",
+      "claim": "The Microsoft 365 admin center Copilot settings article lists user access, data access, Copilot actions and other settings, without an Outlook drafting setting.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/audit-copilot",
-      "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "Browse User access, Data access, Copilot actions, and Other settings. Select View all or All settings when a setting isn't shown in a category.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[1].note",
-      "type": "behaviour",
-      "claim": "The audit search control monitors interactions rather than switching the feature off.",
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft Purview portal > Audit > Activities – operation names reaches the audit operation-name filter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-      "quote": "Use the Search-UnifiedAuditLog cmdlet to search the unified audit log.",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit.\nTo search for specific Copilot or AI application scenarios, use the Activities – operation names field in the Microsoft Purview portal",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "front matter: action",
-      "type": "consistency",
-      "claim": "The prepare action rating fits this optional rewrite capability.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "action: \"prepare\"; defaultState: \"user-opt-in\"; \"It acts only when a user selects text and asks Copilot\". The standard assigns review to optional new capabilities where no source says existing behaviour changes.",
-      "severity": "minor",
-      "fix": "Change action from prepare to review: this is an optional new capability, and no supplied notice or verified source says it replaces existing behaviour or sets an administrator deadline."
+      "where": "controls[1].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Exchange PowerShell supports Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations CopilotInteraction to search Copilot interaction events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>\n    [-Operations <String[]>]\nThe Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance guidance; Why it matters",
+      "type": "behaviour",
+      "claim": "CopilotInteraction is the operation recorded for user interactions with Copilot, so an audit search monitors activity rather than disabling the capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "Interacted with Copilot | CopilotInteraction | A user (or admin or system on behalf of a user) entered prompts in Copilot or an agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Once the organisation enables auditing, no extra configuration is needed to audit Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T05:52:31.916Z",
+    "at": "2026-12-08T07:36:30.086Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -543,5 +559,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-08",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

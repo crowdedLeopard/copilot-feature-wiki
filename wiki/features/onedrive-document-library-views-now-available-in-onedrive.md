@@ -46,6 +46,9 @@ sources:
   - title: "Searching the audit log for updated SharePoint list views (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps"
     kind: "learn"
+  - title: "Create views in a SharePoint document library"
+    url: "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-create-views"
+    kind: "learn"
 videos: []
 related: ["onedrive-refreshed-file-browsing-and-filtering-experience-in-onedrive-web","onedrive-improved-finding-and-browsing-document-libraries-on-iphone-and-ipad","auditing"]
 controls:
@@ -64,7 +67,7 @@ controls:
       kind: "powershell"
       call: "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations ListViewUpdated"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps"
-    note: "Needs the View-Only Audit Logs or Audit Logs role. Microsoft has not stated whether view changes made from OneDrive are logged under this operation."
+    note: "Portal searches require View-Only Audit Logs or Audit Logs in Microsoft Purview; using Search-UnifiedAuditLog requires View-Only Audit Logs or Audit Logs in Exchange admin center."
 confidence: "low"
 created: "2026-12-08"
 updated: "2026-12-08"
@@ -74,19 +77,23 @@ changes:
     note: "New briefing: library views in OneDrive on the web, with the SharePoint permissions that decide who can add views and the audit operation for view updates."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: no longer says members can change public views from OneDrive; audit roles now split between the Purview portal and Exchange admin center for the cmdlet; dropped the ListViewUpdated applicability caveat."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 37
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "3b52c5720afb49e008b19e8de383772f"
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "47c1708386b72d532f90c764e2551a7a"
 ---
 
 ## What's changing
@@ -99,9 +106,9 @@ The roadmap item (566313) lists the feature as **Launched**, with a target of Ju
 
 ## Why it matters
 
-Library views are shared configuration in SharePoint. A public view changes what every user of that library sees when they pick it, so moving view creation into OneDrive puts that configuration in front of people who may never have opened a library's SharePoint view menu. The likely support effect is calls of the form "the library looks different" or "my files are missing" that trace back to a view someone changed.
+Library views are shared configuration in SharePoint. A public view changes what every user of that library sees when they pick it, so if views created from OneDrive are public, moving view creation into OneDrive puts that configuration in front of people who may never have opened a library's SharePoint view menu. The likely support effect is calls of the form "the library looks different" or "my files are missing" that trace back to a view someone changed.
 
-The feature is launched and Microsoft Learn documents no admin setting for it, so each user chooses whether to use it. Who may add public views is still decided by SharePoint permission levels: the **Manage Lists** permission covers adding or removing public views of a list, and the **Edit** level, which the Members group holds by default, includes it. Plan for site members to be able to shape shared views from OneDrive, and tell site owners.
+The feature is launched and Microsoft Learn documents no admin setting for it, so each user chooses whether to use it. SharePoint Edit includes Manage Lists, which permits adding and removing public views; confirm which view types OneDrive exposes before briefing members.
 
 ## Risk assessment
 
@@ -112,10 +119,10 @@ The feature is launched and Microsoft Learn documents no admin setting for it, s
 - No change described. Adding or removing public views needs **Manage Lists**; creating, changing and deleting personal views needs **Manage Personal Views**. In the default levels, Read includes neither.
 
 **Autonomy & actions**
-- No change: the feature acts only when a user edits a view.
+- The roadmap describes users switching between existing views and creating and managing views.
 
 **Change & support**
-- A member with the Edit level can alter a library's public views from OneDrive, which other users then see. Microsoft's site permissions page notes that the permissions of the default Owners, Members and Visitors groups can't be modified on team sites connected to a Microsoft 365 group.
+- SharePoint Edit includes Manage Lists, which permits adding and removing public views; confirm which view types OneDrive exposes before briefing members. Microsoft's site permissions page notes that the permissions of the default Owners, Members and Visitors groups can't be modified on team sites connected to a Microsoft 365 group.
 - View updates are recorded in the audit log as **Updated list view** (ListViewUpdated), which gives a way to trace a changed view.
 
 ## Cost and licensing
@@ -156,34 +163,29 @@ The feature is launched and Microsoft Learn documents no admin setting for it, s
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether document library views are available in OneDrive on the web, tenant-wide</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026). Who may add views is decided by SharePoint site permission levels.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Searching the audit log for updated SharePoint list views</strong><br><small>Tenant</small><br><small class="controls__note">Needs the View-Only Audit Logs or Audit Logs role. Microsoft has not stated whether view changes made from OneDrive are logged under this operation.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations ListViewUpdated</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Searching the audit log for updated SharePoint list views</strong><br><small>Tenant</small><br><small class="controls__note">Portal searches require View-Only Audit Logs or Audit Logs in Microsoft Purview; using Search-UnifiedAuditLog requires View-Only Audit Logs or Audit Logs in Exchange admin center.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Search-UnifiedAuditLog -StartDate &lt;ExDateTime&gt; -EndDate &lt;ExDateTime&gt; -Operations ListViewUpdated</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no tenant, site or user setting that turns library views in OneDrive on or off at the time of writing (December 2026). The practical control is the site's permission levels, which decide who may add public views (Manage Lists) and personal views (Manage Personal Views); see [Permission levels in SharePoint](https://learn.microsoft.com/sharepoint/understanding-permission-levels). Site owners manage these; on team sites connected to a Microsoft 365 group, the page notes that the default groups' permissions can't be modified.
 
-Searching the audit log needs the View-Only Audit Logs or Audit Logs role in the Microsoft Purview portal.
+Searching the audit log in the Microsoft Purview portal needs the View-Only Audit Logs or Audit Logs role there.
 
 ## Open questions
 
 - Does a view created from OneDrive on the web become a public view of the library, a personal view, or does the user choose? Watch the OneDrive help pages and Microsoft Learn.
 - Does OneDrive apply SharePoint's Manage Lists and Manage Personal Views permissions in the same way as the SharePoint library page?
-- Are view changes made from OneDrive recorded under ListViewUpdated in the audit log, and is view creation or deletion recorded as its own operation?
+- Is view creation or deletion recorded in the audit log as its own operation?
 - Will Microsoft add an admin setting to turn library views in OneDrive off for a tenant? Watch Message center.
 
 <!-- rationale
 risk: Low. Views change how a library's content is organised and displayed; who may add public or personal views stays with SharePoint's existing Manage Lists and Manage Personal Views permissions.
 cost: Low. OneDrive comes with Microsoft 365, Office 365 and SharePoint plans, and Microsoft publishes no separate licence or meter for this feature; the cost is communication and service desk time.
-impact: Medium. OneDrive web users who open SharePoint libraries see views there, and members of a library may see public views that colleagues create from OneDrive.
+impact: Medium. OneDrive web users who open SharePoint libraries can switch, create and manage views there, according to the roadmap.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; Risk assessment: Change & support; rationale: impact / applicability: Members with Edit can alter public library views from OneDrive, and colleagues can see public views created there. | Found: Searched: OneDrive document library views create manage public personal; "OneDrive" "views" "public view" "personal view". Read permission levels and choose-library-view. The roadmap does not identify view types; SharePoint permissions do not establish which types OneDrive exposes. | Fix: Replace the definitive OneDrive public-view statements in Why it matters and Change & support with: 'SharePoint Edit includes Manage Lists, which permits adding and removing public views; confirm which view types OneDrive exposes before briefing members.' Set the impact rationale to: 'Medium. OneDrive web users who open SharePoint libraries can switch, create and manage views there, according to the roadmap.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when a user edits a view. | Found: Searched: OneDrive document library views permissions sharing changes user edits switches; "OneDrive" "document library views" "automatically". Read the roadmap and choose-library-view. No source establishes this exclusive condition; the roadmap also describes switching existing views. | Fix: Replace the bullet with: 'The roadmap describes users switching between existing views and creating and managing views.'
-- [contradicted, blocker] controls[1].note; Governance controls: final paragraph / role: The shared audit-control role guidance supplies the permissions required for both the portal search and its PowerShell equivalent. | Found: Currently, Exchange admin center permissions are required to enable or disable auditing and to access audit cmdlets. Use the existing Audit Logs and View-Only Audit Logs roles in Exchange admin center to grant access to audit cmdlets. | Fix: Replace the role sentence in controls[1].note with: 'Portal searches require View-Only Audit Logs or Audit Logs in Microsoft Purview; using Search-UnifiedAuditLog requires View-Only Audit Logs or Audit Logs in Exchange admin center.' Qualify the final Governance controls sentence as 'Searching the audit log in the Microsoft Purview portal needs the View-Only Audit Logs or Audit Logs role there.' Source: https://learn.microsoft.com/purview/audit-get-started. | Source: https://learn.microsoft.com/purview/audit-get-started
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Governance guidance: At rollout / behaviour: A public library view is visible to everyone who uses that library. | Found: Views created by using Copilot in SharePoint are public views and are visible to everyone who uses the document library. | Fix: Add https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-create-views to sources for the public-view visibility definition only; do not use its Copilot-specific behaviour as evidence about OneDrive. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-create-views#enter-a-custom-prompt
-- [supported, minor] controls[1].note; Open questions: audit logging / applicability: Microsoft has not separately stated that OneDrive-originated SharePoint view updates use ListViewUpdated. | Found: Updated list view | ListViewUpdated | A user updated a SharePoint list view by modifying one or more properties. | Fix: Replace the audit row's applicability caveat with: 'ListViewUpdated covers a user updating a SharePoint list view by modifying one or more properties.' The documented reach is SharePoint view updates; it is not restricted to a particular editing surface. Remove the matching applicability question, retaining any question about creation or deletion events. | Source: https://learn.microsoft.com/purview/audit-log-activities
+- [supported, minor] What's changing; Governance guidance: At rollout / behaviour: A personal SharePoint view can be seen only by its creator. | Found: You can create a personal view (that only you can see) or, if you have permissions to do so, you can create a public view for everyone who uses the list to see. | Fix: Add https://support.microsoft.com/en-us/office/create-change-or-delete-a-view-of-a-list-or-library-27ae65b8-bc5b-4949-b29b-4ee87144a9c9 to sources with the title 'Create, change, or delete a view of a list or library' to support the personal-view definition. | Source: https://support.microsoft.com/en-us/office/create-change-or-delete-a-view-of-a-list-or-library-27ae65b8-bc5b-4949-b29b-4ee87144a9c9
 -->

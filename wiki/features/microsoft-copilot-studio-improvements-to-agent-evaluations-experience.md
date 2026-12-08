@@ -121,17 +121,19 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 108 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 98 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 107
+  claims: 98
+  confirmed: 96
   unconfirmed: 1
-  contradicted: 0
+  contradicted: 1
   attempts: 0
   hash: "984c013b479e94989ef73a6aa06066f0"
 ---
@@ -246,11 +248,12 @@ cost: Variable. Microsoft documents that evaluating Copilot harness agents can c
 impact: Low. Makers who build and test agents notice the change; end users and most administrators do not.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Richer explanations and cited knowledge sources will put more source material in results. | Found: Searched: Copilot Studio evaluations reasoning traces results access only maker initiated new views tool side effects isolated. Read roadmap, analytics-agent-evaluation-results and agents-experience/analytics-agent-evaluation-view; no additional-content guarantee found. | Fix: Replace the sentence with 'Treat the planned richer explanations and cited knowledge sources as a potential additional exposure to review.' Neither the roadmap nor the evaluation documentation specifies how much additional source content these views will reveal.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Richer explanations and cited knowledge sources will put more of the agent's source material in results. | Found: Searched: Copilot Studio evaluations reasoning traces cited knowledge new results visibility tool side effects isolated sandbox. Read roadmap, standard evaluation results and Copilot evaluation view; no promise of additional source-content disclosure found. | Fix: Replace the sentence with: 'Treat the planned richer explanations and cited knowledge sources as a potential additional exposure to review.' The roadmap does not specify how much additional source content the views will reveal.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Caps / cost: Environment allocations and agent monthly limits are general controls for containing credit spend. | Found: An agent's monthly limit doesn't stop the agent flows that the agent calls. Agent flows are billed and checked for capacity separately | Fix: Add to the Caps paragraph: 'An agent monthly limit does not stop agent flows it calls; those flows are billed and checked against environment capacity separately. Manage the environment allocation, tenant-capacity draw and pay-as-you-go billing plan to control that consumption.' The existing allocation note already warns that pay-as-you-go usage can continue. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
-- [supported, minor] Governance controls: maker side / admin-path: Share in the agent's Copilot Studio menu is the entry point for assigning Agent viewer. | Found: Open the agent and select the three dots (**...**) > **Share** ... Under **Has permissions for this agent as**, select **Agent viewer** from the role list. | Fix: Expand the parenthesis to 'Copilot Studio > agent > Share > user or group > Has permissions for this agent as > Agent viewer'. The existing prose reaches the sharing page but leaves the role-selection steps to the linked documentation. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
+- [supported, minor] Cost and licensing: Caps / cost: Environment allocation and agent monthly limits are general Copilot Studio controls for containing credit spend. | Found: An agent's monthly limit doesn't stop the agent flows that the agent calls. Agent flows are billed and checked for capacity separately | Fix: Add to the Caps paragraph: 'An agent monthly limit does not stop agent flows it calls; those flows are billed and checked for capacity separately. Manage the environment allocation, tenant-capacity draw and pay-as-you-go billing plan to control that consumption.' | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
+- [supported, minor] Governance controls: maker side / admin-path: Share in the agent's Copilot Studio menu is the entry point for assigning Agent viewer. | Found: Open the agent and select the three dots (**...**) > **Share**. ... Under **Has permissions for this agent as**, select **Agent viewer** from the role list. | Fix: Replace the parenthesis with '(Copilot Studio > agent > Share > user or group > Has permissions for this agent as > Agent viewer)'. The current route reaches sharing but stops before selecting the role. | Source: https://learn.microsoft.com/microsoft-copilot-studio/analytics-agent-evaluation-results
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks the reader to decide which makers may access evaluations, but the controls table has no sharing/access row. | Found: Decide which makers may evaluate agents that use sensitive knowledge ... On the maker side, the **Agent viewer** sharing role controls who can manage an agent's evaluations ... It is not in the table | Fix: Remove the first Before rollout checklist bullet, 'Decide which makers may evaluate agents that use sensitive knowledge, because any maker with access can see the linked test sets.' This resolves the checklist/table mismatch without adding a control row.
 -->

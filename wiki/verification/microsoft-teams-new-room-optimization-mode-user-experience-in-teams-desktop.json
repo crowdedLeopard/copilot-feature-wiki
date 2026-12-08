@@ -1,0 +1,832 @@
+{
+  "slug": "microsoft-teams-new-room-optimization-mode-user-experience-in-teams-desktop",
+  "roadmapId": 564912,
+  "title": "Microsoft Teams: room optimisation mode replaces shared display mode in Teams desktop",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "2 blocking findings (claims 22, 62)"
+    ]
+  },
+  "counts": {
+    "claims": 62,
+    "confirmed": 60,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The documented commands, transcription path and meeting room behaviours check out. However, the default is labelled unknown despite documented automatic activation, and the low cost rating conflicts with the add-on licensing required for speaker recognition.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The new room optimisation mode replaces shared display mode, moves its location and enables or disables room-specific features.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new room optimization mode replaces shared display mode, has a new location, and enables or disables room-specific features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The change concerns laptop meetings in spaces such as focus or huddle rooms without a Teams Rooms system.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can more easily use their laptop for meetings and collaboration in spaces like focus or huddle rooms that don’t yet have a Teams Rooms system.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft's support article calls the desktop experience meeting room mode.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Meeting room mode optimizes the Teams Desktop meeting interface for use in meeting rooms in the absence of more capable room solutions like Microsoft Teams Rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment; Governance guidance; controls[5].note",
+      "type": "admin-path",
+      "claim": "Users can turn the mode on or off during a Teams meeting through More > Settings > Optimize for room.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "If meeting room mode is not automatically enabled for you in your Teams meeting, select More > Settings > Optimize for room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The mode selects the room peripherals as the active speaker, microphone and camera.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Activates the in-room audio and video peripherals as your active speaker, microphone, and camera to save time and ensure personal devices are not used by mistake.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The mode opens a separate window for output on an external display.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Simplifies content sharing by showing a new window for clean output on an external display",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Controls and notes remain on the personal device.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "while protecting your private information by leaving controls and notes on your personal device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Only the meeting window is broadcast to the room screen.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Teams broadcasts only what is in your meeting window directly onto the TV.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Turning on the mode enables speaker attribution and identification when the appropriate policies are enabled.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Enables speaker attribution and identification if the appropriate policies are enabled, improving AI meeting features like Recap and Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The mode disables voice isolation so other people in the room can be heard.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Disables voice isolation so in-room users other than the host can be heard clearly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The participants menu shows the room with in-room users underneath.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Displays the room in the participants menu and lists in-room users underneath it for accurate representation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Connecting a room audio peripheral through USB prompts a Room Audio suggestion when the peripheral is known to be in a shared space.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "If a connected peripheral is known to be in a shared space (for example, if it has been used by multiple unique people), Teams will suggest the Room Audio option from the meeting pre-join screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Teams transitions automatically to Room Audio for a connected peripheral Microsoft recognises as commonly found in meeting rooms.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "If a connected peripheral is known to Microsoft as a device commonly found in meeting rooms, Teams will automatically transition you to the Room Audio option. This optimizes room mode when you join.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Teams transitions automatically to Room Audio for a peripheral an administrator has associated with a BYOD room.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "If the connected peripheral has been associated to a BYOD room by an IT admin, Teams will automatically transition the user to the Room Audio option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Disconnecting the BYOD device ends meeting room mode.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Disconnecting your BYOD device will end meeting room mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default state is unknown because Microsoft has not stated what happens on arrival if nobody acts.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "If a connected peripheral is known to Microsoft as a device commonly found in meeting rooms, Teams will automatically transition you to the Room Audio option. This optimizes room mode when you join.",
+      "severity": "blocker",
+      "fix": "Set defaultState to on: the standard asks what happens for the intended users without admin action, not whether every user receives the redesign at once. Replace both statements that arrival behaviour is unstated with: 'Meeting room mode can activate automatically when a connected audio peripheral is recognised by Microsoft as common in meeting rooms, or has been associated with a BYOD room by an administrator; users can also activate it manually.' Cite https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Speaker recognition identifies in-room speakers and attributes their contributions in transcripts using voice profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "With speaker recognition, speakers can be identified during live transcription in shared meeting rooms, ensuring clear and precise voice capture for every participant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Voice signatures are stored in the organisation's tenant in the Microsoft Cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "Each person gets a unique voice signature, stored securely in your organization's tenant in the Microsoft Cloud",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "At pre-join, Teams scans connected displays and USB audio/video peripherals and transmits peripheral data to the cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "When a user enters the prejoin screen of a meeting, any connected displays and USB audio/video peripherals are scanned and transmitted to the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Microsoft states that peripheral data collection collects no personally identifiable data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "No personally identifiable data is collected",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Breakout rooms are unsupported in meeting room mode.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "Breakout rooms aren't supported when in meeting room mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "Together mode shows a blank room host view on the laptop.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+      "quote": "When using Together mode, you'll see a blank screen on the room host view on your laptop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The meeting room mode support article names no licence for the mode itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"meeting room mode\" \"license\"' and 'Teams \"shared display mode\" \"license\"'; opened the complete cited support article, Use meeting room mode in Microsoft Teams. It names no licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "BYOD speaker recognition requires Teams Premium or Copilot for the room host, the person connecting their laptop to the speaker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "Room hosts should have either Teams Premium or Copilot license. The room host is the person who connects their laptop to the Intelligent Speaker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing: Portal",
+      "type": "licensing",
+      "claim": "Access to the Pro Management portal needs at least one Pro, Premium or Teams Shared Device licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license.",
+      "severity": "minor",
+      "fix": "Keep the cited portal requirement but change 'Teams Shared Device' to 'Teams Shared Space (formerly Teams Shared Device)' in the licensing notes and Portal paragraph. Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/microsoft-teams-add-on-licensing, which states that the licence was named Microsoft Teams Shared Devices before April 2026."
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is add-on, reflecting the premium entitlement for BYOD speaker recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience",
+      "quote": "Teams Premium is an add-on license that provides the following enhancements to Teams:",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/enhanced-teams-experience to sources as 'Microsoft Teams Premium - Overview for admins'; it documents the add-on classification, while the already cited voice recognition article establishes its BYOD applicability."
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented specifically for meeting room mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams meeting room mode Optimize for room default automatic rollout license pricing meter', 'Teams \"meeting room mode\" \"pricing\"', '\"room optimization\" pricing meter'; opened the support, BYOD rooms and voice recognition articles; no feature meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "BYOD speaker recognition uses the Teams desktop client on Windows or macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "BYOD Rooms: Teams Desktop Client on Windows or macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Policy timing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Assigned voice recognition policies can take up to 48 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "After a policy is assigned, it can take up to 48 hours to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "People must have an enrolled voice profile to be identified in a meeting space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "End users must have their voice profile enrolled to be identified in a meeting space.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment; Governance guidance; Governance controls; controls[4].governs",
+      "type": "applicability",
+      "claim": "Speaker identification requires transcription to be enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "Identification requires transcription to be enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Open questions: hybrid deployments",
+      "type": "behaviour",
+      "claim": "The voice recognition article also includes a BYOD identification exclusion alongside its hybrid deployment requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+      "quote": "Hybrid deployments are supported only if Teams can access the organizer’s calendar in the cloud. BYOD scenarios aren't supported for identification features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Scope: Prerequisites; Governance controls; controls[5].note",
+      "type": "applicability",
+      "claim": "Peripheral data collection remains a prerequisite for automatic activation of the linked BYOD room experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "The Teams BYOD and Desk solution requires peripheral data sent from users to automatically activate BYOD end user experiences",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsBYODAndDesksPolicy -Identity <policy name> -DeviceDataCollection Disabled to disable collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Import-Module MicrosoftTeams\nSet-CsTeamsBYODAndDesksPolicy -Identity \"Test\" -DeviceDataCollection Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Teams admin center path for the per-user DeviceDataCollection setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'DeviceDataCollection TeamsBYODAndDesksPolicy Teams admin center assign policy user group'; opened BYOD rooms and bookable desks; searched Teams settings and policies reference for DeviceDataCollection and BYOD. No setting-specific UI path found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling DeviceDataCollection stops those users' BYOD and desk data, affecting automatic experiences and reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Disabling this setting for certain users will cause BYOD and desk information to cease flowing to the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Grant-CSTeamsBYODAndDesksPolicy -PolicyName <policy name> -Identity <user> assigns a BYOD and desks policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Grant-CSTeamsBYODAndDesksPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No UI assignment path is documented specifically for BYOD and desks policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"TeamsBYODAndDesksPolicy\" \"admin center\"'; opened bookable desks and searched Teams settings and policies reference for BYOD. Generic policy assignment guidance surfaced but no BYOD-policy UI assignment path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].governs; controls[1].note",
+      "type": "command",
+      "claim": "The cited BYOD policy documentation also shows group and tenant-wide assignment forms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Grant-CSTeamsBYODAndDesksPolicy -Group\nGrant-CSTeamsBYODAndDesksPolicy -Global -PolicyName Test",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "The bookable desks page says the peripheral data policy is off by default in government clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "For government clouds, this policy is off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].api; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsAIPolicy -Identity <policy name> -SpeakerAttributionForBYOD Disabled disables BYOD speaker attribution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps",
+      "quote": "Set-CsTeamsAIPolicy -Identity Test -SpeakerAttributionForBYOD Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].ui; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no Teams admin center path for SpeakerAttributionForBYOD.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SpeakerAttributionForBYOD Teams AI policy Teams admin center assign users groups'; opened voice recognition and Set-CsTeamsAIPolicy; searched Teams settings and policies reference for SpeakerAttribution and AI policies. No setting-specific UI path found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "SpeakerAttributionForBYOD accepts Enabled or Disabled and enables identification when Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps",
+      "quote": "Setting to \"Enabled\" turns on speaker attribution in BYOD scenarios while \"Disabled\" will turn off the function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "SpeakerAttributionForBYOD defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps",
+      "quote": "This setting can be set to Enabled or Disabled, and will be enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].api; Scope: Roles",
+      "type": "command",
+      "claim": "Grant-CsTeamsAIPolicy -PolicyName <policy name> -Identity <user> assigns a Teams AI policy through MicrosoftTeams PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy?view=teams-ps",
+      "quote": "Grant-CsTeamsAIPolicy -PolicyName Test -Identity testuser@test.onmicrosoft.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No UI assignment path is documented specifically for Teams AI policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"TeamsAIPolicy\" \"admin center\" assignment'; opened Grant-CsTeamsAIPolicy and searched Teams settings and policies reference for AI policies. Results gave PowerShell and generic assignment guidance, not a Teams-AI-policy UI path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].governs; controls[3].note",
+      "type": "command",
+      "claim": "Grant-CsTeamsAIPolicy also documents -Group with -Rank and -Global for tenant assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy?view=teams-ps",
+      "quote": "GrantToGroup: [-Group] <String> -Rank <Int32>\nGrantToTenant: [[-PolicyName] <String>] [-Global]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Transcription is configurable in Teams admin center > Meetings > Meeting policies > policy > Transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit or create a new one.\nToggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true enables transcription in that meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].note",
+      "type": "default",
+      "claim": "Transcription is On by default in new meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[4].scope; controls[4].note",
+      "type": "applicability",
+      "claim": "The meeting transcription policy controls users' transcription generally, rather than only BYOD rooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Transcription is both a per-organizer and per-user policy setting. For meetings and events to include transcripts, the organizer must have this setting turned on. The user who starts the recording or transcript must also have this setting turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[5].ui; controls[5].api; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant admin switch for meeting room mode itself is documented on either UI or automation surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams meeting room mode shared display mode disable admin policy PowerShell'; opened the meeting room mode support article, BYOD rooms and Teams policy reference. Found DeviceDataCollection and user controls, but no separate tenant switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Portal; Scope: Roles",
+      "type": "behaviour",
+      "claim": "Administrators associate peripherals with BYOD rooms in the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "A BYOD peripheral may be associated to a BYOD room in Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions: known meeting-room devices",
+      "type": "absence",
+      "claim": "The support article does not explicitly connect automatic activation for Microsoft-recognised devices to DeviceDataCollection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams meeting room mode shared display mode disable admin policy PowerShell'; opened the full meeting room mode support article and BYOD rooms. The support article lists the recognised-device condition without naming DeviceDataCollection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Open questions: existing preferences",
+      "type": "record",
+      "claim": "The roadmap does not describe how existing shared display mode preferences carry over.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The new room optimization mode replaces shared display mode, has a new location, and enables or disables room-specific features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "A low cost rating describes the change despite its documented add-on entitlement for room hosts using speaker recognition.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "cost: \"low\"; licensing.model: \"add-on\"; \"speaker recognition in BYOD rooms needs the room host to hold Teams Premium or a Copilot licence.\"",
+      "severity": "blocker",
+      "fix": "Set cost to medium under the standard's 'add-on licences for a subset of users' definition. Replace the cost rationale with: 'Medium. BYOD speaker recognition requires the room host to hold Teams Premium or Copilot; hosts without either entitlement need an add-on licence. Policy configuration and user communication also take admin time.' The requirement is documented at https://learn.microsoft.com/microsoftteams/rooms/voice-recognition."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T07:36:24.788Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=564912",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/use-shared-display-mode-in-meeting-rooms-a59c6886-9028-44da-a3cc-5563be40a214",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/voice-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether the Teams client sends peripheral data that automatically activates BYOD room experiences",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "reachable": true,
+        "token": "Set-CsTeamsBYODAndDesksPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users, groups or the whole tenant a BYOD and desks policy applies to",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+        "reachable": true,
+        "token": "Grant-CSTeamsBYODAndDesksPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether speaker attribution runs in BYOD rooms",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsAIPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users or groups get a custom Teams AI policy",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsaipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Grant-CsTeamsAIPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether users can transcribe meetings, which speaker identification requires",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users can transcribe meetings, which speaker identification requires",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

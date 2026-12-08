@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Learn's requirements page says Microsoft Copilot needs a Microsoft Copilot licence plus a qualifying prerequisite licence. The Anthropic pages name no separate licence or price for Claude models."
+  notes: "Learn's requirements page says users need a Microsoft Copilot licence. Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. The Anthropic pages name no separate licence or price for Claude models."
 audiences: ["m365-admin","security","compliance","change-adoption"]
 tags: ["anthropic","m365-copilot","copilot-studio","admin-controls","m365-admin-center","data-governance"]
 sources:
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Application card: Microsoft Copilot (for organizations)"
+    url: "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card"
     kind: "learn"
   - title: "copilotAdminSetting resource type"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting"
@@ -67,7 +70,7 @@ controls:
     note: "For regions where Anthropic is on by default. Users then have no option to use Claude models. Copilot Studio and Power Platform have further settings in the Power Platform admin center."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-11-25"
+updated: "2026-12-08"
 roadmapModified: "2026-04-27T23:15:13"
 changes:
   - date: "2026-11-24"
@@ -84,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-08"
+    note: "Corrected after the independent check: Microsoft Copilot licensing now says it can be bought without a qualifying Microsoft 365 subscription, and the application card is cited for Anthropic and OpenAI as subprocessors."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "702dcf5815ed7593c792a817b237761b"
+  contradicted: 0
+  attempts: 0
+  hash: "e47dc47c085246e46bb375db0f1c9f75"
 ---
 
 ## What's changing
@@ -132,7 +139,7 @@ In the EU, EFTA and UK, Learn's general default is the reverse: Claude models ar
 
 ## Cost and licensing
 
-Learn's "Microsoft Copilot requirements" page says users need a Microsoft Copilot licence and a qualifying prerequisite licence for Microsoft Copilot, and that Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. The Anthropic pages read for this briefing ("Claude models from Anthropic in Microsoft Online Services" and "Assign AI provider access to users and groups") describe terms and controls and name no separate licence, price or meter for Claude models at the time of writing (November 2026).
+Learn's "Microsoft Copilot requirements" page says users need a Microsoft Copilot licence. Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot. The same page says Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription. The Anthropic pages read for this briefing ("Claude models from Anthropic in Microsoft Online Services" and "Assign AI provider access to users and groups") describe terms and controls and name no separate licence, price or meter for Claude models at the time of writing (November 2026).
 
 The indirect cost is admin time: choosing or building security groups, setting the assignment and answering questions from users left out. A separate admin step is needed for Copilot Studio and Power Platform: Learn says enabling a provider in Microsoft 365 does not automatically make its models available in Power Platform.
 
@@ -189,12 +196,4 @@ Anthropic models with Data Retention have their own opt-in in the Microsoft 365 
 risk: Medium. Learn says Claude models are on by default for most commercial customers and sit outside the EU Data Boundary; Learn does not state the default for the new user and group assignment control.
 cost: Low. The Learn pages read name no separate licence, price or meter for Anthropic models; the known cost is admin time and the Copilot licence users already need.
 impact: Medium. Only users left out of an assignment notice, because Copilot features that depend on Anthropic may be unavailable to them or behave differently; admins make the change.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot requires a qualifying prerequisite licence in addition to the Copilot licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the prerequisite-licence assertion in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements as the source. Its live text and https://learn.microsoft.com/copilot/plan/copilot-license-options both explicitly allow standalone purchase; older search excerpts still show the previous prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Claude models use a different processor from OpenAI models. | Found: Anthropic is a subprocessor for Microsoft Copilot. ... OpenAI is a subprocessor for Microsoft Copilot. | Fix: Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card to sources for the sentence identifying the different processors. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card
 -->

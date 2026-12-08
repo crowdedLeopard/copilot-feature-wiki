@@ -76,10 +76,12 @@ changes:
     note: "Corrected after the independent check: the licence-count checklist step now says assigned licences, the web app policy path now includes the app and feature selections, and the checklist step pointing to an access control missing from the table was removed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -176,8 +178,8 @@ cost: Low. Learn ties intelligent summaries to tenants with 50 or more Copilot o
 impact: Low. Microsoft's notice names admins who use the Copilot Dashboard as the people affected and says there is no user workflow impact.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: individual user/group access paragraph / admin-path: Learn documents a user/group access route at Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups. | Found: Manage access to the Viva Insights web app for individual users and groups ... Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. ... At the top, select Groups. | Fix: Keep the printed route, but replace 'Learn also describes a separate way to manage which individual users and groups can open the Copilot Dashboard' with 'Learn also describes a way to manage individual users and groups who can access the Viva Insights web app'. Replace the final sentence with 'This route manages access to the Viva Insights web app, not intelligent summaries alone; Learn says the previous dashboard-only controls are no longer available.' Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Governance controls: individual user/group access paragraph / admin-path: Learn documents Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users or Groups as a separate way to manage dashboard access. | Found: ## Manage access to the Viva Insights web app for individual users and groups *Applies to: AI Administrator* | Fix: Keep the printed route, but replace 'Learn also describes a separate way to manage which individual users and groups can open the Copilot Dashboard' with 'Learn also describes a way to manage individual users and groups who can access the Viva Insights web app'. Replace the final sentence with 'This route manages access to the Viva Insights web app, not intelligent summaries alone; Learn says the previous dashboard-only controls are no longer available.' Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

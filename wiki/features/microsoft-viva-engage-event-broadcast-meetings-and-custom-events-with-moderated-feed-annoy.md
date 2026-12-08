@@ -97,7 +97,7 @@ controls:
     note: "Controls Q&A in Teams meetings and events. Engage meetings follow Teams meeting and webinar policies; the Engage feed is synchronised with Teams. Engage event moderation and anonymous engagement are organiser and co-organiser options."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-12-04"
+updated: "2026-12-08"
 roadmapModified: "2026-05-18T22:30:51"
 changes:
   - date: "2026-11-21"
@@ -124,26 +124,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-08"
+    note: "Correction: removed the outdated statement that Learn has no page on these capabilities; the anonymous-questions risk now states Learn's Viva Engage event storage and compliance rule instead of applying the Teams Q&A mailbox rule to the Engage feed."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 82
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "3cf18fcfd09f48d3dc638c59f26b49e2"
+  claims: 85
+  confirmed: 85
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dca68af157408dbdf7479a9f69d339c0"
 ---
 
 ## What's changing
 
 The roadmap item adds capabilities to Events in Viva Engage: Broadcast for large-scale produced events, events based on meetings, and custom events. Organisers get support for moderating posted questions and conversations, attendees can post questions anonymously, and an Events landing page gives attendees and organisers one place for the "Before", "During" and "After" of an event. The item is Launched, General Availability, with a target of April CY2026, for Worldwide (Standard Multi-Tenant) on Android, iOS and Web.
 
-Microsoft Learn has no page that describes these capabilities at the time of writing (November 2026), so their behaviour on this page is the roadmap's description. Learn does show the direction of travel: the Viva Engage service description says Engage will retire live events powered by Teams Live Events effective April 15, 2026, with already scheduled events supported through February 28, 2027, and encourages customers to move to events in Engage powered by Teams town hall.
+Microsoft Learn shows the direction of travel: the Viva Engage service description says Engage will retire live events powered by Teams Live Events effective April 15, 2026, with already scheduled events supported through February 28, 2027, and encourages customers to move to events in Engage powered by Teams town hall.
 
 Microsoft's notice MC1552394 (published 13 November 2026, updated 23 November 2026) sets a date. From December 7, 2026, users can no longer create new events with the legacy live event option in Viva Engage, which appears as the link "Want to schedule an event with the legacy live event feature? Click here." Previously scheduled legacy events run as planned. The notice says Engage events stay available from communities and storylines with no change to how they work: Broadcast events (powered by Teams town hall), Meeting events (powered by Teams webinar) and Async events. The notice gives an act-by date of 2026-12-07.
 
@@ -159,7 +163,7 @@ Anonymous posting and large audiences also change what an organiser can be asked
 
 **Data exposure**
 
-- Anonymous questions: for Q&A in Teams meetings and events, Microsoft documents that when the organiser enables anonymous posting, the questions attendees post are ingested into the organiser's mailbox for eDiscovery. Microsoft Support says anonymous Engage event posts and comments are not associated with the user all through compliance ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event)), and its Engage events overview says data storage, export, eDiscovery and retention policies adhere to the Engage service description ([Engage events overview](https://support.microsoft.com/viva/engage/engage-events-overview)). For the event feed presented as Q&A within Teams, the documented Teams Q&A mailbox-ingestion rule applies; Microsoft does not separately describe mailbox ingestion for questions posted directly in Engage.
+- Anonymous questions: for Q&A in Teams meetings and events, Microsoft documents that when the organiser enables anonymous posting, the questions attendees post are ingested into the organiser's mailbox for eDiscovery. Microsoft Support says anonymous Engage event posts and comments are not associated with the user all through compliance ([Organize an Engage event](https://support.microsoft.com/viva/engage/organize-an-engage-event)), and its Engage events overview says data storage, export, eDiscovery and retention policies adhere to the Engage service description ([Engage events overview](https://support.microsoft.com/viva/engage/engage-events-overview)). Microsoft Learn says Viva Engage event content is stored as messages in Viva Engage storage and is ingested for eDiscovery and retained through Exchange-based compliance copies by using Microsoft Purview ([Manage Q&A in Teams meetings and events](https://learn.microsoft.com/microsoftteams/manage-qna-for-teams)).
 - Calendar invitations: Engage can send invitations to subscribed internal and external community members, subject to their preferences and organisational policies. The **Send calendar invitations** option is off by default and is set per event by the organiser.
 
 **Security & identity**
@@ -236,11 +240,4 @@ The events policy setting decides who can create Teams events optimised for a la
 risk: Medium. Attendees can post questions anonymously and events can reach large audiences, and Teams policies govern the live event layer while organisers manage feed engagement; the legacy live event creation option in Engage also ends on 7 December 2026.
 cost: Medium. Larger broadcasts can require Teams Attendee Capacity Pack add-on licences for organisers; migration and guidance updates also take admin and organiser time.
 impact: Medium. Event organisers and communications teams notice first, because the legacy live event option in Engage is removed on 7 December 2026; attendees notice moderation and anonymous posting.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn has no page describing these capabilities, so their behaviour here is the roadmap description. | Found: Where Q&A content is stored, and which policies govern it, depends on whether Q&A is used in a Teams meeting or event (Teams Q&A) or in a Viva Engage event. | Fix: Remove the outdated sentence beginning 'Microsoft Learn has no page'. Current https://learn.microsoft.com/microsoftteams/manage-qna-for-teams explicitly documents Viva Engage event storage, anonymous posting, moderation and retention; the November 2026 caveat no longer describes the documentation available for this run. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
-- [unsupported, blocker] Risk assessment: Anonymous questions, sentence beginning 'For the event feed' / applicability: Presenting the Engage event feed as Q&A within Teams makes the Teams Q&A organiser-mailbox ingestion rule apply to that feed. | Found: Searched: Engage event feed mailbox Q&A; Engage events anonymous Exchange. Read manage-qna-for-teams and Support's broadcasts-in-engage-events, meetings-in-engage-events, organize-an-engage-event and engage-events-overview; synchronization does not establish this mailbox rule. | Fix: Replace 'For the event feed presented as Q&A within Teams, the documented Teams Q&A mailbox-ingestion rule applies' with 'Microsoft Learn says Viva Engage event content is stored as messages in Viva Engage storage and is ingested for eDiscovery and retained through Exchange-based compliance copies using Microsoft Purview.' Cite https://learn.microsoft.com/microsoftteams/manage-qna-for-teams. Its current guidance distinguishes Viva Engage events from Teams Q&A; neither that distinction nor the synchronization statement establishes an organiser-mailbox destination for this feed.
 -->

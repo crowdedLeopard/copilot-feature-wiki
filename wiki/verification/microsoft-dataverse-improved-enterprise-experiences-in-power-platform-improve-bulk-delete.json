@@ -3,7 +3,7 @@
   "roadmapId": 576810,
   "title": "Microsoft Dataverse: bulk delete gains run details and solution-aware jobs",
   "status": "verified-with-gaps",
-  "date": "2026-11-25",
+  "date": "2026-12-08",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 51,
-    "confirmed": 50,
+    "claims": 53,
+    "confirmed": 52,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 1,
     "minor": 3
   },
-  "summary": "The briefing passes: its roadmap facts, immediate execution of imported jobs, permissions and documented operations are supported. The comparison calling bulk delete one of the few tools for deleting records at scale is unsubstantiated; the control paths and API presentation also need small clarifications.",
+  "summary": "The briefing passes: its bulk delete behaviour, permissions and API operations are supported. The comparison calling bulk delete one of very few tools is unsubstantiated; the control paths and inline request body also need minor corrections.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; Scope",
+      "where": "front matter: products; What's changing; Scope",
       "type": "record",
-      "claim": "The change concerns Microsoft Dataverse.",
+      "claim": "The roadmap change concerns Microsoft Dataverse.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Dataverse\"]",
@@ -42,37 +42,15 @@
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target date is June CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"June CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview date is April CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"April CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The record lists General Availability and Preview as release phases.",
+      "claim": "The release phases listed are General Availability and Preview.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
@@ -80,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only listed cloud; GCC, GCC High and DoD are not listed.",
@@ -91,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Web.",
+      "claim": "The roadmap lists Web as the platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -102,32 +80,43 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: defaultState; What's changing; Scope",
-      "type": "default",
-      "claim": "The change is on automatically, described by the roadmap as enabled for end users automatically.",
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is June CY2026.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enabled for:\n\nEnabled for end users automatically",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes clearer job-level and record-level bulk delete error details.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Bulk delete now provides clear, job‑ and record‑level error details through an intuitive user interface.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes clearer job- and record-level error details through a user interface.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Bulk delete now provides clear, job- and record-level error details through an intuitive user interface.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap describes solution-aware bulk delete configurations that can move between environments.",
+      "claim": "The roadmap describes solution-aware configurations that can move between environments.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Bulk delete configurations are now solution aware, allowing deletion jobs to be safely transported across environments.",
@@ -135,10 +124,142 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Scope",
+      "type": "default",
+      "claim": "The default state is on, based on automatic enablement for end users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enabled for end users automatically",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
-      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "Bulk deletion is reached through Power Platform admin center > Manage > Environments > environment > Settings > Data management > Bulk deletion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "Expand Data management, then select Bulk deletion.\n6. Select New to run the Bulk Deletion Wizard to create a bulk deletion job with the records you want to delete.",
+      "severity": "minor",
+      "fix": "For job creation, set controls[0].ui.path to 'Manage > Environments > environment > Settings > Data management > Bulk deletion > New'. Retain the shorter route in the checklist for listing jobs."
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; rendered controls table",
+      "type": "command",
+      "claim": "POST [Organization Uri]/api/data/v9.2/BulkDelete with the printed QuerySet, JobName, SendEmailNotification, ToRecipients, CCRecipients, RecurrencePattern and StartDateTime properties submits a bulk delete job.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
+      "quote": "POST [Organization Uri]/api/data/v9.2/BulkDelete HTTP/1.1",
+      "severity": "minor",
+      "fix": "Set controls[0].api.call to 'POST [Organization Uri]/api/data/v9.2/BulkDelete', removing the inline request body. Add to its note: 'The request body sets QuerySet to identify the records to delete.' All seven printed property names are documented in the tutorial and the cited BulkDelete Action reference."
+    },
+    {
+      "n": 13,
+      "where": "controls[1].ui; Governance guidance; rendered controls table",
+      "type": "admin-path",
+      "claim": "Bulk delete errors are reached through Power Platform admin center > Manage > Environments > environment > Settings > Data management > Bulk deletion > job > Run details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "If a job failed to run, open the latest completed job, and select the Run details tab to view all the errors that were encountered during the job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].api; What's changing; rendered controls table",
+      "type": "command",
+      "claim": "GET [Organization Uri]/api/data/v9.2/bulkdeletefailures reads bulk deletion failures.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/bulkdeletefailure",
+      "quote": "| `RetrieveMultiple`Event: False | `GET` /bulkdeletefailuresSee [Query data]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[2].ui; rendered controls table",
+      "type": "admin-path",
+      "claim": "The maker-portal navigation route is solution > Add existing > More > Other > Data Life Cycle Config.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "To add a bulk deletion job to a solution, go to the Power Apps maker portal, create or open a solution, and then follow these steps:\n\n1. Select Add existing > More > Other > Data Life Cycle Config.",
+      "severity": "minor",
+      "fix": "Set controls[2].ui.path to 'Solutions > solution > Add existing > More > Other > Data Life Cycle Config' and make the rendered route match. Add https://learn.microsoft.com/power-apps/maker/data-platform/solutions-overview to sources for the navigation to the solution; retain the existing docs link for the final steps."
+    },
+    {
+      "n": 16,
+      "where": "controls[2].api and note; rendered controls table",
+      "type": "command",
+      "claim": "pac solution import --path Solution.zip --environment <environment ID or URL> is the general solution-import command.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
+      "quote": "## pac solution import\n\nImport the solution into Dataverse.\n\n### Example\n\n```powershell\npac solution import --path c:\\Users\\Documents\\Solution.zip",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; licensing.notes; Scope; Governance controls",
+      "type": "role",
+      "claim": "Learn requires System Administrator permissions to update bulk delete settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "You can access bulk delete settings in the Microsoft Power Platform admin center. To update the settings, ensure you have System Administrator permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Running a bulk delete job through the API requires BulkDelete privileges on the table types being deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
+      "quote": "To run a bulk delete job, you must have BulkDelete and Delete privileges on the table types you're deleting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Running a bulk delete job through the API requires Delete privileges on the table types being deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
+      "quote": "To run a bulk delete job, you must have BulkDelete and Delete privileges on the table types you're deleting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "The API caller also needs read permissions on the queried records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
+      "quote": "You must also have read permissions on the table records that you specify in the QuerySet property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "A system administrator has the required bulk delete permissions by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
+      "quote": "A system administrator has the necessary permissions by default. Grant them to other users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "title; summary; What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Errors from a bulk delete job appear on its Run details tab.",
+      "claim": "Errors from a bulk delete job are visible on the Run details tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "Errors encountered during a bulk delete job are visible under a Run details tab.",
@@ -146,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 23,
       "where": "What's changing: Run details fields",
       "type": "behaviour",
-      "claim": "Run details shows the job status.",
+      "claim": "Run details shows job status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "The top section clearly displays the following details:\n\n- Job status",
@@ -157,30 +278,30 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 24,
       "where": "What's changing: Run details fields",
       "type": "behaviour",
-      "claim": "Run details shows the start time.",
+      "claim": "Run details shows the job start time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "The top section clearly displays the following details:\n\n- Job status\n- Start time",
+      "quote": "- Start time",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
+      "n": 25,
       "where": "What's changing: Run details fields",
       "type": "behaviour",
-      "claim": "Run details shows the end time.",
+      "claim": "Run details shows the job end time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "- Start time\n- End time",
+      "quote": "- End time",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 26,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Run details shows the number of records deleted.",
       "status": "supported",
@@ -190,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "n": 27,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
       "type": "behaviour",
       "claim": "Run details shows the number of records that failed.",
       "status": "supported",
@@ -201,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 28,
       "where": "What's changing: Run details fields",
       "type": "behaviour",
       "claim": "Run details shows the number of errors.",
@@ -212,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 29,
       "where": "What's changing: Failed status",
       "type": "behaviour",
       "claim": "A Failed status indicates that the job did not start.",
@@ -223,54 +344,43 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment; Governance guidance",
+      "n": 30,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Record deletion failures and their error information are stored in the BulkDeleteFailure table.",
+      "claim": "BulkDeleteFailure stores failure records for records not deleted during bulk deletion.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "A record of failures is stored in the Bulk Delete Failure (BulkDeleteFailure) table. You can retrieve information from the table about the error that caused the failure.",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/bulkdeletefailure",
+      "quote": "Record that was not deleted during a bulk deletion job.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; controls[1].note; Governance guidance",
+      "n": 31,
+      "where": "title; summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "A bulk delete job that fails or ends prematurely does not roll back records already deleted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "If a bulk delete job fails or ends prematurely, the operation doesn't roll back any deleted records. The record data remains deleted.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Why it matters: opening sentence",
-      "type": "behaviour",
-      "claim": "Bulk delete is one of the few Dataverse tools that removes records at scale.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Dataverse bulk deletion \"one of the few\"; opened learn.microsoft.com/power-platform/admin/delete-bulk-records and learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk. Neither establishes the comparison with other tools.",
-      "severity": "major",
-      "fix": "Replace 'Bulk delete is one of the few Dataverse tools that removes records at scale' with 'Bulk delete removes Dataverse records at scale'."
-    },
-    {
-      "n": 22,
-      "where": "What's changing: solution-aware jobs; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "In the Power Apps maker portal an administrator can add one or more bulk deletion jobs to a solution as Data Life Cycle Config components.",
+      "claim": "Solution-aware bulk delete jobs can be added to solutions and transported between environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "Select Add existing > More > Other > Data Life Cycle Config.\nSelect one or more bulk deletion jobs to add to the solution.",
+      "quote": "Bulk delete jobs are solution-aware, so you can add them to a solution to make them portable across environments.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Why it matters",
+      "n": 32,
+      "where": "What's changing: solution components",
       "type": "behaviour",
-      "claim": "Solutions containing bulk deletion jobs can be exported and imported like other solution components.",
+      "claim": "One or more bulk deletion jobs can be added as Data Life Cycle Config components.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "Select Add existing > More > Other > Data Life Cycle Config.\n2. Select one or more bulk deletion jobs to add to the solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: solution export and import",
+      "type": "behaviour",
+      "claim": "Exporting and importing solutions containing bulk deletion jobs works like other solution components.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "Exporting and importing solutions containing bulk deletion jobs works the same as with other solution components.",
@@ -278,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment; Scope; controls[2].note; Governance guidance",
+      "n": 34,
+      "where": "controls[2].note; What's changing; Risk assessment: Security & identity; Scope",
       "type": "role",
-      "claim": "Only admins can create and import solutions containing bulk deletion jobs.",
+      "claim": "Only admins can create solutions containing bulk deletion jobs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "Only admins can create and import solutions containing bulk deletion jobs.",
@@ -289,10 +399,21 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 35,
+      "where": "controls[2].note; What's changing; Scope; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Only admins can import solutions containing bulk deletion jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "Only admins can create and import solutions containing bulk deletion jobs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Only bulk deletion jobs created in Power Platform environments can be solution aware.",
+      "type": "availability",
+      "claim": "Only bulk deletion jobs created in Power Platform environments can be solution-aware.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "Only bulk deletion jobs created in Power Platform environments can be solution-aware.",
@@ -300,21 +421,32 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; Risk assessment; controls[2].governs",
+      "n": 37,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Only job definitions move in the solution; deleted data is not included.",
+      "claim": "Only job definitions are portable.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "Only job definitions are portable. Deleted data isn't included.",
+      "quote": "Only job definitions are portable.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Why it matters; Risk assessment; controls[2].note; rationale: risk",
+      "n": 38,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Imported bulk deletion jobs run immediately on import without a separate start action.",
+      "claim": "Deleted data is not included in the solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
+      "quote": "Deleted data isn't included.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Imported bulk deletion jobs run immediately on import, without a separate start step.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "Imported bulk deletion jobs run immediately on import. Plan imports carefully.",
@@ -322,21 +454,43 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 40,
+      "where": "controls[1].note; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "A failed or prematurely ended bulk delete job does not roll back records it already deleted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
+      "quote": "If a bulk delete job fails or ends prematurely, the operation doesn't roll back any deleted records. The record data remains deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters: opening sentence",
+      "type": "behaviour",
+      "claim": "Bulk delete is one of the few Dataverse tools that removes records at scale.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Dataverse bulk deletion \"one of the few\"; opened https://learn.microsoft.com/power-platform/admin/delete-bulk-records and https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk. Neither establishes the comparison.",
+      "severity": "major",
+      "fix": "Replace 'Bulk delete is one of the few Dataverse tools that removes records at scale' with 'Bulk delete removes Dataverse records at scale'."
+    },
+    {
+      "n": 42,
       "where": "Why it matters: existing unpackaged jobs",
       "type": "absence",
       "claim": "Microsoft has not stated how these improvements affect existing unpackaged jobs.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"bulk deletion\" \"existing\" \"solution-aware\"; \"bulk deletion\" \"solution\" \"existing jobs\". Opened learn.microsoft.com/power-platform/admin/delete-bulk-records and learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk; no change to unpackaged jobs is specified.",
+      "quote": "Searched: \"bulk deletion\" \"solution\" \"existing\" jobs unchanged; opened https://learn.microsoft.com/power-platform/admin/delete-bulk-records. No statement about the effect of this change on existing unpackaged jobs was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Data exposure; Governance controls",
+      "n": 43,
+      "where": "Risk assessment: Data exposure; Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "Selecting the Bulk Deletion Wizard's Permanent deletion checkbox permanently removes records so they cannot be recovered.",
+      "claim": "Selecting the wizard's Permanent deletion checkbox permanently removes records so they cannot be recovered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "The Bulk Deletion Wizard includes a Permanent deletion checkbox. When selected, records deleted by the bulk delete job are permanently removed and can't be recovered.",
@@ -344,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Governance controls: Permanent deletion",
+      "n": 44,
+      "where": "Governance controls: final paragraph",
       "type": "behaviour",
-      "claim": "For a job using Permanent deletion, enabled deleted record keeping is bypassed rather than moving its deleted records to deleted records tables.",
+      "claim": "When deleted record keeping is enabled, Permanent deletion skips moving records to deleted records tables.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "If deleted record keeping is turned on for your environment, this option skips the step of moving data to deleted records tables, which results in faster job execution.",
@@ -355,65 +509,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 45,
       "where": "Risk assessment: Security & identity; Open questions",
       "type": "absence",
-      "claim": "The specific role or security privilege intended by admins for creating and importing these solutions is not stated.",
+      "claim": "The specific role or security privilege meant by admins for creating and importing solutions containing bulk deletion jobs is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"bulk deletion\" \"solution\" \"role\" \"admins\"; \"bulk deletion\" \"import\" \"System Administrator\". Opened learn.microsoft.com/power-platform/admin/delete-bulk-records; its solution note names only 'admins', not a specific role or privilege.",
+      "quote": "Searched: \"bulk deletion\" \"solutions\" \"import\" \"security role\"; read delete-bulk-records and Learn's Import solutions result. General component-create privileges are documented, but no specific role or privilege resolves the bulk-deletion solution restriction.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].note; Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "Running a bulk delete job through the API requires BulkDelete privileges on the table types being deleted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "To run a bulk delete job, you must have BulkDelete and Delete privileges on the table types you're deleting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].note; Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "Running a bulk delete job through the API requires Delete privileges on the table types being deleted.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "To run a bulk delete job, you must have BulkDelete and Delete privileges on the table types you're deleting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[0].note; Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "The API caller also needs read permission on the records specified in QuerySet.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "You must also have read permissions on the table records that you specify in the QuerySet property.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Governance controls: API permissions",
-      "type": "role",
-      "claim": "A system administrator has the necessary bulk delete API permissions by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "A system administrator has the necessary permissions by default. Grant them to other users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Bulk deletion supports periodic and recurring jobs.",
+      "claim": "Bulk deletion supports periodic deletion and recurring jobs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "- Delete data periodically.\n- Schedule the start time of a recurring bulk delete.",
@@ -421,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Bulk deletions can trigger plug-ins or workflows registered for the affected table's delete action.",
+      "claim": "Deleting records through a bulk delete job can trigger plug-ins or workflows for each deleted record.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
       "quote": "If the delete action on a specific table type triggers a plug-in or a workflow (process), the bulk delete job triggers the plug-in or workflow every time it deletes a table record of that type.",
@@ -432,54 +542,21 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 48,
       "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "The sources describe no agent or AI action for these improvements.",
+      "claim": "No agent or AI action is described for these bulk delete improvements.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"bulk delete\" \"Run details\" \"Copilot\". Read roadmap record and learn.microsoft.com/power-platform/admin/delete-bulk-records; they describe error handling and solution-aware jobs, not an AI or agent action.",
+      "quote": "Searched: \"bulk deletion\" \"Run details\" \"agent\" \"AI\"; read the roadmap record and https://learn.microsoft.com/power-platform/admin/delete-bulk-records. No agent or AI action is described for these improvements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].note; licensing.notes; Cost and licensing; Scope; Governance controls; rationale: cost",
-      "type": "role",
-      "claim": "The bulk deletion Learn page names System Administrator permissions for updating bulk delete settings in the Power Platform admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "You can access bulk delete settings in the Microsoft Power Platform admin center. To update the settings, ensure you have System Administrator permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost; Open questions",
-      "type": "licensing",
-      "claim": "The licensing model for these bulk deletion improvements has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"bulk deletion\" \"solution-aware\" \"license\"; Dataverse bulk deletion licensing Power Apps license. Opened Learn: power-platform/admin/delete-bulk-records, pricing-billing-skus, powerapps-licensing-faq. No entitlement for these admin improvements is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Neither the roadmap record nor the bulk deletion Learn page names a licence or meter for these changes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/power-platform Dataverse \"license\" \"bulk deletion\"; \"bulk deletion\" \"solution-aware\" \"license\". Read roadmap record and learn.microsoft.com/power-platform/admin/delete-bulk-records in full; neither names a licence or meter for the improvements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Cost and licensing: storage",
+      "n": 49,
+      "where": "Cost and licensing: Indirect effects",
       "type": "behaviour",
-      "claim": "Bulk deletion is documented as helping manage system storage consumption by removing unneeded data.",
+      "claim": "Learn describes bulk deletion as a way to manage system storage consumption by deleting unneeded data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "The bulk deletion feature helps you delete data you no longer need so you can maintain data quality and manage the consumption of system storage.",
@@ -487,21 +564,32 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Scope: Run details prerequisites",
-      "type": "absence",
-      "claim": "Learn does not describe a separate prerequisite or enabling flag for Run details.",
+      "n": 50,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing and a meter specific to these bulk deletion improvements are not yet published; the cited bulk deletion page names permissions but no licence or meter.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"bulk delete\" \"Run details\" \"enable\". Read learn.microsoft.com/power-platform/admin/delete-bulk-records, including its access requirement and Error handling section; no separate flag or prerequisite for Run details is stated.",
+      "quote": "Searched: Dataverse bulk deletion solution aware licensing requirements; opened Learn pages /power-platform/admin/delete-bulk-records, /power-platform/admin/pricing-billing-skus and /power-platform/admin/capacity-storage. No entitlement or meter for these improvements was found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
+      "n": 51,
+      "where": "Scope: Run details prerequisites",
+      "type": "absence",
+      "claim": "Learn does not describe a separate prerequisite or enablement flag for the Run details tab.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"bulk deletion\" \"Run details\" \"enable\"; opened https://learn.microsoft.com/power-platform/admin/delete-bulk-records. The error-handling section documents opening the tab without a separate prerequisite or flag.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Microsoft's example develops and tests a bulk deletion job in a sandbox, validates it in preproduction, and imports its solution into production.",
+      "claim": "Learn's example develops and tests a bulk delete job in a sandbox, validates it in preproduction and then imports it into production.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
       "quote": "For example, develop and test a bulk deletion job in a sandbox environment, validate it in preproduction, then import the solution into production.",
@@ -509,92 +597,26 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
-      "type": "admin-path",
-      "claim": "The Power Platform admin center route is Manage > Environments > environment > Settings > Data management > Bulk deletion.",
+      "n": 53,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating covers known administrative work rather than asserting that no licence or meter is required.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "In the command bar, select Settings.\nExpand Data management, then select Bulk deletion.\nSelect New to run the Bulk Deletion Wizard to create a bulk deletion job with the records you want to delete.",
-      "severity": "minor",
-      "fix": "For creating a job, extend controls[0].ui.path to 'Manage > Environments > environment > Settings > Data management > Bulk deletion > New'. Keep the existing shorter route in the checklist for listing jobs. The cited page documents both."
-    },
-    {
-      "n": 46,
-      "where": "controls[0].api; rendered controls table",
-      "type": "command",
-      "claim": "POST [Organization Uri]/api/data/v9.2/BulkDelete with the printed QuerySet, JobName, SendEmailNotification, ToRecipients, CCRecipients, RecurrencePattern and StartDateTime properties submits a bulk delete job.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-      "quote": "POST [Organization Uri]/api/data/v9.2/BulkDelete HTTP/1.1\n\nSpecify the query expressions that describe the records to delete in the QuerySet property of your request.",
-      "severity": "minor",
-      "fix": "Set controls[0].api.call to 'POST [Organization Uri]/api/data/v9.2/BulkDelete', removing the inline request body. Add to its note: 'The request body sets QuerySet to identify the records to delete.' The tutorial's example and the cited BulkDelete Action reference confirm all seven printed property names."
-    },
-    {
-      "n": 47,
-      "where": "controls[1].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "The route to errors is Power Platform admin center > Manage > Environments > environment > Settings > Data management > Bulk deletion > job > Run details.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "If a job failed to run, open the latest completed job, and select the Run details tab to view all the errors that were encountered during the job.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].api; What's changing; rendered controls table",
-      "type": "command",
-      "claim": "GET [Organization Uri]/api/data/v9.2/bulkdeletefailures is a read operation for bulk delete failure records.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/bulkdeletefailure",
-      "quote": "Record that was not deleted during a bulk deletion job.\nRetrieveMultiple ... GET /bulkdeletefailures\nEntitySetName: bulkdeletefailures",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[2].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "In Power Apps the route for adding a bulk deletion job is solution > Add existing > More > Other > Data Life Cycle Config.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-      "quote": "To add a bulk deletion job to a solution, go to the Power Apps maker portal, create or open a solution ... Select Add existing > More > Other > Data Life Cycle Config.",
-      "severity": "minor",
-      "fix": "Use the full path 'Solutions > solution > Add existing > More > Other > Data Life Cycle Config'. Add https://learn.microsoft.com/power-apps/maker/data-platform/solutions-overview to sources; it states that Solutions is in the left navigation and that a solution is opened from that area. Keep the existing docs link for the control's final steps."
-    },
-    {
-      "n": 50,
-      "where": "controls[2].api; controls[2].note; rendered controls table",
-      "type": "command",
-      "claim": "pac solution import --path Solution.zip --environment <environment ID or URL> imports a solution into the target Dataverse environment and is a general solution import command.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
-      "quote": "pac solution import\nImport the solution into Dataverse.\n--environment: Specifies the target Dataverse. The value may be a Guid or absolute https URL.\n--path: Path to solution zip file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Change & support",
-      "type": "record",
-      "claim": "The roadmap contrasts the new error details with generic failures that administrators previously had to diagnose.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Instead of generic failures, admins can quickly understand what went wrong and why, enabling faster troubleshooting, fewer reruns, and more efficient resolution of large-scale deletion jobs.",
+      "source": null,
+      "quote": "Searched: Dataverse bulk deletion solution aware licensing requirements; read Learn's bulk deletion, licensing overview and Dataverse storage pages. No separate price or meter for these improvements was found; the briefing explicitly leaves licensing unpublished.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-25T10:15:39.648Z",
+    "at": "2026-12-08T07:36:41.011Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -605,28 +627,28 @@
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/bulkdelete",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/bulkdeletefailure",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -635,7 +657,7 @@
         "side": "ui",
         "governs": "Creating, running and reviewing bulk delete jobs in an environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -643,29 +665,23 @@
           "Data management",
           "Bulk deletion"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Data management",
-          "Bulk deletion"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Creating, running and reviewing bulk delete jobs in an environment",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/delete-data-bulk",
-        "reachable": false,
+        "reachable": true,
         "token": "POST [Organization",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Job-level and record-level failure details for a bulk delete job",
         "docs": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -675,22 +691,14 @@
           "job",
           "Run details"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "Settings",
-          "Data management",
-          "Bulk deletion",
-          "job",
-          "Run details"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Job-level and record-level failure details for a bulk delete job",
         "docs": "https://learn.microsoft.com/power-apps/developer/data-platform/reference/entities/bulkdeletefailure",
-        "reachable": false,
+        "reachable": true,
         "token": "GET [Organization",
         "found": false
       },
@@ -699,7 +707,7 @@
         "side": "ui",
         "governs": "Moving a bulk delete job definition between environments in a solution",
         "docs": "https://learn.microsoft.com/power-platform/admin/delete-bulk-records",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "solution",
           "Add existing",
@@ -707,22 +715,16 @@
           "Other",
           "Data Life Cycle Config"
         ],
-        "missing": [
-          "solution",
-          "Add existing",
-          "More",
-          "Other",
-          "Data Life Cycle Config"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Moving a bulk delete job definition between environments in a solution",
         "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/solution",
-        "reachable": false,
+        "reachable": true,
         "token": "pac solution import",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -736,6 +738,12 @@
     },
     {
       "date": "2026-11-18",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

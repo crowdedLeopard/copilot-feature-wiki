@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "June CY2026"
 previewDate: null
 risk: "medium"
-cost: "variable"
+cost: "low"
 impact: "medium"
 defaultState: "unknown"
 action: "prepare"
@@ -79,19 +79,23 @@ changes:
     note: "New briefing: code generation in Copilot in SharePoint, with the spending policy and Restricted Content Discovery controls that apply today."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Cost rating corrected to Low, since Microsoft has not published whether code generation is billed in Copilot Credits; removed the automatic-inclusion check from the first Before rollout step."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 61
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "3327a069f93c3c7d663ea028c6a7ae90"
+  contradicted: 0
+  attempts: 0
+  hash: "ecdb9c2438b94e59c92fc391acfb2df8"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ Microsoft has not stated whether code generation is on for licensed users withou
 ## Governance guidance
 
 ### Before rollout
-- Open each spending policy under Copilot > Cost management in the Microsoft 365 admin center and check whether it includes **Advanced work in SharePoint** or has **Allow new agents and services as they become available** turned on.
+- Open each spending policy under Copilot > Cost management in the Microsoft 365 admin center and check whether it includes **Advanced work in SharePoint**.
 - Decide which security groups get Copilot Credits for advanced work in SharePoint; Microsoft's guidance prioritises content managers and site managers.
 - Turn on Restricted Content Discovery for sites still under permissions review, so Copilot in SharePoint and its AI actions do not appear there.
 - Ask a pilot group to request a report from a known library and compare the result with the source data before wider use.
@@ -187,14 +191,6 @@ Microsoft has not stated whether code generation is on for licensed users withou
 
 <!-- rationale
 risk: Medium. Generated code now does work on SharePoint content for users, and Microsoft has not described where it runs or what it can touch; site-level and spending controls exist but none is specific to code generation.
-cost: Variable. Copilot in SharePoint needs a Microsoft 365 Copilot licence and bills its advanced work in Copilot Credits through a spending policy; whether code generation counts as advanced work is not yet published.
+cost: Low. The known cost is administrator review and user guidance; Microsoft has not published whether code generation is included with the Microsoft 365 Copilot licence or billed as advanced work in Copilot Credits.
 impact: Medium. Copilot-licensed users who ask Copilot in SharePoint for reports or automation notice it, along with the site owners and content managers who rely on what it produces.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The feature's variable cost rating treats it as metered while the page says its billing classification has not been published. | Found: cost: "variable" ... whether code generation counts as advanced work is not yet published. | Fix: Set cost to "low". Replace the cost rationale with "Low. The known cost is administrator review and user guidance; Microsoft has not published whether code generation is included with the Microsoft 365 Copilot licence or billed as advanced work in Copilot Credits." Keep the conditional product-level billing explanation.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, first bullet; controls / consistency: The governance checklist asks administrators to check automatic service inclusion, but no control row identifies that setting as the control it governs. | Found: check whether it includes Advanced work in SharePoint or has Allow new agents and services as they become available turned on. ... Monthly credit limits on a spending policy that covers advanced work in SharePoint | Fix: The first Before rollout checklist step's automatic-service-inclusion check has no corresponding control row. Remove "or has Allow new agents and services as they become available turned on" from that step; the explanation of automatic inclusion elsewhere can remain.
 -->

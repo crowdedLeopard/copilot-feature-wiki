@@ -14,7 +14,7 @@ previewDate: "September CY2026"
 risk: "medium"
 cost: "variable"
 impact: "medium"
-defaultState: "admin-opt-in"
+defaultState: "on"
 action: "review"
 licensing:
   model: "mixed"
@@ -100,19 +100,23 @@ changes:
     note: "New briefing: Dataverse knowledge in Agent Builder agents, the three Work IQ settings that govern it, their defaults and the licensing."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the default state to on, since Work IQ is on by default for new public production environments; qualified the cost rationale by harness; removed two after-rollout steps with no matching control."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 76 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 71
+  claims: 76
+  confirmed: 74
   unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "a2f509ae608c37174d5cbe085d68cedd"
+  attempts: 2
+  hash: "70caebc3cf405e3e35a6b7b62b62ac18"
 ---
 
 ## What's changing
@@ -181,8 +185,6 @@ If nobody acts, the outcome depends on the environment. In existing environments
 
 ### After rollout
 - Watch Microsoft's default settings page for the deferred plan to turn Work IQ on in existing environments, and re-check environment settings when it changes.
-- Review Copilot Credits consumption for usage-based billing users on the Cost Management page in the Microsoft 365 admin center.
-- Track Dataverse storage in participating environments for search index growth.
 
 ## Governance controls
 
@@ -214,15 +216,16 @@ The Power Platform **Manage feature settings** page still lists Dataverse intell
 
 <!-- rationale
 risk: Medium. Agents can answer from any Dynamics 365 or Power Apps record a user can already read, across all their apps unless the maker scopes it. Dataverse permissions and three admin settings govern it, and the tenant setting defaults to All users.
-cost: Variable. Microsoft 365 Copilot licensed users are not charged for these agents; Copilot Chat users without that licence get Dataverse knowledge only through usage-based billing in Copilot Credits.
+cost: Variable. The cited standard-harness licensing page exempts authenticated licensed-user answers and tenant grounding; its rates page excludes Microsoft Copilot-harness agents from that inclusion. Copilot Chat users without a Microsoft 365 Copilot licence get Dataverse knowledge only through usage-based billing in Copilot Credits.
 impact: Medium. Makers building agents in Agent Builder and the people they share those agents with notice it; Power Platform administrators own the environment and app settings.
 -->
 
 <!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState / consistency: The feature is admin-opt-in, meaning nobody can use it until an administrator enables or configures it. | Found: Briefing: defaultState: "admin-opt-in". Microsoft: "Business Applications in Work IQ is on by default for new public production environments created for new or existing tenants." | Fix: Set defaultState to "on" and retain the existing explanation that this applies to qualifying new public production environments, while existing environments and the listed exceptions require enablement. The current admin-opt-in label conflicts with both that explanation and https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings. | Source: https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings
+- [contradicted, blocker] controls[2].api; Governance controls table / absence: Microsoft has not documented an API or automation operation for the app-level participation setting. | Found: Creates or updates app/organization level override. AppUniqueName: Model-driven app unique name (Optional). SettingName: Setting definition unique name (Required). Value: Overridden value that needs to be set (Required). | Fix: Replace controls[2].api null with kind rest, call 'POST /api/data/v9.2/SaveSettingValue', and docs https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue. Note: 'The request body identifies the app with AppUniqueName, sets SettingName to m365copilotmodelappenabled, and supplies the overridden Value.' The setting-name mapping is documented at https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq#prerequisites; the supported settings API is confirmed at https://learn.microsoft.com/power-apps/developer/model-driven-apps/clientapi/get-update-setting-value-using-code#web-apis and POST action invocation at https://learn.microsoft.com/power-apps/developer/data-platform/webapi/use-web-api-actions. Cite these mapping and API pages. | Source: https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/savesettingvalue
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licensed users; rationale: cost / cost: The cited licensing page says authenticated Microsoft 365 Copilot users are not charged for agent classic answers, generative answers or Microsoft Graph tenant grounding in the named channels. | Found: If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity. | Fix: Retain the qualified body statement, but replace the rationale's blanket 'Microsoft 365 Copilot licensed users are not charged for these agents' with 'The cited standard-harness licensing page exempts authenticated licensed-user answers and tenant grounding; its rates page excludes Microsoft Copilot-harness agents from that inclusion.' Cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management, footnote 1, which says: 'The "No charge" inclusion doesn't apply to agents powered by the Microsoft Copilot harness.' Do not silently generalize the exemption across harnesses. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist asks administrators to review is represented in the controls table. | Found: Checklist: 'Review Copilot Credits consumption ... on the Cost Management page' and 'Track Dataverse storage ...'. The table contains only the tenant audience, environment Work IQ and app participation settings. | Fix: The After rollout steps for reviewing Copilot Credits consumption and tracking Dataverse storage have no corresponding controls-table rows. Remove those two checklist bullets to align the checklist with the existing table; do not add unverified rows.
+- [supported, minor] Cost and licensing: Licensed users / licensing: The cited licensing page exempts authenticated Microsoft 365 Copilot licensed users' classic answers, generative answers and Microsoft Graph tenant grounding. | Found: If you have a Microsoft 365 Copilot license, using agents in Copilot Chat, Microsoft Teams, or SharePoint for classic answers, generative answers, or Microsoft Graph tenant grounding isn't charged when the agent runs with your authenticated identity. | Fix: Replace the Licensed users paragraph with: 'For agents powered by the standard harness, the cited licensing page says authenticated Microsoft 365 Copilot licensed users are not charged for classic answers, generative answers or Microsoft Graph tenant grounding in Copilot Chat, Teams or SharePoint. The billing-rates footnote excludes agents powered by the Microsoft Copilot harness from this inclusion.' Retain the licensing citation and cite https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management#copilot-credits-billing-rates for the second sentence. This carries the qualification already stated in the cost rationale into the body without assigning either harness to Agent Builder. | Source: https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
+- [supported, minor] Why it matters; Scope: Users; rationale: impact / behaviour: Makers can share Agent Builder agents with other users in their organization. | Found: You can share the agents you build in Agent Builder with users in your organization. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents to sources to support the sharing statement. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agent-builder-share-manage-agents
+- [contradicted, minor] Governance guidance: At rollout; controls / consistency: Every control the governance checklist asks readers to set is represented in the controls table. | Found: Tell Agent Builder makers to select specific apps rather than leaving the source to search all apps. The controls table contains only the tenant audience, environment Work IQ, and model-driven app participation settings. | Fix: The 'Tell Agent Builder makers to select specific apps' checklist step has no matching controls row. Remove this step from Governance guidance; the app-scoping option is already explained in What's changing.
 -->

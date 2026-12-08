@@ -50,7 +50,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Copilot Service admin center"
-      path: "Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing"
+      path: "Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing > Publish"
       docs: "https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration"
     api:
       kind: "rest"
@@ -81,7 +81,7 @@ controls:
     note: "The API deletes the CC User Prompt record. Learn's UI delete steps name the Playbook tab; deleting an active playbook stops conversation orchestration for the corresponding queue immediately."
 confidence: "high"
 created: "2026-11-20"
-updated: "2026-11-20"
+updated: "2026-12-08"
 roadmapModified: "2026-11-06T23:04:41"
 changes:
   - date: "2026-11-20"
@@ -96,19 +96,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected: narrowed the open question on API operations to publishing a playbook, extended the playbook creation path to Publish, and removed the diagnostics checklist step."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
+  claims: 72
   confirmed: 72
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "63f1ba2ee80bd91219a42077451065af"
+  contradicted: 0
+  attempts: 0
+  hash: "e1a94544ada2cfbb71893668c8ce4faa"
 ---
 
 ## What's changing
@@ -181,7 +185,6 @@ Learn lists these prerequisites for conversation orchestration: the System admin
 ### After rollout
 
 - Test the published playbook against real queue behaviour, because the language-model conversion can deviate from the intended logic.
-- Review diagnostics with the custom query Learn references.
 - Edit from the All playbooks tab when the group structure changes; Learn documents deletion from the Playbook tab using the playbook actions menu > Delete, and deleting an active playbook stops orchestration for the queue immediately.
 
 ## Governance controls
@@ -191,7 +194,7 @@ Learn lists these prerequisites for conversation orchestration: the System admin
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Creating and publishing a bullseye routing playbook for chosen queues</strong><br><small>Environment</small><br><small class="controls__note">Set levels and wait times, then publish (System administrator or Omnichannel administrator role; publishing uses Copilot credits). The API creates the CC User Prompt record; its reference documents no publish operation.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › Bullseye routing <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /msdyn_ccuserprompts</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Creating and publishing a bullseye routing playbook for chosen queues</strong><br><small>Environment</small><br><small class="controls__note">Set levels and wait times, then publish (System administrator or Omnichannel administrator role; publishing uses Copilot credits). The API creates the CC User Prompt record; its reference documents no publish operation.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › Prompt gallery › scenario category › Bullseye routing › Publish <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /msdyn_ccuserprompts</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>User groups that form the bullseye levels</strong><br><small>Group</small><br><small class="controls__note">Select New to create a group with members and queues; queue membership comes through the user groups. The API creates the group record (msdyn_name, msdyn_description), not the complete member-and-queue setup.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › User management › User groups › Manage › New <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-bullseye-routing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /msdyn_agentgroups</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_agentgroup" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Editing or deleting a published playbook</strong><br><small>Environment</small><br><small class="controls__note">The API deletes the CC User Prompt record. Learn's UI delete steps name the Playbook tab; deleting an active playbook stops conversation orchestration for the corresponding queue immediately.</small></td><td data-label="Admin UI"><strong>Copilot Service admin center</strong><br>Customer support › Conversation Orchestration › All playbooks › playbook › Edit <a href="https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>DELETE /msdyn_ccuserprompts(&lt;msdyn_ccuserpromptid&gt;)</code> <a href="https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_ccuserprompt" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -207,20 +210,11 @@ User groups feed the playbook: the playbook only lists user groups common to the
 
 - What credit rate applies to publishing a bullseye routing playbook, and where will it appear? Watch the conversation orchestration article and the Dynamics 365 Licensing Guide.
 - Which Dynamics 365 Contact Center licences cover conversation orchestration? Learn points to the Licensing Guide without naming them.
-- Which API operation publishes a playbook, and which operations complete user group member and queue setup beyond creating the group record? Watch Microsoft Learn's Dynamics 365 developer reference.
+- Which API operation publishes a playbook? Watch Microsoft Learn's Dynamics 365 developer reference.
 - Where is the conversation orchestration feature toggle that the Responsible AI FAQ mentions? Watch the conversation orchestration article.
 
 <!-- rationale
 risk: Low. Bullseye routing is a playbook template that an administrator must create and publish per queue; it changes who receives conversations in those queues.
 cost: Variable. Learn says conversation orchestration consumes Copilot credits when a playbook is published, requires consumption-based billing and names Dynamics 365 licensing requirements; no credit rate for this scenario is published.
 impact: Low. Administrators configure it for chosen queues; representatives in the user groups and customers waiting in those queues notice the changed assignment order.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: API operations / absence: Which API operations complete user-group member and queue setup beyond creating the group record remains an unpublished detail. | Found: Captures Members of the Agent Groups ... Create ... POST /msdyn_agentgroupmemberships ... Writable columns/attributes ... msdyn_agentgroupid ... msdyn_systemuserid | Fix: Narrow the third Open questions bullet to 'Which API operation publishes a playbook? Watch Microsoft Learn's Dynamics 365 developer reference.' Remove the member-and-queue setup clause: Microsoft documents POST /msdyn_agentgroupmemberships for members and POST /msdyn_queueusergroupmemberships for queue associations at https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_agentgroupmembership and https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_queueusergroupmembership. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_agentgroupmembership
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The creation route is Copilot Service admin center > Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing. | Found: On the Conversation Orchestration page, select Prompt gallery. ... select a scenario category, and then select a playbook template. ... select Publish to activate the playbook. | Fix: The route reaches the correct editor but stops before publishing. Set controls[0].ui.path and the rendered route to 'Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing > Publish'; retain the note about configuring levels and wait times first. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review diagnostics, but the controls table has no diagnostics row. | Found: Review diagnostics with the custom query Learn references. / Controls: Creating and publishing a bullseye routing playbook; User groups that form the bullseye levels; Editing or deleting a published playbook. | Fix: Remove the After rollout bullet 'Review diagnostics with the custom query Learn references.' Retain the supported diagnostics statement in Risk assessment.
 -->

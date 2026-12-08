@@ -18,13 +18,19 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Analyze Data is part of Excel. Microsoft's Office for the web service description says editing in the desktop app needs an Office desktop suite licence such as Microsoft 365 Apps for enterprise; no separate licence or meter for Analyze Data is published."
+  notes: "Analyze Data is part of Excel. Microsoft documents Analyze Data as available to Microsoft 365 subscribers; no separate licence or meter for Analyze Data is published."
 audiences: ["m365-admin","security","compliance","change-adoption"]
 tags: ["excel","connected-experiences","microsoft-365-apps","cloud-policy","group-policy","sensitivity-labels","privacy","gcc-high","dod"]
 sources:
   - title: "Connected experiences in Office"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences"
     kind: "learn"
+  - title: "Overview of privacy controls for Microsoft 365 Apps for enterprise"
+    url: "https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls"
+    kind: "learn"
+  - title: "Analyze Data in Excel"
+    url: "https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4"
+    kind: "docs"
   - title: "Use policy settings to manage privacy controls for Microsoft 365 Apps for enterprise"
     url: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
     kind: "learn"
@@ -94,19 +100,23 @@ changes:
     note: "New briefing: Analyze Data and Insights Services rolling out to GCC High and DoD, with the privacy policy, Mac preference and label controls that govern it."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: removed an unsupported claim about controlled information in workbooks, narrowed which experiences the analyse-content setting governs, and restated licensing as Microsoft documents it."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 47
-  unconfirmed: 1
+  claims: 46
+  confirmed: 45
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "8d28bbc2f984297dc61b30c7b0a4b32e"
+  attempts: 0
+  hash: "2c9234456db0d24cc1005f20b2bcfc07"
 ---
 
 ## What's changing
@@ -119,9 +129,9 @@ The roadmap item is **Rolling out**, released as General Availability, with a ta
 
 ## Why it matters
 
-GCC High and DoD tenants often hold controlled unclassified information in workbooks. Once this lands, any user who selects Analyze Data sends that workbook's content to a Microsoft service for analysis unless the analyse-content privacy policy, the Mac preference or a sensitivity label setting already restricts it. Tenants that have relied on Microsoft listing the feature as unavailable in their cloud now need an explicit decision.
+Once this lands, any user who selects Analyze Data sends that workbook's content to a Microsoft service for analysis unless the analyse-content privacy policy, the Mac preference or a sensitivity label setting already restricts it. Tenants that have relied on Microsoft listing the feature as unavailable in their cloud now need an explicit decision.
 
-The same policy setting governs every connected experience that analyses content, with PowerPoint Designer and Translator given as examples, so turning it off to keep Analyze Data away also removes those. Expect the decision to be about which users or which labelled workbooks, not a single switch for Analyze Data.
+The analyse-content policy setting governs Analyze Data, PowerPoint Designer and Translator, so disabling it removes those experiences. Expect the decision to be about which users or which labelled workbooks, not a single switch for Analyze Data.
 
 ## Risk assessment
 
@@ -136,11 +146,11 @@ The same policy setting governs every connected experience that analyses content
 
 **Change & support**
 - Where policy disables the experience, the ribbon or menu command is greyed out or users get an error message, which will generate helpdesk calls if not communicated.
-- Disabling the analyse-content setting also removes other experiences in the same class, and on Mac setting the preference to FALSE makes Microsoft Copilot features unavailable in certain apps.
+- Disabling the analyse-content setting also removes PowerPoint Designer and Translator, and on Mac setting the preference to FALSE makes Microsoft Copilot features unavailable in certain apps.
 
 ## Cost and licensing
 
-**Licence.** Analyze Data is an Excel feature. The Office for the web service description says that editing in the desktop app needs an Office desktop suite licence, such as a Microsoft 365 Apps for enterprise subscription, and editing in Office for the web needs a suite licence such as Office 365 Enterprise E1.
+**Licence.** Analyze Data is an Excel feature. Microsoft documents Analyze Data as available to Microsoft 365 subscribers.
 
 **Meter.** Microsoft publishes no separate licence, meter or charge for Analyze Data in the service descriptions at the time of writing (December 2026).
 
@@ -185,7 +195,7 @@ The same policy setting governs every connected experience that analyses content
 </tbody>
 </table>
 
-No setting specific to Analyze Data or Insights Services is documented; the controls act on the whole class of connected experiences that analyse content. Where one policy turns a connected experience on and another turns that type off, the experience is off. Cloud Policy settings take precedence over Group Policy. Microsoft Learn's Office for the web privacy page documents only the optional connected experiences setting, so whether the analyse-content setting reaches Excel for the web is not yet documented (December 2026). The sensitivity label setting covers all analyse-content experiences only on newer Windows clients and supported Mac and mobile versions.
+No setting specific to Analyze Data or Insights Services is documented; the controls shown govern Analyze Data on supported desktop clients. Where one policy turns a connected experience on and another turns that type off, the experience is off. Cloud Policy settings take precedence over Group Policy. Microsoft Learn's Office for the web privacy page documents only the optional connected experiences setting, so whether the analyse-content setting reaches Excel for the web is not yet documented (December 2026). The sensitivity label setting covers all analyse-content experiences only on newer Windows clients and supported Mac and mobile versions.
 
 ## Open questions
 
@@ -200,13 +210,9 @@ cost: Low. Microsoft's service descriptions treat Analyze Data as an Excel featu
 impact: Medium. Excel users in GCC High and DoD tenants who analyse tables gain a new option; helpdesks may field questions where policy greys it out.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: opening sentence / behaviour: GCC High and DoD tenants often hold controlled unclassified information in workbooks. | Found: Searched: 'GCC High DoD controlled unclassified information Microsoft 365'; read Office 365 GCC High and DoD and GCC High/DoD deployment guidance. Microsoft describes CUI customers, not the claimed frequency of CUI in workbooks. | Fix: Remove the sentence 'GCC High and DoD tenants often hold controlled unclassified information in workbooks.'
-- [contradicted, blocker] Why it matters: second paragraph; Governance controls: whole-class assertion / applicability: The same privacy policy governs every connected experience that analyzes content. | Found: Starting with Version 2406 of Microsoft 365 Apps, these connected experiences are no longer managed by privacy controls for connected experiences. Instead, these connected experiences can be managed by using existing security controls available in Microsoft Purview portals. | Fix: Replace the sentence beginning 'The same policy setting governs every connected experience' with 'The analyse-content policy setting governs Analyze Data, PowerPoint Designer and Translator, so disabling it removes those experiences.' In Governance controls, replace 'the controls act on the whole class of connected experiences that analyse content' with 'the controls shown govern Analyze Data on supported desktop clients'. The exceptions in footnote 3 include automatic labeling and Microsoft Purview DLP policy tips. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment; rationale: risk / behaviour: Using Analyze Data sends workbook content to Microsoft for processing. | Found: As you use a connected experience, data is sent to and processed by Microsoft to provide you that connected experience. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls to sources for the explanation of content processing. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/overview-privacy-controls
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Analyze Data is invoked by a user and returns suggestions or visuals in Excel. | Found: Simply select a cell in a data range, then on the Home tab, select the Analyze Data button. Analyze Data in Excel will analyze your data, and return interesting visuals about it in a task pane. | Fix: Add https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4 to sources for the description of user invocation and results. Keep the Data-tab statement attributed to the roadmap. | Source: https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4
-- [supported, minor] front matter: licensing.model; licensing.notes; Cost and licensing / licensing: Analyze Data is included as an Excel feature rather than a separately licensed add-on. | Found: Analyze Data is available to Microsoft 365 subscribers in English, French, Spanish, German, Simplified Chinese, and Japanese. | Fix: In licensing.notes and the Licence paragraph, replace the general desktop/web editing-license explanation with 'Microsoft documents Analyze Data as available to Microsoft 365 subscribers.' Cite https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4; retain licensing.model as included. | Source: https://support.microsoft.com/office/3223aab8-f543-4fda-85ed-76bb0295ffc4
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Cloud Policy route runs through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings to the analyze-content policy. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Insert the documented page heading 'Policy configurations' after 'Policy Management' in controls[1].ui.path and the rendered table. Keep the existing configuration placeholder; the overview documents opening an existing configuration. The cited Mac page documents the final policy setting. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to review Cloud Policy priority order, but that control has no corresponding row in the controls table. | Found: Review Cloud Policy priority order where users sit in several groups with conflicting settings. The table contains the Windows analyze-content policy, the Cloud Policy/Mac analyze-content control, and the sensitivity-label analysis control, but no priority-order control. | Fix: Remove the After rollout bullet 'Review Cloud Policy priority order where users sit in several groups with conflicting settings.' It has no matching control row; do not add a row as part of this correction.
 -->

@@ -4,7 +4,7 @@ slug: "outlook-copilot-settings-in-classic-outlook-for-windows"
 roadmapId: 561491
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Classic Outlook for Windows gains a Copilot settings entry on the File menu where users view and adjust their Copilot preferences. No admin action is required; tell help desk and users where the settings now live."
+summary: "Classic Outlook for Windows gains a Copilot settings entry on the File menu where users view and adjust their Copilot preferences. Tell help desk and users where the settings now live."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -14,8 +14,8 @@ previewDate: "July CY2026"
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
-action: "prepare"
+defaultState: "unknown"
+action: "review"
 licensing:
   model: "mixed"
   notes: "No licence specific to the settings page is published. Under the Microsoft Copilot requirements page, Copilot Chat needs no Microsoft Copilot licence, while the full Microsoft Copilot experience needs a per-user Microsoft Copilot licence."
@@ -73,19 +73,23 @@ changes:
     note: "New briefing: Copilot settings entry on the File menu in classic Outlook for Windows, with the Integrated Apps controls that decide who can use Copilot."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: default state now Not stated (action Review); removed claims that users can switch Copilot off from the page; Integrated Apps availability now described as not overriding admin deployments, distinct from blocking."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 38
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "56d6e19091de1259f7e7a3b37b16feda"
+  claims: 48
+  confirmed: 47
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "a8f0d777022e87710798a80e7c25e004"
 ---
 
 ## What's changing
@@ -98,9 +102,9 @@ The roadmap item is **Launched**, with a target date and preview date of July CY
 
 ## Why it matters
 
-This is a change to where users find Copilot preferences, not to what Copilot can reach. Because the release notes describe the settings as available in the classic Outlook interface, expect users to find the new File menu entry without any admin action, and expect some to change or switch off Copilot behaviour for themselves there.
+This is a change to where users find Copilot preferences, not to what Copilot can reach. Microsoft documents the page as available, but has not stated what happens on arrival if administrators do nothing.
 
-For a service owner the practical effect is on support: help desk scripts and user guidance that point to separate portals or apps for Copilot preferences in classic Outlook will be out of date. Organisational decisions about who may use Copilot still sit with the existing admin controls (licence assignment and the Copilot app in Integrated Apps), not with this page.
+For a service owner the practical effect is on support: help desk scripts and user guidance that point to separate portals or apps for Copilot preferences in classic Outlook will be out of date. Organisational decisions about the Copilot app still sit with the existing Integrated Apps controls, not with this page. Integrated Apps availability controls self-installation and use of the Copilot app, but does not override admin deployments; blocking the app is a separate control that applies to all users in the organisation.
 
 ## Risk assessment
 
@@ -111,10 +115,10 @@ For a service owner the practical effect is on support: help desk scripts and us
 - The release notes say the update respects existing security policies tied to Outlook client settings. Microsoft has not named those policies, so confirm in a pilot that any Outlook client policy you rely on still applies when users open the page.
 
 **Autonomy & actions**
-- No change: the page lets a user adjust their own Copilot preferences; nothing acts on the user's behalf.
+- The release notes describe viewing and adjusting preferences; they do not describe new autonomous actions.
 
 **Change & support**
-- Users can now change Copilot preferences from File > Copilot settings in classic Outlook. Expect questions when users switch Copilot behaviour off for themselves and later report Copilot as missing; an organisation-wide block remains an admin decision in Integrated Apps (see the controls table).
+- Users can view and adjust Copilot preferences from File > Copilot settings. An organisation-wide block of the Copilot app remains an admin decision in Integrated Apps (see the controls table).
 
 ## Cost and licensing
 
@@ -133,16 +137,15 @@ The indirect cost is help desk and communication time to update guidance on wher
 ## Governance guidance
 
 ### Before rollout
-- Confirm whether the Copilot app is blocked or scoped to specific users in Microsoft 365 admin center > Settings > Integrated Apps, since that, not the new page, decides who can use Copilot in Outlook.
+- Confirm whether the Copilot app is blocked, or its availability scoped to specific users, in Microsoft 365 admin center > Settings > Integrated Apps; availability controls self-installation and use of the Copilot app, but does not override admin deployments.
 - Update help desk scripts for classic Outlook to point users to File > Copilot settings for their own Copilot preferences.
 - Test in a pilot which Outlook client policies the new page respects, as Microsoft has not listed them.
 
 ### At rollout
 - Tell classic Outlook users where the Copilot settings entry is and that changes there apply to their own Copilot experience in Outlook.
-- Check that users outside any Integrated Apps scope for the Copilot app still cannot use Copilot after opening the new page.
+- Check that users outside the Copilot app's availability scope cannot self-install it; existing admin deployments remain honoured.
 
 ### After rollout
-- Track help desk tickets about Copilot missing in classic Outlook and check whether users switched it off from the new page.
 - Watch the Microsoft 365 Copilot release notes and Message center for the list of settings the page exposes and any admin policy for it.
 
 ## Governance controls
@@ -158,7 +161,7 @@ The indirect cost is help desk and communication time to update guidance on wher
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting or policy that hides or locks the Copilot settings page in classic Outlook at the time of writing (December 2026); the release notes say only that it respects existing security policies tied to Outlook client settings. The Integrated Apps controls govern the Copilot app, which the admin centre page says applies to both Microsoft Copilot and the Copilot Chat apps; they decide who can use Copilot, not what the settings page shows. The Integrated Apps controls are documented as available to Global Admins. Microsoft Graph documents a beta copilotPackage block operation for Copilot packages, which requires a Microsoft Agent 365 licence; Learn does not say whether the Copilot app is such a package.
+Microsoft Learn documents no admin setting or policy that hides or locks the Copilot settings page in classic Outlook at the time of writing (December 2026); the release notes say only that it respects existing security policies tied to Outlook client settings. The Integrated Apps controls govern the Copilot app, which the admin centre page says applies to both Microsoft Copilot and the Copilot Chat apps. Integrated Apps availability controls self-installation and use of the Copilot app, but does not override admin deployments; blocking the app is a separate control that applies to all users in the organisation. Neither decides what the settings page shows. The Integrated Apps controls are documented as available to Global Admins. Microsoft Graph documents a beta copilotPackage block operation for Copilot packages, which requires a Microsoft Agent 365 licence; Learn does not say whether the Copilot app is such a package.
 
 ## Open questions
 
@@ -173,11 +176,10 @@ cost: Low. Microsoft publishes no licence or meter for the settings page itself;
 impact: Medium. Users of classic Outlook for Windows who use Copilot see a new Copilot settings entry on the File menu; Microsoft has not said which users see it.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; summary; Why it matters / default: The settings page arrives on by default without any admin action. | Found: Searched: "Copilot settings" "classic Outlook" "automatically"; "Copilot settings" "classic Outlook" "no admin action". Read roadmap, release notes and Configure Microsoft Copilot settings; availability is stated, but automatic rollout without admin action is not. | Fix: Set defaultState to "unknown". Remove "No admin action is required" from the summary. Replace the automatic-arrival premise in Why it matters with "Microsoft documents the page as available, but has not stated what happens on arrival if administrators do nothing."
-- [contradicted, blocker] Why it matters; Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Users can switch Copilot behaviour off for themselves from the new classic Outlook settings page. | Found: There is currently no estimated date for when turning Copilot on or off will be available in classic Outlook on Windows. | Fix: Remove the predictions and troubleshooting instructions that assume users can turn Copilot off through this page. Say only "Users can view and adjust Copilot preferences from File > Copilot settings." The release notes do not identify a disable control; the support page explicitly leaves classic Outlook's on/off control undated. | Source: https://support.microsoft.com/en-us/office/turn-off-copilot-in-microsoft-365-apps-bc7e530b-152d-4123-8e78-edc06f8b85f1
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing on the page acts on the user's behalf. | Found: Searched: classic Outlook "Copilot settings" disable policy settings File license; "classic Outlook" "Copilot settings" licensing meter policies. Read release notes and Configure Microsoft Copilot settings; neither establishes this absolute behaviour claim. | Fix: Replace "No change: the page lets a user adjust their own Copilot preferences; nothing acts on the user's behalf" with "The release notes describe viewing and adjusting preferences; they do not describe new autonomous actions."
-- [contradicted, blocker] Why it matters; Governance guidance: Before rollout and At rollout; Governance controls prose / applicability: Integrated Apps user availability scoping decides who can use Copilot in Outlook, so all users outside its scope remain unable to use Copilot. | Found: The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. Any previous admin deployments made are still be honored. | Fix: Replace the broad scoping statements with "Integrated Apps availability controls self-installation and use of the Copilot app, but does not override admin deployments." Replace the At rollout check with "Check that users outside the Copilot app's availability scope cannot self-install it; existing admin deployments remain honoured." Keep tenant-wide blocking distinct from user availability. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
+- [unsupported, major] Why it matters / behaviour: The change does not change what Copilot can reach. | Found: Searched: '561491 data access' and 'classic Outlook Copilot settings page data access permissions unchanged'; read release-notes and configure-copilot-admin-center. Microsoft describes centralized settings and respected policies, not an explicit unchanged-data-reach guarantee. | Fix: Replace the opening sentence with: 'Microsoft describes a change to where users find Copilot preferences; the release-notes entry does not describe new data access.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout / admin-path: Administrators can review app blocking and user availability by going to Microsoft 365 admin center > Settings > Integrated Apps. | Found: Select Settings, then select Integrated Apps. Select the Available Apps or Blocked Apps list. Select an app to view more details about the app, applicable host products, and availability status within your organization. | Fix: Replace the first Before rollout bullet with: 'Review blocking and availability at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps or Blocked Apps > Copilot. To scope self-installation and use, go to Available Apps > Copilot > Users > Specific users/group in the organization can install; this availability setting does not override admin deployments.' The full route is documented at https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365
 -->

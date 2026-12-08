@@ -4,7 +4,7 @@ slug: "access-enable-zoom-magnification-to-microsoft-access-for-forms-tables-que
 roadmapId: 489227
 topic: "modern-work"
 products: ["Access"]
-summary: "Access desktop gains a zoom slider in the status bar and a Zoom menu on the ribbon for forms, tables and queries. Users choose whether to zoom; administrators have no switch to set, but should test VBA-heavy forms and brief the helpdesk."
+summary: "Access desktop gains a zoom slider and a ribbon Zoom menu for forms, tables and queries. Users choose whether to zoom; no tenant administrator switch is documented at the time of writing (December 2026). Test VBA-heavy forms and brief the helpdesk."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -57,19 +57,23 @@ changes:
     note: "New briefing: zoom slider and Zoom menu for Access forms, tables and queries, with the zoom fixes in Version 2607 and the range difference between the roadmap and the Access Blog."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: removed claims that nothing changes on screen until a user zooms and that there is nothing to cap; the summary now says no tenant administrator switch is documented; dropped the default-zoom checklist step."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 43
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "137ecde914e8f28ac9ed9b27f7f0962d"
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "2c6315f1c9dc09d44cc8154d3a0c3727"
 ---
 
 ## What's changing
@@ -84,7 +88,7 @@ The roadmap record lists the item as Launched, General Availability, for Desktop
 
 ## Why it matters
 
-This is an accessibility and comfort change: people who struggle to read dense datasheets or small form controls can enlarge them without a designer rebuilding the form. The slider arrives with the app and each user decides whether to zoom, so nothing changes on screen until someone uses it, and Microsoft Learn documents no administrator setting for it at the time of writing (December 2026).
+This is an accessibility and comfort change: people who struggle to read dense datasheets or small form controls can enlarge them without a designer rebuilding the form. The slider arrives with the app and each user decides whether to zoom, and Microsoft Learn documents no administrator setting for it at the time of writing (December 2026).
 
 The service-owner angle is support for custom databases. Zoom changes how forms built at a set size are displayed, and Microsoft's own fix lists show that zoomed forms exposed bugs in VBA mouse handling, tooltips and rich-text controls. Expect a few calls from users who zoomed by accident with Ctrl and the mouse wheel, and from owners of databases whose drag-and-drop code misbehaved on builds before the fix.
 
@@ -97,7 +101,7 @@ The service-owner angle is support for custom databases. Zoom changes how forms 
 - No change: the roadmap item and the Access Blog describe a display setting, with no sign-in, connection or permission.
 
 **Autonomy & actions**
-- No change: zoom acts only when a user moves the slider, picks a Zoom menu option or uses a shortcut.
+- Users can change zoom through the slider, Zoom menu or shortcuts.
 
 **Change & support**
 - On a zoomed form, the X and Y coordinates passed to VBA mouse events such as MouseDown and MouseMove were wrong while a button was held, which broke drag-and-drop in custom apps. Microsoft's Version 2607 (Build 16.0.20228.20110) fix list says they now report correctly at all zoom levels.
@@ -109,7 +113,7 @@ The service-owner angle is support for custom databases. Zoom changes how forms 
 
 **Licence.** Microsoft Learn's "About Microsoft 365 Apps in the enterprise" page lists Access among the apps in Microsoft 365 Apps and says that to use Microsoft 365 Apps a user must have a Microsoft 365 account and an assigned licence. Zoom is part of the Access desktop app, so it comes with that entitlement.
 
-**Meter and caps.** Microsoft publishes no meter, price or separate licence for zoom in Access at the time of writing (December 2026). There is nothing to cap.
+**Meter and caps.** Microsoft publishes no meter, price or separate licence for zoom in Access at the time of writing (December 2026).
 
 **Indirect costs.** Time for database owners to test custom forms at zoom levels other than 100%, and for the helpdesk to learn the reset shortcut.
 
@@ -132,7 +136,6 @@ The service-owner angle is support for custom databases. Zoom changes how forms 
 
 ### At rollout
 - Tell Access users who need larger text that the zoom slider is on the status bar and the Zoom menu is on the Home tab.
-- Ask owners of shared databases whether they want to set a default zoom level for their database, and to test it before publishing.
 
 ### After rollout
 - Route reports of misplaced controls or missing tooltips on zoomed forms to the database owner, and check the Access Blog's "Fixes in Microsoft Access" posts for a matching zoom fix before escalating.
@@ -160,15 +163,5 @@ Microsoft Learn documents no administrator policy, admin centre setting or scrip
 <!-- rationale
 risk: Low. Zoom changes how forms, tables and queries are displayed; documented side effects such as wrong VBA mouse coordinates on zoomed forms were fixed in Version 2607 (Build 16.0.20228.20110).
 cost: Low. Access comes with Microsoft 365 Apps, which needs an assigned licence; nothing separate is published for zoom. The cost is time to test custom forms and brief users.
-impact: Low. Access desktop users see a new slider and Zoom menu, and the view changes only when a user zooms; database designers with VBA mouse handling are the group most likely to notice.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; Risk assessment: Autonomy & actions; rationale: impact / default: Nothing changes on screen until the individual user uses zoom, and zoom acts only through the user's slider, menu or shortcuts. | Found: Searched: 'Microsoft Access default database zoom level user zoom automatic forms zoom slider' and '"Access" "zoom" "default" "database" "magnification"'; opened the Access zoom blog. It lists user actions and a database default but does not guarantee unchanged views until personal interaction. | Fix: Remove 'so nothing changes on screen until someone uses it' from Why it matters. Replace the Autonomy & actions bullet with 'Users can change zoom through the slider, Zoom menu or shortcuts.' Remove 'and the view changes only when a user zooms' from the impact rationale. Keep defaultState user-opt-in.
-- [unsupported, blocker] summary / absence: Administrators have no switch to set. | Found: Searched: 'Microsoft Access zoom magnification slider forms tables queries default zoom administrator policy Group Policy Cloud Policy PowerShell SetOption'; opened Cloud Policy overview and the Access zoom blog. No passage states that an administrator switch cannot exist. | Fix: Replace 'administrators have no switch to set' with 'no tenant administrator switch is documented at the time of writing (December 2026)'.
-- [unsupported, blocker] Cost and licensing: Meter and caps / cost: There is nothing to cap. | Found: Searched: 'Microsoft Access zoom magnification license pricing meter separate licence' and '"Access" "zoom" "magnification" "price"'; opened About Microsoft 365 Apps and both Access Blog posts. No passage establishes an affirmative absence of consumption or spending. | Fix: Remove 'There is nothing to cap.' Keep the preceding, narrower statement that Microsoft publishes no zoom-specific meter, price or separate licence at the time of writing.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: Every control the governance checklist asks readers to consider appears in the controls table. | Found: Checklist: 'Ask owners of shared databases whether they want to set a default zoom level for their database'. Table: 'Admin policy to turn Access zoom on or off or set users' zoom level', with the database default mentioned only in its note. | Fix: Remove the At rollout bullet beginning 'Ask owners of shared databases whether they want to set a default zoom level'. It asks readers to consider a database-level control with no corresponding table row. Do not add a row with an unverified path.
+impact: Low. Access desktop users see a new slider and Zoom menu; database designers with VBA mouse handling are the group most likely to notice.
 -->

@@ -53,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
     kind: "learn"
 videos: []
-related: ["microsoft-viva-engage-event-broadcast-meetings-and-custom-events-with-moderated-feed-annoy","ediscovery","meeting-policy"]
+related: ["ediscovery","meeting-policy"]
 controls:
   - governs: "Whether anonymous comments are available in Engage events, for the tenant or for some organisers"
     scope: "tenant"
@@ -81,7 +81,7 @@ controls:
     note: "Off by default; an Engage admin turns it on. Microsoft does not document whether it covers comments in event feeds."
 confidence: "medium"
 created: "2026-12-01"
-updated: "2026-12-02"
+updated: "2026-12-08"
 roadmapModified: "2026-04-10T21:45:06"
 changes:
   - date: "2026-12-01"
@@ -94,26 +94,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected: Microsoft Learn's Q&A documentation now covers anonymous posting in Viva Engage events (an organiser or moderator setting with no admin policy; eDiscovery keeps the content but not the author); removed the open question on recovering an anonymous author."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 65
+  claims: 69
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "23982eba259d5755c06aef1ba3cff669"
+  contradicted: 0
+  attempts: 0
+  hash: "49fc7cdefafe1771be12c3b7412505fa"
 ---
 
 ## What's changing
 
 Organisers and attendees of Viva Engage events can post comments in the event without their name showing. The roadmap item states that this works "just like anonymous questions", that it applies when the organiser enables it, and that such comments are then "fully anonymous in the UI and compliance systems". A person posts one by turning on the **Comment anonymously** toggle when writing the comment.
 
-Microsoft Learn does not describe this feature at the time of writing (December 2026), so its behaviour on this page is the roadmap's description. Microsoft's [Viva Engage blog of April 2026](https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727) describes the event feed it belongs to: the feed "introduces support for optional anonymous posting and moderation which allows organizers to approve posts before they are made visible to attendees"; organisers can enable or disable questions, comments, reactions and upvoting and change those settings at any time; and the feed appears on the event page in Engage and in the Q&A panel of Teams.
+Microsoft Learn now covers Viva Engage events in its [Q&A documentation](https://learn.microsoft.com/microsoftteams/manage-qna-for-teams#where-q&a-content-is-stored): anonymous posting is controlled by the organiser or moderator, admins cannot control it through policy, and eDiscovery keeps the content but cannot recover the author’s identity. Microsoft's [Viva Engage blog of April 2026](https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727) describes the event feed it belongs to: the feed "introduces support for optional anonymous posting and moderation which allows organizers to approve posts before they are made visible to attendees"; organisers can enable or disable questions, comments, reactions and upvoting and change those settings at any time; and the feed appears on the event page in Engage and in the Q&A panel of Teams.
 
 The roadmap item is Launched, General Availability, with a target of June CY2025, for Worldwide (Standard Multi-Tenant) on Android, Desktop, iOS, Mac and Web. The April 2026 blog says the event features it describes "start rolling out April 27th". The two Microsoft sources give different dates; the roadmap record was last modified on 10 April 2026.
 
@@ -174,7 +178,7 @@ No meter is documented for anonymous comments at the time of writing (December 2
 
 ### After rollout
 
-- Confirm with eDiscovery managers how anonymous event comments are attributed before the first investigation that needs one.
+- Brief eDiscovery managers that Microsoft documents anonymous questions and comments as not associated with the attendee who posted them: the organisation cannot trace the author, and eDiscovery retains the content but cannot recover the author’s identity ([Q&A documentation](https://learn.microsoft.com/microsoftteams/manage-qna-for-teams#where-q&a-content-is-stored)).
 - Review reports received through **Report conversations** and adjust which events allow anonymity.
 
 ## Governance controls
@@ -199,7 +203,6 @@ The Teams meeting policy **Q&A** setting is documented for Q&A in Teams meetings
 ## Open questions
 
 - Will Microsoft add an admin setting in the Viva Engage admin center to turn anonymous comments in events off for the tenant or for some organisers? Watch Message center and the Viva Engage admin documentation.
-- Can an Engage admin or eDiscovery manager recover the author of an anonymous event comment, or is the identity not kept anywhere searchable? Watch the Viva Engage eDiscovery documentation.
 - Does the Teams meeting policy **Q&A** setting govern the feed of events created in Viva Engage?
 - Does **Report conversations** cover event feed comments, and what does the report email show as the author of an anonymous one?
 
@@ -207,11 +210,4 @@ The Teams meeting policy **Q&A** setting is documented for Q&A in Teams meetings
 risk: Medium. The roadmap says anonymous comments are fully anonymous in compliance systems as well as on screen, and Microsoft Learn documents no admin setting for the option; organisers turn it on per event.
 cost: None. Microsoft's April 2026 Viva Engage blog says the new event features, including optional anonymous posting, need no premium licence for events up to 10,000 attendees.
 impact: Medium. Event organisers and the attendees of events where an organiser turns anonymous comments on notice it; compliance and HR teams notice when an anonymous comment needs investigating.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not describe this feature as of December 2026, so its behaviour is described only by the roadmap. | Found: Anonymous posting is a Q&A setting that the organizer or moderator controls. Admins can't control it through policy. An anonymous question or comment isn't associated with the attendee who posted it, and your organization can't trace it back to them. | Fix: Replace the first sentence of the second paragraph with: 'Microsoft Learn now covers Viva Engage events in its Q&A documentation: anonymous posting is controlled by the organiser or moderator, admins cannot control it through policy, and eDiscovery keeps the content but cannot recover the author’s identity.' Cite https://learn.microsoft.com/microsoftteams/manage-qna-for-teams#where-q&a-content-is-stored. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
-- [contradicted, blocker] Open questions, second bullet; Governance guidance: After rollout / absence: Whether an Engage admin or eDiscovery manager can recover an anonymous event comment's author remains an open question. | Found: An anonymous question or comment isn't associated with the attendee who posted it, and your organization can't trace it back to them. eDiscovery keeps the content, but it doesn't recover the author's identity. | Fix: Remove the second Open questions bullet. Replace the first After rollout bullet with: 'Brief eDiscovery managers that Microsoft documents anonymous questions and comments as not associated with the attendee who posted them: the organisation cannot trace the author, and eDiscovery retains the content but cannot recover the author’s identity.' Cite https://learn.microsoft.com/microsoftteams/manage-qna-for-teams#where-q&a-content-is-stored. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
 -->

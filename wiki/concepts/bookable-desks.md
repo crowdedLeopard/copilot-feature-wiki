@@ -5,7 +5,7 @@ slug: "bookable-desks"
 summary: "A bookable desk is a desk or desk pool held as an Exchange resource mailbox and a Microsoft Places place, reserved from Outlook, Teams or Places or by plugging into its peripherals. Admins use its mode, booking policy and space licence to decide who sits where."
 created: "2026-12-08"
 updated: "2026-12-08"
-version: 1
+version: 2
 tags: ["bookable-desks","microsoft-places","teams-rooms","teams-shared-space","byod-rooms","exchange","licensing","powershell"]
 covers: []
 sources:
@@ -53,6 +53,12 @@ sources:
     kind: "learn"
   - title: "Update place"
     url: "https://learn.microsoft.com/graph/api/place-update?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Microsoft Teams Shared Space licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license"
+    kind: "learn"
+  - title: "Accessing the Pro Management portal"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service"
     kind: "learn"
 related: ["microsoft-teams-enhanced-bookable-desk-experience-with-teams-panel-based-desk-dock-devices","microsoft-teams-byod-space-peripheral-health-signals-and-reports-in-the-pro-management-por","microsoft-teams-workplace-check-in-via-wi-fi-allows-easy-coordination-in-the-office","m365-new-profile-cards-for-buildings-rooms-and-desks","teams-premium","licensing"]
 controls:
@@ -136,18 +142,22 @@ changes:
     note: "New concept page: how bookable desks are set up in Places and Exchange, booked by plug-in through Teams, licensed per desk since April 2026, and where their controls are."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 102 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-08"
+    note: "Corrected: Places needs an Exchange Online mailbox in hybrid tenants; Pro Management portal roles and licence prerequisite now stated instead of left open; licence assignment path and differing Single Space wording clarified."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 99
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "47b27e8f34b87e17d61fcc89d9bd839e"
+  contradicted: 0
+  attempts: 0
+  hash: "6d99dd3ed5014922b4e45230da75acb3"
 ---
 
 ## What it is
@@ -170,8 +180,6 @@ A bookable desk is a desk, or a pool of desks, that exists as a resource mailbox
 - **Teams Rooms Pro Management portal.** Holds the peripheral inventory that links monitors and other devices to desks, and the desk usage reports. Peripherals are identified by product ID, vendor ID and serial number, using data crowdsourced from users' Teams desktop clients.
 - **Teams policies.** One decides whether a user's Teams client sends that peripheral data; another lets users opt in to having their work location set to the office when they connect to a desk.
 
-A booking made by plugging in also appears as the user's desk booking for the day in Places.
-
 ## Why it matters
 
 A desk's mode and its mailbox's booking settings decide who can sit where, and the peripheral link decides whether plugging in creates a reservation without anyone opening a calendar. A Drop-in desk with linked peripherals is reserved for whoever connects first, so the peripheral inventory is part of the booking system: a monitor linked to the wrong desk books the wrong desk.
@@ -180,11 +188,11 @@ The same crowdsourced peripheral signal feeds the desk usage reports and, for us
 
 ## Cost and licensing
 
-- **Core, with a user licence.** Users with one of the plans on the Places licence requirements page (for example Microsoft 365 or Office 365 E1, E3, E5, Microsoft 365 Business Basic, Standard, Premium, or Microsoft 365 F1, F3) get booking of rooms and workspaces (desk pools) and desk assignment as core features.
-- **Space licence for individual desks.** Individual desk booking, autorelease and occupancy reports for an individual desk need a space licence on the desk: Microsoft Teams Shared Space (MTSS) or Microsoft Teams Shared Space – Single Space (MTSS-SS). Each desk needs exactly one licence, which unlocks reservation, auto-release/check-in and analytics. The licence is assigned to the desk account in the Microsoft 365 admin center under **Users > Active users > Assign licenses**.
-- **Ratio and price.** Each purchased MTSS licence entitles the organisation to three MTSS-SS licences at no cost; they are not provisioned automatically and must be acquired. Using an MTSS licence for a Teams common area phone forfeits the three free licences. [Buy and set up Microsoft Teams Shared Space licenses for desks](https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks) lists MTSS at $8 per desk per month and MTSS-SS at $0, about $2 per desk per month in effect, excluding taxes and fees.
-- **Teams Premium transition.** Two pages word this differently. Configure desk booking says that for a limited time users with a Teams Premium licence can also book desks without a space licence; the licence requirements page says customers with active Teams Premium subscriptions keep premium features until renewal.
-- **Reports.** Desk usage reports in the Pro Management portal are in preview and need no licence.
+- **Core, with a user licence.** Users with one of the plans on the Places licence requirements page (for example Microsoft 365 or Office 365 E1, E3, E5, Microsoft 365 Business Basic, Standard, Premium, or Microsoft 365 F1, F3) get booking of rooms and workspaces (desk pools) and desk assignment as core features. In Exchange hybrid environments, Places features require the user's mailbox to be managed in Exchange Online; users with an on-premises mailbox cannot access the Places app or Places finder.
+- **Space licence for individual desks.** Individual desk booking, autorelease and occupancy reports for an individual desk need a space licence on the desk: Microsoft Teams Shared Space (MTSS) or Microsoft Teams Shared Space – Single Space (MTSS-SS). Each desk needs exactly one licence, which unlocks reservation, auto-release/check-in and analytics. The licence is assigned in the Microsoft 365 admin center under **Users > Active users > desk account > Assign licenses**, choosing Microsoft Teams Shared Space or, for the free plan, Microsoft Teams Shared Space - Single.
+- **Ratio and price.** Each purchased MTSS licence entitles the organisation to three MTSS-SS licences at no cost; they are not provisioned automatically and must be acquired. The Teams Shared Space licensing overview instead says the admin will see three additional $0 licences once the paid licence is provisioned. Using an MTSS licence for a Teams common area phone forfeits the three free licences. The desk licence purchase guide lists MTSS at $8 per desk per month and MTSS-SS at $0, about $2 per desk per month in effect, excluding taxes and fees.
+- **Teams Premium transition.** Configure desk booking says that for a limited time users with a Teams Premium licence can also book desks without a space licence; the licence requirements page says customers with active Teams Premium subscriptions keep premium features until renewal.
+- **Reports.** Desk usage reports in the Pro Management portal are in preview and need no licence. Opening the portal itself needs at least one pro, premium or Teams Shared Device licence; no desk-only exception is stated.
 
 Teams desk hub devices carry their own licensing; see [/features/microsoft-teams-enhanced-bookable-desk-experience-with-teams-panel-based-desk-dock-devices/](/features/microsoft-teams-enhanced-bookable-desk-experience-with-teams-panel-based-desk-dock-devices/).
 
@@ -217,9 +225,9 @@ Teams desk hub devices carry their own licensing; see [/features/microsoft-teams
 </tbody>
 </table>
 
-**Roles.** Places has three built-in roles: Places Administrator, Places Building Administrator and Places Desk Administrator. Managing Places in PowerShell needs the Exchange Online management roles TenantPlacesManagement and MailRecipient; the Exchange administrator role covers mail recipients. The Places management web app needs `EnablePlacesWebApp` on for the tenant, and the admin account needs an Exchange licence and a mailbox. In the Pro Management portal, roles created under **Settings > Roles** grant access to the inventory and to peripheral association.
+**Roles.** Places has three built-in roles: Places Administrator, Places Building Administrator and Places Desk Administrator. Managing Places in PowerShell needs the Exchange Online management roles TenantPlacesManagement and MailRecipient; the Exchange administrator role covers mail recipients. The Places management web app needs `EnablePlacesWebApp` on for the tenant, and the admin account needs an Exchange licence and a mailbox. In the Pro Management portal, roles created under **Settings > Roles** grant access to the inventory and to peripheral association. Portal access comes from the Teams Administrator, Teams Devices Administrator or Global Reader Entra roles, or direct portal role assignments, but not from those Teams roles scoped to an Administrative Unit.
 
-**How they interact.** The mode comes first: restricting reservation to users or groups works on Reservable and Drop-in desks, while advance-booking limits and autorelease work on Reservable desks only. Microsoft documents both the Places management web app and `Set-CalendarProcessing` for these settings. Microsoft Graph's desk resource also carries a `mode` property, which the Update place operation can change.
+**How they interact.** The mode comes first: restricting reservation to users or groups works on Reservable and Drop-in desks, while advance-booking limits and autorelease work on Reservable desks only. Microsoft Graph's desk resource also carries a `mode` property, which the Update place operation can change.
 
 **Peripheral mapping.** Besides automatic association, an admin can link a device in the Pro Management portal under **Planning > Inventory > Devices**, selecting a device tagged **Needs action** and then **Add device to a room or desk**.
 
@@ -238,17 +246,11 @@ Teams desk hub devices carry their own licensing; see [/features/microsoft-teams
 
 - Outside government clouds, what is the default of `DeviceDataCollection` in the Global Teams BYOD and desks policy?
 - What happens to existing reservations on an individual desk when a Teams Premium subscription renews and the desk has no space licence?
-- Which licence or role does an administrator need to open the Teams Rooms Pro Management portal for desks alone?
 - Will automatic peripheral association be extended to desk pools?
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Core / licensing: Users with one of the supported plans get core desk-pool booking and desk assignment, without a mailbox-location qualification. | Found: In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online. Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans. | Fix: Append to the Core bullet: 'In Exchange hybrid environments, Places features require the user's mailbox to be managed in Exchange Online; users with an on-premises mailbox cannot access Places app or Places finder.' Keep the existing supported-plan examples and core-feature statement. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements
-- [contradicted, blocker] Open questions: Pro Management portal access / absence: Which administrator role grants Pro Management portal access for desks is an open question. | Found: Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader. ... Direct roles assignment within the Teams Rooms Pro Management Portal. | Fix: Remove the role part of this open question. Add: 'Pro Management portal access uses supported Microsoft Entra roles, including Teams Administrator, Teams Devices Administrator and Global Reader, or direct portal role assignments. Teams Administrator and Teams Devices Administrator assignments scoped to an Administrative Unit do not grant portal access.' Cite https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service. | Source: https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service
-- [contradicted, blocker] Open questions: Pro Management portal access / absence: The licence requirement for opening the Pro Management portal for desks is not documented. | Found: To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license. | Fix: Remove the licence part of this open question. Replace it with: 'The BYOD portal documentation lists at least one pro, premium or Teams Shared Device licence as a prerequisite for portal access; it does not state a separate desk-only exception.' Cite https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device. Keep this tenant portal prerequisite distinct from the licence-free preview report access statement. | Source: https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Space licence / admin-path: Desk licences are assigned through Microsoft 365 admin center > Users > Active users > Assign licenses. | Found: In the left navigation, expand Users and select Active users. - Search for the desk account you want to license and select it to open its details. - Choose Assign licenses, select Microsoft Teams Shared Space, and save. | Fix: Expand the path to 'Microsoft 365 admin center > Users > Active users > desk account > Assign licenses > Microsoft Teams Shared Space' for the paid licence; the equivalent free-plan selection is 'Microsoft Teams Shared Space - Single'. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [supported, minor] Cost and licensing: Ratio and price / licensing: The three free licences are not provisioned automatically and must be acquired. | Found: The three single-space licenses are not generated or provisioned automatically. Purchasing the paid license creates the entitlement; you must then actively acquire the single-space licenses yourself. | Fix: Retain the explicit-acquisition instruction, but add: 'The Teams Shared Space licensing overview instead says the admin will see three additional $0 licences after provisioning the paid licence; its acquisition section also says those licences can be acquired.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license for this differing wording. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
-- [supported, minor] Cost and licensing: Teams desk hub devices; sources / licensing: Teams desk dock devices carry device licensing of their own. | Found: Desk dock for bookable desks ... Note that each license enables one device. When a Teams Shared Space license is used for a device, you cannot use it to acquire additional Shared Space - Single Space licenses for BYOD rooms or bookable desks. | Fix: Add the Microsoft sources used for uncited supported content and the portal-access correction together to sources: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license and https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service. Do not rely on the linked wiki briefing as licensing evidence. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license
+- [supported, minor] Cost and licensing: Space licence for individual desks / licensing: Each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics. | Found: each desk needs exactly one license to unlock three capabilities: reservation, auto-release/check-in, and analytics. | Fix: Replace this sentence with: 'Each desk needs exactly one space licence to unlock reservation, autorelease and analytics. Although the purchase guide groups autorelease and check-in together, the Places FAQ says check-in itself needs no additional licence; a space licence enables the autorelease policy.' Cite https://learn.microsoft.com/microsoft-365/places/frequently-asked-questions#licensing, which states 'Checking in to a building, a room, or a desk doesn't require any additional license.' | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
+- [supported, minor] Governance controls: Peripheral mapping / admin-path: Manual association uses Pro Management portal > Planning > Inventory > Devices > device tagged Needs action > Add device to a room or desk. | Found: Navigate to Planning > Inventory > Devices > select an unassociated device (one with a Needs action tag). Select Add device to a room or desk | Fix: Keep the documented path, but add: 'The BYOD inventory guide labels the association button Add room or desk on the selected device group's Configuration tab.' Cite https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device, whose Device detailed view section uses that alternative label. | Source: https://learn.microsoft.com/microsoftteams/rooms/bookable-desks
 -->

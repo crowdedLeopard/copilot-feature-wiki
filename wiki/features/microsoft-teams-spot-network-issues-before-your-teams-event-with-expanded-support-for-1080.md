@@ -34,6 +34,12 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
     kind: "learn"
+  - title: "Teams settings and policies reference"
+    url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
+    kind: "learn"
+  - title: "Manage who can schedule and attend events in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/set-up-events"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 582565"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=582565"
     kind: "roadmap"
@@ -50,7 +56,10 @@ controls:
     note: "Global Admin or Teams Admin role. Tests target IPv4 subnets in CIDR format. The Learn form does not yet list a resolution field."
   - governs: "Whether organisers' town halls can stream at 1080p, set per events policy"
     scope: "user"
-    ui: null
+    ui:
+      surface: "Teams admin center"
+      path: "Meetings > Events policies > policy > Max resolution for events optimized for a large audience"
+      docs: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
     api:
       kind: "powershell"
       call: "Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p"
@@ -65,19 +74,23 @@ changes:
     note: "New briefing: 720p or 1080p choice for Silent Test Town halls, with licensing, network requirements and the 1080p events policy."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected: added the Teams admin center path for the events policy's maximum resolution setting, removed two unsupported statements about roles and data access, and moved the firewall check to Scope."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 55 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 52
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "4d45c7b1330bab66d898903ae58a5a9b"
+  claims: 55
+  confirmed: 55
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "d9de2b0bc80dcf5bd02fd240591ed8cf"
 ---
 
 ## What's changing
@@ -97,10 +110,10 @@ Nothing changes for users unless an admin schedules a test: tests run at schedul
 ## Risk assessment
 
 **Data exposure**
-- No change: the resolution option reads nothing new. Town hall test results appear in the Microsoft eCDN Analytics pages, as they do for existing Silent Test Town halls.
+- Town hall test results appear in the Microsoft eCDN Analytics pages, as they do for existing Silent Test Town halls.
 
 **Security & identity**
-- Scheduling needs the Global Admin or Teams Admin role; the option adds no new role.
+- Scheduling needs the Global Admin or Teams Admin role.
 - Tests need outbound access on port 443 to *.ecdn.teams.microsoft.com and *.ecdn.teams.cloud.microsoft; both domains are required during the Unified Domains transition.
 
 **Autonomy & actions**
@@ -120,6 +133,7 @@ Nothing changes for users unless an admin schedules a test: tests run at schedul
 
 - **Who configures it:** Global Admin or Teams Admin, in the Teams admin center.
 - **Where tests run:** Teams desktop clients on Windows and macOS in the targeted subnets; subnets are entered in CIDR format and only IPv4 is currently supported. The device must be on, with Teams installed and running.
+- **Prerequisite:** confirm the firewall and proxy allow port 443 to *.ecdn.teams.microsoft.com and *.ecdn.teams.cloud.microsoft for the subnets you plan to test.
 - **Events covered:** Silent Test Town halls apply to Teams events optimised for large audiences.
 - **Clouds:** Worldwide (Standard Multi-Tenant), per the roadmap item.
 - **Rollout:** In development, targeted for January CY2027 (General Availability).
@@ -128,7 +142,6 @@ Nothing changes for users unless an admin schedules a test: tests run at schedul
 ## Governance guidance
 
 ### Before rollout
-- Confirm the firewall and proxy allow port 443 to *.ecdn.teams.microsoft.com and *.ecdn.teams.cloud.microsoft for the subnets you plan to test.
 - Check which events policies set -TownhallMaxResolution to Max1080p, so you know which organisers can run 1080p town halls and need a 1080p test.
 - Agree with network operations which subnets may receive a 4 Mbps test stream and at what times.
 
@@ -148,7 +161,7 @@ Nothing changes for users unless an admin schedules a test: tests run at schedul
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Scheduling a silent test town hall, where the roadmap places the 720p or 1080p choice</strong><br><small class="controls__note">Global Admin or Teams Admin role. Tests target IPv4 subnets in CIDR format. The Learn form does not yet list a resolution field.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Analytics &amp; reports › Silent Tests › Schedule Test › Town hall <a href="https://learn.microsoft.com/microsoftteams/teams-silent-testing" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether organisers' town halls can stream at 1080p, set per events policy</strong><br><small>User</small><br><small class="controls__note">Governs events, not silent tests. Parameter default is MicrosoftManaged; changes can take up to 24 hours. Name the policy with -Identity.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p</code> <a href="https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether organisers' town halls can stream at 1080p, set per events policy</strong><br><small>User</small><br><small class="controls__note">Governs events, not silent tests. Parameter default is MicrosoftManaged; changes can take up to 24 hours. Name the policy with -Identity.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Max resolution for events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/settings-policies-reference" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p</code> <a href="https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -169,15 +182,11 @@ cost: Low. Silent Test Town halls need at least one Teams Premium licence in the
 impact: Low. Only Teams admins see the option. Users on targeted subnets run tests in the background, which Microsoft says brings no notifications, sounds or visible changes.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity / role: The new resolution option adds no new role requirement. | Found: Searched: Teams silent testing 1080p data collected role permissions resolution; "Teams" "silent" "1080p" "role". Opened https://learn.microsoft.com/microsoftteams/teams-silent-testing; it documents existing scheduling roles, not role changes for the new option. | Fix: Remove '; the option adds no new role'. Keep 'Scheduling needs the Global Admin or Teams Admin role', which the existing Silent Testing documentation states.
-- [contradicted, blocker] controls[1].ui / absence: An admin UI for setting the maximum town-hall video resolution is not documented. | Found: Navigation: Teams admin center > Meetings > Events policies. Max resolution for events optimized for a large audience | Microsoft managed | Sets the maximum video resolution that attendees receive during an event optimized for a large audience. | Fix: Replace controls[1].ui=null with surface 'Teams admin center', path 'Meetings > Events policies > policy > Max resolution for events optimized for a large audience', and docs 'https://learn.microsoft.com/microsoftteams/settings-policies-reference'. The policy-selection step is also documented at https://learn.microsoft.com/microsoftteams/set-up-events. Add both URLs to sources and replace the rendered 'Not yet documented' cell with this path. | Source: https://learn.microsoft.com/microsoftteams/settings-policies-reference
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The resolution option reads nothing new and makes no change to data exposure. | Found: Searched: Teams silent testing 1080p data collected role permissions resolution; "Teams" "silent testing" "1080p" "data". Read Teams Silent Testing and eCDN framework search excerpts; none states that the new option leaves data collection or access unchanged. | Fix: Remove 'No change: the resolution option reads nothing new.' Keep the following sentence about results appearing in Microsoft eCDN Analytics, which is documented.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost / date: The Silent Testing page expects Silent Test Town halls to become available to Teams Enterprise customers in early 2027. | Found: Expected to become available to Teams Enterprise customers in early 2027. | Fix: Keep the attributed early-2027 expectation, but add: 'Microsoft's Teams events licensing overview already lists Silent Test among advanced event features available with enterprise plans; the pages differ on availability timing.' Cite https://learn.microsoft.com/microsoftteams/events-licensing alongside the existing source. | Source: https://learn.microsoft.com/microsoftteams/teams-silent-testing
-- [supported, minor] controls[1].api; Governance controls / command: Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p configures maximum 1080p resolution for events optimized for large audiences. | Found: Set-CsTeamsEventsPolicy; -TownhallMaxResolution; Max1080p: Events optimized for a large audience support video resolution up to 1080p. Note that this policy is currently still in preview. | Fix: Keep the call and its existing working guidance link: that page links to this cmdlet and explicitly names the parameter and value. Add to the row note: 'The Set-CsTeamsEventsPolicy reference still labels this policy as preview.' The deterministic missing-name finding is caused by the guidance page's 'SetCsTeamsEventsPolicy' link label, not a nonexistent cmdlet. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy
-- [supported, minor] Open questions: eCDN peering premise / behaviour: Microsoft eCDN can reduce real town-hall traffic through a local mesh of viewers. | Found: Microsoft eCDN is the default for Teams events optimized for large audiences, such as town halls. Microsoft eCDN forms a mesh network over the LAN, reducing the load by up to 98%. | Fix: Add https://learn.microsoft.com/microsoftteams/streaming-ecdn-enterprise-content-delivery-network to sources for the factual premise about real-town-hall traffic offload. Keep the question about the new test option open. | Source: https://learn.microsoft.com/microsoftteams/streaming-ecdn-enterprise-content-delivery-network
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The firewall and proxy check in the governance checklist has a corresponding controls-table row. | Found: Before rollout: 'Confirm the firewall and proxy allow port 443'. The controls table has only 'Scheduling a silent test town hall' and 'Whether organisers' town halls can stream at 1080p'. | Fix: The firewall/proxy prerequisite check has no controls-table row. Relocate 'Confirm the firewall and proxy allow port 443 to *.ecdn.teams.microsoft.com and *.ecdn.teams.cloud.microsoft for the subnets you plan to test' from the governance checklist to Scope as a prerequisite; do not add a control row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: The Silent Testing page requires private-preview customers to have at least one Teams Premium licence to start testing. | Found: Customers participating in private preview must have at least one Teams Premium license to start testing. | Fix: Keep the attributed private-preview requirement, but add: 'Microsoft's Teams events licensing overview already lists Silent Test among Advanced event features and says event features previously in Teams Premium moved to Teams Enterprise in April 2026; its presentation differs from the Silent Testing page's private-preview and early-2027 wording.' Cite https://learn.microsoft.com/microsoftteams/events-licensing in sources. | Source: https://learn.microsoft.com/microsoftteams/teams-silent-testing
+- [supported, minor] controls[1].api; Governance guidance: Before rollout; Governance controls / command: Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p sets the maximum event resolution to 1080p. | Found: In SetCsTeamsEventsPolicy, set the -TownhallMaxResolution parameter to Max1080p. | Fix: Add to controls[1].note: 'The Set-CsTeamsEventsPolicy reference still labels the policy as preview.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy says 'Note that this policy is currently still in preview.' The command, parameter and value are documented; the automatic pre-check's literal-name mismatch is not a missing command. | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
+- [supported, minor] Why it matters; Risk assessment: Change & support / behaviour: Microsoft's 1080p events page states a bandwidth requirement of about 4 Mbps per stream. | Found: 1080p requires about 4 Mbps per stream. | Fix: After the attributed 4 Mbps event-bandwidth statement, add: 'The Plan for Teams events page instead gives 3 Mbps for 1080p when estimating bandwidth without an eCDN; Microsoft's pages differ.' The cited https://learn.microsoft.com/microsoftteams/plan-events says '(Update to 3 Mbps for 1080p).' Keep the roadmap's 4 Mbps silent-test figure. | Source: https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution
+- [supported, minor] Open questions: eCDN peering / behaviour: Microsoft eCDN uses peering to reduce network traffic for real town halls. | Found: With P2P, viewers source the video stream not only from the original source but also from other viewers within the same local network, alleviating most of the bandwidth load from the physical internet connection. | Fix: Add https://learn.microsoft.com/ecdn/troubleshooting/faq to sources for the peering premise in Open questions. Its General section describes P2P bandwidth reduction and lists Town Hall as a supported platform. | Source: https://learn.microsoft.com/ecdn/troubleshooting/faq
 -->

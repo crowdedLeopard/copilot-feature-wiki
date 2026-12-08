@@ -2,39 +2,176 @@
   "slug": "m365-copilot-copilot-extensibility-it-admins-will-be-able-to-enable-anthropic-models-by-sp",
   "roadmapId": 557371,
   "title": "Microsoft 365 Copilot: assign Anthropic model access to specific users and groups",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-08",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-08",
-    "reasons": [
-      "1 blocking finding (claim 43)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 58,
-    "confirmed": 57,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "Hold: the briefing says Microsoft Copilot requires a qualifying prerequisite licence, but the live requirements and licence-options pages now explicitly allow purchase without a qualifying Microsoft 365 subscription. The admin paths, assignment limits and December 9 changes are supported. Correction instructions embedded in the earlier verifier comment were treated as history, not evidence or instructions.",
+  "summary": "The briefing passes: the roadmap facts, assignment controls, licensing statements and regional qualifications are supported. It accurately distinguishes the assignment control's unstated default from Claude availability defaults and explains the December 9 changes.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center assignment path runs through Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic ... Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Graph or PowerShell operation for assigning Anthropic provider access to users and groups.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Anthropic provider access specific users groups Microsoft Graph PowerShell API disable subprocessor copilot settings'; opened Assign AI provider access, connect-to-ai-subprocessor and copilotAdminSetting reference. Results document UI assignment, not an assignment API or cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center disable path is Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "select Copilot > Settings. ... On the User access page, select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Disable Anthropic as a Microsoft subprocessor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no automation operation for disabling Anthropic as a Microsoft subprocessor.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com graph copilot Anthropic subprocessor settings PowerShell disable provider user access'; opened connect-to-ai-subprocessor and copilotAdminSetting resource reference. Results give the disable UI, not a Graph operation or PowerShell cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "The new user and group assignment control's default enforcement state is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Anthropic user group assignment default all users Microsoft Copilot provider access'; opened assignment, subprocessor, apps-only and known-issues pages. They state provider availability defaults and regional option migrations, not a separate default for the new assignment control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The administrative assignment option is included within the licensed Copilot product rather than documented as a separately licensed feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The requirements page says users need a Microsoft Copilot licence for Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The requirements page says Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements",
+      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The cited Anthropic and assignment pages name no separate Claude licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Claude Anthropic models Microsoft Copilot separate license price meter Copilot Chat eligible Microsoft 365 subscription'; read connect-to-ai-subprocessor and Assign AI provider access in full, plus product requirements. The two Anthropic pages name no separate Claude licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "The cited Anthropic and assignment pages publish no separate Claude price.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Claude Anthropic models Microsoft Copilot separate license price meter Copilot Chat eligible Microsoft 365 subscription'; read connect-to-ai-subprocessor and Assign AI provider access in full. Neither page publishes a separate Claude price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The cited Anthropic and assignment pages name no separate Claude meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Claude Anthropic models Microsoft Copilot separate license price meter Copilot Chat eligible Microsoft 365 subscription'; read connect-to-ai-subprocessor and Assign AI provider access in full. Neither page names a separate Claude meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; summary; What's changing; controls[0].governs",
       "type": "behaviour",
-      "claim": "Administrators can assign Anthropic provider access to individual users in Microsoft Copilot and Copilot Studio.",
+      "claim": "Administrators can assign Anthropic provider access in the Microsoft 365 admin center for Microsoft Copilot and Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
       "quote": "Organizations that use third-party AI providers with Microsoft Copilot or Copilot Studio can restrict access to those AI providers by assigning permissions to specific users or Microsoft Entra ID security groups.",
@@ -42,43 +179,43 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "summary; What's changing; Scope; Risk assessment",
-      "type": "behaviour",
-      "claim": "Microsoft Entra ID security groups can receive provider access assignments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Administrators can assign access to:\n- Individual users\n- Microsoft Entra ID security groups\n- Nested security groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
+      "n": 15,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "Nested security groups are supported for provider assignments.",
+      "claim": "Individual users can receive AI provider assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Nested security groups",
+      "quote": "Administrators can assign access to: Individual users",
       "severity": null,
       "fix": null
     },
     {
-      "n": 4,
-      "where": "What's changing",
+      "n": 16,
+      "where": "summary; What's changing; Risk assessment: Security & identity; Scope",
       "type": "behaviour",
-      "claim": "Provider user and group assignments are made in the Microsoft 365 admin center.",
+      "claim": "Microsoft Entra ID security groups can receive AI provider assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "You can assign AI providers to selected users or groups in the Microsoft 365 admin center.",
+      "quote": "Administrators can assign access to: ... Microsoft Entra ID security groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing; Scope; controls[0].note; Governance guidance",
+      "n": 17,
+      "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "The limit is 999 combined user and group assignments per AI provider.",
+      "claim": "Nested security groups are supported for AI provider access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Administrators can assign access to: ... Nested security groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Each AI provider supports up to 999 combined user and group assignments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
       "quote": "Up to 999 combined user and group assignments are supported per AI provider.",
@@ -86,21 +223,21 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Risk assessment; controls[0].note",
+      "n": 19,
+      "where": "controls[0].note; What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Assignments apply to the AI provider rather than an individual model, so this control cannot distinguish between Claude models.",
+      "claim": "Assignments apply to the AI provider, not individual models, so this control cannot distinguish between Claude models.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Applied at the AI provider level, not the AI model level",
+      "quote": "AI provider assignments are: Applied at the AI provider level, not the AI model level",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing; Governance controls",
-      "type": "applicability",
-      "claim": "When access is restricted, only the specified users or group members can use features relying on the provider.",
+      "n": 20,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "When access is restricted, only specified users or group members can use features relying on the provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
       "quote": "When access is restricted by user or group assignment, only the specified users or group members can use Copilot features that rely on that AI provider.",
@@ -108,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "n": 21,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "Unassigned users might be unable to use Copilot features depending on the provider.",
+      "claim": "Unassigned users might be unable to access features that depend on the provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "If a user isn't assigned access to an AI provider, they might:\n- Be unable to access Copilot features or capabilities that depend on that provider",
+      "quote": "If a user isn't assigned access to an AI provider, they might: Be unable to access Copilot features or capabilities that depend on that provider",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Risk assessment; rationale: impact",
+      "n": 22,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
       "type": "behaviour",
-      "claim": "Unassigned users may experience changed agent behaviour where provider access is required.",
+      "claim": "Unassigned users might experience changed agent behaviour where provider access is required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
       "quote": "Experience agent behavior changes where access to a model provider is required",
@@ -130,43 +267,54 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing",
+      "n": 23,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "Assignments are enforced across Microsoft Copilot apps.",
+      "claim": "Provider assignments are enforced across Microsoft Copilot apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "This enforcement applies across:\n- Microsoft Copilot apps",
+      "quote": "This enforcement applies across: Microsoft Copilot apps",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment; Scope; controls[0]",
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "applicability",
-      "claim": "Assignments are enforced for custom agents built in Copilot Studio.",
+      "claim": "Provider assignments are enforced for custom agents built in Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "This enforcement applies across:\n- Microsoft Copilot apps\n- Custom agents built in Copilot Studio",
+      "quote": "This enforcement applies across: ... Custom agents built in Copilot Studio",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 25,
       "where": "What's changing; Scope",
       "type": "applicability",
-      "claim": "Assignments are enforced across the Microsoft 365 admin center, Power Platform admin center and Copilot Studio.",
+      "claim": "Provider assignments are enforced across experiences managed through the Power Platform admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
-      "quote": "Enforced across:\n- Microsoft 365 admin center\n- Power Platform admin center (PPAC)\n- Copilot Studio",
+      "quote": "This enforcement applies across: ... Experiences managed through Power Platform admin center",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
+      "n": 26,
+      "where": "Scope",
+      "type": "applicability",
+      "claim": "Learn also lists the Microsoft 365 admin center among the assignment enforcement surfaces.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-ai-provider-user-sec-group-access",
+      "quote": "Enforced across: Microsoft 365 admin center; Power Platform admin center (PPAC); Copilot Studio",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes controls for managing Anthropic as a model provider for specific users and groups.",
+      "claim": "The roadmap describes admin controls for Anthropic as a model provider for specific users and groups.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature introduces admin controls for managing Anthropic as a model provider for specific users and groups in the tenant.",
@@ -174,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 28,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -185,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 29,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2026.",
@@ -196,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 30,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -207,7 +355,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 31,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
@@ -218,7 +366,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 32,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -229,21 +377,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 33,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap record has no more-info link establishing an exact correspondence with the Learn setting.",
+      "claim": "The roadmap record has no more-info link.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"moreInfoLink\": null",
@@ -251,18 +388,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 34,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Claude models use a different processor from OpenAI models.",
+      "claim": "Anthropic and OpenAI are distinct processors supplying models to Microsoft Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
-      "quote": "Anthropic is a subprocessor for Microsoft Copilot. ... OpenAI is a subprocessor for Microsoft Copilot.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card to sources for the sentence identifying the different processors."
+      "quote": "Claude Opus and Claude Sonnet models provided by Anthropic ... GPT models provided by OpenAI ... Anthropic is a subprocessor for Microsoft Copilot. ... OpenAI is a subprocessor for Microsoft Copilot.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 22,
+      "n": 35,
       "where": "summary; Why it matters; Scope; rationale: risk",
       "type": "default",
       "claim": "Claude models are on by default for most commercial-cloud customers outside the EU, EFTA and UK.",
@@ -273,10 +410,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Why it matters; Risk assessment; rationale: risk",
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "availability",
-      "claim": "Learn currently describes Claude models in Microsoft offerings as excluded from the EU Data Boundary.",
+      "claim": "The general Anthropic page currently excludes Claude models in Microsoft offerings from the EU Data Boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Claude models deployed in Microsoft offerings such as Microsoft Copilot, Researcher, Copilot Studio, Power Platform, and Copilot in Microsoft 365 apps are currently excluded from the EU Data Boundary",
@@ -284,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 37,
       "where": "Why it matters; Scope",
       "type": "default",
-      "claim": "Learn's general regional default for EU, EFTA and UK customers is disabled.",
+      "claim": "The general Anthropic page says Claude models are disabled by default for EU, EFTA and UK customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "the default is set to No users. These regions include the European Union (EU), the European Free Trade Association (EFTA), and the United Kingdom (UK).",
@@ -295,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 38,
       "where": "Why it matters; Scope",
       "type": "default",
-      "claim": "The separate apps-only setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026.",
+      "claim": "The apps-only page says its setting is enabled by default for EU, EFTA and UK tenants created after March 25, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "This setting is enabled by default for tenants in the EU, EFTA, and UK that were created after March 25, 2026.",
@@ -306,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Why it matters; Governance guidance; Open questions",
+      "n": 39,
+      "where": "Why it matters; Governance guidance: After rollout; Open questions",
       "type": "date",
-      "claim": "For EU, EFTA and UK customers, All users for Microsoft 365 apps only is removed starting December 9, 2026.",
+      "claim": "The EU, EFTA and UK apps-only article says All users for Microsoft 365 apps only is removed on December 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
-      "quote": "Starting on December 9, 2026, the following setting changes are taking effect:\n- The All users for Microsoft 365 apps only option will no longer be available.",
+      "quote": "Starting on December 9, 2026, the following setting changes are taking effect: The All users for Microsoft 365 apps only option will no longer be available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
+      "n": 40,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "A selection of All users for Microsoft 365 apps only changes to All users.",
+      "claim": "An existing All users for Microsoft 365 apps only selection changes to All users on December 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If the All users for Microsoft 365 apps only option is currently selected, the selection will change to the All users option.",
@@ -328,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 41,
       "where": "Why it matters",
       "type": "default",
-      "claim": "For tenants in that article's regional scope with no previous selection, the selection changes to All users.",
+      "claim": "No previous selection changes to All users under the December 9, 2026 changes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If you haven't previously made any selection, your selection will change to All users.",
@@ -339,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 42,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Other existing selections, including No users, do not change.",
+      "claim": "Other selections, including No users, do not change under that migration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "If you've selected any other option, including No users, your selection won't change.",
@@ -350,21 +487,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: defaultState; Why it matters; rationale: risk",
-      "type": "absence",
-      "claim": "The new provider assignment control's default enforcement state is not stated, distinct from regional Claude availability.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/copilot Anthropic default assignments. Read copilot-ai-provider-user-sec-group-access, connect-to-ai-subprocessor and copilot-anthropic-apps; regional availability defaults are given, but no initial enforcement state for the new assignment control is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
+      "n": 43,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Microsoft Product Terms apply where Anthropic operates as a Microsoft subprocessor, except for models labelled with Data Retention.",
+      "claim": "The Microsoft Product Terms and Data Protection Addendum apply where Anthropic operates as a Microsoft subprocessor, excluding models labelled with Data Retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Unless models are labeled \"Anthropic models with Data Retention,\" the Microsoft Product Terms and Microsoft Data Protection Addendum (DPA) apply to the use of Claude models from Anthropic through Microsoft's enterprise Online Services.",
@@ -372,32 +498,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 44,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The Microsoft Data Protection Addendum applies to the subprocessor offering, except for models labelled with Data Retention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Unless models are labeled \"Anthropic models with Data Retention,\" the Microsoft Product Terms and Microsoft Data Protection Addendum (DPA) apply",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Anthropic models with Data Retention operate under Anthropic's own terms rather than Microsoft's Product Terms and DPA.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Anthropic acts as an independent processor and use of Anthropic models with Data Retention is subject to acceptance of Anthropic's Commercial Terms of Service and Anthropic's Data Protection Addendum.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "For Data Retention models, Anthropic stores most inputs and outputs for up to 30 days.",
+      "claim": "For Anthropic models with Data Retention, Anthropic stores most inputs and outputs for up to 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "Anthropic (not Microsoft) stores most inputs and outputs for up to 30 days before deleting them.",
@@ -405,10 +509,21 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 45,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Potential Usage Policy violations identified by Anthropic classifiers may lead to content retention for up to two years.",
+      "claim": "Anthropic models with Data Retention operate under Anthropic's own terms rather than the Microsoft Product Terms and DPA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
+      "quote": "Anthropic acts as an independent processor and use of Anthropic models with Data Retention is subject to acceptance of Anthropic's Commercial Terms of Service and Anthropic's Data Protection Addendum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "When Anthropic classifiers identify potential Usage Policy violations, content may be retained for up to two years.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "If Anthropic's trust and safety classifiers identify potential violations of Anthropic's Usage Policy, Anthropic may retain content (inputs and outputs) for up to two years",
@@ -416,7 +531,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 47,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Trust and safety classification scores for such potential violations may be retained for up to seven years.",
@@ -427,32 +542,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment; Governance controls",
+      "n": 48,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "default",
-      "claim": "Anthropic models with Data Retention are off by default for all scenarios.",
+      "claim": "Anthropic models with Data Retention are off by default for all scenarios until a tenant administrator opts in through separate controls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "Anthropic models with Data Retention (such as Fable 5.0) have additional controls in the Microsoft 365 admin center and are off by default for all scenarios",
+      "quote": "have additional controls in the Microsoft 365 admin center and are off by default for all scenarios ... No users will have access to these models until the tenant admin explicitly opts in",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment; Governance controls",
+      "n": 49,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "behaviour",
-      "claim": "Data Retention models require a separate explicit tenant-admin opt-in in the Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "No users will have access to these models until the tenant admin explicitly opts in to enable use of Anthropic models with Data Retention.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "The tenant admin must choose which users or groups can access Data Retention models.",
+      "claim": "The administrator must choose all users or specific users and groups for access to models with Data Retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "The tenant admin must also choose which users (all or specific users or groups) can access and use these models.",
@@ -460,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure; Governance guidance",
+      "n": 50,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
       "type": "date",
-      "claim": "Learn also says Claude models are coming into the EU Data Boundary starting in December 2026.",
+      "claim": "The apps-only article says Claude models are coming into the EU Data Boundary starting in December 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
       "quote": "Claude models from Anthropic are coming into the EU Data Boundary starting in December 2026.",
@@ -471,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment; Scope; Governance guidance; controls[0].note; Governance controls",
+      "n": 51,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "The Anthropic enable and disable settings require the AI Administrator or Global Administrator role.",
+      "claim": "Changing either documented Microsoft 365 Anthropic setting requires AI Administrator or Global Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "You must be a member of the AI Administrator or Global Administrator role to perform this task.",
@@ -482,76 +586,21 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft Copilot requires a Microsoft Copilot licence for its licensed capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot requires a qualifying prerequisite licence in addition to the Copilot licence.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
-      "severity": "blocker",
-      "fix": "Replace the prerequisite-licence assertion in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements as the source. Its live text and https://learn.microsoft.com/copilot/plan/copilot-license-options both explicitly allow standalone purchase; older search excerpts still show the previous prerequisite wording."
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#licensing-requirements",
-      "quote": "Microsoft Copilot Chat is available to users with an eligible Microsoft 365 subscription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "The cited Anthropic pages name no separate Claude licence, price or meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com Anthropic copilot license price. Read connect-to-ai-subprocessor, copilot-ai-provider-user-sec-group-access, microsoft-copilot-requirements and copilot-license-options; none names a separate Claude licence, price or meter for this assignment control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The assignment control is included within the product's existing licensing rather than separately licensed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing; Governance controls; controls[1].note",
-      "type": "applicability",
-      "claim": "Enabling the provider in Microsoft 365 does not automatically make its models available in Power Platform and Copilot Studio.",
+      "n": 52,
+      "where": "controls[1].note; Cost and licensing; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling a provider in Microsoft 365 does not automatically make its models available in Power Platform; a second administrative action is required.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses",
-      "quote": "External models require two separate admin actions. First, a Microsoft 365 AI administrator enables access to a model provider. Then, a Power Platform system admin allows the provider's models in an environment or environment group.",
+      "quote": "External models require two separate admin actions. ... Enabling a provider in Microsoft 365 doesn't automatically make its models available in Power Platform.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 48,
+      "n": 53,
       "where": "Governance controls",
       "type": "role",
-      "claim": "A Power Platform system admin allows provider models in environments or environment groups.",
+      "claim": "A Power Platform system admin allows the enabled provider's models in an environment or environment group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses",
       "quote": "Then, a Power Platform system admin allows the provider's models in an environment or environment group.",
@@ -559,31 +608,31 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "Governance controls",
+      "n": 54,
+      "where": "Governance controls: Power Platform environment path",
       "type": "admin-path",
-      "claim": "Environment model settings are in Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > applicable model provider setting (On or Off).",
+      "claim": "The environment route is Power Platform admin center > Manage > Environments > environment > Settings > Product > Features > applicable model provider setting (On or Off).",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses",
-      "quote": "On the Settings page, select Product > Features.\n6. On the Features page, turn each applicable model provider setting On or Off.",
+      "quote": "select Manage. ... select Environments, and then select the environment. ... select Settings. ... select Product > Features. ... turn each applicable model provider setting On or Off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 55,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Environment group rules can govern Anthropic models across an environment group.",
+      "claim": "Environment group rules can manage external models, including Anthropic, across environments in the group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses",
-      "quote": "Power Platform Anthropic | Controls Power Platform Anthropic models.",
+      "quote": "If an environment is part of an environment group, use environment group rules to manage external models across the group. ... Power Platform Anthropic | Controls Power Platform Anthropic models.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
+      "n": 56,
       "where": "Governance controls",
-      "type": "behaviour",
+      "type": "applicability",
       "claim": "Environments in an environment group must be Managed Environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses",
@@ -592,51 +641,7 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "User and group access is configured in Microsoft 365 admin center > Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "under Available subprocessors for your organization, select Anthropic, and Save.\n4. Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no Graph or PowerShell operation assigning Anthropic provider access to users and groups.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Anthropic disable subprocessor assign user security group Microsoft Graph PowerShell admin settings API; site:learn.microsoft.com/graph Anthropic. Read copilotAdminSetting reference and provider assignment guidance; no assignment operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[1].ui; Governance controls",
-      "type": "admin-path",
-      "claim": "The disable path is Microsoft 365 admin center > Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
-      "quote": "On the User access page, select AI providers operating as Microsoft subprocessors.\n3. On the AI providers operating as Microsoft subprocessors page, under Available subprocessors for your organization, select Disable Anthropic as a Microsoft subprocessor.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[1].api; Governance controls",
-      "type": "absence",
-      "claim": "Microsoft documents no automation operation for the tenant-wide Disable Anthropic as a Microsoft subprocessor setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Anthropic disable subprocessor assign user security group Microsoft Graph PowerShell admin settings API; Anthropic subprocessor PowerShell. Read copilotAdminSetting reference and connect-to-ai-subprocessor; only the admin UI disable procedure was documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 57,
       "where": "controls[1].note; Governance controls",
       "type": "behaviour",
       "claim": "Disabling Anthropic as a subprocessor removes the option for users to use Claude models.",
@@ -647,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 58,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can enable Claude models again after disabling them.",
+      "claim": "Claude models can be enabled again after disabling Anthropic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor",
       "quote": "You can choose to enable Claude models at a later date if desired.",
@@ -658,21 +663,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Open questions",
+      "n": 59,
+      "where": "Open questions: unassigned users",
       "type": "behaviour",
-      "claim": "The known-issues page documents an Agent Blocked error for users without model access using Copilot Studio agents in Microsoft 365 Copilot or Teams.",
+      "claim": "The known-issues page documents an Agent Blocked error for users without access to the third-party model used by a Copilot Studio agent added to Microsoft 365 Copilot or Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
-      "quote": "An agent that you add to Microsoft 365 Copilot or Microsoft Teams returns an \"Agent Blocked\" error in response to prompts. ... Users who aren't granted access to the model receive the \"Agent Blocked\" error.",
+      "quote": "An agent that you add to Microsoft 365 Copilot or Microsoft Teams returns an \"Agent Blocked\" error ... Users who aren't granted access to the model receive the \"Agent Blocked\" error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Open questions: December 9 changes",
+      "type": "behaviour",
+      "claim": "The apps-only Learn article identifies a Message center post about the December 9 setting changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps",
+      "quote": "look for a message that was sent on November 9, 2026 with a title that starts with \"Action may be required: Claude models in Microsoft Copilot.\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T05:52:44.174Z",
+    "at": "2026-12-08T07:36:21.824Z",
     "summary": {
-      "links": 8,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -703,6 +719,11 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card",
         "ok": true,
         "status": 200
       },
@@ -775,6 +796,12 @@
     {
       "date": "2026-11-25",
       "status": "verified-with-gaps",
+      "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "held",
       "version": 3,
       "model": "gpt-6.1-sol"
     }

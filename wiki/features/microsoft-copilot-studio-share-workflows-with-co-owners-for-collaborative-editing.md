@@ -34,6 +34,9 @@ sources:
   - title: "Edit and manage your workflow in the designer (Microsoft Copilot)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flow-designer"
     kind: "learn"
+  - title: "Manage connections for a workflow (Microsoft Copilot)"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow"
+    kind: "learn"
   - title: "Add a Copilot node to a workflow (Microsoft Copilot)"
     url: "https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/microsoft-365-copilot-node-workflow"
     kind: "learn"
@@ -79,7 +82,7 @@ controls:
     note: "Role: Power Platform Administrator, Global Administrator or equivalent. When the environment has no Copilot Credits available, new workflow runs, including test runs, are blocked until credits are available."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-01"
+updated: "2026-12-08"
 roadmapModified: "2026-11-19T21:30:10"
 changes:
   - date: "2026-11-20"
@@ -100,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-08"
+    note: "Corrected the connection wording: Learn's Manage connections page documents the End user account and Shared account choice for each workflow connection reference, so the page no longer says whose connection a co-owner's run uses is undocumented."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "f1a1754a3d3772ad5aefc8625de1e915"
+  contradicted: 0
+  attempts: 0
+  hash: "f667478111045a09806fb43b61d1d9c9"
 ---
 
 ## What's changing
@@ -127,7 +134,7 @@ The record lists the item as In development with a target of December CY2026, re
 
 Co-ownership widens who can change and run a workflow beyond the person who built it. Workflows can start on a schedule, on a connector event or when an agent calls them, so a co-owner's edit can change automation that runs without anyone pressing a button, and every action that runs consumes Copilot Studio capacity.
 
-Microsoft has not stated what happens on arrival, and no source says existing workflows change. Treat it as an optional maker capability to review before December CY2026, not a change that needs action first. The question that decides the risk is the connections: Microsoft has not said whose connection a co-owner's run uses, so confirm that before makers share workflows that use a personal or service-account connection.
+Microsoft has not stated what happens on arrival, and no source says existing workflows change. Treat it as an optional maker capability to review before December CY2026, not a change that needs action first. The question that decides the risk is the connections. For each workflow connection reference, makers choose End user account, where each person running the workflow uses their own connection, or Shared account, where everyone uses the selected shared connection, including a maker connection. Manage connections is rolling out across supported regions and might not be available in your region yet. Check which account each connection reference uses before makers share a workflow.
 
 ## Risk assessment
 
@@ -137,7 +144,7 @@ Microsoft has not stated what happens on arrival, and no source says existing wo
 
 **Security & identity**
 
-- For the Copilot node, Learn says the node runs on behalf of the Microsoft 365 account chosen in its Connection. Microsoft has not said how co-owners' edits and runs relate to a connection created by the original maker, so confirm this in a test environment before sharing a workflow that has such a node.
+- For the Copilot node, Learn says the node runs on behalf of the Microsoft 365 account chosen in its Connection. For each workflow connection reference, makers choose End user account, where each person running the workflow uses their own connection, or Shared account, where everyone uses the selected shared connection, including a maker connection. Manage connections is rolling out across supported regions and might not be available in your region yet. Confirm which account each connection reference uses before sharing a workflow.
 - Managed Environments sharing limits name canvas apps, solution-aware cloud flows and agents. The page does not say whether they apply to Copilot Studio workflows, so do not rely on them to block workflow sharing until Microsoft confirms it.
 
 **Autonomy & actions**
@@ -202,21 +209,19 @@ The sharing limits apply only in managed environments, and their note says rules
 
 ## Open questions
 
-- Whose connection does a co-owner's edit, test or run use: the original maker's, the co-owner's, or one chosen at share time? Watch the Workflows pages on Microsoft Learn.
 - Do the Managed Environments sharing limits for solution-aware cloud flows apply to Copilot Studio workflows, or will a workflow-specific setting be added?
 - Which licence or Dataverse role does a co-owner need, and is any charge specific to sharing published before the December CY2026 target?
 - What happens to a workflow's co-owners and its connections when the original maker leaves the organisation?
 
 <!-- rationale
-risk: Medium. Co-owners can edit and run a workflow, and Microsoft has not said whose connection their runs use. The default state is not stated, so this rates existing behaviour continuing plus the new sharing route.
+risk: Medium. Co-owners can edit and run a workflow, and a connection reference set to Shared account lets everyone who runs it use the selected shared connection. The default state is not stated, so this rates existing behaviour continuing plus the new sharing route.
 cost: Variable. Workflows consume Copilot Studio capacity for each action they execute, metered in Copilot Credits, and co-owners can run them. No sharing-specific charge or co-owner licence is published.
 impact: Medium. Makers who build workflows notice it first, as co-owners and as the people asked to review connections before sharing.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Security & identity; Open questions; rationale: risk / absence: Microsoft has not said whose connection a co-owner's workflow run uses. | Found: End user account: Each person who runs the workflow uses their own connection. Shared account: Everyone who runs the workflow uses the shared connection that you select, such as your own maker connection. | Fix: Replace the repeated claims that runtime connection identity is undocumented, including in the risk rationale and Open questions, with: 'For each workflow connection reference, makers choose End user account, where each person running the workflow uses their own connection, or Shared account, where everyone uses the selected shared connection, including a maker connection. Manage connections is rolling out across supported regions and might not be available in your region yet.' Cite https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow. Keep advice to verify the configured connection before sharing; do not extend this runtime documentation to permissions for editing another maker's connection. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; rendered capacity row / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes environment credit allocations and tenant-capacity draw rules. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call: the pre-check missed the endpoint because the example constructs the URI from apiBaseUrl. Append to controls[1].note and the rendered note: 'For entitlementId MCSMessages, the request body sets allocatedEntitlements[].allocation.quantity and allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled to control tenant-capacity draw; scope.environmentId identifies the environment.' These fields are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Licensing > Products > Copilot Studio > Summary > Copilot Studio > Manage Copilot Credits > environment > Copilot Credits reaches capacity allocation in the Power Platform admin center. | Found: Under the Copilot Studio heading, select Manage Copilot Credits or Manage sessions. ... select an environment and specify the number of Copilot Credits to allocate in the Copilot Credits textbox. | Fix: The allocation path is correct. For the overage part of this same row, add to its note: 'In the same allocation panel, under Capacity overages, use Draw from the available capacity in my tenant and Bill to my pay-as-you-go billing plan.' These are the options documented at https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity. | Source: https://learn.microsoft.com/power-platform/admin/manage-copilot-studio-copilot-credits-capacity
+- [supported, minor] controls[1].api; Governance controls table / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 updates an environment's Copilot Credit allocation and tenant-pool enforcement. | Found: $apiBaseUrl = "https://api.powerplatform.com" ... $apiVersion = "2024-10-01" ... Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the endpoint: the pre-check missed its variable-based construction. Add to controls[1].note: 'The API body targets scope.environmentId; allocatedEntitlements uses entitlementId MCSMessages, allocation.quantity for credits, and enforcementRules with ruleType TenantPool and enabled for tenant-pool draw.' The cited tutorial documents these properties; it does not document setting pay-as-you-go overage through this example. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
 -->

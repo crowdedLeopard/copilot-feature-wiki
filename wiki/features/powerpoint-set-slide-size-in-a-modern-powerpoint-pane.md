@@ -54,15 +54,17 @@ changes:
     note: "New briefing; Microsoft Learn does not yet describe the slide size pane, so the page rests on the roadmap text."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-08"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
+  claims: 37
+  confirmed: 36
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -164,8 +166,8 @@ cost: Low. PowerPoint comes with Microsoft 365 Apps in many Microsoft 365 plans;
 impact: Medium. People who change slide size, such as communications, marketing and design staff, will notice a different screen; other users are unlikely to.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The feature changes an editing screen, not data. | Found: Searched: '"PowerPoint" "slide size" "pane"' and 'PowerPoint modern slide size task pane social media presets default rollout version prerequisites license price'; read results and roadmap. The record describes real-time slide changes but does not state that data is unchanged. | Fix: Replace 'It changes an editing screen, not data.' with 'The roadmap describes an editing change and mentions no new data access.'
+- [unsupported, major] summary / behaviour: The feature changes an editing screen, not data. | Found: Searched: 'PowerPoint "slide size" "pane"' and 'PowerPoint modern slide size task pane social media presets default rollout version prerequisites license price'; read results and roadmap. Real-time slide changes are described, but no source states that data is unchanged. | Fix: Replace 'It changes an editing screen, not data.' with 'The roadmap describes an editing change and mentions no new data access.'
 -->

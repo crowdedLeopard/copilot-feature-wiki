@@ -31,14 +31,14 @@ sources:
   - title: "Product names and service plan identifiers for licensing"
     url: "https://learn.microsoft.com/entra/identity/users/licensing-service-plan-reference"
     kind: "learn"
+  - title: "Disable access to Microsoft 365 services with PowerShell"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 564968"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=564968"
     kind: "roadmap"
   - title: "Whether a user can use Clipchamp at all (the Microsoft Clipchamp service plan in their licence) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
-    kind: "learn"
-  - title: "Whether a user can use Clipchamp at all (the Microsoft Clipchamp service plan in their licence) (PowerShell)"
-    url: "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
 related: ["m365-copilot-ai-generated-video-drafts-include-text-animations-and-new-layout-options","licensing"]
@@ -68,19 +68,23 @@ changes:
     note: "New briefing: preset text animations in the Clipchamp editor, launched with a July CY2026 target; no admin setting specific to the feature is documented."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 32 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the governance notes: the Clipchamp service plan is now described as one documented way to control access, not the only lever."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 31
-  unconfirmed: 1
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "b4095d4da1a188ea721bfff521c96fb1"
+  attempts: 0
+  hash: "0ef4bc9bd47ba6537a3da419ad4c27b5"
 ---
 
 ## What's changing
@@ -154,7 +158,7 @@ If nobody acts, users who already have Clipchamp will find the animation options
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns text animations on or off separately at the time of writing (December 2026). The only lever is access to Clipchamp as a whole, through the Microsoft Clipchamp service plan in each user's licence. Changing apps and services in the admin centre needs at least the License Administrator or User Administrator role. With PowerShell, the DisabledPlans value passed in -AddLicenses overwrites the user's existing disabled plans, so merge the current state first, as the reference page shows.
+Microsoft Learn documents no setting that turns text animations on or off separately at the time of writing (December 2026). One documented way to control service access is through the Microsoft Clipchamp service plan in each user's licence. Changing apps and services in the admin centre needs at least the License Administrator or User Administrator role. With PowerShell, the DisabledPlans value passed in -AddLicenses overwrites the user's existing disabled plans, so merge the current state first, as the reference page shows.
 
 ## Open questions
 
@@ -166,10 +170,4 @@ Microsoft Learn documents no setting that turns text animations on or off separa
 risk: Low. The roadmap describes visual animation options for text that users add to their own projects; nothing in it reads, moves or shares data in a new way.
 cost: Low. Clipchamp Standard is included in Microsoft 365 and Office 365 E3, E5, Business Standard and Business Premium; Microsoft has not published which plan the animations need, so the known cost is user communication.
 impact: Low. Only Clipchamp users who add text to a video and choose to animate it will notice; administrators see no change.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: closing paragraph, 'The only lever is access to Clipchamp as a whole' / applicability: The only administrative lever is access to Clipchamp as a whole through the Microsoft Clipchamp service plan. | Found: Searched: 'Clipchamp manage access organization service plan only disable access'; read Clipchamp overview, licensing service-plan reference and Disable access to Microsoft 365 services with PowerShell. None states licence removal is the only access-control mechanism. | Fix: Replace the sentence with: 'One documented way to control service access is through the Microsoft Clipchamp service plan in each user's licence.' Keep the separate, search-supported statement that no text-animation-specific switch is documented. The service-plan reference and https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell support this narrower wording, not the assertion that this is the only possible lever.
 -->
