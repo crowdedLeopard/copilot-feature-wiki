@@ -98,18 +98,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "f1a1754a3d3772ad5aefc8625de1e915"
 ---
 
@@ -211,8 +213,10 @@ cost: Variable. Workflows consume Copilot Studio capacity for each action they e
 impact: Medium. Makers who build workflows notice it first, as co-owners and as the people asked to review connections before sharing.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Risk assessment: Security & identity; Open questions; rationale: risk / absence: Microsoft has not said whose connection a co-owner's workflow run uses. | Found: End user account: Each person who runs the workflow uses their own connection. Shared account: Everyone who runs the workflow uses the shared connection that you select, such as your own maker connection. | Fix: Replace the repeated claims that runtime connection identity is undocumented, including in the risk rationale and Open questions, with: 'For each workflow connection reference, makers choose End user account, where each person running the workflow uses their own connection, or Shared account, where everyone uses the selected shared connection, including a maker connection. Manage connections is rolling out across supported regions and might not be available in your region yet.' Cite https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow. Keep advice to verify the configured connection before sharing; do not extend this runtime documentation to permissions for editing another maker's connection. | Source: https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/manage-connections-workflow
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; rendered capacity row / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes environment credit allocations and tenant-capacity draw rules. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call. Append to controls[1].note: 'For entitlementId MCSMessages, the request body sets allocatedEntitlements[].allocation.quantity and allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled to control tenant-capacity draw; scope.environmentId identifies the environment.' These fields are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
+- [supported, minor] controls[1].api; rendered capacity row / command: PUT https://api.powerplatform.com/licensing/allocationsV2?api-version=2024-10-01 writes environment credit allocations and tenant-capacity draw rules. | Found: All programmatic examples in this article use API version 2024-10-01. ... Invoke-RestMethod -Method Put ... -Uri "$apiBaseUrl/licensing/allocationsV2?api-version=$apiVersion" | Fix: Keep the call: the pre-check missed the endpoint because the example constructs the URI from apiBaseUrl. Append to controls[1].note and the rendered note: 'For entitlementId MCSMessages, the request body sets allocatedEntitlements[].allocation.quantity and allocatedEntitlements[].enforcementRules with ruleType TenantPool and enabled to control tenant-capacity draw; scope.environmentId identifies the environment.' These fields are documented at https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations. | Source: https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-copilot-credit-allocations
 -->

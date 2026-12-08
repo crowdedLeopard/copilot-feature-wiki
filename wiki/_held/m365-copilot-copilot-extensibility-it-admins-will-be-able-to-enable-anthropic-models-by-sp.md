@@ -82,18 +82,20 @@ changes:
     note: "Corrected after the independent check: noted that environment groups need Managed Environments and removed the unsupported claim about which models tenants first assessed."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
+  status: "held"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 54
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "702dcf5815ed7593c792a817b237761b"
 ---
 
@@ -189,8 +191,10 @@ cost: Low. The Learn pages read name no separate licence, price or meter for Ant
 impact: Medium. Only users left out of an assignment notice, because Copilot features that depend on Anthropic may be unavailable to them or behave differently; admins make the change.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing / licensing: Microsoft Copilot requires a qualifying prerequisite licence in addition to the Copilot licence. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Replace the prerequisite-licence assertion in licensing.notes and Cost and licensing with: 'Users need a Microsoft Copilot licence. Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements as the source. Its live text and https://learn.microsoft.com/copilot/plan/copilot-license-options both explicitly allow standalone purchase; older search excerpts still show the previous prerequisite wording. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Why it matters / behaviour: Claude models use a different processor from OpenAI models. | Found: Anthropic is a subprocessor for Microsoft Copilot. ... OpenAI is a subprocessor for Microsoft Copilot. | Fix: Add https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card to sources for the sentence identifying the different processors. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-application-card
 -->

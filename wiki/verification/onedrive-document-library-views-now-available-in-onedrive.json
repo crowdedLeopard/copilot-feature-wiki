@@ -1,0 +1,553 @@
+{
+  "slug": "onedrive-document-library-views-now-available-in-onedrive",
+  "roadmapId": 566313,
+  "title": "OneDrive on the web: switch, create and manage SharePoint document library views",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "2 blocking findings (claims 25, 39)"
+    ]
+  },
+  "counts": {
+    "claims": 40,
+    "confirmed": 37,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The briefing presents public-view editing from OneDrive as confirmed, although the sources do not establish which view types OneDrive can manage. Its audit control also omits the separate Exchange admin center permissions needed to use PowerShell.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Users can switch between existing SharePoint document library views directly in OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now work with SharePoint document library views directly from OneDrive. In addition to switching between existing views",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Users can create document library views from OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users can create and manage views to customize how library content is organized and displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Users can manage views from OneDrive to change how library content is organised and displayed.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users can create and manage views to customize how library content is organized and displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Why it matters; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; title; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The feature's listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; summary; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe document library views in OneDrive specifically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive document library views create manage public personal views enable disable Set-SPOTenant licensing meter prerequisites; OneDrive document library views enable disable admin public personal. Opened Learn's choose-library-view and OneDrive service description; neither describes this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether views created from OneDrive are public, personal, or a choice of both.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"views\" \"public view\" \"personal view\"; \"OneDrive\" \"library views\" \"personal\". Opened choose-library-view and permission-levels documentation. Results about Copilot-created public views describe a different feature, not OneDrive's view creation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A public library view is visible to everyone who uses that library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-create-views#enter-a-custom-prompt",
+      "quote": "Views created by using Copilot in SharePoint are public views and are visible to everyone who uses the document library.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-create-views to sources for the public-view visibility definition only; do not use its Copilot-specific behaviour as evidence about OneDrive."
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A personal view belongs to its individual user rather than being a shared library view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Personal permissions apply to content that belongs to a single user. The following table describes the permissions that apply to personal views and web parts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risk assessment; Scope; controls[0].note; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "SharePoint's Manage Lists permission governs adding or removing public views of lists and libraries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "List permissions apply to content in lists and libraries. / Manage Lists | Create and delete lists, add or remove columns in a list, and add or remove public views of a list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Risk assessment; Scope; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Manage Personal Views governs creating, changing and deleting personal SharePoint views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Manage Personal Views | Create, change, and delete personal views of lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "The Members group has the Edit permission level by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Edit | Add, edit, and delete lists; view, add, update, and delete list items and documents. By default, the Members group has this permission level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Who can create views",
+      "type": "role",
+      "claim": "Full Control includes Manage Lists and Manage Personal Views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Full Control | Contains all available SharePoint permissions. By default, the Owners group has this permission level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Who can create views",
+      "type": "role",
+      "claim": "Design includes Manage Lists and Manage Personal Views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Columns: Full Control | Design | Edit | Contribute | Read. Rows: Manage Lists | X | X | X |  |; Manage Personal Views | X | X | X | X |.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Scope: Who can create views; Governance guidance: Before rollout",
+      "type": "role",
+      "claim": "Edit includes Manage Lists and Manage Personal Views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Columns: Full Control | Design | Edit | Contribute | Read. Rows: Manage Lists | X | X | X |  |; Manage Personal Views | X | X | X | X |.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Who can create views",
+      "type": "role",
+      "claim": "Of these two permissions, Contribute includes Manage Personal Views but not Manage Lists.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Columns: Full Control | Design | Edit | Contribute | Read. Rows: Manage Lists | X | X | X |  |; Manage Personal Views | X | X | X | X |.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity; Scope: Who can create views",
+      "type": "role",
+      "claim": "Read includes neither Manage Lists nor Manage Personal Views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "Columns: Full Control | Design | Edit | Contribute | Read. Rows: Manage Lists | X | X | X |  |; Manage Personal Views | X | X | X | X |.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Site owners can manage site permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "If you're a site owner, you can change permission settings for the site, which stops permission inheritance for the site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Default Owners, Members and Visitors group permissions cannot be modified on Microsoft 365 group-connected team sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/customize-sharepoint-site-permissions",
+      "quote": "You can't modify permissions for the default SharePoint groups (Owners, Members, and Visitors) for Team sites that are connected to a Microsoft 365 group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment: Change & support; rationale: impact",
+      "type": "applicability",
+      "claim": "Members with Edit can alter public library views from OneDrive, and colleagues can see public views created there.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive document library views create manage public personal; \"OneDrive\" \"views\" \"public view\" \"personal view\". Read permission levels and choose-library-view. The roadmap does not identify view types; SharePoint permissions do not establish which types OneDrive exposes.",
+      "severity": "blocker",
+      "fix": "Replace the definitive OneDrive public-view statements in Why it matters and Change & support with: 'SharePoint Edit includes Manage Lists, which permits adding and removing public views; confirm which view types OneDrive exposes before briefing members.' Set the impact rationale to: 'Medium. OneDrive web users who open SharePoint libraries can switch, create and manage views there, according to the roadmap.'"
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Security & identity",
+      "type": "absence",
+      "claim": "No change to library permissions or sharing is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive document library views permissions sharing changes user edits switches; OneDrive document library views create manage public personal. Read the roadmap, permission levels and choose-library-view. No feature-specific permission or sharing change was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature acts only when a user edits a view.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive document library views permissions sharing changes user edits switches; \"OneDrive\" \"document library views\" \"automatically\". Read the roadmap and choose-library-view. No source establishes this exclusive condition; the roadmap also describes switching existing views.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'The roadmap describes users switching between existing views and creating and managing views.'"
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model reflects OneDrive's inclusion in Microsoft 365, Office 365 and SharePoint plans, or its standalone purchase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The OneDrive service description marks Web features as available across every plan category in its feature table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits |\n| Web features | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "A licence or plan specific to library views in OneDrive is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"library views\" license pricing meter prerequisites. Opened the OneDrive service description; it documents general OneDrive plans and Web features but no separate entitlement for library views.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this feature is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"library views\" license pricing meter prerequisites. Read the OneDrive service description and the returned Microsoft 365 document-processing Storage services pricing excerpt. Neither documents a library-view operation meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "No feature-specific prerequisites beyond general OneDrive licensing are documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive document library views create manage public personal views enable disable Set-SPOTenant licensing meter prerequisites; OneDrive \"library views\" license pricing meter prerequisites. Opened OneDrive service description and choose-library-view; no OneDrive-view prerequisites appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No feature-specific tenant, site or user switch, in an admin UI or automation, is documented for library views in OneDrive.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive document library views create manage public personal views enable disable Set-SPOTenant licensing meter prerequisites; OneDrive document library views enable disable admin public personal; \"OneDrive\" \"library views\" \"site\" \"setting\". Read returned Set-SPOTenant and UI excerpts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The user-opt-in classification describes an available capability that each user chooses to use.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now work with SharePoint document library views directly from OneDrive. In addition to switching between existing views, users can create and manage views",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; controls[1]; Governance guidance",
+      "type": "behaviour",
+      "claim": "Updated list view, with operation ListViewUpdated, records modifications to properties of a SharePoint list view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "| Updated list view | ListViewUpdated | A user updated a SharePoint list view by modifying one or more properties. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Audit > Search in the Microsoft Purview portal leads to audit-log searching.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. / Select the Audit solution card. / On the Search page, configure the following search criteria as applicable:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations ListViewUpdated searches for the documented view-update operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> / [-Operations <String[]>] / The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: final paragraph; controls[1].note",
+      "type": "role",
+      "claim": "Searching the audit log in the Microsoft Purview portal requires View-Only Audit Logs or Audit Logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-get-started",
+      "quote": "Admins and members of investigation teams must be assigned the View-Only Audit Logs or Audit Logs role in the Microsoft Purview portal to search or export the audit log.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls: final paragraph",
+      "type": "role",
+      "claim": "The shared audit-control role guidance supplies the permissions required for both the portal search and its PowerShell equivalent.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/audit-get-started",
+      "quote": "Currently, Exchange admin center permissions are required to enable or disable auditing and to access audit cmdlets. Use the existing Audit Logs and View-Only Audit Logs roles in Exchange admin center to grant access to audit cmdlets.",
+      "severity": "blocker",
+      "fix": "Replace the role sentence in controls[1].note with: 'Portal searches require View-Only Audit Logs or Audit Logs in Microsoft Purview; using Search-UnifiedAuditLog requires View-Only Audit Logs or Audit Logs in Exchange admin center.' Qualify the final Governance controls sentence as 'Searching the audit log in the Microsoft Purview portal needs the View-Only Audit Logs or Audit Logs role there.' Source: https://learn.microsoft.com/purview/audit-get-started."
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Open questions: audit logging",
+      "type": "applicability",
+      "claim": "Microsoft has not separately stated that OneDrive-originated SharePoint view updates use ListViewUpdated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "Updated list view | ListViewUpdated | A user updated a SharePoint list view by modifying one or more properties.",
+      "severity": "minor",
+      "fix": "Replace the audit row's applicability caveat with: 'ListViewUpdated covers a user updating a SharePoint list view by modifying one or more properties.' The documented reach is SharePoint view updates; it is not restricted to a particular editing surface. Remove the matching applicability question, retaining any question about creation or deletion events."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:31.300Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566313",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/customize-sharepoint-site-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Searching the audit log for updated SharePoint list views",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Searching the audit log for updated SharePoint list views",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

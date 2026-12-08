@@ -131,15 +131,17 @@ changes:
     note: "Corrected the Microsoft 365 Copilot billing statement so it is limited to agents powered by the standard harness, as the Copilot Studio licensing page states."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 83 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 83
+  confirmed: 83
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -244,9 +246,9 @@ cost: Variable. For Copilot Chat (Basic) and Microsoft 365 (Basic) licences, the
 impact: Medium. Only people who use custom engine agents on the web would notice, but those users would start sending documents to agents that their tenant, or a vendor, built and hosts.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: The comparison table lists custom engine agents as hosted in Microsoft 365 with Copilot Studio or externally with solutions such as Azure AI. | Found: Hosted in Microsoft 365 with Copilot Studio or externally with custom solutions such as Azure AI. | Fix: After this table attribution add: 'The same comparison page also describes custom engine agents as requiring hosting outside Microsoft 365; the custom engine overview says hosting varies by development approach.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
-- [supported, minor] Why it matters / behaviour: The comparison table says custom engine agent builders must ensure their own compliance, responsible AI practices and security. | Found: Must ensure your own compliance, RAI practices, and security measures. | Fix: After this attribution add: 'The custom engine overview separately says the Copilot Studio low-code approach offers built-in compliance via Microsoft Power Platform.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
+- [supported, minor] Why it matters / behaviour: The comparison table lists custom engine hosting in Microsoft 365 with Copilot Studio or externally with solutions such as Azure AI. | Found: Hosted in Microsoft 365 with Copilot Studio or externally with custom solutions such as Azure AI. | Fix: After this table attribution add: 'The same page also describes custom engine agents as requiring hosting outside Microsoft 365; the custom engine overview says hosting varies by development approach.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
+- [supported, minor] Why it matters / behaviour: The comparison table says custom engine builders must ensure their own compliance, responsible AI practices and security. | Found: Must ensure your own compliance, RAI practices, and security measures. | Fix: After this attribution add: 'The custom engine overview separately says the Copilot Studio low-code approach offers built-in compliance via Microsoft Power Platform.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/overview-custom-engine-agent. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/agents-overview
 -->

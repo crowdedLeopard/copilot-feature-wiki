@@ -1,0 +1,716 @@
+{
+  "slug": "microsoft-teams-spot-network-issues-before-your-teams-event-with-expanded-support-for-1080",
+  "roadmapId": 582565,
+  "title": "Microsoft Teams: choose 720p or 1080p when scheduling a silent test for a town hall",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "2 blocking findings (claims 19, 23)"
+    ]
+  },
+  "counts": {
+    "claims": 56,
+    "confirmed": 52,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: Microsoft documents an admin-center maximum-resolution setting that the controls table reports as undocumented. The scheduling path and PowerShell operation are supported, but assurances that the new option changes neither roles nor data access go beyond the published evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans a 720p or 1080p choice when administrators schedule a silent test for Teams events in the Teams admin center.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "IT admins can now choose between 720p and 1080p (4 Mbps) when scheduling a silent test for Teams events in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes the 1080p silent-test option as 4 Mbps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "IT admins can now choose between 720p and 1080p (4 Mbps) when scheduling a silent test for Teams events in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date for this resolution option.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Silent testing is admin-opt-in: tests run when scheduled by an administrator, not spontaneously for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Tests run silently in the background on the Teams client at scheduled times. To schedule tests, you must have either the Global Admin or Teams Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects the documented Premium preview prerequisite and planned Teams Enterprise entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Customers participating in private preview must have at least one Teams Premium license to start testing. Expected to become available to Teams Enterprise customers in early 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "The Teams Silent Testing page describes Silent Test Town halls as currently in private preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Silent Test Town halls: Currently in private preview for eligible customers without Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Silent Testing page requires private-preview customers to have at least one Teams Premium licence to start testing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Customers participating in private preview must have at least one Teams Premium license to start testing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; rationale: cost",
+      "type": "date",
+      "claim": "The Silent Testing page expects Silent Test Town halls to become available to Teams Enterprise customers in early 2027.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Expected to become available to Teams Enterprise customers in early 2027.",
+      "severity": "minor",
+      "fix": "Keep the attributed early-2027 expectation, but add: 'Microsoft's Teams events licensing overview already lists Silent Test among advanced event features available with enterprise plans; the pages differ on availability timing.' Cite https://learn.microsoft.com/microsoftteams/events-licensing alongside the existing source."
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to the new 720p or 1080p silent-test choice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams silent test town hall 1080p 720p licensing price meter resolution default. Opened learn.microsoft.com/microsoftteams/teams-silent-testing and /events-licensing; neither specifies licensing for the new resolution choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge or meter for the 720p or 1080p silent-test option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams silent test town hall 1080p 720p licensing price meter resolution default. Opened learn.microsoft.com/microsoftteams/teams-silent-testing and /events-licensing; no resolution-specific price or meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; What's changing; Governance controls",
+      "type": "admin-path",
+      "claim": "The scheduling route is Teams admin center > Analytics & reports > Silent Tests > Schedule Test > Town hall.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "In the left navigation of the Teams admin center, go to Analytics & reports > Silent Tests. Select Schedule Test. Select Town hall or Meeting (for Call)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No PowerShell cmdlet or Microsoft Graph scheduling operation is documented for Teams-admin-center silent tests.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"MicrosoftTeams\" \"silent test\" \"cmdlet\"; \"Microsoft Graph\" \"silent test\" schedule. Read Teams Silent Testing and returned eCDN framework excerpts; runner-deployment scripts are not test-scheduling cmdlets or Graph operations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Scheduling Teams silent tests requires the Global Admin or Teams Admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "To schedule tests, you must have either the Global Admin or Teams Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "The new resolution option adds no new role requirement.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams silent testing 1080p data collected role permissions resolution; \"Teams\" \"silent\" \"1080p\" \"role\". Opened https://learn.microsoft.com/microsoftteams/teams-silent-testing; it documents existing scheduling roles, not role changes for the new option.",
+      "severity": "blocker",
+      "fix": "Remove '; the option adds no new role'. Keep 'Scheduling needs the Global Admin or Teams Admin role', which the existing Silent Testing documentation states."
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Scope",
+      "type": "behaviour",
+      "claim": "Target subnets are entered in CIDR format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Subnet IDs must be in valid CIDR format. For example, 192.168.1.0/24.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Scope",
+      "type": "behaviour",
+      "claim": "Only IPv4 target subnets are currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Only IPv4 is currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "The Teams Silent Testing page's scheduling form does not yet document a resolution field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams silent test town hall 1080p 720p licensing price meter resolution default. Opened https://learn.microsoft.com/microsoftteams/teams-silent-testing; its form lists name, subnets, frequency, participants, duration and start time, not resolution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "An admin UI for setting the maximum town-hall video resolution is not documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "Navigation: Teams admin center > Meetings > Events policies. Max resolution for events optimized for a large audience | Microsoft managed | Sets the maximum video resolution that attendees receive during an event optimized for a large audience.",
+      "severity": "blocker",
+      "fix": "Replace controls[1].ui=null with surface 'Teams admin center', path 'Meetings > Events policies > policy > Max resolution for events optimized for a large audience', and docs 'https://learn.microsoft.com/microsoftteams/settings-policies-reference'. The policy-selection step is also documented at https://learn.microsoft.com/microsoftteams/set-up-events. Add both URLs to sources and replace the rendered 'Not yet documented' cell with this path."
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -TownhallMaxResolution Max1080p configures maximum 1080p resolution for events optimized for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "Set-CsTeamsEventsPolicy; -TownhallMaxResolution; Max1080p: Events optimized for a large audience support video resolution up to 1080p. Note that this policy is currently still in preview.",
+      "severity": "minor",
+      "fix": "Keep the call and its existing working guidance link: that page links to this cmdlet and explicitly names the parameter and value. Add to the row note: 'The Set-CsTeamsEventsPolicy reference still labels this policy as preview.' The deterministic missing-name finding is caused by the guidance page's 'SetCsTeamsEventsPolicy' link label, not a nonexistent cmdlet."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].scope; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "The events policy applies to event organizers and governs event resolution, rather than scheduling silent tests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "In SetCsTeamsEventsPolicy, set the -TownhallMaxResolution parameter to Max1080p. Apply the policy tenant-wide or assign it to specific event organizers in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "TownhallMaxResolution defaults to MicrosoftManaged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "### -TownhallMaxResolution\nDefault value: | MicrosoftManaged",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The events policy to modify is identified with -Identity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "### -Identity\nUnique identifier assigned to the Teams Events policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Events policy changes can take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "Policy changes aren't reflected immediately for users. It might take up to 24 hours for changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "behaviour",
+      "claim": "Silent tests run in the background on Teams clients at scheduled times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Tests run silently in the background on the Teams client at scheduled times.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions; Scope",
+      "type": "availability",
+      "claim": "Tests run on Teams desktop clients for Windows and macOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Tests run only on the desktop client - Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Tests run only when the device is idle, meaning the user is not in an active Teams call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Tests only run if the device is idle (user isn't in an active Teams call).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft says silent tests produce no notifications, sounds or visible changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "No user experience disruption: no notifications, sounds, or visible changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Town hall tests can be configured to run for up to 180 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Town hall tests can be configured to run up to 180 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Tests run on devices located in the subnets targeted by the administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Tests target a specific subnet. Device must be located in the targeted subnet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Where tests run",
+      "type": "behaviour",
+      "claim": "The Teams client must be installed and running on a participating device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Teams client must be installed and running.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Where tests run",
+      "type": "behaviour",
+      "claim": "A participating device must be powered on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Device must be powered ON.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Silent testing requires external connectivity to *.ecdn.teams.microsoft.com on port 443.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "*.ecdn.teams.microsoft.com | 443 | HTTPS/WebSocket over TCP | Silent Test scheduler",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Security & identity; Governance guidance",
+      "type": "behaviour",
+      "claim": "Silent testing requires external connectivity to *.ecdn.teams.cloud.microsoft on port 443.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "*.ecdn.teams.cloud.microsoft | 443 | HTTPS/WebSocket over TCP | Unified domain",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Both eCDN domains are required during the Unified Domains transition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Both domains are required during the transition period to ensure uninterrupted service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Silent Test Town hall results are viewed in Microsoft eCDN Analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Silent Test Town hall performance can be viewed in the Microsoft eCDN Analytics pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Scope: Events covered",
+      "type": "applicability",
+      "claim": "Silent Test Town halls simulate large events and apply to Teams events optimized for large audiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Silent Test Town halls: Simulate large-scale events to test broadcast capabilities and network capacity. This feature applies to Teams events optimized for large audiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft's 1080p events guidance specifies approximately 4 Mbps per stream.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "1080p requires about 4 Mbps per stream.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Teams events downshift to 720p or 540p when network conditions cannot sustain 1080p.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "Teams events use adaptive resolution, which downshifts to 720p or 540p if network conditions can't sustain 1080p.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Downshifting resolution interrupts the streaming experience for attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "Keep in mind that downshifting resolution interrupts the streaming experience for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft recommends testing the network ahead of a 1080p event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "We recommend that you test your network ahead of time to ensure it can support 1080p resolution reliably.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The resolution option reads nothing new and makes no change to data exposure.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams silent testing 1080p data collected role permissions resolution; \"Teams\" \"silent testing\" \"1080p\" \"data\". Read Teams Silent Testing and eCDN framework search excerpts; none states that the new option leaves data collection or access unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change: the resolution option reads nothing new.' Keep the following sentence about results appearing in Microsoft eCDN Analytics, which is documented."
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Silent testing measures network readiness and is separate from the policy enabling 1080p for real events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Silent Test Town halls: Simulate large-scale events to test broadcast capabilities and network capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Partner eCDN",
+      "type": "behaviour",
+      "claim": "Microsoft advises customers using a partner eCDN to work with their provider to schedule and run a silent test.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "If you're using an eCDN partner solution, work directly with your provider to schedule and execute a silent test in advance of your event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can edit existing silent-test schedules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "View scheduled tests at the bottom of the page. You can edit or abort existing schedules if necessary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can abort existing silent-test schedules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "You can edit or abort existing schedules if necessary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "1080p with Ultra-Low Latency streaming is supported only with Microsoft eCDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "1080p resolution with ULL streaming is supported only with Microsoft eCDN.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Third-party eCDN solutions use HLS for 1080p events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+      "quote": "Third-party eCDN solutions will use HLS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Open questions: eCDN peering premise",
+      "type": "behaviour",
+      "claim": "Microsoft eCDN can reduce real town-hall traffic through a local mesh of viewers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/streaming-ecdn-enterprise-content-delivery-network",
+      "quote": "Microsoft eCDN is the default for Teams events optimized for large audiences, such as town halls. Microsoft eCDN forms a mesh network over the LAN, reducing the load by up to 98%.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/streaming-ecdn-enterprise-content-delivery-network to sources for the factual premise about real-town-hall traffic offload. Keep the question about the new test option open."
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The firewall and proxy check in the governance checklist has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Before rollout: 'Confirm the firewall and proxy allow port 443'. The controls table has only 'Scheduling a silent test town hall' and 'Whether organisers' town halls can stream at 1080p'.",
+      "severity": "minor",
+      "fix": "The firewall/proxy prerequisite check has no controls-table row. Relocate 'Confirm the firewall and proxy allow port 443 to *.ecdn.teams.microsoft.com and *.ecdn.teams.cloud.microsoft for the subnets you plan to test' from the governance checklist to Scope as a prerequisite; do not add a control row."
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Silent Test Calls require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Silent Test Calls (meetings): Requires Teams Premium.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Silent tests can be scheduled to recur.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+      "quote": "Frequency - Once only, Daily, Weekly, etc.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:30.508Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582565",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Scheduling a silent test town hall, where the roadmap places the 720p or 1080p choice",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-silent-testing",
+        "reachable": true,
+        "segments": [
+          "Analytics & reports",
+          "Silent Tests",
+          "Schedule Test",
+          "Town hall"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether organisers' town halls can stream at 1080p, set per events policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/enable-1080p-video-resolution",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -152,10 +152,12 @@ changes:
     note: "Corrected: the Reactions control note now says Plan for Teams events lists no admin control for attendee reactions in large-audience events; status updated to Rolling out to match the roadmap."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-08"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"

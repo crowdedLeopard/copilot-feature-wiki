@@ -1,0 +1,632 @@
+{
+  "slug": "microsoft-edge-v-153-tracking-prevention-when-browsing-inprivate",
+  "roadmapId": 530578,
+  "title": "Microsoft Edge: InPrivate windows use the normal tracking prevention setting in version 153",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "3 blocking findings (claims 38, 43, 46)"
+    ]
+  },
+  "counts": {
+    "claims": 46,
+    "confirmed": 42,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 3,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing overstates what disabling InPrivate guarantees, omitting the documented URL allowlist that takes precedence. It also says tracking prevention stays enabled despite the supported Off setting, and promises identical site behavior without supporting documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists platform Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft Edge unifies normal and InPrivate tracking prevention by using the normal window's setting in InPrivate.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge will use the same tracking prevention setting as a normal browsing window when in InPrivate mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; controls[1].note; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Edge 153 removes the toggle for choosing Strict tracking prevention separately for InPrivate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "The toggle that allowed users to select “Strict” tracking prevention for InPrivate mode is removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The removed toggle was in edge://settings/privacy/trackingPrevention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This toggle, previously in `edge://settings/privacy/trackingPrevention` and on the InPrivate new tab page (NTP), is no longer available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The removed toggle was also on the InPrivate new tab page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This toggle, previously in `edge://settings/privacy/trackingPrevention` and on the InPrivate new tab page (NTP), is no longer available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "Stable release 153.0.4234.32, dated September 10, 2026, includes this change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 153.0.4234.32: September 10, 2026 (Stable) - Main Release",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The change was first announced in the Edge 146 Beta notes dated February 19, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 146.0.3856.13: February 19, 2026\nTracking prevention when browsing InPrivate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "Edge 146 Stable notes dated March 13, 2026 also announced the change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 146.0.3856.59: March 13, 2026 (Stable)\nTracking prevention when browsing InPrivate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The Edge 146 announcement described this as a controlled feature rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Microsoft Edge uses the same tracking prevention setting as a normal browsing window when in InPrivate mode. **Note**: This is a controlled feature rollout.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "behaviour",
+      "claim": "The cited developer page still instructs users to enable the InPrivate Strict option, conflicting with the later removal notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "To always apply the \"Strict\" level of tracking prevention to InPrivate windows:\n1. Go to `edge://settings/privacy`.\n2. Click **Always use \"Strict\" tracking prevention when browsing InPrivate**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can still choose Basic, Balanced or Strict tracking prevention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "Microsoft Edge currently offers users three levels of tracking prevention, which are selected by navigating to `edge://settings/privacy`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "Balanced is the default tracking prevention level unless changed by the user or policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "Balanced (Default) - The default level of tracking prevention that is designed for users who want to see less personalized advertisements while minimizing the risk of compatibility issues as they browse the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The tracking prevention table blocks advertising tracker storage under Balanced and both storage and resource loads under Strict.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "| **Balanced** | S | - | S | B | B | S | S | Enabled | Enabled |\n| **Strict** | B | B | S | B | B | B | B | Enabled | Disabled |\n`S` indicates that storage access is blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The table leaves analytics trackers unblocked under Balanced and blocks their storage and resource loads under Strict.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "| **Balanced** | S | - | S | B | B | S | S | Enabled | Enabled |\n| **Strict** | B | B | S | B | B | B | B | Enabled | Disabled |\nA hyphen (`-`) indicates that no block is applied to either storage access or resource loads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft's table blocks cryptomining tracker storage and resource loads at Basic, Balanced and Strict.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "| **Basic** | - | - | - | B | B | - | - | Enabled | N/A |\n| **Balanced** | S | - | S | B | B | S | S | Enabled | Enabled |\n| **Strict** | B | B | S | B | B | B | B | Enabled | Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft's table gives the same fingerprinting protection at Basic, Balanced and Strict.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+      "quote": "| **Basic** | - | - | - | B | B | - | - | Enabled | N/A |\n| **Balanced** | S | - | S | B | B | S | S | Enabled | Enabled |\n| **Strict** | B | B | S | B | B | B | B | Enabled | Disabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Using the same tracking prevention level guarantees that sites work or break identically in normal and InPrivate windows.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge tracking prevention InPrivate same level site compatibility cookies site engagement differences'; opened tracking-prevention, Stable notes and legal/microsoft-edge/privacy. None guarantees identical site behavior.",
+      "severity": "major",
+      "fix": "Remove the sentence beginning 'One setting now decides' and the Risk assessment bullet beginning 'Sites that misbehave under Strict'. The verified statement that InPrivate now uses the normal tracking prevention setting already appears elsewhere."
+    },
+    {
+      "n": 23,
+      "where": "front matter: defaultState; summary; Why it matters; Scope: Who",
+      "type": "default",
+      "claim": "The setting-unification change arrives with Edge 153 without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "The toggle that allowed users to select “Strict” tracking prevention for InPrivate mode is removed. ... Microsoft Edge now uses the same tracking prevention setting as a normal browsing window when in InPrivate mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes TrackingPrevention at Administrative Templates > Microsoft Edge > Block tracking of users' web-browsing activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Group Policy (ADMX) info\nGP name: Block tracking of users' web-browsing activity\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "The Windows registry control is TrackingPrevention, a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Registry settings\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: TrackingPrevention\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "TrackingPrevention maps 0 to Off, 1 to Basic, 2 to Balanced and 3 to Strict.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "TrackingPreventionOff (0) = Off (no tracking prevention)\nTrackingPreventionBasic (1) = Basic\nTrackingPreventionBalanced (2) = Balanced\nTrackingPreventionStrict (3) = Strict",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].governs; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "TrackingPrevention can enforce the tracking prevention level, including Strict, per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Can be mandatory: Yes\nCan be recommended: No\nPer Profile: Yes\nTrackingPreventionStrict (3) = Strict (blocks harmful trackers and majority of trackers from all sites; content and ads will have minimal personalization. Some parts of sites might not work)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Scope: Platforms",
+      "type": "availability",
+      "claim": "TrackingPrevention supports Windows from version 78.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Supported versions\nWindows: ≥ 78",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Scope: Platforms",
+      "type": "availability",
+      "claim": "TrackingPrevention supports macOS from version 78.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Supported versions\nmacOS: ≥ 78",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Platforms; Open questions",
+      "type": "availability",
+      "claim": "TrackingPrevention is not supported on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Android: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Platforms; Open questions",
+      "type": "availability",
+      "claim": "TrackingPrevention is not supported on iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "iOS: Not supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "TrackingPrevention does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The TrackingPrevention policy reference does not explicitly mention InPrivate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge separate Strict tracking prevention InPrivate policy registry policy replacement'; read the complete TrackingPrevention reference, including its description, supported features, Group Policy and registry settings. It contains no mention of InPrivate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no replacement admin setting or policy for a separate InPrivate tracking prevention level.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge separate Strict tracking prevention InPrivate policy registry policy replacement'; opened Edge policy index and TrackingPrevention reference, searching InPrivate, tracking and Strict. Found no separate InPrivate tracking-level policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Group Policy exposes InPrivateModeAvailability at Administrative Templates > Microsoft Edge > Configure InPrivate mode availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+      "quote": "Group Policy (ADMX) info\nGP name: Configure InPrivate mode availability\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "The Windows registry control is InPrivateModeAvailability, a REG_DWORD under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+      "quote": "Registry settings\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: InPrivateModeAvailability\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "InPrivateModeAvailability maps 0 to available, 1 to disabled and 2 to forced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+      "quote": "Enabled (0) = InPrivate mode available\nDisabled (1) = InPrivate mode disabled\nForced (2) = InPrivate mode forced",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "InPrivateModeAvailability decides whether users can open InPrivate windows at all, without a stated exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+      "quote": "The InPrivateModeUrlAllowlist policy takes precedence over this policy and can allow specific URLs to open in InPrivate mode.",
+      "severity": "blocker",
+      "fix": "Replace 'decides whether users can open InPrivate windows at all' with 'controls InPrivate availability, subject to InPrivateModeUrlAllowlist taking precedence'. Add to controls[2].note and its rendered counterpart: 'InPrivateModeUrlAllowlist takes precedence and can permit matching URLs even when InPrivate is disabled.' See https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability."
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "InPrivateModeAvailability controls access to InPrivate rather than its tracking prevention level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+      "quote": "Specifies whether the user can open pages in InPrivate mode in Microsoft Edge.\nEnabled (0) = InPrivate mode available\nDisabled (1) = InPrivate mode disabled\nForced (2) = InPrivate mode forced",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft Learn publishes no licence requirement for Edge tracking prevention or this change, so the licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge browser licensing tracking prevention free cost license requirement' and 'Microsoft Edge for Business FAQ free download licensing cost'; read tracking-prevention, Edge for Business and release notes. Found no tracking-prevention licence requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Edge 153 release notes name no licence for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'site:learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel \"153.0.4234.32\" \"tracking\"'; read the complete Stable 153 tracking-prevention entry. It specifies removal and unified settings but no licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft documents no meter or charge for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge tracking prevention pricing billing meter charge'; read tracking-prevention, Edge for Business and the Stable 153 entry. Found no meter or charge for this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Prerequisites",
+      "type": "availability",
+      "claim": "There are no prerequisites beyond running Edge 153 or later, according to the release notes.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Edge 153 InPrivate tracking prevention prerequisites Android iOS'; read Stable 153 entry, Beta notes and tracking-prevention. They describe the change but do not state that Edge 153 is its only prerequisite.",
+      "severity": "blocker",
+      "fix": "Replace the Prerequisites bullet with: '**Prerequisites**: the Edge 153 release-note entry lists no additional prerequisites.' This states only the verified absence in https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The described change applies the existing normal tracking prevention setting to InPrivate rather than introducing an autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Edge is unifying the tracking prevention experience for non-InPrivate and InPrivate browsing windows. Microsoft Edge will use the same tracking prevention setting as a normal browsing window when in InPrivate mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Who; rationale: impact; Why it matters",
+      "type": "behaviour",
+      "claim": "Users who had enabled the separate Strict option lose that override; users who did not enable it retain their existing tracking prevention level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "The toggle that allowed users to select “Strict” tracking prevention for InPrivate mode is removed. ... Microsoft Edge now uses the same tracking prevention setting as a normal browsing window when in InPrivate mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "rationale: risk; Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "Tracking prevention stays on in InPrivate, so losing the separate Strict toggle does not remove harmful-tracker protection.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+      "quote": "TrackingPreventionOff (0) = Off (no tracking prevention)\nIf you disable this policy or don't configure it, users set their own level of tracking prevention.",
+      "severity": "blocker",
+      "fix": "Replace the risk rationale's first sentence with: 'Low. InPrivate now uses the normal tracking prevention setting, including Off if tracking prevention is disabled.' Replace the Security & identity bullet with: 'Microsoft’s table gives Basic, Balanced and Strict the same cryptomining and fingerprinting blocking entries; this does not cover tracking prevention being turned off.' The Off value is documented at https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:29.907Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=530578",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-edge/web-platform/tracking-prevention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Tracking prevention level users get, enforced for the profile",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Block tracking of users' web-browsing activity"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Tracking prevention level users get, enforced for the profile",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/trackingprevention",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can open InPrivate windows",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Configure InPrivate mode availability"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can open InPrivate windows",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/inprivatemodeavailability",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

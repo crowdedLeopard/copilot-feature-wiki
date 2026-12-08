@@ -1,0 +1,573 @@
+{
+  "slug": "outlook-copilot-settings-in-classic-outlook-for-windows",
+  "roadmapId": 561491,
+  "title": "Outlook: Copilot settings page in classic Outlook for Windows",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "3 blocking findings (claims 15, 16, 29)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 38,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 3,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The roadmap details and both Integrated Apps paths are supported. Hold the briefing because it assumes users can switch Copilot off from the new page, overstates what user availability scoping blocks, and states an automatic default without a confirming passage.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing; summary",
+      "type": "record",
+      "claim": "This Outlook change provides access to Copilot settings directly in classic Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will now be able to access different Copilot settings directly in classic Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is July CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"July CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview as release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-09-14T23:03:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-14T23:03:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Microsoft 365 Copilot release notes describe this feature in their October 27, 2026 entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "October 27, 2026\nUpdates released between October 13, 2026, and October 27, 2026.\nCopilot Settings in classic Outlook for Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "admin-path",
+      "claim": "Users reach the page in classic Outlook for Windows through File > Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "1. Open classic Outlook for Windows.\n2. Go to the File menu.\n3. Choose 'Copilot settings' to view and adjust preferences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users can view and adjust their Copilot preferences within Outlook instead of using separate portals or apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot settings are now available within the classic Outlook for Windows interface, eliminating the need to use separate portals or apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The update respects existing security policies tied to Outlook client settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This update centralizes configuration and respects existing security policies tied to Outlook client settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not enumerate the individual settings on the new classic Outlook page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: classic Outlook \"Copilot settings\" disable policy settings File license; \"classic Outlook\" \"Copilot settings\" licensing meter policies. Read release notes and Configure Microsoft Copilot settings; no list of this page's individual settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified which Outlook client policies this settings page respects.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot settings page hide lock Group Policy Cloud Policy; \"classic Outlook\" \"Copilot settings\" licensing meter policies. Read release notes and Configure Microsoft Copilot settings; neither names policies for this page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The settings page arrives on by default without any admin action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot settings\" \"classic Outlook\" \"automatically\"; \"Copilot settings\" \"classic Outlook\" \"no admin action\". Read roadmap, release notes and Configure Microsoft Copilot settings; availability is stated, but automatic rollout without admin action is not.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Remove \"No admin action is required\" from the summary. Replace the automatic-arrival premise in Why it matters with \"Microsoft documents the page as available, but has not stated what happens on arrival if administrators do nothing.\""
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Users can switch Copilot behaviour off for themselves from the new classic Outlook settings page.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/turn-off-copilot-in-microsoft-365-apps-bc7e530b-152d-4123-8e78-edc06f8b85f1",
+      "quote": "There is currently no estimated date for when turning Copilot on or off will be available in classic Outlook on Windows.",
+      "severity": "blocker",
+      "fix": "Remove the predictions and troubleshooting instructions that assume users can turn Copilot off through this page. Say only \"Users can view and adjust Copilot preferences from File > Copilot settings.\" The release notes do not identify a disable control; the support page explicitly leaves classic Outlook's on/off control undated."
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft describes this change as centralized configuration rather than announcing new access to mail, calendar or files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This update centralizes configuration and respects existing security policies tied to Outlook client settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing on the page acts on the user's behalf.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: classic Outlook \"Copilot settings\" disable policy settings File license; \"classic Outlook\" \"Copilot settings\" licensing meter policies. Read release notes and Configure Microsoft Copilot settings; neither establishes this absolute behaviour claim.",
+      "severity": "major",
+      "fix": "Replace \"No change: the page lets a user adjust their own Copilot preferences; nothing acts on the user's behalf\" with \"The release notes describe viewing and adjusting preferences; they do not describe new autonomous actions.\""
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The blocking path is Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps.\nSelect the Available Apps list.\nSelect an app from the Available Apps list to open the overview pane.\nSelect Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].governs; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Blocking the app restricts its use for all users in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Blocking an app overrides any previous admin deployment or user installation in Microsoft 365 and Outlook so that no one in your organization can use the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; controls[1].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Integrated Apps settings for the Copilot app apply to Microsoft Copilot and Copilot Chat in the named hosts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; controls[1].note; Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are documented as available to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell equivalent for blocking this Copilot integrated app is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Integrated Apps Copilot app block availability users PowerShell Graph API Exchange; Exchange PowerShell Copilot app Integrated Apps block Set-App availability. Read Integrated Apps, Set-App excerpts and copilotPackage: block; no operation established for this app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "User availability is set through Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps.\nSelect the Available Apps list.\nNext, select the app you want to edit.\nScroll down and select Edit Users or select the Users tab in the overview pane.\nSpecific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].governs; Governance controls table",
+      "type": "behaviour",
+      "claim": "The Specific users/group option limits which users can self-install and use the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Specific users/group in the organization can install means that only the users selected by you are able to install the app on their own from the store and use it in the client. Unselected users are not able to do so.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The availability setting does not affect admin-deployed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. Any previous admin deployments made are still be honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell equivalent for this Copilot integrated app's user availability setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Integrated Apps Copilot app block availability users PowerShell Graph API Exchange; Exchange PowerShell Copilot app Integrated Apps block Set-App availability. Read Integrated Apps and Set-App excerpts; the latter concerns Outlook add-ins, not this cross-application app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI or API to hide or lock the classic Outlook Copilot settings page is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Copilot settings page hide lock Group Policy Cloud Policy; \"Copilot\" \"Outlook\" \"settings\" \"policy\" hide. Read Configure Microsoft Copilot settings, release notes and policy search excerpts; no control for hiding or locking this specific page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Governance guidance: Before rollout and At rollout; Governance controls prose",
+      "type": "applicability",
+      "claim": "Integrated Apps user availability scoping decides who can use Copilot in Outlook, so all users outside its scope remain unable to use Copilot.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own. Any previous admin deployments made are still be honored.",
+      "severity": "blocker",
+      "fix": "Replace the broad scoping statements with \"Integrated Apps availability controls self-installation and use of the Copilot app, but does not override admin deployments.\" Replace the At rollout check with \"Check that users outside the Copilot app's availability scope cannot self-install it; existing admin deployments remain honoured.\" Keep tenant-wide blocking distinct from user availability."
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Integrated Apps documentation does not describe these app controls as configuring the contents of the new settings page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"Outlook\" \"settings\" \"policy\" hide; classic Outlook \"Copilot settings\" disable policy settings File license. Read Integrated Apps and Configure Microsoft Copilot settings; these controls manage app availability, not this page's contents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Microsoft Graph documents a beta copilotPackage block operation to prevent use of a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Learn does not identify the Copilot integrated app as a package governed by the copilotPackage block operation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot app\" \"copilotPackage\"; \"Copilot\" \"Integrated Apps\" \"Graph\" block. Read copilotPackage: block, Integrated Apps and Manage Copilot Chat; no passage establishes that the Copilot app is a package for this API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The surrounding Copilot experiences have mixed entitlement requirements rather than one mandatory Copilot licence for every experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot | Users need a Microsoft Copilot license.\nMicrosoft Copilot Chat | A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Users need a Microsoft Copilot licence for the licensed Microsoft Copilot experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot Chat does not require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to the classic Outlook settings page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: classic Outlook \"Copilot settings\" license billing available users; \"classic Outlook\" \"Copilot settings\" licensing meter policies. Read Microsoft Copilot requirements, licensing search excerpts and release notes; no page-specific licence identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to this settings page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classic Outlook\" \"Copilot settings\" licensing meter policies; classic Outlook \"Copilot settings\" license billing available users. Read release notes, Microsoft Copilot requirements and Copilot controls for management licensing excerpts; no settings-page meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no charge specific to this settings page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: classic Outlook \"Copilot settings\" license billing available users; \"classic Outlook\" \"Copilot settings\" licensing meter policies. Read release notes, requirements and licensing search excerpts; no charge specific to opening or configuring this page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Users; Open questions; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the settings page appears for Copilot Chat-only users, licensed Copilot users, or both.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: classic Outlook \"Copilot settings\" license billing available users; \"classic Outlook\" \"Copilot settings\" licensing meter policies. Read release notes, Microsoft Copilot requirements and Manage Copilot Chat; no audience entitlement specified for this settings page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Mailbox",
+      "type": "licensing",
+      "claim": "Experiences using email, calendar, meeting or other mailbox data require an Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Licence assignment remains an organisational control over access to licensed Copilot experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:32.211Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561491",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

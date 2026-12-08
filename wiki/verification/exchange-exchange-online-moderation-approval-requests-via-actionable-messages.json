@@ -1,0 +1,618 @@
+{
+  "slug": "exchange-exchange-online-moderation-approval-requests-via-actionable-messages",
+  "roadmapId": 492743,
+  "title": "Exchange Online: approve or reject moderated messages from Outlook for Mac, iOS and Android",
+  "status": "verified",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 43,
+    "confirmed": 43,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing passes: its rollout facts, moderation controls and licensing statements are supported. It correctly distinguishes the launched roadmap item from the conflicting mobile Outlook FAQ and leaves the new format's default state unstated.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap identifies Exchange as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Exchange\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-08T00:17:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-08T00:17:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The update uses Actionable Messages for moderation approvals in Outlook for Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update to use Actionable Messages for moderation approval messages, moderators with mailboxes hosted in Exchange Online will now be able to approve or reject moderated messages via all the Microsoft email clients:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Who",
+      "type": "record",
+      "claim": "The roadmap describes the capability for moderators with mailboxes hosted in Exchange Online.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "moderators with mailboxes hosted in Exchange Online will now be able to approve or reject moderated messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes approval and rejection on Outlook for iOS, Android and Mac as unsupported before this update.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "However, the ability to approve or reject a moderated message currently isn't supported on Outlook for iOS, Outlook for Android, or Outlook for Mac.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Moderation requires a moderator's approval before delivery to a moderated recipient.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "Requiring approval before a message is delivered is called moderation, and the approver of the message is called the moderator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented approval notification includes buttons to approve or reject delivery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "The moderator receives an email notification to approve or reject the delivery of the message. The text of the notification includes buttons to approve or reject the message",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The approval request includes the original message as an attachment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "the attachment includes the original message to review.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Actionable Messages version of moderation approval requests.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Exchange Online\" \"moderation\" \"Actionable\"'; opened Moderated recipients, Configure moderated recipients, Actionable messages and Get started. No description of the new moderation format found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the new moderation request format arrives by default or requires an administrator step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Exchange Online moderation approval actionable messages default rollout switch enable disable format'; read roadmap, Moderated recipients, Configure moderated recipients and Get started. No default for the new moderation format found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description names no administrator action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update to use Actionable Messages for moderation approval messages, moderators with mailboxes hosted in Exchange Online will now be able to approve or reject moderated messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The Outlook for iOS and Android FAQ still says mobile approval and rejection of moderated messages are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "No, Outlook for iOS and Android doesn't support moderated message requests for approving or rejecting email. Outlook for iOS and Android doesn't provide an approve/reject button",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The documented Exchange Online approval request expiration interval is two days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "In Exchange Online, the approval request expires after two days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Expired moderated messages are processed every seven days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "The processing of expired moderated messages runs every seven days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A moderated message can consequently expire between two and nine days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "This means that a moderated message can expire at any time between two and nine days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Expiration produces an expiration message to the sender.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "Ignore or delete the approval message An expiration message is sent to the sender.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a change to the approval-message format and client support, not a change to who moderates.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update to use Actionable Messages for moderation approval messages, moderators with mailboxes hosted in Exchange Online will now be able to approve or reject moderated messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes moderators themselves approving or rejecting messages rather than autonomous approvals.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Exchange Online Moderation feature gives message moderators the ability to Approve or Reject sending a moderated message to its intended recipients",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "availability",
+      "claim": "Actionable Messages are unsupported in Outlook on the web in a mobile browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/outlook/actionable-messages/",
+      "quote": "Actionable messages are not supported when you use Outlook on the web in a browser on a mobile device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Header-only Download Preferences on Outlook for Windows' Send / Receive tab can prevent Actionable Messages rendering correctly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/outlook/actionable-messages/",
+      "quote": "Actionable messages may not render correctly in Outlook for Windows if you have any of the following options enabled in Download Preferences on the Send / Receive tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Actionable Messages are included for customer Exchange Online mailboxes with a supported client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/outlook/actionable-messages/",
+      "quote": "Actionable messages are available to all customer mailboxes on Exchange Online in Office 365 or Outlook.com with a supported client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence, meter or charge specific to moderation by Actionable Messages is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Exchange Online moderation Actionable Messages license pricing meter'; read Actionable messages, Get started, Moderated recipients and the Exchange Online limits moderation tables. No licence, meter or charge specific to this format found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Moderation is an Exchange Online capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "There are two basic ways to do moderated mail flow in Exchange Online:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Exchange Online limit is 10 moderators per moderated distribution group or single transport rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "Maximum number of moderators | 10 moderators | 10 moderators | 10 moderators | 10 moderators | 10 moderators | 10 moderators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Group moderation is enabled in the Exchange admin center at Recipients > Groups > Distribution list > group > Settings > Edit Message approval > Require moderator approval for messages sent to this group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "In the EAC, click Recipients > Groups > Distribution list. ... click Settings > Edit Message approval ... Click Require moderator approval for messages sent to this group check box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-DistributionGroup -Identity <Identity> -ModerationEnabled $true enables group moderation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "Set-DistributionGroup -Identity \"All Employees\" -ModerationEnabled $true -ModeratedBy \"David Hamilton\",\"Yossi Ran\" -ByPassModerationFromSendersOrMembers HR -SendModerationNotifications Internal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "Microsoft describes the steps as basically the same for distribution groups, dynamic distribution groups and mail-enabled security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "The following steps are basically the same for all other group types: distribution groups, dynamic distribution groups and mail-enabled security groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui; Governance controls table; Risk assessment; Governance guidance",
+      "type": "admin-path",
+      "claim": "The Group moderators list is at Exchange admin center > Recipients > Groups > Distribution list > group > Settings > Edit Message approval > Group moderators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "In the EAC, click Recipients > Groups > Distribution list. ... click Settings > Edit Message approval ... In the Group moderators list, search for users to add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api; Governance controls table; Risk assessment: Security & identity",
+      "type": "command",
+      "claim": "Set-DistributionGroup -Identity <Identity> -ModeratedBy <recipient1,recipient2...> sets the group's moderators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "Set-DistributionGroup -Identity \"All Employees\" -ModerationEnabled $true -ModeratedBy \"David Hamilton\",\"Yossi Ran\" -ByPassModerationFromSendersOrMembers HR -SendModerationNotifications Internal",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Up to 10 moderators can be assigned to approve or reject moderated emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+      "quote": "You can assign up to 10 moderators to approve or reject moderated emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].ui; Governance controls table; Scope: Recipients",
+      "type": "absence",
+      "claim": "There is no documented admin UI for moderation of non-group recipients; Microsoft directs administrators to PowerShell.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Exchange Online mailbox moderation configure Exchange admin center non-group recipients PowerShell'; opened Configure moderated recipients: 'All other recipient types can only be configured for moderation using PowerShell.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-Mailbox -Identity <Identity> -ModerationEnabled $true enables mailbox moderation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "Set-<RecipientType> -Identity <Identity> -ModerationEnabled $true -ModeratedBy <recipient1,recipient2...> -ByPassModerationFromSendersOrMembers <recipient1,recipient2...> -SendModerationNotifications <Never | Always | Internal>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-MailContact, Set-MailUser and Set-MailPublicFolder expose the same moderation parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "The moderation parameters are available to modify the following types of recipients using the corresponding cmdlets: ... Set-MailContact ... Set-MailPublicFolder ... Set-MailUser",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: following paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no setting specifically choosing the old moderation approval form versus the Actionable Messages format.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SmtpActionableMessagesEnabled\" \"default\" \"moderation\"' and 'Exchange Online moderation approval actionable messages default rollout switch enable disable format'; read Configure moderated recipients, Moderated recipients and Get started. No format selector found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: following paragraph",
+      "type": "role",
+      "claim": "The configuration documentation points to the Moderated Transport entry in Feature permissions in Exchange Online for required permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+      "quote": "To see what permissions you need, see the \"Moderated Transport\" entry in the Feature permissions in Exchange Online topic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: following paragraph; Open questions",
+      "type": "behaviour",
+      "claim": "Mail flow rules can send messages to moderators using the Forward the message for approval action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "quote": "Forward the message for approval > to these people ... Forwards the message to the specified moderators as an attachment wrapped in an approval request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Open questions: disabling Actionable Messages",
+      "type": "command",
+      "claim": "Microsoft states that administrators can disable Actionable Messages using Set-OrganizationConfig.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/outlook/actionable-messages/get-started",
+      "quote": "Office 365 administrators can disable actionable messages by using the Set-OrganizationConfig cmdlet.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:29.036Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=492743",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/outlook/actionable-messages/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/outlook/actionable-messages/get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether messages sent to a group need a moderator's approval",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Groups",
+          "Distribution list",
+          "Settings",
+          "Edit Message approval",
+          "Require moderator approval for messages sent to this group"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether messages sent to a group need a moderator's approval",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+        "reachable": true,
+        "token": "Set-DistributionGroup",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which people are moderators who receive approval requests",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Groups",
+          "Distribution list",
+          "Settings",
+          "Edit Message approval",
+          "Group moderators"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which people are moderators who receive approval requests",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+        "reachable": true,
+        "token": "Set-DistributionGroup",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Moderation on mailboxes and other non-group recipients",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/configure-moderated-recipients-exo",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

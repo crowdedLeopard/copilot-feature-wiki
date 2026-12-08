@@ -60,15 +60,17 @@ changes:
     note: "New briefing: roadmap item for deleting schema properties in custom Copilot connectors; Learn does not yet document the operation."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 44 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 50
+  confirmed: 49
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -162,11 +164,11 @@ cost: Low. The only cost the sources show is developer and admin time; the prere
 impact: Low. Connector developers and the admins who own the connectors notice it; end users see a change only if a deleted property was one they searched or filtered on.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes the new API call as manual. | Found: Searched: Copilot connectors schema delete manual. Read roadmap, schema guide and Update schema; the roadmap names admins, developers and APIs but does not state that calls are manual. | Fix: Replace the bullet with 'No autonomous behaviour is described in the roadmap item; it describes admins and developers using Copilot connector APIs to delete individual schema properties.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a manual API call by a developer or administrator. | Found: Searched: Copilot connectors schema property delete manual API autonomous. Read roadmap, schema guide and beta Update schema. The record names admins, developers and APIs but does not state that calls are manual. | Fix: Replace the Autonomy & actions bullet with: 'No autonomous behaviour is described in the roadmap item; it describes admins and developers using Copilot connector APIs to delete individual schema properties.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: PATCH /beta/external/connections/{connectionId}/schema updates a connection's schema. | Found: Update the properties of a schema for an externalConnection. ... PATCH https://graph.microsoft.com/beta/external/connections/contosohr/schema ... supply a JSON representation of a schema object. | Fix: Add to controls[0].note and the rendered note: 'The request body sets properties and requires baseType to be microsoft.graph.externalItem.' The beta reference documents both fields. | Source: https://learn.microsoft.com/graph/api/externalconnectors-schema-update?view=graph-rest-beta
-- [supported, minor] controls[0].note; What's changing; Why it matters; Governance controls / behaviour: For Microsoft-built published connections, the documented way to remove an existing property is to delete and recreate the connection. | Found: You cannot delete an existing property for a published connection. To remove a property, you must delete and recreate a connection. | Fix: Qualify the first discussion of this limitation and controls[0].note with 'The Manage search schema documentation is marked preview.' Keep the Microsoft-built connector qualification. | Source: https://learn.microsoft.com/microsoftsearch/manage-search-schema
+- [supported, minor] controls[0].api; Governance controls table; Risk assessment: Security & identity / command: PATCH /beta/external/connections/{connectionId}/schema updates a connection's schema. | Found: Update the properties of a schema for an externalConnection. ... PATCH https://graph.microsoft.com/beta/external/connections/contosohr/schema ... must have the baseType property set to microsoft.graph.externalItem and must contain the properties property. | Fix: Add to controls[0].note and the rendered note: 'The request body sets properties; baseType must be microsoft.graph.externalItem.' | Source: https://learn.microsoft.com/graph/api/externalconnectors-schema-update?view=graph-rest-beta
+- [supported, minor] controls[0].note; What's changing; Why it matters; Governance controls / behaviour: For Microsoft-built published connections, the admin schema documentation says removing an existing property requires deleting and recreating the connection. | Found: Manage search schema (preview) ... This section includes information about the update capabilities for the search schema of Microsoft built connectors. ... You cannot delete an existing property for a published connection. To remove a property, you must delete and recreate a connection. | Fix: Add to the first discussion of this limitation and to controls[0].note and its rendered counterpart: 'The Manage search schema documentation is marked preview.' | Source: https://learn.microsoft.com/microsoftsearch/manage-search-schema
 -->

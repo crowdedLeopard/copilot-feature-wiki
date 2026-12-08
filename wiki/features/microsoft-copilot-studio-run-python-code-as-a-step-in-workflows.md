@@ -96,10 +96,12 @@ changes:
     note: "Corrected after verification: Learn now documents the Code node in preview; default set to user-opt-in; added its inputs, isolated sandbox, blocked network access, connection step and the 0.13-credit per-step rate; removed resolved open questions."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-08"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"

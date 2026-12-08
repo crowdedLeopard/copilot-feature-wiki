@@ -122,18 +122,20 @@ changes:
     note: "Correction: cost rated medium for Teams Attendee Capacity Pack add-ons; the Teams Q&A mailbox-ingestion rule now stated for the Engage feed shown as Q&A in Teams; the Viva Engage sign-in prerequisite now stated for Engage experiences in Teams."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-08"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 84
-  confirmed: 84
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  confirmed: 82
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
   hash: "3cf18fcfd09f48d3dc638c59f26b49e2"
 ---
 
@@ -234,4 +236,11 @@ The events policy setting decides who can create Teams events optimised for a la
 risk: Medium. Attendees can post questions anonymously and events can reach large audiences, and Teams policies govern the live event layer while organisers manage feed engagement; the legacy live event creation option in Engage also ends on 7 December 2026.
 cost: Medium. Larger broadcasts can require Teams Attendee Capacity Pack add-on licences for organisers; migration and guidance updates also take admin and organiser time.
 impact: Medium. Event organisers and communications teams notice first, because the legacy live event option in Engage is removed on 7 December 2026; attendees notice moderation and anonymous posting.
+-->
+
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn has no page describing these capabilities, so their behaviour here is the roadmap description. | Found: Where Q&A content is stored, and which policies govern it, depends on whether Q&A is used in a Teams meeting or event (Teams Q&A) or in a Viva Engage event. | Fix: Remove the outdated sentence beginning 'Microsoft Learn has no page'. Current https://learn.microsoft.com/microsoftteams/manage-qna-for-teams explicitly documents Viva Engage event storage, anonymous posting, moderation and retention; the November 2026 caveat no longer describes the documentation available for this run. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
+- [unsupported, blocker] Risk assessment: Anonymous questions, sentence beginning 'For the event feed' / applicability: Presenting the Engage event feed as Q&A within Teams makes the Teams Q&A organiser-mailbox ingestion rule apply to that feed. | Found: Searched: Engage event feed mailbox Q&A; Engage events anonymous Exchange. Read manage-qna-for-teams and Support's broadcasts-in-engage-events, meetings-in-engage-events, organize-an-engage-event and engage-events-overview; synchronization does not establish this mailbox rule. | Fix: Replace 'For the event feed presented as Q&A within Teams, the documented Teams Q&A mailbox-ingestion rule applies' with 'Microsoft Learn says Viva Engage event content is stored as messages in Viva Engage storage and is ingested for eDiscovery and retained through Exchange-based compliance copies using Microsoft Purview.' Cite https://learn.microsoft.com/microsoftteams/manage-qna-for-teams. Its current guidance distinguishes Viva Engage events from Teams Q&A; neither that distinction nor the synchronization statement establishes an organiser-mailbox destination for this feed.
 -->

@@ -92,18 +92,20 @@ changes:
     note: "Corrected: no longer calls licensing above 10,000 attendees unpublished; removed unsupported attendance and automation statements; narrowed the moderation checklist step; cited the Teams admin roles page."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 67 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 67
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "23982eba259d5755c06aef1ba3cff669"
 ---
 
@@ -205,4 +207,11 @@ The Teams meeting policy **Q&A** setting is documented for Q&A in Teams meetings
 risk: Medium. The roadmap says anonymous comments are fully anonymous in compliance systems as well as on screen, and Microsoft Learn documents no admin setting for the option; organisers turn it on per event.
 cost: None. Microsoft's April 2026 Viva Engage blog says the new event features, including optional anonymous posting, need no premium licence for events up to 10,000 attendees.
 impact: Medium. Event organisers and the attendees of events where an organiser turns anonymous comments on notice it; compliance and HR teams notice when an anonymous comment needs investigating.
+-->
+
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing, second paragraph / absence: Microsoft Learn does not describe this feature as of December 2026, so its behaviour is described only by the roadmap. | Found: Anonymous posting is a Q&A setting that the organizer or moderator controls. Admins can't control it through policy. An anonymous question or comment isn't associated with the attendee who posted it, and your organization can't trace it back to them. | Fix: Replace the first sentence of the second paragraph with: 'Microsoft Learn now covers Viva Engage events in its Q&A documentation: anonymous posting is controlled by the organiser or moderator, admins cannot control it through policy, and eDiscovery keeps the content but cannot recover the author’s identity.' Cite https://learn.microsoft.com/microsoftteams/manage-qna-for-teams#where-q&a-content-is-stored. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
+- [contradicted, blocker] Open questions, second bullet; Governance guidance: After rollout / absence: Whether an Engage admin or eDiscovery manager can recover an anonymous event comment's author remains an open question. | Found: An anonymous question or comment isn't associated with the attendee who posted it, and your organization can't trace it back to them. eDiscovery keeps the content, but it doesn't recover the author's identity. | Fix: Remove the second Open questions bullet. Replace the first After rollout bullet with: 'Brief eDiscovery managers that Microsoft documents anonymous questions and comments as not associated with the attendee who posted them: the organisation cannot trace the author, and eDiscovery retains the content but cannot recover the author’s identity.' Cite https://learn.microsoft.com/microsoftteams/manage-qna-for-teams#where-q&a-content-is-stored. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
 -->

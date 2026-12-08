@@ -1,0 +1,598 @@
+{
+  "slug": "access-enable-zoom-magnification-to-microsoft-access-for-forms-tables-queries",
+  "roadmapId": 489227,
+  "title": "Access: zoom slider for forms, tables and queries",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "3 blocking findings (claims 27, 29, 42)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 43,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 3,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The roadmap details, zoom shortcuts and documented fixes are supported. Hold because the briefing turns documentation gaps into guarantees that administrators have no switch, that views change only after personal interaction, and that there is nothing to cap.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item adds magnification to Access forms, tables and queries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Access: Enable zoom magnification to Microsoft Access for Forms, Tables, Queries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a slider in the application's lower right with a range of 10% to 500%.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Access will add magnification slider (10% to 500%) in lower right of the application",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap compares the slider with Word, PowerPoint and Excel.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "similar to the feature in Word, PowerPoint, and Excel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says magnification will be keyboard accessible.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It will also be keyboard accessible",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says magnification will be available on the ribbon in forms, tables and queries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "available on the ribbon in Access forms, tables, and queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users can drag a zoom slider on the status bar.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Drag the zoom slider on the status bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "type": "admin-path",
+      "claim": "Access has a Zoom split-button menu on the Home tab from which users can select a percentage.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "In the Zoom split-button menu on the Home tab, screen readers did not announce which zoom option was currently selected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The status bar has a Zoom out button.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "When reducing the zoom level using the Zoom out button in the status bar, keyboard focus moved to the form canvas instead of staying on the button",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Depending on the object, holding Ctrl and scrolling the mouse wheel changes zoom.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Depending on the type of object you’re viewing, you can: ... Hold Ctrl and scroll the mouse wheel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Depending on the object, Ctrl+Alt+Plus and Ctrl+Alt+Minus zoom in and out.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Press Ctrl+Alt+Plus or Ctrl+Alt+Minus to zoom in or out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Governance guidance; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Ctrl+Alt+0 returns zoom to 100%.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Press Ctrl+Alt+0 to return to 100%.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; What's changing; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "A default zoom level can be configured for a database, as distinct from a tenant policy.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "The expanded range is also available when configuring the default zoom level for a database.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The cited Access Blog does not give the path for configuring a database's default zoom level.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access default database zoom level user zoom automatic forms zoom slider'; opened 'Zoom further in more Microsoft Access views' in full. It mentions the database default but gives no configuration path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Access Blog gives a later supported zoom range of 10% to 1000%.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Supported Access views can now be zoomed anywhere from 10% to 1000%",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The Access Blog describes the previous zoom range as 50% to 500%, unlike the roadmap's 10% lower bound.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "expanding the previous range of 50% to 500%.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The later Access Blog adds zoom for reports in Report View.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Zoom is now available for reports in Report View, bringing reports in line with forms, tables, and queries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; Why it matters",
+      "type": "behaviour",
+      "claim": "The later Access Blog adds zoom for popup forms without changing their underlying design.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Popup forms can be zoomed without changing their underlying design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The later Access Blog adds zoom for continuous forms.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Zoom is now supported in both continuous forms and popup forms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The expanded zoom Access Blog post is dated 4 September 2026.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Sep 04, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No dedicated Microsoft Learn feature page was found for this Access magnification feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification slider forms tables queries default zoom administrator policy Group Policy Cloud Policy PowerShell SetOption' and 'Microsoft Access default database zoom level user zoom automatic forms zoom slider'; read Learn results and the cited release-note excerpt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: defaultState; summary",
+      "type": "default",
+      "claim": "The capability is user-opt-in: users can choose to use zoom rather than waiting for an administrator to enable it.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+      "quote": "Depending on the type of object you’re viewing, you can: ... Select a percentage from the Zoom menu on the ribbon. ... Drag the zoom slider on the status bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "default",
+      "claim": "Nothing changes on screen until the individual user uses zoom, and zoom acts only through the user's slider, menu or shortcuts.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access default database zoom level user zoom automatic forms zoom slider' and '\"Access\" \"zoom\" \"default\" \"database\" \"magnification\"'; opened the Access zoom blog. It lists user actions and a database default but does not guarantee unchanged views until personal interaction.",
+      "severity": "blocker",
+      "fix": "Remove 'so nothing changes on screen until someone uses it' from Why it matters. Replace the Autonomy & actions bullet with 'Users can change zoom through the slider, Zoom menu or shortcuts.' Remove 'and the view changes only when a user zooms' from the impact rationale. Keep defaultState user-opt-in."
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui and controls[0].api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No documented tenant administrator UI policy or automation was found to enable, disable or enforce Access magnification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification slider forms tables queries default zoom administrator policy Group Policy Cloud Policy PowerShell SetOption', '\"Access\" \"zoom\" \"policy\" \"magnification\"', and '\"Access\" \"zoom\" \"SetOption\"'; opened Cloud Policy overview and Set options from Visual Basic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "summary",
+      "type": "absence",
+      "claim": "Administrators have no switch to set.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification slider forms tables queries default zoom administrator policy Group Policy Cloud Policy PowerShell SetOption'; opened Cloud Policy overview and the Access zoom blog. No passage states that an administrator switch cannot exist.",
+      "severity": "blocker",
+      "fix": "Replace 'administrators have no switch to set' with 'no tenant administrator switch is documented at the time of writing (December 2026)'."
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Version 2607 (Build 16.0.20228.20110) fixes incorrect VBA MouseDown and MouseMove coordinates while a button is held on zoomed forms, which broke custom drag-and-drop.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "This broke drag-and-drop and other mouse gestures that customer apps implement in VBA using those coordinates. Mouse event coordinates now report correctly at all zoom levels, including while a button is held.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Version 2607 fix list corrects ControlTipText tooltips that stayed at their unzoomed size.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "When a form was zoomed, ControlTipText tooltips continued to display at their normal, unzoomed size.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The same fix list corrects tooltips that stopped appearing on zoomed forms.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "At zoom levels above 100%, ControlTipText tooltips stopped appearing for controls near the bottom of a form. Tooltips now appear for all controls at every zoom level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Version 2607 fix list corrects rich-text fields not resizing or scaling when zooming in datasheet view.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "When zooming while editing a rich-text field in a datasheet, the in-place editor was not resized or repositioned correctly and its text did not scale.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment",
+      "type": "behaviour",
+      "claim": "The Version 2607 fix list corrects repaint artifacts after VBA shows or hides controls on zoomed forms.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+      "quote": "When controls were shown or hidden through VBA at zoom levels other than 100%, the form was not fully repainted, leaving stray or overlapping controls on screen until the zoom level was changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment",
+      "type": "date",
+      "claim": "Current Channel (Preview) Version 2607 notes dated July 03 report a fix for dragging items on zoomed forms placing them incorrectly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/current-channel-preview",
+      "quote": "Version 2607: July 03 ... Version 2607 (Build 20228.20014) ... Access ... Fixed an issue where dragging items on zoomed forms could position them incorrectly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Apps includes Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "It includes familiar apps like Access, Excel, OneDrive, OneNote, Outlook, PowerPoint, Publisher, Skype for Business, Teams, and Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Using Microsoft 365 Apps requires a Microsoft 365 account and an assigned licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "Licensing is included through the existing Microsoft 365 Apps entitlement for this option inside Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+      "quote": "It includes familiar apps like Access ... To use Microsoft 365 Apps, a user must have a Microsoft 365 account and assigned a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No price specific to Access zoom was found published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification license pricing meter separate licence' and '\"Access\" \"zoom\" \"magnification\" \"price\"'; opened About Microsoft 365 Apps and both cited Access Blog posts. None names a zoom-specific price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No consumption meter specific to Access zoom was found documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification license pricing meter separate licence'; opened About Microsoft 365 Apps and both cited Access Blog posts. The search found no relevant Access magnification meter and those pages name none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to Access zoom was found published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification license pricing meter separate licence' and '\"Access\" \"zoom\" \"license\" \"slider\"'; opened About Microsoft 365 Apps and both cited Access Blog posts. No zoom-specific licence was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter and caps",
+      "type": "cost",
+      "claim": "There is nothing to cap.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Access zoom magnification license pricing meter separate licence' and '\"Access\" \"zoom\" \"magnification\" \"price\"'; opened About Microsoft 365 Apps and both Access Blog posts. No passage establishes an affirmative absence of consumption or spending.",
+      "severity": "blocker",
+      "fix": "Remove 'There is nothing to cap.' Keep the preceding, narrower statement that Microsoft publishes no zoom-specific meter, price or separate licence at the time of writing."
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Cloud Policy lets administrators select policies and search by name on Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Configure Settings page, select the policies that you want to include in the policy configuration. You can search for the policy by name, or you can create a custom filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The only additional zoom configuration found in the cited Microsoft material is the database default, rather than a tenant policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Access\" \"zoom\" \"SetOption\"' and 'Microsoft Access default database zoom level user zoom automatic forms zoom slider'; opened Set options from Visual Basic, Cloud Policy overview and the zoom blog. Only the blog mentions a database default; the references document no zoom option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks readers to consider appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Ask owners of shared databases whether they want to set a default zoom level for their database'. Table: 'Admin policy to turn Access zoom on or off or set users' zoom level', with the database default mentioned only in its note.",
+      "severity": "minor",
+      "fix": "Remove the At rollout bullet beginning 'Ask owners of shared databases whether they want to set a default zoom level'. It asks readers to consider a database-level control with no corresponding table row. Do not add a row with an unverified path."
+    },
+    {
+      "n": 46,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-09-14T23:03:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-14T23:03:47\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:28.308Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=489227",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/accessblog/zoom-further-in-more-microsoft-access-views/4553273",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/accessblog/fixes-in-microsoft-access-%E2%80%93-version-2607-build-16-0-20228-20110/4544081",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/current-channel-preview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/deploy/about-microsoft-365-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

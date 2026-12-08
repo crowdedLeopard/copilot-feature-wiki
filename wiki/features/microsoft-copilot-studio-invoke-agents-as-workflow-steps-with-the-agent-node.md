@@ -253,15 +253,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
 version: 36
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-08"
   version: 36
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 93
-  confirmed: 92
+  claims: 97
+  confirmed: 96
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -369,8 +371,8 @@ cost: Variable. The node's usage is billed in Copilot Credits, drawn from an env
 impact: Medium. Makers who build workflows notice it first; the people who feed or receive a workflow's output see decisions made by an agent instead of a fixed rule.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to review the Workflows credit-usage column, but the controls table does not include that view. | Found: Review the Credit usage (last 30 days) column on the Workflows page ... The consumption row's UI instead gives Power Platform admin center > Licensing > Products > Copilot Studio > Environments > environment > Copilot Credits capacity > Copilot credit consumption details. | Fix: Remove 'the Credit usage (last 30 days) column on the Workflows page and' from the After rollout checklist sentence, leaving 'Review the Agent flow actions line in the Power Platform admin center each month.' This aligns the checklist with the existing consumption-control row without adding rows.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist directs readers to review the Workflows credit-usage column, but that view has no matching controls-table row. | Found: Review the Credit usage (last 30 days) column on the Workflows page ... The table's credit-consumption row instead gives Power Platform admin center > Licensing > Products > Copilot Studio > Environments > environment > Copilot Credits capacity > Copilot credit consumption details. | Fix: Replace the first After rollout checklist sentence with 'Review the **Agent flow actions** line in the Power Platform admin center each month.' This removes the unmatched Workflows-page view without adding a control row.
 -->

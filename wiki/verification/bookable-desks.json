@@ -1,0 +1,1367 @@
+{
+  "slug": "bookable-desks",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Bookable desks: how desks are set up, booked by plug-in and licensed",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "3 blocking findings (claims 30, 96, 97)"
+    ]
+  },
+  "counts": {
+    "claims": 102,
+    "confirmed": 99,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The core licensing statement omits the Exchange Online mailbox requirement for users in hybrid deployments. The portal-access question also treats published role and licence requirements as unknown; the listed governance paths and commands are otherwise supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Bookable desks and desk pools are backed by Exchange resource mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "To create a desk pool or an individual desk account, you need to set up the resource account in Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Desks and desk pools are places in the Places directory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "Desks follow a strict hierarchy in the Places directory: Building > Floor > Section > Desk and desk pools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "People can reserve desks through Outlook, Teams or the Places app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "All desks are organized within a structured hierarchy of building, floor, section, and desk, and can be booked through Outlook, Teams, or the Places app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; What it is",
+      "type": "behaviour",
+      "claim": "Teams can reserve a desk when a user plugs into an associated peripheral.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Bookable desks in Microsoft Teams are designed to enhance the efficiency of your organization by enabling users to seamlessly reserve desks upon plug-in to peripherals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: Two kinds of desk",
+      "type": "behaviour",
+      "claim": "Desk pools are called workspaces in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "Desk pools are referred to as \"workspaces\" in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Two kinds of desk",
+      "type": "behaviour",
+      "claim": "Individual desks are called desk in Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "On the other hand, individual desks, known as 'desk' in Exchange, represents a specific seat in the office.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Two kinds of desk",
+      "type": "behaviour",
+      "claim": "An individual desk reservation reserves a specific seat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "If a user reserves the individual desk, that specific seat is theirs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Two kinds of desk",
+      "type": "behaviour",
+      "claim": "A desk pool accepts concurrent seat reservations up to its administrator-set capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "The capacity of a desk pool represents the number of seats in that pool and the admin sets this capacity. Multiple users can reserve the pool at the same time until all seats (the capacity) are taken.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[0].note; What it is: Two kinds of desk",
+      "type": "behaviour",
+      "claim": "Individual desks support Reservable, DropIn, Assigned and Unavailable modes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+      "quote": "For desks, supported modes include Reservable, DropIn, Assigned and Unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].note; What it is: Two kinds of desk",
+      "type": "behaviour",
+      "claim": "Desk pools support Reservable, DropIn and Unavailable, but not Assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+      "quote": "For desk pools, the supported modes are Reservable, DropIn and Unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].note; What to check",
+      "type": "behaviour",
+      "claim": "An Assigned individual desk must have a designated user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+      "quote": "Every assigned desk must always have a designated user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: Two kinds of desk; Risks and limits",
+      "type": "behaviour",
+      "claim": "Automatic peripheral association is supported only for individual desks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "The other approach is to wait for Teams Rooms Pro Management portal to associate the peripheral automatically. ... This approach is only supported for individual desks at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: Two kinds of desk; Risks and limits",
+      "type": "behaviour",
+      "claim": "Desk pools use manual peripheral association.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "One approach is to manually collect the peripheral information. ... This approach is supported for both desk pools and individual desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Places directory",
+      "type": "behaviour",
+      "claim": "Desks follow the Building > Floor > Section > Desk hierarchy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "Desks follow a strict hierarchy in the Places directory: Building > Floor > Section > Desk and desk pools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: Places directory",
+      "type": "behaviour",
+      "claim": "Setting a desk to Reservable or Drop-in makes it bookable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "To make a desk bookable, set the mode to Reservable or Drop-In.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: Places directory",
+      "type": "behaviour",
+      "claim": "Places automatically creates a mailbox for a bookable desk if none is provided.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "A mailbox is created automatically if one isn't provided.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[4].governs; What it is: Places directory",
+      "type": "applicability",
+      "claim": "EnableBuildings must be enabled for desks to appear in the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "also make sure that enableBuildings is enabled for your tenant. If it isn't enabled, the desks don't show in the Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: Teams Rooms Pro Management portal",
+      "type": "behaviour",
+      "claim": "The Pro Management portal holds the desk peripheral inventory and associations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "The Device page offers a flat, searchable list of both BYOD and Bookable desk peripherals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: Teams Rooms Pro Management portal",
+      "type": "behaviour",
+      "claim": "Desk usage reports are available in the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Desk usage reports are located in the Teams Rooms Pro Management portal > Analytics & Reports > Reports > Desks usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: Teams Rooms Pro Management portal",
+      "type": "behaviour",
+      "claim": "Peripherals are identified using product ID, vendor ID and serial number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "The peripherals need to be identified based on their unique information such as product ID, vendor ID, and serial number.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: Teams Rooms Pro Management portal; Why it matters",
+      "type": "behaviour",
+      "claim": "Peripheral discovery and desk usage information use data crowdsourced from Teams desktop clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Bookable desks in Microsoft Teams use peripheral data crowdsourced from the Teams desktop client running on the users' laptops to discover peripherals. This data also helps you understand when those associated desk pools or individual desks are used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: Exchange calendar processing; Why it matters",
+      "type": "applicability",
+      "claim": "Desk mailbox booking policies govern which users or groups may book.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "You can use the Exchange PowerShell Set-CalendarProcessing cmdlet to apply booking policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: Exchange calendar processing",
+      "type": "behaviour",
+      "claim": "An unclaimed desk reservation can be automatically released by its booking settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+      "quote": "If no one checks in within a configurable time window, the space releases automatically and becomes available for others to book.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: closing paragraph",
+      "type": "behaviour",
+      "claim": "A plug-in reservation also appears as the user's desk booking for the day in Places.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "If a user automatically reserves in a desk pool or at an individual desk, the booking also appears as the user's desk booking for the day in Places.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Drop-in desks with associated peripherals are booked first come, first served on connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/desk?view=graph-rest-1.0",
+      "quote": "First come, first served desks. When you plug into a peripheral on one of these desks, the desk is booked for you, assuming the peripheral is associated with the desk in the Microsoft Teams Rooms pro management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: Teams policies; Why it matters; controls[7].note; Governance controls: Not enforced",
+      "type": "behaviour",
+      "claim": "The work location policy makes peripheral-based updates available and users still opt in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "With the policy enabled, users can enable automatic work location updates. ... After users have opted-in, their work location automatically updates to In the office when they connect to a bookable desk",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft states that the peripheral data collection collects no personally identifiable data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "No personally identifiable data is collected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[5].note; Why it matters",
+      "type": "default",
+      "claim": "The peripheral collection policy is off by default in government clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "For government clouds, this policy is off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Core",
+      "type": "licensing",
+      "claim": "The listed E1, E3, E5, Business and F1/F3 plans are supported user plans for Places.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Microsoft 365 Business Basic, Standard, Premium\n- Microsoft 365 or Office 365 (E1, E3, E5)\n- Microsoft 365 or Office 365 for Education (A1, A3, A5)\n- Microsoft 365 for frontline workers (F1, F3)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Core",
+      "type": "licensing",
+      "claim": "Users with one of the supported plans get core desk-pool booking and desk assignment, without a mailbox-location qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "In Exchange hybrid environments, Places features are only available for users with a mailbox managed in Exchange Online. Users with an on-premises mailbox can't access the Places app, Places finder, or other Places features such as work plans.",
+      "severity": "blocker",
+      "fix": "Append to the Core bullet: 'In Exchange hybrid environments, Places features require the user's mailbox to be managed in Exchange Online; users with an on-premises mailbox cannot access Places app or Places finder.' Keep the existing supported-plan examples and core-feature statement."
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Space licence",
+      "type": "licensing",
+      "claim": "Individual desk booking uses an MTSS or MTSS-SS space licence, subject to the stated Teams Premium transition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "| Individual desk | Booking, Autorelease, Occupancy reports | MTSS or MTSS-SS |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Space licence",
+      "type": "licensing",
+      "claim": "Individual desk autorelease requires a space licence, subject to the Teams Premium transition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Auto-release requires rooms and desks to have a space license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Space licence",
+      "type": "licensing",
+      "claim": "Individual desk occupancy reports in Places analytics require a space licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "Occupancy reports in Places analytics requires rooms and desks to have a space license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Space licence",
+      "type": "licensing",
+      "claim": "Each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "Both plans are assigned the same way, and each desk needs exactly one license to unlock three capabilities: reservation, auto-release/check-in, and analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Space licence",
+      "type": "admin-path",
+      "claim": "Desk licences are assigned through Microsoft 365 admin center > Users > Active users > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "In the left navigation, expand Users and select Active users.\n- Search for the desk account you want to license and select it to open its details.\n- Choose Assign licenses, select Microsoft Teams Shared Space, and save.",
+      "severity": "minor",
+      "fix": "Expand the path to 'Microsoft 365 admin center > Users > Active users > desk account > Assign licenses > Microsoft Teams Shared Space' for the paid licence; the equivalent free-plan selection is 'Microsoft Teams Shared Space - Single'."
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "licensing",
+      "claim": "A purchased MTSS licence entitles the organisation to three no-cost MTSS-SS licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "The entitlement ratio is fixed at one paid license to three single-space licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "licensing",
+      "claim": "The three free licences are not provisioned automatically and must be acquired.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "The three single-space licenses are not generated or provisioned automatically. Purchasing the paid license creates the entitlement; you must then actively acquire the single-space licenses yourself.",
+      "severity": "minor",
+      "fix": "Retain the explicit-acquisition instruction, but add: 'The Teams Shared Space licensing overview instead says the admin will see three additional $0 licences after provisioning the paid licence; its acquisition section also says those licences can be acquired.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license for this differing wording."
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "licensing",
+      "claim": "An MTSS licence used for a common area phone cannot provide three free licences for rooms or desks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "If you use an MTSS license for a Teams common area phone, you can't use the 3 free MTSS-SS licenses for rooms or desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "cost",
+      "claim": "The desk licensing purchase page lists MTSS at $8 per desk per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "| Microsoft Teams Shared Space (MTSS) | $8 per desk per month* |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "cost",
+      "claim": "The purchase page lists the single-space licence at $0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "| Microsoft Teams Shared Space Single Space (MTSSS) | $0 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "cost",
+      "claim": "The purchase page gives an effective rate of about $2 per desk per month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "| Effective desk rate | About $2 per desk per month* |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Ratio and price",
+      "type": "cost",
+      "claim": "The quoted licence costs exclude taxes and fees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+      "quote": "License costs shown do not include applicable taxes, fees, or other charges, which may vary by region and billing terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Teams Premium transition",
+      "type": "licensing",
+      "claim": "Configure desk booking permits Teams Premium users to book desks without a space licence for a limited time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "For a limited time, users with a Teams Premium license can also book desks that aren't backed by a space license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing: Teams Premium transition",
+      "type": "licensing",
+      "claim": "The licence requirements page says active Teams Premium subscriptions retain premium features until renewal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "To ensure a smooth transition, customers with active Teams Premium subscriptions continue to enjoy premium features until renewal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Reports",
+      "type": "availability",
+      "claim": "The Pro Management portal desk usage reports are in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "These reports are currently in preview and don't require a license to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing: Reports",
+      "type": "licensing",
+      "claim": "The preview desk usage reports require no licence to access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "These reports are currently in preview and don't require a license to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Teams desk hub devices; sources",
+      "type": "licensing",
+      "claim": "Teams desk dock devices carry device licensing of their own.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "Desk dock for bookable desks ... Note that each license enables one device. When a Teams Shared Space license is used for a device, you cannot use it to acquire additional Shared Space - Single Space licenses for BYOD rooms or bookable desks.",
+      "severity": "minor",
+      "fix": "Add the Microsoft sources used for uncited supported content and the portal-access correction together to sources: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license and https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service. Do not rely on the linked wiki briefing as licensing evidence."
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits: Unsupported peripherals",
+      "type": "behaviour",
+      "claim": "Peripherals with uncollectable, nonunique or special-character serial numbers are unsupported for desk booking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "A peripheral device is not supported if its serial number cannot be collected, is not unique, or contains special characters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[6].note; Risks and limits: Association threshold",
+      "type": "behaviour",
+      "claim": "Desk automatic association requires a minimum of two unique user signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Auto association requires that multiple unique users provide these signals in order to ensure accuracy. ... with a minimum of two unique signals and no maximum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[6].note",
+      "type": "behaviour",
+      "claim": "The configurable desk association signal threshold has no maximum.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "You can decide the right balance of association speed and accuracy for your organization, with a minimum of two unique signals and no maximum.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits: Switching off data collection",
+      "type": "behaviour",
+      "claim": "Disabling DeviceDataCollection stops BYOD and desk information flowing from the affected users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Disabling this setting for certain users will cause BYOD and desk information to cease flowing to the service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits: Switching off data collection",
+      "type": "behaviour",
+      "claim": "The BYOD and Desk solution needs users' peripheral data to activate its automatic experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "The Teams BYOD and Desk solution requires peripheral data sent from users to automatically activate BYOD end user experiences",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits: Switching off data collection",
+      "type": "behaviour",
+      "claim": "The solution needs peripheral data to generate Bookable Desks reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "requires peripheral data sent from users to automatically activate BYOD end user experiences and generate reports for BYOD peripherals, BYOD rooms, and Bookable Desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Booking policy overwrites",
+      "type": "command",
+      "claim": "Setting a BookInPolicy list overwrites its existing values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing?view=exchange-ps",
+      "quote": "The users you specify for the BookInPolicy using this syntax overwrite any existing values.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Risks and limits: Locked modes",
+      "type": "behaviour",
+      "claim": "Reservation settings cannot be changed in Assigned or Unavailable mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Reservation settings can't be changed if the desk is in Assigned or Unavailable mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Locked modes",
+      "type": "behaviour",
+      "claim": "Drop-in desks do not support advance reservations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+      "quote": "Drop-in - Desks are available for on-the-spot use and can't be reserved in advance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[2].note; Risks and limits: Locked modes; Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "Autorelease applies to Reservable desks and pools, not Drop-in desks and pools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "| Reservation setting | Rooms | Reservable desks/desk pools | Drop-in desks/desk pools |\n| Enable automatic release if no one checks in | ✅ | ✅ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits: Delays",
+      "type": "behaviour",
+      "claim": "New desk accounts take 24 to 48 hours to appear in Outlook, Teams and the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "After you create the account, allow 24 to 48 hours for the account to appear in Outlook, Teams, and Teams Rooms Pro Management Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[3].note; Risks and limits: Delays",
+      "type": "behaviour",
+      "claim": "Places settings changes can take up to 12 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "It can take up to 12 hours for settings changes to propagate and take effect across your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].note; Risks and limits: Delays",
+      "type": "behaviour",
+      "claim": "Autorelease settings changes can take up to 48 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+      "quote": "It can take up to 48 hours for changes to autorelease settings to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Places has the three built-in roles Places Administrator, Places Building Administrator and Places Desk Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
+      "quote": "Places supports three built-in roles: Places Administrator, Places Building Administrator, and Places Desk Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Managing Places with PowerShell needs TenantPlacesManagement and MailRecipient Exchange Online management roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
+      "quote": "You need two Exchange Online management roles: TenantPlacesManagement (to manage Places) and MailRecipient (to manage users and mailboxes).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Exchange administrator role has permissions to manage mail recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
+      "quote": "Alternatively, the Exchange administrator role has the necessary permissions to manage mail recipient objects",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: Roles",
+      "type": "applicability",
+      "claim": "EnablePlacesWebApp must be enabled for administrators to access the management web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The \"EnablePlacesWebApp\" setting must be enabled for the tenant in order for the admin users to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: Roles",
+      "type": "licensing",
+      "claim": "The management web app administrator account needs an Exchange licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Roles",
+      "type": "behaviour",
+      "claim": "The management web app administrator account needs an enabled mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "The admin account must have an Exchange license assigned and a mailbox enabled to access the Management Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: Roles",
+      "type": "admin-path",
+      "claim": "Roles under Settings > Roles in the Pro Management portal can grant inventory and peripheral association permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "You can create roles under Settings > Roles in Teams Room Pro Management portal and grant permissions to access inventory and associate peripherals to desks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: How they interact",
+      "type": "behaviour",
+      "claim": "The Microsoft Graph desk resource has a mode property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/desk?view=graph-rest-1.0",
+      "quote": "| mode | placeMode | The mode of the desk. The supported modes are:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls: How they interact",
+      "type": "command",
+      "claim": "The Graph Update place operation can change a desk's mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/place-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/places/530f7900-8063-4daf-9cc1-168cb3ac26e9\nContent-Type: application/json\n\n{\n  \"@odata.type\": \"microsoft.graph.desk\",\n  \"mode\": {\n    \"@odata.type\": \"microsoft.graph.dropInPlaceMode\"\n  }\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: Peripheral mapping",
+      "type": "admin-path",
+      "claim": "Manual association uses Pro Management portal > Planning > Inventory > Devices > Needs action device > Add device to a room or desk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Navigate to Planning > Inventory > Devices > select an unassociated device (one with a Needs action tag). Select Add device to a room or desk and search for the desired desk pool you want to assign the device to.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: Not enforced",
+      "type": "admin-path",
+      "claim": "Users opt in through Teams desktop > Settings > Privacy > Manage my work location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "They can do so in Teams desktop client under Settings > Privacy > Manage my work location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "User or group reservation restrictions apply to Reservable and Drop-in desks and pools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "| Reservation setting | Rooms | Reservable desks/desk pools | Drop-in desks/desk pools |\n| Restrict reservation to specific users or groups | ✅ | ✅ | ✅ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: How they interact",
+      "type": "applicability",
+      "claim": "Advance-booking limits apply to Reservable desks and pools, not Drop-in desks and pools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "| Reservation setting | Rooms | Reservable desks/desk pools | Drop-in desks/desk pools |\n| Set how far in advance users can book | ✅ | ✅ | ❌ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Desk mode is configured in Places management web app > desk or desk pool > ellipsis > Edit properties > Mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "In the Places management web app, find the desk or desk pool.\n2. Select the ellipsis (...) next to it, then select Edit properties.\n3. Choose the desired mode from the Mode dropdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-PlaceV3 -Identity <PlaceId> -Mode @{Name='DropIn'} sets a desk or pool to DropIn.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+      "quote": "This example updates the mode value to DropIn mode.\n\nSet-PlaceV3 -Identity <DeskOrWorkspacePlaceId> -Mode @{Name='DropIn'}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Reservation restrictions are under Places management web app > place > ellipsis > Edit reservation settings > Restrict reservation to specific users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Restrict reservation to specific users or groups ... In the Places management web app, find the place you want to configure.\n2. Select the ellipsis (...) next to it, then select Edit reservation settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "controls[1].api; Governance controls table; What to check",
+      "type": "command",
+      "claim": "Exchange Online Set-CalendarProcessing -Identity <desk mailbox> -BookInPolicy <group> -AllBookInPolicy $false configures booking restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing?view=exchange-ps",
+      "quote": "Set-CalendarProcessing -Identity \"Room 221\" -AutomateProcessing AutoAccept -BookInPolicy $group.Identity -AllBookInPolicy $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Autorelease is under Places management web app > place > ellipsis > Edit reservation settings > Enable automatic release if no one checks in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+      "quote": "Enable automatic release if no one checks in ... In the Places management web app, find the place you want to configure.\n2. Select the ellipsis (...) next to it, then select Edit reservation settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CalendarProcessing -Identity <desk mailbox> -EnableAutoRelease $true enables desk or pool autorelease.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+      "quote": "Use the Set-CalendarProcessing Exchange PowerShell cmdlet to enable or modify autorelease for a desk or desk pool.\n\nSet-CalendarProcessing -Identity \"desk1234@contoso.com\" -EnableAutoRelease $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An administrator UI for PlacesFinderEnabled is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PlacesFinderEnabled EnableBuildings admin center UI enable Places finder buildings settings. Read Set-PlacesSettings, Enable Places Finder and Places Administration Web App; these document PowerShell enablement, not an administrator UI switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[3].api; Governance controls table; What to check",
+      "type": "command",
+      "claim": "Set-PlacesSettings -PlacesFinderEnabled 'Default:false' disables Places finder and individual desk booking.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "This parameter controls whether users can access Places finder and book individual desks. ... To turn it off for everyone in your tenant, run:\nSet-PlacesSettings -PlacesFinderEnabled 'Default:false'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "PlacesFinderEnabled scope parameters can target a subset of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "OID-based scoping is currently supported only for the -PlacesFinderEnabled setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "Places finder is not automatically enabled for newly onboarded tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "Places Finder and building experiences are not automatically enabled for newly onboarded tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An administrator UI for EnableBuildings is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PlacesFinderEnabled EnableBuildings admin center UI enable Places finder buildings settings. Read Set-PlacesSettings, Configuring Places and Places Administration Web App; building visibility is documented through PowerShell, not an administrator UI switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[4].api; Governance controls table; What to check",
+      "type": "command",
+      "claim": "Set-PlacesSettings -EnableBuildings 'Default:true' enables building visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+      "quote": "This parameter controls whether users can see buildings in Work plans, Workplace presence, Places finder, and other parts of the Microsoft Places experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "controls[4].note",
+      "type": "default",
+      "claim": "Buildings are not visible across Places experiences by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+      "quote": "By default, buildings are not visible across Microsoft Places experiences (Work plans, Workplace presence, Places cards, and so on).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An administrator UI for the user-scoped DeviceDataCollection policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DeviceDataCollection TeamsBYODAndDesksPolicy Teams admin center user policy setting. Read Bookable Desks and Bring Your Own Device Rooms settings; the client policy uses PowerShell. The General-tab cloud-ingestion setting is a different tenant control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[5].api; Governance controls table; What to check",
+      "type": "command",
+      "claim": "Set-CsTeamsBYODAndDesksPolicy -Identity <policy name> -DeviceDataCollection Disabled disables the policy's peripheral collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "Set-CsTeamsBYODAndDesksPolicy -Identity \"Test\" -DeviceDataCollection Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "controls[5].note",
+      "type": "command",
+      "claim": "The collection policy instructions require Microsoft Teams PowerShell module 6.5.0 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "First, ensure that your Microsoft Teams module is on version 6.5.0 or higher.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "controls[6].ui; Governance controls table; What to check",
+      "type": "admin-path",
+      "claim": "The desk association threshold is configured in Teams Rooms Pro Management portal > Settings > General.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "The threshold for how many signals it requires before associating is configurable on Teams Rooms Pro Management portal at Settings > General.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[6].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell operation setting the desk automatic-association threshold is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: bookable desks auto association threshold PowerShell API two unique signals; \"bookable desks\" \"threshold\" \"API\". Read Bookable Desks, BYOD Rooms and Graph desk resource; no threshold-setting operation was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "controls[7].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An administrator UI for the desk work-location-detection policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: EnableWorkLocationDetection Teams admin center policy automatic work location desk admin UI; \"EnableWorkLocationDetection\" \"admin center\". Read Configure workplace check-in and Set-CsTeamsWorkLocationDetectionPolicy; only policy PowerShell and user-side settings were given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[7].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsWorkLocationDetectionPolicy -Identity <policy name> -EnableWorkLocationDetection $true enables the named policy's work-location detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy?view=teams-ps",
+      "quote": "Set-CsTeamsWorkLocationDetectionPolicy -Identity ExistingPolicyInstance -EnableWorkLocationDetection $true\n\nUpdates the EnableWorkLocationDetection field of a given policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Open questions: DeviceDataCollection default",
+      "type": "absence",
+      "claim": "The non-government Global DeviceDataCollection policy default remains undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DeviceDataCollection\" \"default\" \"Global\"; TeamsBYODAndDesksPolicy DeviceDataCollection default enabled disabled. Read Bookable Desks and BYOD Rooms settings; only government-cloud policy defaults were stated. The enabled cloud-ingestion default describes a different control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Open questions: existing reservations",
+      "type": "absence",
+      "claim": "The disposition of existing reservations after Teams Premium renewal without a desk space licence is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Premium renewal desk existing reservations space license expiration. Read Places License requirements, Desks, desk licensing purchase instructions and Places FAQ licensing results; the renewal entitlement change is stated, but existing reservation handling is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
+      "where": "Open questions: Pro Management portal access",
+      "type": "absence",
+      "claim": "Which administrator role grants Pro Management portal access for desks is an open question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
+      "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader. ... Direct roles assignment within the Teams Rooms Pro Management Portal.",
+      "severity": "blocker",
+      "fix": "Remove the role part of this open question. Add: 'Pro Management portal access uses supported Microsoft Entra roles, including Teams Administrator, Teams Devices Administrator and Global Reader, or direct portal role assignments. Teams Administrator and Teams Devices Administrator assignments scoped to an Administrative Unit do not grant portal access.' Cite https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service."
+    },
+    {
+      "n": 97,
+      "where": "Open questions: Pro Management portal access",
+      "type": "absence",
+      "claim": "The licence requirement for opening the Pro Management portal for desks is not documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+      "quote": "To have access to the portal, you'll need at least one pro, premium, or Teams Shared Device (TSD) license.",
+      "severity": "blocker",
+      "fix": "Remove the licence part of this open question. Replace it with: 'The BYOD portal documentation lists at least one pro, premium or Teams Shared Device licence as a prerequisite for portal access; it does not state a separate desk-only exception.' Cite https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device. Keep this tenant portal prerequisite distinct from the licence-free preview report access statement."
+    },
+    {
+      "n": 98,
+      "where": "Open questions: desk pool automatic association",
+      "type": "absence",
+      "claim": "Microsoft has not published whether automatic peripheral association will be extended to desk pools.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: bookable desks automatic peripheral association desk pools future support roadmap. Read Bookable Desks association steps and FAQ, Desks and Configure automatic check in with desk peripherals excerpts; current individual-only support is stated, but no extension commitment was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "changes[0].note",
+      "type": "date",
+      "claim": "Individual desk booking shifted to per-space licensing in April 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+      "quote": "As of April 1st, 2026, these features have shifted to a per-space licensing model:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "Risks and limits: Reports cover office hours only",
+      "type": "behaviour",
+      "claim": "Desk usage metrics count usage only between 8:00 AM and 5:00 PM on weekdays.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+      "quote": "Metrics only measure usage between 8:00 AM to 5:00 PM on weekdays.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "The default desk autorelease check-in window is 10 minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+      "quote": "The default policy is 10 minutes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 102,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-CalendarProcessing -PostReservationMaxClaimTimeInMinutes changes the autorelease window in minutes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+      "quote": "Set-CalendarProcessing -Identity \"desk1234@contoso.com\" -EnableAutoRelease $true -PostReservationMaxClaimTimeInMinutes 60\n\nIn this example, the desk or desk pool is automatically released if no usage is detected within 60 minutes of the booking start time.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:29.383Z",
+    "summary": {
+      "links": 15,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 7,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/configure-desk-booking",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/configuring-places/buildings-floors-sections",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/places/what-is-places/set-up-your-account-places-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/desk?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/place-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a desk or desk pool can be booked, and how: Reservable, Drop-in, Assigned or Unavailable",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "reachable": true,
+        "segments": [
+          "desk or desk pool",
+          "ellipsis",
+          "Edit properties",
+          "Mode"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether a desk or desk pool can be booked, and how: Reservable, Drop-in, Assigned or Unavailable",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placev3",
+        "reachable": true,
+        "token": "Set-PlaceV3",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users or groups can reserve a desk or desk pool",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "reachable": true,
+        "segments": [
+          "place",
+          "ellipsis",
+          "Edit reservation settings",
+          "Restrict reservation to specific users or groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users or groups can reserve a desk or desk pool",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-calendarprocessing?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-CalendarProcessing",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether an unclaimed desk booking is released automatically",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/what-is-places/admin-web-app",
+        "reachable": true,
+        "segments": [
+          "place",
+          "ellipsis",
+          "Edit reservation settings",
+          "Enable automatic release if no one checks in"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether an unclaimed desk booking is released automatically",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/room-desk-booking/enable-checkin-desks",
+        "reachable": true,
+        "token": "Set-CalendarProcessing",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can use Places finder and book individual desks",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+        "reachable": true,
+        "token": "Set-PlacesSettings",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether buildings, and so desks, are visible in Places and the Pro Management portal",
+        "docs": "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings",
+        "reachable": true,
+        "token": "Set-PlacesSettings",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Whether a user's Teams client sends peripheral data for desk association and reports",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device",
+        "reachable": true,
+        "token": "Set-CsTeamsBYODAndDesksPolicy",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "How many unique user signals are needed before a peripheral is linked to a desk automatically",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "General"
+        ],
+        "missing": []
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Whether users can have their work location updated when they connect to a bookable desk",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsworklocationdetectionpolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsWorkLocationDetectionPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

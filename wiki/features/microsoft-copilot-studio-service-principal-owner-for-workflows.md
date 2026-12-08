@@ -89,15 +89,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 66
+  confirmed: 64
   unconfirmed: 0
   contradicted: 2
   attempts: 0
@@ -197,10 +199,10 @@ cost: Variable. Workflows consume Copilot Credits through a fixed charge per act
 impact: Low. The people who notice are makers and administrators who own and maintain workflows; no source says end users see a change.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The application-user creation route is Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app in the Power Platform admin center. | Found: Select + New app user to open the Create a new app user pane. Select + Add an app to choose the registered Microsoft Entra application that was created for the selected user, and then select Add. | Fix: Set controls[1].ui.path and its rendered table path to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > + Add an app'. The omitted pane heading is documented at https://learn.microsoft.com/power-platform/admin/manage-application-users. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The workflow inventory checklist step meets the requirement that checklist controls appear in the controls table. | Found: Inventory the workflows on each Copilot Studio Workflows page ... The workflow inventory step under Before rollout and the capacity check under At rollout have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Inventory the workflows on each Copilot Studio Workflows page' and remove its workflow-inventory reference from the final Governance controls paragraph. Do not add a row.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The environment capacity checklist step meets the requirement that checklist controls appear in the controls table. | Found: Check that the capacity for each environment covers the new runs ... The workflow inventory step under Before rollout and the capacity check under At rollout have no row in this table. | Fix: Remove the At rollout bullet beginning 'Check that the capacity for each environment covers the new runs' and its capacity-check reference from the final Governance controls paragraph. If both checklist findings are corrected, remove that final paragraph entirely. Do not add a row.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Create an application user through Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > + Add an app in the Power Platform admin center. | Found: Select + New app user to open the Create a new app user pane. Select + Add an app to choose the registered Microsoft Entra application that was created for the selected user, and then select Add. | Fix: Set controls[1].ui.path and the rendered table path to 'Manage > Environments > environment > Settings > Users + permissions > Application users > + New app user > Create a new app user > + Add an app'. The missing pane heading is documented at https://learn.microsoft.com/power-platform/admin/manage-application-users. | Source: https://learn.microsoft.com/power-platform/admin/manage-application-users
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The workflow inventory checklist step meets the requirement that checklist controls appear in the controls table. | Found: Inventory the workflows on each Copilot Studio Workflows page ... The workflow inventory step under Before rollout and the capacity check under At rollout have no row in this table. | Fix: Remove the Before rollout bullet beginning 'Inventory the workflows on each Copilot Studio Workflows page' and remove the workflow-inventory reference from the final Governance controls paragraph. Do not add a row.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The environment capacity checklist step meets the requirement that checklist controls appear in the controls table. | Found: Check that the capacity for each environment covers the new runs ... The workflow inventory step under Before rollout and the capacity check under At rollout have no row in this table. | Fix: Remove the At rollout bullet beginning 'Check that the capacity for each environment covers the new runs' and remove its capacity-check reference from the final Governance controls paragraph. If both checklist findings are corrected, remove that paragraph entirely. Do not add a row.
 -->

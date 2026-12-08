@@ -1,0 +1,844 @@
+{
+  "slug": "microsoft-viva-viva-glint-topic-assignments-included-in-comment-report-export",
+  "roadmapId": 561857,
+  "title": "Viva Glint: comment spreadsheet exports include each comment's assigned topics",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 60,
+    "confirmed": 58,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The roadmap facts, licensing and documented controls check out. Hold the briefing because its assertion that exported spreadsheets are outside suppression rules is not established by Microsoft's documentation; the description of email delivery also substitutes file size for the documented generation-time condition.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Comments exported to a spreadsheet from the Comments report include the topics assigned to each comment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When exporting comments to spreadsheet from the Comments report, the topic(s) assigned to each comment will be included in the export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified on 2026-09-09T22:36:54.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-09T22:36:54\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The topic-column change is on without a separate administrator action when users export comments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When exporting comments to spreadsheet from the Comments report, the topic(s) assigned to each comment will be included in the export.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The export is included as an option inside the already licensed Viva Glint product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Using Viva Glint requires a Viva Suite or Viva Glint subscription plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "The purchase of a Viva Suite or Viva Glint subscription plan is required for using Microsoft Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Individual user licence assignment is not required for using Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+      "quote": "Individual user license assignment isn't required for using Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Copilot in Viva Glint requires a Viva Glint, Microsoft Viva Suite or Microsoft Viva Workplace Analytics and Employee Feedback licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "A license for Viva Glint, Microsoft Viva Suite, or Microsoft Viva Workplace Analytics and Employee Feedback is required to access Copilot in Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot licence is not required for Copilot in Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "A license for Microsoft Copilot is not required to access Copilot in Viva Glint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence or price specific to the topic-column export change is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint licensing comment export spreadsheet topics additional license price billing meter. Opened glint-order-teams, comments-report and mac-copilot-access; these give product licensing, not a separate export-change licence or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter for this export is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint licensing comment export spreadsheet topics additional license price billing meter. Opened glint-order-teams, comments-report and mac-copilot-access; no export consumption meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Comments report export menu offers Export Comments to XLSX Spreadsheet alongside PowerPoint, PDF and image exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Export report to PowerPoint, Export report to PDF, Export report to spreadsheet, Export report to Images, Export Comments to XLSX Spreadsheet, Save, Save As, and Share.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Comments not aligned to a standard topic show N/A in the export's topic column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "When exported to a spreadsheet, comments that don't align to a standard topic show N/A in the topic column.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "For non-English comments, exported topics reflect assignment after translation and analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "For non-English comments, the export reflects the topic assignment made after translation and analysis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Exported comment text remains in its original language even after selecting Translate in Viva Glint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Even if you use the Translate option in Viva Glint before exporting, comments in the exported file remain in their original language.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Large exports are not downloaded directly and instead generate an email link.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint export large email. Opened comments-report and employee-raw-data-export. The Comments report specifies generation time, not file size; the separate raw-response export page mentions larger files.",
+      "severity": "major",
+      "fix": "Replace the sentence with: 'Comments reports generated in less than ten seconds download automatically in the browser; reports requiring longer generation send the user an email link when the file is ready.' Source: https://learn.microsoft.com/viva/glint/reports/comments-report."
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Standard topic assignment uses Viva Glint's natural language processing pipeline and standard topic set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Viva Glint uses its natural language processing pipeline to analyze comments and assign them to Viva Glint's standard topic set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "When Copilot in Viva Glint is on, a large language model performs enhanced topic assignment for supported programs and reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "For organizations where Copilot in Viva Glint is turned on, Viva Glint uses a large language model to improve how comments are assigned to topics in supported survey programs and reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot-enhanced assignment classifies comments against the approved standard topic taxonomy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Copilot-enhanced topic assignment is designed to improve assignment of comments to Viva Glint's standard topics. ... The model is restricted to classification against the approved topic taxonomy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "There is no separate toggle for Copilot-enhanced topic assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "There's no separate toggle to configure for Copilot-enhanced topic assignment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[3].note; Governance controls",
+      "type": "applicability",
+      "claim": "Copilot-enhanced topic assignment is tenant-level, not role-level or governed by custom Glint policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Copilot enhanced topic assignment does not apply to custom Glint policies; it determines how comments are processed at the tenant level, not the role level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Scope: Copilot-enhanced topics",
+      "type": "availability",
+      "claim": "Copilot-enhanced topic assignment is available for ad hoc and recurring survey types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Currently, enhanced topic assignment is available for ad-hoc and recurring survey types with support for always-on survey types to follow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Copilot-enhanced topics",
+      "type": "availability",
+      "claim": "Microsoft says always-on survey support will follow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Currently, enhanced topic assignment is available for ad-hoc and recurring survey types with support for always-on survey types to follow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Copilot-enhanced topics",
+      "type": "behaviour",
+      "claim": "Copilot-enhanced topic assignment does not affect historical reporting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Copilot-enhanced topic assignment doesn't impact historical reporting. It only applies to comment reports generated after the feature is released.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Comparisons before and after Copilot-enhanced assignment can reflect changed mapping rather than changed feedback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Because the same comments may be mapped differently under the new approach, changes between reporting periods may reflect the change in mapping rather than an actual change in employee feedback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Topic assignments may occasionally be inaccurate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "As with any AI-generated output, topic assignments may occasionally be inaccurate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft warns against basing evaluation, promotion, compensation, disciplinary action or other employment decisions on topic assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Topic assignments should not be used as the basis for employee evaluation, promotion, compensation, disciplinary action, or other employment decisions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "Topic results within the selected Comments report are subject to confidentiality and suppression rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Topic results are generated from comments available in the selected report, subject to Viva Glint confidentiality and data suppression rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "An exported topic-sorted spreadsheet is no longer under the report's suppression rules.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Glint exported comments spreadsheet confidentiality suppression outside export user permissions; Viva Glint export outside suppression. Opened comments-report and comments-suppression. Neither states how suppression applies to exported spreadsheets.",
+      "severity": "blocker",
+      "fix": "Remove 'A topic-sorted spreadsheet held outside Viva Glint is no longer under the report's suppression rules.' In After rollout, replace the first bullet with 'Check with report users where exported comment spreadsheets are stored and shared.' Keep the documented statement that topic results in the report are subject to confidentiality and suppression rules; do not imply that export removes those protections."
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Why it matters; Scope; rationale: risk",
+      "type": "default",
+      "claim": "The per-role Export comments setting is on by default and allows verbatim comment exports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "The setting is on by default and allows users to export verbatim comments exports using the Export and Share option in reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Risk assessment; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning Export comments off hides the Export and Share button in reports for that role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "When the toggle is changed to Off, the Export and Share button is hidden in reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Disabling comment export decreases the chance of matching a specific comment to a survey respondent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "Disabling the feature enhances confidentiality measures by decreasing the chance that a user can match a specific comment to a survey respondent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].governs; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Report Template Access determines which reports a role can view within each survey program.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "In the Program roles section, view which roles have access ... Report Template Access ... The individual reports this role can view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Export comments is reached through Configuration > Surveys > Survey Programs > program > Reporting > Program roles > role > Export comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "In the Program roles section ... After adding a new role, it expands to reveal role settings ... Export comments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Report Template Access is reached through Configuration > Surveys > Survey Programs > program > Reporting > Program roles > role > Report Template Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "In the Program roles section ... After adding a new role, it expands to reveal role settings ... Report Template Access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Comment Analytics Languages is under Configuration > Service Configuration > General Settings > Localization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Select the Configuration symbol on your Viva Glint admin dashboard and then General Settings in the Service Configuration section. ... Localization ... Comment Analytics Languages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The org-wide Copilot setting is reached through Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "Select Settings > Viva. ... Select Viva Glint and choose Manage settings for Microsoft Copilot in Viva Glint. ... select Manage in the Org-wide setting section. ... Choose Off.",
+      "severity": "minor",
+      "fix": "The path reaches the correct pane but stops before its setting. Use 'Settings > Viva > Viva Glint > Manage settings for Microsoft Copilot in Viva Glint > Org-wide setting > Manage > On or Off' in controls[3].ui.path and the rendered table."
+    },
+    {
+      "n": 43,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy with ModuleId, FeatureId, Name, IsFeatureEnabled $false and Everyone creates a tenant-wide disable policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "PowerShell or Graph automation for the program-role Export comments setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph Viva Glint survey reporting settings Export comments Report Template Access API. Also searched PowerShell for Glint program reporting. Opened reporting-setup and comments-report; no matching Export comments operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "PowerShell or Graph automation for Report Template Access is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/graph Viva Glint survey reporting settings Export comments Report Template Access API. Also searched PowerShell for Glint program reporting. Opened reporting-setup and comments-report; no matching Report Template Access operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "PowerShell or Graph automation for Comment Analytics Languages is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/powershell Viva Glint General Settings Comment Analytics Languages program reporting API. Also searched Microsoft Graph with the setting name. Opened manage-general-settings, reporting-setup and comments-report; no matching operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "An empty Comment Analytics Languages value means English only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "The list of codes for languages to include for comment analysis. Empty value signifies English only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Non-English languages must be enabled before submission for topic analysis; otherwise comments can show N/A.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "If the comment language wasn't enabled in General Settings > Comment analytics language at submission time, the topic can appear as N/A in reports and exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Enabling a comment analytics language later does not reprocess previously submitted comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+      "quote": "Enabling a language later applies to future submissions and doesn't retroactively reprocess previously submitted comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Who configures it; Governance controls",
+      "type": "role",
+      "claim": "Viva Glint admins administer programs, reporting and application settings inside the Viva Glint dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/start/role-definitions",
+      "quote": "Viva Glint Service Administrator ... responsibility for admin tasks in the Viva Glint platform ... Sets up programs and surveys, distribution lists, and reporting features",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/viva/glint/start/role-definitions to sources to support the application administrator's responsibilities."
+    },
+    {
+      "n": 51,
+      "where": "controls[3].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Global Administrators, Viva Glint Tenant Administrators and AI Administrators can manage Copilot in Viva Glint in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "This feature can be managed by: Microsoft 365 Global Administrators; Viva Glint Tenant Administrators; AI Administrators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "Custom Copilot access policies can target people or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "VFAM policies can be scoped to: All users; Individual users; Microsoft Entra security groups, Microsoft 365 groups, or distribution groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Custom Off policies take precedence over custom On policies, which take precedence over the org-wide setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "Custom \"Off\" policies take highest precedence. ... Custom \"On\" policies take second precedence. ... Organization-wide setting applies only to users not covered by any custom policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Changes to Copilot access policies can take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+      "quote": "Changes to Copilot access policies in the Microsoft 365 admin center can take up to 24 hours to take effect for users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The feature access management table lists Global admin for Copilot in Viva Glint, whereas the Glint-specific page lists additional roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| Glint | Copilot in Viva Glint | No | Global admin | Viva Glint |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "No switch is documented that removes only the topic column while preserving comment export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint comment export topic assignments price billing meter license disable topic column. Opened reporting-setup and comments-report; found Export comments, but no topic-column-specific export switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The Comments report page does not explicitly say whether exported topics carry Copilot-enhanced assignments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Comments report export topic column Copilot-enhanced assignments spreadsheet. Opened comments-report in full: both assignment approaches are described, but export text does not explicitly identify enhanced assignments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new identity or connection is described for this export change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Glint Comments export spreadsheet permissions identity connection suppression rules offline. Opened comments-report, reporting-setup and the roadmap record; no new export identity or connection is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Security & identity; Scope: Who sees it",
+      "type": "role",
+      "claim": "A user's Viva Glint role determines whether they can export verbatim comments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+      "quote": "After adding a new role, it expands to reveal role settings ... Export comments ... The setting is on by default and allows users to export verbatim comments exports using the Export and Share option in reports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The General Settings language configuration applies across the Viva Glint platform's survey programs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+      "quote": "Any initial actions or subsequent changes in General Settings apply to all survey programs in your Viva Glint platform.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:30.962Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561857",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/reports/comments-report",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/program-summary-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/employee-raw-data-export",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/glint/setup/glint-order-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a role can export verbatim comments (and so the topic column) from reports",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Surveys",
+          "Survey Programs",
+          "program",
+          "Reporting",
+          "Program roles",
+          "role",
+          "Export comments"
+        ],
+        "missing": [
+          "Configuration",
+          "Survey Programs"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which reports, including the Comments report, a role can view",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/reporting-setup",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Surveys",
+          "Survey Programs",
+          "program",
+          "Reporting",
+          "Program roles",
+          "role",
+          "Report Template Access"
+        ],
+        "missing": [
+          "Configuration",
+          "Survey Programs"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which comment languages are analysed and assigned topics",
+        "docs": "https://learn.microsoft.com/viva/glint/setup/manage-general-settings",
+        "reachable": true,
+        "segments": [
+          "Configuration",
+          "Service Configuration",
+          "General Settings",
+          "Localization",
+          "Comment Analytics Languages"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether Copilot in Viva Glint, and so Copilot-enhanced topic assignment, is on for the organisation",
+        "docs": "https://learn.microsoft.com/viva/glint/copilot/mac-copilot-access",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Glint",
+          "Manage settings for Microsoft Copilot in Viva Glint",
+          "Org-wide setting",
+          "Manage"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether Copilot in Viva Glint, and so Copilot-enhanced topic assignment, is on for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

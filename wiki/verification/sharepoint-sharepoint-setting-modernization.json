@@ -1,0 +1,417 @@
+{
+  "slug": "sharepoint-sharepoint-setting-modernization",
+  "roadmapId": 581730,
+  "title": "SharePoint: classic site settings pages get the modern look and a two-level Site Settings menu",
+  "status": "verified-with-gaps",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 32,
+    "confirmed": 31,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The planned redesign, roadmap timing and SharePoint licensing requirement are supported. The assurance about data access goes beyond the published description, and the references to Targeted release and the separate read-only rollout need narrower wording.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to give classic SharePoint site settings pages the modern SharePoint visual style.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Classic SharePoint site settings pages will be updated to match the modern SharePoint visual style.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "Site Settings will use a two-level menu instead of a list of links.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the Site Settings page will use a two-level menu instead of a list of links",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The new menu groups settings by category.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "making it easier for you to find settings by category",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says the settings themselves will not change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The settings and the data behind them won’t change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap says the data behind the settings will not change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The settings and the data behind them won’t change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; summary; What's changing; Why it matters; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap target is March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-12-08T00:19:29.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-08T00:19:29\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the new layout arrives automatically or requires an administrator or owner to choose it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site settings modernization two-level menu 581730 default rollout opt out delay custom links licensing'; read roadmap, classic-page deprecation and Set-SPOWebClassicPageModernViewRendering reference. None states this redesign's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The redesign is an included SharePoint screen change under the product requirement for a licence that includes SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Nothing specific to the redesign's licensing is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site settings modernization two-level menu 581730 default rollout opt out delay custom links licensing' and 'SharePoint setting modernization licence custom links Targeted release'; read SharePoint service description. No redesign-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap item describes no metered use or separate charge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Classic SharePoint site settings pages will be updated to match the modern SharePoint visual style. As part of this update, the Site Settings page will use a two-level menu instead of a list of links, making it easier for you to find settings by category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap item names no separate licence for the redesign.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Classic SharePoint site settings pages will be updated to match the modern SharePoint visual style.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site settings two-level', 'SharePoint setting modernization licence custom links Targeted release'; read returned customization and rollout excerpts, classic-page deprecation and modern-rendering cmdlet reference. None describes this Site Settings redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0] (ui and api null); Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No UI or automation opt-out or delay control for this Site Settings redesign is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Site Settings modern layout opt out Set-SPOTenant Set-SPOSite settings.aspx' and 'SharePoint modern site settings pages settings.aspx Set-SPOWebClassicPageModernViewRendering opt out'; read both cmdlet references. No setting identifies this redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Rollout mechanics and prerequisites",
+      "type": "absence",
+      "claim": "Feature-specific prerequisites have not been stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site settings modernization two-level menu 581730 default rollout opt out delay custom links licensing'; read roadmap, service description and classic-page deprecation page. No prerequisites specific to this layout change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Rollout mechanics and prerequisites",
+      "type": "absence",
+      "claim": "Microsoft has not published whether this redesign follows Targeted release first or reaches all sites at once.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint setting modernization licence custom links Targeted release'; read Targeted release retirement page. No feature-specific sequence found, but Targeted release retires in January 2027, before the March GA target.",
+      "severity": "minor",
+      "fix": "Replace the rollout bullet with '**Rollout mechanics and prerequisites:** Feature-specific rollout sequencing and prerequisites are not yet published.' Avoid presenting the retiring Targeted release track as the expected framework for March GA."
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing custom settings links or actions appear in the new menu.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint Site Settings two level menu modernization custom actions links licensing rollout default'; read customization excerpts and classic-page deprecation page. They discuss other modern surfaces, not custom links in this new Site Settings menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Open questions: final bullet",
+      "type": "absence",
+      "claim": "The additional settings pages covered and an old-to-new category map remain unpublished.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site settings two-level' and 'SharePoint setting modernization licence custom links Targeted release'; read roadmap and returned navigation/customization excerpts. No enumerated settings-page scope or category migration map found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "date",
+      "claim": "The separate classic-page change starts on March 1, 2027.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation",
+      "quote": "For tenants created on or after March 1, 2027, classic user-created pages are read-only by default beginning on that date. For all remaining existing tenants, classic user-created pages that haven't been modernized become read-only beginning October 1, 2028.",
+      "severity": "minor",
+      "fix": "In the Before rollout bullet, replace 'the classic page read-only change that begins on March 1, 2027' with 'the separate classic-page changes whose rollout begins on March 1, 2027'. The present shorthand obscures that existing tenants' read-only date is October 1, 2028."
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The read-only change lists wiki, Web Part, blog, publishing and custom ASPX pages as in scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation",
+      "quote": "The read-only change applies to:\n- Wiki pages\n- Web Part pages\n- Blog pages\n- Publishing pages\n- Custom ASPX pages created by using SharePoint Designer or third-party solutions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Site Settings is not listed among those read-only page types.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation",
+      "quote": "The page read-only change applies only to the classic user-created page types listed in this article. List and library views, list form pages, and other classic experiences aren't in the current scope",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Site Settings redesign and the classic user-created page read-only rollout are separate changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation",
+      "quote": "The page read-only change applies only to the classic user-created page types listed in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls; Open questions",
+      "type": "command",
+      "claim": "The SharePoint Online PowerShell module's Set-SPOWebClassicPageModernViewRendering controls modern view rendering for classic pages on one web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebclassicpagemodernviewrendering",
+      "quote": "This cmdlet controls whether classic pages on a single web render with the modern view. The web can be the root web of a site collection or any subsite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The modern-rendering cmdlet reference does not mention site settings pages or establish applicability to this redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint modern site settings pages settings.aspx Set-SPOWebClassicPageModernViewRendering opt out'; read the full cmdlet reference. It discusses classic-page eligibility and web overrides but never names Site Settings or the two-level settings menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The redesign reads and exposes nothing new.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site settings modernization reads exposes data permissions change 581730'; read roadmap, SharePoint permissions search excerpts and modern-rendering reference. Unchanged settings and underlying data do not explicitly establish unchanged reads or exposure.",
+      "severity": "major",
+      "fix": "Replace the Data exposure bullet with 'No change to settings or their underlying data is described in the roadmap.' Remove the broader assertion about what the redesign reads and exposes."
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item does not describe changes to who can open Site Settings or what they can change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The settings and the data behind them won’t change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The item describes a layout change and no automated actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Classic SharePoint site settings pages will be updated to match the modern SharePoint visual style.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:37.577Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581730",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/classic-user-created-page-deprecation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spowebclassicpagemodernviewrendering",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

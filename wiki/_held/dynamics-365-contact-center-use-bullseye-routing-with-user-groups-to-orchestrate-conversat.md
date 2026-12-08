@@ -94,18 +94,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
+  status: "held"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 81
-  confirmed: 80
+  claims: 74
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "63f1ba2ee80bd91219a42077451065af"
 ---
 
@@ -214,9 +216,11 @@ cost: Variable. Learn says conversation orchestration consumes Copilot credits w
 impact: Low. Administrators configure it for chosen queues; representatives in the user groups and customers waiting in those queues notice the changed assignment order.
 -->
 
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Open questions: API operations / absence: Which API operations complete user-group member and queue setup beyond creating the group record remains an unpublished detail. | Found: Captures Members of the Agent Groups ... Create ... POST /msdyn_agentgroupmemberships ... Writable columns/attributes ... msdyn_agentgroupid ... msdyn_systemuserid | Fix: Narrow the third Open questions bullet to 'Which API operation publishes a playbook? Watch Microsoft Learn's Dynamics 365 developer reference.' Remove the member-and-queue setup clause: Microsoft documents POST /msdyn_agentgroupmemberships for members and POST /msdyn_queueusergroupmemberships for queue associations at https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_agentgroupmembership and https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_queueusergroupmembership. | Source: https://learn.microsoft.com/dynamics365/developer/reference/entities/msdyn_agentgroupmembership
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The creation route is Copilot Service admin center > Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing. | Found: On the Conversation Orchestration page, select Prompt gallery. / In the drop-down field, select a scenario category, and then select a playbook template. / Review your configuration for any validation warnings, and then select Publish to activate the playbook. | Fix: The path reaches the editor but stops before the row's publishing control. Set controls[0].ui.path and the rendered route to 'Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing > Publish'; retain the note about configuring levels and wait times first. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review diagnostics, but the controls table has no corresponding diagnostics row. | Found: Review diagnostics with the custom query Learn references. / Controls table: creating and publishing a playbook; user groups; editing or deleting a published playbook. | Fix: Remove the After rollout bullet 'Review diagnostics with the custom query Learn references.' It has no corresponding controls row; retain the supported diagnostics statement in Risk assessment.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The creation route is Copilot Service admin center > Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing. | Found: On the Conversation Orchestration page, select Prompt gallery. ... select a scenario category, and then select a playbook template. ... select Publish to activate the playbook. | Fix: The route reaches the correct editor but stops before publishing. Set controls[0].ui.path and the rendered route to 'Customer support > Conversation Orchestration > Prompt gallery > scenario category > Bullseye routing > Publish'; retain the note about configuring levels and wait times first. | Source: https://learn.microsoft.com/dynamics365/contact-center/administer/configure-conversation-orchestration
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist directs readers to review diagnostics, but the controls table has no diagnostics row. | Found: Review diagnostics with the custom query Learn references. / Controls: Creating and publishing a bullseye routing playbook; User groups that form the bullseye levels; Editing or deleting a published playbook. | Fix: Remove the After rollout bullet 'Review diagnostics with the custom query Learn references.' Retain the supported diagnostics statement in Risk assessment.
 -->

@@ -28,6 +28,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 567318"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=567318"
     kind: "roadmap"
+  - title: "Release notes for Outlook for Windows (new) Targeted Release"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted"
+    kind: "learn"
   - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
@@ -87,19 +90,23 @@ changes:
     note: "General Availability rollout (early to late December 2026 per MC1505607) is now under way; controls and licensing re-checked, Disable-InboxRule and frontline web-only licensing noted."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-08"
+    note: "Corrected What's changing: Microsoft Learn's November 6, 2026 Targeted Release notes for new Outlook list this feature, so the statement that Learn had no page on it was replaced."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 54
-  confirmed: 53
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "fc0df0df70aeb7b78736272f75497677"
+  contradicted: 0
+  attempts: 0
+  hash: "ce3c3a57492b938ffc7c6b8747e441b4"
 ---
 
 ## What's changing
@@ -108,7 +115,7 @@ Microsoft is adding an option to inbox rules in new Outlook for Windows and Outl
 
 MC1505607 (published 2026-10-12, updated 2026-10-26) gives the rollout window for Worldwide. Targeted Release was to begin in mid-October 2026 and complete by early November 2026. General Availability is to begin in early December 2026 and complete by late December 2026, so by the notice's schedule the General Availability rollout is under way at the time of writing (December 2026). The notice says the capability rolls out automatically, that no admin action is required before rollout, and it sets no act-by date.
 
-The roadmap record shows the item as Rolling out, with the target "October CY2026", release phases General Availability and Targeted Release, the cloud Worldwide (Standard Multi-Tenant) and the platform Web. The notice names both new Outlook for Windows and Outlook on the web, so the record and the notice differ on platforms. Microsoft Learn has no page describing this feature at the time of writing (December 2026), so what follows about its behaviour is what the roadmap item and the notice state.
+The roadmap record shows the item as Rolling out, with the target "October CY2026", release phases General Availability and Targeted Release, the cloud Worldwide (Standard Multi-Tenant) and the platform Web. The notice names both new Outlook for Windows and Outlook on the web, so the record and the notice differ on platforms. Microsoft Learn's November 6, 2026 Targeted Release notes also state that inbox rules can send automatic replies using a template.
 
 ## Why it matters
 
@@ -193,10 +200,4 @@ For a rule already in a mailbox, the Disable-InboxRule cmdlet in Exchange PowerS
 risk: Low. The notice describes users creating the rule themselves, and the Inbox Rules mailbox policy setting already governs whether users can create rules in Outlook on the web and new Outlook for Windows.
 cost: Low. The only cost shown is indirect: admin and help desk time. The roadmap item and Microsoft's notice name no separate licence or charge, and a licence specific to this feature is not yet published.
 impact: Low. Only users who set up such a rule, and the people who receive its replies, notice it. Microsoft's notice suggests informing the help desk.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: final paragraph / absence: Microsoft Learn has no page describing this feature at the time of writing in December 2026. | Found: November 6, 2026 - You can now personalize messages sent through mail merge. - Inbox rules can now send automatic replies using a template. | Fix: Replace the sentence beginning 'Microsoft Learn has no page describing this feature' with 'Microsoft Learn's November 6, 2026 Targeted Release notes also state that inbox rules can send automatic replies using a template.' Add https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted to sources. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted
 -->

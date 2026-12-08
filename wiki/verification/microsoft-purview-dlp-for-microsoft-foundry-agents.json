@@ -1,0 +1,677 @@
+{
+  "slug": "microsoft-purview-dlp-for-microsoft-foundry-agents",
+  "roadmapId": 582698,
+  "title": "Microsoft Purview DLP: block sensitive data in Microsoft Foundry agent prompts, responses and tool calls",
+  "status": "verified-with-gaps",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 51,
+    "confirmed": 51,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Pass: the roadmap facts, documented controls and consumption-billing requirements are supported. Minor corrections should cite the Foundry overview and acknowledge Microsoft's differing descriptions of current response inspection.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "General availability is targeted for June CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; front matter: previewDate; controls[0].note; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: title, products",
+      "type": "record",
+      "claim": "This roadmap item concerns Microsoft Purview DLP for Microsoft Foundry agents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Purview: DLP for Microsoft Foundry agents\", \"products\": [\"Microsoft Purview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "summary; What's changing; controls[0].governs",
+      "type": "record",
+      "claim": "Microsoft plans an Agents location for DLP policies protecting agents built in Microsoft Foundry.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Admins can now use Microsoft Purview Data Loss Prevention (DLP) to protect sensitive data in interactions with agents built in Microsoft Foundry. Create a DLP policy for the Agents location",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Scope; controls[0].scope",
+      "type": "record",
+      "claim": "An Agents-location policy can be scoped to specific agents.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Create a DLP policy for the Agents location, scope it to specific agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in user prompts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "block sensitive information in user prompts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in agent responses.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "block sensitive information in user prompts, agent responses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in supported tool calls.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "block sensitive information in user prompts, agent responses, and supported tool calls and tool results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned policy blocks sensitive information in supported tool results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "block sensitive information in user prompts, agent responses, and supported tool calls and tool results",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Policy matches and actions are planned to appear in DLP alerts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Policy matches and actions appear in DLP alerts and Activity Explorer so admins can investigate activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Policy matches and actions are planned to appear in Activity Explorer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Policy matches and actions appear in DLP alerts and Activity Explorer so admins can investigate activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says alerts also flow to Defender.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Alerts also flow to Defender.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Foundry is Microsoft's Azure platform for building AI apps and agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry",
+      "quote": "Microsoft Foundry unifies agents, models, and tools under a single management grouping ... The platform provides streamlined management through unified role-based access control (RBAC), networking, and policies under one Azure resource provider namespace.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry to sources for the Foundry platform description."
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Foundry agents can use tools as well as respond to user requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry",
+      "quote": "Most projects on Foundry center on an agent: a model paired with instructions and tools that can reason over a request and take action.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/azure/ai-foundry/what-is-azure-ai-foundry for the description of existing Foundry agents and their tools."
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned Foundry Agents-location feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview DLP Agents Foundry location configure default roles tool calls responses; opened ai-azure-foundry, dlp-policy-reference and developer/secure-ai-with-purview. Found current app integration, not the planned Agents location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "The DLP policy reference does not list an Agents location at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Agents, Foundry and Copilot Studio in the fetched dlp-policy-reference; read its Locations table. The table lists existing workload and cloud-app locations, not Agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI route or automation for scoping the planned Agents location to specific Foundry agents is yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Foundry agents location New-DlpCompliancePolicy PowerShell scope agents; Microsoft Purview DLP Agents Foundry location configure. Read dlp-policy-reference, ai-azure-foundry and New-DlpCompliancePolicy; no Agents-location UI or operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "default",
+      "claim": "Microsoft has not stated the new control's default or an automatic change to existing agents on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Foundry agents location default automatically enabled admin policy rollout. Reread roadmap description, ai-azure-foundry and dlp-policy-reference; none states an Agents-location default or automatic enforcement on existing agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The current DLP route documented on Purview's Foundry page blocks prompts by sensitive information type, rather than responses or tool results.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "Support today is only available for a DLP policy that blocks prompts based on sensitive information types.",
+      "severity": "minor",
+      "fix": "Attribute repeated prompt-only statements specifically to Purview's Foundry page. Replace 'responses and tool results are not covered by it' with \"Purview's Foundry page describes prompt-only blocking; Microsoft's developer guidance also describes Agent Framework middleware passing prompts and responses to Purview and enforcing DLP policies.\" Cite https://learn.microsoft.com/purview/developer/secure-ai-with-purview#protect-against-data-leaks-and-insider-risks for that qualification."
+    },
+    {
+      "n": 24,
+      "where": "What's changing; controls[1].governs, scope; Governance controls",
+      "type": "applicability",
+      "claim": "The currently documented PowerShell DLP route is scoped to a specific Entra-registered AI app, not the planned Agents location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "This requires the configuration of a PowerShell cmdlet that's scoped to a specific Entra-registered AI app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Risk assessment; controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "For the documented app route, the app honours the DLP configuration through integration with the Microsoft Purview APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "The AI app can honor this configuration by integration with the Microsoft Purview APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin portal route is documented for creating the current Entra-app DLP policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Foundry Purview DLP Entra registered AI application portal policy prompts UI. Read ai-azure-foundry and developer/use-the-api search excerpt: the portal does not currently support creating DLP policies for Entra-registered applications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "New-DlpComplianceRule with Policy, ContentContainsSensitiveInformation and RestrictAccess UploadText=Block creates the described sensitive-information blocking rule.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule",
+      "quote": "New-DlpComplianceRule -Name \"Test Entra Rule\" -Policy \"Test Entra DLP\" -ContentContainsSensitiveInformation @{Name = \"credit card number\"} ... -RestrictAccess @(@{setting=\"UploadText\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "New-DlpComplianceRule is run in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Foundry data security policies apply to API calls using Entra authentication with a user-context token or explicitly supplied user context.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "Microsoft Purview Data Security Policies for Foundry Services interactions apply to API calls that use Microsoft Entra ID authentication with a user-context token, or for API calls that explicitly include user context.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "For other authentication scenarios, Learn describes interactions appearing only in Purview Audit and DSPM for AI Activity Explorer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "For all other authentication scenarios, user interactions are displayed in Microsoft Purview Audit and AI Interactions with classifications in DSPM for AI Activity Explorer only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Whether the future Agents location retains the existing app-integration and user-context conditions is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Purview DLP Agents Foundry location configure default roles tool calls responses; Purview Foundry Agents location user block. Read ai-azure-foundry and developer/secure-ai-with-purview; neither specifies the future location's enforcement prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The tools and tool results supported by the planned Agents location, and its coverage of prompt versus hosted agents, are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Foundry DLP tool calls supported block message user context; Microsoft Purview DLP Agents Foundry location configure. Read ai-azure-foundry and developer/secure-ai-with-purview; results describe app integration or unrelated tool support, not this location's matrix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "The user-facing message when the planned Agents-location policy blocks an interaction is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Foundry DLP tool calls supported block message user context; Purview Foundry Agents location user block. Read ai-azure-foundry and developer/secure-ai-with-purview; no user-facing block message for the planned location found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model, notes; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Consumption is the supported licensing model because managing policies for Foundry interactions requires Purview pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "Managing policies for Microsoft Foundry AI interactions with Microsoft Purview requires you to enable pay-as-you-go billing in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Purview Audit includes Foundry data as part of the Microsoft Purview licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "Note that Microsoft Purview Audit includes Microsoft Foundry data as part of the Microsoft Purview license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; Governance guidance; rationale: cost",
+      "type": "cost",
+      "claim": "Purview pay-as-you-go is Azure based and requires associating the Microsoft 365 tenant with an active Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "The billing mechanisms are Azure based, so you must associate your Microsoft 365 tenant with an active Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Pay-as-you-go charges appear on an Azure bill generated at the end of the month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "An Azure bill is generated at the end of the month for the total number of pay-as-you-go charges across all Microsoft solutions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating is supported by the Data Security for Gen AI Applications consumption meter for classification and protection of non-Microsoft 365 AI prompts and responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Data Security for Gen AI Applications ... Applies to classification and protection of sensitive content for non-M365 AI interactions (prompts/responses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "That meter's unit is the number of requests or messages for non-Microsoft 365 AI interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Number of requests or messages for non-Microsoft 365 AI interactions (prompts or responses)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Microsoft links to its Purview pricing page for pay-as-you-go prices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/purview-billing-models",
+      "quote": "Understand pricing and estimate your expected monthly costs for pay-as-you-go capabilities: ... Microsoft pay-as-you-go pricing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A rate specific to the planned Agents location is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Agents location pricing rate requests messages; Purview DLP Foundry Agents location rate tool calls results billing pricing. Read purview-billing-models and azure.microsoft.com/pricing/details/purview/ through Learn fetch; no Agents-specific rate found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the Agents location's tool calls and results use the same Data Security for Gen AI Applications meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview DLP Foundry Agents location rate tool calls results billing pricing. Read purview-billing-models and azure.microsoft.com/pricing/details/purview/; the AI meter describes prompts/responses, with no mapping for this location's tool calls or results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Roles; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No permissions specific to the planned Agents location are yet published beyond general DLP permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Purview Foundry Agents DLP roles; Foundry Agents location DLP PowerShell default roles. Read dlp-create-deploy-policy, ai-azure-foundry and scc-permissions search excerpts; found general DLP roles, not a location-specific role requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "The DLP deployment page lists Compliance administrator, Compliance data administrator, Information Protection, Information Protection Admin or Security administrator for creating and deploying policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+      "quote": "The account you use to create and deploy policies must be a member of one of these role groups: ... Compliance administrator ... Compliance data administrator ... Information Protection ... Information Protection Admin ... Security administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Scope: Prerequisites today",
+      "type": "applicability",
+      "claim": "Purview Data Security must be enabled for Foundry through either the Foundry Control Plane or Defender for Cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "Before Microsoft Purview can manage these AI interactions, ensure you perform either ... Enable Microsoft Purview Data Security in the Microsoft Foundry Control Plane ... Enable Microsoft Purview Data Security for Microsoft Foundry in Microsoft Defender for Cloud",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].governs, scope; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Foundry prompts and responses are captured in the unified audit log and can be investigated through the Audit solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-azure-foundry",
+      "quote": "Like other activities, prompts and responses are captured in the unified audit log. ... You can also use the Audit solution from the Microsoft Purview portal to search and find these auditing events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Audit > Search in the Microsoft Purview portal is the documented route to audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Sign in to the Microsoft Purview portal. ... Select the Audit solution card. ... On the Search page, configure the following search criteria as applicable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog is the documented PowerShell operation for searching the unified audit log.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "The underlying cmdlet used to search the audit log is an Exchange Online cmdlet, which is Search-UnifiedAuditLog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Audit search requires Audit Logs or View-Only Audit Logs permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You must be assigned the Audit Logs or View-Only Audit Logs roles in the Microsoft Purview portal to search the audit log. ... To access audit cmdlets, you must be assigned the Audit Logs or View-Only Audit Logs roles in the Exchange admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog must be run in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "You have to run this cmdlet in Exchange Online PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "New-DlpCompliancePolicy documents Browser, CopilotExperiences, Application and Network as EnforcementPlanes values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+      "quote": "Valid values are: ... Browser: For use with policies applied to unmanaged cloud apps in Edge for Business. ... CopilotExperiences ... Application: For use with policies applied to Entra-registered enterprise applications in the organization. ... Network",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T05:52:26.407Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582698",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/ai-azure-foundry",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-policy-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/purview-billing-models",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-create-deploy-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "DLP rule that blocks sensitive information types in prompts to an Entra-registered AI app",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancerule",
+        "reachable": true,
+        "token": "New-DlpComplianceRule",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Searching audit records of Foundry prompts and responses",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Searching audit records of Foundry prompts and responses",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
