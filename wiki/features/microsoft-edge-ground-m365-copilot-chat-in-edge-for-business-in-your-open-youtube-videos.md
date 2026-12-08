@@ -31,6 +31,9 @@ sources:
   - title: "Release notes for Microsoft Edge Beta Channel"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel"
     kind: "learn"
+  - title: "Archived release notes for Microsoft Edge Beta Channel"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel"
+    kind: "learn"
   - title: "Archived release notes for Microsoft Edge Stable Channel"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel"
     kind: "learn"
@@ -75,7 +78,7 @@ controls:
     note: "Microsoft documents video transcript access only as part of EdgeEntraCopilotPageContext, together with page content and browsing history."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-08"
 roadmapModified: "2026-06-16T23:00:10"
 changes:
   - date: "2026-12-03"
@@ -86,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 64 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-08"
+    note: "Corrected the rollout line, which no longer says the feature was first noted in Edge Beta 146, and removed an unsupported statement that the YouTube content Copilot reads is public rather than organisational data."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 63
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "c4a10811ef1a2f1c484f76e30ebd08e2"
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ff994120e1b3f41900809188205b599a"
 ---
 
 ## What's changing
@@ -115,7 +122,7 @@ The roadmap item is Launched, General Availability, with a target of February CY
 
 Video grounding adds no new switch: the decision a tenant already made, or did not make, about `EdgeEntraCopilotPageContext` now also decides whether Copilot Chat reads YouTube video transcripts. Outside the EU, where the policy is unconfigured, users get the capability on arrival; in the EU it is off by default but each user can turn it on in Edge settings unless the policy is set.
 
-The content Copilot reads here is a public video rather than organisational data, so the exposure is small. What it changes is user expectation and support: staff will start asking Copilot to summarise training, vendor and conference videos, and helpdesk staff need to know that the answer to "why can't I do this?" is usually the page-context policy, a DLP rule or the user's own Edge setting.
+What it changes is user expectation and support: staff will start asking Copilot to summarise training, vendor and conference videos, and helpdesk staff need to know that the answer to "why can't I do this?" is usually the page-context policy, a DLP rule or the user's own Edge setting.
 
 ## Risk assessment
 
@@ -144,7 +151,7 @@ Microsoft publishes no meter or separate charge for YouTube grounding, and no fa
 - **Users:** Edge for Business users signed in with a Microsoft Entra account who use Copilot Chat in the side pane; the Summarize toggle in the YouTube overlay is described for eligible Edge for Business users.
 - **Platforms:** the roadmap item lists Web. The `EdgeEntraCopilotPageContext` policy supports Windows and macOS from version 130 and is not supported on Android or iOS.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
-- **Rollout:** controlled feature rollout, first noted in Edge Beta 146.0.3856.13 and listed in Edge Stable 146.0.3856.72.
+- **Rollout:** controlled feature rollout, documented in Edge Beta 146.0.3856.13 and listed in Edge Stable 146.0.3856.72.
 - **Configuration:** Group Policy, registry or macOS preference for `EdgeEntraCopilotPageContext`, or **Access to browser context** in the Microsoft Edge management service, which requires the Microsoft Edge Administrator role and is not available to customers with GCC plans.
 
 ## Governance guidance
@@ -189,11 +196,4 @@ Policies set through the Microsoft Edge management service are overridden by a c
 risk: Low. The feature reads YouTube videos the user has open, and Microsoft documents it as governed by the existing EdgeEntraCopilotPageContext policy, which can switch off Copilot's access to video transcripts.
 cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and lists Copilot Chat in Edge as a way to reach it; no separate charge for video grounding is published.
 impact: Medium. Users who open Copilot Chat in the Edge for Business side pane while watching YouTube notice it; administrators see no new setting.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Rollout / date: The controlled rollout was first noted in Edge Beta 146.0.3856.13. | Found: Version 143.0.3650.7: November 6, 2025 Ground Microsoft 365 Copilot Chat in Edge for Business in your open YouTube videos. Get relevant answers and insights about your open YouTube videos in Copilot Chat in Edge. | Fix: Replace the Scope rollout bullet with 'Controlled feature rollout, documented in Edge Beta 146.0.3856.13 and listed in Edge Stable 146.0.3856.72.' Remove 'first noted': Microsoft's archived Beta notes already list this feature under version 143.0.3650.7, November 6, 2025, at https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel
-- [unsupported, major] Why it matters: second paragraph / behaviour: The content read from the open YouTube video is public rather than organisational data. | Found: Searched: Copilot Chat YouTube transcript public organizational; Edge YouTube Copilot public transcript license policy. Read roadmap, Beta/Stable YouTube notes, policy and Copilot overview; none restricts open YouTube videos to public, non-organisational content. | Fix: Remove 'The content Copilot reads here is a public video rather than organisational data, so the exposure is small.' Microsoft describes open YouTube videos without establishing that they contain only public, non-organisational material.
 -->

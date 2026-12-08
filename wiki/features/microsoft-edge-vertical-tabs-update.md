@@ -67,19 +67,23 @@ changes:
     note: "Target moved from December CY2026 to January CY2027; default state now reflects the roadmap's statement that no admin action is required, and the Edge Beta release notes were re-checked."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-08"
+    note: "Corrected after the independent check: removed an unsupported earlier target date (the current roadmap target is January CY2027) and the statement that Microsoft has not said whether VerticalTabsAllowed governs the updated vertical tabs."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "ecb4642af6d2311aa03be0567d221024"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "aaaf7c6d7a3dda24690f7f6c928a1e59"
 ---
 
 ## What's changing
@@ -88,7 +92,7 @@ Microsoft Edge is rebuilding how vertical tabs work. The roadmap item says Edge 
 
 Vertical tabs already exist as a layout in which tabs sit down the side of the browser instead of along the top. The [VerticalTabsAllowed policy page](https://learn.microsoft.com/deployedge/microsoft-edge-policies/verticaltabsallowed) describes it as an alternative layout, and says that if the policy is enabled or not configured the tab layout remains at the top, but a user has the option to turn on vertical tabs on the side. Microsoft Learn does not describe the update itself at the time of writing (December 2026), so what it changes in practice is known only from the roadmap's description.
 
-The roadmap record lists the status as In development, with a target of January CY2027 (previously December CY2026), for Worldwide (Standard Multi-Tenant) and the Web platform, in the General Availability release phase. The date is a target, not a commitment.
+The roadmap record lists the status as In development, with a target of January CY2027, for Worldwide (Standard Multi-Tenant) and the Web platform, in the General Availability release phase. The date is a target, not a commitment.
 
 ## Why it matters
 
@@ -152,13 +156,13 @@ The VerticalTabsAllowed policy page lists support for Windows and macOS from ver
 
 The VerticalTabsAllowed policy page documents a policy that can be set as mandatory but not recommended, is per profile, and needs a browser restart to take effect. Disabling it removes the vertical tab layout as an option for users; enabling it or leaving it unset leaves tabs at the top and lets the user turn vertical tabs on. On macOS the same page gives the preference key name VerticalTabsAllowed.
 
-The policy reference describes its scope as access to the vertical tab layout. Microsoft has not said whether it will govern the reimplemented vertical tabs in the same way, or whether new policies will accompany the update.
+The policy reference describes its scope as access to the vertical tab layout. Microsoft has not said whether new policies will accompany the update.
 
 ## Open questions
 
 - What changes for users in the updated vertical tabs, and where will Microsoft document it (Edge release notes, Message center)?
 - Do users who keep tabs at the top see any change, or only those who have vertical tabs turned on?
-- Will VerticalTabsAllowed continue to govern the updated implementation, and will any new policy be added?
+- Will any new policy be added?
 - Which Edge version and release channel carry the update, and does it reach Windows and macOS only, as the current policy page lists?
 - Which embedder customisations does the roadmap mean, and could any enterprise configuration be affected?
 
@@ -166,11 +170,4 @@ The policy reference describes its scope as access to the vertical tab layout. M
 risk: Low. The roadmap describes a rebuild of an existing browser layout and states that no admin action is required; it describes no new data access, sign-in change or autonomous behaviour.
 cost: Low. The only cost the sources show is admin and communication time; Microsoft has not published a licence or charge for this update.
 impact: Low. The VerticalTabsAllowed policy page describes vertical tabs as an option a user turns on, so users who have turned it on are the likeliest to notice; the roadmap does not say who is affected.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] What's changing: previously December CY2026; changes: 2026-12-08 / date: The roadmap previously targeted December CY2026. | Found: Searched: '"569217" "December"'; 'Microsoft Edge vertical tabs update 569217 new policies release channels January 2027 December 2026'. Opened the cited roadmap URL; the supplied record gives January CY2027 only and contains no previous target. | Fix: Remove '(previously December CY2026)' from What's changing. Replace the December-to-January assertion in the 2026-12-08 change note with 'The current roadmap target is January CY2027.' The supplied record does not establish the previous target.
-- [contradicted, blocker] Governance controls: final paragraph; Open questions / applicability: Microsoft has not confirmed that VerticalTabsAllowed governs the reimplemented vertical tabs. | Found: Configures whether a user can access an alternative layout where tabs are vertically aligned on the side of the browser instead of at the top. If you disable this policy, then the vertical tab layout isn't available as an option for users. | Fix: The reference scopes this policy to access to the vertical tab layout, without excluding a reimplementation. Replace the last sentence of Governance controls with 'Microsoft has not said whether new policies will accompany the update.' Replace the related Open questions bullet with 'Will any new policy be added?' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/verticaltabsallowed
 -->

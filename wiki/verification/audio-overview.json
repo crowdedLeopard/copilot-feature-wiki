@@ -1,0 +1,785 @@
+{
+  "slug": "audio-overview",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Audio overview in Microsoft 365 Copilot: what turns your files into a spoken summary, and what you can control",
+  "status": "held",
+  "date": "2026-12-08",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-08",
+    "reasons": [
+      "1 blocking finding (claim 51)"
+    ]
+  },
+  "counts": {
+    "claims": 59,
+    "confirmed": 56,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the page incorrectly includes watermarking among the controls that determine who can generate an overview, although watermarking only discloses AI generation. The claim that saved audio outlives its source's protection is also unsubstantiated; the documented paths and PowerShell example otherwise check out.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Copilot can turn a Word document into a spoken, podcast-style discussion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#july-22,-2025",
+      "quote": "Transform your Word document into a dynamic audio experience with Copilot. Enjoy a podcast-style discussion that makes your content easy to consume on the go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What it is: Where users meet it, Word row",
+      "type": "behaviour",
+      "claim": "Word for the web offers document audio overview generation from the Summary tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#august-5,-2025",
+      "quote": "**Access audio overviews in Word** [Web]\nGenerate a convenient audio overview of your document through Copilot from the Summary tab, enhancing your document review process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: Where users meet it, Word row",
+      "type": "behaviour",
+      "claim": "Listeners can ask questions aloud and receive answers during a Word audio overview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
+      "quote": "Audio Overview in Word now supports real-time voice interactions, allowing listeners to ask questions and receive immediate answers without pausing or switching apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What it is: Where users meet it, OneDrive row",
+      "type": "behaviour",
+      "claim": "OneDrive on the web offers Copilot-generated audio overviews of documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "### OneDrive\n2. **Catch up with hands-free audio overviews of your files** [Web]\nEffortlessly stay informed using Copilot to generate audio overviews for key documents, prepping for meetings, or catching up on updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What it is: Where users meet it, Copilot Notebooks row",
+      "type": "behaviour",
+      "claim": "Selecting Get audio overview at the top of a Copilot notebook generates audio from its files on request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#july-22,-2025",
+      "quote": "Turn the files in your notebook into a dynamic audio overview for an engaging listening experience. Simply select \"Get audio overview\" at the top of your notebook",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: Where users meet it, Copilot Notebooks row",
+      "type": "behaviour",
+      "claim": "Notebook audio overviews offer a dual-voice podcast format or a single narrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-16,-2025",
+      "quote": "Choose between a podcast-style format with dual voices or a single voice narration, and customize the style and duration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: Where users meet it, Copilot Notebooks row",
+      "type": "behaviour",
+      "claim": "A notebook audio overview's style can be customized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-16,-2025",
+      "quote": "Choose between a podcast-style format with dual voices or a single voice narration, and customize the style and duration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: Where users meet it, Copilot Notebooks row",
+      "type": "behaviour",
+      "claim": "A notebook audio overview's duration can be customized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-16,-2025",
+      "quote": "Choose between a podcast-style format with dual voices or a single voice narration, and customize the style and duration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: Where users meet it, Copilot Notebooks row",
+      "type": "behaviour",
+      "claim": "Natural-language input can personalize notebook audio overview content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#november-25,-2025",
+      "quote": "Personalize the content and tone of audio summaries from your Copilot notebooks by using natural language input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: Where users meet it, Copilot Notebooks row",
+      "type": "behaviour",
+      "claim": "Natural-language input can personalize notebook audio overview tone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#november-25,-2025",
+      "quote": "Personalize the content and tone of audio summaries from your Copilot notebooks by using natural language input.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: paragraph after surface table; What to check",
+      "type": "behaviour",
+      "claim": "A generated notebook audio overview can be saved to OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "Save the audio overview that you have generated within a Copilot Notebook to OneDrive so you can download or share with others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is: paragraph after surface table",
+      "type": "behaviour",
+      "claim": "A notebook audio overview saved to OneDrive can be downloaded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "Save the audio overview that you have generated within a Copilot Notebook to OneDrive so you can download or share with others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: paragraph after surface table; Why it matters; What to check",
+      "type": "behaviour",
+      "claim": "A notebook audio overview saved to OneDrive can be shared with others.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "Save the audio overview that you have generated within a Copilot Notebook to OneDrive so you can download or share with others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: paragraph after surface table",
+      "type": "date",
+      "claim": "Microsoft's July 2025 release note described Word audio overviews as available in English.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#july-22,-2025",
+      "quote": "Transform your Word document into a dynamic audio experience with Copilot. Enjoy a podcast-style discussion that makes your content easy to consume on the go. Currently available in English",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: final paragraph",
+      "type": "absence",
+      "claim": "Learn has no dedicated administration page for audio overview itself; the feature documentation found is user-facing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: audio overview admin disable policy tenant user; Copilot audio overview administrator turn off disable feature policy. Read both Copilot release-note pages and the watermark and DLP articles; no dedicated audio-overview administration page found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters: first paragraph; Risks and limits: saved files",
+      "type": "behaviour",
+      "claim": "A saved notebook overview is a generated audio artifact separate from its source files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "Save the audio overview that you have generated within a Copilot Notebook to OneDrive so you can download or share with others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot is an add-on plan with licensing prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The cited service description marks Copilot Notebooks as a Premium feature requiring a Microsoft 365 Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "[Copilot Notebooks]^2^ | Yes | Yes | Yes | Yes\n^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": "minor",
+      "fix": "After the service-description attribution, add: \"Microsoft's separate Copilot Pages and Copilot Notebooks requirements page instead says users need a Microsoft Copilot or Copilot Chat license.\" Cite and add https://learn.microsoft.com/microsoft-365/loop/cpcn-requirements to sources. Do not silently reconcile the two pages."
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Licence; What to check: licence review",
+      "type": "licensing",
+      "claim": "The cited Premium entitlement covers audio overview generation within Copilot Notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Licence; Open questions: first bullet",
+      "type": "absence",
+      "claim": "A license statement specific to audio overview in Word was not found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot audio overviews Word OneDrive licensing requirements; site:learn.microsoft.com Copilot audio overviews license. Read the service description and Word release-note passages; no Word audio-overview-specific entitlement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Licence; Open questions: first bullet",
+      "type": "absence",
+      "claim": "A license statement specific to audio overview in OneDrive was not found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot audio overviews Word OneDrive licensing requirements; site:learn.microsoft.com Copilot audio overviews license. Read the service description and OneDrive release-note entry; its neighboring meeting-recording license statement concerns another feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no audio-overview-specific meter or per-overview charge in the documentation searched.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot audio overviews pricing consumption credits charges; site:learn.microsoft.com Copilot audio overviews pricing. Read the Copilot service description, release notes and pay-as-you-go/meters; no audio-overview meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Saving an overview to OneDrive places the generated audio in OneDrive storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "Save the audio overview that you have generated within a Copilot Notebook to OneDrive so you can download or share with others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "The DLP for Copilot article links to licensing information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "## Licensing\nFor information on licensing, see\n- Microsoft 365 Enterprise Plans\n- Microsoft 365 Service Descriptions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The printed Purview route reaches the Copilot location in the custom DLP policy wizard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to Data Loss Prevention > Policies and select + Create policy.\nSelect the Custom template, then Custom policy.\nOn the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "severity": "minor",
+      "fix": "The route stops at the location rather than the label-processing action. Extend the path in front matter and the table to \"Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content\", as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about."
+    },
+    {
+      "n": 26,
+      "where": "controls[0].api; Governance controls: first table row",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule call is a documented example for excluding labeled content from Copilot processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].governs; summary; Why it matters; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "The Copilot DLP location can prevent processing of files with chosen sensitivity labels, including in Copilot in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The label-processing DLP rule uses Content contains > Sensitivity labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The action for the sensitivity-label condition is Prevent Copilot and Cowork from processing content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content | Detects when a file or an email in Exchange has a chosen sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "behaviour",
+      "claim": "The label-processing restriction disables Copilot skills in Word for the affected file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "When a file is open in Word, Excel, or PowerPoint and has a sensitivity label for which DLP policy is configured to prevent processing by Microsoft 365 Copilot and Copilot Chat, the skills in these apps are disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risks and limits: DLP applies at file open",
+      "type": "behaviour",
+      "claim": "In Word the Copilot content-processing DLP policy is evaluated at file open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "In Word, Excel, and PowerPoint the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy to prevent Copilot from processing content is evaluated at file open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risks and limits: DLP applies at file open",
+      "type": "behaviour",
+      "claim": "A label applied mid-session causes this policy to be enforced from the next file open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "If a sensitivity label is applied mid-session, the policy will be enforced starting the next time the file is opened.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risks and limits: DLP applies at file open",
+      "type": "behaviour",
+      "claim": "The newly applied label's DLP restriction does not stop Copilot processing during the remainder of that open session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "If a sensitivity label is applied mid-session, the policy will be enforced starting the next time the file is opened.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin is listed among roles allowed to create or edit a DLP policy for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Purview Data Security AI Admin - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "Purview Compliance Administrator is listed among roles allowed to create or edit a DLP policy for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:\nPurview Compliance Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "Microsoft Entra AI Admin is listed among roles allowed to create or edit a DLP policy for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Microsoft Entra AI Admin - Role for managing all aspects of Microsoft 365 Copilot and AI-related enterprise services in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: paragraph after table",
+      "type": "command",
+      "claim": "The example creates the rule's parent policy with New-DLPCompliancePolicy and EnforcementPlanes CopilotExperiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPCompliancePolicy -Name \"Copilot Policy\" -Locations $loc -EnforcementPlanes @(\"CopilotExperiences\")",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 Apps admin center route through Policy Management, Create, scope and Configure Settings reaches the named watermark policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "you need to use the \"Include a watermark when content from Microsoft 365 is generated or altered by AI\" policy. This policy is available only in Cloud Policy service for Microsoft 365.",
+      "severity": "minor",
+      "fix": "The pre-check's missing labels are documented by the already-cited https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy. Include its Policy configurations page heading: \"Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Include a watermark when content from Microsoft 365 is generated or altered by AI\". Keep the existing watermark docs URL, which documents the control itself."
+    },
+    {
+      "n": 39,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "absence",
+      "claim": "No supported automation call for the AI audio watermark setting was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Include a watermark Cloud Policy API PowerShell; site:learn.microsoft.com Cloud Policy API configure. Read copilot/manage/watermarks and microsoft-365-apps/admin-center/overview-cloud-policy; no configuring API or cmdlet found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].governs; summary; Governance controls: watermark row",
+      "type": "applicability",
+      "claim": "The audio watermark policy applies to Copilot audio overviews generated from Word documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "An audio watermark is added to an audio overview generated by Copilot from a Word document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].scope; Governance controls: watermark row",
+      "type": "applicability",
+      "claim": "The watermark policy can be targeted to a group of users through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Risks and limits: Watermark off unless enabled; What to check",
+      "type": "default",
+      "claim": "The watermark policy must be Enabled for a watermark to be added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you want to add a watermark to video and audio content, you need to set this policy to Enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits: Watermark off unless enabled",
+      "type": "default",
+      "claim": "Disabled or Not configured adds no audio watermark or its spoken AI disclosure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "If you set this policy to Disabled or Not configured, a visual or audio watermark isn't added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits: Watermark is fixed",
+      "type": "behaviour",
+      "claim": "The audio watermark says \"This audio is generated by AI.\"",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "For audio content, the watermark will verbally state \"This audio is generated by AI.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits: Watermark is fixed",
+      "type": "behaviour",
+      "claim": "The spoken watermark plays at either the beginning or end of the audio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "The watermark will be heard at either the beginning or at the end of the audio content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits: Watermark is fixed",
+      "type": "behaviour",
+      "claim": "The watermark's placement cannot be customized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "You can't customize the placement or the wording of the watermark.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits: Watermark is fixed",
+      "type": "behaviour",
+      "claim": "The watermark's wording cannot be customized.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "You can't customize the placement or the wording of the watermark.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance controls: final paragraph",
+      "type": "admin-path",
+      "claim": "The watermark policy is available only through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy is available only in Cloud Policy service for Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Risks and limits: No US Government watermark",
+      "type": "availability",
+      "claim": "The documented spoken-watermark policy is not available in GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "This policy isn't available to United States government customers using Microsoft 365 (or Office 365) Government Community Cloud (GCC), GCC High, or DoD offerings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits: Metadata not yet added to audio",
+      "type": "behaviour",
+      "claim": "The watermark documentation's current-status note says provenance metadata is added only to images, not yet audio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "Currently, this additional information is added only to the metadata of images. We're working on getting the information added to video and audio content, but we don't have a specific time frame for when that will happen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters: second paragraph; Governance controls: final paragraph",
+      "type": "consistency",
+      "claim": "Whether watermarking is enabled helps determine who can generate an audio overview.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "\"the decision about who can generate one is made indirectly ... by whether the watermark policy is enabled\" conflicts with \"The watermark row discloses AI generation; it does not restrict it.\"",
+      "severity": "blocker",
+      "fix": "Replace the sentence beginning \"Because Microsoft documents no switch\" with: \"Microsoft documents no switch for audio overview itself. Copilot licensing controls access to the relevant surface, and Purview DLP can exclude labelled content from Copilot processing; the watermark policy adds disclosure, not a generation restriction.\""
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui and .api; summary; Risks and limits: No dedicated switch; Open questions",
+      "type": "absence",
+      "claim": "No tenant-wide or per-user UI setting or automation dedicated to switching audio overview itself off was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: audio overview admin disable policy tenant user; Copilot audio overview administrator turn off disable feature policy; site:learn.microsoft.com Copilot audio overview policy. Read release notes, watermark and DLP documentation; no dedicated switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits: saved files; Open questions: sensitivity-label inheritance",
+      "type": "absence",
+      "claim": "Inheritance of source sensitivity labels by a saved notebook audio overview was not documented in the material found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Notebooks audio overview sensitivity labels inheritance saved audio. Read release notes and purview/ai-m365-copilot: general generated-content inheritance is described, but no saved notebook-audio inheritance case is identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Saved files outlive the source's protection",
+      "type": "behaviour",
+      "claim": "Saved audio overview files outlive their source's protection.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot notebook audio overview source protection independent OneDrive shared file. Read notebook save/share release notes and purview/ai-m365-copilot; neither establishes that a saved overview outlives its source's protection.",
+      "severity": "major",
+      "fix": "Replace the bullet heading \"Saved files outlive the source's protection\" with \"Saved files need separate review\". Retain the narrower statement that the saved overview is separate and its label inheritance is not documented."
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "The watermark policy covers AI-generated or altered Microsoft 365 video and audio, rather than images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/watermarks",
+      "quote": "To turn on watermarks for video and audio content that your users generate or alter by using AI in Microsoft 365 ... This policy doesn't apply to images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions: audit activity",
+      "type": "absence",
+      "claim": "The specific audit activity for generating or saving an audio overview remains unidentified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: audio overview sensitivity label inherit audit; site:learn.microsoft.com audio overview audit. Read purview/ai-m365-copilot's auditing section: it describes AI interaction logging generally, not an audio-overview generation or save operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What to check: Review who holds Microsoft 365 Copilot licences",
+      "type": "consistency",
+      "claim": "Every control the checklist tells administrators to review is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "\"Review who holds Microsoft 365 Copilot licences\" has no corresponding row: the table contains only label-processing DLP, audio watermarking and the absent dedicated audio-overview switch.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullet beginning \"Review who holds Microsoft 365 Copilot licences\"; its licensing fact is already covered in Cost and licensing. No additional control row is requested."
+    },
+    {
+      "n": 58,
+      "where": "controls[0].scope; Governance controls: first table row",
+      "type": "applicability",
+      "claim": "The Copilot DLP policy can be applied across the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "An unrestricted administrator can scope policies to administrative units or keep Full directory to apply a policy across the organization. Existing tenant-wide policies continue to apply; using administrative units is optional.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Governance controls: first table row",
+      "type": "absence",
+      "claim": "The cited DLP article does not name audio overview separately from its general Copilot in Word coverage.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Copilot audio overview policy; read purview/dlp-microsoft365-copilot-location-learn-about, including file coverage and conditions/actions. It names Copilot in Word and disables its file-content skills, but does not name audio overview.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-08T03:50:51.944Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot, including Copilot in Word, may process files with chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "reachable": true,
+        "segments": [
+          "Data Loss Prevention",
+          "Policies",
+          "Create policy",
+          "Custom",
+          "Custom policy",
+          "Locations",
+          "Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot, including Copilot in Word, may process files with chosen sensitivity labels",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "New-DLPComplianceRule",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a spoken watermark is added to AI-generated audio, including audio overviews",
+        "docs": "https://learn.microsoft.com/copilot/manage/watermarks",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings",
+          "Include a watermark when content from Microsoft 365 is generated or altered by AI"
+        ],
+        "missing": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Choose the scope",
+          "Configure Settings"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -3,7 +3,7 @@
   "roadmapId": 476496,
   "title": "Microsoft Foundry: ground agents in SharePoint files through the SharePoint tool",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "date": "2026-12-08",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,35 +14,35 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 66,
-    "confirmed": 65,
+    "claims": 68,
+    "confirmed": 67,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 0,
     "major": 0,
     "minor": 3
   },
-  "summary": "The briefing passes: the roadmap facts, SharePoint retrieval requirements, licensing routes and published price are supported. Minor corrections should complete the role-assignment route, acknowledge the alternative billing navigation and remove checklist controls missing from the table. Historical correction instructions embedded in the page were ignored.",
+  "summary": "The roadmap facts, preview limitations, licensing routes and price are supported by the sources checked. Minor corrections remain: complete the role-assignment route, acknowledge the alternative billing navigation, and remove checklist controls missing from the table.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title; summary",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap item says developers building agents in Azure AI Foundry can ground them in files stored in SharePoint.",
+      "claim": "The roadmap describes Foundry developers grounding agents in files stored in SharePoint.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Copilot (Microsoft 365): Developers building agents in Azure AI Foundry can ground their agent in files stored in SharePoint",
+      "quote": "Developers building agents in Azure AI Foundry can ground their agent in files stored in SharePoint",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing",
+      "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap calls the capability Tenant Graph grounding and describes relevant information from Microsoft Graph, including SharePoint files.",
+      "claim": "The roadmap description calls the capability Tenant Graph grounding.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Tenant Graph grounding provides grounding for agents with relevant information from Microsoft Graph, including files stored in SharePoint.",
+      "quote": "Tenant Graph grounding provides grounding for agents",
       "severity": null,
       "fix": null
     },
@@ -50,7 +50,18 @@
       "n": 3,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description says the capability is now available to developers building agents in Azure AI Foundry.",
+      "claim": "The roadmap says the grounding supplies relevant information from Microsoft Graph, including SharePoint files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Tenant Graph grounding provides grounding for agents with relevant information from Microsoft Graph, including files stored in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description says the capability is now available to Foundry developers.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This capability is now available to developers building agents in Azure AI Foundry.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap general availability target is June CY2025, a target already past on the run date.",
+      "claim": "The roadmap general availability target is June CY2025, already past on the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2025\"",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap preview target is March CY2025.",
@@ -91,10 +102,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant) and lists no other cloud.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -102,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap platform is Developer.",
+      "claim": "The record lists the Developer platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Developer\"]",
@@ -113,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The roadmap lists General Availability, Preview and Targeted Release as release phases.",
+      "claim": "The record lists General Availability, Preview and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
@@ -124,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: products; Scope",
       "type": "record",
-      "claim": "The product named on the record is Microsoft Copilot (Microsoft 365).",
+      "claim": "The record names Microsoft Copilot (Microsoft 365) as its product.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
@@ -135,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The record modification timestamp is 2025-02-06T00:15:02.",
+      "claim": "The roadmap modification timestamp is 2025-02-06T00:15:02.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-02-06T00:15:02\"",
@@ -146,21 +157,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "title; summary; What's changing; Risk assessment",
-      "type": "availability",
-      "claim": "Microsoft Learn documents the SharePoint tool for Microsoft Foundry Agent Service as preview.",
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The SharePoint tool article does not use the term Tenant Graph grounding.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Use the SharePoint tool (preview) for SharePoint grounding in Microsoft Foundry Agent Service",
+      "source": null,
+      "quote": "Searched: 'Tenant Graph' in the fetched SharePoint tool article, with no matches; Learn query 'Foundry SharePoint tool tenant default enabled administrator switch Tenant Graph grounding Restricted Content Discovery'.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "n": 14,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The SharePoint tool retrieves relevant text from documents the user can access.",
+      "claim": "The Foundry SharePoint tool retrieves relevant text from documents the user can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "When a user asks a question, the agent can invoke the SharePoint tool to retrieve relevant text from documents the user can access.",
@@ -168,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The agent generates its response based on the retrieved SharePoint content.",
+      "claim": "The agent generates its response from the retrieved content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "The agent then generates a response based on that retrieved content.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "What's changing; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "The integration uses identity passthrough through an On-Behalf-Of flow.",
+      "claim": "The integration uses identity passthrough with an On-Behalf-Of flow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "This integration uses identity passthrough (On-Behalf-Of) so SharePoint permissions continue to apply to every request.",
@@ -190,32 +201,32 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
-      "type": "applicability",
-      "claim": "SharePoint permissions apply to every tool request under the signed-in user's existing access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Run the agent with the signed-in user's identity so SharePoint can apply that user's site, folder, and document permissions.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 17,
-      "where": "What's changing; Why it matters",
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "A developer adds the SharePoint tool and a SharePoint connection to the agent.",
+      "claim": "SharePoint permissions continue to apply to every retrieval request.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Select SharePoint and follow the prompts to add the tool. You can add only one SharePoint tool per agent.\n2. Add a SharePoint connection.",
+      "quote": "This integration uses identity passthrough (On-Behalf-Of) so SharePoint permissions continue to apply to every request.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; Governance guidance",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "The connection specifies a site or folder URL that determines the SharePoint retrieval scope.",
+      "claim": "A developer adds the SharePoint tool to the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Select SharePoint and follow the prompts to add the tool.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The project's SharePoint connection specifies the site or folder URL used as the retrieval scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "The SharePoint tool uses your project connection to determine which SharePoint site or folder it can retrieve from.",
@@ -223,21 +234,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing; Risk assessment: Security & identity",
+      "n": 20,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
-      "claim": "Only user identity authentication is supported, not app-only or service-principal authentication.",
+      "claim": "The agent must run with the signed-in user's delegated identity.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "The SharePoint tool only supports user identity authentication. App-only (service principal) authentication isn't supported.",
+      "quote": "Run the agent with the signed-in user's identity so SharePoint can apply that user's site, folder, and document permissions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
+      "n": 21,
       "where": "What's changing; Scope",
       "type": "behaviour",
-      "claim": "An agent can have only one SharePoint tool.",
+      "claim": "Only one SharePoint tool is supported per agent.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "You can add only one SharePoint tool per agent.",
@@ -245,8 +256,8 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "n": 22,
+      "where": "What's changing; Risk assessment",
       "type": "behaviour",
       "claim": "Retrieval returns text extracts rather than nontextual content.",
       "status": "supported",
@@ -256,21 +267,10 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "The underlying Retrieval API returns at most 25 results per call.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "The underlying Retrieval API returns at most 25 results and allows 200 requests per user per hour.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 23,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "The underlying Retrieval API allows 200 requests per user per hour.",
+      "claim": "Retrieval returns at most 25 results per call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "The underlying Retrieval API returns at most 25 results and allows 200 requests per user per hour.",
@@ -280,8 +280,19 @@
     {
       "n": 24,
       "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The tool's underlying API allows 200 requests per user per hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "The underlying Retrieval API returns at most 25 results and allows 200 requests per user per hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "availability",
-      "claim": "The SharePoint tool does not work when the agent is published to Microsoft Teams.",
+      "claim": "The SharePoint tool does not work when its agent is published to Microsoft Teams.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "The tool doesn't work when the agent is published to Microsoft Teams.",
@@ -289,7 +300,18 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 26,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "availability",
+      "claim": "The SharePoint tool is documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Use SharePoint tool with the agent API (preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "The SharePoint tool preview has no service-level agreement.",
@@ -300,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Microsoft does not recommend this preview for production workloads.",
@@ -311,41 +333,41 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing: Licence; Scope; summary; Governance guidance",
-      "type": "licensing",
-      "claim": "The licensed route requires developers and end users to have a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Developers and end users have a Microsoft 365 Copilot license, as required by the Microsoft Copilot Retrieval API.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment: Security & identity; Scope; controls[0].note",
-      "type": "role",
-      "claim": "The SharePoint tool prerequisites require at least Foundry User on the Foundry project for developers and end users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Developers and end users have at least Foundry User RBAC role assigned on the Foundry project.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "role",
-      "claim": "Developers and end users need at least READ access to the SharePoint site.",
+      "where": "front matter: defaultState; summary; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the tenant-level arrival default for this Foundry grounding capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Developers and end users have at least READ access to the SharePoint site.",
+      "source": null,
+      "quote": "Searched: '\"Foundry\" \"SharePoint tool\" \"tenant\" \"enable\" administrator switch'; opened SharePoint tool, Foundry RBAC and Retrieval API pay-as-you-go articles. They describe agent setup and billing enablement, not a tenant-level arrival default for the grounding feature.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk assessment: Security & identity; Scope; Governance guidance",
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The SharePoint tool supports only user identity authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "The SharePoint tool only supports user identity authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "App-only and service-principal authentication are not supported for the tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "App-only and service-principal authentication aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment; Scope; Governance guidance",
       "type": "behaviour",
       "claim": "The SharePoint tenant and Foundry project must be in the same Microsoft Entra tenant.",
       "status": "supported",
@@ -355,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 33,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "Cross-tenant token exchange is not supported.",
@@ -366,21 +388,76 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.model; licensing.notes; summary",
-      "type": "licensing",
-      "claim": "The licensing model is mixed because the tool supports a Microsoft 365 Copilot licence route and a pay-as-you-go route.",
+      "n": 34,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The SharePoint tool prerequisites require developers to have at least Foundry User on the project.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Eligible license or pay-as-you-go model:\n- Developers and end users have a Microsoft 365 Copilot license\n- If developers and end users don't have a Microsoft 365 Copilot license, you can enable the pay-as-you-go model.",
+      "quote": "Developers and end users have at least Foundry User RBAC role assigned on the Foundry project.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 35,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "The SharePoint tool prerequisites also require end users to have at least Foundry User on the project.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Developers and end users have at least Foundry User RBAC role assigned on the Foundry project.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment; Scope",
+      "type": "role",
+      "claim": "Developers and end users need at least READ access to the SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Developers and end users have at least READ access to the SharePoint site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft instructs developers to test retrieval with a permitted and an unpermitted user before making the agent available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Verify both successful retrieval and denied retrieval before you make the agent available to users:\n1. Choose a document in the configured scope that one test user can read and a second test user can't read.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model; summary; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Mixed licensing accurately describes the alternative Copilot licence and pay-as-you-go routes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Eligible license or pay-as-you-go model:\n- Developers and end users have a Microsoft 365 Copilot license, as required by the Microsoft Copilot Retrieval API.\n- If developers and end users don't have a Microsoft 365 Copilot license, you can enable the pay-as-you-go model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The SharePoint tool lists a Microsoft 365 Copilot licence for developers and end users under its licensed route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "Developers and end users have a Microsoft 365 Copilot license, as required by the Microsoft Copilot Retrieval API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
       "where": "Cost and licensing: Licence; rationale: cost",
       "type": "cost",
-      "claim": "Users with a Microsoft 365 Copilot add-on licence can use the Retrieval API at no extra cost.",
+      "claim": "Retrieval API is available at no extra cost to users with a Microsoft 365 Copilot add-on licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api-reference/retrieval-api-overview",
       "quote": "The Retrieval API is available at no extra cost to users with a Microsoft 365 Copilot add-on license.",
@@ -388,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing: Meter; Scope; summary; controls[1].governs; rationale: cost",
+      "n": 41,
+      "where": "summary; front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Users without Copilot licences can use the Foundry SharePoint tool through Retrieval API pay-as-you-go when it is enabled for them.",
+      "claim": "Non-Copilot-licensed users with Retrieval API pay-as-you-go enabled can use the Foundry SharePoint tool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "Users without Copilot licenses who have pay-as-you-go enabled for the Retrieval API can use the SharePoint tool in Microsoft Foundry via pay-as-you-go consumption.",
@@ -399,8 +476,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing: Meter; Risk assessment; controls[1].note; licensing.notes",
+      "n": 42,
+      "where": "front matter: licensing.notes; controls[1].note; Risk assessment; Cost and licensing",
       "type": "availability",
       "claim": "Retrieval API pay-as-you-go consumption is preview.",
       "status": "supported",
@@ -410,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing: Meter; Governance controls; rationale: cost",
+      "n": 43,
+      "where": "Cost and licensing: Meter; Governance controls",
       "type": "cost",
-      "claim": "Billing counts tenant application Retrieval API calls made on behalf of non-Copilot-licensed users with pay-as-you-go enabled.",
+      "claim": "Billing counts tenant applications' Retrieval API calls on behalf of non-Copilot-licensed users with pay-as-you-go enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "Microsoft Offering billing is determined by how many API calls applications in your tenant make to the Retrieval API on behalf of non-Copilot licensed users with pay-as-you-go billing enabled.",
@@ -421,43 +498,43 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing: Meter; licensing.notes; rationale: cost",
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "cost",
-      "claim": "The Retrieval API preview pay-as-you-go price is $0.10 per API call.",
+      "claim": "The preview price is $0.10 per Retrieval API call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "| Microsoft 365 Copilot Retrieval API | Meter unit | Price |\n| Meter: Pay as you go Copilot Credit | $/API call | $0.10 |",
+      "quote": "Microsoft Offering Feature Preview pricing is as follows.\n| **Meter:** Pay as you go Copilot Credit**Meter category:** Microsoft Copilot Studio**Feature tag:** m365copilotretrievalapi | $/API call | $0.10 |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 45,
       "where": "Cost and licensing: Meter",
       "type": "cost",
-      "claim": "The published meter name is Pay as you go Copilot Credit.",
+      "claim": "The named meter is Pay as you go Copilot Credit.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "Meter: Pay as you go Copilot Credit",
+      "quote": "**Meter:** Pay as you go Copilot Credit",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing: Meter; Governance guidance: After rollout",
+      "n": 46,
+      "where": "Cost and licensing: Meter; Governance guidance: After rollout; rationale: cost",
       "type": "cost",
-      "claim": "Usage is visible as meter events through the customer's chosen Azure subscription.",
+      "claim": "Billing runs through the selected Azure subscription, where usage appears as meter events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "Customer can view this usage as meter events through the Azure subscription it chooses.",
+      "quote": "Microsoft Offering uses pay-as-you-go billing through an Azure subscription.\nCustomer can view this usage as meter events through the Azure subscription it chooses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing: Meter; controls[1].note",
-      "type": "licensing",
-      "claim": "Pay-as-you-go requires an Azure subscription and an Azure resource group.",
+      "n": 47,
+      "where": "controls[1].note; Cost and licensing: Meter",
+      "type": "role",
+      "claim": "Pay-as-you-go requires an Azure subscription and resource group with Owner or Contributor access on the subscription in good standing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "An Azure subscription and Azure Resource Group with admin access as owner or contributor on the subscription in good standing",
@@ -465,21 +542,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Cost and licensing: Meter; controls[1].note",
-      "type": "role",
-      "claim": "The feature-specific pay-as-you-go prerequisites require Owner or Contributor access on an Azure subscription in good standing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "An Azure subscription and Azure Resource Group with admin access as owner or contributor on the subscription in good standing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
+      "n": 48,
       "where": "Cost and licensing: Meter",
       "type": "role",
-      "claim": "Pay-as-you-go requires a Microsoft 365 tenancy with Microsoft 365 admin access.",
+      "claim": "Pay-as-you-go requires a Microsoft 365 tenancy with Microsoft 365 administrator access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "A Microsoft 365 tenancy with Microsoft 365 admin access.",
@@ -487,10 +553,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 49,
       "where": "Cost and licensing: Meter",
       "type": "licensing",
-      "claim": "At least one Microsoft 365 Copilot licence must be in the tenant before pay-as-you-go enablement and during its use.",
+      "claim": "The tenant must hold at least one Microsoft 365 Copilot licence before enablement and throughout pay-as-you-go use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "At least one Microsoft 365 Copilot license in the tenant before enablement and during use of the pay-as-you-go service.",
@@ -498,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 50,
       "where": "Cost and licensing: Not covered here",
       "type": "licensing",
-      "claim": "Retrieval API pay-as-you-go does not cover user-level data sources such as OneDrive.",
+      "claim": "Retrieval API pay-as-you-go does not cover user-level sources such as OneDrive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "User-level data sources such as OneDrive aren't available via Retrieval API pay-as-you-go consumption.",
@@ -509,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 51,
       "where": "Scope",
       "type": "availability",
-      "claim": "The SharePoint tool support table lists Python, C#, JavaScript, Java and REST.",
+      "claim": "The tool lists support for Python, C#, JavaScript, Java and REST.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
       "quote": "| Microsoft Foundry support | Python SDK | C# SDK | JavaScript SDK | Java SDK | REST API | Basic agent setup | Standard agent setup |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ | ✔️ |",
@@ -520,109 +586,76 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "front matter: defaultState; summary; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The tenant-level arrival default is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Foundry SharePoint tool default enabled administrator switch tenant; Foundry SharePoint tool admin enable tenant switch. Read roadmap record, SharePoint tool prerequisites/setup, Retrieval API overview and pay-as-you-go page; none states the roadmap capability's tenant-arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The SharePoint tool page does not use Tenant Graph grounding or explicitly equate that roadmap label with the tool.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint tool Tenant Graph grounding default administrator; searched the fetched SharePoint tool article for Tenant Graph. Read introduction, prerequisites, setup and How it works; the term and an explicit roadmap-to-tool identification were absent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Microsoft tells developers to verify retrieval with a user who can read a test document and a user who cannot before making the agent available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Verify both successful retrieval and denied retrieval before you make the agent available to users:\n1. Choose a document in the configured scope that one test user can read and a second test user can't read.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "Managing Foundry role assignments requires Azure role-assignment permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
-      "quote": "To manage roles in Foundry, you must have permission to assign and remove roles in Azure. The Azure built-in Owner role includes that permission.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].governs; controls[0].note; Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Foundry User assignment governs Foundry access, while the SharePoint sites readable by the tool remain governed by the user's SharePoint access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
-      "quote": "Developers and end users have at least Foundry User RBAC role assigned on the Foundry project.\nDevelopers and end users have at least READ access to the SharePoint site.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
+      "n": 52,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Foundry User assignments can be managed in Azure portal at Foundry resource > Access control (IAM).",
+      "claim": "Foundry User assignments are managed in Azure portal at Foundry resource > Access control (IAM).",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
-      "quote": "In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal",
+      "quote": "In the Azure portal, open your Foundry resource and go to Access control (IAM). Create a role assignment for Foundry User, set Members to User, group, or service principal, select your user principal, and then select Review + assign.",
       "severity": "minor",
-      "fix": "The printed route stops on the correct page. Extend controls[0].ui.path and its rendered equivalent to 'Foundry resource > Access control (IAM) > role assignment > Foundry User > Members > User, group, or service principal > user principal', following https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry."
+      "fix": "The route stops on the correct page. Extend controls[0].ui.path and the rendered route to 'Foundry resource > Access control (IAM) > role assignment > Foundry User > Members > User, group, or service principal > user principal', following https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry."
     },
     {
-      "n": 52,
+      "n": 53,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
       "claim": "az role assignment create --assignee <assignee> --role \"53ca6127-db72-4b80-b1b0-d745d6d5456d\" --scope <scope> assigns Foundry User.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/cli/azure/role/assignment",
-      "quote": "Create a new role assignment for a user, group, or service principal.\n--role: Role name or id.\n--scope: Scope at which the role assignment or definition applies to\n--assignee: Represent a user, group, or service principal.",
+      "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
+      "quote": "az role assignment create --role \"53ca6127-db72-4b80-b1b0-d745d6d5456d\" --assignee \"joe@contoso.com\" --scope /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/this-rg",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Retrieval API pay-as-you-go is enabled or disabled at Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "To enable and disable the pay-as-you-go consumption service, in the Microsoft 365 admin center, go to Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API.",
-      "severity": "minor",
-      "fix": "Keep the feature-specific documented path. Append to controls[1].note and its rendered equivalent: 'The general setup page instead routes through Copilot > Cost management > Classic Billing & usage > Pay-as-you-go > service > Manage billing policy connections > Connection status (Connected).' Add https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot to sources; its Connect a pay-as-you-go service section documents that alternative route."
-    },
-    {
       "n": 54,
-      "where": "controls[1].api; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "A published automation operation that enables or disables Retrieval API pay-as-you-go is not yet documented.",
+      "where": "controls[0].note; Governance controls table",
+      "type": "role",
+      "claim": "Managing Foundry role assignments requires Azure role-assignment permissions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Retrieval API enable pay as you go Microsoft Graph billingPolicy API; Retrieval API spendingPolicies. Read paygo-retrieval, Copilot PAYG setup, Cost Management API overview, spendingPolicy and serviceSetting references; none documents a Retrieval API enable/disable operation.",
+      "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
+      "quote": "To manage roles in Foundry, you must have permission to assign and remove roles in Azure.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
+      "where": "controls[0].note; Governance controls table",
+      "type": "applicability",
+      "claim": "The Foundry role assignment does not itself restrict which SharePoint sites can be read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/foundry/agents/how-to/tools/sharepoint",
+      "quote": "The SharePoint tool uses your project connection to determine which SharePoint site or folder it can retrieve from.\nRun the agent with the signed-in user's identity so SharePoint can apply that user's site, folder, and document permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Retrieval API pay-as-you-go is enabled or disabled under Microsoft 365 admin center > Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
+      "quote": "To enable and disable the pay-as-you-go consumption service, in the Microsoft 365 admin center, go to Copilot > Billing & usage > Pay-as-you-go > Microsoft 365 Copilot Retrieval API.",
+      "severity": "minor",
+      "fix": "Keep the feature-specific path. Append to controls[1].note and the rendered note: 'The general setup page instead routes through Copilot > Cost management > Classic Billing & usage > Pay-as-you-go > service > Manage billing policy connections > Connection status (Connected).' Add https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-copilot to sources; its Connect a pay-as-you-go service to a billing policy section gives that alternative route."
+    },
+    {
+      "n": 57,
+      "where": "controls[1].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "No published automation for enabling or disabling this Retrieval API pay-as-you-go service was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Retrieval API\" \"pay-as-you-go\" \"Graph\" enable disable billing serviceSettings'; opened Retrieval API pay-as-you-go, general billing setup and Copilot Cost Management API overview. No operation was documented for enabling this particular service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "controls[1].note; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Retrieval API pay-as-you-go enablement can take about two hours to propagate.",
+      "claim": "Pay-as-you-go enablement can take about two hours to propagate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "It can take about two hours for enablement to propagate.",
@@ -630,43 +663,21 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 59,
       "where": "Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The first API call after pay-as-you-go enablement propagates might fail.",
+      "claim": "The first API call after enablement propagates might fail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "After the enablement propagates, the first API call might fail. On the second API call and beyond, the calls should succeed.",
+      "quote": "After the enablement propagates, the first API call might fail.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling Retrieval API pay-as-you-go can take about two hours to take effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "If you disable pay-as-you-go consumption, it can take about two hours for the disablement to take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[1].note; Governance controls",
-      "type": "cost",
-      "claim": "Charges apply to API usage while pay-as-you-go disablement is propagating.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
-      "quote": "Charges apply if the API is used during the time that the disablement isn't fully propagated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
+      "n": 60,
       "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "After pay-as-you-go is enabled, any tenant app with the required Retrieval API permissions can call it for a pay-as-you-go-enabled user.",
+      "type": "applicability",
+      "claim": "After pay-as-you-go enablement, any tenant app with the required Retrieval API permissions can call on behalf of a pay-as-you-go-enabled user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "After the service is enabled, any app in the customer's tenant that has the required Retrieval API permissions can call the Retrieval API on behalf of a user who has pay-as-you-go enabled.",
@@ -674,10 +685,32 @@
       "fix": null
     },
     {
-      "n": 60,
+      "n": 61,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Pay-as-you-go disablement can take about two hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
+      "quote": "If you disable pay-as-you-go consumption, it can take about two hours for the disablement to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[1].note; Governance controls",
+      "type": "cost",
+      "claim": "Charges apply to API calls during disablement propagation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
+      "quote": "Charges apply if the API is used during the time that the disablement isn't fully propagated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
       "where": "Governance controls",
       "type": "role",
-      "claim": "The Foundry RBAC page lists Foundry Agent Consumer as the least-privilege role for principals that only interact with agents.",
+      "claim": "The Foundry RBAC page recommends Foundry Agent Consumer for principals who only interact with agents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
       "quote": "If a user or service principal only needs to interact with agents (for example, calling the Responses API) without creating or modifying them, assign Foundry Agent Consumer instead of Foundry User.",
@@ -685,43 +718,43 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 64,
       "where": "Governance controls",
       "type": "absence",
-      "claim": "The SharePoint tool page does not state whether Foundry Agent Consumer satisfies its tool prerequisites.",
+      "claim": "The SharePoint tool article does not state whether Foundry Agent Consumer suffices for that tool.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Foundry Agent Consumer SharePoint tool. Read SharePoint tool prerequisites and Foundry RBAC minimum assignments, role table and enterprise mappings; the tool page names Foundry User, not Agent Consumer, and does not state that Agent Consumer suffices for this tool.",
+      "quote": "Searched: Foundry Agent Consumer in the fetched SharePoint tool article; read its Prerequisites and the Foundry RBAC minimum assignments and role table. The tool article names Foundry User, not Foundry Agent Consumer.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
+      "n": 65,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Restricted Content Discovery governs selected SharePoint sites' discovery in organization-wide search and Microsoft Copilot responses.",
+      "claim": "Restricted Content Discovery limits selected SharePoint sites in organisation-wide search and Microsoft Copilot discovery.",
       "status": "supported",
       "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
-      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses",
+      "quote": "Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses while those reviews are taking place.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
+      "n": 66,
       "where": "Governance controls; Open questions",
       "type": "absence",
-      "claim": "The Restricted Content Discovery page does not name Retrieval API or Foundry, leaving its applicability to this tool unconfirmed.",
+      "claim": "The Restricted Content Discovery article does not explicitly identify Retrieval API or Foundry, leaving its effect on this tool unconfirmed.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Retrieval API Restricted Content Discovery; Retrieval API Restricted Content Discovery Foundry permissions. Read RCD's scope, exceptions and FAQ plus SharePoint tool setup/How it works and Retrieval API overview; no passage explicitly resolves this tool's site-scoped retrieval case.",
+      "quote": "Searched: '\"Retrieval API\" \"Restricted Content Discovery\"'; read Restricted Content Discovery, SharePoint tool and Retrieval API overview. RCD describes organisation-wide discovery and excludes site-context searches, without identifying Foundry or Retrieval API.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 67,
       "where": "front matter: cost; rationale: cost",
       "type": "cost",
-      "claim": "The cost rating variable fits the documented metered pay-as-you-go route.",
+      "claim": "The variable cost rating reflects metered pay-as-you-go billing through Azure.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/ai-services/retrieval/paygo-retrieval",
       "quote": "Microsoft Offering uses pay-as-you-go billing through an Azure subscription.",
@@ -729,30 +762,19 @@
       "fix": null
     },
     {
-      "n": 65,
+      "n": 68,
       "where": "Governance guidance; Governance controls table",
       "type": "consistency",
       "claim": "Every control the governance checklist asks readers to review or configure is represented in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "Checklist: Review sharing and permissions; Keep each connection pointed at a specific site or folder URL; Review Retrieval API meter events. Table: Who holds the Foundry User role; Whether users without a Microsoft 365 Copilot licence can use Retrieval API pay-as-you-go.",
+      "quote": "Checklist: 'Review sharing and permissions', 'Keep each connection pointed', 'Review Retrieval API meter events'. Table: 'Who holds the Foundry User role', 'Whether users without a Microsoft 365 Copilot licence can use Retrieval API pay-as-you-go'.",
       "severity": "minor",
-      "fix": "Remove the three checklist bullets beginning 'Review sharing and permissions', 'Keep each connection pointed', and 'Review Retrieval API meter events', which name controls absent from the table. Keep their already documented facts in the risk, scope and cost sections; do not add control rows."
-    },
-    {
-      "n": 66,
-      "where": "controls[0].api; Governance controls table",
-      "type": "role",
-      "claim": "The role definition ID 53ca6127-db72-4b80-b1b0-d745d6d5456d identifies Foundry User.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry",
-      "quote": "Foundry User: 53ca6127-db72-4b80-b1b0-d745d6d5456d",
-      "severity": null,
-      "fix": null
+      "fix": "Remove the three checklist bullets beginning 'Review sharing and permissions', 'Keep each connection pointed', and 'Review Retrieval API meter events', which name controls missing from the table. Preserve their documented facts in Risk assessment, Scope, and Cost and licensing; do not add control rows."
     }
   ],
   "precheck": {
-    "at": "2026-11-29T03:48:30.060Z",
+    "at": "2026-12-08T03:51:06.464Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -847,6 +869,12 @@
     },
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 2,
       "model": "gpt-6.1-sol"

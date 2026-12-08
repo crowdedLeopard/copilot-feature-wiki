@@ -20,7 +20,7 @@ licensing:
   model: "mixed"
   notes: "Microsoft's usage-based billing page lists Cowork as requiring a Copilot licence, and Cowork usage counts towards consumption. No licence or meter specific to the suggestion card is published."
 audiences: ["m365-admin","finops","change-adoption"]
-tags: ["copilot","copilot-chat","cowork","spending-policies","usage-based-billing","user-experience"]
+tags: ["copilot","copilot-chat","cowork","microsoft-copilot-app","spending-policies","usage-based-billing","copilot-credits","user-experience"]
 sources:
   - title: "Microsoft 365 Roadmap 577841"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=577841"
@@ -41,16 +41,16 @@ sources:
     url: "https://learn.microsoft.com/copilot/cowork/responsible-ai/copilot-cowork-application-card"
     kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-app-admin-settings"
+    kind: "learn"
+  - title: "copilotPolicySetting resource type"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotpolicysetting"
     kind: "learn"
   - title: "Managing AI experiences enabled by usage-based billing"
     url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     kind: "learn"
   - title: "Monitor Copilot Credit spending"
     url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending"
-    kind: "learn"
-  - title: "Microsoft 365 Copilot Cost Management API overview"
-    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
     kind: "learn"
   - title: "Which users and groups can use Cowork, and so be offered it (Microsoft Graph)"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update"
@@ -68,7 +68,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "No tenant, group or user setting for the suggestion card is documented at the time of writing (November 2026). Spending policy scope below controls who can be offered Cowork."
+    note: "No tenant, group or user setting for the suggestion card is documented at the time of writing (December 2026). Spending policy scope below controls who can be offered Cowork."
   - governs: "Which users and groups can use Cowork, and so be offered it"
     scope: "group"
     ui:
@@ -79,7 +79,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update"
-    note: "The request body sets state; Learn's example uses serviceId cowork with state disabled. Scope of users comes from the policy's groups. Beta API."
+    note: "The request body sets state; Learn's example uses serviceId cowork with state disabled. Disabling a policy's last enabled service is refused. Beta API."
   - governs: "Monthly credit limits on a spending policy that selects Cowork"
     scope: "group"
     ui:
@@ -101,11 +101,11 @@ controls:
       kind: "graph"
       call: "GET /beta/copilot/costManagement/usageReports/userUsageDetails/{userId}/services"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementuserusageservicedetail-list"
-    note: "This operation splits one user's consumption by governed service for a time window. Learn lists further usage reports by group, service and funding class."
+    note: "This operation splits one user's raw consumption of Copilot Credits by governed service, for a window of at most 24 hours. Beta API."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-07"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-20"
     note: "First briefing for this roadmap item, covering the Chat mode suggestion, the Cowork access and billing controls behind it, and the November and December 2026 rollout windows."
@@ -125,19 +125,23 @@ changes:
     note: "Completed the Cowork consumption path to Copilot > Cost Management > Consumption > Agents and services, cited the Cost Management API overview, and updated the Deferred rollout to January 2027 per MC1536065."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
-version: 3
+  - date: "2026-12-08"
+    note: "Re-checked against Microsoft Learn: added that users who reach a limited monthly budget lose access until the month resets, the 2,000-credit minimum per user, asynchronous limit enforcement, and that Graph's Copilot policy settings include none for the card."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 4
 verification:
   status: "verified"
-  date: "2026-12-07"
-  version: 3
+  date: "2026-12-08"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "3bdf58c2699f43ac60bc293eee125cad"
+  hash: "dfecb903c5c0cdd3eedf22c79628de80"
 ---
 
 ## What's changing
@@ -146,13 +150,13 @@ The Chat experience in the Copilot app will suggest a better-fit mode after a us
 
 Microsoft's notice MC1536065 adds detail. The suggestion appears as a banner, with an option to switch or to stay in Chat. If the user switches, they go directly to the suggested experience with the prompt already sent and the Chat context attached. Users see suggestions only for experiences they can access, so a user without access to Cowork does not see a Cowork suggestion. The notice does not say how Copilot decides that a mode fits better.
 
-The roadmap item is listed as Rolling out, with a target of November CY2026, for Worldwide (Standard Multi-Tenant), on the Web platform, at General Availability. MC1536065 (updated 7 December 2026) gives the Standard (Worldwide) schedule as beginning in mid-November 2026 and expected to complete by late November 2026, and the Deferred (Worldwide) schedule as beginning in January 2027 (previously mid-December 2026) and expected to complete by end of January 2027 (previously late December 2026). Microsoft Learn does not describe the suggestion card itself at the time of writing (November 2026), so its behaviour here is as the roadmap item and the notice describe it.
+The roadmap item is listed as Rolling out, with a target of November CY2026, for Worldwide (Standard Multi-Tenant), on the Web platform, at General Availability. MC1536065 (updated 7 December 2026) gives the Standard (Worldwide) schedule as beginning in mid-November 2026 and expected to complete by late November 2026, and the Deferred (Worldwide) schedule as beginning in January 2027 (previously mid-December 2026) and expected to complete by end of January 2027 (previously late December 2026). The notice sets no act-by date. Microsoft Learn does not describe the suggestion card itself at the time of writing (December 2026), so its behaviour here is as the roadmap item and the notice describe it.
 
 ## Why it matters
 
 The card is a prompt towards an experience that costs money. Microsoft's Cowork page says users in the scope of a spending policy that selects Cowork can use Cowork, and that Cowork activity counts towards the organisation's consumption. Expect users who already hold that access to move work from Chat into Cowork more often, and so to use more Copilot Credits than before.
 
-Microsoft's notice says no admin action is required and gives no act-by date. The wiki's view is that the useful preparation is a review of who sits inside Cowork-granting spending policies, and a short note to the help desk, because the card makes that group's access visible to them. Microsoft Learn documents no setting that turns the suggestion off at the time of writing (November 2026), so the spending policy is the lever you have.
+Microsoft's notice says no admin action is required, so the card reaches users with Cowork access as the rollout lands. The wiki's view is that the useful preparation is a review of who sits inside Cowork-granting spending policies, and a short note to the help desk, because the card makes that group's access visible to them. Microsoft Learn documents no setting that turns the suggestion off at the time of writing (December 2026), so the spending policy is the lever you have.
 
 ## Risk assessment
 
@@ -163,30 +167,30 @@ Microsoft's notice says no admin action is required and gives no act-by date. Th
 - No new access is granted by the card: the notice says suggestions appear only for experiences the user can access. Who can see a Cowork suggestion therefore follows who is in scope of a spending policy that selects Cowork.
 
 **Autonomy & actions**
-- Switching is the user's choice, but it moves a prompt from Chat into Cowork, which Microsoft describes as carrying out multi-step tasks such as sending emails and scheduling meetings, with sensitive actions needing the user's explicit approval. Brief users that accepting the card starts that kind of work.
+- Switching is the user's choice, but it moves a prompt from Chat into Cowork, which Microsoft describes as carrying out tasks such as sending emails and scheduling meetings, with sensitive actions needing the user's explicit approval. Brief users that accepting the card starts that kind of work.
 
 **Change & support**
-- Users will see a new card in Chat. The notice suggests informing users and the help desk that Copilot may suggest another mode. A dedicated tenant switch for the card is not documented, so questions about it are answered through access rather than a setting.
+- Users will see a new card in Chat. The notice suggests informing users and the help desk that Copilot may suggest another mode. Microsoft Learn documents no tenant switch for the card, so questions about it are answered through access rather than a setting.
 
 ## Cost and licensing
 
 Cowork is listed on Microsoft's usage-based billing page as requiring a Copilot licence, and Microsoft's Cowork page says model responses, tool and skill calls, image generation and browser tasks count towards the organisation's consumption. The meter is Copilot Credits under usage-based billing, and use is monitored in the Microsoft 365 admin center under Copilot > Cost Management > Consumption > Agents and services.
 
-Cowork access is granted by a spending policy that selects Cowork. Microsoft states that a low credit limit does not block access, and that removing a user from every spending policy that includes Cowork is how to remove access. The page for spending policies adds that the **Auto-apply new services** toggle is selected by default, so newly supported services are added to such a policy automatically unless the toggle is turned off.
+Cowork access is granted by a spending policy that selects Cowork. Microsoft's Cowork pages state that a low credit limit does not block access, and that removing a user from every spending policy that includes Cowork is how to remove access. The spending policy page says that when users hit a limited monthly budget they lose access to agents and services for the rest of the month, until credits reset on the first of the month, and it asks for a monthly budget limit for users of at least 2,000 credits per user per month. Microsoft's Cowork access page adds that limit enforcement is evaluated asynchronously, so a user might start one or more tasks after reaching the limit. The spending policy page also says the **Auto-apply new services** toggle is selected by default, so newly supported services are added to a policy automatically unless the toggle is turned off.
 
-Microsoft Learn publishes no separate charge or meter for the suggestion card itself at the time of writing (November 2026). Microsoft's notice asks administrators to consider reviewing which users are in a spending policy that grants Cowork access and to confirm the intended usage-based billing configuration. The indirect cost is admin time and user communication.
+Microsoft publishes no separate charge or meter for the suggestion card itself at the time of writing (December 2026). Microsoft's notice asks administrators to consider reviewing which users are in a spending policy that grants Cowork access and to confirm the intended usage-based billing configuration. The indirect cost is admin time and user communication.
 
 ## Scope
 
 The roadmap item lists Worldwide (Standard Multi-Tenant) only, for the Web platform, at General Availability. The notice names users who have access to supported Copilot modes, such as Cowork, as affected, and says only users who have the mode enabled see the experience.
 
-Cowork access requires membership of a spending policy that selects Cowork, and Microsoft's usage-based billing page lists a Copilot licence as required. Microsoft's Cowork page says the old agent entry under Agents > All Agents no longer controls access. The Standard schedule runs from mid-November 2026 and the Deferred schedule from January 2027, as MC1536065 gives them.
+Cowork access requires membership of a spending policy that selects Cowork, and Microsoft's usage-based billing page lists a Copilot licence as required. Microsoft's Cowork page says configuration on the Cowork entry under Agents > All Agents has no effect on who can use Cowork. The Standard schedule runs from mid-November 2026 and the Deferred schedule from January 2027, as MC1536065 gives them.
 
 ## Governance guidance
 
 ### Before rollout
 - Review every spending policy that selects Cowork in Copilot > Cost Management > Configuration, and confirm that the users and groups in scope are the people you want to be offered Cowork.
-- Check any monthly or per-user limits on those policies, remembering that a limit does not remove access.
+- Check the monthly and per-user limits on those policies, remembering that a low limit does not remove access and that users who reach a limited monthly budget lose access until the first of the month.
 - Tell the help desk and Copilot champions that Chat may suggest another mode after a prompt, and that accepting it carries the conversation across.
 
 ### At rollout
@@ -205,14 +209,14 @@ Cowork access requires membership of a spending policy that selects Cowork, and 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Switch that turns the Chat mode suggestion off</strong><br><small>Tenant</small><br><small class="controls__note">No tenant, group or user setting for the suggestion card is documented at the time of writing (November 2026). Spending policy scope below controls who can be offered Cowork.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can use Cowork, and so be offered it</strong><br><small>Group</small><br><small class="controls__note">The request body sets state; Learn's example uses serviceId cowork with state disabled. Scope of users comes from the policy's groups. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Identity › Scope user and group › Specific groups › group › Select agents and services › Cowork <a href="https://learn.microsoft.com/copilot/cowork/cowork-admin-governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Switch that turns the Chat mode suggestion off</strong><br><small>Tenant</small><br><small class="controls__note">No tenant, group or user setting for the suggestion card is documented at the time of writing (December 2026). Spending policy scope below controls who can be offered Cowork.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use Cowork, and so be offered it</strong><br><small>Group</small><br><small class="controls__note">The request body sets state; Learn's example uses serviceId cowork with state disabled. Disabling a policy's last enabled service is refused. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Identity › Scope user and group › Specific groups › group › Select agents and services › Cowork <a href="https://learn.microsoft.com/copilot/cowork/cowork-admin-governance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings/{serviceId}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Monthly credit limits on a spending policy that selects Cowork</strong><br><small>Group</small><br><small class="controls__note">The request body can set periodLimit and perUserLimit. A low limit does not block access to Cowork; remove users from the policy scope to do that.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Credit consumption by service, including Cowork</strong><br><small>Tenant</small><br><small class="controls__note">This operation splits one user's consumption by governed service for a time window. Learn lists further usage reports by group, service and funding class.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Consumption › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/copilot/costManagement/usageReports/userUsageDetails/{userId}/services</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementuserusageservicedetail-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Credit consumption by service, including Cowork</strong><br><small>Tenant</small><br><small class="controls__note">This operation splits one user's raw consumption of Copilot Credits by governed service, for a window of at most 24 hours. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Consumption › Agents and services <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>GET /beta/copilot/costManagement/usageReports/userUsageDetails/{userId}/services</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementuserusageservicedetail-list" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-No setting that turns the Chat suggestion off is documented, so the table has a row for that gap. Access to Cowork, and therefore who can be offered it, is decided by spending policy scope, not by the Cowork entry under Agents > All Agents.
+Microsoft Learn documents no setting that turns the Chat suggestion off at the time of writing (December 2026), so the table has a row for that gap. The Microsoft Graph Copilot policy settings API accepts five setting identifiers, such as Pin Microsoft 365 Copilot Chat and Allow web search in Copilot, and none of them is for mode suggestions. Access to Cowork, and therefore who can be offered it, is decided by spending policy scope, not by the Cowork entry under Agents > All Agents.
 
 The spending policy rows govern Cowork, the destination, not the card. Microsoft states that precedence between overlapping policies decides which limits apply and not whether access is granted, and that a more restrictive policy does not override a more permissive one. The Microsoft Graph cost management operations are beta APIs that Microsoft says are subject to change.
 
@@ -225,6 +229,6 @@ The spending policy rows govern Cowork, the destination, not the card. Microsoft
 
 <!-- rationale
 risk: Low. Microsoft's notice says users see suggestions only for modes they can already access, and the user chooses whether to switch, so the card grants no new access.
-cost: Variable. Switching leads into Cowork, which needs a Copilot licence and whose usage counts as Copilot Credit consumption under usage-based billing. No separate charge for the card itself is documented.
+cost: Variable. Switching leads into Cowork, which needs a Copilot licence and whose usage counts as Copilot Credit consumption under usage-based billing. Microsoft publishes no separate charge for the card itself.
 impact: Medium. Users who already have Cowork (or another supported mode) will see the card in Chat; users without access should not, so the audience is a subset of users, not everyone.
 -->

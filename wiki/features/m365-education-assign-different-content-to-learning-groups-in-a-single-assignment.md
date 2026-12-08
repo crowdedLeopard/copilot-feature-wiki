@@ -37,6 +37,9 @@ sources:
   - title: "What's New in Microsoft EDU - Back to School August 2026"
     url: "https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu---back-to-school-august-2026/4516292"
     kind: "blog"
+  - title: "Use app centric management to manage access to apps"
+    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
+    kind: "learn"
   - title: "Whether the Assignments app is available to anyone in the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
@@ -54,9 +57,9 @@ controls:
       docs: "https://learn.microsoft.com/microsoftteams/manage-apps"
     api:
       kind: "powershell"
-      call: "Update-M365TeamsApp -Id <app ID> -IsBlocked $true"
+      call: "Update-M365TeamsApp -Id <app ID> -AppAssignmentType Noone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Blocks Assignments as a whole, not group-differentiated content alone. The reference's example labels this call 'Unblocks', so check the app's status afterwards."
+    note: "The UI blocks Assignments as a whole, not group-differentiated content alone. The PowerShell call sets app availability to No one, which makes the app unavailable to any user."
   - governs: "Tenant switch for group-differentiated content in assignments"
     scope: "tenant"
     ui: null
@@ -75,19 +78,23 @@ changes:
     note: "Corrected an open question: the August 2026 education blog says moving a student between groups preserves existing student work, so the question now asks only about access to the first group's content."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected the PowerShell call for making the Assignments app unavailable to Update-M365TeamsApp -AppAssignmentType Noone, and trimmed an At rollout helpdesk step that had no matching control."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 54
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "78d350a1bb5e6d7ab909f63eb616e8bd"
+  contradicted: 0
+  attempts: 0
+  hash: "2de6d653c29f6667b596618fc693340e"
 ---
 
 ## What's changing
@@ -143,7 +150,7 @@ Indirect costs are teacher guidance, updated helpdesk scripts and any testing of
 - Decide whether Assignments should stay allowed in Teams apps > Manage apps; blocking it removes Assignments entirely, not just this feature.
 
 ### At rollout
-- Add a helpdesk note: a student missing materials may be in a group with no content mapped, and the teacher should check the group-to-content mapping before escalating.
+- Add a helpdesk note: a student missing materials may be in a group with no content mapped.
 - Point helpdesk staff to the Assignments diagnostic tool (Ctrl+/ on desktop and web) for support tickets.
 
 ### After rollout
@@ -157,7 +164,7 @@ Indirect costs are teacher guidance, updated helpdesk scripts and any testing of
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Assignments app is available to anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Blocks Assignments as a whole, not group-differentiated content alone. The reference's example labels this call 'Unblocks', so check the app's status afterwards.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app ID&gt; -IsBlocked $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Assignments app is available to anyone in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">The UI blocks Assignments as a whole, not group-differentiated content alone. The PowerShell call sets app availability to No one, which makes the app unavailable to any user.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app ID&gt; -AppAssignmentType Noone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch for group-differentiated content in assignments</strong><br><small>Tenant</small><br><small class="controls__note">The Assignments settings Learn lists (guardian digest, MakeCode, Turnitin) and Set-CsTeamsEducationAssignmentsAppPolicy have nothing for group content.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -178,12 +185,4 @@ The documented lever closest to this feature is the Assignments app itself. Bloc
 risk: Low. The roadmap says content is built with the existing Assignment resource workflows and submission and grading do not change, so the feature stays inside the class's existing data boundary.
 cost: Low. Assignments is part of the Teams classroom experience that Microsoft lists in Microsoft 365 A1; no charge for this feature is published, so the cost is teacher guidance and helpdesk time.
 impact: Medium. Educators who choose to differentiate notice it, and so do their students, who each see only the content mapped to their group.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; controls[0].note; Governance controls table / command: Update-M365TeamsApp -Id <app ID> -IsBlocked $true is the automation equivalent of blocking the app tenant-wide. | Found: PS C:\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true Unblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b). | Fix: Replace controls[0].api.call with 'Update-M365TeamsApp -Id <app ID> -AppAssignmentType Noone'. Replace its note with 'The UI blocks Assignments as a whole, not group-differentiated content alone. The PowerShell call sets app availability to No one, which makes the app unavailable to any user.' Keep the existing API reference and cite https://learn.microsoft.com/microsoftteams/app-centric-management, whose No one option is 'Not available to any user' and has the same effect as a blocked app. Do not infer the blocking value of -IsBlocked from its name: the cited reference explicitly describes $true as unblocking. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks the teacher to check the group-to-content mapping, but the controls table has no corresponding row. | Found: At rollout: 'the teacher should check the group-to-content mapping before escalating.' The controls table contains only the Assignments app availability control and the undocumented tenant switch. | Fix: The At rollout instruction to check the educator's group-to-content mapping has no controls-table row. Remove 'and the teacher should check the group-to-content mapping before escalating' from that checklist bullet; do not add an unverified control row.
 -->

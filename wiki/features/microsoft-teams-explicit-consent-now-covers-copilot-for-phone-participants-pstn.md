@@ -130,19 +130,23 @@ changes:
     note: "Replaced an unsupported statement about Copilot processing phone participants' speech, noted the differing calling Copilot default, added the E7 licensing option (model now mixed) and GCC from the roadmap record."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-08"
+    note: "Corrected the cost rationale: Copilot is available with Microsoft 365 E7 or as an add-on for eligible Microsoft 365 plans, matching the licensing notes and body."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-08"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
-  confirmed: 59
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "5f145cbe82fb5b476d619e94ebdbdbb8"
+  contradicted: 0
+  attempts: 0
+  hash: "df1ab89c13ddaff1987f28259580c015"
 ---
 
 ## What's changing
@@ -241,14 +245,12 @@ The Copilot settings decide whether Copilot can run without a transcript. When o
 
 <!-- rationale
 risk: Low. This extends a privacy control. At the default (Require participant agreement Off) phone participants are not asked for consent, so today's behaviour continues until an admin turns the policy on.
-cost: Low. Microsoft publishes no separate licence or charge for the consent prompt. Copilot itself needs the add-on Microsoft Copilot licence, and Audio Conferencing licensing is required for each organiser or host (included in Microsoft 365 or Office 365 E5, an add-on for Business Standard, E1 or E3); the new cost is admin and communication time.
+cost: Low. Microsoft publishes no separate licence or charge for the consent prompt. Copilot is available with Microsoft 365 E7 or as an add-on for eligible Microsoft 365 plans, and Audio Conferencing licensing is required for each organiser or host (included in Microsoft 365 or Office 365 E5, an add-on for Business Standard, E1 or E3); the new cost is admin and communication time.
 impact: Low. Only phone participants in meetings and calls of users whose meeting or calling policy requires consent notice the prompt; in a tenant that has not turned consent on, nobody does.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: cost / consistency: The cost rationale says Copilot itself requires an add-on licence, although the licensing notes and body also document the Microsoft 365 E7 entitlement. | Found: Rationale: 'Copilot itself needs the add-on Microsoft Copilot licence'. Body: 'Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.' | Fix: In the cost rationale, replace 'Copilot itself needs the add-on Microsoft Copilot licence' with 'Copilot is available with Microsoft 365 E7 or as an add-on for eligible Microsoft 365 plans', matching https://learn.microsoft.com/copilot/plan/copilot-license-options and the body.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: Calling Copilot is at Teams admin center > Voice > Calling policies > policy > Copilot. | Found: Expand Voice from the navigation pane. Under Voice, select Calling policies. Either select an existing policy or create a new one. From the dropdown for the Copilot setting, select On, On with saved transcript required, or Off. | Fix: The cited Copilot guide supports this route, but https://learn.microsoft.com/microsoftteams/teams-calling-policy says to select Edit after selecting an existing policy. Use 'Voice > Calling policies > policy > Edit > Copilot' for editing an existing policy; both pages are already cited. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
+- [supported, minor] Why it matters; controls[3].note; Governance guidance: Before rollout / behaviour: The cited calling guide says Copilot can work with or without transcription during calls. | Found: Call participants can use Copilot with or without transcription during calls. | Fix: After the first statement about calls without transcription, add: 'Microsoft's Copilot requirements page instead says that transcription or recording must be enabled for Copilot to use call content; validate your calling scenario.' Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#microsoft-365-app-and-service-requirements, which states 'Transcription or recording must be enabled for Copilot to use call content.' | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
 -->

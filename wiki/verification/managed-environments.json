@@ -4,7 +4,7 @@
   "roadmapId": null,
   "title": "Managed Environments: the Power Platform governance tier, its licensing condition and its controls",
   "status": "verified-with-gaps",
-  "date": "2026-11-24",
+  "date": "2026-12-08",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -15,21 +15,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 117,
-    "confirmed": 117,
+    "claims": 111,
+    "confirmed": 111,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The licensing conditions, deadlines, sharing restrictions and automation are supported by Microsoft documentation. Two admin paths stop before the final setting choices and should be completed. All cited pages were accessible in this check; the earlier fetch failures did not establish broken links.",
+  "summary": "The documented licensing conditions, deadlines, sharing limits and automation support the page. Two admin paths reach the correct settings panes but omit the final setting choices; these are minor corrections.",
   "claims": [
     {
       "n": 1,
       "where": "summary; What it is",
       "type": "behaviour",
-      "claim": "Managed Environments is a suite of premium Power Platform governance capabilities.",
+      "claim": "Managed Environments provides premium Power Platform governance capabilities for administration at scale.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
       "quote": "Managed environments are a suite of premium capabilities that allow admins to manage Power Platform at scale with more control, less effort, and more insights.",
@@ -61,8 +61,8 @@
     {
       "n": 4,
       "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Environment groups are a managed environment capability.",
+      "type": "applicability",
+      "claim": "Managed Environments includes environment groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
       "quote": "A managed environment encompasses, but isn't limited to, the following features:\n\n- Environment groups",
@@ -72,11 +72,11 @@
     {
       "n": 5,
       "where": "summary; What it is",
-      "type": "behaviour",
-      "claim": "Managed environments unlock sharing limits.",
+      "type": "applicability",
+      "claim": "Managed Environments includes sharing limits.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "In managed environments, admins can limit how broadly users can share canvas apps, flows, and agents.",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
+      "quote": "- Limit sharing",
       "severity": null,
       "fix": null
     },
@@ -84,7 +84,7 @@
       "n": 6,
       "where": "summary; What it is; Why it matters",
       "type": "behaviour",
-      "claim": "Managed environments provide weekly usage insights about apps, makers and resources.",
+      "claim": "Managed Environments provides weekly usage insights into apps, makers and resource usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
       "quote": "Analytics about your top apps, your most impactful makers, and inactive resources you can safely clean up are distilled and delivered to your mailbox once a week.",
@@ -95,7 +95,7 @@
       "n": 7,
       "where": "What it is",
       "type": "behaviour",
-      "claim": "The managed environment data policies capability gives a filtered view of policies applied to that environment.",
+      "claim": "The managed environment data-policy feature provides a filtered view of policies applied to the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-data-policies",
       "quote": "The data policies page opens in a new tab. The view is filtered to display only the data policies that are applied to the managed environment.",
@@ -105,8 +105,8 @@
     {
       "n": 8,
       "where": "What it is",
-      "type": "behaviour",
-      "claim": "Maker welcome content is a managed environment capability.",
+      "type": "applicability",
+      "claim": "Managed Environments includes maker welcome content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
       "quote": "- Maker welcome content",
@@ -116,8 +116,8 @@
     {
       "n": 9,
       "where": "What it is",
-      "type": "behaviour",
-      "claim": "Solution checker is a managed environment capability.",
+      "type": "applicability",
+      "claim": "Managed Environments includes solution checker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
       "quote": "- Solution checker",
@@ -127,8 +127,8 @@
     {
       "n": 10,
       "where": "What it is",
-      "type": "behaviour",
-      "claim": "IP Firewall is a managed environment capability.",
+      "type": "applicability",
+      "claim": "Managed Environments includes IP Firewall.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
       "quote": "- IP Firewall",
@@ -148,20 +148,9 @@
     },
     {
       "n": 12,
-      "where": "What it is; controls[4].note",
-      "type": "availability",
-      "claim": "Maker guidelines is in preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Configure maker guidelines for Copilot Studio (preview)\n\n[This article is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
       "where": "What it is: Environment groups",
       "type": "behaviour",
-      "claim": "An environment group is a folder-like collection of environments.",
+      "claim": "An environment group organizes environments like a folder.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "Think of an environment group as a \"folder\" for your environments.",
@@ -169,7 +158,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What it is: Environment groups",
       "type": "applicability",
       "claim": "Environment groups can contain only managed environments.",
@@ -180,10 +169,10 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 14,
       "where": "What it is: Environment groups",
       "type": "behaviour",
-      "claim": "An environment can belong to only one group.",
+      "claim": "Each environment can belong to only one group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "Each environment can belong to only one group, and groups can't overlap or be nested.",
@@ -191,7 +180,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 15,
       "where": "What it is: Environment groups",
       "type": "behaviour",
       "claim": "Environment groups cannot overlap.",
@@ -202,7 +191,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 16,
       "where": "What it is: Environment groups",
       "type": "behaviour",
       "claim": "Environment groups cannot be nested.",
@@ -213,7 +202,7 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 17,
       "where": "What it is: Environment groups",
       "type": "default",
       "claim": "A new environment group is empty.",
@@ -224,10 +213,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 18,
       "where": "What it is: Environment groups",
       "type": "default",
-      "claim": "None of a new environment group's rules are configured.",
+      "claim": "A new environment group has no configured rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "At this point, the group is empty (contains no environments) and none of its rules are configured.",
@@ -235,51 +224,40 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 19,
       "where": "What it is: Environment groups; controls[2].note; Governance controls",
       "type": "role",
       "claim": "A Power Platform tenant administrator creates groups and configures and publishes their rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "Sign in to Power Platform Admin center as a Power Platform tenant administrator.",
+      "quote": "Sign in to Power Platform Admin center as a Power Platform tenant administrator.\nSelect Manage in the navigation pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: Environment groups; Why it matters; controls[2].note; What to check",
+      "type": "behaviour",
+      "claim": "Only published group rules are enforced across member environments, and changed rules must be republished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "only published rules are enforced across environments.\n\nUpdated rules appear in bold with an asterisk (*) until published. Remember to republish rules to apply changes across environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What it is: Environment groups; Why it matters; controls[2].note",
+      "where": "What it is: Environment groups; Risks and limits",
       "type": "behaviour",
-      "claim": "Only published group rules are enforced.",
+      "claim": "A published group rule makes its corresponding environment setting read-only so local administrators cannot override it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "Both approaches work, but keep in mind that only published rules are enforced across environments.",
+      "quote": "the corresponding setting or policy becomes locked (read-only) within individual environments, ensuring that local system administrators can't modify or override these centrally defined rules.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "What it is: Environment groups; Why it matters",
-      "type": "applicability",
-      "claim": "A published group rule is enforced in every member environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "When a rule is published at the environment group level, it's enforced across every environment within that group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What it is: Environment groups; Risks and limits: Group rules lock environment settings",
-      "type": "behaviour",
-      "claim": "Published group rules make the corresponding environment settings read-only so local admins cannot override them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "This means the corresponding setting or policy becomes locked (read-only) within individual environments, ensuring that local system administrators can't modify or override these centrally defined rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "What it is: Environment groups; Risks and limits; Open questions",
       "type": "behaviour",
       "claim": "Per-environment exceptions to published group rules are not currently supported.",
@@ -290,7 +268,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 23,
       "where": "What it is: Environment groups",
       "type": "behaviour",
       "claim": "Default environment routing can provision a personal developer environment for each maker.",
@@ -301,10 +279,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 24,
       "where": "What it is: Environment groups",
       "type": "behaviour",
-      "claim": "Default environment routing can optionally place the maker's developer environment in a chosen group.",
+      "claim": "Routing can optionally assign those developer environments to a chosen environment group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "environment routing provisions a dedicated developer environment for each maker and optionally assigns it to an environment group of your choice.",
@@ -312,10 +290,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 25,
       "where": "What it is: Environment groups",
-      "type": "behaviour",
-      "claim": "An environment routed into a group is already managed.",
+      "type": "default",
+      "claim": "An environment routed into a group is created as a managed environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "The environment comes preconfigured as a managed environment with all the group's rules already applied from the start.",
@@ -323,7 +301,7 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 26,
       "where": "What it is: Environment groups",
       "type": "behaviour",
       "claim": "An environment routed into a group has the group's rules applied from creation.",
@@ -334,46 +312,68 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What it is: Sharing limits; controls[1].governs",
+      "n": 27,
+      "where": "What it is: Sharing limits; controls[1].governs; What to check",
       "type": "applicability",
-      "claim": "Sharing limits govern canvas app sharing.",
+      "claim": "Sharing limits govern canvas app sharing in managed environments.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Canvas app sharing rules",
+      "quote": "Exclude sharing with security groups | Select if users aren't allowed to share canvas apps with any security groups or with everyone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: Sharing limits; controls[1].governs; What to check",
+      "type": "applicability",
+      "claim": "Sharing limits govern solution-aware cloud flow sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "When not selected: Users can't share their cloud flows or agent flows with any individual or security group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: Sharing limits; controls[1].governs; What to check",
+      "type": "applicability",
+      "claim": "Sharing limits govern Copilot Studio agent sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
+      "quote": "You configure the sharing limits for agents as a Managed Environments control in the Power Platform admin center.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What it is: Sharing limits; controls[1].governs",
-      "type": "applicability",
-      "claim": "Sharing limits govern solution-aware cloud flow sharing.",
+      "where": "What it is: Sharing limits; Why it matters",
+      "type": "behaviour",
+      "claim": "Agent sharing controls determine whether owners and editors can grant Editor permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Solution-aware cloud flow sharing rules",
+      "quote": "Let people grant Editor permissions when agents are shared | When selected: Owners and editors can share with any individual as an editor.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What it is: Sharing limits; controls[1].governs",
-      "type": "applicability",
-      "claim": "Sharing limits govern agent sharing.",
+      "where": "What it is: Sharing limits; Why it matters",
+      "type": "behaviour",
+      "claim": "Agent sharing controls determine whether owners and editors can grant Viewer permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Agent sharing rules",
+      "quote": "Let people grant Viewer permissions when agents are shared | When selected: Owners and editors can share with any individual as a viewer and any security group.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "What it is: Sharing limits; Why it matters",
+      "where": "What it is: Sharing limits",
       "type": "behaviour",
-      "claim": "Agent sharing limits control whether owners and editors can grant Editor permissions.",
+      "claim": "Agent sharing limits can exclude sharing with security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "When selected: Owners and editors can share with any individual as an editor.",
+      "quote": "Only share with individuals (no security groups) | If this setting is selected, owners and editors can only share with individuals as viewers. They can't share with a security group.",
       "severity": null,
       "fix": null
     },
@@ -381,18 +381,7 @@
       "n": 33,
       "where": "What it is: Sharing limits",
       "type": "behaviour",
-      "claim": "Agent sharing limits can prevent sharing with security groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "If this setting is selected, owners and editors can only share with individuals as viewers. They can't share with a security group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "What it is: Sharing limits",
-      "type": "behaviour",
-      "claim": "Agent sharing limits can control the maximum number of viewers.",
+      "claim": "Agent sharing limits can restrict the number of viewers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "If Only share with individuals (no security groups) is selected, you can control the maximum number of viewers with whom an agent can be shared with.",
@@ -400,10 +389,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 34,
       "where": "What it is: Sharing limits; Why it matters; Risks and limits",
       "type": "behaviour",
-      "claim": "Sharing limits are enforced when users attempt to share.",
+      "claim": "Sharing rules are enforced prospectively when someone attempts to share.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "Sharing rules are enforced when users try to share an app, flow, or agent.",
@@ -411,10 +400,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What it is: Sharing limits; Risks and limits: Sharing rules are prospective",
+      "n": 35,
+      "where": "What it is: Sharing limits; Risks and limits",
       "type": "behaviour",
-      "claim": "Sharing rules do not remove access held before the rules were applied.",
+      "claim": "Sharing rules do not remove access granted before the rules were applied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "This restriction doesn't impact any existing users who already have access to the app, flow, or agent before the application of the sharing rules.",
@@ -422,10 +411,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 36,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Untouched group rules remain managed at the environment level.",
+      "claim": "Group rules left untouched remain managed at the environment level.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
       "quote": "Untouched rules are managed at the environment level.",
@@ -433,10 +422,21 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Why it matters; controls[3].governs; controls[3].note",
+      "n": 37,
+      "where": "Why it matters; Risks and limits; controls[1].note; What to check",
       "type": "applicability",
-      "claim": "The embedded maker credentials control constrains sharing or publishing of agents with maker-provided credential connections.",
+      "claim": "Agent sharing limits apply only to agents requiring authentication, not unauthenticated agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
+      "quote": "Sharing limits only apply to agents that require authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "applicability",
+      "claim": "The embedded-maker-credentials control can also constrain agent sharing or publishing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
       "quote": "Administrators can prevent makers from sharing or publishing Copilot Studio agents that expose a connection with maker-provided credentials to end users when the connection isn't safe to share.",
@@ -447,7 +447,7 @@
       "n": 39,
       "where": "Why it matters; controls[1].note",
       "type": "applicability",
-      "claim": "Agent sharing controls can be applied through environment group rules.",
+      "claim": "Agent sharing controls can be applied through environment-group rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
       "quote": "you can apply the sharing controls at scale using Environment Groups and Rules in the Power Platform admin center.",
@@ -458,7 +458,7 @@
       "n": 40,
       "where": "Why it matters; controls[4].note",
       "type": "applicability",
-      "claim": "Maker guidelines can be configured for an environment group.",
+      "claim": "Maker guidelines can be configured as an environment-group rule.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
       "quote": "You can configure maker guidelines for an individual managed environment or for an environment group.",
@@ -467,9 +467,9 @@
     },
     {
       "n": 41,
-      "where": "Why it matters; controls[3].ui",
+      "where": "Why it matters; What to check",
       "type": "applicability",
-      "claim": "The embedded maker credentials control can be configured for an environment or an environment group.",
+      "claim": "The embedded-maker-credentials setting can be configured for an environment group as well as an environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
       "quote": "You can configure the setting for an individual environment or an environment group.",
@@ -480,7 +480,7 @@
       "n": 42,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Managed environments are included as an entitlement in Power Apps Premium.",
+      "claim": "Power Apps Premium includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
@@ -491,7 +491,7 @@
       "n": 43,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Managed environments are included as an entitlement in Power Automate Premium.",
+      "claim": "Power Automate Premium includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
@@ -502,7 +502,7 @@
       "n": 44,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Managed environments are included as an entitlement in Microsoft Copilot Studio.",
+      "claim": "Microsoft Copilot Studio includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Managed environments are included as an entitlement in the following licenses: Power Apps Premium, Power Automate Premium, Microsoft Copilot Studio",
@@ -513,7 +513,7 @@
       "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Copilot Studio for Microsoft 365 Copilot includes the entitlement only for features related to Copilot Studio.",
+      "claim": "Copilot Studio for Microsoft 365 Copilot includes entitlement only for features related to Copilot Studio.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Copilot Studio for Microsoft 365 Copilot (only for features related to Copilot Studio)",
@@ -524,7 +524,7 @@
       "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Power Pages includes the managed environments entitlement.",
+      "claim": "Power Pages includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -535,7 +535,7 @@
       "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Premium includes the managed environments entitlement.",
+      "claim": "Dynamics 365 Premium is listed as including Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -546,7 +546,7 @@
       "n": 48,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Enterprise includes the managed environments entitlement.",
+      "claim": "Dynamics 365 Enterprise is listed as including Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -557,7 +557,7 @@
       "n": 49,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Team Members includes the managed environments entitlement.",
+      "claim": "Dynamics 365 Team Members is listed as including Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -568,7 +568,7 @@
       "n": 50,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Dynamics 365 Customer Insights includes the managed environments entitlement.",
+      "claim": "Dynamics 365 Customer Insights includes Managed Environments entitlement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Power Pages, Dynamics 365 Premium, Enterprise, Team Members, and Dynamics 365 Customer Insights.",
@@ -579,7 +579,7 @@
       "n": 51,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Power Apps per app pay-as-you-go meter qualifies for managed environments.",
+      "claim": "The Power Apps per app pay-as-you-go meter qualifies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Pay-as-you-go meters for Power Apps per app, Power Pages, and Copilot Studio also qualify.",
@@ -590,7 +590,7 @@
       "n": 52,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Power Pages pay-as-you-go meter qualifies for managed environments.",
+      "claim": "The Power Pages pay-as-you-go meter qualifies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Pay-as-you-go meters for Power Apps per app, Power Pages, and Copilot Studio also qualify.",
@@ -601,7 +601,7 @@
       "n": 53,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot Studio pay-as-you-go meter qualifies for managed environments.",
+      "claim": "The Copilot Studio pay-as-you-go meter qualifies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Pay-as-you-go meters for Power Apps per app, Power Pages, and Copilot Studio also qualify.",
@@ -612,7 +612,7 @@
       "n": 54,
       "where": "summary; Cost and licensing; What to check",
       "type": "licensing",
-      "claim": "Activating managed environments makes all active usage require a qualifying standalone licence or pay-as-you-go meter.",
+      "claim": "Activating Managed Environments requires qualifying standalone licences or meters for all active usage, rather than only for the maker.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters.",
@@ -623,10 +623,10 @@
       "n": 55,
       "where": "Cost and licensing; What to check",
       "type": "licensing",
-      "claim": "Every app runner is in scope, including users running standard apps rather than only makers.",
+      "claim": "Every user running an app in a managed environment is in scope of the licensing requirement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Every user who runs an app in a managed environment is in scope, including users who run standard apps. The requirement applies to active usage in the environment rather than to the type of app.",
+      "quote": "Every user who runs an app in a managed environment is in scope, including users who run standard apps.",
       "severity": null,
       "fix": null
     },
@@ -634,7 +634,18 @@
       "n": 56,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Power Apps per app meter covers Power Apps usage only.",
+      "claim": "Users running standard apps are also in scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
+      "quote": "Every user who runs an app in a managed environment is in scope, including users who run standard apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Power Apps per app pay-as-you-go meter covers Power Apps usage only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "However, this meter covers Power Apps usage only; any Power Automate flow usage must be covered by standalone Power Automate licenses or Power Automate per flow plans.",
@@ -642,7 +653,7 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 58,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Cloud flows triggered within apps or in context of apps or agents are covered by the respective standalone Power Apps or Microsoft Copilot Studio licences.",
@@ -653,10 +664,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 59,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Developer Plan does not include a managed environments entitlement when users run their assets.",
+      "claim": "The Developer Plan does not include Managed Environments entitlement when users run their assets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "A managed environment isn't included as an entitlement in the Developer Plan when users run their assets.",
@@ -664,30 +675,19 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Trial licences can license managed environment users subject to the trials' restrictions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Trial licenses can license your users in managed environments, but the restrictions specific to these types of licenses still apply.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 60,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft gives 30 days as an example of the trial licensing restriction.",
+      "claim": "Trial licences can license users subject to their restrictions, such as a 30-day duration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "For example, trial licenses only license users for 30 days.",
+      "quote": "Trial licenses can license your users in managed environments, but the restrictions specific to these types of licenses still apply. For example, trial licenses only license users for 30 days.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "Cost and licensing; Risks and limits: Licence gaps become blocked users",
+      "where": "Cost and licensing; Risks and limits",
       "type": "date",
       "claim": "Starting February 2027, users without an appropriate licence are blocked from opening apps in managed environments.",
       "status": "supported",
@@ -698,9 +698,86 @@
     },
     {
       "n": 62,
+      "where": "Risks and limits: Sharing rules are prospective",
+      "type": "behaviour",
+      "claim": "An app, flow or agent out of compliance with sharing rules can only be unshared until compliant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "if an app, flow, or agent is out of compliance after rules are set, only unsharing is allowed until the app, flow, or agent is compliant with the new rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: Sharing rules are prospective",
+      "type": "behaviour",
+      "claim": "Sharing rules can take up to an hour to start being enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "After sharing rules are set in the Power Platform admin center, it may take up to an hour for them to start getting enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: Dataverse for Teams",
+      "type": "applicability",
+      "claim": "Dataverse for Teams sharing rules do not affect publishing to the team bound to the environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "Sharing rules in Dataverse for Teams environments don't impact sharing to a Team when you select Publish to Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits: Dataverse for Teams",
+      "type": "applicability",
+      "claim": "Sharing limits are enforced when sharing to individuals or groups in another team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "when a user attempts to share with individuals or groups in a Team other than the one bound to the environment, the sharing limits are enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits: Group rules lock environment settings",
+      "type": "behaviour",
+      "claim": "An environment removed from a group retains its last applied group configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "When an environment is removed, it retains the last applied configuration from the group's rules but becomes unlocked, allowing a local admin to modify it going forward.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: Group rules lock environment settings",
+      "type": "behaviour",
+      "claim": "Removing an environment from its group unlocks its settings for local administration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "When an environment is removed, it retains the last applied configuration from the group's rules but becomes unlocked, allowing a local admin to modify it going forward.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits: Joining a group can overwrite local settings",
+      "type": "behaviour",
+      "claim": "Joining a group overrides environment settings for published sharing limits, maker welcome content, solution checker, usage insights, backup retention and generative AI rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
+      "quote": "If you've published any of the following rules within your environment group, the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
       "where": "Risks and limits: Licence gaps become blocked users",
       "type": "behaviour",
-      "claim": "Licensing enforcement does not remove apps from the environment.",
+      "claim": "Licence enforcement does not remove apps from the environment.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
       "quote": "Apps aren't removed from the environment, and access resumes after an appropriate license is detected.",
@@ -708,7 +785,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 70,
       "where": "Risks and limits: Licence gaps become blocked users",
       "type": "behaviour",
       "claim": "App access resumes after an appropriate licence is detected.",
@@ -719,152 +796,9 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Risks and limits: Sharing rules are prospective",
-      "type": "behaviour",
-      "claim": "An app, flow or agent out of compliance with sharing rules can only be unshared until it complies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "However, if an app, flow, or agent is out of compliance after rules are set, only unsharing is allowed until the app, flow, or agent is compliant with the new rules.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Risks and limits: Sharing rules are prospective",
-      "type": "behaviour",
-      "claim": "Sharing rules can take up to an hour to begin being enforced.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "After sharing rules are set in the Power Platform admin center, it may take up to an hour for them to start getting enforced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Why it matters; Risks and limits; controls[1].note; What to check",
-      "type": "applicability",
-      "claim": "Agent sharing limits apply only to agents that require authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
-      "quote": "Sharing limits only apply to agents that require authentication.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
-      "where": "Risks and limits: Dataverse for Teams is a partial case",
-      "type": "applicability",
-      "claim": "Sharing rules in Dataverse for Teams do not affect publishing to the team bound to the environment.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "Sharing rules in Dataverse for Teams environments don't impact sharing to a Team when you select Publish to Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "Risks and limits: Dataverse for Teams is a partial case",
-      "type": "applicability",
-      "claim": "Dataverse for Teams sharing limits are enforced for sharing with individuals or groups in another team.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "However, when a user attempts to share with individuals or groups in a Team other than the one bound to the environment, the sharing limits are enforced.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "Risks and limits: Group rules lock environment settings",
-      "type": "behaviour",
-      "claim": "Removing an environment from a group retains the last applied group configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "When an environment is removed, it retains the last applied configuration from the group's rules but becomes unlocked, allowing a local admin to modify it going forward.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Risks and limits: Group rules lock environment settings",
-      "type": "behaviour",
-      "claim": "Removing an environment from a group unlocks its settings for local administration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "When an environment is removed, it retains the last applied configuration from the group's rules but becomes unlocked, allowing a local admin to modify it going forward.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 71,
-      "where": "Risks and limits: Joining a group can overwrite local settings",
+      "where": "Risks and limits: Unmanaged developer environments",
       "type": "behaviour",
-      "claim": "Published sharing limits override corresponding environment settings when an environment joins a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Risks and limits: Joining a group can overwrite local settings",
-      "type": "behaviour",
-      "claim": "Published maker welcome content overrides the corresponding environment setting when an environment joins a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Risks and limits: Joining a group can overwrite local settings",
-      "type": "behaviour",
-      "claim": "Published solution checker rules override the corresponding environment setting when an environment joins a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "Risks and limits: Joining a group can overwrite local settings",
-      "type": "behaviour",
-      "claim": "Published usage insights rules override the corresponding environment setting when an environment joins a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Risks and limits: Joining a group can overwrite local settings",
-      "type": "behaviour",
-      "claim": "Published backup retention rules override the corresponding environment setting when an environment joins a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Risks and limits: Joining a group can overwrite local settings",
-      "type": "behaviour",
-      "claim": "Published generative AI rules override the corresponding environment setting when an environment joins a group.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "the corresponding settings at the environment level are overridden when added to the group: sharing limits, maker welcome content, solution checker, usage insights, backup retention, and generative AI settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "Risks and limits: Unmanaged developer environments are deprecated",
-      "type": "availability",
       "claim": "Unmanaged developer environments are deprecated.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
@@ -873,10 +807,10 @@
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Risks and limits; What to check",
+      "n": 72,
+      "where": "Risks and limits: Unmanaged developer environments; What to check",
       "type": "date",
-      "claim": "Microsoft says to enable Managed Environments before December 15, 2026 to keep an existing developer environment.",
+      "claim": "To keep an existing unmanaged developer environment, enable Managed Environments before December 15, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
       "quote": "To keep an existing developer environment, enable Managed Environments on it before December 15, 2026.",
@@ -884,10 +818,10 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 73,
       "where": "Risks and limits: Disabling needs a check first",
       "type": "behaviour",
-      "claim": "Microsoft says to ensure no managed environment capabilities are in use before disabling managed environments.",
+      "claim": "Before disabling Managed Environments, administrators should ensure none of its capabilities are in use.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
       "quote": "Before you disable managed environments, make sure none of the managed environments capabilities are in use.",
@@ -895,10 +829,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 74,
       "where": "Risks and limits: Disabling needs a check first",
       "type": "behaviour",
-      "claim": "Source and destination managed environments properties must match before copy and restore operations.",
+      "claim": "The source and destination managed-environments property must match before environment copy and restore operations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
       "quote": "The managed environments property must be the same in the source and destination before you can start to copy and restore environment lifecycle operations.",
@@ -906,21 +840,21 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Risks and limits: Usage insights are unavailable in sovereign clouds",
+      "n": 75,
+      "where": "Risks and limits: Usage insights",
       "type": "availability",
-      "claim": "Usage insights are unavailable in sovereign clouds including GCC, GCC High, DoD and China.",
+      "claim": "Usage insights is unavailable in sovereign clouds including GCC, GCC High, DoD and China.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
-      "quote": "Currently, usage insights aren't available in sovereign clouds, such as Government Community Cloud (GCC), Government Community Cloud – High (GCC High), Department of Defense (DoD), and Power Platform and Dynamics 365 services in China.",
+      "quote": "Currently, usage insights aren’t available in sovereign clouds, such as Government Community Cloud (GCC), Government Community Cloud – High (GCC High), Department of Defense (DoD), and Power Platform and Dynamics 365 services in China.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 82,
-      "where": "Risks and limits; controls[5].note",
+      "n": 76,
+      "where": "Risks and limits: Usage insights; controls[5].note",
       "type": "behaviour",
-      "claim": "Usage insights require tenant-level analytics to be enabled.",
+      "claim": "Usage insights requires tenant-level analytics to be enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
       "quote": "You must turn on tenant-level analytics to get usage insights.",
@@ -928,54 +862,87 @@
       "fix": null
     },
     {
-      "n": 83,
+      "n": 77,
       "where": "controls[0].ui",
       "type": "admin-path",
-      "claim": "The managed environments UI is Power Platform admin center > Manage > Environments > environment ellipsis > Enable Managed Environments or Edit Managed Environments > Enable or Save.",
+      "claim": "The Power Platform admin center path is Manage > Environments > environment ellipsis > Enable Managed Environments or Edit Managed Environments > Enable or Save.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "Select the ellipsis next to an environment, and then in the menu, select Enable Managed Environments. If the environment is already managed, select Edit Managed Environments.",
+      "quote": "Select the ellipsis next to an environment, and then in the menu, select Enable Managed Environments. If the environment is already managed, select Edit Managed Environments.\nConfigure the settings, and then select Enable or Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration with -EnvironmentName and -UpdatedGovernanceConfiguration containing protectionLevel Standard enables Managed Environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "protectionLevel = \"Standard\"\nsettings = [pscustomobject]@{\n        extendedSettings = @{}\n    }\n}\n\nSet-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentID> -UpdatedGovernanceConfiguration $GovernanceConfiguration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Enabling or editing requires the Power Platform Administrator or Dynamics 365 Administrator role in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "To enable or edit managed environments, you need the Power Platform Administrator or Dynamics 365 Administrator role in Microsoft Entra ID.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "The Delegated Admin role cannot change the managed-environments property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "Users with the Delegated Admin role or the Environment Admin security role can't change the managed environments property in an environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "The Environment Admin security role cannot change the managed-environments property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "Users with the Delegated Admin role or the Environment Admin security role can't change the managed environments property in an environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "Setting protectionLevel to Basic removes the managed-environments property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
+      "quote": "Admins can use PowerShell to remove the managed environments property from an environment.\n\n$UpdatedGovernanceConfiguration = [pscustomobject]@{\n    protectionLevel = \"Basic\"\n}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Sharing controls are at Power Platform admin center > Manage > Environments > managed environment > Edit Managed Environments > Manage sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
+      "quote": "On the Environments page, select a managed environment.\nIn the command bar, Edit Managed Environments.\nThe sharing rules are located in the Manage sharing section.",
       "severity": null,
       "fix": null
     },
     {
       "n": 84,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration with -EnvironmentName and -UpdatedGovernanceConfiguration containing protectionLevel Standard enables managed environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "protectionLevel = \"Standard\"\n    settings = [pscustomobject]@{\n        extendedSettings = @{}\n    }\n}\n\nSet-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentID> -UpdatedGovernanceConfiguration $GovernanceConfiguration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[0].note",
-      "type": "command",
-      "claim": "Setting protectionLevel to Basic removes the managed environments property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "$UpdatedGovernanceConfiguration = [pscustomobject]@{\n    protectionLevel = \"Basic\"\n}\nSet-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentID> -UpdatedGovernanceConfiguration $UpdatedGovernanceConfiguration",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[1].ui; What to check",
-      "type": "admin-path",
-      "claim": "Sharing controls are at Power Platform admin center > Manage > Environments > managed environment > Edit Managed Environments > Manage sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "On the Environments page, select a managed environment.\n5. In the command bar, Edit Managed Environments.\n6. The sharing rules are located in the Manage sharing section.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration saves sharing limits after their properties are set.",
+      "claim": "Set-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration saves configured sharing limits.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "# Save the updated managed environment settings\nSet-AdminPowerAppEnvironmentGovernanceConfiguration -EnvironmentName <EnvironmentId> -UpdatedGovernanceConfiguration $governanceConfiguration",
@@ -983,10 +950,10 @@
       "fix": null
     },
     {
-      "n": 88,
+      "n": 85,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The documented agent example sets bot-limitSharingMode to ExcludeSharingToSecurityGroups in the governance configuration.",
+      "claim": "The documented agent example sets bot-limitSharingMode to ExcludeSharingToSecurityGroups in governanceConfiguration.settings.extendedSettings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "$governanceConfiguration.settings.extendedSettings | Add-Member -MemberType NoteProperty -Name 'bot-limitSharingMode' -Value \"ExcludeSharingToSecurityGroups\" -Force",
@@ -994,10 +961,10 @@
       "fix": null
     },
     {
-      "n": 89,
+      "n": 86,
       "where": "controls[1].note",
       "type": "command",
-      "claim": "The documented agent example sets bot-maxLimitUserSharing to 20 in the governance configuration.",
+      "claim": "The documented agent example sets bot-maxLimitUserSharing to 20 before saving the configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
       "quote": "$governanceConfiguration.settings.extendedSettings | Add-Member -MemberType NoteProperty -Name 'bot-maxLimitUserSharing' -Value \"20\" -Force",
@@ -1005,32 +972,32 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "controls[2].ui; What to check",
+      "n": 87,
+      "where": "controls[2].ui",
       "type": "admin-path",
       "claim": "Group rules are configured at Power Platform admin center > Manage > Environment groups > group > Rules > rule > Save > Publish rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "Select a rule to open its configuration panel. Adjust it as needed, then Save the rule. Repeat this step for all the rules you want to configure in this group.\n7. Select the Publish rules button in the command bar.",
+      "quote": "Select the Rules tab for that group. You see a list of available rules.\nSelect a rule to open its configuration panel. Adjust it as needed, then Save the rule. Repeat this step for all the rules you want to configure in this group.\nSelect the Publish rules button in the command bar.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 91,
-      "where": "controls[2].api; controls[2].note",
+      "n": 88,
+      "where": "controls[2].api",
       "type": "command",
-      "claim": "pac environment-management add-environment-to-group --group-id <group-id> --environment <environment-id> adds an environment to a group rather than configuring or publishing rules.",
+      "claim": "pac environment-management add-environment-to-group --group-id <group-id> --environment <environment-id> adds the specified environment to a group.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/environment-management",
-      "quote": "(Preview) Add the environment to the environment group.\n\n### Required Parameters for environment-management add-environment-to-group\n\n#### `--group-id`\n\nThe group ID.",
+      "quote": "pac environment-management add-environment-to-group\n\n(Preview) Add the environment to the environment group.\n\n--group-id\n\nThe group ID.\n\n--environment -env\n\nSpecifies the target Dataverse. The value may be a Guid or absolute https URL.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 92,
+      "n": 89,
       "where": "controls[2].note",
       "type": "availability",
-      "claim": "The pac environment-management commands are in preview.",
+      "claim": "The cited pac environment-management commands are in preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/environment-management",
       "quote": "(Preview) Manage environment lifecycle, governance, DR, SKU, and environment groups.",
@@ -1038,24 +1005,57 @@
       "fix": null
     },
     {
-      "n": 93,
+      "n": 90,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "The displayed CLI operation adds membership, rather than configuring or publishing rules as the UI path does.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/environment-management",
+      "quote": "pac environment-management add-environment-to-group\n\n(Preview) Add the environment to the environment group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
       "where": "controls[3].ui",
       "type": "admin-path",
-      "claim": "The embedded maker credentials path goes through Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > target > Set up > Save.",
+      "claim": "The embedded-credentials path goes through Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > target > Set up > Save.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-      "quote": "Select Set up.\n6. Select the following options to allow or block sharing agents with embedded maker credentials:\n    - Don't let makers share agents with their own credentials embedded (recommended)\n    - Let makers share agents with their own credentials embedded\n7. Select Save.",
+      "quote": "Select Set up.\nSelect the following options to allow or block sharing agents with embedded maker credentials:\n- Don't let makers share agents with their own credentials embedded (recommended)\n- Let makers share agents with their own credentials embedded\nSelect Save.",
       "severity": "minor",
-      "fix": "Complete the path on the setting pane: 'Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > Don't let makers share agents with their own credentials embedded (recommended) or Let makers share agents with their own credentials embedded'. The path reaches the correct pane but omits its actual setting choices. Source: https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials."
+      "fix": "Complete the path as 'Security > Threat detection > Sharing agent with embedded maker credentials > Environments or Environment groups > environment or environment group > Set up > Don't let makers share agents with their own credentials embedded (recommended) or Let makers share agents with their own credentials embedded'. The existing path reaches the correct setting pane; both alternative tabs and target selections are documented."
+    },
+    {
+      "n": 92,
+      "where": "controls[3].note; Why it matters; What to check",
+      "type": "availability",
+      "claim": "The embedded-maker-credentials control is documented as preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
+      "quote": "Control sharing agents with embedded maker credentials (preview)\n\n[This article is prerelease documentation and is subject to change.]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "The embedded-credentials restriction affects connections using maker-provided credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
+      "quote": "This setting affects connections that use maker-provided credentials. Connections configured to use end-user credentials aren't subject to this connection-sharing restriction",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 94,
       "where": "controls[3].api; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not documented PowerShell, Graph or Power Platform API automation for the embedded maker credentials sharing control.",
+      "claim": "Microsoft has not documented PowerShell or API automation for the embedded-maker-credentials sharing setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"embedded maker credentials\" PowerShell API governanceConfiguration Power Platform; \"embedded maker credentials\" \"Graph\" \"REST\". Read control-sharing-agents-with-embedded-maker-credentials, admin-sharing-controls-limits and pac admin; no setting operation found.",
+      "quote": "Searched: 'embedded maker credentials' with API PowerShell, Power Platform API pac, and Dataverse Web API. Read the control page and Copilot Studio sharing guidance; searched pac admin and environment-management references. No setting-specific operation found.",
       "severity": null,
       "fix": null
     },
@@ -1066,26 +1066,70 @@
       "claim": "Maker guidelines is reached at Power Platform admin center > Copilot > Settings > Maker guidelines > Environments > environment > Edit setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "Environment: Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting.",
+      "quote": "Select Copilot > Settings, and then select Maker guidelines. Select the Environments tab, select the environment, and then select Edit setting.\n\nUnder Where to show the message, select Maker selects Review.",
       "severity": "minor",
-      "fix": "Complete the path to the documented choice: 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review'. The existing route stops on the correct setting pane. Source: https://learn.microsoft.com/power-platform/admin/maker-guidelines."
+      "fix": "Complete the path as 'Copilot > Settings > Maker guidelines > Environments > environment > Edit setting > Where to show the message > Maker selects Review'. The existing path stops on the correct setting pane."
     },
     {
       "n": 96,
-      "where": "controls[4].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented PowerShell, Graph or Power Platform API automation for maker guidelines.",
+      "where": "What it is; Why it matters; controls[4].note; What to check",
+      "type": "availability",
+      "claim": "Maker guidelines is in preview.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"maker guidelines\" PowerShell API governanceConfiguration pac admin Power Platform; \"maker guidelines\" \"API\" \"table\"; \"maker guidelines\" \"Graph\" \"REST\". Read maker-guidelines and pac admin; no maker-guidelines operation or table found.",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Configure maker guidelines for Copilot Studio (preview)\n\n[This article is prerelease documentation and is subject to change.]",
       "severity": null,
       "fix": null
     },
     {
       "n": 97,
+      "where": "summary; Why it matters; controls[4].governs",
+      "type": "behaviour",
+      "claim": "Maker guidelines displays an administrator's guidance message in the Copilot Studio Review pane while makers build.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Maker guidelines let Power Platform administrators share organization-specific guidance with Copilot Studio makers while they build.\n\nThe guidance appears in the Copilot Studio Review pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 98,
+      "where": "controls[4].governs",
+      "type": "behaviour",
+      "claim": "Maker guidelines can include a link to guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "Optionally, add:\n- An HTTPS Button link to guidance or a request process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 99,
+      "where": "controls[4].governs",
+      "type": "behaviour",
+      "claim": "Maker guidelines can include a contact email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
+      "quote": "A Contact email that makers can use for help.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 100,
+      "where": "controls[4].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented PowerShell, Graph or Power Platform API automation for maker guidelines.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'maker guidelines' with API PowerShell, Power Platform API pac admin governance settings, and Dataverse Web API. Read maker-guidelines and pac admin set-governance-config; inspected environment-management. No setting-specific operation or property found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 101,
       "where": "controls[5].ui",
       "type": "admin-path",
-      "claim": "Weekly usage insights is configured at Manage > Environments > managed environment > Edit Managed Environments > Usage insights > Include insights for this environment in the weekly email digest.",
+      "claim": "The digest inclusion checkbox is at Manage > Environments > managed environment > Edit Managed Environments > Usage insights > Include insights for this environment in the weekly email digest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
       "quote": "On the command bar, select Edit Managed Environments, select the settings under Usage insights, and then select Include insights for this environment in the weekly email digest.",
@@ -1093,63 +1137,19 @@
       "fix": null
     },
     {
-      "n": 98,
+      "n": 102,
       "where": "controls[5].api; controls[5].note",
       "type": "command",
-      "claim": "pac admin set-governance-config --environment <environment-id> --protection-level Standard --exclude-analysis excludes the environment from the weekly usage insights digest.",
+      "claim": "pac admin set-governance-config --environment <environment-id> --protection-level Standard --exclude-analysis excludes the environment's usage insights from the weekly digest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-set-governance-config",
-      "quote": "#### `--exclude-analysis``-ea`\n\nExclude usage insights for the environment from the weekly digest email.\n\nThis parameter requires no value. It's a switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 99,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The Power Platform Administrator role in Microsoft Entra ID permits enabling or editing managed environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "To enable or edit managed environments, you need the Power Platform Administrator or Dynamics 365 Administrator role in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 100,
-      "where": "controls[0].note; Governance controls",
-      "type": "role",
-      "claim": "The Dynamics 365 Administrator role in Microsoft Entra ID permits enabling or editing managed environments.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "To enable or edit managed environments, you need the Power Platform Administrator or Dynamics 365 Administrator role in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 101,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Delegated Admin role cannot change the managed environments property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "Users with the Delegated Admin role or the Environment Admin security role can't change the managed environments property in an environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 102,
-      "where": "Governance controls",
-      "type": "role",
-      "claim": "The Environment Admin security role cannot change the managed environments property.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-      "quote": "Users with the Delegated Admin role or the Environment Admin security role can't change the managed environments property in an environment.",
+      "quote": "--environment -env\nURL or ID of the environment\n--protection-level -pl\nSet protection level : 'Standard' to enable managed environments, 'Basic' to disable managed environments.\n--exclude-analysis -ea\nExclude usage insights for the environment from the weekly digest email.",
       "severity": null,
       "fix": null
     },
     {
       "n": 103,
-      "where": "Governance controls",
+      "where": "Governance controls: digest recipients",
       "type": "role",
       "claim": "Power Platform administrators receive the weekly digest.",
       "status": "supported",
@@ -1160,7 +1160,7 @@
     },
     {
       "n": 104,
-      "where": "Governance controls",
+      "where": "Governance controls: digest recipients",
       "type": "role",
       "claim": "Dynamics 365 service administrators receive the weekly digest.",
       "status": "supported",
@@ -1171,9 +1171,9 @@
     },
     {
       "n": 105,
-      "where": "Governance controls",
+      "where": "Governance controls: digest recipients",
       "type": "behaviour",
-      "claim": "Additional weekly digest recipients can be added by email address.",
+      "claim": "Other people can be added as additional digest recipients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
       "quote": "To add more recipients, select Add additional recipients for the weekly email digest, and then select Weekly digest. Enter email addresses in the Additional recipients box.",
@@ -1182,9 +1182,9 @@
     },
     {
       "n": 106,
-      "where": "Governance controls",
+      "where": "Governance controls: digest coverage",
       "type": "behaviour",
-      "claim": "Environments excluded from reporting are omitted from the weekly digest.",
+      "claim": "Environments excluded from reporting are omitted from the digest.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
       "quote": "The weekly digest provides insights into all managed environments in your tenant that you haven't excluded from reporting.",
@@ -1193,7 +1193,7 @@
     },
     {
       "n": 107,
-      "where": "Governance controls",
+      "where": "Governance controls: digest coverage",
       "type": "behaviour",
       "claim": "No weekly digest is sent if all managed environments are excluded.",
       "status": "supported",
@@ -1204,191 +1204,125 @@
     },
     {
       "n": 108,
-      "where": "Governance controls: Two more surfaces",
+      "where": "Governance controls: additional surfaces",
       "type": "admin-path",
-      "claim": "Editing a managed environment exposes Data policies > See active data policies for this environment.",
+      "claim": "The data-policy view is opened by editing the managed environment and selecting See active data policies for this environment under Data policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-data-policies",
-      "quote": "Edit the selected managed environment's settings.\n5. In the Data policies section, select See active data policies for this environment.",
+      "quote": "Edit the selected managed environment's settings.\nIn the Data policies section, select See active data policies for this environment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 109,
-      "where": "Governance controls: Two more surfaces",
+      "where": "Governance controls: additional surfaces",
       "type": "admin-path",
-      "claim": "Users requiring licenses in Managed Environments can be downloaded through Power Platform admin center > Licensing > Power Apps > Summary > Download report.",
+      "claim": "The Users requiring licenses in Managed Environments report is downloaded through Licensing > Power Apps > Summary > Download report.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "In the Summary tab, select Download report. The Download license information pane appears.\n5. From the Usage type list, select Users requiring licenses in Managed Environments.",
+      "quote": "In the Licensing pane, select Power Apps.\nIn the Summary tab, select Download report. The Download license information pane appears.\nFrom the Usage type list, select Users requiring licenses in Managed Environments.",
       "severity": null,
       "fix": null
     },
     {
       "n": 110,
-      "where": "Governance controls: Two more surfaces",
+      "where": "Governance controls: additional surfaces",
       "type": "admin-path",
       "claim": "Environment routing is reached through Manage > Environment groups > Environment Routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "Select Manage in the navigation pane.\n2. In the Manage pane, select Environment groups.\n3. Select the Environment Routing button in the command bar.",
+      "quote": "Select Manage in the navigation pane.\nIn the Manage pane, select Environment groups.\nSelect the Environment Routing button in the command bar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 111,
-      "where": "Open questions",
+      "where": "Open questions: February 2027",
       "type": "behaviour",
-      "claim": "The licensing page describes the February 2027 block as a block on opening apps.",
+      "claim": "The licensing page describes the February 2027 enforcement change as blocking opening apps, leaving its extension to flows and agents as an open question.",
       "status": "supported",
       "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-      "quote": "Starting February 2027, an appropriate license is strictly required for a user to open an app in a managed environment.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 112,
-      "where": "controls[4].governs; summary; Why it matters",
-      "type": "behaviour",
-      "claim": "Maker guidelines displays an administrator's message in the Copilot Studio Review pane.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "When a maker selects Review for an agent in Copilot Studio, the pane shows the agent's blockers and warnings together with A message from your admin.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 113,
-      "where": "controls[4].governs",
-      "type": "behaviour",
-      "claim": "Maker guidelines can include a link to guidance or a request process.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "An HTTPS Button link to guidance or a request process.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 114,
-      "where": "controls[4].governs",
-      "type": "behaviour",
-      "claim": "Maker guidelines can include a contact email for makers to get help.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-      "quote": "A Contact email that makers can use for help.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 115,
-      "where": "Why it matters; controls[3].note; What to check",
-      "type": "availability",
-      "claim": "The sharing agents with embedded maker credentials control is documented as preview.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-      "quote": "Control sharing agents with embedded maker credentials (preview)\n\n[This article is prerelease documentation and is subject to change.]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 116,
-      "where": "What to check",
-      "type": "behaviour",
-      "claim": "Changed environment group rules must be republished to apply their updates.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-      "quote": "Updated rules appear in bold with an asterisk (*) until published. Remember to republish rules to apply changes across environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 117,
-      "where": "What it is: Sharing limits; Why it matters",
-      "type": "behaviour",
-      "claim": "Agent sharing limits control whether owners and editors can grant Viewer permissions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-      "quote": "When selected: Owners and editors can share with any individual as a viewer and any security group.",
+      "quote": "Starting February 2027, an appropriate license is strictly required for a user to open an app in a managed environment. If an appropriate license isn't assigned to the user, the app doesn't open",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-24T07:39:43.455Z",
+    "at": "2026-12-08T03:51:10.949Z",
     "summary": {
       "links": 13,
-      "unreachable": 13,
+      "unreachable": 0,
       "uiPaths": 6,
-      "uiPathsWithMissingWords": 6,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 4,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-copilot-studio/admin-sharing-controls-limits",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/managed-environment-data-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/environment-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-set-governance-config",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1397,7 +1331,7 @@
         "side": "ui",
         "governs": "Whether an environment is a Managed Environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1405,29 +1339,23 @@
           "Enable Managed Environments",
           "Enable or Save"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "ellipsis next to an environment",
-          "Enable Managed Environments",
-          "Enable or Save"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether an environment is a Managed Environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-enable",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-AdminPowerAppEnvironmentGovernanceConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "Sharing limits for canvas apps, solution-aware cloud flows and agents",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1435,29 +1363,23 @@
           "Edit Managed Environments",
           "Manage sharing"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "managed environment",
-          "Edit Managed Environments",
-          "Manage sharing"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Sharing limits for canvas apps, solution-aware cloud flows and agents",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-sharing-limits",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-AdminPowerAppEnvironmentGovernanceConfiguration",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Environment-group rules and membership",
         "docs": "https://learn.microsoft.com/power-platform/admin/environment-groups",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environment groups",
@@ -1465,29 +1387,23 @@
           "Save",
           "Publish rules"
         ],
-        "missing": [
-          "Manage",
-          "Environment groups",
-          "Rules",
-          "Save",
-          "Publish rules"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Environment-group rules and membership",
         "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/environment-management",
-        "reachable": false,
+        "reachable": true,
         "token": "pac environment",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Sharing agents with embedded maker credentials",
         "docs": "https://learn.microsoft.com/power-platform/admin/security/control-sharing-agents-with-embedded-maker-credentials",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Security",
           "Threat detection",
@@ -1498,13 +1414,8 @@
           "Save"
         ],
         "missing": [
-          "Security",
-          "Threat detection",
-          "Sharing agent with embedded maker credentials",
           "Environments or Environment groups",
-          "environment or environment group",
-          "Set up",
-          "Save"
+          "environment or environment group"
         ]
       },
       {
@@ -1512,7 +1423,7 @@
         "side": "ui",
         "governs": "Maker guidelines message, link and contact in the Copilot Studio Review pane",
         "docs": "https://learn.microsoft.com/power-platform/admin/maker-guidelines",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Copilot",
           "Settings",
@@ -1520,20 +1431,14 @@
           "Environments",
           "Edit setting"
         ],
-        "missing": [
-          "Copilot",
-          "Settings",
-          "Maker guidelines",
-          "Environments",
-          "Edit setting"
-        ]
+        "missing": []
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Weekly usage insights digest for the environment",
         "docs": "https://learn.microsoft.com/power-platform/admin/managed-environment-usage-insights",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Manage",
           "Environments",
@@ -1542,23 +1447,16 @@
           "Usage insights",
           "Include insights for this environment in the weekly email digest"
         ],
-        "missing": [
-          "Manage",
-          "Environments",
-          "managed environment",
-          "Edit Managed Environments",
-          "Usage insights",
-          "Include insights for this environment in the weekly email digest"
-        ]
+        "missing": []
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Weekly usage insights digest for the environment",
         "docs": "https://learn.microsoft.com/power-platform/developer/cli/reference/admin#pac-admin-set-governance-config",
-        "reachable": false,
+        "reachable": true,
         "token": "pac admin set-governance-config",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -1585,6 +1483,12 @@
     {
       "date": "2026-11-17",
       "status": "verified",
+      "version": 4,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-24",
+      "status": "verified-with-gaps",
       "version": 4,
       "model": "gpt-6.1-sol"
     }

@@ -171,14 +171,16 @@ changes:
     note: "Corrected after the independent check: add-on wording, US Government invite default, domain list Graph call, cross-tenant and device-policy qualifications, completed control paths and notes."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 97 statements not yet confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-24"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 96
+  claims: 96
+  confirmed: 95
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -268,9 +270,9 @@ Conditional Access needs Microsoft Entra ID P1 or P2. Rates for the Teams, Share
 - Is there a supported v1.0 Microsoft Graph call for the allow or block list? The allow or block page documents the portal, and the b2bManagementPolicy resource that describes domain restriction is a beta type.
 - What is the per-MAU rate for guests beyond the free tier, and for the ID Governance and GSA for Guests add-ons? The rates sit on the External ID pricing page that Learn links to.
 
-<!-- verifier-findings (2026-11-24, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: An individual guest invitation starts at Microsoft Entra admin center > Entra ID > Users > New user > Invite external user. | Found: Browse to Entra ID > Users. Select New user and then Invite external user. Under Identity on the Basics tab, enter the email address of the external user. Select Review + invite to automatically send the invitation to the guest user. | Fix: Extend controls[4].ui.path and its rendered table path to 'Entra ID > Users > New user > Invite external user > Basics > Identity > Review + invite'. The existing steps are correct but stop on the invitation form before the invitation action. | Source: https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa
-- [contradicted, minor] What to check: Conditional Access / consistency: The checklist names cross-tenant device trust for review, but the controls table has no device-trust row. | Found: check guest exclusions or cross-tenant device trust for device-compliance policies. The request body sets b2bCollaborationInbound and b2bCollaborationOutbound. | Fix: Replace the checklist bullet with 'Confirm a Conditional Access policy targets Guest or external users, and check guest exclusions for device-compliance policies.' The device-trust review has no corresponding table row; no new row is requested.
+- [supported, minor] controls[4].ui / admin-path: An individual guest invitation starts at Microsoft Entra admin center > Entra ID > Users > New user > Invite external user. | Found: Browse to Entra ID > Users. Select New user and then Invite external user. Under Identity on the Basics tab, enter the email address of the external user. Select Review + invite to automatically send the invitation to the guest user. | Fix: The printed route is correct but stops on the invitation form. Extend controls[4].ui.path and the rendered route to 'Entra ID > Users > New user > Invite external user > Basics > Identity > Review + invite'. | Source: https://learn.microsoft.com/entra/external-id/b2b-tutorial-require-mfa
+- [contradicted, minor] What to check: Conditional Access / consistency: The checklist requests review of cross-tenant device trust, but no controls-table row documents device trust. | Found: check guest exclusions or cross-tenant device trust for device-compliance policies. The request body sets b2bCollaborationInbound and b2bCollaborationOutbound. | Fix: Replace the checklist bullet with 'Confirm a Conditional Access policy targets Guest or external users, and check guest exclusions for device-compliance policies.' No new control row is requested.
 -->

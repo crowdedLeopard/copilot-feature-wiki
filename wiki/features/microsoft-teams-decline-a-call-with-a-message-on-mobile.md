@@ -4,8 +4,8 @@ slug: "microsoft-teams-decline-a-call-with-a-message-on-mobile"
 roadmapId: 577176
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams mobile users on Android and iOS will be able to decline a Teams call and send a message to the caller in one step. Microsoft says no admin action is required; the main task is telling users and the help desk."
-status: "in-development"
+summary: "Teams mobile users on Android and iOS can decline a Teams call and send the caller a message in one step. Rollout began in early December 2026; Microsoft says no admin action is required, so the task is telling users and the help desk."
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android","iOS"]
@@ -38,7 +38,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-manage-call-groups-on-mobile","microsoft-teams-multi-line-call-history-tabs-in-the-calls-app"]
+related: ["calling-policy","microsoft-teams-manage-call-groups-on-mobile","microsoft-teams-multi-line-call-history-tabs-in-the-calls-app"]
 controls:
   - governs: "Whether users can make and receive Teams calls at all (nearest control; not specific to decline with a message)"
     scope: "user"
@@ -55,11 +55,11 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
+    note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-11-20"
-roadmapModified: "2026-10-29T23:01:00"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-20"
     note: "First briefing for this item, based on Message Center post MC1540349 and Teams calling documentation."
@@ -71,36 +71,40 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Status moved from In development to Rolling out, in line with MC1540349's early-to-mid December 2026 window; controls and licensing re-checked against Microsoft Learn for December 2026."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-11-27"
-  version: 2
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "873846c97273863db18cf1b6df303962"
+  hash: "03d4444f4e7e1aafc41716e8d52b1c57"
 ---
 
 ## What's changing
 
-Teams mobile users on Android and iOS will be able to decline an incoming Teams call and send a message to the caller in the same step. On the incoming call screen, a new **Message** option offers predefined responses or a **Custom** option, according to Microsoft's notice MC1540349.
+Teams mobile users on Android and iOS can decline an incoming Teams call and send a message to the caller in the same step. On the incoming call screen, a new **Message** option offers predefined responses or a **Custom** option, according to Microsoft's notice MC1540349.
 
 Microsoft's notice gives the predefined responses "Can I call you later?", "I'm on my way." and "Sorry, I can't talk right now." Selecting one declines the call and immediately sends that message to the caller in Teams chat. Selecting **Custom** declines the call and opens the relevant Teams chat so the user can write their own reply. The notice says the existing options to accept or decline a call do not change.
 
 The notice says the option applies to eligible Teams-to-Teams calls where the user has an associated Teams chat available. It says the capability does not apply to PSTN, anonymous or interoperability calls, because there is no corresponding Teams chat to receive the message.
 
-The roadmap item 577176 lists the status as In development, with a target of December CY2026, General Availability, and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. MC1540349, published 2026-11-05, says rollout begins in early December 2026 and is expected to complete by mid-December 2026 in all four clouds. Microsoft Learn has no page for this feature at the time of writing (November 2026), so its behaviour here is as Microsoft's notice and the roadmap describe it.
+The roadmap item 577176 now lists the status as Rolling out, with a target of December CY2026, General Availability, and the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds. MC1540349, published 2026-11-05, says rollout begins in early December 2026 and is expected to complete by mid-December 2026 in all four clouds. The notice sets no act-by date. Microsoft Learn has no page for this feature at the time of writing (December 2026), so its behaviour here is as Microsoft's notice and the roadmap describe it.
 
 ## Why it matters
 
-No admin action is required before rollout, according to MC1540349, and the feature becomes available automatically to eligible users. Expect it to arrive on schedule whether or not anyone prepares, so the work is communication: users will see a new option on a screen they use many times a day, and the help desk will get questions about it.
+No admin action is required before rollout, according to MC1540349, and the feature becomes available automatically to eligible users. With the rollout under way, expect users to find the option whether or not anyone prepares, so the work is communication: users will see a new option on a screen they use many times a day, and the help desk will get questions about it.
 
-The change also creates a new kind of Teams chat message: one sent as a side effect of declining a call. The notice's compliance section says the change gives users a new way to communicate and asks organisations to review it as appropriate. Decide now who owns that review, so that it does not start after users already rely on the feature.
+The change also creates a new kind of Teams chat message: one sent as a side effect of declining a call. The notice's compliance section says the change gives users a new way to communicate and asks organisations to review it as appropriate. Decide who owns that review now, while the rollout is still reaching users.
 
 ## Risk assessment
 
@@ -136,7 +140,7 @@ Neither the roadmap item nor MC1540349 names a licence or meter for the decline-
 
 **Clouds.** The roadmap record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, and MC1540349 gives the same four clouds in one rollout window.
 
-**Rollout.** MC1540349 says rollout begins in early December 2026 and is expected to complete by mid-December 2026, and that the feature becomes available automatically as it rolls out to eligible users.
+**Rollout.** MC1540349 says rollout begins in early December 2026 and is expected to complete by mid-December 2026, and that the feature becomes available automatically as it rolls out to eligible users. The roadmap item shows the status as Rolling out.
 
 **Out of scope.** The notice says the capability does not apply to PSTN, anonymous or interoperability calls.
 
@@ -146,7 +150,7 @@ Neither the roadmap item nor MC1540349 names a licence or meter for the decline-
 
 ### Before rollout
 
-- Tell the help desk about the new **Message** option and its limits (Teams-to-Teams calls with an associated chat only) before early December 2026, as MC1540349 recommends.
+- Tell the help desk now about the new **Message** option and its limits (Teams-to-Teams calls with an associated chat only), as MC1540349 recommends; the rollout window began in early December 2026.
 - Brief users who take many Teams calls on mobile, and tell them that selecting a predefined response declines the call and sends the message at once.
 - Ask your compliance owner to review the notice's compliance section for these messages, and add any questions from the open questions list.
 
@@ -168,11 +172,11 @@ Neither the roadmap item nor MC1540349 names a licence or meter for the decline-
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can make and receive Teams calls at all (nearest control; not specific to decline with a message)</strong><br><small>User</small><br><small class="controls__note">Per calling policy. Turning it off removes incoming calls for the users with that policy, so it also removes this option; it cannot turn off only the Message option.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Calling policies › policy › Edit › Make private calls <a href="https://learn.microsoft.com/microsoftteams/teams-calling-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsCallingPolicy -Identity &lt;policy name&gt; -AllowPrivateCalling $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Switch for the decline-with-message option on mobile</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Switch for the decline-with-message option on mobile</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting for this feature specifically at the time of writing (November 2026), so there is no way to keep calling on and switch the Message option off that this wiki can point to. The calling policy setting below is the nearest documented control and works at the level of all Teams calling.
+Microsoft Learn documents no setting for this feature specifically at the time of writing (December 2026): the Teams calling policy settings list and the Set-CsTeamsCallingPolicy reference name no option for declining a call with a message. The calling policy setting above is the nearest documented control and works at the level of all Teams calling.
 
 Microsoft Learn's Teams calling overview says that with **Make private calls** turned off, users with that policy cannot see the **Calls** app, cannot escalate chat conversations to audio calls and cannot receive incoming calls. Turning it off therefore removes the incoming call screen the new option sits on, along with every other calling capability for those users. The setting is per calling policy, so assign it to the users it should cover; the Teams calling policies page describes creating, editing and assigning them.
 

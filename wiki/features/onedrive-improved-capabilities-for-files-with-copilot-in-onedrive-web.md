@@ -4,8 +4,8 @@ slug: "onedrive-improved-capabilities-for-files-with-copilot-in-onedrive-web"
 roadmapId: 569215
 topic: "m365-copilot"
 products: ["OneDrive","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans richer Copilot skills for finding, analysing, creating and sharing from files in OneDrive on the web. Default and a feature-specific control are not yet documented; general Microsoft Copilot licensing is published."
-status: "in-development"
+summary: "The roadmap lists richer Copilot skills for finding, analysing, creating and sharing from files in OneDrive on the web as launched. Default and a feature-specific control are not yet documented; general Microsoft Copilot licensing is published."
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -15,7 +15,7 @@ risk: "medium"
 cost: "medium"
 impact: "medium"
 defaultState: "unknown"
-action: "prepare"
+action: "review"
 licensing:
   model: "add-on"
   notes: "Microsoft Learn says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans. Microsoft publishes general Copilot licensing; no separate terms for these improved skills are published."
@@ -43,12 +43,6 @@ sources:
   - title: "Microsoft 365 Roadmap item 569215"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=569215"
     kind: "roadmap"
-  - title: "Which users hold a Microsoft Copilot licence (Microsoft 365 admin center)"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
-    kind: "learn"
-  - title: "Which users hold a Microsoft Copilot licence (PowerShell)"
-    url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    kind: "learn"
   - title: "Required configuration for Copilot guidance for Sensitive and Regulated customers"
     url: "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig"
     kind: "learn"
@@ -58,8 +52,14 @@ sources:
   - title: "Learn about the Microsoft 365 Copilot policy location in Data Loss Prevention"
     url: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     kind: "learn"
+  - title: "Which users hold a Microsoft Copilot licence (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
+    kind: "learn"
+  - title: "Which users hold a Microsoft Copilot licence (PowerShell)"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
 videos: []
-related: ["sharepoint-copilot-search-in-sharepoint-and-onedrive","sensitivity-labels"]
+related: ["sensitivity-labels"]
 controls:
   - governs: "Tenant-wide switch for Copilot file skills in OneDrive on the web"
     scope: "tenant"
@@ -90,8 +90,8 @@ controls:
     note: "Microsoft's page says this applies to SharePoint sites only and is not supported for OneDrive sites, so it is an alternative for SharePoint content, not a control over OneDrive."
 confidence: "low"
 created: "2026-11-21"
-updated: "2026-11-22"
-roadmapModified: "2026-08-17T22:52:47"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-21"
     note: "First briefing for this roadmap item: plans only, with no Learn page for the feature yet."
@@ -113,34 +113,38 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
-version: 3
+  - date: "2026-12-08"
+    note: "Corrected after verification: action changed from prepare to review, since no source says existing behaviour changes; status text updated to Launched to match the roadmap record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 3
+  status: "verified"
+  date: "2026-12-08"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
+  claims: 60
   confirmed: 60
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "1efaa97a80fbb000739f7a58c014e378"
+  hash: "58c6beadb77aa55d4d8222d4388daa05"
 ---
 
 ## What's changing
 
-Microsoft plans improved Copilot file skills in OneDrive on the web. The roadmap item says users can go from files to finished work from chat: Copilot helps find the right content, analyse files and data, create outputs such as summaries, dashboards and presentations, and collaborate by saving or sharing the results from OneDrive.
+The roadmap item describes improved Copilot file skills in OneDrive on the web. The roadmap item says users can go from files to finished work from chat: Copilot helps find the right content, analyse files and data, create outputs such as summaries, dashboards and presentations, and collaborate by saving or sharing the results from OneDrive.
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap does not say which file types, which Copilot surface or which permissions the skills use, and it does not state what happens on arrival.
 
-The roadmap record shows the status as In development, with release phases General Availability and Preview, a preview target of August CY2026 and a general availability target of December CY2026. Platform is Web and cloud is Worldwide (Standard Multi-Tenant). These are Microsoft's targets, not commitments. The preview target month has passed while the status is still In development, so confirm the actual state in your tenant's Message center.
+The roadmap record shows the status as Launched, with release phases General Availability and Preview, a preview date of August CY2026 and a target date of December CY2026. Platform is Web and cloud is Worldwide (Standard Multi-Tenant). Confirm the actual state in your tenant's Message center.
 
 ## Why it matters
 
 This change adds creation and sharing steps to what Copilot does with OneDrive files. Microsoft documents that Copilot respects existing SharePoint and OneDrive permissions and, if content is already overshared, can surface it to anyone who has access. A skill that turns found files into a new summary, dashboard or presentation, and then saves or shares it, moves that existing oversharing into new content.
 
-Microsoft has not stated whether the improved skills arrive on by default, so do not assume nothing changes. No source says existing behaviour changes either. Use the weeks before the December CY2026 target to check labels, data loss prevention and sharing settings, because no OneDrive-specific switch for this feature is documented.
+Microsoft has not stated whether the improved skills arrive on by default, so do not assume nothing changes. No source says existing behaviour changes either. Check labels, data loss prevention and sharing settings now, because no OneDrive-specific switch for this feature is documented.
 
 ## Risk assessment
 
@@ -204,16 +208,9 @@ Restricted Content Discovery applies to SharePoint sites only. Microsoft's page 
 - Are there separate licensing terms or usage charges for these improved file skills? Watch the Microsoft 365 Roadmap item and Microsoft Learn.
 - Is the improved experience on by default when it reaches a tenant, and can an administrator turn it off for OneDrive specifically? Watch Message center.
 - Which OneDrive sharing and label settings apply when Copilot saves or shares a generated output?
-- Will the August CY2026 preview and December CY2026 general availability targets hold, given the status is still In development?
 
 <!-- rationale
 risk: Medium. Copilot works within existing OneDrive permissions, so the new create-and-share skills widen what users can do with overshared files; Microsoft documents no OneDrive-specific control for this feature.
 cost: Medium. Microsoft Learn lists Microsoft Copilot as available with Microsoft 365 E7 or as an add-on, and documents a Microsoft Copilot licence requirement for its OneDrive integration; separate terms for these improved skills are not yet published, and Advanced work in OneDrive is listed under usage-based billing without being tied to this feature.
 impact: Medium. Users who open Copilot in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say who gets it first.
--->
-
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits this new capability despite its unstated default and the absence of a sourced change to existing behaviour. | Found: action: "prepare"; defaultState: "unknown"; "No source says existing behaviour changes either." The standard assigns review to a new capability whose default is not stated when no source says existing behaviour will change. | Fix: Change front matter action from "prepare" to "review". The verified sources describe a planned new capability, not an automatic replacement or a documented change to existing behaviour.
 -->

@@ -81,7 +81,7 @@ controls:
       kind: "other"
       call: "Registry key SOFTWARE\\Policies\\Microsoft\\Edge\\NotificationsBlockedForUrls, values 1, 2, 3, ... (List of REG_SZ)"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls"
-    note: "Sites not listed use DefaultNotificationsSetting if set, or the user's own configuration."
+    note: "Sites not listed use DefaultNotificationsSetting if set, or the user's own configuration. Does not apply to a profile signed in with a Microsoft account."
   - governs: "Whether websites can track users' physical location by default"
     scope: "user"
     ui:
@@ -95,7 +95,7 @@ controls:
     note: "Allow (1), block (2) or ask (3). If not configured, AskGeolocation is used and the user can change it."
 confidence: "medium"
 created: "2026-12-07"
-updated: "2026-12-07"
+updated: "2026-12-08"
 roadmapModified: "2026-10-30T22:08:34"
 changes:
   - date: "2026-12-07"
@@ -108,19 +108,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-08"
+    note: "Corrected: Block notifications on specific sites is now shown, in its control note, the controls notes and the after-rollout step, as not applying to profiles signed in with a Microsoft account."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "1315b197eca1bd9079ad1c6f8a97e0af"
+  contradicted: 0
+  attempts: 0
+  hash: "763de8588a426abec52efc60847f0383"
 ---
 
 ## What's changing
@@ -177,7 +181,7 @@ The cost the sources point to is indirect: time to update user guides and helpde
 - Tell users, through your change communications, that permission prompts and the Page Info dialog look different, and where to change a site's permissions.
 
 ### After rollout
-- Watch helpdesk tickets for notifications, location or other permissions granted or blocked by mistake, and add sites to block lists such as **Block notifications on specific sites** where needed.
+- Watch helpdesk tickets for notifications, location or other permissions granted or blocked by mistake, and add sites to block lists such as **Block notifications on specific sites** where needed; that policy does not apply to a profile signed in with a Microsoft account.
 - Review the Edge release notes for each new version for changes to permission policies or the new screens.
 
 ## Governance controls
@@ -189,12 +193,12 @@ The cost the sources point to is indirect: time to update user guides and helpde
 <tbody>
 <tr><td data-label="Control"><strong>Whether to keep the previous site permission prompts and Page Info design</strong><br><small>Tenant</small><br><small class="controls__note">The version 156 Stable release notes list no new policy for this change.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether websites can display notifications by default</strong><br><small>User</small><br><small class="controls__note">Allow (1), block (2) or ask (3). If not configured, notifications are allowed by default and the user can change the setting. Does not apply to Microsoft account profiles.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Content settings › Default notification setting <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value DefaultNotificationsSetting (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Sites that are not allowed to display notifications</strong><br><small>Site</small><br><small class="controls__note">Sites not listed use DefaultNotificationsSetting if set, or the user's own configuration.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Content settings › Block notifications on specific sites <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry key SOFTWARE\Policies\Microsoft\Edge\NotificationsBlockedForUrls, values 1, 2, 3, ... (List of REG_SZ)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Sites that are not allowed to display notifications</strong><br><small>Site</small><br><small class="controls__note">Sites not listed use DefaultNotificationsSetting if set, or the user's own configuration. Does not apply to a profile signed in with a Microsoft account.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Content settings › Block notifications on specific sites <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry key SOFTWARE\Policies\Microsoft\Edge\NotificationsBlockedForUrls, values 1, 2, 3, ... (List of REG_SZ)</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether websites can track users' physical location by default</strong><br><small>User</small><br><small class="controls__note">Allow (1), block (2) or ask (3). If not configured, AskGeolocation is used and the user can change it.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Content settings › Default geolocation setting <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value DefaultGeolocationSetting (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-These are existing policies that set what users may grant; none of them turns the redesign on or off. Microsoft documents no policy to keep the previous permission design at the time of writing (December 2026). Each policy can be set as mandatory only, not as a recommendation, and is applied per profile. **Default notification setting** does not apply to a profile signed in with a Microsoft account, while **Default geolocation setting** does. **Block notifications on specific sites** falls back to the default policy, or to the user's own choice, for sites not on its list. Other permissions have their own policies in the Content settings section of the Microsoft Edge policy reference. How the redesigned screens show a permission that a policy has set is not yet documented.
+These are existing policies that set what users may grant; none of them turns the redesign on or off. Microsoft documents no policy to keep the previous permission design at the time of writing (December 2026). Each policy can be set as mandatory only, not as a recommendation, and is applied per profile. **Default notification setting** and **Block notifications on specific sites** do not apply to a profile signed in with a Microsoft account, while **Default geolocation setting** does. **Block notifications on specific sites** falls back to the default policy, or to the user's own choice, for sites not on its list. Other permissions have their own policies in the Content settings section of the Microsoft Edge policy reference. How the redesigned screens show a permission that a policy has set is not yet documented.
 
 ## Open questions
 
@@ -207,10 +211,4 @@ These are existing policies that set what users may grant; none of them turns th
 risk: Low. This is a redesign of where users see and change site permissions; the existing content settings policies that set those permissions still apply, and version 156 deprecates none of them.
 cost: Low. The only cost the sources show is admin and helpdesk time to update guidance; Microsoft publishes no licence or charge for this change.
 impact: High. The roadmap describes changes to the permission interfaces users encounter on websites and in Settings.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].governs; Governance guidance: After rollout / applicability: The guidance presents Block notifications on specific sites as blocking listed sites without stating its Microsoft-account profile exclusion. | Found: Applies to a profile that is signed in with a Microsoft account: No | Fix: Append 'Does not apply to a profile signed in with a Microsoft account.' to controls[2].note and its rendered table note. In the Governance controls paragraph, replace the sentence contrasting the two default policies with: 'Default notification setting and Block notifications on specific sites do not apply to a profile signed in with a Microsoft account, while Default geolocation setting does.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls
 -->

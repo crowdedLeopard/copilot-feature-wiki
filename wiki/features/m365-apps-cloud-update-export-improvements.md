@@ -5,7 +5,7 @@ roadmapId: 577398
 topic: "modern-work"
 products: ["Microsoft 365","Microsoft 365 app"]
 summary: "The Microsoft 365 Apps admin center is adding richer, filter-aware device exports across Inventory and Cloud Update. It affects administrators; review export permissions and re-test CSV consumers as it rolls out."
-status: "rolling-out"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -34,6 +34,9 @@ sources:
   - title: "Prepare to use cloud update"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-prepare"
     kind: "learn"
+  - title: "Audit cloud update activity with Microsoft Purview"
+    url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview"
+    kind: "learn"
 videos: []
 related: ["m365-app-inventory-update-repair"]
 controls:
@@ -47,8 +50,8 @@ controls:
     note: "Requires an Entra role such as Office Apps Administrator. The page describes the export as it stands today, not the planned improvements."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-11-11T00:51:09"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-22"
     note: "First briefing for this roadmap item: records the planned export improvements against the Inventory export Learn describes today."
@@ -60,19 +63,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Added the cloud update Microsoft Purview auditing page as a source for the export-auditing open question; status text updated to Launched to match the roadmap record."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 2
+  status: "verified"
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "e5d940cbc10ddba32e764aaf06615af6"
+  hash: "03fb1237b3f218ad82c537d371ebcef3"
 ---
 
 ## What's changing
@@ -83,7 +90,7 @@ Microsoft Learn has not yet been updated to describe these changes. At the time 
 
 Cloud update's own device views already offer some export. Microsoft's cloud update changes page says that selecting an issue on a profile's Issues tab opens a details pane with the impacted device list and an option to export that list. The same page says the Devices tab for each profile has sort and filter controls.
 
-The roadmap record gives the status as Rolling out, the release phase as General Availability, a target of November CY2026 and the platform as Web. The record lists only Worldwide (Standard Multi-Tenant) and links to no Message Center post or Learn page.
+The roadmap record gives the status as Launched, the release phase as General Availability, a target of November CY2026 and the platform as Web. The record lists only Worldwide (Standard Multi-Tenant) and links to no Message Center post or Learn page.
 
 ## Why it matters
 
@@ -121,7 +128,7 @@ Indirect cost: admin time to review new export fields, update any reports that c
 
 **Roles.** The Inventory page lists Office Apps Administrator (recommended), Security Administrator and Global Administrator as built-in Microsoft Entra roles for accessing and managing the feature. It adds that Global Reader is supported by the admin centre but does not support some features such as cloud update. The cloud update preparation page says admins need a supported Microsoft Entra role and recommends Office Apps Administrator for least privilege.
 
-**Rollout.** The record gives the status as Rolling out with a target of November CY2026. No Message Center post or Learn page for the improved export was available at the time of writing.
+**Rollout.** The record gives the status as Launched with a target of November CY2026. No Message Center post or Learn page for the improved export was available at the time of writing.
 
 **Prerequisites.** Devices must appear in Inventory; per the Inventory page, devices are included automatically once a user launches Office apps on a supported device.
 
@@ -166,10 +173,4 @@ A setting that turns the improved exports on or off for a tenant is not describe
 risk: Low. Export is an admin action in the Microsoft 365 Apps admin center, and the roadmap describes no change to who can see device data; which extra fields the exports will carry is not yet published.
 cost: Low. The only cost the sources show is admin time; the Inventory page lists the subscription plans a user needs and names no separate charge for export, and nothing specific to this change is published.
 impact: Low. The roadmap describes export improvements for administrators using Inventory and Cloud Update device views.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: Microsoft Purview auditing page / behaviour: Microsoft has a cloud update Purview auditing page to watch for export-auditing guidance. | Found: Cloud update supports Microsoft Purview Audit so you can review admin activity for cloud update in Microsoft 365 Apps admin center. | Fix: Add the source 'Audit cloud update activity with Microsoft Purview' at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview. Keep export auditing as an open question; the documented activities do not state that exports are audited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview
 -->

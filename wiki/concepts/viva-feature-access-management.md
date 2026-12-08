@@ -115,14 +115,16 @@ changes:
     note: "Corrected the roles statement: Add-VivaModuleFeaturePolicy needs Global Administrators or a feature-level role, while Get-VivaModuleFeatureEnablement needs Global Administrators."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0

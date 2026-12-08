@@ -4,8 +4,8 @@ slug: "sharepoint-lists-as-a-knowledge-source-for-agents-in-sharepoint-and-onedr
 roadmapId: 559022
 topic: "modern-work"
 products: ["OneDrive","SharePoint"]
-summary: "Microsoft plans to let custom agents in SharePoint and OneDrive answer from a Microsoft list. Builders pick the list; administrators should check site, permission and agent controls before agents use list data."
-status: "in-development"
+summary: "Microsoft has launched list support for custom agents in SharePoint and OneDrive, so they can answer from a Microsoft list. Builders pick the list; administrators should check site, permission and agent controls before agents use list data."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -73,7 +73,7 @@ controls:
       kind: "graph"
       call: "POST /beta/copilot/admin/catalog/packages/{id}/block"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
-    note: "For an agent created by using SharePoint, blocking affects Microsoft Copilot Chat only. Graph route is beta and needs a Microsoft Agent 365 licence."
+    note: "SharePoint-created agents are blocked in Copilot Chat only; Manage access to agents in SharePoint says this of .agent file agents. Graph route is beta and needs a Microsoft Agent 365 licence."
   - governs: "A switch that turns Microsoft Lists on or off as an agent knowledge source"
     scope: "tenant"
     ui: null
@@ -81,8 +81,8 @@ controls:
     note: "Microsoft Learn documents no such list-specific setting at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-11-25"
-roadmapModified: "2026-04-01T23:15:50"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-25"
     note: "First briefing for this roadmap item: documents the Agent Builder list limits, the licensing route, the move of SharePoint and OneDrive agents to Agent Builder, and the available site and agent controls."
@@ -94,26 +94,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Status updated to Launched; narrowed the Copilot Chat-only blocking note to .agent file agents, qualified pay-as-you-go usage billing and re-sourced the labels and DLP question."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 1
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 74
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
   contradicted: 1
   attempts: 0
-  hash: "31db78bce0c47a069b9b11106ea44508"
+  hash: "820159894ca1ef68eb44eb3d21666ec5"
 ---
 
 ## What's changing
 
 The roadmap item says Microsoft is introducing support for Microsoft Lists as a knowledge source for custom agents in SharePoint and OneDrive. Those agents can then ground their responses in a list stored on a SharePoint site or in your OneDrive.
 
-The roadmap record shows the item as In development with a target of April CY2026, release phase General Availability, for Worldwide (Standard Multi-Tenant) on the Web platform. That target month has passed and the record still shows In development, so treat the date as a plan and watch the roadmap item for a status change.
+The roadmap record shows the item as Launched, with a target of April CY2026, release phase General Availability, for Worldwide (Standard Multi-Tenant) on the Web platform.
 
 Microsoft Learn documents lists as a knowledge source for agents built in Agent Builder. A builder adds a list by pasting the list's own URL (without query parameters) or by choosing **Recent lists** in the file picker, and each agent can use up to one SharePoint list. A list can have a maximum of 20,000 items (rows) and 50 MB of raw text; beyond either limit the agent truncates the list and says so in its response. The **Attachments** column is not used for grounding, and selecting a SharePoint site does not include the lists in it. That page does not name this roadmap item, so it is the nearest documented behaviour rather than a confirmed description of it.
 
@@ -149,7 +153,7 @@ If nobody acts, no source says existing behaviour changes: a builder has to choo
 
 ## Cost and licensing
 
-Microsoft's extensibility prerequisites page says users with Microsoft 365 Copilot licences, and users in tenants with Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits), have access to agents with enhanced capabilities such as grounding with SharePoint data. It also says usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.
+Microsoft's extensibility prerequisites page says users with Microsoft 365 Copilot licences, and users in tenants with Copilot Studio pay-as-you-go billing enabled (consumed as Copilot Credits), have access to agents with enhanced capabilities such as grounding with SharePoint data. For pay-as-you-go users, the same page says usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.
 
 The meter is Copilot Credits, charged through usage-based billing. The same page points to the Copilot Studio billing rates and management page for rates. This briefing states no rate for lists.
 
@@ -193,24 +197,23 @@ On licensing, Microsoft's page ties grounding on SharePoint data to a Microsoft 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether a SharePoint site's content and agent entry points are available to Microsoft Copilot and agents</strong><br><small>Site</small><br><small class="controls__note">SharePoint sites only; not supported for OneDrive sites. Does not change permissions. Existing control, not specific to lists.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether an agent is blocked for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">For an agent created by using SharePoint, blocking affects Microsoft Copilot Chat only. Graph route is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an agent is blocked for the whole organisation</strong><br><small>Agent</small><br><small class="controls__note">SharePoint-created agents are blocked in Copilot Chat only; Manage access to agents in SharePoint says this of .agent file agents. Graph route is beta and needs a Microsoft Agent 365 licence.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › All agents › agent › Block <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/admin/catalog/packages/{id}/block</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch that turns Microsoft Lists on or off as an agent knowledge source</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such list-specific setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Restricted Content Discovery is managed by SharePoint administrators by default; Microsoft's page describes a tenant setting that delegates it to site administrators. It changes discoverability, not permissions, and it can take time to propagate across search and Copilot experiences.
 
-Tenant admins and AI admins can manage actively used agents in the Microsoft 365 admin center. Blocking an agent created by using SharePoint affects its availability in Microsoft Copilot Chat only, while blocking an agent created in Agent Builder also affects other host products. The Graph route is a `/beta/` API and Microsoft's page says it requires a Microsoft Agent 365 licence.
+Tenant admins and AI admins can manage actively used agents in the Microsoft 365 admin center. The agent-actions page says SharePoint-created agents are blocked in Microsoft Copilot Chat only, while blocking an agent created in Agent Builder also affects other host products. The [Manage access to agents in SharePoint](https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint) page qualifies this as .agent file agents and recommends upgrading them for broader governance. The Graph route is a `/beta/` API and Microsoft's page says it requires a Microsoft Agent 365 licence.
 
 The last row records that Microsoft Learn documents no setting aimed at lists as a knowledge source, so site permissions and the controls above are the available levers at the time of writing (November 2026).
 
 ## Open questions
 
 - Will list support reach agents created from SharePoint and OneDrive through Agent Builder only, or also agents in the .agent file format? Watch the roadmap item and the upgrade page.
-- Do sensitivity labels and Microsoft Purview DLP policies apply to list content used as knowledge, as the Agent Builder page says they do for files? Watch the Agent Builder knowledge sources page.
+- Do sensitivity labels and Microsoft Purview DLP policies apply to list content used as knowledge, as Microsoft documents for selected files on its Manage access to agents in SharePoint page? Watch the Agent Builder knowledge sources page.
 - Is a list-grounded agent billed in Copilot Credits at the same rate as other SharePoint-grounded agents? Watch the Copilot Studio billing rates page.
 - What controls cover lists stored in OneDrive, given that Restricted Content Discovery is not supported for OneDrive sites?
-- When will the status move from In development, given the April CY2026 target has passed? Watch the roadmap item.
 
 <!-- rationale
 risk: Medium. A list holds row-level business data that an agent can answer from once a builder picks it; site permissions, Restricted Content Discovery and agent blocking mostly cover this, but no list-specific switch is documented.
@@ -218,11 +221,9 @@ cost: Variable. Microsoft Learn says agents grounded in SharePoint data need a M
 impact: Medium. Agent builders and site owners notice first, followed by anyone who uses an agent grounded in a list; most users see no change until such an agent is shared with them.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls / applicability: Blocking an agent created using SharePoint affects Microsoft Copilot Chat only. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Replace this qualification in the note, table and prose with: 'The agent-actions page says SharePoint-created agents are blocked in Microsoft Copilot Chat only. The Manage access to agents in SharePoint page qualifies this as .agent file agents and recommends upgrading them for broader governance.' Cite https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint alongside https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions; the former now says: 'Currently, blocking a .agent file agent only affects its availability in Copilot Chat. It doesn't apply to OneDrive, SharePoint, or Teams.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-- [supported, minor] Cost and licensing: first paragraph / cost: The prerequisites page says usage billing applies to agents grounded in tenant data. | Found: Usage-based billing (pay-as-you-go users) ... Usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use. | Fix: Replace the final sentence of the first Cost and licensing paragraph with: 'For pay-as-you-go users, the same page says usage billing applies to agents grounded in tenant data, while agents grounded in public data or instructions are free to use.' This preserves the qualification of the cited licensing-table row rather than implying that all licensed users are metered. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/prerequisites
-- [supported, minor] Open questions: sensitivity labels and Microsoft Purview DLP / applicability: Microsoft documents sensitivity-label and DLP governance for files used by agents, attributed here to the Agent Builder knowledge page. | Found: To prevent selected files from being used by agents, use sensitivity labels along with Microsoft Purview Data Loss Prevention (DLP). | Fix: Replace the question with: 'Do sensitivity labels and Microsoft Purview DLP policies apply to list content used as knowledge, as Microsoft documents for selected files on its Manage access to agents in SharePoint page? Watch the Agent Builder knowledge sources page.' The supporting page is https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint, which is already cited. | Source: https://learn.microsoft.com/sharepoint/manage-access-agents-in-sharepoint
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: Every control the governance checklist tells administrators to check is represented in the controls table. | Found: Checklist: 'check who can open each', 'Check that Restricted SharePoint Search is not enabled', 'Confirm which users hold a Microsoft 365 Copilot licence'. Table: Restricted Content Discovery, agent blocking, and the list-specific switch gap. | Fix: The list-permission review, Restricted SharePoint Search check, and license or pay-as-you-go configuration check have no corresponding controls-table rows. Do not add rows as part of this correction.
+- [supported, minor] Why it matters / behaviour: SharePoint lists commonly hold structured operational records such as requests and trackers. | Found: Many organizations store important operational and business data in SharePoint lists, such as help desk tickets, course catalogs, backlogs, and more. | Fix: Remove the introductory clause 'Lists often hold structured records such as registers, requests and trackers, so' and begin the paragraph 'An agent that can read a list gives people a new route to that data in conversation.' This removes the uncited background assertion without adding a neighbouring feature as a source. | Source: https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/knowledge-sharepoint-lists
+- [contradicted, minor] Governance guidance; Governance controls / consistency: The checklist asks readers to review permissions, Restricted SharePoint Search and licensing or billing controls without corresponding control rows. | Found: Checklist: 'check who can open each'; 'Check that Restricted SharePoint Search is not enabled'; 'Confirm which users hold a Microsoft 365 Copilot licence, and whether pay-as-you-go billing is set up'. Table rows: Restricted Content Discovery, agent blocking, list-specific switch absence. | Fix: Remove the Before rollout bullet beginning 'Identify the SharePoint sites and OneDrive lists', and the At rollout bullets beginning 'Check that Restricted SharePoint Search' and 'Confirm which users hold'. These checklist controls have no table rows; retain their verified factual explanations elsewhere and do not add control rows in this correction.
 -->

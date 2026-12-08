@@ -92,15 +92,17 @@ changes:
     note: "Correction: stated that labelling and Pages prerequisites are documented for Copilot Pages generally, set licensing to the OneDrive licence Learn lists, simplified the Graph call, and removed the caveat that existing Pages policies may not apply."
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-11-25"
+  date: "2026-12-08"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0

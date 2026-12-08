@@ -5,7 +5,7 @@ roadmapId: 578871
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams plans to show AI notes, key points and follow-up tasks for recorded call queue calls in the Queues app on Android and iOS from December 2026. No admin action is required; check recording and licences."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -76,8 +76,8 @@ controls:
     note: "The Set-CsCallQueue reference says this parameter is for Voice Applications private preview customers only, and that saving a queue in Teams admin center removes it; the admin centre page describes assignment as generally available."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-11-03T00:14:11"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-11-19"
     note: "New briefing on intelligent call recap for call queue calls in the Queues app on mobile, covering MC1558032 and the recording template controls."
@@ -89,19 +89,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Correction: the call-answering prerequisite now gives both Learn pages' wording (group or channel on the setup page, Microsoft 365 security groups on the licensing reference); roadmap status updated to Rolling out."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 2
+  status: "verified"
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "5f2ea19cdae2cf74d71d6eaa5b059327"
+  hash: "25e2a9fe9d99048b1aec4962cd013e04"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ Microsoft plans to add intelligent call recap to the Queues app on Microsoft Tea
 
 Microsoft's notice MC1558032 (published 17 November 2026) says the update extends an experience already available on desktop. After rollout, a user opens a recorded call from shared call history and selects **View recap**. The notice says recap is available only for recorded and transcribed call queue calls and only to users who already have access to the recording, and that the feature does not change how call recordings are created, stored or accessed.
 
-The roadmap record lists the item as In development, for Android and iOS, in Worldwide (Standard Multi-Tenant), with a General Availability target of December CY2026. MC1558032 gives a rollout window of early December 2026, expected to complete by mid-December 2026, and says no admin action is required before rollout. Microsoft Learn's intelligent recap page lists the supported call types as PSTN, 1:1 and group peer-to-peer calls and does not name call queue calls, so the behaviour above comes from the roadmap item and the notice.
+The roadmap record lists the item as Rolling out, for Android and iOS, in Worldwide (Standard Multi-Tenant), with a General Availability target of December CY2026. MC1558032 gives a rollout window of early December 2026, expected to complete by mid-December 2026, and says no admin action is required before rollout. Microsoft Learn's intelligent recap page lists the supported call types as PSTN, 1:1 and group peer-to-peer calls and does not name call queue calls, so the behaviour above comes from the roadmap item and the notice.
 
 ## Why it matters
 
@@ -152,7 +156,7 @@ The Auto Attendant and Call Queue licensing page lists no extra Teams Phone lice
 
 **Rollout:** early December 2026 to mid-December 2026 per MC1558032; the roadmap target is December CY2026.
 
-**Prerequisites from Learn:** the Queues app needs Teams Phone and Teams Premium licences. The automatic recording template needs conference mode and shared call history enabled on the call queue, and call answering set to a group or channel.
+**Prerequisites from Learn:** the Queues app needs Teams Phone and Teams Premium licences. The automatic recording template needs conference mode and shared call history enabled on the call queue. The setup page says call answering must use a group or channel, with Users and Shifts unsupported; the licensing reference instead says to use Microsoft 365 security groups to assign representatives, and also excludes Shifts (https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing).
 
 ## Governance guidance
 
@@ -197,10 +201,4 @@ The Queues app can be turned off org-wide in the Teams admin center, but Learn s
 risk: Low. Microsoft's notice MC1558032 says recap is only for recorded and transcribed calls and for users who already have access to the recording, and that recording creation, storage and access do not change.
 cost: Low. The only cost the sources show is admin time to review licences; Queues app users already need Teams Phone and Teams Premium, and a licence specific to recap on call queue calls is not yet published.
 impact: Medium. Calling representatives and supervisors who use the Queues app on Teams mobile are the people who see the new View recap option; other users do not.
--->
-
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites from Learn / behaviour: The automatic recording template needs call answering set to a group or channel. | Found: Call answering must use a group or channel. Users and Shifts are not supported | Fix: Replace the call-answering clause with: 'The setup page says call answering must use a group or channel, with Users and Shifts unsupported; the licensing reference instead says to use Microsoft 365 security groups to assign representatives, and also excludes Shifts (https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing).' Both cited pages were read; report their different wording without resolving it. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-recording-automatic
 -->

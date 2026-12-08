@@ -3,8 +3,8 @@
   "roadmapId": 574362,
   "title": "Microsoft Teams Rooms Pro Management portal: refreshed Analytics & Reports navigation",
   "status": "verified-with-gaps",
-  "date": "2026-11-29",
-  "version": 1,
+  "date": "2026-12-08",
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,131 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 67,
+    "claims": 65,
+    "confirmed": 65,
     "unconfirmed": 0,
-    "contradicted": 1,
+    "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 5
+    "minor": 1
   },
-  "summary": "The rollout dates, automatic arrival and both documented admin paths are supported. Minor corrections should narrow the licensing description to room reports, retain the activity-log privacy qualification, clarify the role-assignment wizard and remove the unmatched Log history checklist instruction. The cited Learn pages opened successfully in this check.",
+  "summary": "The briefing accurately reports the planned navigation refresh, rollout window, existing licensing and surrounding controls. Microsoft's portal guides use different labels for starting a role assignment; this is a minor documentation discrepancy, not a blocking error.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The roadmap product is Microsoft Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap target is December CY2026, not a committed date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap provides no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Desktop is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "Web is a listed platform.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-10-09T22:04:35.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-09T22:04:35\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "title; summary; What's changing",
-      "type": "record",
-      "claim": "Microsoft plans an updated design and simplified Analytics & Reports navigation in the Teams Rooms Pro Management portal.",
-      "status": "supported",
-      "source": "Message Center post MC1537497",
-      "quote": "We are refreshing the Analytics & Reports experience in the Microsoft Teams Rooms Pro Management portal with an updated design and simplified navigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap states that the aim is to make the area more user-friendly.",
+      "claim": "Microsoft is reorganising the Pro Management portal Analytics & Reports area to make it more user-friendly.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are refreshing the way we organize the Analytics & Reports area in the Pro Management portal to make it more user-friendly.",
@@ -146,10 +36,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The notice describes an updated design and simplified navigation.",
+      "status": "supported",
+      "source": "Message Center post MC1537497",
+      "quote": "We are refreshing the Analytics & Reports experience in the Microsoft Teams Rooms Pro Management portal with an updated design and simplified navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "Room analytics will be a new entry point in the left navigation.",
+      "claim": "Room analytics is a new entry point in the left navigation.",
       "status": "supported",
       "source": "Message Center post MC1537497",
       "quote": "New Room analytics and Desk analytics entry points will appear in the left navigation.",
@@ -157,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 4,
       "where": "summary; What's changing; Governance guidance",
       "type": "record",
-      "claim": "Desk analytics will be a new entry point in the left navigation.",
+      "claim": "Desk analytics is a new entry point in the left navigation.",
       "status": "supported",
       "source": "Message Center post MC1537497",
       "quote": "New Room analytics and Desk analytics entry points will appear in the left navigation.",
@@ -168,8 +69,8 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "n": 5,
+      "where": "What's changing; Why it matters; Governance guidance; Open questions",
       "type": "record",
       "claim": "Existing reports will move to their respective Room analytics or Desk analytics pages.",
       "status": "supported",
@@ -179,13 +80,112 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "n": 6,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; Open questions",
       "type": "record",
       "claim": "Recommended Actions will be renamed Recommendations.",
       "status": "supported",
       "source": "Message Center post MC1537497",
       "quote": "Recommended Actions will be renamed to Recommendations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "summary; What's changing; Scope; controls[0].note; Governance controls; rationale: risk",
+      "type": "record",
+      "claim": "No admin action is required, and admins can use the refreshed experience when available.",
+      "status": "supported",
+      "source": "Message Center post MC1537497",
+      "quote": "No action is required. Admins can begin using the refreshed experience in the Microsoft Teams Rooms Pro Management portal when it becomes available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; Why it matters; Scope",
+      "type": "default",
+      "claim": "The refreshed navigation reaches its intended admins without an enablement step, supporting defaultState on.",
+      "status": "supported",
+      "source": "Message Center post MC1537497",
+      "quote": "The Analytics & Reports experience will receive a refreshed design and simplified navigation. ... No action is required. Admins can begin using the refreshed experience in the Microsoft Teams Rooms Pro Management portal when it becomes available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -204,7 +204,7 @@
       "n": 17,
       "where": "What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "Microsoft's notice targets rollout beginning in early December 2026.",
+      "claim": "The notice targets the start of rollout for early December 2026.",
       "status": "supported",
       "source": "Message Center post MC1537497",
       "quote": "General Availability (Worldwide): Rollout will begin in early December 2026 and is expected to complete by late January 2027.",
@@ -215,7 +215,7 @@
       "n": 18,
       "where": "What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "Microsoft expects rollout completion by late January 2027.",
+      "claim": "The notice expects rollout completion by late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1537497",
       "quote": "General Availability (Worldwide): Rollout will begin in early December 2026 and is expected to complete by late January 2027.",
@@ -226,7 +226,7 @@
       "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The notice sets no act-by date.",
+      "claim": "The supplied notice sets no act-by date.",
       "status": "supported",
       "source": "Message Center post MC1537497",
       "quote": "Act by: none",
@@ -235,39 +235,17 @@
     },
     {
       "n": 20,
-      "where": "summary; What's changing; controls[0].note; rationale: risk",
+      "where": "Scope; rationale: impact",
       "type": "record",
-      "claim": "The notice says no admin action is required.",
+      "claim": "The affected audience is admins using the Teams Rooms Pro Management portal.",
       "status": "supported",
       "source": "Message Center post MC1537497",
-      "quote": "No action is required. Admins can begin using the refreshed experience in the Microsoft Teams Rooms Pro Management portal when it becomes available.",
+      "quote": "Who is affected - Admins using the Microsoft Teams Rooms Pro Management portal.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: defaultState; What's changing; Why it matters; Scope",
-      "type": "default",
-      "claim": "The refresh reaches portal admins without an admin enabling it, corresponding to defaultState on.",
-      "status": "supported",
-      "source": "Message Center post MC1537497",
-      "quote": "No action is required. Admins can begin using the refreshed experience in the Microsoft Teams Rooms Pro Management portal when it becomes available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Scope; Why it matters; rationale: impact",
-      "type": "record",
-      "claim": "The notice identifies admins using the Teams Rooms Pro Management portal as the affected audience.",
-      "status": "supported",
-      "source": "Message Center post MC1537497",
-      "quote": "Who is affected\n- Admins using the Microsoft Teams Rooms Pro Management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "rationale: risk",
       "type": "record",
       "claim": "The notice says no compliance considerations were identified.",
@@ -278,43 +256,21 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap and notice describe design, navigation and renaming rather than new data collection.",
-      "status": "supported",
-      "source": "Message Center post MC1537497",
-      "quote": "The Analytics & Reports experience will receive a refreshed design and simplified navigation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Security & identity; Autonomy & actions",
-      "type": "record",
-      "claim": "The supplied change description identifies no new identity, permission or autonomous action.",
-      "status": "supported",
-      "source": "Message Center post MC1537497",
-      "quote": "Existing reports will move to their respective Room analytics or Desk analytics pages.- Recommended Actions will be renamed to Recommendations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "n": 22,
+      "where": "What's changing; Risk assessment; Open questions",
       "type": "absence",
-      "claim": "Learn does not yet document this refreshed portal layout, its report destinations or the new pages' scoping.",
+      "claim": "Learn does not yet describe the refreshed navigation or confirm report locations and scoping on the new pages.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Room analytics\" \"Desk analytics\" \"Recommendations\"; Teams Rooms Pro Management Analytics Reports design refresh. Opened usage-reports, recommended-actions, shared-spaces-insights, rooms-pro-rbac and bookable-desks; results describe existing Teams pages or separate Places analytics.",
+      "quote": "Searched: Teams Rooms Pro Management refreshed Analytics Reports Room analytics Desk analytics refresh opt out delay switch PowerShell. Opened usage-reports, bookable-desks, shared-spaces-insights, recommended-actions and rooms-pro-rbac; these describe the existing navigation and scoping.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 23,
+      "where": "What's changing; Governance guidance",
       "type": "admin-path",
-      "claim": "Existing desk usage reports are under Teams Rooms Pro Management portal > Analytics & Reports > Reports > Desks usage.",
+      "claim": "Learn locates existing desk usage reports at Teams Rooms Pro Management portal > Analytics & Reports > Reports > Desks usage.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
       "quote": "Desk usage reports are located in the Teams Rooms Pro Management portal > Analytics & Reports > Reports > Desks usage.",
@@ -322,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn describes room usage reporting in a Reporting node.",
+      "claim": "The room Usage report documentation describes a Reporting node.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/usage-reports",
       "quote": "There are reports for health and usage that are available in the Reporting node in the Teams Rooms Pro Management portal.",
@@ -333,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 25,
       "where": "What's changing; controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Learn still calls the current recommendations page Recommended Actions.",
+      "claim": "Learn still documents the recommendations page under the name Recommended Actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
       "quote": "The Recommended Actions page in the Teams Rooms Pro Management portal's Analytics & Reports section provides proactive recommendations",
@@ -344,106 +300,51 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Learn documents the existing Analytics & Reports pages as available with Teams Rooms Pro.",
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "record",
+      "claim": "The refresh announcement describes design, navigation and renaming, not new data collection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/usage-reports",
-      "quote": "This feature is available with a Teams Rooms Pro license.",
-      "severity": "minor",
-      "fix": "Replace 'existing Analytics & Reports pages' with 'existing room reports' in licensing.notes, and use 'Learn documents the current room reports as part of Teams Rooms Pro.' at the start of Cost and licensing and in the cost rationale. The cited bookable-desks page separately states: 'These reports are currently in preview and don't require a license to access.'"
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The refresh is an included option inside the already licensed Pro Management product.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "The following table shows the services included in each Teams Rooms license.\nMicrosoft Teams Rooms Pro Management |  | ✔",
+      "source": "Message Center post MC1537497",
+      "quote": "The Analytics & Reports experience will receive a refreshed design and simplified navigation. ... Existing reports will move to their respective Room analytics or Desk analytics pages. ... Recommended Actions will be renamed to Recommendations.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Usage reports feature is available with a Teams Rooms Pro licence.",
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The notice describes no new permission or identity for the refresh.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/usage-reports",
-      "quote": "This feature is available with a Teams Rooms Pro license.",
+      "source": "Message Center post MC1537497",
+      "quote": "No action is required. Admins can begin using the refreshed experience in the Microsoft Teams Rooms Pro Management portal when it becomes available.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Recommended Actions page says at least one Teams Rooms Pro or Teams Shared Devices licence is required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "At least one Teams Rooms Pro or Teams Shared Devices license is required to access the Recommended Actions page.",
-      "severity": "minor",
-      "fix": "Retain the attributed prerequisite, but add: 'The Teams Shared Devices licence is now named Microsoft Teams Shared Space.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license, which states: 'Prior to April 2026, this license was called Microsoft Teams Shared Devices license.'"
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Shared Spaces Insights displays only rooms with an assigned Teams Rooms Pro or Premium licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/shared-spaces-insights",
-      "quote": "Licensing: Only Teams rooms with an assigned Teams Room Pro or Premium license will appear on the Shared Spaces Insights page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Teams Rooms Pro licence includes Microsoft Teams Rooms Pro Management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "Microsoft Teams Rooms Pro Management |  | ✔",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The Pro licence provides detailed device analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "The Teams Rooms Pro license also provides advanced management features like remote device management, conditional access policies, and detailed device analytics.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate licence, meter or price for the layout refresh is published in the cited sources.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Analytics refresh license price meter; Teams Rooms Pro Management Analytics Reports design refresh licensing price meter. Read roadmap, MC1537497, rooms-licensing and Shared Space licensing results; none names a separate refresh charge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 28,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Pro Management data is specific to a room account, not an individual user.",
+      "claim": "Pro Management data collected is specific to a room account, not an individual user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
-      "quote": "Data collected is specific to a room account, not an individual user. Incidental references to an individual user may be present in the activity log during use of the device.",
-      "severity": "minor",
-      "fix": "Add immediately after the room-account statement: 'Incidental references to an individual user may be present in the activity log during use of the device.'"
+      "quote": "Data collected is specific to a room account, not an individual user.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 39,
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Incidental references to individual users may appear in the activity log during device use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
+      "quote": "Incidental references to an individual user may be present in the activity log during use of the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "The Pro Management service does not access live meeting content.",
@@ -454,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Risk assessment: Data exposure",
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Shared Spaces Insights displays utilization only for spaces the user is authorised to view through portal RBAC.",
+      "claim": "Shared Spaces Insights applies portal RBAC and shows only spaces the user is authorised to view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/shared-spaces-insights",
       "quote": "Shared Spaces Insights adheres to role-based access controls in the Pro Management portal, displaying utilization metrics only for spaces the user is authorized to view.",
@@ -465,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Risk assessment: Data exposure",
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "Recommended Actions displays rooms the user is authorised to view through portal RBAC.",
+      "claim": "Recommended Actions applies portal RBAC and shows rooms the user is authorised to view.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
       "quote": "Recommended Actions adheres to role-based access controls in the Teams Rooms Pro Management portal, displaying rooms the user is authorized to view.",
@@ -476,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Risk assessment: Security & identity; controls[1].note; Scope",
+      "n": 33,
+      "where": "Risk assessment: Security & identity; Scope; controls[1].note",
       "type": "role",
       "claim": "Teams Rooms Pro Manager has full portal access, including reports.",
       "status": "supported",
@@ -487,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Risk assessment: Security & identity; controls[1].note; Scope",
+      "n": 34,
+      "where": "Risk assessment: Security & identity; Scope; controls[1].note; Governance guidance",
       "type": "role",
-      "claim": "Site Lead has access to reports.",
+      "claim": "Site Lead has portal report access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
       "quote": "Site Lead: Organizes rooms, has access to reports and can manage tickets.",
@@ -498,7 +399,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 35,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "role",
       "claim": "Global Reader has read-only portal access.",
@@ -509,65 +410,10 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Global Administrator is an Entra role that provides portal access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Global Administrator: Has full access to the Microsoft Teams Rooms Pro Management portal.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Teams Administrator is an Entra role that provides portal access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
-      "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Teams Devices Administrator is an Entra role that provides portal access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service",
-      "quote": "Microsoft Entra built-in roles: Global Administrator, Teams Administrator, Teams Devices Administrator, Global Reader.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Site Technician is a built-in portal role able to use the portal.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Site Technician: Manages tickets for specific rooms. Doesn't have permissions to modify service configurations or organize rooms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Scope",
-      "type": "role",
-      "claim": "Teams Rooms Pro Manager, Site Lead and Site Technician are assigned within the portal rather than as Entra built-in roles.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "For now, the Microsoft Teams Rooms Pro Management portal has three built-in roles: Teams Rooms Pro Manager, Site Lead, and Site Technician.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 36,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Teams Administrator or Teams Devices Administrator assigned through an administrative unit cannot access the portal because administrative units are unsupported.",
+      "claim": "Teams Administrator or Teams Devices Administrator assignments scoped to an administrative unit do not grant portal access because administrative units are unsupported.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
       "quote": "Teams Administrator or Teams Devices Administrator assigned to an Administrative Unit (AU), can't access the Teams Rooms Pro Management portal, as AUs aren't currently supported.",
@@ -575,21 +421,10 @@
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "Rooms hidden from the address book are excluded from Shared Spaces Insights and Recommended Actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "Rooms that are hidden from the address book are not included in Shared Spaces Insights and Recommended Actions pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 37,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Recommended Actions offers device-upgrade suggestions.",
+      "claim": "Recommended Actions provides device-upgrade suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
       "quote": "This section provides proactive recommendations based on device end of support or certification expirations and suggestions on rooms that can be upgraded to Teams Rooms to assist with space planning.",
@@ -597,19 +432,41 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 38,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Recommended Actions offers data-hygiene suggestions.",
+      "claim": "Recommended Actions provides data-hygiene suggestions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "Data Hygiene\nThis section provides proactive recommendations based on device or room account data enabling richer data insights from the portal.",
+      "quote": "Data Hygiene ... This section provides proactive recommendations based on device or room account data enabling richer data insights from the portal.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[2].scope; controls[2].note; Risk assessment: Autonomy & actions",
+      "n": 39,
+      "where": "controls[2].governs; Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "Meeting space optimization recommendations controls Microsoft's use of room, device and usage data for those recommendations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
+      "quote": "To receive meeting space optimization recommendations, an administrator with appropriate access must enable the setting that allows Microsoft to use your room, device, and usage data in the Teams Rooms Pro Management portal for this purpose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "default",
+      "claim": "Meeting space optimization recommendations is off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
+      "quote": "This is a tenant-level setting that is turned off by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].scope; controls[2].note; Governance controls",
       "type": "applicability",
       "claim": "Meeting space optimization recommendations is a tenant-level setting.",
       "status": "supported",
@@ -619,142 +476,219 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[2].note; Risk assessment: Autonomy & actions; Governance guidance",
-      "type": "default",
-      "claim": "Meeting space optimization recommendations is off by default.",
+      "n": 42,
+      "where": "controls[2].note; Governance controls",
+      "type": "role",
+      "claim": "Teams Rooms Pro Manager, Global Administrator and Teams Administrator can change the optimization setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "This setting is turned off by default.",
+      "quote": "The following Teams Rooms Pro Management portal roles have the required access to enable or disable this setting in the portal: - Teams Rooms Pro Manager - Global Administrator - Teams Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The existing Usage reports feature is available with Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/usage-reports",
+      "quote": "This feature is available with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Recommended Actions requires at least one Teams Rooms Pro or Teams Shared Devices licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
+      "quote": "At least one Teams Rooms Pro or Teams Shared Devices license is required to access the Recommended Actions page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Only rooms with an assigned Teams Rooms Pro or Premium licence appear in Shared Spaces Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/shared-spaces-insights",
+      "quote": "Licensing: Only Teams rooms with an assigned Teams Room Pro or Premium license will appear on the Shared Spaces Insights page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Teams Shared Devices is now named Microsoft Teams Shared Space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
+      "quote": "The Microsoft Teams Shared Space license ... Prior to April 2026, this license was called Microsoft Teams Shared Devices license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model is supported by Pro Management being included in the Teams Rooms Pro licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "The following table shows the services included in each Teams Rooms license. ... | Microsoft Teams Rooms Pro Management |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Rooms Pro provides detailed device analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "The Teams Rooms Pro license also provides advanced management features like remote device management, conditional access policies, and detailed device analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence, meter or price for this navigation refresh is published in the cited record, notice or licensing page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management Analytics Reports design refresh licensing price meter. Read roadmap, MC1537497, rooms-licensing, usage-reports and teams-shared-device-license; product/report entitlements are stated, but no separate refresh licence, meter or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Entra Global Administrator role grants portal access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Global Administrator: Has full access to the Microsoft Teams Rooms Pro Management portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Entra Teams Administrator role grants portal access, subject to the stated administrative-unit restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "You can assign the below MIcrosoft Entra built-in roles to groups or users to provide access to Microsoft Teams Rooms Pro management portal ... Teams Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Scope",
+      "type": "role",
+      "claim": "The Entra Teams Devices Administrator role grants portal access, subject to the stated administrative-unit restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "| Features | Permissions | Global Administrator | Teams Administrator | Teams Devices Administrator | Global Reader | ... | Reports | view | ✔ | ✔ | ✔ | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope",
+      "type": "role",
+      "claim": "Site Technician is a portal role that can use the portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Site Technician: Manages tickets for specific rooms. Doesn't have permissions to modify service configurations or organize rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Rooms hidden from the address book are excluded from Shared Spaces Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/shared-spaces-insights",
+      "quote": "Rooms that are hidden from the address book are not included in Shared Spaces Insights and Recommended Actions pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "Rooms hidden from the address book are excluded from Recommended Actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
+      "quote": "Rooms that are hidden from the address book are not included in Shared Spaces Insights and Recommended Actions pages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "Teams Rooms Pro Manager can enable or disable the recommendations setting.",
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No UI or automation switch to delay or opt out of this navigation refresh is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "The following Teams Rooms Pro Management portal roles have the required access to enable or disable this setting in the portal:\n- Teams Rooms Pro Manager",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management Analytics Reports refresh opt out delay PowerShell Graph API switch; refreshed Analytics Reports Room analytics Desk analytics refresh opt out delay switch PowerShell. Read recommended-actions, usage-reports and rooms-pro-management; no refresh switch documented.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "Global Administrator can enable or disable the recommendations setting.",
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Settings > Roles > role > Assignments > Add assignment opens the portal role-assignment wizard.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "Who can change this setting\n- Teams Rooms Pro Manager\n- Global Administrator\n- Teams Administrator",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "Expand Settings > Roles. ... Select the role you want to assign. ... In the role pane, select Assignments > Add assignment. The enrolling-mtrp-managed-service guide instead says: select the Assignments tab and then select Add.",
+      "severity": "minor",
+      "fix": "Retain the path, but add to its note: \"The Accessing the Pro Management portal guide labels the wizard entry button Add rather than Add assignment (https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service#how-to-assign-users-to-the-teams-rooms-pro-manager-role).\""
     },
     {
       "n": 58,
-      "where": "controls[2].note; Governance controls",
-      "type": "role",
-      "claim": "Teams Administrator can enable or disable the recommendations setting.",
+      "where": "controls[1].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "The role-assignment wizard begins with General settings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "Who can change this setting\n- Teams Rooms Pro Manager\n- Global Administrator\n- Teams Administrator",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "On the General settings page, under Assignment properties, enter a name for this assignment.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "where": "controls[1].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Portal role assignment starts at Settings > Roles > role > Assignments > Add assignment in the Teams Rooms Pro Management portal.",
+      "claim": "The assignment wizard continues to Members to select users or security groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "expand Settings > Roles. Select the role you want to assign. In the role pane, select Assignments > Add assignment.",
-      "severity": "minor",
-      "fix": "Keep the documented path and append to controls[1].note: 'This opens the assignment wizard; continue through General settings > Members > Scope.' Also cite https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service and note: 'The portal-access article labels the Teams Rooms Pro Manager entry button Add rather than Add assignment.'"
+      "quote": "On the Members page, in the Search for user or security group box, enter the name of a user or security group in your tenant to which you want to give permissions",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 60,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or PowerShell equivalent is documented for assigning the portal's own report-access roles.",
+      "where": "controls[1].note; Governance controls table; Governance controls",
+      "type": "applicability",
+      "claim": "The wizard's Scope page selects the rooms or room groups a role assignee may manage.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Pro Management portal role assignments API PowerShell Microsoft Graph roles Assignments; \"Teams Rooms Pro\" \"role\" \"API\" \"assign\". Read rooms-pro-rbac and enrolling-mtrp-managed-service; Graph results concern Entra directory roles, not portal roles.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
+      "quote": "On the Scope page, in the Search for room or room group box, type the name of either a room or room group that the user will be allowed to manage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 61,
-      "where": "controls[2].ui; Governance guidance; Governance controls table",
-      "type": "admin-path",
-      "claim": "The recommendations setting is at Teams Rooms Pro Management portal > Settings > General > Meeting space optimization recommendations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "In the Teams Rooms Pro Management portal, go to Settings > General > Meeting space optimization recommendations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "controls[2].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or PowerShell equivalent is documented for changing Meeting space optimization recommendations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Pro Management Meeting space optimization recommendations setting API PowerShell MicrosoftTeams Graph enable disable; \"Meeting space optimization\" \"PowerShell\". Read recommended-actions; returned Skype MeetingRoom and Teams VDI references do not control this setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "controls[0].ui; controls[0].api; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant UI or automation switch to delay or opt out of this Analytics & Reports refresh is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Pro Management Analytics Reports design refresh Room analytics Desk analytics opt out delay switch; \"Teams Rooms\" \"Analytics\" \"refresh\" \"opt\". Read MC1537497, usage-reports, recommended-actions and rooms-pro-management; no refresh opt-out control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Governance guidance: After rollout; Open questions",
-      "type": "admin-path",
-      "claim": "Settings > General > Log history shows when the recommendations setting was enabled or disabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "Teams Rooms Pro Manager, Global Administrator, and Teams Administrator roles can check the log history under Settings > General > Log history to view when this setting was enabled or disabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "controls[2].governs; Risk assessment: Autonomy & actions; Governance controls",
-      "type": "applicability",
-      "claim": "The recommendations setting allows Microsoft to use room, device and usage data for meeting space optimization recommendations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-      "quote": "To receive meeting space optimization recommendations, an administrator with appropriate access must enable the setting that allows Microsoft to use your room, device, and usage data in the Teams Rooms Pro Management portal for this purpose.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "controls[1].governs; controls[1].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Portal role assignments determine users' permissions and room-resource scope.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-      "quote": "Assignments: A list of role assignments defining which users have the configured permissions over the scope of room resource accounts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 67,
       "where": "controls[1].note; Governance controls",
-      "type": "admin-path",
-      "claim": "Microsoft Entra built-in role assignments are managed in the Microsoft Entra admin center, not by the portal-role assignment wizard.",
+      "type": "role",
+      "claim": "Microsoft Entra built-in role assignments are managed in the Microsoft Entra admin center rather than through the portal's role-assignment wizard.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
       "quote": "In the Roles section under Settings, you can view the supported Microsoft Entra built-in roles along with their permissions and current assignments. To add or manage additional assignments, please use the Microsoft Entra Admin center.",
@@ -762,24 +696,57 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "Governance guidance: After rollout; Governance controls",
-      "type": "consistency",
-      "claim": "The checklist instructs readers to check Log history, but that monitoring control has no controls-table row.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check the Meeting space optimization recommendations setting and its entry under Settings > General > Log history. The table lists only refresh opt-out, portal roles and the recommendations setting.",
-      "severity": "minor",
-      "fix": "Replace the After rollout bullet with: 'Check the Meeting space optimization recommendations setting to confirm it is as you recorded it.' This removes the unmatched checklist control without adding a row."
+      "n": 62,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for assigning the portal's own report-access roles is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management portal role assignment API PowerShell Microsoft Graph portal roles Site Lead; site:learn.microsoft.com/powershell/module/teams \"Pro Management\" \"role\". Read rooms-pro-rbac and portal-access search excerpts; no portal-role assignment operation returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The optimization control is at Teams Rooms Pro Management portal > Settings > General > Meeting space optimization recommendations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
+      "quote": "In the Teams Rooms Pro Management portal, go to Settings > General > Meeting space optimization recommendations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or PowerShell operation for the Meeting space optimization recommendations setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Meeting space optimization recommendations\" API PowerShell setting; site:learn.microsoft.com/powershell/module/teams \"Meeting space optimization\". Read recommended-actions in full and search results; the setting is documented through the portal only, with no matching automation operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Open questions",
+      "type": "admin-path",
+      "claim": "The existing optimization setting's Log history is under Settings > General.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
+      "quote": "Teams Rooms Pro Manager, Global Administrator, and Teams Administrator roles can check the log history under Settings > General > Log history to view when this setting was enabled or disabled.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T09:25:38.894Z",
+    "at": "2026-12-08T03:51:02.176Z",
     "summary": {
-      "links": 9,
-      "unreachable": 6,
+      "links": 10,
+      "unreachable": 0,
       "uiPaths": 2,
-      "uiPathsWithMissingWords": 2,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -797,36 +764,41 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/usage-reports",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/shared-spaces-insights",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license",
         "ok": true,
         "status": 200
       }
@@ -837,7 +809,7 @@
         "side": "ui",
         "governs": "Which people hold a portal role with access to reports",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "Roles",
@@ -845,30 +817,20 @@
           "Assignments",
           "Add assignment"
         ],
-        "missing": [
-          "Settings",
-          "Roles",
-          "role",
-          "Assignments",
-          "Add assignment"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Microsoft uses room, device and usage data for meeting space optimization recommendations",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/recommended-actions",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Settings",
           "General",
           "Meeting space optimization recommendations"
         ],
-        "missing": [
-          "Settings",
-          "General",
-          "Meeting space optimization recommendations"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -876,6 +838,12 @@
   "history": [
     {
       "date": "2026-11-22",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 1,
       "model": "gpt-6.1-sol"

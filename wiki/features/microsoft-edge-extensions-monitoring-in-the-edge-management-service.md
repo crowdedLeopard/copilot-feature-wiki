@@ -43,14 +43,17 @@ sources:
   - title: "ExtensionSettings"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings"
     kind: "learn"
+  - title: "EdgeManagementExtensionsFeedbackEnabled"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled"
+    kind: "learn"
+  - title: "Self-host Microsoft Edge extensions"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 552597"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=552597"
     kind: "roadmap"
   - title: "Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional (API)"
     url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata"
-    kind: "learn"
-  - title: "Whether Edge sends data about blocked extensions to the Edge management service (Group Policy (Administrative Templates))"
-    url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled"
     kind: "learn"
 videos: []
 related: ["microsoft-edge-security-update-alerts-in-the-edge-management-service","microsoft-edge-cross-platform-policies-in-the-edge-management-service"]
@@ -69,8 +72,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Settings > Microsoft Edge > Configuration policies > policy > Extensions > Requests > Manage request settings"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions"
-    api: null
-    note: "Set to Enabled. Cloud configuration policies only. Email notification of new requests is set on the same tab."
+    api:
+      kind: "other"
+      call: "Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
+      docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled"
+    note: "Set to Enabled. Cloud policies only. From Edge 160, extensions blocked by ID can't be requested. The registry policy needs EdgeManagementEnabled and blocking set through the service, not Group Policy or Intune."
   - governs: "Whether a requested or installed extension is allowed, blocked or force-installed"
     scope: "group"
     ui:
@@ -93,7 +99,7 @@ controls:
       call: "Registry value DiagnosticData (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata"
     note: "Toggle options: Send optional diagnostic data without URL data, or with URL data. Registry values: 0 Off, 1 RequiredData, 2 OptionalData."
-  - governs: "Whether Edge sends data about blocked extensions to the Edge management service"
+  - governs: "Whether users can send extension installation requests to the Edge management service"
     scope: "user"
     ui:
       surface: "Group Policy (Administrative Templates)"
@@ -103,10 +109,10 @@ controls:
       kind: "other"
       call: "Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled"
-    note: "Requires EdgeManagementEnabled. The policy page does not name the extensions monitoring page."
+    note: "Needs EdgeManagementEnabled, and ExtensionSettings or BlockExternalExtensions set through the service; no requests if either is set by Group Policy or Intune. Enabling it blocks extensions by default unless ExtensionSettings overrides."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-08"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-12-06"
@@ -127,19 +133,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-08"
+    note: "Corrected extension requests: from Edge 160, extensions blocked by ID can't be requested; added the EdgeManagementExtensionsFeedbackEnabled registry policy with its prerequisites, and the self-hosting hybrid-join guidance."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-08"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 82
-  confirmed: 79
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "8d985ad30a7a1e85c63fd926833b6b42"
+  contradicted: 0
+  attempts: 0
+  hash: "fad0a29a75fd41ec6ffd19a9c680f490"
 ---
 
 ## What's changing
@@ -168,7 +178,7 @@ The price of the view is data. Extensions monitoring requires **Enable monitorin
 - Risk scores come from Akamai Security and Spin.AI; Learn says Microsoft does not guarantee the accuracy or completeness of third-party data, and that scores can differ between providers and change over time.
 
 **Autonomy & actions**
-- Changes happen when an administrator selects a request and updates the extension's installation setting within individual configuration policies (row 3). The **Block** option can remove an extension users already installed, and **Force** installs it so users cannot remove it. On Windows, force-installing extensions from outside the Microsoft Edge Add-ons website requires the device to be joined to a Microsoft Active Directory domain or Microsoft Azure Active Directory ([ExtensionSettings](https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings)).
+- Changes happen when an administrator selects a request and updates the extension's installation setting within individual configuration policies (row 3). The **Block** option can remove an extension users already installed, and **Force** installs it so users cannot remove it. On Windows, force-installing extensions from outside the Microsoft Edge Add-ons website requires the device to be joined to a Microsoft Active Directory domain or Microsoft Azure Active Directory ([ExtensionSettings](https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings)). For self-hosted extensions, Microsoft's separate guidance says they won't work for Microsoft Entra joined devices unless they're Microsoft Entra hybrid joined ([Self-host Microsoft Edge extensions](https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore)); the two pages differ.
 
 **Change & support**
 - By default, conflicting GPO or MDM settings override management service settings, so a decision taken from this page may not apply where ExtensionSettings is already set locally; EdgeManagementPolicyOverridesPlatformPolicy can reverse that precedence.
@@ -184,7 +194,7 @@ No meter or charge for this feature is published at the time of writing (Decembe
 
 - **Who configures it:** holders of the Microsoft Edge Administrator role, in the Microsoft 365 admin center under **Settings > Microsoft Edge**. Learn notes GDAP roles are not fully supported.
 - **Who is reported on:** managed users on Windows devices whose Edge profile is signed in with an identity from the managing tenant; for a user on several devices, only the most recently signed-in device.
-- **Extension requests:** available only in Cloud configuration policies, and only where **Manage request settings** is set to **Enabled** for that policy.
+- **Extension requests:** available only in Cloud configuration policies, and only where **Manage request settings** is set to **Enabled** for that policy. Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules, but not extensions explicitly blocked by extension ID; blocking an extension by ID rejects the request and shows it as blocked in the store.
 - **Preview parts:** the third-party risk scores are in public preview.
 - **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). Learn states that the Microsoft Edge management service is currently not available to customers with GCC plans.
 - **Platforms:** the roadmap lists Web; Learn states the extensions data comes from Windows devices only.
@@ -199,7 +209,7 @@ No meter or charge for this feature is published at the time of writing (Decembe
 ### At rollout
 - Turn on **Enable monitoring dashboard**, then **Extensions monitoring**, under Settings > Microsoft Edge in the Microsoft 365 admin center.
 - Set **Manage request settings** to **Enabled** on the Requests tab of each chosen configuration policy.
-- Tell users how a request for a blocked extension is handled and that it can take up to 24 hours to reach administrators.
+- Tell users how a request for a blocked extension is handled, that from Microsoft Edge version 160 extensions explicitly blocked by extension ID can't be requested, and that a request can take up to 24 hours to reach administrators.
 
 ### After rollout
 - Review the installed extensions list and the risk assessment scores for each deployed version on a fixed schedule, starting with the most widely installed.
@@ -213,16 +223,18 @@ No meter or charge for this feature is published at the time of writing (Decembe
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether extensions monitoring collects and shows the tenant's extension inventory</strong><br><small>Tenant</small><br><small class="controls__note">Opt-in. Learn does not name the tab holding the toggles. The toggle configures CloudProfileReportingEnabled, which the Edge policy reference does not list (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Enable monitoring dashboard › Extensions monitoring <a href="https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users covered by a configuration policy can request blocked extensions</strong><br><small>Group</small><br><small class="controls__note">Set to Enabled. Cloud configuration policies only. Email notification of new requests is set on the same tab.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Requests › Manage request settings <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users covered by a configuration policy can request blocked extensions</strong><br><small>Group</small><br><small class="controls__note">Set to Enabled. Cloud policies only. From Edge 160, extensions blocked by ID can't be requested. The registry policy needs EdgeManagementEnabled and blocking set through the service, not Group Policy or Intune.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Requests › Manage request settings <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a requested or installed extension is allowed, blocked or force-installed</strong><br><small>Group</small><br><small class="controls__note">installation_mode values include blocked and force_installed. On Windows, force-installing extensions from outside the Microsoft Edge Add-ons website needs an Active Directory domain or Microsoft Azure Active Directory join.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › extension › Manage installation policy <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionSettings (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional</strong><br><small>Tenant</small><br><small class="controls__note">Toggle options: Send optional diagnostic data without URL data, or with URL data. Registry values: 0 Off, 1 RequiredData, 2 OptionalData.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Enable version monitoring <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value DiagnosticData (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Edge sends data about blocked extensions to the Edge management service</strong><br><small>User</small><br><small class="controls__note">Requires EdgeManagementEnabled. The policy page does not name the extensions monitoring page.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Manageability › Microsoft Edge management extensions feedback enabled <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can send extension installation requests to the Edge management service</strong><br><small>User</small><br><small class="controls__note">Needs EdgeManagementEnabled, and ExtensionSettings or BlockExternalExtensions set through the service; no requests if either is set by Group Policy or Intune. Enabling it blocks extensions by default unless ExtensionSettings overrides.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Manageability › Microsoft Edge management extensions feedback enabled <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 All management service controls need the Microsoft Edge Administrator role; the service has no finer role restrictions of its own, unlike Intune policies, where Intune role-based access control applies. By default, conflicting GPO or MDM settings override management service settings; EdgeManagementPolicyOverridesPlatformPolicy can reverse that precedence ([Control policy source precedence](https://learn.microsoft.com/deployedge/microsoft-edge-management-service#control-policy-source-precedence)). Between conflicting Cloud configuration policies, the higher priority wins (0 is highest); Intune configuration policies do not have priority, and their conflicts are not automatically resolved.
 
-The **Extensions monitoring** toggle configures `CloudProfileReportingEnabled` in a configuration policy, but the Edge policy reference lists no policy of that name, and no automation equivalent is documented at the time of writing (December 2026). The extensions monitoring page names its prerequisite toggle **Enable monitoring dashboard**, while the monitoring dashboard page names its toggle **Enable version monitoring**; treat them as the same switch only after checking the console. EdgeManagementExtensionsFeedbackEnabled (row 5) controls whether Edge sends data about blocked extensions to the management service; its page does not name the extensions monitoring page.
+The **Extensions monitoring** toggle configures `CloudProfileReportingEnabled` in a configuration policy, but the Edge policy reference lists no policy of that name, and no automation equivalent is documented at the time of writing (December 2026). The extensions monitoring page names its prerequisite toggle **Enable monitoring dashboard**, while the monitoring dashboard page names its toggle **Enable version monitoring**; treat them as the same switch only after checking the console.
+
+EdgeManagementExtensionsFeedbackEnabled (rows 2 and 5) controls whether Edge lets users send extension installation requests to the management service when an extension is blocked. EdgeManagementEnabled must be enabled, and ExtensionSettings or BlockExternalExtensions must be configured through the Edge management service; requests aren't sent if either is set through Group Policy or Microsoft Intune, even if also configured in the management service or merged with PolicyDictionaryMultipleSourceMergeList. Enabling it blocks extensions by default unless overridden in ExtensionSettings.
 
 ## Open questions
 
@@ -236,14 +248,4 @@ The **Extensions monitoring** toggle configures `CloudProfileReportingEnabled` i
 risk: Low. Nothing is collected until an administrator turns on two toggles; turning them on sends extension reports to the Edge management service.
 cost: Low. No licence or meter specific to extensions monitoring is published; the known cost is administrator time to review the inventory and the request queue.
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
--->
-
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Scope: Extension requests; Governance guidance: At rollout / behaviour: Enabling Manage request settings allows policy users to request blocked extensions, without qualifying the blocking method. | Found: Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules. Extensions explicitly blocked by extension ID can't be requested; blocking an extension by ID rejects the request and shows it as blocked in the store. | Fix: Qualify the request-setting note and Scope statement: 'Set Manage request settings to Enabled. Starting in Edge 160, users can request extensions blocked by default block-all or store-level rules, but not extensions explicitly blocked by extension ID; blocking by ID rejects the request and shows it as blocked in the store.' Keep the Cloud-policy qualification. Use this same restriction when explaining the request process in the rollout guidance. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions
-- [contradicted, blocker] controls[1].api; Governance controls table / absence: An automation control for allowing blocked-extension installation requests is not documented. | Found: Controls whether Microsoft Edge lets users send extension installation requests to the Microsoft Edge management service when an extension is blocked. Value name: EdgeManagementExtensionsFeedbackEnabled Value type: REG_DWORD | Fix: Replace controls[1].api null with kind 'other', call 'Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge', and docs https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled. Qualify the note: 'Enabling this policy blocks extensions by default unless overridden in ExtensionSettings. EdgeManagementEnabled must be enabled, and ExtensionSettings or BlockExternalExtensions must be configured through the Edge management service; requests are not sent when either blocking policy is set through Group Policy or Intune, even if also configured in the service or merged with PolicyDictionaryMultipleSourceMergeList.' Retain the Edge 160 request restriction described in the request-setting correction. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled
-- [contradicted, blocker] controls[4].governs, note; Governance controls table and notes / applicability: Row 5 presents the feedback policy as a blocked-extension reporting switch with EdgeManagementEnabled as its stated prerequisite. | Found: 'ExtensionSettings' or 'BlockExternalExtensions' must also be configured through the Microsoft Edge management service. Requests aren't sent if either policy is set through Group Policy or Microsoft Intune | Fix: Narrow controls[4].governs and the matching prose to 'Whether users can send extension installation requests to the Edge management service'. Keep the EdgeManagementEnabled requirement and add: 'ExtensionSettings or BlockExternalExtensions must be configured through the Edge management service. Requests are not sent when either is set through Group Policy or Intune, even if also configured in the service or merged with PolicyDictionaryMultipleSourceMergeList. Enabling feedback blocks extensions by default unless overridden in ExtensionSettings.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].note; Risk assessment: Autonomy & actions / applicability: On Windows, force-installing extensions outside Edge Add-ons requires Active Directory domain join or Microsoft Azure Active Directory join. | Found: On Windows instances, apps and extensions from outside the Microsoft Edge Add-ons website can only be forced installed if the instance is joined to a Microsoft Active Directory domain or joined to Microsoft Azure Active Directory | Fix: Append to this sentence and controls[2].note: 'For self-hosted extensions, Microsoft's separate guidance says Entra-joined devices must be hybrid joined; the two pages differ.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore, which states: 'Self-hosted extensions won't work for Microsoft Entra joined devices unless they're Microsoft Entra hybrid joined.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings
 -->

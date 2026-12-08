@@ -5,7 +5,7 @@ roadmapId: 574362
 topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft is redesigning Analytics & Reports in the Teams Rooms Pro Management portal: new Room analytics and Desk analytics navigation, and Recommended Actions renamed Recommendations. No admin action is required."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Learn documents the existing Analytics & Reports pages as available with Teams Rooms Pro (Recommended Actions: Teams Rooms Pro or Teams Shared Devices). No separate licence or price for the refresh is published."
+  notes: "Learn documents the existing room reports as available with Teams Rooms Pro (Recommended Actions: Teams Rooms Pro or Teams Shared Devices, now named Microsoft Teams Shared Space). No separate licence or price for the refresh is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-rooms","pro-management-portal","analytics"]
 sources:
@@ -49,6 +49,9 @@ sources:
   - title: "Setting up Bookable Desks in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks"
     kind: "learn"
+  - title: "Microsoft Teams Shared Space licensing"
+    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-portal","microsoft-teams-building-level-insights-on-the-pro-management-portal-recommended-actions-p","microsoft-teams-standard-and-basic-licensed-teams-rooms-on-windows-in-the-pro-management-p","microsoft-teams-one-stop-admin-portal-for-teams-devices-with-teams-rooms-pro-management"]
 controls:
@@ -64,7 +67,7 @@ controls:
       path: "Settings > Roles > role > Assignments > Add assignment"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac"
     api: null
-    note: "Manages the portal's own roles; Microsoft Entra built-in roles are assigned in the Microsoft Entra admin center. Learn's role table gives Teams Rooms Pro Manager and Site Lead report access."
+    note: "Learn's role table gives Teams Rooms Pro Manager and Site Lead report access; Entra built-in roles are assigned in the Entra admin center. This opens the assignment wizard; continue through General settings > Members > Scope."
   - governs: "Whether Microsoft uses room, device and usage data for meeting space optimization recommendations"
     scope: "tenant"
     ui:
@@ -75,8 +78,8 @@ controls:
     note: "Tenant-level, off by default. Roles: Teams Rooms Pro Manager, Global Administrator, Teams Administrator. Documented under the Recommended Actions page name."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-10-09T22:04:35"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-22"
     note: "First briefing for this item, from the roadmap record, MC1537497 and current Learn pages, which do not yet describe the refreshed layout."
@@ -84,19 +87,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Status updated to Rolling out; licensing narrowed to the room reports; noted Teams Shared Devices is now Teams Shared Space; added the activity-log caveat and role-assignment wizard steps; removed the Log history check."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 1
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "7f18ac35aadba4cc6db01c7939522e12"
+  hash: "dfcb0d0cc1efc25239b93ad6d4bd888b"
 ---
 
 ## What's changing
@@ -105,7 +112,7 @@ Microsoft is reorganising the Analytics & Reports area of the Microsoft Teams Ro
 
 Microsoft Learn does not yet describe the refreshed layout, so what is said above about the change comes from the notice and the roadmap. The Learn pages today describe the current layout, and they label it in different ways: desk usage reports sit under Analytics & Reports > Reports > Desks usage, the room Usage report is described under a Reporting node, and the Recommended Actions page is still called that. Expect the paths in those articles to change.
 
-The roadmap item is In development, with a target of December CY2026, for Worldwide (Standard Multi-Tenant), General Availability, on Desktop and Web. MC1537497 (published 2026-11-03) says rollout will begin in early December 2026 and is expected to complete by late January 2027. It sets no act-by date and says no action is required. Admins can begin using the refreshed experience when it becomes available. These dates are Microsoft's targets.
+The roadmap item is Rolling out, with a target of December CY2026, for Worldwide (Standard Multi-Tenant), General Availability, on Desktop and Web. MC1537497 (published 2026-11-03) says rollout will begin in early December 2026 and is expected to complete by late January 2027. It sets no act-by date and says no action is required. Admins can begin using the refreshed experience when it becomes available. These dates are Microsoft's targets.
 
 ## Why it matters
 
@@ -116,7 +123,7 @@ If nobody acts, admins will see the refreshed navigation when it reaches the ten
 ## Risk assessment
 
 **Data exposure**
-- The notice and the roadmap describe design, navigation and renaming only; neither describes new data collection. Learn states that Pro Management data is specific to a room account, not an individual user, and that the service does not access the live content of a meeting.
+- The notice and the roadmap describe design, navigation and renaming only; neither describes new data collection. Learn states that Pro Management data is specific to a room account, not an individual user. Incidental references to an individual user may be present in the activity log during use of the device. Learn also says the service does not access the live content of a meeting.
 - Learn says Shared Spaces Insights and Recommended Actions show only the rooms a user is authorised to view under the portal's role-based access control. Confirm the same scoping on the new Room analytics and Desk analytics pages, which Learn does not yet describe.
 
 **Security & identity**
@@ -131,7 +138,7 @@ If nobody acts, admins will see the refreshed navigation when it reaches the ten
 
 ## Cost and licensing
 
-Learn documents the current Analytics & Reports pages as part of Teams Rooms Pro. The Usage reports page says the feature is available with a Teams Rooms Pro licence, the Recommended Actions page says at least one Teams Rooms Pro or Teams Shared Devices licence is required to access it, and the Shared Spaces Insights page says only rooms with an assigned Teams Rooms Pro or Premium licence appear. The Teams Rooms licences page lists Microsoft Teams Rooms Pro Management in the Pro licence, and says the Pro licence provides detailed device analytics.
+Learn documents the current room reports as part of Teams Rooms Pro. The Usage reports page says the feature is available with a Teams Rooms Pro licence, the Recommended Actions page says at least one Teams Rooms Pro or Teams Shared Devices licence is required to access it, and the Shared Spaces Insights page says only rooms with an assigned Teams Rooms Pro or Premium licence appear. The Teams Shared Devices licence is now named Microsoft Teams Shared Space ([Microsoft Teams Shared Space licensing](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license)). The Teams Rooms licences page lists Microsoft Teams Rooms Pro Management in the Pro licence, and says the Pro licence provides detailed device analytics.
 
 No separate licence, meter or price for the refreshed experience is published in the roadmap item, the notice or the Teams Rooms licences page. The indirect cost is admin time: updating documentation and telling portal users where reports moved.
 
@@ -155,7 +162,7 @@ Learn lists these roles as able to use the portal: Global Administrator, Teams A
 - Update internal documentation and training with the new locations and the Recommendations name.
 
 ### After rollout
-- Check the Meeting space optimization recommendations setting and its entry under Settings > General > Log history, to confirm it is as you recorded it.
+- Check the Meeting space optimization recommendations setting to confirm it is as you recorded it.
 - Re-read the Learn articles for Usage reports, Shared Spaces Insights and Recommended Actions as Microsoft updates them, and align your documents to them.
 
 ## Governance controls
@@ -166,7 +173,7 @@ Learn lists these roles as able to use the portal: Global Administrator, Teams A
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Delaying or opting out of the refreshed Analytics &amp; Reports experience</strong><br><small>Tenant</small><br><small class="controls__note">Learn documents no such switch at the time of writing (November 2026). The notice says no action is required.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which people hold a portal role with access to reports</strong><br><small>User</small><br><small class="controls__note">Manages the portal's own roles; Microsoft Entra built-in roles are assigned in the Microsoft Entra admin center. Learn's role table gives Teams Rooms Pro Manager and Site Lead report access.</small></td><td data-label="Admin UI"><strong>Microsoft Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which people hold a portal role with access to reports</strong><br><small>User</small><br><small class="controls__note">Learn's role table gives Teams Rooms Pro Manager and Site Lead report access; Entra built-in roles are assigned in the Entra admin center. This opens the assignment wizard; continue through General settings &gt; Members &gt; Scope.</small></td><td data-label="Admin UI"><strong>Microsoft Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Microsoft uses room, device and usage data for meeting space optimization recommendations</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-level, off by default. Roles: Teams Rooms Pro Manager, Global Administrator, Teams Administrator. Documented under the Recommended Actions page name.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › Meeting space optimization recommendations <a href="https://learn.microsoft.com/microsoftteams/rooms/recommended-actions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -184,16 +191,12 @@ To change the Meeting space optimization recommendations setting, Learn lists Te
 
 <!-- rationale
 risk: Low. Microsoft's notice MC1537497 describes a design, navigation and rename change only, and says no action is required and no compliance considerations were identified.
-cost: Low. The only cost the sources show is admin time to update runbooks; no separate licence or price for the refresh is published, and the existing reports are documented as part of Teams Rooms Pro.
+cost: Low. The only cost the sources show is admin time to update runbooks; no separate licence or price for the refresh is published. Learn documents the current room reports as part of Teams Rooms Pro.
 impact: Low. Only admins who use the Pro Management portal see it; the notice names admins using the portal as the people affected.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; rationale: cost / licensing: Learn documents the existing Analytics & Reports pages as available with Teams Rooms Pro. | Found: This feature is available with a Teams Rooms Pro license. | Fix: Replace 'existing Analytics & Reports pages' with 'existing room reports' in licensing.notes, and use 'Learn documents the current room reports as part of Teams Rooms Pro.' at the start of Cost and licensing and in the cost rationale. The cited bookable-desks page separately states: 'These reports are currently in preview and don't require a license to access.' | Source: https://learn.microsoft.com/microsoftteams/rooms/usage-reports
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The Recommended Actions page says at least one Teams Rooms Pro or Teams Shared Devices licence is required. | Found: At least one Teams Rooms Pro or Teams Shared Devices license is required to access the Recommended Actions page. | Fix: Retain the attributed prerequisite, but add: 'The Teams Shared Devices licence is now named Microsoft Teams Shared Space.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license, which states: 'Prior to April 2026, this license was called Microsoft Teams Shared Devices license.' | Source: https://learn.microsoft.com/microsoftteams/rooms/recommended-actions
-- [supported, minor] Risk assessment: Data exposure / behaviour: Pro Management data is specific to a room account, not an individual user. | Found: Data collected is specific to a room account, not an individual user. Incidental references to an individual user may be present in the activity log during use of the device. | Fix: Add immediately after the room-account statement: 'Incidental references to an individual user may be present in the activity log during use of the device.' | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-management
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls table / admin-path: Portal role assignment starts at Settings > Roles > role > Assignments > Add assignment in the Teams Rooms Pro Management portal. | Found: expand Settings > Roles. Select the role you want to assign. In the role pane, select Assignments > Add assignment. | Fix: Keep the documented path and append to controls[1].note: 'This opens the assignment wizard; continue through General settings > Members > Scope.' Also cite https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service and note: 'The portal-access article labels the Teams Rooms Pro Manager entry button Add rather than Add assignment.' | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to check Log history, but that monitoring control has no controls-table row. | Found: Check the Meeting space optimization recommendations setting and its entry under Settings > General > Log history. The table lists only refresh opt-out, portal roles and the recommendations setting. | Fix: Replace the After rollout bullet with: 'Check the Meeting space optimization recommendations setting to confirm it is as you recorded it.' This removes the unmatched checklist control without adding a row.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Settings > Roles > role > Assignments > Add assignment opens the portal role-assignment wizard. | Found: Expand Settings > Roles. ... Select the role you want to assign. ... In the role pane, select Assignments > Add assignment. The enrolling-mtrp-managed-service guide instead says: select the Assignments tab and then select Add. | Fix: Retain the path, but add to its note: "The Accessing the Pro Management portal guide labels the wizard entry button Add rather than Add assignment (https://learn.microsoft.com/microsoftteams/rooms/enrolling-mtrp-managed-service#how-to-assign-users-to-the-teams-rooms-pro-manager-role)." | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac
 -->

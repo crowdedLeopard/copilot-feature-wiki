@@ -4,8 +4,8 @@ slug: "microsoft-teams-shared-call-history-in-the-queues-app-on-mobile"
 roadmapId: 578858
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Call queue representatives and supervisors get shared call history in the Queues app on Teams mobile from early December 2026. Needs Teams Premium; no new admin action required, but tell queue staff."
-status: "in-development"
+summary: "Shared call history for call queues is rolling out to the Queues app on Teams mobile from early December 2026. It needs Teams Premium; Microsoft asks for no admin action, but queue staff should be told."
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "Microsoft Learn says users must have a Teams Phone and a Teams Premium licence to use the Queues app, and MC1556098 says shared call history in the Queues app is included with a Teams Premium licence. No mobile-specific price is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["teams","teams-phone","call-queues","mobile","queues-app","shared-call-history","licensing"]
+tags: ["teams","teams-phone","teams-premium","call-queues","mobile","queues-app","shared-call-history","licensing"]
 sources:
   - title: "Microsoft 365 Roadmap 578858"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=578858"
@@ -43,14 +43,14 @@ sources:
   - title: "Reference - Voice applications prerequisites and licensing"
     url: "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing"
     kind: "learn"
-  - title: "New-CsSharedCallHistoryTemplate"
+  - title: "Which shared call history categories are visible, and to whom (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps"
     kind: "learn"
-  - title: "Set-CsCallQueue"
+  - title: "Which call queues have shared call history (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-multi-line-call-history-tabs-in-the-calls-app","microsoft-teams-real-time-queue-metrics-in-the-queues-app-on-mobile","microsoft-teams-copilot-in-the-queues-app-on-mobile","microsoft-teams-automatic-recording-indicator-for-call-queue-calls-on-mobile","microsoft-teams-automatic-recording-and-transcription-for-teams-call-queues"]
+related: ["microsoft-teams-shared-call-history-in-queues-app","teams-premium","microsoft-teams-real-time-queue-metrics-in-the-queues-app-on-mobile","microsoft-teams-copilot-in-the-queues-app-on-mobile","microsoft-teams-intelligent-call-recap-for-call-queue-calls-on-mobile"]
 controls:
   - governs: "Which shared call history categories are visible, and to whom"
     scope: "other"
@@ -76,8 +76,8 @@ controls:
     note: "Conference mode must be on. The setup steps say General info, but the page's August 17, 2026 change log says template assignment moved to Templates, as the call queue guide has it."
 confidence: "high"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-11-04T00:02:09"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-19"
     note: "First briefing for this roadmap item, covering MC1556098 and the Learn pages for shared call history templates and the Queues app."
@@ -89,91 +89,94 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
-version: 2
+  - date: "2026-12-08"
+    note: "Status moved to Rolling out; rollout window now current, history limit updated to per voice application, Queues app cloud availability added, and two Set-CsCallQueue notes dropped."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-11-25"
-  version: 2
+  date: "2026-12-08"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "ebf70092b2a156723b8dd7942a79c15c"
+  hash: "b2781a6f20718d4d20804a17d7cdb4e1"
 ---
 
 ## What's changing
 
-Microsoft plans to bring shared call history to the Queues app on Teams mobile (Android and iOS). Representatives and supervisors with access can see calls handled across their call queue, including missed, answered, outgoing and voicemail calls, according to Microsoft's notice MC1556098.
+Shared call history is coming to the Queues app on Teams mobile (Android and iOS). Representatives and supervisors with access can see calls handled across their call queue, including missed, answered, outgoing and voicemail calls, according to Microsoft's notice MC1556098, which describes this as extending the existing desktop experience to mobile.
 
 Per that notice, users can filter by resolution status and tap a call to see the caller, call type, time, voicemail or forwarding information and a timeline of the call's progress through the queue. The system marks missed calls as Unresolved. Users can change a missed call to In progress or Resolved, and all queue members with access to shared call history can see the new status, who changed it and when. Users without shared call history enabled continue to see only their personal call history.
 
-The notice says rollout begins in early December 2026 and is expected to complete by mid-December 2026 for Worldwide. The roadmap item is In development with a target of December CY2026, release phase General Availability, for Android and iOS, and lists only Worldwide (Standard Multi-Tenant). The notice says no new administrative action is required and that shared call history on mobile uses the same administrative settings as the desktop experience.
+The roadmap item is now Rolling out, with a target of December CY2026, release phase General Availability, on Android and iOS, and lists Worldwide (Standard Multi-Tenant) only. MC1556098 says Worldwide rollout begins in early December 2026 and is expected to complete by mid-December 2026. The notice says no new administrative action is required and that shared call history on mobile uses the same administrative settings as the desktop experience; it sets no act-by date.
 
 ## Why it matters
 
-If your queue staff already have shared call history, MC1556098 says eligible users automatically receive the mobile experience, so this arrives without an admin decision. The practical effect is that missed-call statuses can now be changed from phones, which is where duplicate callbacks or ignored follow-ups arise if staff do not know the status is shared.
+If your queues already use shared call history, MC1556098 says eligible users automatically receive the mobile experience, so this arrives during December 2026 without an admin decision. The practical effect is that missed-call statuses can now be changed from phones, which is where duplicate callbacks or ignored follow-ups arise if staff do not know the status is shared.
 
-If you have not enabled shared call history, nothing in the notice says it will be switched on for you: it says you can enable it by creating a Shared Call History template and assigning it to call queues. Plan the communication the notice recommends, particularly how to update missed-call statuses.
+If you have not enabled shared call history, the notice does not say it will be switched on for you: it says you can enable it by creating a Shared Call History template and assigning it to call queues. Either way, give queue staff the briefing the notice recommends, particularly on how to update missed-call statuses.
 
 ## Risk assessment
 
 **Data exposure**
 
-- Shared call history shows call participants, call times and duration, missed calls, shared voicemails and call status (Learn: planning page for shared call history). Mobile puts that data on phones. Who sees it is set by the template's **Incoming missed calls permission** and **Answered and outbound calls permission** levels, which the controls table covers.
-- Learn's cmdlet reference lists the values None, AuthorizedUsersOnly and AuthorizedUsersAndAgents for those two template settings. A template set to AuthorizedUsersAndAgents shows that category to representatives as well as authorised users, on mobile as on desktop.
+- Learn's planning page says shared call history shows missed calls, shared voicemails, the status of each call log, call times and duration, and call participants. Mobile puts that data on phones. Who sees it is set by the template's **Incoming missed calls permission** and **Answered and outbound calls permission** levels, which the controls table covers.
+- The cmdlet reference lists the values None, AuthorizedUsersOnly and AuthorizedUsersAndAgents for those two template settings. A template set to AuthorizedUsersAndAgents shows that category to representatives as well as authorised users.
 
 **Security & identity**
 
-- Access follows the existing template and Queues app licensing; the notice names no new identity or permission model for mobile. Confirm that representatives' phones are covered by your device management policy, since the call data is now available on them.
+- The notice names no new identity or permission model for mobile: it says mobile uses the same administrative settings as desktop. Check that representatives' phones are covered by your device management policy, since the call data is now available on them.
 
 **Autonomy & actions**
 
-- Users can set missed calls to In progress or Resolved, and every queue member with access sees the change, who made it and when (MC1556098). A wrong status from a phone is visible to the whole queue, so brief staff on its meaning.
+- Users can set missed calls to In progress or Resolved, and every queue member with access sees the change, who made it and when (MC1556098). A wrong status set from a phone is visible to the whole queue, so brief staff on what each status means.
 
 **Change & support**
 
-- Expect questions from queue staff when the mobile screens appear in December 2026. Eligible users receive the experience automatically if shared call history is already in use (MC1556098).
-- Learn lists Teams Phone and Teams Premium as licences needed for the Queues app and says a newly licensed user can wait up to 48 hours for the app to appear.
+- Expect questions from queue staff as the mobile screens appear during December 2026.
+- Learn says that once a user is licensed for Teams Premium, it can take up to 48 hours for the Queues app to be available in the Teams client, which matters for staff licensed late.
 
 ## Cost and licensing
 
-Learn's Queues app page says users must have a Teams Phone and a Teams Premium licence to use the Queues app, and the voice applications licensing page says all Queues app users require a Teams Premium licence. MC1556098 says shared call history in the Queues app is included with a Teams Premium licence. The Learn planning page for shared call history lists the Auto Attendant and Call Queue licensing (at least one Teams Phone licence) and the Queues app licensing as its requirements.
+Learn's Queues app page says users must have a Teams Phone and a Teams Premium licence to use the Queues app, and the voice applications licensing page says all Queues app users require a Teams Premium licence. MC1556098 says shared call history in the Queues app is included with a Teams Premium licence. The shared call history planning page lists the Auto Attendant and Call Queue licensing (at least one Teams Phone licence) and the Queues app licensing as its requirements.
 
-Neither the roadmap record nor MC1556098 names a separate licence or charge for the mobile experience, and no price or meter for it appears on the pages cited. Budget for Teams Premium only for staff who are not yet licensed. Other costs are staff time for communication and training.
+Neither the roadmap record nor MC1556098 names a separate licence or charge for the mobile experience, and the licensing page publishes no separate price for it. Budget for Teams Premium only for queue staff who are not yet licensed. Other costs are staff time for communication.
 
 ## Scope
 
-**Who:** representatives and supervisors with access to shared call history in the Queues app (MC1556098). Access is decided by the template permission levels and, for supervisors, authorised-user setup.
+**Who:** representatives and supervisors with access to shared call history in the Queues app (MC1556098). Access is decided by the template's permission levels.
 
-**Platforms:** Microsoft Teams mobile on Android and iOS, per the roadmap record. Learn lists iOS and Android mobile clients among those that support the Queues app.
+**Platforms:** Teams mobile on Android and iOS, per the roadmap record. Learn lists iOS and Android mobile clients among those that support the Queues app.
 
-**Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant) only; the notice gives a Worldwide rollout schedule.
+**Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant) only; the notice gives a Worldwide rollout schedule. Learn says the Queues app itself is available in Commercial, GCC, GCC High and DoD environments.
 
-**Prerequisites from Learn:** conference mode must be enabled on the call queue, and Set-CsCallQueue's reference says shared call history is not available when a Teams channel is used for queue membership. Users must be in at least one call queue to use the Queues app.
+**Prerequisites from Learn:** conference mode must be enabled on the call queue for shared call history, and users must be in at least one call queue to use the Queues app. The planning page says shared call history shows the last 3,000 entries, or 6 months of calls, per voice application.
 
-**Rollout:** early December 2026 to mid-December 2026 per MC1556098; the roadmap target is December CY2026.
+**Rollout:** early December 2026 to mid-December 2026 per MC1556098; the roadmap status is Rolling out with a target of December CY2026.
 
 ## Governance guidance
 
 ### Before rollout
 
-- List the call queues that have a Shared call history template, and check each template's two permission levels in the Teams admin center before the mobile screens appear.
+- List the call queues that have a Shared call history template, and check each template's two permission levels in the Teams admin center.
 - Draft guidance for queue staff on the Unresolved, In progress and Resolved statuses, as MC1556098 recommends.
 
 ### At rollout
 
-- Tell representatives and supervisors that the Queues app on mobile shows shared call history from early December 2026 if their queue has a template.
-- Watch Message center for MC1556098 updates and the roadmap item for status changes; rollout is expected to finish by mid-December 2026.
+- Tell representatives and supervisors that the Queues app on mobile shows shared call history during December 2026 if their queue has a template.
 - Create and assign a Shared call history template only for the queues where you want the history shared.
+- Watch Message center for updates to MC1556098; rollout is expected to finish by mid-December 2026.
 
 ### After rollout
 
-- Ask supervisors whether missed calls are being followed up once rather than twice, which is the outcome the notice describes.
+- Ask supervisors whether missed calls are being followed up once rather than twice, the outcome the notice describes.
 - Review the template permission levels if representatives report seeing calls or voicemails they should not.
-- Re-check the Learn pages for shared call history for any mobile-specific limits added after rollout.
 
 ## Governance controls
 
@@ -187,21 +190,19 @@ Neither the roadmap record nor MC1556098 names a separate licence or charge for 
 </tbody>
 </table>
 
-Shared call history on mobile uses the same administrative settings as the desktop experience (MC1556098), so the two rows above cover it. The template decides which call categories are visible and to whom; assigning it to a queue switches the history on for that queue.
+Shared call history on mobile uses the same administrative settings as the desktop experience (MC1556098), so the two rows above cover it. Learn says the template defines the type of call queue history that is available and who can see it, and that changing a template changes every call queue that references it.
 
-The Queues app itself can be turned off org-wide in the Teams admin center under Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps > Off (Learn: Manage Queues app). That page says doing so also turns off other Microsoft apps such as Insights and Tasks, so it is a blunt control for this feature.
-
-The Set-CsCallQueue reference says -ConferenceMode must be $true for the template parameter to apply.
+The Queues app itself can be turned off in the Teams admin center under Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps > Off (Learn: Manage Queues app). That page says doing so also turns off other Microsoft apps such as Insights and Tasks, so it is a blunt control for this feature.
 
 ## Open questions
 
-- Does the mobile experience apply the same history window as Learn's planning page gives for shared call history (the last 3,000 entries or 6 months of calls per call queue)? Watch the Shared Call History planning page.
-- Will the rollout reach GCC, GCC High and DoD tenants? The roadmap record lists Worldwide only; watch the roadmap item and Message center.
+- Does the mobile experience show the same history window that Learn's planning page gives for shared call history (the last 3,000 entries or 6 months of calls per voice application)? Watch the Shared Call History planning page.
+- Will the mobile experience reach GCC, GCC High and DoD tenants? The roadmap record lists Worldwide only; watch the roadmap item and Message center.
 - Is any mobile-specific licence, price or limit planned beyond Teams Premium? Watch MC1556098 and the Queues app page.
-- Do the template permission levels hide a call category on mobile in the same way as on desktop? Test with a pilot queue before wide rollout.
+- Do the template permission levels hide a call category on mobile in the same way as on desktop? Test with a pilot queue during rollout.
 
 <!-- rationale
 risk: Low. Microsoft's notice says mobile uses the same administrative settings as the desktop experience, so it adds a phone surface for call data users can already see, not a new audience.
-cost: Low. Learn requires a Teams Premium licence for every Queues app user, and the roadmap and notice add no new licence for mobile; the new cost is staff communication.
+cost: Low. Learn requires a Teams Premium licence for every Queues app user, and neither the roadmap nor MC1556098 adds a licence for mobile; the new cost is staff communication.
 impact: Medium. Only representatives and supervisors in call queues with shared call history see the change, but they can edit missed-call statuses that every queue member with access then sees.
 -->

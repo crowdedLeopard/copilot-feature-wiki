@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Microsoft Learn says users with a Microsoft 365 licence are entitled to the Planner app and lists the plans that include Planner. A licence or meter specific to this change is not yet published."
+  notes: "Users with a qualifying Microsoft 365 licence have access to Planner task creation and editing and My Tasks; the Planner for admins page lists the eligible subscriptions. A licence or meter specific to this change is not yet published."
 audiences: ["m365-admin","compliance","service-owner","change-adoption"]
 tags: ["planner","ediscovery","retention","exchange","data-lifecycle-management","user-experience","microsoft-to-do"]
 sources:
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Planner for admins"
     url: "https://learn.microsoft.com/office365/planner/planner-for-admins"
+    kind: "learn"
+  - title: "Microsoft Planner service description"
+    url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description"
     kind: "learn"
   - title: "Turn off Planner for your organization"
     url: "https://learn.microsoft.com/planner/disable-planner"
@@ -64,7 +67,7 @@ controls:
     note: "Existing control for the Planner app in Teams only; not a way to keep private tasks in To Do. The reference's examples describe -IsBlocked $true as unblocking, so no value is prescribed here."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
+updated: "2026-12-08"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-19"
@@ -85,36 +88,40 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
-version: 3
+  - date: "2026-12-08"
+    note: "Rollout dates updated to MC1488845's 7 December revision (late December 2026 to mid-January 2027); licensing narrowed to qualifying Microsoft 365 licences; task history licensing added from the service description."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 3
+  status: "verified"
+  date: "2026-12-08"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "aefce8c039ab03fad08a2e1bafdef57b"
+  hash: "a74564b67a6e9434d6af46eb7a39edbd"
 ---
 
 ## What's changing
 
-Microsoft plans to store private tasks created in Planner and Planner-powered experiences in the user's own private Planner plan, instead of the Microsoft To Do task store. The roadmap item describes this as a single place for tasks visible only to that user. Microsoft's notice MC1488845 adds that this enables Planner capabilities such as labels and task history.
+Microsoft plans to store private tasks created in Planner and Planner-powered experiences in the user's own private Planner plan, instead of the Microsoft To Do task store. The roadmap item describes this as a single place for tasks visible only to that user. Microsoft's notice MC1488845 adds that this enables Planner capabilities such as labels and task history. The Planner service description separately lists task history as included with Planner and Project Plan 3 and Microsoft 365 Copilot, but not with Microsoft 365 alone or Planner Plan 1.
 
 Microsoft's notice says new private tasks will be stored in a private Planner plan, that users keep seeing existing private tasks in Planner My Tasks, and that new private tasks created in Planner will no longer appear in Microsoft To Do. It also says private tasks remain visible only to the task owner, cannot be shared or assigned to others, and that existing tasks continue to work and appear alongside them. The notice says the feature is enabled automatically and that no administrator action is required for deployment.
 
 For comparison, Microsoft Learn currently describes private tasks and their attachments as stored in Microsoft Exchange, and tasks in basic plans as stored in Azure and managed by the Planner service. Learn does not yet identify the precise storage backend for the new private plan.
 
-The roadmap item is In development with a target of December CY2026, for General Availability, on the Web platform, in Worldwide (Standard Multi-Tenant). MC1488845, updated 3 November 2026, gives the rollout as beginning in early December 2026 (previously November), with completion expected in late December 2026 (previously November). It sets no act-by date.
+The roadmap item is In development with a target of December CY2026, for General Availability, on the Web platform, in Worldwide (Standard Multi-Tenant). MC1488845, updated 7 December 2026, gives the rollout as beginning in late December 2026 (previously early December), with completion expected in mid-January 2027 (previously late December 2026). It sets no act-by date.
 
 ## Why it matters
 
 The change arrives without anyone switching it on, so the question for a service owner is what depends on private tasks being in Microsoft To Do. Microsoft's notice answers yes to whether it changes how existing customer data is stored or accessed, and says organisations should validate retention, discovery, reporting and governance processes that depend on To Do storage.
 
-Expect two practical effects: users who look for new private tasks in the To Do app will not find the ones created in Planner, and compliance or reporting routines built on the To Do store will need checking. Support teams are better placed if they hear about it before December.
+Expect two practical effects: users who look for new private tasks in the To Do app will not find the ones created in Planner, and compliance or reporting routines built on the To Do store will need checking. Support teams are better placed if they hear about it before rollout begins in late December.
 
 ## Risk assessment
 
@@ -135,7 +142,7 @@ Expect two practical effects: users who look for new private tasks in the To Do 
 
 ## Cost and licensing
 
-Microsoft Learn says users with a Microsoft 365 licence are entitled to the Planner app, and the Planner for admins page lists the subscription plans that include Planner (for example Office 365 E3 and Microsoft 365 Business Basic). Those pages do not name a separate licence for private tasks.
+Users with a qualifying Microsoft 365 licence have access to Planner task creation and editing and My Tasks; the Planner for admins page lists the eligible subscriptions (for example Office 365 E3 and Microsoft 365 Business Basic). That page does not name a separate licence for private tasks.
 
 No meter, price or licence specific to this change is yet published. Microsoft's notice says no administrator action is required for deployment, so the cost the sources show is time: informing support teams, updating internal documentation and checking compliance and reporting processes.
 
@@ -145,7 +152,7 @@ Who: users who create and manage private tasks in Planner and Planner-powered ex
 
 Where: the roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform. Other clouds are not listed on the roadmap item; that is a record fact, not a statement that the change is unavailable there.
 
-Rollout: early to late December 2026 according to MC1488845, enabled automatically. Microsoft Learn's Teams admin page says the Planner app in Teams shows Private Tasks under My Tasks, but does not yet describe how the change appears in Teams.
+Rollout: late December 2026 to mid-January 2027 according to MC1488845, enabled automatically. Microsoft Learn's Teams admin page says the Planner app in Teams shows Private Tasks under My Tasks, but does not yet describe how the change appears in Teams.
 
 ## Governance guidance
 
@@ -156,7 +163,7 @@ Rollout: early to late December 2026 according to MC1488845, enabled automatical
 - Update internal guides that say Planner private tasks appear in To Do.
 
 ### At rollout
-- Watch Message center for further changes to MC1488845, which has already moved from November to December 2026.
+- Watch Message center for further changes to MC1488845, which has already moved its rollout start from early to late December 2026.
 - Tell users that existing private tasks stay visible in Planner My Tasks and new ones are kept in the private Planner plan.
 
 ### After rollout
@@ -189,11 +196,4 @@ The Teams admin centre row is an existing control for the Planner app in Teams, 
 risk: Medium. Where new private tasks are stored changes, and Microsoft's notice says retention, discovery and governance processes tied to Microsoft To Do storage should be validated; no setting to opt out is documented.
 cost: Low. The only cost the sources show is admin and support time; Microsoft has not published a licence or meter specific to this change.
 impact: High. It changes default behaviour for users who create private tasks: new ones are stored in Planner and, per Microsoft's notice, no longer appear in Microsoft To Do.
--->
-
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / record: Microsoft's notice says the change enables task history. | Found: This enables richer Planner capabilities, such as labels and task history, while maintaining the same private experience. | Fix: Keep the notice attribution and add: 'The Planner service description separately lists task history as included with Planner and Project Plan 3 and Microsoft 365 Copilot, but not with Microsoft 365 alone or Planner Plan 1.' Cite and add to sources https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description; its Task history row is No / No / Yes / Yes. Do not imply task history is included for every user.
-- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The cited Teams Planner page says users with a Microsoft 365 licence are entitled to the Planner app. | Found: Users with a Microsoft 365 license are entitled to the Planner app. | Fix: Replace the broad Microsoft 365 entitlement sentence in licensing.notes and Cost and licensing with: 'Users with a qualifying Microsoft 365 licence have access to Planner task creation and editing and My Tasks; the Planner for admins page lists the eligible subscriptions.' Cite https://learn.microsoft.com/office365/planner/planner-for-admins, which qualifies entitlement as 'qualifying' and 'eligible', rather than implying every Microsoft 365 licence includes Planner. | Source: https://learn.microsoft.com/microsoftteams/manage-planner-app
 -->

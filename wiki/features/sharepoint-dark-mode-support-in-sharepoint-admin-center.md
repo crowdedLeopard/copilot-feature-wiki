@@ -61,15 +61,17 @@ changes:
     note: "Corrected unsupported statements on site content, permissions, sharing and display mode; licensing now cites the SharePoint service description's general licence requirement."
   - date: "2026-11-24"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-11-24"
+  date: "2026-12-08"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 38
+  claims: 35
+  confirmed: 35
   unconfirmed: 0
   contradicted: 0
   attempts: 0

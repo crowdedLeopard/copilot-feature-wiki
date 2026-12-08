@@ -4,8 +4,8 @@ slug: "outlook-user-initiated-copilot-insights-in-classic-outlook"
 roadmapId: 508524
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Users of classic Outlook for Windows with Copilot can highlight text in an email and select Explain This for Copilot insights. It is on by default; Microsoft has not documented a switch for this feature alone, so plan communication and check who has Copilot."
-status: "rolling-out"
+summary: "Users of classic Outlook for Windows with Copilot can highlight email text and select Explain This for Copilot insights. It is on by default and launched; Microsoft documents no switch for this feature alone, so brief users and check who has Copilot."
+status: "launched"
 releasePhase: ["Current Channel","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "Copilot capabilities are available through Microsoft 365 Copilot (Basic) without the Copilot add-on licence and Microsoft 365 Copilot (Premium) with the add-on licence. Microsoft has not published which tier includes Explain This."
+  notes: "Microsoft's notice ties the feature to users with Microsoft 365 Copilot capabilities. Microsoft 365 Copilot (Basic) covers users without the add-on licence who have Copilot inside apps; which tier includes Explain This is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["outlook","copilot-chat","m365-copilot","m365-admin-center","licensing"]
 sources:
@@ -34,17 +34,17 @@ sources:
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
     kind: "learn"
-  - title: "Assign or unassign licenses for users in the Microsoft 365 admin center"
-    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
-    kind: "learn"
   - title: "Whether users can use the Copilot app in Outlook and the Microsoft Copilot app at all (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
+    kind: "learn"
+  - title: "Which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center)"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
   - title: "Which users hold a Microsoft 365 Copilot licence (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/user-assignlicense"
     kind: "learn"
 videos: []
-related: ["outlook-new-copilot-entry-point-in-classic-outlook","outlook-agents-for-m365-copilot-available-in-copilot-chat-in-classic-outlook-for-windows","app-management"]
+related: ["outlook-new-copilot-entry-point-in-classic-outlook","outlook-agents-for-m365-copilot-available-in-copilot-chat-in-classic-outlook-for-windows","app-management","licensing"]
 controls:
   - governs: "Whether users can use the Copilot app in Outlook and the Microsoft Copilot app at all"
     scope: "tenant"
@@ -69,11 +69,11 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no such setting at the time of writing (November 2026)."
+    note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-28"
-updated: "2026-11-28"
-roadmapModified: "2026-10-06T22:56:31"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:17:32"
 changes:
   - date: "2026-11-28"
     note: "New briefing: Explain This for selected email text in classic Outlook for Windows, on by default, with the broader Copilot controls that apply."
@@ -89,34 +89,38 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
-version: 3
+  - date: "2026-12-08"
+    note: "Status moved to Launched; re-checked the Integrated Apps, licence and Copilot tier pages, with no per-feature switch documented yet."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+version: 4
 verification:
-  status: "verified"
-  date: "2026-12-01"
-  version: 3
+  status: "verified-with-gaps"
+  date: "2026-12-08"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 52
-  confirmed: 52
-  unconfirmed: 0
+  confirmed: 51
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
-  hash: "7e3b877b85a79b172f490a8b62e6ca8a"
+  hash: "5839c972675fdb354621b00279fdfae2"
 ---
 
 ## What's changing
 
 Users of classic Outlook for Windows can highlight text in an email and ask Copilot for insights about it. Microsoft's notice MC1311978 says that when text is highlighted, an **Explain This** button appears to give more context. The feature is built into Outlook and needs no separate add-in.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour comes from the roadmap item and the notice. MC1311978 says the feature is **on by default for eligible users**, that eligible users are those with Microsoft 365 Copilot capabilities, and that existing Microsoft 365 security, compliance and data protection policies continue to apply. Users decide when to use it by choosing what to select.
+Microsoft Learn does not describe this feature yet, so what follows about its behaviour comes from the roadmap item and the notice. MC1311978 says the feature is **on by default for eligible users**, that the users affected are those with Microsoft 365 Copilot capabilities, and that existing Microsoft 365 security, compliance and data protection policies continue to apply. Users decide when to use it by choosing what to select.
 
-The roadmap item is **Rolling out**, with a preview date of May CY2026 and a target of October CY2026, for the Current Channel and Preview release phases, on desktop, in the Worldwide (Standard Multi-Tenant) cloud. MC1311978 (updated 1 September 2026) gives the public preview as early May to late May 2026, and general availability as starting in early October 2026 and expected to finish by the end of October 2026 (previously early to end of September). The notice sets no act-by date.
+The roadmap item is now **Launched**, with a preview date of May CY2026 and a target of October CY2026, for the Current Channel and Preview release phases, on desktop, in the Worldwide (Standard Multi-Tenant) cloud. MC1311978 (updated 1 September 2026) gave the public preview as early May to late May 2026, and general availability as starting in early October 2026 and expected to finish by the end of October 2026 (previously early to end of September). The notice sets no act-by date.
 
 ## Why it matters
 
-This is a new way to invoke Copilot from selected email text. Users invoke this feature by selecting email text and asking Copilot for insights, and the notice says existing protections still apply. But the button appears as soon as a user highlights text, so it will be noticed in organisations that have kept Copilot use low-key.
+This is a new way to invoke Copilot from selected email text, and it is now launched. The button appears as soon as an eligible user highlights text, so it will be noticed in organisations that have kept Copilot use low-key, and the helpdesk will hear about it first.
 
-If nobody acts, eligible users have the button from the general availability rollout onwards. Microsoft's advice for organisations that do not want this is to remove or restrict Copilot capabilities. Microsoft Learn documents no setting that turns off this one feature while leaving the rest of Copilot in Outlook on, so the decision is about Copilot as a whole.
+With the default on, eligible users have the button without any admin action. Microsoft's advice for organisations that do not want this is to remove or restrict Copilot capabilities. Microsoft Learn documents no setting that turns off this one feature while leaving the rest of Copilot in Outlook on, so the decision is about Copilot in Outlook as a whole.
 
 ## Risk assessment
 
@@ -127,7 +131,7 @@ If nobody acts, eligible users have the button from the general availability rol
 - No change described: the feature is built into the Outlook experience and does not require a separate add-in.
 
 **Autonomy & actions**
-- No change: Copilot answers only when the user selects text and asks. Nothing in the sources describes it acting on the mailbox.
+- No change: Copilot answers when the user selects text and asks. Nothing in the sources describes it acting on the mailbox.
 
 **Change & support**
 - The Explain This button appears on text selection by default. Expect questions from users who did not ask for it and from those who cannot see it. Microsoft asks admins to check users run the latest classic Outlook for Windows and to brief helpdesk staff.
@@ -137,7 +141,7 @@ If nobody acts, eligible users have the button from the general availability rol
 
 **Licence.** MC1311978 says the feature is for users with Microsoft 365 Copilot capabilities. Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes Microsoft 365 Copilot (Basic) as users without the Copilot add-on licence who have access to Copilot capabilities inside apps, and lists Outlook features for that tier (drafting emails, summarising threads, coaching tips). Explain This is not listed there, and whether it needs the Microsoft 365 Copilot add-on licence is not yet published.
 
-**Meter.** No meter or usage charge is described for this feature in the notice or on Microsoft Learn.
+**Meter.** Neither the notice nor Microsoft Learn describes a meter or usage charge for this feature at the time of writing (December 2026).
 
 **Indirect costs.** Helpdesk briefing and user communication, which Microsoft's notice asks admins to do.
 
@@ -152,7 +156,7 @@ If nobody acts, eligible users have the button from the general availability rol
 ## Governance guidance
 
 ### Before rollout
-- Confirm which classic Outlook for Windows users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Billing > Licenses > product), because the notice ties the feature to Copilot capabilities. Direct assignments list users; group-based assignments list groups instead. For group-based assignments, view the group's members at Microsoft 365 admin center > Teams & groups > Active teams & groups.
+- Confirm which classic Outlook for Windows users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Billing > Licenses > product), because the notice ties the feature to Copilot capabilities. Direct assignments list users; group-based assignments list groups, whose members are shown under Teams & groups > Active teams & groups.
 - Decide whether any group should not have Copilot in Outlook at all; Microsoft's notice points to removing or restricting Copilot, not to a switch for this feature.
 - Brief the helpdesk on the Explain This button that appears when users highlight email text.
 
@@ -174,11 +178,11 @@ If nobody acts, eligible users have the button from the general availability rol
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can use the Copilot app in Outlook and the Microsoft Copilot app at all</strong><br><small>Tenant</small><br><small class="controls__note">Global Administrator. Blocks Copilot in Outlook for all users, licensed users included; Microsoft's page does not name the Explain This button.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Integrated Apps › Available Apps › app › Block app <a href="https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence</strong><br><small>User</small><br><small class="controls__note">At least License or User Administrator. The request body sets addLicenses and removeLicenses. Whether this feature needs the add-on licence is not yet published.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{id}/assignLicense</code> <a href="https://learn.microsoft.com/graph/api/user-assignlicense" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Tenant or policy switch for Explain This in classic Outlook alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tenant or policy switch for Explain This in classic Outlook alone</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting, at the time of writing (November 2026), that turns off Explain This alone. The two controls in the table are broader. Microsoft's [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) page says blocking the Copilot app through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, including for users assigned a Microsoft 365 Copilot licence; the page does not name the Explain This button. The [Integrated Apps management page](https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365) says its changes affect Outlook and the Microsoft Copilot application, while Teams continues to honour Teams admin center settings. Removing the Microsoft 365 Copilot licence affects only features that need that licence, and which tier this feature belongs to is not yet published. The Integrated Apps controls are only available to Global Administrators; licence assignment needs at least a License Administrator or User Administrator.
+Microsoft Learn documents no setting, at the time of writing (December 2026), that turns off Explain This alone. The two controls in the table are broader. Microsoft's [Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat) page says blocking Copilot through Integrated Apps blocks Copilot in the Microsoft Copilot app, Teams, Outlook and Copilot Chat on the web, including for users assigned a Microsoft 365 Copilot licence; the page does not name the Explain This button. The [Integrated Apps management page](https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365) says a blocked app is blocked only in the Microsoft Copilot application and Outlook, while Teams continues to honour Teams admin center settings. Removing the Microsoft 365 Copilot licence affects features that need that licence, and which tier this feature belongs to is not yet published. The Integrated Apps controls are only available to Global Administrators; licence assignment needs at least a License Administrator or User Administrator.
 
 ## Open questions
 
@@ -188,7 +192,13 @@ Microsoft Learn documents no setting, at the time of writing (November 2026), th
 - Which minimum classic Outlook for Windows build carries the feature? The notice asks only for the latest version.
 
 <!-- rationale
-risk: Low. Copilot processes user-selected email content to generate insights, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.
+risk: Low. Copilot processes only the email text a user selects, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.
 cost: Low. The only cost the sources show is helpdesk briefing and user communication; which Copilot licence tier includes this feature is not yet published.
 impact: Medium. Every eligible classic Outlook for Windows user sees a new Explain This button when they highlight email text, and helpdesks will get questions about it.
+-->
+
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: risk / behaviour: Copilot processes only the email text a user selects. | Found: Searched: 'Copilot classic Outlook Explain This selected email content processing only'. Read MC1311978, the roadmap and Copilot overview; the notice confirms processing selected content but neither record nor documentation says it is the only context processed. | Fix: Replace the risk rationale with: 'Low. Users invoke Copilot on selected email text, and Microsoft’s notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.'
 -->

@@ -4,8 +4,8 @@ slug: "microsoft-teams-real-time-queue-metrics-in-the-queues-app-on-mobile"
 roadmapId: 579859
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Calling representatives and supervisor leads get real-time call queue metrics in the Queues app on Teams mobile from December 2026. No admin action is required; existing licences and voice applications policies decide who sees what."
-status: "in-development"
+summary: "Calling representatives and supervisor leads get real-time call queue metrics in the Queues app on Teams mobile, targeted for December 2026. No admin action is required; existing licences and voice applications policies decide who sees what."
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","iOS"]
@@ -53,13 +53,13 @@ controls:
     scope: "user"
     ui:
       surface: "Teams admin center"
-      path: "Voice > Voice applications policies > policy"
+      path: "Voice > Voice applications policies > policy > Edit > Real-time call queue metrics"
       docs: "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies"
     api:
       kind: "powershell"
       call: "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -RealTimeCallQueueMetricsPermission AuthorizedOnly"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy?view=teams-ps"
-    note: "Setting is Real-time call queue metrics; values None, AuthorizedOnly (All no longer supported). Needs Teams Premium. Existing policy for authorised users."
+    note: "Setting is Real-time call queue metrics. The policy page lists None and AuthorizedOnly; the PowerShell reference uses Disabled rather than None. All is no longer supported. Needs Teams Premium. Existing policy for authorised users."
   - governs: "Whether the Queues app is available in the organisation"
     scope: "tenant"
     ui:
@@ -70,8 +70,8 @@ controls:
     note: "Switching Microsoft apps off also turns off Insights and Tasks. Not a control over mobile metrics alone."
 confidence: "medium"
 created: "2026-11-19"
-updated: "2026-11-19"
-roadmapModified: "2026-11-11T00:56:01"
+updated: "2026-12-08"
+roadmapModified: "2026-12-08T00:19:29"
 changes:
   - date: "2026-11-19"
     note: "New briefing: real-time call queue metrics reach the Queues app on Teams mobile from December 2026; no admin action required, licences and voice applications policies decide access."
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
   - date: "2026-11-25"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 71 statements not yet confirmed"
-version: 1
+  - date: "2026-12-08"
+    note: "Status moved to Rolling out; removed the unsupported read-only claim, completed the voice applications policy path to the Real-time call queue metrics setting, noted that PowerShell uses Disabled for None, and trimmed two checklist items with no table row."
+  - date: "2026-12-08"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-25"
-  version: 1
+  date: "2026-12-08"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 68
-  unconfirmed: 1
-  contradicted: 2
+  claims: 74
+  confirmed: 74
+  unconfirmed: 0
+  contradicted: 0
   attempts: 0
-  hash: "0328ca1fa473956160e16260bafa3f21"
+  hash: "2afb29275149e68c16d5817f68f8e598"
 ---
 
 ## What's changing
@@ -102,15 +106,15 @@ Microsoft is adding real-time call queue metrics to the Queues app on Teams mobi
 
 The notice states that this extends the existing real-time queue metrics experience to mobile and does not change how call queues are configured or managed. The Queues app itself is already documented as supported on iOS and Android mobile clients, and on Teams desktop, Mac, Virtualized Desktop Infrastructure clients and touch-device Teams phones; it is not supported on web clients.
 
-The roadmap item is In development, General Availability, with a target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS. MC1559637 (published 18 November 2026) says Microsoft expects to begin rolling out in early December 2026 and complete by mid-December 2026, and sets no act-by date.
+The roadmap item is Rolling out, General Availability, with a target of December CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS. MC1559637 (published 18 November 2026) says Microsoft expects to begin rolling out in early December 2026 and complete by mid-December 2026, and sets no act-by date.
 
 The sources differ on timing. The Teams admin release notes dated June 03, 2026 already describe the Queues app on Teams mobile as letting users "access real-time metrics", while the roadmap item and MC1559637 describe mobile real-time metrics as arriving in December 2026. Treat the roadmap item and the notice as the plan for this capability.
 
 ## Why it matters
 
-Representatives and leads who work away from a desk can now see queue conditions and decide on their availability and queue participation from a phone. For a service owner this means more people looking at queue figures on mobile devices, and more questions to the help desk when what a user sees differs from a colleague's.
+Representatives and leads who work away from a desk are expected to be able to see queue conditions and decide on their availability and queue participation from a phone. For a service owner this means more people looking at queue figures on mobile devices, and more questions to the help desk when what a user sees differs from a colleague's.
 
-Microsoft's notice says no new admin action is required before rollout and that the feature rolls out to eligible users. Plan for it arriving in mid-December 2026: confirm licences and permissions, and brief the people who will see it. Which metrics each person sees depends on their role and permissions, so a permissions review now avoids surprises later.
+Microsoft's notice says no new admin action is required before rollout and that the feature rolls out to eligible users. Plan around Microsoft's expected completion by mid-December 2026: confirm licences and permissions, and brief the people who will see it. Which metrics each person sees depends on their role and permissions, so a permissions review now avoids surprises later.
 
 ## Risk assessment
 
@@ -125,7 +129,7 @@ Microsoft's notice says no new admin action is required before rollout and that 
 
 **Autonomy & actions**
 
-- The metrics are read-only information. Microsoft's notice says users can use them to understand demand and manage their own availability and queue participation; it describes no automated action.
+- Microsoft's notice says users can use the metrics to understand demand and manage their own availability and queue participation; it describes no automated action.
 
 **Change & support**
 
@@ -154,9 +158,8 @@ The remaining cost is indirect: admin time to check licences and permissions, an
 
 ### Before rollout
 
-- Review Teams Phone and Teams Premium licence assignments for the representatives and leads who need the Queues app on mobile (Microsoft 365 admin center licence assignment).
+- Review whether the intended mobile users meet the Teams Phone and Teams Premium requirements described in Cost and licensing.
 - Check the voice applications policies assigned to your supervisor leads, in particular the real-time call queue metrics setting, so each person gets the access you intend.
-- Confirm representatives and leads are members of, or authorised users for, at least one call queue.
 - Brief the help desk and update training material before the December 2026 rollout, as Microsoft recommends.
 
 ### At rollout
@@ -176,7 +179,7 @@ The remaining cost is indirect: admin time to check licences and permissions, an
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which authorised users can access real-time call queue metrics in the Queues app</strong><br><small>User</small><br><small class="controls__note">Setting is Real-time call queue metrics; values None, AuthorizedOnly (All no longer supported). Needs Teams Premium. Existing policy for authorised users.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -RealTimeCallQueueMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which authorised users can access real-time call queue metrics in the Queues app</strong><br><small>User</small><br><small class="controls__note">Setting is Real-time call queue metrics. The policy page lists None and AuthorizedOnly; the PowerShell reference uses Disabled rather than None. All is no longer supported. Needs Teams Premium. Existing policy for authorised users.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Voice applications policies › policy › Edit › Real-time call queue metrics <a href="https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsVoiceApplicationsPolicy -Identity &lt;policy name&gt; -RealTimeCallQueueMetricsPermission AuthorizedOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether the Queues app is available in the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Switching Microsoft apps off also turns off Insights and Tasks. Not a control over mobile metrics alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Actions › Org-wide app settings › Microsoft apps <a href="https://learn.microsoft.com/microsoftteams/manage-queues-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -200,15 +203,8 @@ cost: Low. Queues app needs Teams Phone and Teams Premium licences; no separate 
 impact: Medium. Only calling representatives and supervisor leads who use the Queues app see the change, and the help desk may field questions about it on their phones.
 -->
 
-<!-- verifier-findings (2026-11-25, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The metrics are read-only information. | Found: Searched: 'Queues app mobile real-time metrics read-only separate license price charge'; '"Queues" "mobile" "read-only"'. Read MC1559637, Manage Queues app, licensing and reporting search excerpts; none states a categorical read-only restriction. | Fix: Remove 'The metrics are read-only information.' Keep the following sentence attributing demand awareness and management of availability and queue participation to Microsoft's notice.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; front matter: targetDate and changes; What's changing; Why it matters; Scope / record: The mobile metrics arrive from December 2026, with a roadmap target of December CY2026. | Found: "status": "In development"; "targetDate": "December CY2026" | Fix: In the summary and new-briefing change note replace 'from December 2026' with 'targeted for December 2026'. In Why it matters replace 'can now see' with 'are expected to be able to see'. Keep the explicitly labelled roadmap target unchanged.
-- [supported, minor] What's changing; Why it matters; Scope: Rollout / record: The notice expects completion by mid-December 2026, and the briefing tells readers to plan for arrival then. | Found: expect to complete by mid-December 2026. | Fix: In Why it matters replace 'Plan for it arriving in mid-December 2026' with 'Plan around Microsoft's expected completion by mid-December 2026'.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Teams admin center > Voice > Voice applications policies > policy reaches the existing metrics-access policy area. | Found: go to **Voice** > **Voice applications policies**. 2. Select the option to the left of the policy name, and then select **Edit**. 3. Change the settings you want to allow your authorized users to configure. | Fix: Set controls[0].ui.path and the matching table path to 'Voice > Voice applications policies > policy > Edit > Real-time call queue metrics'. The existing path stops early in the correct policy area; the cited page provides the editing steps and setting label. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
-- [supported, minor] controls[0].note; Governance controls table / behaviour: None is the policy page's reporting value for no metrics access. | Found: **None** - no access to any metrics. | Fix: In controls[0].note and its table note replace 'values None, AuthorizedOnly (All no longer supported)' with 'The policy page lists None and AuthorizedOnly; the PowerShell reference uses Disabled rather than None. All is no longer supported.' The cited Set-CsTeamsVoiceApplicationsPolicy reference states 'Supported values: Disabled | AuthorizedOnly | All'. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
-- [contradicted, minor] Governance guidance: Before rollout, licence assignments / consistency: The governance checklist's license-assignment control is represented in the controls table. | Found: Review Teams Phone and Teams Premium licence assignments ... (Microsoft 365 admin center licence assignment). The table contains only metrics-access policy and organization-wide Queues app availability controls. | Fix: Replace the licence-assignment bullet with 'Review whether the intended mobile users meet the Teams Phone and Teams Premium requirements described in Cost and licensing.' This removes the checklist control without adding a table row.
-- [contradicted, minor] Governance guidance: Before rollout, call queue membership / consistency: The governance checklist's queue membership or authorized-user designation control is represented in the controls table. | Found: Confirm representatives and leads are members of, or authorised users for, at least one call queue. The table contains only metrics-access policy and organization-wide Queues app availability controls. | Fix: Remove the bullet 'Confirm representatives and leads are members of, or authorised users for, at least one call queue.' The prerequisite remains in Scope; do not add a control row.
+- [supported, minor] controls[1].note; Governance controls table and prose / applicability: Turning off the org-wide Microsoft apps switch disables Queues for all users. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Replace the final Governance controls paragraph with: 'Manage Queues app says the org-wide Microsoft apps switch turns off Queues and also Insights and Tasks, not just mobile metrics. However, Microsoft's app-centric management guidance says org-wide settings do not override individually saved app assignments.' Add https://learn.microsoft.com/microsoftteams/app-centric-management#default-settings-for-app-availability to sources. Add 'Org-wide settings do not override individually saved app assignments in app-centric management.' to controls[1].note and its rendered note. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 -->
