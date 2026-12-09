@@ -40,13 +40,16 @@ sources:
   - title: "Add-VivaModuleFeaturePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
     kind: "learn"
-  - title: "Connected platforms in Microsoft Agent 365"
+  - title: "Connected platforms in Microsoft Agent 365 (preview)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms"
+    kind: "learn"
+  - title: "Create and manage connected platform connections in Microsoft Agent 365 (preview)"
+    url: "https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections"
     kind: "learn"
   - title: "Connect existing agents to Microsoft Agent 365"
     url: "https://learn.microsoft.com/microsoft-agent-365/connect-existing-agents"
     kind: "learn"
-  - title: "Third-party agent observability with Microsoft Agent 365 (Frontier)"
+  - title: "Monitor third-party agent activity in Microsoft Agent 365 (preview)"
     url: "https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability"
     kind: "learn"
   - title: "How to use the Agent 365 Business Analytics Agents page (Frontier)"
@@ -101,7 +104,7 @@ controls:
     note: "No control specific to third-party coverage is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-06"
+updated: "2026-12-09"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-20"
@@ -126,19 +129,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 94 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-09"
+    note: "Corrected after the independent check: Connected platforms can use secretless workload identity federation rather than always needing a key, the connection path now reads Agents > All agents > Manage connected platforms > + Add connection, and noted platforms are in public preview."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 92
+  claims: 97
+  confirmed: 97
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "0e6a81f7790f83f184b27c40d6c21d60"
+  contradicted: 0
+  attempts: 0
+  hash: "a6beaa3d738c0552b3b8862e31512ec8"
 ---
 
 ## What's changing
@@ -149,7 +156,7 @@ Microsoft Learn does not yet describe this expansion: it names no third-party pl
 
 That background: the Agent Dashboard in the Viva Insights web app has two views. The Copilot Agent Dashboard view and its associated export end on January 15, 2027; Microsoft advises exporting historical data before that date. Agent reporting will continue through the Agent 365 Dashboard. Selecting **All agents** at the top right shows the Agent 365 Dashboard, which Learn describes as reporting on agent adoption and sessions for all supported agents used across Microsoft 365 apps, with history starting from when your organisation accepted the Agent 365 licensing terms of use. The Learn page is marked as a preview. Its **Agent creator type** filter already has a **Third party** option, defined as admin-approved agents built by a third party.
 
-Separately, Microsoft Agent 365 can connect supported third-party agent platforms, such as Amazon Bedrock or Google Vertex AI, and sync their agents into the Microsoft 365 agent registry. Learn does not say whether the dashboard's new coverage draws on those connections. A Frontier-preview Agents page in Agent 365 Business Analytics also brings together reporting previously split between the Copilot Agent Dashboard and the Agent 365 Dashboard in the Viva Insights web app.
+Separately, in public preview, Microsoft Agent 365 can connect supported third-party agent platforms, such as Amazon Bedrock or Google Vertex AI, and sync their agents into the Microsoft 365 agent registry. Learn does not say whether the dashboard's new coverage draws on those connections. A Frontier-preview Agents page in Agent 365 Business Analytics also brings together reporting previously split between the Copilot Agent Dashboard and the Agent 365 Dashboard in the Viva Insights web app.
 
 ## Why it matters
 
@@ -165,14 +172,14 @@ Microsoft has not stated what the expansion does on arrival. Learn does say the 
 
 **Security & identity**
 - Access to the dashboard follows existing rules. Automatic leader access requires a tenant with at least 2,500 Entra ID users and a majority in one reporting line; eligible leaders must be in the top three organisational levels and have a significant portion of the organisation reporting to them. The Agent Dashboard and Viva Insights web app controls decide who else can.
-- If the coverage relies on Connected platforms, every currently supported platform needs a key-based credential such as an API key, secret or private key. Learn does not say whether the dashboard depends on those connections.
+- If the coverage relies on Connected platforms, supported platforms can use secretless workload identity federation; stored credentials are an alternative, and some platforms still require them. Learn does not say whether the dashboard depends on those connections.
 
 **Autonomy & actions**
 - This is reporting. For connected platforms, Learn says connections are read-only by design and that Agent 365 never invokes, executes or interacts with agents in the source platform.
 
 **Change & support**
 - Numbers can shift when coverage widens, and the roadmap date has slipped past October CY2026 while the status is In development, so expect questions from leaders about changed figures.
-- In Frontier preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities. Whether the dashboard behaves the same way is not stated.
+- In preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities. Whether the dashboard behaves the same way is not stated.
 
 ## Cost and licensing
 
@@ -223,13 +230,13 @@ The Agent Dashboard control and the Viva Insights web app control must both be e
 
 Learn documents no control specific to third-party agent coverage in the dashboard at the time of writing (November 2026), which is why the last row is empty. The non-public agents control changes which creator types the Agent 365 view reports. Learn defines public agents as those created by Microsoft and third parties, but does not say whether agents synced from a connected platform count as Third party.
 
-Connections to third-party platforms are managed separately in the Microsoft 365 admin center under Agents > All Agents > Connected platforms > Manage > + Connect a platform, described in the Connected platforms page. Learn does not say the dashboard's coverage depends on them.
+Connections to third-party platforms are managed separately in the Microsoft 365 admin center under Agents > All agents > Manage connected platforms > + Add connection (preview). Learn does not say the dashboard's coverage depends on them.
 
 ## Open questions
 
 - Which third-party platforms, agents and metrics will the Agent 365 Dashboard cover, and does coverage depend on Connected platforms connections? Watch the Agent Dashboard page and the roadmap item.
 - What does the expanded coverage do on arrival, and is there a switch specific to it? Microsoft has not stated either.
-- Will third-party agents whose platforms do not supply Microsoft Entra identities appear in active-user figures? In Frontier preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities.
+- Will third-party agents whose platforms do not supply Microsoft Entra identities appear in active-user figures? In preview, registry observability user counts are unavailable for third-party agents when the source platform does not provide Microsoft Entra user identities.
 - Do agents synced from a connected platform count as the Third party creator type and as public agents under the non-public agents control?
 - Will any licence, meter or price apply specifically to the third-party coverage?
 
@@ -237,14 +244,4 @@ Connections to third-party platforms are managed separately in the Microsoft 365
 risk: Low. This is reporting inside an existing dashboard, but it widens whose agent activity is counted, and no source states what the expansion does on arrival.
 cost: Low. The known cost of this expansion is admin time to review access and explain changed figures; no price or licence specific to the expansion is yet published.
 impact: Medium. Leaders, analysts and admins with Agent Dashboard access would see third-party agent figures.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / behaviour: Every currently supported Connected platforms platform needs a key-based credential such as an API key, secret or private key. | Found: In the Add a connection pane, secretless authentication appears as the Workload identity federation (recommended) sign-in method, which is selected by default. ... The alternative sign-in method, Stored credential, uses a secret. | Fix: Replace 'every currently supported platform needs a key-based credential such as an API key, secret or private key' with 'supported platforms can use secretless workload identity federation; stored credentials are an alternative, and some platforms still require them'. Keep the existing caveat that dashboard dependence on these connections is not documented. Cite https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms#secretless-authentication. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms
-- [contradicted, blocker] Governance controls: Connections to third-party platforms / admin-path: The connection-management route is Microsoft 365 admin center > Agents > All Agents > Connected platforms > Manage > + Connect a platform, as described on Connected platforms. | Found: In the navigation pane, select Agents > All agents, and then select Manage connected platforms. ... Select + Add connection. The Add a connection pane opens. | Fix: Replace the sentence with 'Connections to third-party platforms are managed separately in the Microsoft 365 admin center under Agents > All agents > Manage connected platforms > + Add connection (preview).' Cite and add to sources https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections; the existing connected-platforms page now delegates navigation to that page. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-platform-connections
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: Separately, Microsoft Agent 365 / availability: Microsoft Agent 365 can connect supported third-party platforms such as Amazon Bedrock and Google Vertex AI. | Found: All supported third-party platforms are in public preview. Amazon Bedrock (preview) ... Google (preview) | Vertex AI Agent Engine and Gemini Enterprise | Fix: Begin this sentence 'Separately, in public preview, Microsoft Agent 365 can connect supported third-party agent platforms, such as Amazon Bedrock or Google Vertex AI,' and retain the remainder about registry sync. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/connected-platforms
-- [supported, minor] Risk assessment: Change & support; Open questions / behaviour: In preview, registry observability active-user counts are unavailable for third-party agents when their source platform provides no Microsoft Entra user identities. | Found: Active users | Shows N/A when the source platform doesn't provide Microsoft Entra user identities. For example, Databricks and Salesforce Agentforce show N/A. | Fix: Replace 'In Frontier preview, registry observability user counts' with 'In preview, registry observability user counts' in Risk assessment and Open questions: the current cited article is titled 'Monitor third-party agent activity in Microsoft Agent 365 (preview)' and no longer labels this a Frontier feature. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability
 -->

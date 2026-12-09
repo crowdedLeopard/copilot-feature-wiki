@@ -58,15 +58,17 @@ changes:
     note: "Corrected: removed unsupported claims about creator-based routing, IT's ability to adjust the wording and administrator roles; added a source for Microsoft 365 Apps on PCs and Macs."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 33 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 33
+  claims: 34
+  confirmed: 34
   unconfirmed: 0
   contradicted: 0
   attempts: 0

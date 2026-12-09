@@ -1,0 +1,802 @@
+{
+  "slug": "outlook-calendar-support-in-online-archive",
+  "roadmapId": 410249,
+  "title": "Outlook for Mac: calendar items in the online archive mailbox",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "2 blocking findings (claims 53, 55)"
+    ]
+  },
+  "counts": {
+    "claims": 58,
+    "confirmed": 55,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "Hold: the storage paragraph incorrectly gives every archive mailbox an initial 100 GB, although Microsoft's limits table gives several named plans 50 GB. The page also asserts that the planned feature leaves storage limits unchanged without published confirmation. The roadmap facts and the archive and retention-policy control paths and commands are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans calendar support in the online archive for Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Calendar support in Online Archive; Add calendar support in Online Archive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Mac is the only platform listed for this roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The preview target is May CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"May CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The general availability target is June CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are Current Channel and General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"Current Channel\", \"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-05-26T23:00:59.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-26T23:00:59\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned Mac archive-calendar capability as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support release notes license version requirements; \"410249\" calendar archive. Opened the cited client-feature page and Office for Mac release notes; searched the latter for archive and 410249. No description of the planned capability found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The feature's default state on arrival is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support 410249 default enable disable preference PowerShell. Read roadmap, client-feature page, Mac preferences and release notes; none states this capability's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the planned support covers moving or copying calendar items as well as viewing them.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support release notes license version requirements; \"410249\" calendar archive. Read roadmap, client-feature page and Mac release notes; roadmap says only 'Add calendar support in Online Archive.'",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary",
+      "type": "absence",
+      "claim": "No administrator action specific to enabling this planned capability is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support 410249 default enable disable preference PowerShell. Read roadmap, Mac preferences, release notes and archive enablement page; found general archive controls, not an action for this planned capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Outlook for Mac switch for online-archive calendar items is documented in UI or automation, including the Mac preferences list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook for Mac online archive calendar disable preference managed setting defaults Exchange PowerShell; Outlook Mac online archive calendar control Set-OrganizationConfig Set-CASMailbox PowerShell enable disable. Read Mac preferences and Set-OwaMailboxPolicy; no Mac calendar-archive switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The client-feature page lists Outlook for Mac as supported for Exchange Online Archiving.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/archive-client-and-compliance-&-security-feature-details",
+      "quote": "Outlook for Mac | Supported for use with Exchange Online Archiving.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The client-feature footnote restricts using Outlook for Mac to move or copy folders, calendar items, contacts, tasks or notes to the archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/archive-client-and-compliance-&-security-feature-details",
+      "quote": "You can't use Outlook 2016 for Mac or Outlook for Mac to move or copy folders, calendar items, contacts, tasks, or notes to your archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The footnote says Mac cannot view these items in the archive when another version of Outlook moved them there.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/archive-client-and-compliance-&-security-feature-details",
+      "quote": "or view them in the archive mailbox, if the items were previously moved there by using any other version of Outlook (such as Outlook 2016 for Windows).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Microsoft's troubleshooting article says Outlook Web App cannot show the online archive's Calendar folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/cannot-see-calendar-folder",
+      "quote": "In Outlook Web App (Microsoft Outlook Web App), you can't see the Calendar folder of the online-archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The troubleshooting article describes the web limitation as by design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/cannot-see-calendar-folder",
+      "quote": "The behavior is by design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's documented workaround is to use the Outlook client to access archived calendar items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/cannot-see-calendar-folder",
+      "quote": "Use the Outlook client to access calendar items in the online-archive mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Default MRM Policy is automatically applied to new Exchange Online mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/retention-tags-and-policies",
+      "quote": "The Default MRM Policy is applied automatically to new mailboxes in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "The default policy includes the Default 2 years move to archive DPT with retention age 730 days and Move to Archive action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/default-retention-policy",
+      "quote": "Default 2 years move to archive | Default Policy Tag (DPT) | 730 | Move to Archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; controls[2].note; Governance guidance; Risk assessment; rationale: impact",
+      "type": "applicability",
+      "claim": "A DPT applies to Calendar and Tasks default folders and can automatically move their items into the archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/default-folders",
+      "quote": "In Exchange Server and Exchange Online, a DPT also applies to the Calendar and Tasks default folders. This may result in items being deleted or moved to the archive based on the DPT settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "summary; Scope: Users and Prerequisite; Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The relevant users are Mac users with an enabled archive mailbox for their own mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/archive-client-and-compliance-&-security-feature-details",
+      "quote": "Administrators can use the Exchange admin center (EAC) or remote Windows PowerShell to enable the archive feature for specific users. ... A user's archive mailbox is intended for just that user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Enabling or disabling an archive mailbox requires the Mail Recipients role in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "You must be assigned the Mail Recipients role in Exchange Online to enable or disable archive mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Recipient Management has the Mail Recipients role by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "By default, this role is assigned to the Recipient Management and Organization Management role groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Organization Management has the Mail Recipients role by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "By default, this role is assigned to the Recipient Management and Organization Management role groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The archive control is at Exchange admin center > Recipients > Mailboxes > mailbox > Others > Mailbox archive > Manage mailbox archive > Mailbox archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "navigate to Recipients > Mailboxes. ... select the user ... select Others, and under Mailbox archive, select Manage mailbox archive ... On the Manage mailbox archive pane, turn on Mailbox archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Enable-Mailbox -Identity <username> -Archive enables the user's archive in Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "Run the following command to enable the archive mailbox for a single user.\nEnable-Mailbox -Identity <username> -Archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "Disable-Mailbox -Archive disables an archive mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "Run the following command to disable the archive mailbox for a single user.\nDisable-Mailbox -Identity <username> -Archive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A disabled archive can be reconnected within 30 days with its original contents restored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "After you disable an archive mailbox, you can reconnect it to the user's primary mailbox within 30 days of disabling it. In this case, the original contents of the archive mailbox are restored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "After 30 days the disabled archive's original contents are permanently deleted and cannot be recovered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "After 30 days, the contents of the original archive mailbox are permanently deleted and can't be recovered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The retention-policy assignment is at Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox > Retention policy > Manage mailbox policies > Retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+      "quote": "navigate to Recipients > Mailboxes. ... select the mailbox ... select Mailbox, and then for the Retention policy section, select Manage mailbox policies. ... use the dropdown list box for Retention policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-Mailbox <MailboxIdentity> -RetentionPolicy <PolicyName> assigns a retention policy to a mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+      "quote": "The following example applies the retention policy RP-Finance to Morris's mailbox:\nSet-Mailbox \"Morris\" -RetentionPolicy \"RP-Finance\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A mailbox can have only one MRM retention policy at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+      "quote": "A mailbox can have only one MRM retention policy assigned to it at any one time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-Mailbox can retrieve a mailbox's retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+      "quote": "To verify that you have applied the retention policy, run the Get-Mailbox cmdlet to retrieve the retention policy for the mailbox or mailboxes. ... Get-Mailbox Morris | Select RetentionPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Exchange admin center > Recipients > Mailboxes has an Archive status column indicating active archives.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+      "quote": "navigate to Recipients > Mailboxes. ... When it's created, Active is displayed in the Archive status column for the selected user, although you might need to refresh the page to see the change of status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Archive entitlement is mixed: some plans include it and the service description lists an Exchange Online Archiving add-on for other plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans ... Note that the following plans already include archiving and don't require Exchange Online Archiving as an add-on",
+      "severity": "minor",
+      "fix": "Keep model mixed. After the add-on plan list, add: 'The service description lists these add-on plans, but the Exchange Online limits table also lists a 50 GB archive for Exchange Online Plan 1, Microsoft 365 Business Basic and Standard, and Office 365 E1.' Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#mailbox-storage-limits."
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Exchange Online Plan 2 includes archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on: ... Exchange Online Plan 2",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Premium includes archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on: ... Microsoft 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3 includes archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on: ... Microsoft 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5 includes archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on: ... Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Office 365 E3 includes archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on: ... Office 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Office 365 E5 includes archiving without the add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "the following plans already include archiving and don't require Exchange Online Archiving as an add-on: ... Office 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description lists Exchange Online Archiving as an add-on for Exchange Online Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans ... Exchange Online Plan 1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The service description lists Exchange Online Archiving as an add-on for Microsoft 365 Business Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans ... Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Exchange Online Archiving as an add-on for Microsoft 365 Business Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans ... Microsoft 365 Business Standard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The service description lists Exchange Online Archiving as an add-on for Office 365 E1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans ... Office 365 E1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The service description lists Exchange Online Archiving as an add-on for Microsoft 365 F3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+      "quote": "Cloud-based archive and in-place hold as an add-on for the following plans ... Microsoft 365 F3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence condition specific to the planned Mac calendar feature has been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac \"calendar\" \"online archive\" \"price\" license; Outlook Mac online archive calendar support release notes license version requirements. Read archive service description, client-feature page and Mac release notes; no feature-specific licence condition found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: Meter and price; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and archive service description publish no separate price for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac \"calendar\" \"online archive\" \"price\" license. Read roadmap and Exchange Online Archiving service description; neither gives a price for Mac archive-calendar support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: Meter and price",
+      "type": "absence",
+      "claim": "The roadmap and archive service description publish no separate meter for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac archive calendar support pricing license meter delegate shared mailbox. Read roadmap and Exchange Online Archiving service description; neither names a meter for Mac archive-calendar support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Not yet published; Open questions",
+      "type": "absence",
+      "claim": "The first Outlook for Mac version to include this feature is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support release notes license version requirements. Opened Office for Mac release notes and searched for archive and 410249; no version for calendar support in the online archive found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "Each user initially receives 100 GB of archive mailbox storage.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "The mailbox type and the user's subscription license determine the amount of mailbox storage available. ... Exchange Online Plan 1 ... Archive mailboxes ... 50 GB",
+      "severity": "blocker",
+      "fix": "Replace the first storage sentence with: 'Archive capacity depends on the user's licence: the Exchange Online limits table lists 50 GB for Exchange Online Plan 1, Microsoft 365 Business Basic and Standard, and Office 365 E1; for Exchange Online Plan 2 it lists an initial 100 GB, expandable to 1.5 TB when auto-expanding archiving is enabled.' Keep the citation to https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits."
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "With auto-expanding archiving enabled, additional archive capacity is added incrementally up to 1.5 TB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "When auto-expanding archiving is turned on, additional storage space is automatically added when the 100 GB storage capacity is reached. Additional storage space is added incrementally until the archive storage capacity reaches 1.5 TB",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Storage",
+      "type": "cost",
+      "claim": "Showing calendar items on Mac does not change archive storage figures.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support release notes license version requirements; Outlook Mac \"calendar\" \"online archive\" \"price\" license. Read roadmap, client-feature page, archive service description and Exchange Online limits; none states the planned feature's effect on quotas.",
+      "severity": "blocker",
+      "fix": "Remove 'Showing calendar items on Mac does not change these figures.' The roadmap does not specify the planned feature's storage terms."
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Server-side moves and the existing archive and retention-policy settings will remain unchanged by the planned feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support 410249 default enable disable preference PowerShell; \"410249\" calendar archive. Read roadmap, client-feature page and retention documentation; they describe plans and today's controls, not a guarantee of unchanged future processing.",
+      "severity": "major",
+      "fix": "Replace 'Server-side moves are unchanged:' with 'Today's documented server-side behaviour is:'. In the risk rationale replace 'which mailboxes have an archive and what moves into it stay set by existing Exchange Online archive and retention policy settings' with 'today, existing Exchange Online archive and retention policy settings determine which mailboxes have an archive and what moves into it'."
+    },
+    {
+      "n": 57,
+      "where": "Why it matters; Risk assessment: Data exposure and Security & identity",
+      "type": "absence",
+      "claim": "No feature-specific change to archive access, identity, other clients, archive licensing or retention policies is described.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Mac online archive calendar support 410249 default enable disable preference PowerShell; Outlook Mac archive calendar support pricing license meter delegate shared mailbox. Read roadmap, client-feature page, service description and Mac release notes; no such feature-specific change found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[2].governs and note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The mailbox's assigned retention policy and its DPT govern automatic calendar-item moves into the archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/retention-tags-and-policies",
+      "quote": "To move Calendar items from Primary to Online Archive mailbox, create a Default Policy Tag and apply it to the mailbox. ... To apply one or more retention tags to a mailbox, you must add them to a retention policy and then apply the policy to mailboxes.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T08:08:27.126Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=410249",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/archive-client-and-compliance-&-security-feature-details",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoft-365/purview/archive-mailboxes/cannot-see-calendar-folder",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/default-folders",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/retention-tags-and-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/default-retention-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/set-up-an-archive-and-deletion-policy-for-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/mac/preferences-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a mailbox has an archive mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Others",
+          "Mailbox archive",
+          "Manage mailbox archive",
+          "Mailbox archive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a mailbox has an archive mailbox",
+        "docs": "https://learn.microsoft.com/purview/enable-archive-mailboxes",
+        "reachable": true,
+        "token": "Enable-Mailbox",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which retention policy, and so which move-to-archive tag, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox",
+          "Retention policy",
+          "Manage mailbox policies",
+          "Retention policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which retention policy, and so which move-to-archive tag, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/messaging-records-management/apply-retention-policy",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -1,0 +1,660 @@
+{
+  "slug": "universal-print-scan-with-universal-print",
+  "roadmapId": 519572,
+  "title": "Universal Print: scan on multifunction printers with an email when the scan is ready",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "1 blocking finding (claim 37)"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 46,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "Hold: the print-volume explanation says every eligible licence contributes jobs, but Microsoft explicitly excludes Student Use Benefit licences. The briefing also assumes the notification email contains a download link and gives a broader assurance about autonomous actions than the sources establish.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Prerequisites",
+      "type": "record",
+      "claim": "Microsoft plans document scanning using a user's regular scanning-capable multifunction printer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "I can scan documents using my regular scanning capable multi-functional-printer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; rationales",
+      "type": "record",
+      "claim": "The user will receive an email notification when the scan is ready to download.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will get an email notification that my scan is ready to download.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Universal Print is Microsoft's cloud print service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/print-overview?view=graph-rest-beta",
+      "quote": "Universal Print is a modern print solution that organizations can use to manage their print infrastructure through Microsoft cloud services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate; summary; What's changing; changes",
+      "type": "record",
+      "claim": "The roadmap preview target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; changes",
+      "type": "record",
+      "claim": "The roadmap general availability target is June CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-05-07T23:15:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-07T23:15:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn describes the planned scanning behaviour only in a changelog entry rather than detailed feature documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print cloud scanning printers', 'Universal Print scan email download'. Opened What's new, Partner Integrations and the Graph API overview; results supplied no detailed scanning workflow documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet document where scans await download.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning storage retention'. Opened Data handling and What's new; read FAQ search excerpts about print-job storage. None identified storage for the planned scans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet specify the scanning notification's recipients or forwarded-download access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scan email download', 'Universal Print cloud scanning enable administrator default scanning settings scan email download storage retention supported printers'. Opened What's new and read search results; no recipient or forwarded-access details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The retention period and download availability period for scans are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning storage retention'. Opened Data handling and What's new; read FAQ storage and Logs and Alerting retention excerpts. They describe print jobs or telemetry, not scan retention or download expiry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not yet documented which models or connector-connected printers qualify for the planned scanning feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print cloud scanning printers', 'Universal Print scanning settings'. Opened What's new and Partner Integrations; read printer-list and setup search excerpts. Printing compatibility and partner scanning are not eligibility for this planned feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The March 2026 changelog announces planned cloud scanning without additional on-premises scan servers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/whats-new",
+      "quote": "Cloud scanning — We're bringing serverless scan support to Universal Print, allowing organizations to scan documents directly through the cloud without additional on-premises scan servers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: final paragraph",
+      "type": "date",
+      "claim": "The What's new entry gives summer 2026 as the planned private preview timing, unlike the roadmap's December CY2026 preview target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/whats-new",
+      "quote": "Private preview is planned for summer 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; summary; Why it matters; Open questions; rationales",
+      "type": "absence",
+      "claim": "The scanning default and whether administrators must enable scanning are not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning default enable', 'Universal Print scanning settings'. Read the roadmap, What's new and tenant-wide Settings, plus setup search excerpts; none states a scanning default or enablement requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; summary; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft Learn documents neither a scanning availability setting nor an API that configures or performs scanning as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning settings', 'Microsoft Graph scan Universal Print'. Opened Settings and the beta API overview; read Graph search results. The Secure Scan audit-data resource is not a scanning operation or availability control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters: second paragraph",
+      "type": "absence",
+      "claim": "No source states that this planned scanning feature changes existing printing behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print cloud scanning automatic user', 'Universal Print scanning default enable'. Read the roadmap and What's new; search results concerned existing printing features, with no scanning-related replacement of existing printing behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Universal Print's general data-handling statement places all its stored customer data in the geography where the tenant was created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/data-handling",
+      "quote": "Universal Print stores all customer data in the geography the customer's tenant was created in. Customer data is not stored or moved outside the tenant's geography.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "All customer data stored in Universal Print is encrypted at rest and in transit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/data-handling",
+      "quote": "Because all customer data stored in Universal Print is encrypted at rest and in transit, you don't have to take any action to protect your data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure and Security & identity",
+      "type": "behaviour",
+      "claim": "The scanning notification email contains a link pointing the user to the download.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scan email download'. Read the roadmap and What's new and search results. The roadmap promises notification that a scan is ready to download, not a link in that email.",
+      "severity": "major",
+      "fix": "Replace 'The notification email points a user to a download' with 'The roadmap promises an email notification when the scan is ready to download'. Replace 'An email that links to a download is a pattern phishing imitates' with 'Treat the planned notification email as a phishing-awareness topic'. Keep the existing advice to confirm download access."
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Printing access is granted per printer share to specified users and groups or to everyone in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "To share the printer with all users in your organization, enable \"Allow access to everyone in my organization\". This will override any individual users or groups selected below.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance controls; Governance guidance",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the printer share printing permissions also govern the planned scanning feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning printer share permissions'. Opened Share printers and the beta API overview; read search results. Their documented reach is printing and print jobs, not the planned scanning feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a person scanning documents using a multifunction printer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "I can scan documents using my regular scanning capable multi-functional-printer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing in the scanning feature acts without a person.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Universal Print cloud scanning automatic user'. Read the roadmap and What's new and search results. A person scanning is described, but no source establishes the blanket assurance that nothing acts without a person.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'The roadmap describes a user scanning documents at a multifunction printer.'"
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The partner integrations page lists Canon devices offering scan to myself while using Universal Print.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-partner-integrations",
+      "quote": "These devices include a free connection to uniFLOW Online Express and can provide device authentication, comprehensive print/copy/fax/scan reporting, and scan to myself while using Universal Print.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on Microsoft's statement that all Universal Print features are included with every eligible licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "All Universal Print features are included with every eligible license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "End users and IT administrators need an eligible Universal Print licence to print and manage printing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Both end users and IT administrators need one of the below Universal Print eligible licenses to print and manage printing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Commercial eligible subscriptions are Microsoft 365 Enterprise E3, E5, F3; Windows 10/11 Enterprise E3, E5; Microsoft 365 Business Premium; and Universal Print standalone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Microsoft 365 Enterprise E3, E5, F3 | Windows 10/11 Enterprise E3, E5 | Microsoft 365 Business Premium | Universal Print (standalone)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Get access page also lists education and government subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Educational Subscriptions ... Microsoft 365 A3, A5 ... Government Subscriptions ... Microsoft 365 Government G3, G5 – GCC",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users and licences",
+      "type": "absence",
+      "claim": "Licensing requirements specific to scanning, beyond the general Universal Print entitlement, have not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning licensing', 'Universal Print scanning license price scan job monthly pool Microsoft Graph scanner scan API'. Opened Get access and What's new; read licensing search results. No scanning-specific requirement was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Universal Print measures usage by print jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Universal Print measures usage by print jobs, instead of by pages/users/printers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Licensed users draw print jobs from a tenant-wide shared pool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Each Universal Print tenant has a shared pool of print jobs that are available to all users who have a license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The print-job pool refreshes monthly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "The volume of available print jobs refreshes at the beginning of each month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Each eligible licence adds print jobs to the tenant's monthly pool.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "Only paid student licenses contribute print jobs to the pool. Licenses provided through the Student Use Benefit program do not contribute additional print jobs to the pool.",
+      "severity": "blocker",
+      "fix": "Replace the first Meter sentence with 'Universal Print measures usage by print jobs, drawn from a tenant-wide monthly pool.' This removes the unqualified assertion that every eligible licence contributes volume."
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Users can continue printing after the organisation exceeds its included monthly print volume.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "if your organization surpasses its included print volume within a month, users can continue to print.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Meter",
+      "type": "behaviour",
+      "claim": "The IT administrator of record receives an alert about a print-volume overage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "The IT Administrator of record will receive an alert regarding the overage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Additional licences or add-ons must be purchased to remain compliant when ongoing printing exceeds the included volume.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+      "quote": "To remain in compliance, the appropriate number of additional licenses or add-ons must be purchased to cover your organization’s ongoing print usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Whether scans consume the monthly print-job pool has not yet been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Universal Print scanning license price scan job monthly pool Microsoft Graph scanner scan API', 'Universal Print scanning licensing'. Opened Get access and What's new; no passage says how scans are counted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Azure portal path is Universal Print > Printer Shares > printer share > Access control > Allow access to everyone in my organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "navigate to the printer share in Azure Portal and click Access control. ... To share the printer with all users in your organization, enable \"Allow access to everyone in my organization\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/print/shares/{printerShareId} updates the share, with allowAllUsers in the request body controlling access for everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+      "quote": "PATCH /print/shares/{printerShareId} ... allowAllUsers | Boolean | If true, all users and groups are granted access to this printer share.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Allow access to everyone in my organization overrides the share's individual user and group entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+      "quote": "To share the printer with all users in your organization, enable \"Allow access to everyone in my organization\". This will override any individual users or groups selected below.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: final paragraph",
+      "type": "command",
+      "claim": "Updating a printer share requires delegated PrinterShare.ReadWrite.All permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | PrinterShare.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: final paragraph",
+      "type": "command",
+      "claim": "The printer-share update reference lists application permissions as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+      "quote": "Application | Not supported. | Not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "The tenant-wide Settings page covers macOS support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/settings",
+      "quote": "1. macOS support ... Administrators can control whether partially supported printers are shown to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "The tenant-wide Settings page covers document conversion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/universal-print/reference/portal/settings",
+      "quote": "2. Document conversion ... Administrators can use the Document Conversion feature to let Universal Print automatically convert documents into the right format for a given printer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: first paragraph",
+      "type": "behaviour",
+      "claim": "The Universal Print API overview covers printers, shares, print jobs, pull printing and usage reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/print-overview?view=graph-rest-beta",
+      "quote": "Manage printers and shares. ... Manage print jobs, print tasks and operations, and pull printing. ... Report print activity and usage by printer or user.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T08:08:32.324Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=519572",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/get-access-to-universal-print",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/data-handling",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/portal/settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/fundamentals/universal-print-partner-integrations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/print-overview?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups can use a printer share (print access today)",
+        "docs": "https://learn.microsoft.com/universal-print/reference/portal/share-printers",
+        "reachable": true,
+        "segments": [
+          "Universal Print",
+          "Printer Shares",
+          "printer share",
+          "Access control",
+          "Allow access to everyone in my organization"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups can use a printer share (print access today)",
+        "docs": "https://learn.microsoft.com/graph/api/printershare-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/print/shares",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

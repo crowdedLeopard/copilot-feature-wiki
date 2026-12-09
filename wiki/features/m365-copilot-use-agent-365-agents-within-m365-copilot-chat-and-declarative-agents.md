@@ -146,15 +146,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 93 statements not yet confirmed"
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
 version: 7
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-01"
+  date: "2026-12-09"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -259,10 +261,10 @@ cost: Variable. Copilot agent access can use pay-as-you-go billing measured in C
 impact: Medium. Administrators and developers who build declarative agents notice first, then users who are given an approved Agent2Agent agent and a declarative agent that connects to it.
 -->
 
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity / behaviour: The registration references an existing authentication registration through an authorization object. | Found: the registration references an existing authentication registration through the authorization object in the agentRegistration. | Fix: Append: 'The preview agentRegistration resource reference instead names a2aAuthorization as the optional authorization configuration used to invoke an Agent2Agent server.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/resources/agentregistration. The resource was read in this run and still uses a2aAuthorization. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-connected-agent
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: An agent can connect to up to 10 other agents. | Found: Limit - An agent can connect to up to 10 other agents. | Fix: Append: 'The agent-details page describes the limit as 10 connections excluding those added by the maker.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#connected-agents, whose excerpt says 'You can connect up to 10 agents to the selected agent, excluding those added by the agent’s maker.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents
-- [supported, minor] controls[2].note; Risk assessment: Autonomy & actions; Open questions / applicability: The documented general blocking control is presented with a caveat that Microsoft has not confirmed A2A applicability. | Found: These actions apply to the selected agent. ... Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. | Fix: Replace the row's first two sentences with: 'General registry control: blocking restricts access to the selected agent across the organisation. The Package Management API does not describe its coverage of Agent2Agent registrations.' In Risk assessment replace 'Whether it covers an A2A-registered agent is an open question below' with 'The package API’s coverage of A2A registrations remains an open question below.' Narrow the corresponding Open questions bullet to the Package Management API block call. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+- [supported, minor] Risk assessment: Security & identity / behaviour: The registration references existing authentication configuration through an authorization object. | Found: the registration references an existing authentication registration through the authorization object in the agentRegistration. | Fix: Append: 'The preview agentRegistration resource reference instead names a2aAuthorization as the optional authorization configuration used to invoke an Agent2Agent server.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/agent-registration/resources/agentregistration, which was read and lists a2aAuthorization rather than authorization. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/declarative-agent-connected-agent
+- [supported, minor] Risk assessment: Autonomy & actions / behaviour: An agent can connect to up to 10 other agents. | Found: Limit - An agent can connect to up to 10 other agents. | Fix: Append: 'The agent-details page describes the limit as 10 connections excluding those added by the maker.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/agent-details#connected-agents, which was read and says 'You can connect up to 10 agents to the selected agent, excluding those added by the agent's maker.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/manage-connected-agents
+- [supported, minor] controls[2].note; Risk assessment: Autonomy & actions; Open questions / applicability: The correctly documented general blocking control is accompanied by a caveat that A2A applicability is unconfirmed. | Found: These actions apply to the selected agent. Block and unblock | Restrict access to an agent across the organization, preventing any user from using it. | Fix: Replace the row's first two sentences with: 'General registry control: blocking restricts access to the selected agent across the organisation. The Package Management API does not describe its coverage of Agent2Agent registrations.' Retain its API preview, permission and licence qualifications. In Risk assessment replace 'Whether it covers an A2A-registered agent is an open question below' with 'The package API's coverage of A2A registrations remains an open question below.' Replace the corresponding Open questions bullet with: 'Does the Package Management API block call stop an Agent2Agent agent registered through the Agent Registration API? Watch the Agent 365 admin pages.' | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
 -->

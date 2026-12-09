@@ -34,6 +34,15 @@ sources:
   - title: "OneDrive service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description"
     kind: "learn"
+  - title: "Web.NoCrawl Property"
+    url: "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom"
+    kind: "docs"
+  - title: "List.NoCrawl Property"
+    url: "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom"
+    kind: "docs"
+  - title: "IODataWeb interface"
+    url: "https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest"
+    kind: "docs"
 videos: []
 related: ["onedrive-refreshed-libraries-view-in-onedrive-web","sharepoint-copilot-search-in-sharepoint-and-onedrive","restricted-content-discovery","oversharing","onedrive-improved-finding-and-browsing-document-libraries-on-iphone-and-ipad"]
 controls:
@@ -56,8 +65,11 @@ controls:
       surface: "SharePoint site settings"
       path: "Settings > Site settings > Search > Search and offline availability > Indexing Site Content > Allow this site to appear in Search results"
       docs: "https://learn.microsoft.com/sharepoint/make-site-content-searchable"
-    api: null
-    note: "Needs the Manage Permissions permission level. When set to No, the site's list and library search settings have no effect."
+    api:
+      kind: "other"
+      call: "web.NoCrawl = <boolean>"
+      docs: "https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom"
+    note: "Needs the Manage Permissions permission level. CSOM exposes a settable Web.NoCrawl property; Microsoft describes NoCrawl as determining whether the web is crawled by search."
   - governs: "Whether a SharePoint site's content is discoverable in organisation-wide search and Microsoft Copilot"
     scope: "site"
     ui:
@@ -78,19 +90,23 @@ changes:
     note: "New briefing: library results in OneDrive web search, with the SharePoint search exclusion settings and Restricted Content Discovery as today's controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: the site search setting now gives the CSOM Web.NoCrawl property as its automation; reworded the search-result and no-actions statements to what the roadmap says."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 49
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "e3075957dc86e0f752a9a3e2d87394b9"
+  claims: 56
+  confirmed: 54
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 2
+  hash: "2075fa2608a475251ccb6c4cc5d23dca"
 ---
 
 ## What's changing
@@ -103,7 +119,7 @@ The roadmap record lists the item as In development, with a target of August CY2
 
 ## Why it matters
 
-Search is where oversharing shows. A library shared with a whole department is reachable today, but people rarely browse to it; a result that names the library in OneDrive search puts it one click away. Expect library names themselves to become visible to people who can open them, which matters where a library's name reveals a project, a customer or a restructuring.
+Search is where oversharing shows. A library shared with a whole department is reachable today, but people rarely browse to it; a library result in OneDrive search could make it easier to find. Expect library names themselves to become visible to people who can open them, which matters where a library's name reveals a project, a customer or a restructuring.
 
 Microsoft has not stated what happens on arrival or whether an administrator can turn the results off. The controls that exist today are the SharePoint search settings that keep a site's or a library's content out of the search index, and Restricted Content Discovery for organisation-wide search. Whether OneDrive's library results honour each of them is not documented, so test before relying on them.
 
@@ -117,7 +133,7 @@ Microsoft has not stated what happens on arrival or whether an administrator can
 - No change described: the roadmap item adds no new sign-in, permission or sharing behaviour.
 
 **Autonomy & actions**
-- No change: the feature lists libraries in search results and takes no action on content.
+- The roadmap describes a search-results change; it does not describe actions on content.
 
 **Change & support**
 - Users may ask why a library they did not know about appears, or why one they use does not. Expect requests to change library permissions once people see what they can reach.
@@ -161,12 +177,12 @@ The control that limits organisation-wide discovery, Restricted Content Discover
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for document library results in OneDrive search</strong><br><small>Tenant</small><br><small class="controls__note">No setting for this feature is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether items in a document library are included in search results</strong><br><small>Site</small><br><small class="controls__note">Needs the Manage Lists permission level. Default is Yes. Not documented whether it hides the library itself from OneDrive results.</small></td><td data-label="Admin UI"><strong>SharePoint site settings</strong><br>Settings › Site settings › Site Administration › Site Libraries and lists › library › General Settings › Advanced settings › Search › Allow items from this document library to appear in search results <a href="https://learn.microsoft.com/sharepoint/make-site-content-searchable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a site's content can appear in search results</strong><br><small>Site</small><br><small class="controls__note">Needs the Manage Permissions permission level. When set to No, the site's list and library search settings have no effect.</small></td><td data-label="Admin UI"><strong>SharePoint site settings</strong><br>Settings › Site settings › Search › Search and offline availability › Indexing Site Content › Allow this site to appear in Search results <a href="https://learn.microsoft.com/sharepoint/make-site-content-searchable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a site's content can appear in search results</strong><br><small>Site</small><br><small class="controls__note">Needs the Manage Permissions permission level. CSOM exposes a settable Web.NoCrawl property; Microsoft describes NoCrawl as determining whether the web is crawled by search.</small></td><td data-label="Admin UI"><strong>SharePoint site settings</strong><br>Settings › Site settings › Search › Search and offline availability › Indexing Site Content › Allow this site to appear in Search results <a href="https://learn.microsoft.com/sharepoint/make-site-content-searchable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>web.NoCrawl = &lt;boolean&gt;</code> <a href="https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a SharePoint site's content is discoverable in organisation-wide search and Microsoft Copilot</strong><br><small>Site</small><br><small class="controls__note">Needs a Copilot licence and SharePoint Advanced Management. Its page names SharePoint home, Office.com and Bing, not OneDrive search; not supported for OneDrive sites.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant setting for library results in OneDrive search at the time of writing (December 2026). The site and library search settings are site-owner controls in classic site settings: if a site is set not to appear in search results, the library and column settings on that site have no effect. The SharePoint client object model (CSOM) reference lists a settable NoCrawl property on List and Web objects but does not describe what it does, so it is not given here as the automation for either setting.
+Microsoft Learn documents no tenant setting for library results in OneDrive search at the time of writing (December 2026). The site and library search settings are site-owner controls in classic site settings: if a site is set not to appear in search results, the library and column settings on that site have no effect. The SharePoint client object model (CSOM) reference lists a settable NoCrawl property on List and Web objects. The List.NoCrawl reference does not describe its purpose; Microsoft separately describes Web.NoCrawl as controlling whether the web is crawled by search.
 
 Restricted Content Discovery does not change permissions or remove content from the search index. Its page lists the organisation-wide search experiences it affects as SharePoint home, Office.com and Bing, plus Microsoft Copilot; it does not name OneDrive search, and it does not apply to OneDrive sites or to searches that start from site context. For sites with more than 500,000 items, a change can take more than a week to take effect.
 
@@ -187,10 +203,8 @@ impact: Medium. Users who search in OneDrive on the web will see library results
 <!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls / absence: Microsoft has not documented automation for controlling whether site content is crawled for search. | Found: Represents an OData SP.Web object. ... NoCrawl ... Determines if a particular web will be crawled by search or not. | Fix: Replace controls[2].api with kind 'other', call 'web.NoCrawl = <boolean>', and docs 'https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom'. In its note state: 'CSOM exposes a settable Web.NoCrawl property; Microsoft describes NoCrawl as determining whether the web is crawled by search.' Cite https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest for that description. Replace the final clause of the CSOM paragraph, which rules out automation for either setting, with: 'The List.NoCrawl reference does not describe its purpose; Microsoft separately describes Web.NoCrawl as controlling whether the web is crawled by search.' Do not claim this establishes how the new library-container results behave. | Source: https://learn.microsoft.com/javascript/api/sp-odata-types/iodataweb?view=sp-typescript-latest
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The new feature takes no action on content. | Found: Searched: 'OneDrive Find document libraries' and 'OneDrive document libraries search results default relevance admin 566204'. Read the roadmap and OneDrive overview; neither explicitly establishes this no-actions guarantee. | Fix: Replace 'No change: the feature lists libraries in search results and takes no action on content.' with 'The roadmap describes a search-results change; it does not describe actions on content.'
-- [unsupported, major] Why it matters / behaviour: A library result in OneDrive puts the library one click away. | Found: Searched: 'OneDrive Find document libraries' and 'OneDrive library search results relevant'. Read the roadmap and OneDrive overview; the roadmap promises easier discovery but does not specify the click count or navigation interaction. | Fix: Replace 'a result that names the library in OneDrive search puts it one click away' with 'a library result in OneDrive search could make it easier to find'.
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft has not said whether a library appears only when the user can open it. | Found: Search results are always security trimmed, so users will only see content they have permission to see. | Fix: Remove 'whether a library appears only when the user can open it' from the list of undocumented facts. Keep the existing security-trimming statement in Risk assessment and the advice to test with a restricted account; uncertainty about ranking does not establish an absence of permission-trimming guidance. | Source: https://learn.microsoft.com/sharepoint/make-site-content-searchable
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: CSOM paragraph / behaviour: The CSOM List.NoCrawl reference exposes a settable property without describing its purpose. | Found: [Microsoft.SharePoint.Client.Remote] public bool NoCrawl { get; set; } | Fix: Cite https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom in sources for the statement about the List.NoCrawl reference. | Source: https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.list.nocrawl?view=sharepoint-csom
-- [supported, minor] Governance controls: CSOM paragraph / behaviour: The CSOM Web.NoCrawl reference exposes a settable property without describing its purpose on that reference page. | Found: [Microsoft.SharePoint.Client.Remote] public bool NoCrawl { get; set; } | Fix: Cite https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom. Keep the lack-of-description statement scoped to this reference page, not to all Microsoft documentation; IODataWeb separately describes the property's search-crawling purpose. | Source: https://learn.microsoft.com/dotnet/api/microsoft.sharepoint.client.web.nocrawl?view=sharepoint-csom
+- [supported, minor] controls[3].governs; Why it matters; Governance controls / applicability: Restricted Content Discovery limits a site's content in organisation-wide search and Microsoft Copilot. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add after the description of Restricted Content Discovery: 'Microsoft's Manage Microsoft Copilot Search page describes an exception for content a user owns or has recently interacted with, whereas the Restricted Content Discovery page says it includes recently interacted files.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to take stock of restricted sites using a report operation that has no corresponding controls-table row. | Found: Run Start-SPORestrictedContentDiscoverabilityReport to list sites with Restricted Content Discovery on ... The controls table lists the tenant switch, library search setting, site search setting and Restricted Content Discovery toggle, but no report operation. | Fix: Replace the first After rollout bullet with 'Remove Restricted Content Discovery from sites whose permissions have been fixed.' This retains the existing recommendation about the control already represented in the table without adding a control row.
 -->

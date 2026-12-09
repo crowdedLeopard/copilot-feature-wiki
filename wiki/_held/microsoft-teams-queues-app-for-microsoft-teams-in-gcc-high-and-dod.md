@@ -154,18 +154,20 @@ changes:
     note: "Corrected the delegation sentence to say authorised users exercise only the powers their policy enables, and fixed the admin paths for authorised users (Advanced setup) and voice applications policy settings (Edit)."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
+  status: "held"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 82
-  confirmed: 81
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "c02f56705376aab72923ab4f97d01ff7"
 ---
 
@@ -273,11 +275,13 @@ cost: Medium. Every Queues app user needs a Teams Premium licence, a per-user Te
 impact: Medium. Call queue agents and leads notice it: the app reaches users who hold both Teams Premium and Teams Phone, are voice enabled and belong to a call queue.
 -->
 
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support / behaviour: Microsoft gives a hard limit of 200 call queues assigned per user. | Found: There's a hard limit of 200 total Call queues and Auto attendants assigned per user. | Fix: Replace 'a hard limit of 200 call queues assigned per user' with 'a hard limit of 200 total call queues and auto attendants assigned per user'. The limit is shared, not a separate allowance of 200 call queues. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].note; Risk assessment: Change; Governance guidance; Governance controls; Open questions / behaviour: The Queues app page's withdrawal method also turns off other Microsoft apps such as Insights and Tasks. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Add after the org-wide switch note: 'The general Teams app management page also documents blocking individual apps at Teams admin center > Teams apps > Manage apps > app > Block, whereas the Queues app page describes the broader Microsoft apps switch.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Replace the final open question with this distinction rather than implying that selective blocking is undocumented. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: The checklist instructs readers to review the global policy and create and assign custom policies without corresponding controls rows. | Found: Check the global voice applications policy ... Create custom voice applications policies ... assign them only to named leads. The table has Membership, Agent monitor mode, Agent monitor notification mode and Real-time agent metrics rows, but no global-policy review or policy creation/assignment row. | Fix: The global-policy review and custom-policy creation/assignment checklist instructions have no corresponding controls row. Remove these checklist instructions while retaining the current table and verified delegation and policy notes; do not add rows as part of this correction.
-- [supported, minor] Governance guidance: Before rollout / admin-path: The licence assignment checklist directs readers to Microsoft 365 admin center > Billing > Licenses. | Found: Use the Microsoft 365 admin center and go to Billing > Licenses. ... On the product details page, select Assign licenses | Fix: If retaining this checklist instruction, expand its path to 'Billing > Licenses > licence > Assign licenses'. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users
-- [supported, minor] Governance guidance: At rollout / admin-path: The custom-policy creation checklist directs readers to Teams admin center > Voice > Voice applications policies. | Found: Go to Voice > Voice applications policies. Select Add. | Fix: If retaining this checklist instruction, expand its creation path to 'Voice > Voice applications policies > Add'. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
+- [supported, minor] controls[6].note; Risk assessment: Change; Governance controls; Open questions / behaviour: The Queues app page's withdrawal method also turns off Microsoft apps such as Insights and Tasks. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Add: 'The general app management page also documents blocking individual apps at Teams admin center > Teams apps > Manage apps > app > Block, whereas the Queues app page describes the broader Microsoft apps switch.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Replace the final open question with this distinction rather than implying selective app blocking is undocumented. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
+- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: The checklist instructs readers to check the global policy and create and assign custom policies without corresponding controls rows. | Found: Check the global voice applications policy ... Create custom voice applications policies ... assign them only to named leads. The controls table lists individual policy settings, but no global-policy review or policy creation/assignment control. | Fix: Remove the checklist bullets 'Check the global voice applications policy still grants no configuration changes before creating custom ones' and 'Create custom voice applications policies under Voice > Voice applications policies with the minimum settings each lead role needs, and assign them only to named leads'. Retain the verified policy and delegation explanations; do not add controls rows.
+- [supported, minor] Governance guidance: Before rollout / admin-path: The licensing checklist directs administrators to Microsoft 365 admin center > Billing > Licenses. | Found: Use the Microsoft 365 admin center and go to Billing > Licenses. ... On the product details page, select Assign licenses | Fix: Expand the checklist path to 'Billing > Licenses > licence > Assign licenses'. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users
+- [supported, minor] Governance guidance: At rollout / admin-path: The custom-policy creation checklist directs administrators to Teams admin center > Voice > Voice applications policies. | Found: go to Voice > Voice applications policies. ... Select Add. | Fix: If retaining this checklist bullet, expand its creation path to 'Voice > Voice applications policies > Add'; removing the bullet as directed by the checklist consistency finding also resolves this finding. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
 -->

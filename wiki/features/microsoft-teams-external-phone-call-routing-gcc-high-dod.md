@@ -108,15 +108,17 @@ changes:
     note: "Corrected licensing: added Microsoft's statement that features needing a Teams Phone licence also need a PSTN connection and phone number; reworded the unanswered-settings checklist step."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-11-29"
+  date: "2026-12-09"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -79,7 +79,7 @@ controls:
       call: "Set-SPOSite -Identity <site-url> -RestrictContentOrgWideSearch $true"
       docs: "https://learn.microsoft.com/sharepoint/restricted-content-discovery"
     note: "Not supported for OneDrive sites. Needs a Copilot licence and SharePoint Advanced Management available."
-  - governs: "Who can spend Copilot Credits on advanced work in SharePoint, and monthly limits"
+  - governs: "Monthly Copilot Credit limits for advanced work in SharePoint"
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
@@ -89,7 +89,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Covers skills in scheduled AI automations. The request body sets periodLimit and perUserLimit. Beta API."
+    note: "Covers skills in scheduled AI automations. The request body sets periodLimit and perUserLimit. Beta API. The UI also selects access scope; this PATCH operation updates limits, not who is in the policy access scope."
   - governs: "Searching audit records for OneDrive and SharePoint activity"
     scope: "tenant"
     ui:
@@ -110,19 +110,23 @@ changes:
     note: "New briefing: personal skills in Copilot in SharePoint, with licensing, credit spend and the site and spending controls that apply in place of a skills switch."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 77 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the spending policy row: the Graph PATCH call sets monthly credit limits, not who is in the policy's access scope. Removed a checklist step on OneDrive policies that had no control row."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 75
+  claims: 95
+  confirmed: 95
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "ad7742a75a6c37259e331157cd4b1738"
+  contradicted: 0
+  attempts: 0
+  hash: "9f8210c6d2397417af0e5ab7f213df45"
 ---
 
 ## What's changing
@@ -183,7 +187,6 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 - Confirm which users hold Microsoft 365 Copilot licences in Microsoft 365 admin center > Billing > Licenses, since the licence is the documented gate on Copilot in SharePoint, and personal skills with it.
 - Apply Restricted Content Discovery to SharePoint sites still under permissions review, so Copilot in SharePoint, and any personal skill run through it, does not appear there.
 - Check every spending policy in Microsoft 365 admin center > Copilot > Cost management for **Advanced work in SharePoint** and for the **Allow new agents and services as they become available** option.
-- Confirm that your OneDrive retention, sensitivity label and lifecycle policies suit skill files, since Learn says personal skills are subject to them.
 
 ### At rollout
 - Explain to Copilot in SharePoint users that a personal skill is theirs, lives in their OneDrive and follows them, and that team processes belong in site skills owned by the site admin.
@@ -205,7 +208,7 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 <tr><td data-label="Control"><strong>Tenant-wide switch to turn personal skills on or off</strong><br><small>Tenant</small><br><small class="controls__note">The skills page states there are no separate admin controls to turn skills on or off.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold the Microsoft 365 Copilot licence that Copilot in SharePoint requires</strong><br><small>User</small><br><small class="controls__note">Governs all of Copilot in SharePoint for the user, including creating and managing skills, not personal skills alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Copilot in SharePoint and AI actions appear on a SharePoint site</strong><br><small>Site</small><br><small class="controls__note">Not supported for OneDrive sites. Needs a Copilot licence and SharePoint Advanced Management available.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Sites › Active sites › site › Settings › Restrict content from Microsoft Copilot <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -RestrictContentOrgWideSearch $true</code> <a href="https://learn.microsoft.com/sharepoint/restricted-content-discovery" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Who can spend Copilot Credits on advanced work in SharePoint, and monthly limits</strong><br><small>Group</small><br><small class="controls__note">Covers skills in scheduled AI automations. The request body sets periodLimit and perUserLimit. Beta API.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Add spending policy › Access scope › Agents and services › Advanced work in SharePoint › Limits and alerts <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly Copilot Credit limits for advanced work in SharePoint</strong><br><small>Group</small><br><small class="controls__note">Covers skills in scheduled AI automations. The request body sets periodLimit and perUserLimit. Beta API. The UI also selects access scope; this PATCH operation updates limits, not who is in the policy access scope.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost management › Add spending policy › Access scope › Agents and services › Advanced work in SharePoint › Limits and alerts <a href="https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Searching audit records for OneDrive and SharePoint activity</strong><br><small>Tenant</small><br><small class="controls__note">Learn says personal skills are subject to applicable OneDrive auditing policies.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Search <a href="https://learn.microsoft.com/purview/audit-search" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/security/auditLog/queries</code> <a href="https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -228,12 +231,4 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 risk: Medium. A personal skill runs with its owner's own permissions on every SharePoint site they use, and Learn states there are no separate admin controls for skills, so only Copilot in SharePoint's wider controls apply.
 cost: Variable. Creating and managing skills is included with the Microsoft 365 Copilot licence, but skills in scheduled AI automations are advanced work that consumes Copilot Credits under a spending policy.
 impact: Low. Only Microsoft 365 Copilot users who choose to create a personal skill see a change, and a skill does not widen anyone's access.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].api; controls[3].governs; rendered controls table / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} is presented as the automation for both who can spend and monthly limits, with periodLimit and perUserLimit in the body. | Found: The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Keep the PATCH call and its periodLimit/perUserLimit note, but rename controls[3].governs to 'Monthly Copilot Credit limits for advanced work in SharePoint'. Append to its note: 'The UI also selects access scope; this PATCH operation updates limits, not who is in the policy access scope.' The cited update reference documents no access-scope or membership update. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, final bullet; controls / consistency: The checklist tells administrators to check OneDrive retention, sensitivity label and lifecycle policies, but none has a controls-table row. | Found: Confirm that your OneDrive retention, sensitivity label and lifecycle policies suit skill files, since Learn says personal skills are subject to them. The table has only skills-switch, licensing, Restricted Content Discovery, spending-policy and audit-search rows. | Fix: Remove the final Before rollout checklist bullet beginning 'Confirm that your OneDrive retention, sensitivity label and lifecycle policies suit skill files'. The existing Risk assessment and Governance controls statements can retain the verified policy applicability; do not add unverified control rows.
 -->

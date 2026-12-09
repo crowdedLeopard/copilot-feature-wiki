@@ -2,33 +2,39 @@
   "slug": "microsoft-teams-queues-app-for-microsoft-teams-in-gcc-high-and-dod",
   "roadmapId": 565218,
   "title": "Microsoft Teams: Queues app for call queue and auto attendant management in GCC High and DoD",
-  "status": "verified-with-gaps",
-  "date": "2026-11-29",
+  "status": "held",
+  "date": "2026-12-09",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "1 blocking finding (claim 44)"
+    ]
+  },
   "counts": {
     "claims": 82,
-    "confirmed": 81,
+    "confirmed": 80,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 0,
+    "contradicted": 2,
+    "blocker": 1,
     "major": 0,
     "minor": 4
   },
-  "summary": "The licensing, default state, delegation controls and roadmap availability are supported by Microsoft's documentation. The org-wide withdrawal advice should also acknowledge Microsoft's general documentation for blocking individual apps, and a few abbreviated checklist paths need their final steps.",
+  "summary": "Hold: the assignment limit is misstated as 200 call queues per user, whereas Microsoft limits the combined total of call queues and auto attendants to 200. The roadmap details, licensing, default state and listed control paths and commands are supported; several governance instructions also need minor clarification.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "summary; What's changing; Scope",
       "type": "record",
-      "claim": "The Queues app is now available in GCC High and DoD.",
+      "claim": "Roadmap item 565218 announces Queues app availability in GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We’re excited to announce that the Queues app is now available in the GCC High and DoD clouds.",
@@ -37,42 +43,20 @@
     },
     {
       "n": 2,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap describes a Teams-native app bringing advanced call queue and auto attendant capabilities into Teams.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "This Teams-native app helps organizations manage customer engagements more efficiently by bringing advanced call queue and auto attendant capabilities directly into Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing",
-      "type": "record",
-      "claim": "The roadmap calls Queues app a Teams Premium feature.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Queues app is a Teams Premium feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\"",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 5,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,7 +64,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is July CY2026.",
@@ -91,18 +75,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
+      "n": 5,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop and Mac.",
@@ -113,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 6,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,175 +97,32 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: roadmapModified",
+      "n": 7,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-08-11T22:53:53.",
+      "claim": "The roadmap describes Queues app as a Teams Premium feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-11T22:53:53\"",
+      "quote": "Queues app is a Teams Premium feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Teams Premium licences are assigned at Microsoft 365 admin center > Billing > Licenses > licence > Assign licenses.",
+      "n": 8,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a Teams-native app bringing advanced call queue and auto attendant capabilities into Teams.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
-      "quote": "Use the Microsoft 365 admin center and go to Billing > Licenses. Select your Teams Phone license. On the product details page, select Assign licenses ... Repeat Steps 2 and 3 for a Teams Premium license.",
+      "source": "roadmap record",
+      "quote": "This Teams-native app helps organizations manage customer engagements more efficiently by bringing advanced call queue and auto attendant capabilities directly into Teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user a licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Authorised users are added at Teams admin center > Voice > Call queues > Add > Advanced setup > Authorized users > Add.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-      "quote": "Expand Voice ... Select Call queues ... Select Add. ... Advanced setup ... Step 8: Authorized users ... Select Add, search for the user, select Add, and then select Add.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[1].api; Governance guidance; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsCallQueue -Identity <Guid> -AuthorizedUsers <List> sets the authorised users of a call queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-      "quote": "-AuthorizedUsers: This is a list of GUIDs for users who are authorized to make changes to this call queue. The users must also have a TeamsVoiceApplications policy assigned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Membership is edited at Teams admin center > Voice > Voice applications policies > policy > Edit > Membership.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Membership",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -AllowCallQueueMembershipChange $false disables membership changes under that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "-AllowCallQueueMembershipChange ... When set to False (the default value), users affected by the policy won't be allowed to change the call queue's users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[3].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Agent monitor mode is edited at Teams admin center > Voice > Voice applications policies > policy > Edit > Agent monitor mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Agent monitor mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[3].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -CallQueueAgentMonitorMode Disabled disables call monitoring under that policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "-CallQueueAgentMonitorMode ... When set to Disabled (the default value), users affected by the policy won't be allowed to monitor call sessions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[4].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Agent monitor notification mode is edited at Teams admin center > Voice > Voice applications policies > policy > Edit > Agent monitor notification mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Agent monitor notification mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[4].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -CallQueueAgentMonitorNotificationMode Agent sets the agent-monitor notification mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "-CallQueueAgentMonitorNotificationMode ... Supported values: Disabled | Agent",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[5].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Real-time agent metrics is edited at Teams admin center > Voice > Voice applications policies > policy > Edit > Real-time agent metrics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Real-time agent metrics",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[5].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -RealTimeAgentMetricsPermission AuthorizedOnly limits real-time agent metrics to authorised queues.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "When set to AuthorizedOnly, users affected by the policy will receive real-time metrics for agents who are members in the call queues they are authorized for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[6].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Microsoft apps switch is at Teams admin center > Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "Navigate to Teams apps > Manage apps. Select Actions > Org-wide app settings > Microsoft apps. Select Off and Save.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[6].api; Governance controls: Org-wide switch",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no PowerShell or Graph operation for the org-wide Microsoft apps setting as of November 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams org-wide app settings Microsoft apps PowerShell Graph operation Set-CsTeamsClientConfiguration; \"org-wide\" \"Microsoft apps\" \"PowerShell\" \"Graph\". Read manage-queues-app, manage-apps and the two app-permission/client-configuration cmdlet references; no matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters; rationale",
+      "n": 9,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; rationales",
       "type": "default",
-      "claim": "Queues app is enabled by default for Teams users assigned Teams Premium and Teams Phone who are voice enabled.",
+      "claim": "Queues app is on by default for users assigned Teams Premium and Teams Phone who are voice enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Queues app is enabled by default for all Teams users in your organization who are assigned both a Teams Premium and Teams Phone license and who are voice enabled.",
@@ -300,10 +130,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 10,
       "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "A Queues app user needs a Teams Phone licence.",
+      "claim": "Queues app users need a Teams Phone licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
@@ -311,10 +141,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 11,
       "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Every Queues app user needs a Teams Premium licence.",
+      "claim": "Every Queues app user needs Teams Premium.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
       "quote": "All Queues App users require a Teams Premium license.",
@@ -322,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "n": 12,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Teams Premium is a Teams add-on licence.",
+      "claim": "Teams Premium is a Teams add-on, supporting the add-on licensing model and medium cost rating.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
@@ -333,7 +163,7 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 13,
       "where": "licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Teams Premium is licensed on a per-user subscription basis.",
@@ -344,9 +174,9 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 14,
       "where": "licensing.notes; Cost and licensing",
-      "type": "availability",
+      "type": "licensing",
       "claim": "Teams Premium's tenant requirement includes GCC High and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
@@ -355,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 15,
       "where": "Cost and licensing",
-      "type": "availability",
-      "claim": "Teams Premium self-service trials are not available to Government customers.",
+      "type": "licensing",
+      "claim": "Teams Premium self-service trials are unavailable to Government customers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
       "quote": "These self-service trials are available worldwide. They aren't available for Government or EDU customers.",
@@ -366,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 16,
       "where": "controls[0].note; What's changing",
       "type": "behaviour",
-      "claim": "Queues app can take up to 48 hours to appear after a Teams Premium licence is assigned.",
+      "claim": "Queues app can take up to 48 hours to appear after Teams Premium licensing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Once a user is licensed for Teams Premium, it can take up to 48 hours for Queues app to be available in the Teams client.",
@@ -377,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 17,
       "where": "What's changing; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Users must be in at least one call queue to use Queues app.",
+      "claim": "A user must belong to at least one call queue to use Queues app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "In order to use Queues app, your users must be in at least one Call queue.",
@@ -388,21 +218,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Auto attendants and call queues are Teams Phone voice services for answering and distributing incoming calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-overview",
-      "quote": "The primary purpose of an auto attendant is to direct a caller to an appropriate person or department ... Callers wait on hold while calls are routed to the representatives in the queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
+      "n": 18,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Queues app displays real-time queue metrics.",
+      "claim": "Queues app provides real-time queue metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "The number of waiting calls, average wait time, longest call waiting time metrics, and more are included in real-time metrics within the Queues app.",
@@ -410,21 +229,43 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 19,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Queues app provides historical metrics for call queues and agent queue actions.",
+      "claim": "Queues app provides historical call queue metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "View historical metrics for call queues, and auto attendants, and agent queue actions.",
+      "quote": "View historical metrics for Call queues, and Auto attendants, and agent queue actions.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 20,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Historical reports cover up to the past 45 days.",
+      "claim": "Queues app provides historical auto attendant metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "View historical metrics for Call queues, and Auto attendants, and agent queue actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Queues app provides real-time and historical agent metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Real-time agent metrics | This setting allows authorized users to access real-time call queue representative metrics. | Historical agent metrics | This setting allows authorized users to access historical call queue representative metrics in Power BI and Queues App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Historical reporting covers up to the past 45 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Historical metrics report up to the past 45 days and are reported in the UTC time zone.",
@@ -432,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "n": 23,
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Administrators can delegate operational changes to leads or supervisors through authorised users.",
+      "claim": "Administrators can delegate queue and auto attendant management to authorised leads or supervisors in the Teams client.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
       "quote": "Admins can now delegate authorized users, also known as leads or supervisors, to manage and configure Call queues and Auto attendants directly from the Teams client.",
@@ -443,54 +284,76 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The assigned voice applications policy determines what an authorised user may change on authorised voice applications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Voice applications policies control what configuration changes an authorized user can make to the voice applications they're authorized for.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Risk assessment: Autonomy; controls[2].governs",
+      "n": 24,
+      "where": "What's changing; Risk assessment: Autonomy; controls[2]",
       "type": "behaviour",
-      "claim": "Membership permission allows authorised users to change the representatives in a call queue.",
+      "claim": "The Membership permission lets authorised users change which representatives belong to a queue.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Membership ... This setting allows authorized users to change the representatives who are part of the call queue.",
+      "quote": "Membership | This setting allows authorized users to change the representatives who are part of the call queue. | AllowCallQueueMembershipChange",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Authorised users can change greetings from the Teams client subject to their policy.",
+      "claim": "Authorised users can be permitted to change greetings.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-authorized-users",
-      "quote": "Based on the permissions granted to the authorized user, they can configure business, after hours, and holiday greetings",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "You can allow authorized users to control Call queue membership, Auto attendant and Call queue greetings, call routing rules, and Auto attendant hours of operation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "What's changing; Why it matters; Risk assessment",
+      "n": 26,
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Authorised users can configure call routing subject to their policy.",
+      "claim": "Authorised users can be permitted to change call routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-authorized-users",
-      "quote": "In addition, with Queues App, authorized users can: Configure call routing for business hours, after hours, and holidays. Configure call queue membership, routing method, presence-based routing, and exception handling.",
+      "quote": "Configure call routing for business hours, after hours, and holidays.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "What's changing; Risk assessment: Autonomy; controls[3].governs; rationale: risk",
+      "n": 27,
+      "where": "What's changing; Risk assessment: Autonomy; controls[3]",
       "type": "behaviour",
-      "claim": "Agent monitor mode supports listening, whispering, barging into and taking over agents' call queue calls.",
+      "claim": "Monitor permits an authorised user to listen to a representative's queue calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Monitor - The authorized user can monitor (listen only) a representative and listen to their call queue calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Risk assessment: Autonomy; controls[3]",
+      "type": "behaviour",
+      "claim": "Whisper permits private coaching of a representative during a queue call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Whisper - The authorized user can monitor and whisper to a representative on a call queue call. Only the representative hears what the authorized user says.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Autonomy; controls[3]",
+      "type": "behaviour",
+      "claim": "Barge permits an authorised user to join a representative's queue call.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Barge - The authorized user can monitor, whisper, and barge into a representative's call queue call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Risk assessment: Autonomy; controls[3]; rationale: risk",
+      "type": "behaviour",
+      "claim": "Takeover permits an authorised user to take over a representative's queue call.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
       "quote": "Takeover - The authorized user can monitor, whisper, barge into, and take over a representative's call queue call.",
@@ -498,120 +361,43 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "What's changing; Why it matters; Governance controls; rationale: risk",
-      "type": "default",
-      "claim": "The global default voice applications policy disables all configuration change capabilities.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "The global, org-wide default policy disables all configuration change capabilities for all users. This policy shouldn't be changed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[3].note; What's changing; Why it matters; Risk assessment",
-      "type": "default",
-      "claim": "Agent monitoring is off by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Off (default) - The authorized user can't monitor a representative.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Learn lists Teams desktop, Mac, VDI, touch Teams phones, iOS and Android as supported clients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing; Risk assessment: Change; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "Queues app is not supported on web clients.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "It's not supported on web clients.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "Learn describes the app in Commercial, GCC, GCC High and DoD without separate per-cloud capability or client lists.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "Queues app is available in Commercial, GCC, GCC High, and DoD environments.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "Users can find an unpinned Queues app under View more apps in the Teams app bar flyout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "If the app isn’t pinned by you via an app setup policy, your users can still view Queues app in the app bar flyout under View more apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Why it matters; Risk assessment: Security",
-      "type": "role",
-      "claim": "Authorised users require neither Teams admin center access nor a Teams Administrator role.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-authorized-users",
-      "quote": "Authorized users don't require access to the Teams admin center, nor do they require a Teams Administrator role.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[1].note; Why it matters; Risk assessment; Scope; Governance controls",
+      "n": 31,
+      "where": "summary; What's changing; Why it matters; rationale: risk",
       "type": "applicability",
-      "claim": "Delegated changes require both a custom enabling policy and an authorised user entry on at least one voice application.",
+      "claim": "An authorised user's voice applications policy determines which delegated actions they may perform.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-      "quote": "A user must have a policy assigned that enables at least one type of configuration change. The user must also be assigned as an authorized user to at least one voice application.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Voice applications policies control what configuration changes an authorized user can make to the voice applications they're authorized for.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[1].note; Risk assessment: Security; Scope",
+      "n": 32,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "The global voice applications policy disables all configuration change capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "The global, org-wide default policy disables all configuration change capabilities for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Security; Governance controls: Leave the global policy alone",
       "type": "behaviour",
-      "claim": "A call queue can have at most 15 authorised users.",
+      "claim": "Microsoft instructs administrators not to change the global voice applications policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-      "quote": "A maximum of 15 authorized users can be assigned to the call queue.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "This policy shouldn't be changed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Security; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsVoiceApplicationsPolicy without -Identity modifies the global policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "If you do not specify an Identity, then the Set-CsTeamsVoiceApplicationsPolicy cmdlet will modify the global policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Security; Governance controls",
+      "n": 34,
+      "where": "Risk assessment: Security",
       "type": "applicability",
-      "claim": "Global policy changes affect users without a custom policy.",
+      "claim": "Users without an assigned custom policy receive the global voice applications policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
       "quote": "Users in your organization automatically get the global policy unless you create and assign a custom policy.",
@@ -619,95 +405,29 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[3].note; Risk assessment: Autonomy; Governance controls",
-      "type": "behaviour",
-      "claim": "Agent monitoring requires conference mode and presence-based routing on the queue.",
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Security; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Delegated configuration changes require both an enabling custom policy and an authorised-user assignment to a voice application.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Under Call answering, the call queue must have Conference mode enabled. ... Under Agent selection, the call queue must have Presence-based routing enabled.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
+      "quote": "A user must have a policy assigned that enables at least one type of configuration change. The user must also be assigned as an authorized user to at least one voice application.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Autonomy",
-      "type": "licensing",
-      "claim": "Owners can add or remove representatives in queues using a distribution list, Microsoft 365 Group, Teams channel or Shifts without Teams Premium or Queues app.",
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Security",
+      "type": "role",
+      "claim": "Authorised users require neither Teams admin center access nor the Teams Administrator role.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "If the call queue uses a distribution list, Microsoft 365 Group, Microsoft Teams channel, or Microsoft Shifts, the owner can add or remove representatives without a Teams Premium license or Queues App.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-authorized-users",
+      "quote": "Authorized users don't require access to the Teams admin center, nor do they require a Teams Administrator role.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Authorised users cannot edit auto attendants or call queues nested without a resource account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "If you nest an Auto attendant or Call queue without a resource account, authorized users can't edit the auto attendant or call queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[6].note; Risk assessment: Change; Governance guidance; Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The Queues app page's withdrawal method also turns off other Microsoft apps such as Insights and Tasks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks.",
-      "severity": "minor",
-      "fix": "Add after the org-wide switch note: 'The general Teams app management page also documents blocking individual apps at Teams admin center > Teams apps > Manage apps > app > Block, whereas the Queues app page describes the broader Microsoft apps switch.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Replace the final open question with this distinction rather than implying that selective blocking is undocumented."
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "There is a hard limit of 200 call queues assigned per user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "There's a hard limit of 200 call queues assigned per user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "There is a limit of 200 agents per call queue.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-      "quote": "There's a limit of 200 agents per call queue.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Cost and licensing: Per setting; controls[2].note",
-      "type": "licensing",
-      "claim": "Membership changes require Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Membership ... AllowCallQueueMembershipChange ... Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Cost and licensing: Indirect costs",
-      "type": "behaviour",
-      "claim": "Phone System in GCC High and DoD is delivered via Direct Routing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod",
-      "quote": "Phone System and Audio Conferencing for GCC High and DoD environments are being delivered via Direct Routing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
+      "n": 37,
       "where": "Scope: Authorised users",
       "type": "behaviour",
       "claim": "All authorised users must be Enterprise Voice enabled.",
@@ -718,32 +438,120 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Scope: Admin prerequisite",
-      "type": "role",
-      "claim": "To change a queue's authorised users when it uses an automatic recording template, the Teams administrator must also be a SharePoint site administrator for the template's site.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-      "quote": "To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Governance controls: Delegation needs two controls",
-      "type": "command",
-      "claim": "Policies can be assigned through Teams admin center or Grant-CsTeamsVoiceApplicationsPolicy.",
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Security; Scope",
+      "type": "behaviour",
+      "claim": "A call queue supports at most 15 authorised users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
-      "quote": "Once you create your Teams voice applications policy, you need to individually assign it to users. To do this, you can use the Teams admin center or Grant-CsTeamsVoiceApplicationsPolicy cmdlet.",
+      "quote": "There's a maximum of 15 authorized users per each Auto attendant or Call queue.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls: Monitoring prerequisites",
+      "n": 39,
+      "where": "What's changing; Risk assessment: Change; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Queues app is not supported on web clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "It's not supported on web clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "Learn lists Teams desktop, Mac, VDI, touch Teams phones, iOS and Android clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "The Queues app is currently supported on Teams desktop, Mac, and Virtualized Desktop Infrastructure (VDI) clients, Teams phones (touch devices only), and iOS and Android mobile clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Learn states that Queues app is available in Commercial, GCC, GCC High and DoD environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Queues app is available in Commercial, GCC, GCC High, and DoD environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Users can find an unpinned Queues app under View more apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "If the app isn’t pinned by you via an app setup policy, your users can still view Queues app in the app bar flyout under View more apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change",
       "type": "behaviour",
-      "claim": "An authorised user who is also a queue member must opt out to monitor.",
+      "claim": "Authorised users cannot edit an auto attendant or call queue nested without a resource account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "If you nest an Auto attendant or Call queue without a resource account, authorized users can't edit the Auto attendant or Call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft gives a hard limit of 200 call queues assigned per user.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "There's a hard limit of 200 total Call queues and Auto attendants assigned per user.",
+      "severity": "blocker",
+      "fix": "Replace 'a hard limit of 200 call queues assigned per user' with 'a hard limit of 200 total call queues and auto attendants assigned per user'. The limit is shared, not a separate allowance of 200 call queues."
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "There is a limit of 200 agents per call queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "There's a limit of 200 agents per Call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].note; Risk assessment: Autonomy; Governance controls: Monitoring prerequisites",
+      "type": "applicability",
+      "claim": "Agent monitoring requires conference mode on the call queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Under Call answering, the call queue must have Conference mode enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].note; Risk assessment: Autonomy; Governance controls: Monitoring prerequisites",
+      "type": "applicability",
+      "claim": "Agent monitoring requires presence-based routing on the call queue.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Under Agent selection, the call queue must have Presence-based routing enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: Monitoring prerequisites",
+      "type": "applicability",
+      "claim": "An authorised user who belongs to the queue must opt out to monitor.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
       "quote": "If the authorized user is also a member in the call queue, they must be opted out to monitor.",
@@ -751,10 +559,10 @@
       "fix": null
     },
     {
-      "n": 67,
-      "where": "controls[2].note; Governance controls table",
+      "n": 49,
+      "where": "controls[2].note",
       "type": "default",
-      "claim": "Membership change permission defaults to False.",
+      "claim": "AllowCallQueueMembershipChange defaults to False.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
       "quote": "When set to False (the default value), users affected by the policy won't be allowed to change the call queue's users.",
@@ -762,87 +570,65 @@
       "fix": null
     },
     {
-      "n": 68,
-      "where": "controls[3].note; Governance controls: The two pages differ",
-      "type": "behaviour",
-      "claim": "The monitoring cmdlet supports Disabled, Monitor, Whisper, Barge and Takeover.",
+      "n": 50,
+      "where": "Risk assessment: Autonomy",
+      "type": "licensing",
+      "claim": "Owners of a queue's distribution list, Microsoft 365 Group, Teams channel or Shifts can add or remove representatives without Teams Premium or Queues app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "Supported values: Disabled | Monitor | Whisper | Barge | Takeover",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "If the call queue uses a distribution list, Microsoft 365 Group, Microsoft Teams channel, or Microsoft Shifts, the owner can add or remove representatives without a Teams Premium license or Queues App.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 69,
-      "where": "Governance controls: Org-wide switch",
+      "n": 51,
+      "where": "Risk assessment: Security; Governance controls: Leave the global policy alone",
       "type": "command",
-      "claim": "Microsoft instructs administrators not to use app permission policy cmdlets to create or modify policies.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy",
-      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet. We require that all creation and modification of app permission polices ... happens in the Microsoft Teams & Skype for Business Admin Center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "Governance guidance: Before rollout and At rollout",
-      "type": "consistency",
-      "claim": "The checklist instructs readers to review the global policy and create and assign custom policies without corresponding controls rows.",
-      "status": "contradicted",
-      "source": "page",
-      "quote": "Check the global voice applications policy ... Create custom voice applications policies ... assign them only to named leads. The table has Membership, Agent monitor mode, Agent monitor notification mode and Real-time agent metrics rows, but no global-policy review or policy creation/assignment row.",
-      "severity": "minor",
-      "fix": "The global-policy review and custom-policy creation/assignment checklist instructions have no corresponding controls row. Remove these checklist instructions while retaining the current table and verified delegation and policy notes; do not add rows as part of this correction."
-    },
-    {
-      "n": 71,
-      "where": "Cost and licensing: Per setting",
-      "type": "licensing",
-      "claim": "Agent monitor mode requires Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Agent monitor mode ... CallQueueAgentMonitorMode ... Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
-      "where": "Cost and licensing: Per setting",
-      "type": "licensing",
-      "claim": "Real-time metrics require Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Real-time call queue metrics ... Yes ... Real-time agent metrics ... Yes ... Real-time auto attendant metrics ... Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 73,
-      "where": "Cost and licensing: Per setting",
-      "type": "licensing",
-      "claim": "Several greeting changes are generally available without Teams Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Business hours greeting ... No, Generally Available ... After hours greeting ... No, Generally Available ... Welcome greeting ... No, Generally Available",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
-      "where": "controls[4].note; Governance controls: The two pages differ",
-      "type": "default",
-      "claim": "Agent monitor notification mode defaults to Off in the admin page and Disabled in the cmdlet reference.",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy without Identity modifies the global policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "-CallQueueAgentMonitorNotificationMode ... When set to Disabled (the default value), users affected by the policy won't be allowed to monitor agents during call sessions.",
+      "quote": "If you do not specify an Identity, then the Set-CsTeamsVoiceApplicationsPolicy cmdlet will modify the global policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 75,
+      "n": 52,
+      "where": "controls[3].note; What's changing; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "Agent monitoring defaults to Off in the admin documentation and Disabled in the cmdlet reference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
+      "quote": "When set to Disabled (the default value), users affected by the policy won't be allowed to monitor call sessions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[4].note; Governance controls: The two pages differ on monitoring values",
+      "type": "default",
+      "claim": "Agent monitor notification mode defaults to Off in the admin documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Off (default) - The representative isn't notified that they're being monitored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].note; Governance controls: The two pages differ on monitoring values; Open questions",
+      "type": "behaviour",
+      "claim": "Unlike the admin page's notification description, the cmdlet reference describes notification-mode values as permissions to monitor agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
+      "quote": "When set to Disabled (the default value), users affected by the policy won't be allowed to monitor agents during call sessions. When set to Agent, users affected by the policy will be allowed to monitor agents during call sessions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "controls[5].note",
       "type": "default",
-      "claim": "Real-time agent metrics defaults to Disabled.",
+      "claim": "RealTimeAgentMetricsPermission defaults to Disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
       "quote": "When set to Disabled (the default value), users affected by the policy won't receive real-time metrics for agents.",
@@ -850,32 +636,21 @@
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[4].governs; Governance controls: The two pages differ",
+      "n": 56,
+      "where": "controls[5].note; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The admin page describes Agent monitor notification mode as controlling notification to representatives.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "This setting controls if representatives are notified that they're being monitored. ... Off (default) - The representative isn't notified that they're being monitored. ... Agent - The representative is notified that they're being monitored.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 77,
-      "where": "controls[4].note; Governance controls: The two pages differ; Open questions",
-      "type": "behaviour",
-      "claim": "The cmdlet reference instead describes notification-mode values in terms of permission to monitor agents.",
+      "claim": "AuthorizedOnly limits real-time agent metrics to agents in queues the user is authorised for.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-      "quote": "When set to Agent, users affected by the policy will be allowed to monitor agents during call sessions.",
+      "quote": "When set to AuthorizedOnly, users affected by the policy will receive real-time metrics for agents who are members in the call queues they are authorized for.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
+      "n": 57,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The All value for real-time metrics is no longer supported.",
+      "claim": "All is no longer supported for real-time call queue and agent metrics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
       "quote": "The All value for real-time call queue and real-time representative metrics is no longer supported.",
@@ -883,59 +658,290 @@
       "fix": null
     },
     {
-      "n": 79,
-      "where": "Governance controls: Org-wide switch",
-      "type": "command",
-      "claim": "App permission policy cmdlets document blocking Microsoft apps per policy.",
+      "n": 58,
+      "where": "Cost and licensing: Per setting",
+      "type": "licensing",
+      "claim": "Several greeting-change permissions are generally available without Teams Premium.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy",
-      "quote": "-DefaultCatalogAppsType: Choose to allow or block the installation of Microsoft apps. Values that can be used: AllowedAppList, BlockedAppList.",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Welcome greeting | This setting allows authorized users to change the Welcome Greeting. | AllowCallQueueWelcomeGreetingChange | No, Generally Available",
       "severity": null,
       "fix": null
     },
     {
-      "n": 80,
-      "where": "controls[1].note",
-      "type": "admin-path",
-      "claim": "Authorized users is step 8 of advanced call queue setup.",
+      "n": 59,
+      "where": "controls[2].note; Cost and licensing: Per setting",
+      "type": "licensing",
+      "claim": "The Membership, agent monitoring and real-time reporting permissions cited by the briefing require Teams Premium for the authorised user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-      "quote": "Advanced setup ... Step 8: Authorized users",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "Membership ... AllowCallQueueMembershipChange | Yes ... Agent monitor mode ... CallQueueAgentMonitorMode | Yes ... Real-time agent metrics ... RealTimeAgentMetricsPermission | Yes",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "The GCC High and DoD service description delivers Phone System through Direct Routing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod",
+      "quote": "Phone System and Audio Conferencing for GCC High and DoD environments are being delivered via Direct Routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Scope: Admin prerequisite",
+      "type": "role",
+      "claim": "Changing authorised users for a queue using an automatic recording template requires its Teams administrator to be a site administrator for the template's SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
+      "quote": "To assign an automatic recording template to a call queue or manage its authorized users list, the Teams administrator must also be a SharePoint site administrator for the site used by the template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Assign licences in Microsoft 365 admin center at Billing > Licenses > licence > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
+      "quote": "Use the Microsoft 365 admin center and go to Billing > Licenses. Select your Teams Phone license. On the product details page, select Assign licenses and assign the license to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "controls[1].ui; controls[1].note",
+      "type": "admin-path",
+      "claim": "Add queue authorised users at Teams admin center > Voice > Call queues > Add > Advanced setup > Authorized users > Add, in setup step 8.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
+      "quote": "Expand Voice ... Select Call queues ... Select Add. ... Advanced setup ... Step 8: Authorized users ... To add a user to the authorized users: 1. Select Add, search for the user, select Add, and then select Add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[1].api; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-CsCallQueue -Identity <Guid> -AuthorizedUsers <List> sets a queue's authorised users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
+      "quote": "Set-CsCallQueue -Identity <Guid> ... [-AuthorizedUsers <List>] ... This is a list of GUIDs for users who are authorized to make changes to this call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Configure Membership at Teams admin center > Voice > Voice applications policies > policy > Edit > Membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Membership | This setting allows authorized users to change the representatives who are part of the call queue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -AllowCallQueueMembershipChange $false disables membership changes in that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -AllowCallQueueMembershipChange ... When set to False (the default value), users affected by the policy won't be allowed to change the call queue's users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Configure Agent monitor mode at Teams admin center > Voice > Voice applications policies > policy > Edit > Agent monitor mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Agent monitor mode | This setting allows authorized users to monitor a representative's call queue calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[3].api; controls[3].note",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -CallQueueAgentMonitorMode Disabled disables monitoring; supported values are Disabled, Monitor, Whisper, Barge and Takeover.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
+      "quote": "Supported values: Disabled | Monitor | Whisper | Barge | Takeover. When set to Disabled (the default value), users affected by the policy won't be allowed to monitor call sessions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "Configure Agent monitor notification mode at Teams admin center > Voice > Voice applications policies > policy > Edit > Agent monitor notification mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Agent monitor notification mode | This setting controls if representatives are notified that they're being monitored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -CallQueueAgentMonitorNotificationMode Agent sets the documented notification-mode parameter to an allowed value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -CallQueueAgentMonitorNotificationMode ... Supported values: Disabled | Agent",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Configure Real-time agent metrics at Teams admin center > Voice > Voice applications policies > policy > Edit > Real-time agent metrics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
+      "quote": "go to Voice > Voice applications policies. ... Select the option to the left of the policy name, and then select Edit. ... Real-time agent metrics | This setting allows authorized users to access real-time call queue representative metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "Set-CsTeamsVoiceApplicationsPolicy -Identity <policy name> -RealTimeAgentMetricsPermission AuthorizedOnly restricts metrics to agents in authorised queues.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
+      "quote": "### -RealTimeAgentMetricsPermission ... When set to AuthorizedOnly, users affected by the policy will receive real-time metrics for agents who are members in the call queues they are authorized for.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "controls[6].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The Queues app page gives Teams admin center > Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps as its withdrawal control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Navigate to Teams apps > Manage apps. Select Actions > Org-wide app settings > Microsoft apps. Select Off and Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[6].api; Governance controls: Org-wide switch",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation is documented for the org-wide Microsoft apps switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Microsoft apps\" \"org-wide\" \"PowerShell\"', '\"Microsoft apps\" \"org-wide\" \"Graph\"', '\"org-wide\" \"Microsoft apps\" \"Set-Cs\"'. Opened manage-queues-app, manage-apps and Set-CsTeamsAppPermissionPolicy; no operation for this switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls: Delegation needs two controls",
+      "type": "command",
+      "claim": "Voice applications policies can be assigned through Teams admin center or Grant-CsTeamsVoiceApplicationsPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
+      "quote": "To do this, you can use the Teams admin center or Grant-CsTeamsVoiceApplicationsPolicy cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls: Org-wide switch",
+      "type": "command",
+      "claim": "Microsoft instructs administrators not to use the app permission policy cmdlet to create or modify app permission policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy",
+      "quote": "The existence of this cmdlet is being documented for completeness, but do not use this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: Org-wide switch",
+      "type": "command",
+      "claim": "The app permission policy reference describes controls that allow or block Microsoft apps per policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy",
+      "quote": "### -DefaultCatalogAppsType ... Choose to allow or block the installation of Microsoft apps. Values that can be used: AllowedAppList, BlockedAppList.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "controls[6].note; Risk assessment: Change; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The Queues app page's withdrawal method also turns off Microsoft apps such as Insights and Tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks.",
+      "severity": "minor",
+      "fix": "Add: 'The general app management page also documents blocking individual apps at Teams admin center > Teams apps > Manage apps > app > Block, whereas the Queues app page describes the broader Microsoft apps switch.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Replace the final open question with this distinction rather than implying selective app blocking is undocumented."
+    },
+    {
+      "n": 80,
+      "where": "Governance guidance: Before rollout and At rollout",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to check the global policy and create and assign custom policies without corresponding controls rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check the global voice applications policy ... Create custom voice applications policies ... assign them only to named leads. The controls table lists individual policy settings, but no global-policy review or policy creation/assignment control.",
+      "severity": "minor",
+      "fix": "Remove the checklist bullets 'Check the global voice applications policy still grants no configuration changes before creating custom ones' and 'Create custom voice applications policies under Voice > Voice applications policies with the minimum settings each lead role needs, and assign them only to named leads'. Retain the verified policy and delegation explanations; do not add controls rows."
     },
     {
       "n": 81,
       "where": "Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The licence assignment checklist directs readers to Microsoft 365 admin center > Billing > Licenses.",
+      "claim": "The licensing checklist directs administrators to Microsoft 365 admin center > Billing > Licenses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
       "quote": "Use the Microsoft 365 admin center and go to Billing > Licenses. ... On the product details page, select Assign licenses",
       "severity": "minor",
-      "fix": "If retaining this checklist instruction, expand its path to 'Billing > Licenses > licence > Assign licenses'."
+      "fix": "Expand the checklist path to 'Billing > Licenses > licence > Assign licenses'."
     },
     {
       "n": 82,
       "where": "Governance guidance: At rollout",
       "type": "admin-path",
-      "claim": "The custom-policy creation checklist directs readers to Teams admin center > Voice > Voice applications policies.",
+      "claim": "The custom-policy creation checklist directs administrators to Teams admin center > Voice > Voice applications policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-      "quote": "Go to Voice > Voice applications policies. Select Add.",
+      "quote": "go to Voice > Voice applications policies. ... Select Add.",
       "severity": "minor",
-      "fix": "If retaining this checklist instruction, expand its creation path to 'Voice > Voice applications policies > Add'."
+      "fix": "If retaining this checklist bullet, expand its creation path to 'Voice > Voice applications policies > Add'; removing the bullet as directed by the checklist consistency finding also resolves this finding."
     }
   ],
   "precheck": {
-    "at": "2026-11-29T09:25:37.565Z",
+    "at": "2026-12-09T08:08:40.300Z",
     "summary": {
       "links": 14,
-      "unreachable": 12,
+      "unreachable": 0,
       "uiPaths": 7,
-      "uiPathsWithMissingWords": 7,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 6,
-      "apiCallsNotOnPage": 5,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -946,53 +952,53 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-authorized-users",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsapppermissionpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-overview",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
@@ -1001,13 +1007,13 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -1016,7 +1022,7 @@
         "side": "ui",
         "governs": "Which users hold Teams Premium, and so get the Queues app",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Billing",
           "Licenses",
@@ -1024,10 +1030,7 @@
           "Assign licenses"
         ],
         "missing": [
-          "Billing",
-          "Licenses",
-          "licence",
-          "Assign licenses"
+          "licence"
         ]
       },
       {
@@ -1044,7 +1047,7 @@
         "side": "ui",
         "governs": "Which users are authorised users for a call queue",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Call queues",
@@ -1053,142 +1056,115 @@
           "Authorized users",
           "Add"
         ],
-        "missing": [
-          "Voice",
-          "Call queues",
-          "Add",
-          "Advanced setup",
-          "Authorized users",
-          "Add"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Which users are authorised users for a call queue",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsCallQueue",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether authorised users can change who answers a call queue (Membership)",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Voice applications policies",
           "Edit",
           "Membership"
         ],
-        "missing": [
-          "Voice",
-          "Voice applications policies",
-          "Edit",
-          "Membership"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether authorised users can change who answers a call queue (Membership)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsVoiceApplicationsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether authorised users can monitor, whisper, barge into or take over agents' calls",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Voice applications policies",
           "Edit",
           "Agent monitor mode"
         ],
-        "missing": [
-          "Voice",
-          "Voice applications policies",
-          "Edit",
-          "Agent monitor mode"
-        ]
+        "missing": []
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether authorised users can monitor, whisper, barge into or take over agents' calls",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsVoiceApplicationsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 4,
         "side": "ui",
         "governs": "Agent monitor notification mode for authorised users",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Voice applications policies",
           "Edit",
           "Agent monitor notification mode"
         ],
-        "missing": [
-          "Voice",
-          "Voice applications policies",
-          "Edit",
-          "Agent monitor notification mode"
-        ]
+        "missing": []
       },
       {
         "index": 4,
         "side": "api",
         "governs": "Agent monitor notification mode for authorised users",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsVoiceApplicationsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 5,
         "side": "ui",
         "governs": "Which agents' real-time metrics authorised users see",
         "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Voice applications policies",
           "Edit",
           "Real-time agent metrics"
         ],
-        "missing": [
-          "Voice",
-          "Voice applications policies",
-          "Edit",
-          "Real-time agent metrics"
-        ]
+        "missing": []
       },
       {
         "index": 5,
         "side": "api",
         "governs": "Which agents' real-time metrics authorised users see",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvoiceapplicationspolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsVoiceApplicationsPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 6,
         "side": "ui",
         "governs": "Whether Microsoft apps, including the Queues app, are on for the organisation",
         "docs": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Teams apps",
           "Manage apps",
@@ -1196,13 +1172,7 @@
           "Org-wide app settings",
           "Microsoft apps"
         ],
-        "missing": [
-          "Teams apps",
-          "Manage apps",
-          "Actions",
-          "Org-wide app settings",
-          "Microsoft apps"
-        ]
+        "missing": []
       }
     ],
     "roadmapDrift": []
@@ -1212,6 +1182,12 @@
       "date": "2026-11-29",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

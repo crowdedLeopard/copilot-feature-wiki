@@ -13,7 +13,7 @@ targetDate: "August CY2026"
 previewDate: null
 risk: "low"
 cost: "low"
-impact: "medium"
+impact: "high"
 defaultState: "unknown"
 action: "prepare"
 licensing:
@@ -54,26 +54,30 @@ changes:
     note: "New briefing: planned notification in Outlook on the web and Outlook for Windows when replying to an older message in a conversation; no admin setting documented."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 31 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the statement about Microsoft Learn coverage to say no product-documentation article was found (December 2026); impact raised to High with a revised rationale."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 29
+  claims: 32
+  confirmed: 32
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "42f544cc1b3da1703303116419418ef3"
+  contradicted: 0
+  attempts: 0
+  hash: "c6cfe7e7cb31a57a557b09997fb522f4"
 ---
 
 ## What's changing
 
 When a user replies to a message in an email conversation and that message is not the latest one in the conversation, Outlook will show a notification saying so. The roadmap item names Outlook for Windows and Outlook on the web, carries the #newoutlookforwindows hashtag, and says the aim is to help users be more confident they are replying to the right message.
 
-Microsoft Learn does not describe this feature yet (December 2026), so what follows about its behaviour is the roadmap's description. The item does not say what the notification looks like, whether it links to the newer message, whether it is shown to every user on arrival, or whether users or administrators can switch it off.
+No Microsoft Learn product-documentation article for this feature was found at the time of writing (December 2026), so the behaviour described below follows the roadmap. The item does not say what the notification looks like, whether it links to the newer message, whether it is shown to every user on arrival, or whether users or administrators can switch it off.
 
 The roadmap lists the item as In development, in General Availability, with a target date of August CY2026, for Worldwide (Standard Multi-Tenant). That target has passed while the status still reads In development, so treat the date as a target only. The record lists Web as the only platform, although its description also names Outlook for Windows.
 
@@ -149,13 +153,5 @@ Microsoft Learn documents no tenant, policy or per-mailbox setting for this noti
 <!-- rationale
 risk: Low. The roadmap describes a notice shown while a user replies, with no new data access, sharing or automatic action; it only flags that a newer message exists in the conversation.
 cost: Low. It comes with the licence users already need for Outlook; the only cost the sources show is the time to brief users and the help desk. No licence or meter specific to this feature is published.
-impact: Medium. Users of Outlook on the web and Outlook for Windows see it whenever they reply to a message that is not the latest in its conversation.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Microsoft Learn does not describe this feature yet / absence: Microsoft Learn does not describe this feature yet as of December 2026. | Found: The banner means Outlook has found a newer message in the same conversation. Replies you weren't included in shouldn't trigger it, since Outlook can only detect messages that are in your mailbox. | Fix: Replace the sentence with: 'No Microsoft Learn product-documentation article for this feature was found at the time of writing (December 2026), so the behaviour described below follows the roadmap.' The December 1, 2026 answer at https://learn.microsoft.com/answers/a/13073066 is by a Microsoft External Staff Moderator and describes the banner, but is a forum answer rather than a product-documentation article. | Source: https://learn.microsoft.com/answers/a/13073066
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the rationale describing a notification for users across Outlook on the web and Outlook for Windows. | Found: impact: "medium"; impact: Medium. Users of Outlook on the web and Outlook for Windows see it whenever they reply to a message that is not the latest in its conversation. | Fix: Set impact to 'high' and replace the rationale with: 'High. The roadmap describes a reply notification across Outlook on the web and Outlook for Windows, rather than a change limited to administrators or a specific business role.' The standard defines high impact as most users or a change to default behaviour.
+impact: High. The roadmap describes a reply notification across Outlook on the web and Outlook for Windows, rather than a change limited to administrators or a specific business role.
 -->

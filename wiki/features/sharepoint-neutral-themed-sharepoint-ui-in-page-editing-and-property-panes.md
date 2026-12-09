@@ -28,6 +28,9 @@ sources:
   - title: "Property pane control theming implementation"
     url: "https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/guidance/property-pane-theme-principles"
     kind: "learn"
+  - title: "Make your SharePoint client-side web part configurable"
+    url: "https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/basics/integrate-with-property-pane"
+    kind: "learn"
   - title: "SharePoint service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description"
     kind: "learn"
@@ -76,19 +79,23 @@ changes:
     note: "New briefing: neutral SharePoint theme planned for page editing and property panes, with SPFx property pane theming guidance and release preference controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 51 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected after verification: removed 'nothing to cap', the claim that Targeted release users see this item first and that release preferences are the only timing control; narrowed the custom web part and autonomy statements; cited the property pane page."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 46
-  unconfirmed: 5
+  claims: 60
+  confirmed: 59
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "df79b3c01b8d7374afc00fcd97b50e3c"
+  attempts: 0
+  hash: "7afa3aa1c6048155c92b99455ad118aa"
 ---
 
 ## What's changing
@@ -105,7 +112,7 @@ The roadmap item is In development with a target of July CY2026, for General Ava
 
 This is a change to a tool page authors use every day, so the cost of leaving it alone is support load rather than exposure: authors who open edit mode will find toolbars and property panes that look different, and training material and screenshots go out of date. Microsoft has not stated whether it arrives on by default; plan as if it reaches editors when the item reaches general availability, because it redesigns an editing surface they already use.
 
-The part an administrator can act on is custom code. Web parts built in-house or bought from a vendor often ship their own property pane controls. Microsoft's guidance says those built on Fluent UI v8 or legacy v8 colour tokens take the site theme rather than the property pane theme, so expect them to stand out against a neutral pane and check them for contrast before authors report it.
+The part an administrator can act on is custom code. Check whether your custom web parts include their own property pane controls. Microsoft's guidance says those built on Fluent UI v8 or legacy v8 colour tokens take the site theme rather than the property pane theme, so expect them to stand out against a neutral pane and check them for contrast before authors report it.
 
 ## Risk assessment
 
@@ -116,18 +123,18 @@ The part an administrator can act on is custom code. Web parts built in-house or
 - No change described: the roadmap item names no change to permissions, sign-in or sharing.
 
 **Autonomy & actions**
-- None: the change is visual and performs no actions.
+- No change described: the roadmap item describes a visual update and names no new autonomous actions.
 
 **Change & support**
 - Custom SPFx property pane controls built with Fluent UI v8 components or legacy v8 colour tokens use the site theme instead of the property pane theme; Microsoft's guidance says this can cause visual misalignment and may lead to accessibility issues. Microsoft Learn documents no tenant or site setting to hold the change back, so the remedy is in the code: Microsoft encourages Fluent UI v9 components and design tokens.
 - Author training, how-to pages and screenshots of edit mode go out of date, and help desk calls from page authors are likely in the first weeks.
-- Timing control is limited to release preferences: Deferred release delays deferred-eligible major updates by approximately 30 days, and whether this item is deferred-eligible is not stated.
+- Deferred release delays deferred-eligible major updates by approximately 30 days, and whether this item is deferred-eligible is not stated.
 
 ## Cost and licensing
 
 **Licence.** The [SharePoint service description](https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description) says that to access SharePoint, users need to be assigned a licence that includes SharePoint. This change alters the SharePoint page editor, so it falls under that requirement.
 
-**Meter and price.** Microsoft publishes no separate price, meter or add-on for this visual update at the time of writing (December 2026). There is nothing to cap.
+**Meter and price.** Microsoft publishes no separate price, meter or add-on for this visual update at the time of writing (December 2026).
 
 **Indirect costs.** Developer or vendor time to move custom property pane controls to Fluent UI v9 components and tokens, refreshed author training and screenshots, and help desk time during rollout.
 
@@ -145,7 +152,7 @@ The part an administrator can act on is custom code. Web parts built in-house or
 ### Before rollout
 - Identify SPFx web parts in your app catalogue that ship custom property pane controls, and ask their developers or vendors to check them against Microsoft's [property pane theming guidance](https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/guidance/property-pane-theme-principles).
 - Decide whether key page authors should receive deferred-eligible major updates later, and set Deferred release or exceptions under Release preferences in the Microsoft 365 admin center (not available in GCC, GCC High or DoD).
-- Check, in government clouds, which users are on Targeted release for selected users, since Targeted Release users are among the first to see this item until Targeted release retires in January 2027.
+- Check, in government clouds, which users are on Targeted release for selected users.
 - Watch Message center for this item's rollout notice and whether it is tagged **Major update** and **Deferred feature**.
 
 ### At rollout
@@ -185,15 +192,8 @@ cost: Low. It sits inside the SharePoint licence users already need; the only co
 impact: Medium. Everyone who edits SharePoint pages on the web notices the changed editing toolbars and property panes; readers of published pages are not the target.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Meter and price / cost: There is nothing to cap. | Found: Searched: "SharePoint" "neutral" "price"; "SharePoint" "neutral" "meter". Read SharePoint service description, new-experience page and Microsoft 365 pay-as-you-go pricing. None states there is no charge or consumption to cap for this update. | Fix: Remove 'There is nothing to cap.' Keep the preceding, narrower statement that Microsoft publishes no separate price, meter or add-on at the time of writing.
-- [unsupported, blocker] Governance guidance: Before rollout / applicability: Users assigned Targeted release for selected users will be among the first to receive this particular neutral editing theme. | Found: Searched: "SharePoint" "neutral" "Targeted release"; "566698". Read roadmap and release-options-in-office-365. The record lists a phase, not rollout granularity; Learn warns some features roll out per organization and cannot reach selected users early. | Fix: In the government-cloud checklist bullet, remove 'since Targeted Release users are among the first to see this item until Targeted release retires in January 2027'. Keep the advice to check assignments without promising this item's selected-user delivery.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The change performs no actions. | Found: Searched: SharePoint neutral page editing property panes actions autonomous visual update. Read roadmap, new-experience and pane-theme pages. They describe visual changes, but none states the unrestricted claim that the change performs no actions. | Fix: Replace 'None: the change is visual and performs no actions.' with 'No change described: the roadmap item describes a visual update and names no new autonomous actions.'
-- [unsupported, major] Why it matters / behaviour: Web parts built in-house or bought from a vendor often ship their own property pane controls. | Found: Searched: SharePoint web parts custom property pane controls vendors built in house. Read Learn excerpts from Build custom controls for the property pane and Make your SharePoint client-side web part configurable; these establish the capability, not its prevalence. | Fix: Replace the sentence with 'Check whether your custom web parts include their own property pane controls.'
-- [unsupported, blocker] Risk assessment: Change & support / applicability: Timing control is limited to release preferences. | Found: Searched: SharePoint neutral theming editing postpone release preferences only admin switch. Read new-experience, configure-release-options and release-options-faq; searched Set-SPOTenant and Set-SPOSite. No source states release preferences are the exclusive timing control. | Fix: Remove 'Timing control is limited to release preferences:' and begin the bullet 'Deferred release delays deferred-eligible major updates by approximately 30 days, and whether this item is deferred-eligible is not stated.' Keep the separate, narrower statement that no feature-specific switch is documented.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Property panes are where page authors configure web parts. | Found: The property pane allows end users to configure the web part with several properties. | Fix: Add https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/basics/integrate-with-property-pane to sources for the explanation of what a property pane does. | Source: https://learn.microsoft.com/sharepoint/dev/spfx/web-parts/basics/integrate-with-property-pane
-- [supported, minor] controls[1].ui; Governance controls / admin-path: Deferred release is selected in Microsoft 365 admin center at Settings > Org settings > Organization profile > Release preferences > Deferred release. | Found: In the Microsoft 365 admin center, go to Settings > Org settings. ... Under the Organization profile tab, select Release preferences. ... From the Release preferences panel, choose either Standard release or Deferred release. | Fix: Append to controls[1].note: 'This path uses the unified release preferences experience, rolling out gradually from mid-November 2026. If it is not available, use Microsoft 365 admin center > Copilot > Settings > View all > Copilot Release Preferences: General Availability > Deferred release.' The alternative is documented at https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/configure-release-options
+- [unsupported, major] Why it matters; rationale: impact / behaviour: This item specifically changes the appearance of editing toolbars. | Found: Searched: SharePoint neutral toolbars; SharePoint neutral theme page editing property panes 566698; read roadmap record, New SharePoint Experience and property pane theming guidance; these describe editing surfaces but do not identify changed toolbars. | Fix: In Why it matters, replace 'authors who open edit mode will find toolbars and property panes that look different' with 'the roadmap describes changed page editing surfaces and property panes'. In the impact rationale, replace 'changed editing toolbars and property panes' with 'changed editing surfaces and property panes'.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 567884,
   "title": "Microsoft Teams: external phone call routing in GCC High and DoD",
   "status": "verified",
-  "date": "2026-11-29",
+  "date": "2026-12-09",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 56,
-    "confirmed": 56,
+    "claims": 60,
+    "confirmed": 60,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: Microsoft documentation supports the routing controls, their unchanged default, and the Teams Phone licensing requirements. The documented disconnection conditions and unanswered-call settings also match the briefing; all control reference pages opened successfully.",
+  "summary": "The briefing passes: the routing controls, defaults, licensing requirements and government-cloud scope are supported by Microsoft's documentation. The updated calling-features page still lists external-call redirection with Teams Enterprise plus Teams Phone.",
   "claims": [
     {
       "n": 1,
       "where": "title; front matter: products",
       "type": "record",
-      "claim": "This is a Microsoft Teams external phone call routing change for GCC High and DoD.",
+      "claim": "This roadmap item concerns Microsoft Teams external phone call routing in GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Teams: External phone call routing (GCC High, DoD)",
+      "quote": "\"title\": \"Microsoft Teams: External phone call routing (GCC High, DoD)\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Open questions",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes redirecting all external phone calls to voicemail or the user's unanswered settings.",
+      "claim": "The roadmap describes a planned ability to redirect all external phone calls to voicemail or unanswered settings.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "External call routing will provide users the ability to redirect all external phone calls to either voicemail or their unanswered settings.",
@@ -48,39 +48,6 @@
     },
     {
       "n": 3,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: platforms; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Desktop and Mac.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "The release phase is General Availability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is September CY2026.",
@@ -102,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -113,10 +80,43 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap was modified at 2026-10-19T23:15:15.",
+      "claim": "The roadmap record was modified on 2026-10-19T23:15:15.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-10-19T23:15:15\"",
@@ -125,20 +125,9 @@
     },
     {
       "n": 10,
-      "where": "What's changing; Open questions",
-      "type": "record",
-      "claim": "The roadmap description does not name the PSTN and federated policy settings.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "External call routing will provide users the ability to redirect all external phone calls to either voicemail or their unanswered settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[0].ui",
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "PSTN routing is configured in Teams admin center at Voice > Calling policies > policy > Routing for PSTN calls.",
+      "claim": "The PSTN routing control is at Teams admin center > Voice > Calling policies > policy > Routing for PSTN calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "select Voice > Calling policies. ... Choose the policy you would like to update or select Add to create a new policy. ... Select an option for Routing for PSTN calls.",
@@ -146,21 +135,21 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "controls[0].api",
+      "n": 11,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
       "claim": "Set-CsTeamsCallingPolicy -Identity Global -InboundPstnCallRoutingTreatment Unanswered sets PSTN routing to unanswered settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "Use this cmdlet to update values in existing Teams Calling Policies. ... Unanswered: The inbound PSTN call will be routed according to the called user's unanswered call settings",
+      "quote": "Setting this parameter lets you control how inbound PSTN calls should be routed. ... Unanswered: The inbound PSTN call will be routed according to the called user's unanswered call settings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "controls[1].ui",
+      "n": 12,
+      "where": "controls[1].ui; Governance controls",
       "type": "admin-path",
-      "claim": "Federated routing is configured in Teams admin center at Voice > Calling policies > policy > Routing for federated calls.",
+      "claim": "The federated routing control is at Teams admin center > Voice > Calling policies > policy > Routing for federated calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "select Voice > Calling policies. ... Select the policy you would like to update or select Add to create a new policy. ... Choose an option for Routing for federated calls.",
@@ -168,21 +157,21 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "controls[1].api",
+      "n": 13,
+      "where": "controls[1].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity Global -InboundFederatedCallRoutingTreatment Voicemail sets federated routing to voicemail.",
+      "claim": "Set-CsTeamsCallingPolicy -Identity Global -InboundFederatedCallRoutingTreatment Voicemail sets federated routing directly to voicemail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "-InboundFederatedCallRoutingTreatment ... Voicemail: The inbound federated call will be routed directly to the called user's voicemail and the call will not be presented to the user.",
+      "quote": "Setting this parameter lets you control how inbound federated calls should be routed. ... Voicemail: The inbound federated call will be routed directly to the called user's voicemail",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[2].ui",
+      "n": 14,
+      "where": "controls[2].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The user's unanswered destination is set in Teams admin center at Users > Manage users > user > Voice > Call answering rules > If unanswered.",
+      "claim": "The unanswered destination is at Teams admin center > Users > Manage users > user > Voice > Call answering rules > If unanswered.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "go to Users > Manage users and select a licensed user. ... go to the Voice tab. ... under Call answering rules ... To configure unanswered settings, select the appropriate setting in the If unanswered drop-down.",
@@ -190,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[2].api",
+      "n": 15,
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "Set-CsUserCallingSettings -Identity user6@contoso.com -IsUnansweredEnabled $true -UnansweredTargetType Voicemail -UnansweredDelay 00:00:20 configures the user's unanswered voicemail destination.",
+      "claim": "Set-CsUserCallingSettings -Identity user6@contoso.com -IsUnansweredEnabled $true -UnansweredTargetType Voicemail -UnansweredDelay 00:00:20 configures the user's unanswered destination.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
       "quote": "Set-CsUserCallingSettings -Identity user6@contoso.com -IsUnansweredEnabled $true -UnansweredTargetType Voicemail -UnansweredDelay 00:00:20",
@@ -201,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: defaultState; summary; rationale: risk and impact",
+      "n": 16,
+      "where": "front matter: defaultState; summary; Why it matters; rationales",
       "type": "default",
-      "claim": "The new routing control is admin-opt-in: default inbound routing remains unchanged until the admin selects different treatment.",
+      "claim": "The control is admin-opt-in: RegularIncoming is the default and makes no change to default inbound routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
       "quote": "RegularIncoming: No changes are made to default inbound routing. This is the default setting.",
@@ -212,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[0].note; controls[1].note; Why it matters",
-      "type": "default",
-      "claim": "RegularIncoming is the default value for both inbound routing parameters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "-InboundFederatedCallRoutingTreatment ... Default value: RegularIncoming ... -InboundPstnCallRoutingTreatment ... Default value: RegularIncoming",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.model; rationale: cost",
+      "n": 17,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "External call redirection is included with the existing Teams Enterprise plus Teams Phone entitlement.",
+      "claim": "External-call redirection is included with Microsoft Teams Enterprise plus Teams Phone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
       "quote": "With Microsoft Teams Enterprise license + Teams Phone license ... Redirect external phone calls ... Image of a checkmark for yes",
@@ -234,21 +212,21 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 18,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The feature table lists Redirect external phone calls with Teams Enterprise plus Teams Phone, but not Teams Enterprise alone.",
+      "claim": "Microsoft does not list external-call redirection as included with Microsoft Teams Enterprise alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
-      "quote": "Redirect external phone calls ... With Microsoft Teams Enterprise license ... Image of a x for no ... With Microsoft Teams Enterprise license + Teams Phone license ... Image of a checkmark for yes",
+      "quote": "With Microsoft Teams Enterprise license ... Redirect external phone calls ... Image of a x for no",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 19,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Features requiring Teams Phone also require a PSTN connection and a phone number.",
+      "claim": "For features requiring Teams Phone, Microsoft also requires a PSTN connection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
       "quote": "For features where a Teams Phone license is required, a connection with the Public Switched Telephone Network (PSTN) and phone number is also required.",
@@ -256,10 +234,32 @@
       "fix": null
     },
     {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "For features requiring Teams Phone, Microsoft also requires a phone number.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "For features where a Teams Phone license is required, a connection with the Public Switched Telephone Network (PSTN) and phone number is also required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Administrators can route inbound external calls to voicemail, unanswered settings or normal routing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "You can control whether these external calls should always be sent to voicemail, sent to unanswered settings, or use normal call routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 22,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "PSTN calls originate from the public telephone network.",
+      "claim": "PSTN calls come from the public telephone network.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "incoming calls that come from the Public Switched Telephone Network (PSTN)",
@@ -270,7 +270,7 @@
       "n": 23,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Federated calls are non-PSTN calls from outside the tenant, such as Teams calls from another tenant.",
+      "claim": "Federated calls originate outside the tenant but not from PSTN, such as a Teams call from another tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "Federated calls are calls that don't originate from the PSTN and that are outside your tenant. For example, a call from Teams or Skype for Business that is from another tenant would be considered federated.",
@@ -279,20 +279,9 @@
     },
     {
       "n": 24,
-      "where": "summary; What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Admins can use calling policies to send unwanted external calls to voicemail or unanswered settings instead of normal routing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "As an admin, you can create policies that help prevent your users from getting unwanted calls from external parties. You can control whether these external calls should always be sent to voicemail, sent to unanswered settings, or use normal call routing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "summary; What's changing; Scope",
       "type": "availability",
-      "claim": "The inbound PSTN and federated routing policy settings are available for GCC High and DoD.",
+      "claim": "Microsoft documents these policy settings as available in GCCH and DoD.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "These policy settings are also available for GCCH & DoD use.",
@@ -300,32 +289,32 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "What's changing; controls[0].note; controls[1].note",
-      "type": "behaviour",
-      "claim": "Both call types offer default routing, unanswered settings, and voicemail.",
+      "n": 25,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "command",
+      "claim": "The PSTN parameter accepts RegularIncoming, Unanswered, Voicemail and UserOverride.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "Calls that come from the PSTN or are federated can be routed in the following ways: ... Use default settings ... Use unanswered settings ... Send to voicemail",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "RegularIncoming: No changes are made to default inbound routing. ... Unanswered: The inbound PSTN call ... Voicemail: The inbound PSTN call ... UserOverride: Users can determine their PSTN call routing choice from call settings in the Teams app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; What's changing; Scope: Out of scope",
+      "type": "command",
+      "claim": "Federated routing offers RegularIncoming, Unanswered and Voicemail, without a user-override option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "Valid options are: ... RegularIncoming: No changes are made to default inbound routing. ... Unanswered: The inbound federated call ... Voicemail: The inbound federated call",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; controls[0].note; Scope",
+      "where": "What's changing; controls[0].note",
       "type": "behaviour",
-      "claim": "PSTN routing additionally offers Let users decide, represented by UserOverride, allowing choice in Teams call settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "-InboundPstnCallRoutingTreatment ... UserOverride: Users can determine their PSTN call routing choice from call settings in the Teams app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[1].note; What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Federated routing has no Let users decide or UserOverride option.",
+      "claim": "Let users decide allows users to choose PSTN routing in the Teams app's call settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "Let users decide (PSTN calls only) Users can determine their PSTN call routing choice from call settings in the Teams app.",
@@ -333,32 +322,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; Risk assessment; controls[0].note; controls[1].note; Governance guidance",
+      "n": 28,
+      "where": "controls[0].note; What's changing; Risk assessment; Governance guidance",
       "type": "behaviour",
-      "claim": "Unanswered and voicemail treatment take precedence over call forwarding, simultaneous delegate ringing, and call groups.",
+      "claim": "PSTN Unanswered and Voicemail routing take precedence over forwarding, call groups and simultaneous delegate ringing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "Setting this parameter to Unanswered or Voicemail will have precedence over other call forwarding settings like call forward/simultaneous ringing to delegate, call groups, or call forwarding.",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "If Use unanswered settings or Send to voicemail is used, either of these settings will have precedence over other call forwarding settings like call forwarding with simultaneous ringing to delegate, call groups, or call forwarding.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Federated Unanswered and Voicemail routing take precedence over forwarding, call groups and simultaneous delegate ringing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "If Unanswered or Send to voicemail is used, either of these settings will have precedence over other call forwarding settings like call forwarding with simultaneous ringing to delegate, call groups, or call forwarding.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing; Risk assessment; Governance controls",
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Voicemail treatment disconnects the call if voicemail is not enabled for the called user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "If the called user doesn't have voicemail enabled, the call will be disconnected.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Send to voicemail goes directly to voicemail without showing the incoming call to the user.",
+      "claim": "Send to voicemail routes the call directly to the called user's voicemail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "Send to voicemail The call is routed directly to voicemail and isn't shown to the user.",
@@ -366,21 +355,54 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Change & support; Governance guidance",
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Unanswered treatment produces a missed-call notification for the called user.",
+      "claim": "A call sent directly to voicemail is not shown to the user.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "Unanswered: The inbound PSTN call will be routed according to the called user's unanswered call settings and the call will not be presented to the called user. The called user will see a missed call notification.",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "The call is routed directly to voicemail and isn't shown to the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "A call routed to voicemail disconnects if the called user has no voicemail enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "If the called user doesn't have voicemail enabled, the call will be disconnected.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Unanswered routing does not present the incoming call to the called user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "The inbound PSTN call will be routed according to the called user's unanswered call settings and the call will not be presented to the called user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Under Unanswered routing, the called user receives a missed call notification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
+      "quote": "The called user will see a missed call notification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Unanswered treatment disconnects the call if unanswered call settings are not enabled.",
+      "claim": "Under Unanswered routing, the call disconnects if unanswered call settings are not enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
       "quote": "If the called user has not enabled unanswered call settings the call will be disconnected.",
@@ -388,62 +410,29 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "InboundPstnCallRoutingTreatment and InboundFederatedCallRoutingTreatment are Teams calling-policy values controlling their respective inbound calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "-InboundFederatedCallRoutingTreatment ... Setting this parameter lets you control how inbound federated calls should be routed. ... -InboundPstnCallRoutingTreatment ... Setting this parameter lets you control how inbound PSTN calls should be routed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[0].governs; controls[1].governs; Risk assessment; Scope; Governance controls",
-      "type": "applicability",
-      "claim": "The routing choices apply to users covered by the calling policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "For PSTN calls, you can also allow your users within the policy to decide. ... route inbound PSTN calls according to the unanswered call forwarding settings for users in the Global (default) Teams Calling Policy instance",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 36,
-      "where": "Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "The documented Global examples apply to users in the Global default Teams calling policy.",
+      "where": "controls[2].governs and note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Unanswered routing uses the unanswered destination configured for the individual user, rather than a destination in the calling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "this script sets -InboundFederatedCallRoutingTreatment to route inbound federated calls directly to voicemail for users in the Global (default) Teams Calling Policy instance",
+      "quote": "Use unanswered settings The call is routed according to the unanswered call forwarding settings set for that user.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Callers' recorded voicemail messages are stored in the called user's mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
-      "quote": "Voicemail messages generated by Cloud Voicemail are delivered to and stored in the user's Exchange mailbox, either in Exchange Online or in Exchange Server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "A user's unanswered destination can be MyDelegates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-      "quote": "For a user, supported values are Voicemail, SingleTarget, MyDelegates, and Group. ... MyDelegates is used when forwarding an unanswered call to the user's delegates.",
+      "quote": "MyDelegates is used when forwarding an unanswered call to the user's delegates. This option is supported for users but isn't supported for resource accounts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 38,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
       "claim": "A user's unanswered destination can be Group.",
@@ -454,10 +443,21 @@
       "fix": null
     },
     {
+      "n": 39,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The per-user unanswered setting configures the destination, not the policy decision to divert external calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "This policy setting controls how inbound PSTN calls should be routed. ... Use unanswered settings The call is routed according to the unanswered call forwarding settings set for that user.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 40,
-      "where": "controls[2].note",
+      "where": "controls[2].note; Governance controls",
       "type": "licensing",
-      "claim": "The user's Voice tab is visible only when a Teams Phone licence is assigned.",
+      "claim": "The user's Voice tab requires an assigned Microsoft Teams Phone license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "If the Voice tab isn't visible, the user doesn't have a Microsoft Teams Phone license assigned.",
@@ -466,9 +466,9 @@
     },
     {
       "n": 41,
-      "where": "controls[2].note; Scope",
+      "where": "controls[2].note; Scope: Users; Governance controls",
       "type": "availability",
-      "claim": "The per-user call-setting configuration is available only in Teams Only deployment mode.",
+      "claim": "Per-user call-forwarding and unanswered configuration is available only in Teams Only deployment mode.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "This feature is only in Teams Only deployment mode.",
@@ -477,53 +477,9 @@
     },
     {
       "n": 42,
-      "where": "controls[2].governs; controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Unanswered routing follows the called user's per-user unanswered destination rather than a destination set in the calling policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-      "quote": "Use unanswered settings The call is routed according to the unanswered call forwarding settings set for that user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[2].note; Governance controls",
+      "where": "Cost and licensing; Scope: Users",
       "type": "applicability",
-      "claim": "The user-settings row configures the unanswered destination, not external-only inbound treatment itself.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-      "quote": "-IsUnansweredEnabled ... This parameter controls whether forwarding for unanswered calls is enabled or not. ... -UnansweredTargetType ... The unanswered call target type.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The inbound-routing page does not describe these settings as protection against a particular security attack.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams external inbound call routing security attack autonomous agent InboundPstnCallRoutingTreatment. Opened Routing inbound calls and Set-CsTeamsCallingPolicy; the routing sections describe unwanted calls, not protection from a specific attack.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "No agent or additional autonomous action is described for these routing settings.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams external inbound call routing security attack autonomous agent InboundPstnCallRoutingTreatment. Opened Routing inbound calls and Set-CsTeamsCallingPolicy; their routing sections describe policy-directed call handling, not an agent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing; Scope",
-      "type": "applicability",
-      "claim": "The inbound-routing article applies to Microsoft Calling Plans, Operator Connect, Teams Phone Mobile, and Direct Routing.",
+      "claim": "The routing article applies to Microsoft Calling Plans, Operator Connect, Teams Phone Mobile and Direct Routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
       "quote": "This article applies to Microsoft Calling Plans, Operator Connect, Teams Phone Mobile, and Direct Routing.",
@@ -531,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Cost and licensing; Scope",
+      "n": 43,
+      "where": "Cost and licensing; Scope: Users",
       "type": "availability",
-      "claim": "Phone System for GCC High and DoD is delivered via Direct Routing.",
+      "claim": "Microsoft's service description says Phone System in GCC High and DoD is delivered through Direct Routing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod",
       "quote": "Phone System and Audio Conferencing for GCC High and DoD environments are being delivered via Direct Routing.",
@@ -542,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "Cost and licensing; Scope; rationale: cost",
+      "n": 44,
+      "where": "Cost and licensing; Scope: Users; rationale: cost",
       "type": "licensing",
-      "claim": "Users needing their own telephone number to make and receive calls require licensing including Microsoft Teams and Microsoft 365 Phone System.",
+      "claim": "Users requiring their own number to make and receive telephone calls need licensing including Microsoft Teams and Microsoft 365 Phone System.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
       "quote": "All users who require their own telephone number to make and receive telephone calls must be assigned with licensing that includes the Microsoft Teams and Microsoft 365 Phone System applications.",
@@ -553,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "A legacy Microsoft 365 E5 licence is a documented Teams Phone licensing example.",
+      "claim": "A legacy Microsoft 365 E5 license is one documented way to license Teams Phone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
       "quote": "A legacy Microsoft 365 E5 license - includes Microsoft Teams and Microsoft 365 Phone System applications",
@@ -564,10 +520,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Teams Enterprise combined with Teams Phone Standard is another documented licensing example.",
+      "claim": "Microsoft Teams Enterprise combined with Microsoft Teams Phone Standard is another documented license combination.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
       "quote": "A Microsoft Teams Enterprise license combined with Microsoft Teams Phone Standard license",
@@ -575,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "When Microsoft supplies PSTN access and phone numbers, a Microsoft Calling Plan licence is also required.",
+      "claim": "When Microsoft provides PSTN access and phone numbers, users also need a Microsoft Calling Plan license.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
       "quote": "If you elect to use Microsoft to provide your PSTN access and phone numbers, in addition to Teams Phone licensing, the user also requires a Microsoft Calling Plan license.",
@@ -586,32 +542,98 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 48,
       "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "The Routing inbound calls page itself names no licence, meter, or charge for these routing settings.",
+      "claim": "The Routing inbound calls page itself names no license, meter or charge for the two routing settings.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams external phone call routing GCC High DoD separate price charge licensing routing settings. Opened Routing inbound calls in full; it describes routing and controls but names no routing-setting licence, meter or charge.",
+      "quote": "Searched: Teams inbound external call routing GCC High DoD pricing separate charge InboundPstnCallRoutingTreatment licensing; opened learn.microsoft.com/microsoftteams/inbound-call-routing in full and the Teams Phone licensing and Teams Calling features pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "A separate price for these routing settings, including a GCC High or DoD-specific price, is not published in the researched Microsoft documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Redirect external phone calls\" \"price\" license GCC High DoD; \"Routing inbound calls\" \"price\" \"charge\". Opened Routing inbound calls, Teams Phone licensing, Teams Calling features, and Office 365 GCC High and DoD; no separate routing-setting price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Callers' voicemail messages are stored in the user's mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
+      "quote": "Voicemail messages generated by Cloud Voicemail are delivered to and stored in the user's Exchange mailbox, either in Exchange Online or in Exchange Server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft describes these policies as helping prevent unwanted calls from external parties.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "As an admin, you can create policies that help prevent your users from getting unwanted calls from external parties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].scope; controls[1].scope; Scope; Risk assessment; Governance controls; rationale: impact",
+      "type": "applicability",
+      "claim": "The routing values govern the users covered by the calling policy being configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "For PSTN calls, you can also allow your users within the policy to decide. ... route inbound PSTN calls according to the unanswered call forwarding settings for users in the Global (default) Teams Calling Policy instance",
       "severity": null,
       "fix": null
     },
     {
       "n": 53,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "No separate charge or price specific to these routing settings or their GCC High and DoD availability is published.",
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The printed Global examples apply to users in the Global default calling policy.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams external phone call routing GCC High DoD separate price charge licensing routing settings. Opened Routing inbound calls, Teams Calling features, Teams Phone licensing and Office 365 GCC High and DoD; no separate routing-setting charge found.",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "this script sets -InboundFederatedCallRoutingTreatment to route inbound federated calls directly to voicemail for users in the Global (default) Teams Calling Policy instance",
       "severity": null,
       "fix": null
     },
     {
       "n": 54,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No agent or separate automated action is described for these two routing settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"InboundPstnCallRoutingTreatment\" \"agent\"; \"inbound-call-routing\" \"security\" \"agent\". Opened Routing inbound calls and both cited PowerShell references; their routing-setting descriptions specify call treatment, not an agent or separate action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The Routing inbound calls page does not describe these settings as protection against a specific attack.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Routing inbound calls\" \"phishing\"; \"inbound-call-routing\" \"security\" \"agent\". Read Routing inbound calls in full; it describes preventing unwanted external calls, without naming an attack these routing settings detect or prevent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
       "where": "Governance guidance: After rollout",
       "type": "default",
-      "claim": "Unmodified user call answering rules forward unanswered calls to voicemail after 30 seconds.",
+      "claim": "If neither a user nor an administrator modifies call answering rules, unanswered calls forward to voicemail after 30 seconds by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "If a user or tenant admin doesn't modify their call answering rules, unanswered calls are forwarded to voicemail after 30 seconds by default.",
@@ -619,10 +641,10 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 57,
       "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Teams admin center and Teams PowerShell can display the unmodified unanswered target as none and the delay as 20 seconds.",
+      "claim": "Teams admin center or PowerShell can display an unanswered target of none despite the unmodified default voicemail behavior.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
       "quote": "The settings displayed for the user in Teams admin center or Teams PowerShell show the unanswered target as none and a delay of 20 seconds.",
@@ -630,68 +652,90 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "n": 58,
+      "where": "Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Admin-selected unanswered or voicemail treatment routes incoming calls of the chosen external type without presenting the call for user approval.",
+      "claim": "Teams admin center or PowerShell can display an unanswered delay of 20 seconds despite the unmodified 30-second default behavior.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-      "quote": "Unanswered: The inbound PSTN call will be routed according to the called user's unanswered call settings and the call will not be presented to the called user. ... Voicemail: The inbound PSTN call will be routed directly to the called user's voicemail",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "The settings displayed for the user in Teams admin center or Teams PowerShell show the unanswered target as none and a delay of 20 seconds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap description does not identify either calling-policy setting by name.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "External call routing will provide users the ability to redirect all external phone calls to either voicemail or their unanswered settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "When an administrator selects voicemail or unanswered routing, calls of that type follow that treatment without a per-call user approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
+      "quote": "You can control whether these external calls should always be sent to voicemail, sent to unanswered settings, or use normal call routing.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-11-29T09:25:35.812Z",
+    "at": "2026-12-09T08:08:39.236Z",
     "summary": {
       "links": 9,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 3,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 3,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-phone-licensing",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567884",
@@ -705,59 +749,51 @@
         "side": "ui",
         "governs": "How inbound PSTN calls are routed for users on a calling policy",
         "docs": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
           "Routing for PSTN calls"
         ],
-        "missing": [
-          "Voice",
-          "Calling policies",
-          "Routing for PSTN calls"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "How inbound PSTN calls are routed for users on a calling policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 1,
         "side": "ui",
         "governs": "How inbound federated calls are routed for users on a calling policy",
         "docs": "https://learn.microsoft.com/microsoftteams/inbound-call-routing",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Voice",
           "Calling policies",
           "Routing for federated calls"
         ],
-        "missing": [
-          "Voice",
-          "Calling policies",
-          "Routing for federated calls"
-        ]
+        "missing": []
       },
       {
         "index": 1,
         "side": "api",
         "governs": "How inbound federated calls are routed for users on a calling policy",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Where a user's unanswered calls go, which is the destination for calls routed to unanswered settings",
         "docs": "https://learn.microsoft.com/microsoftteams/user-call-settings",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Users",
           "Manage users",
@@ -765,22 +801,16 @@
           "Call answering rules",
           "If unanswered"
         ],
-        "missing": [
-          "Users",
-          "Manage users",
-          "Voice",
-          "Call answering rules",
-          "If unanswered"
-        ]
+        "missing": []
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Where a user's unanswered calls go, which is the destination for calls routed to unanswered settings",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csusercallingsettings?view=teams-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsUserCallingSettings",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -808,6 +838,12 @@
       "date": "2026-11-29",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-11-29",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

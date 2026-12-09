@@ -1,0 +1,678 @@
+{
+  "slug": "onedrive-sync-support-for-up-to-1-million-items-on-windows",
+  "roadmapId": 560549,
+  "title": "OneDrive: sync up to 1 million items on Windows",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 53,
+    "confirmed": 50,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "The preview requirements, roadmap dates, licensing model and update-ring controls are supported. Two descriptive assertions should be narrowed to what Microsoft documents; the checklist also mentions security filtering without a corresponding control row, and the user-settings statement needs its supporting citation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; changes",
+      "type": "record",
+      "claim": "Microsoft plans support for syncing up to 1 million items on Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive Sync supports syncing up to 1 million items on Windows devices, helping teams manage large document libraries and shared content at scale without compromising access across devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; changes",
+      "type": "record",
+      "claim": "The existing supported sync limit is 300,000 items.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Devices that don't meet these requirements continue to sync at the existing 300,000-item supported limit with no disruption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; controls[0].governs; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The Windows preview requires the Insiders ring and minimum hardware and configuration requirements.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This preview requires the Insiders ring and that devices meet minimum hardware and configuration requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Governance guidance: Before rollout; rationale: risk",
+      "type": "record",
+      "claim": "Devices that do not meet the requirements continue syncing at the existing 300,000-item supported limit without disruption.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Devices that don't meet these requirements continue to sync at the existing 300,000-item supported limit with no disruption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026, presented as a target rather than a commitment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap preview date is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Preview as its only release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-22T23:30:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-22T23:30:25\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The higher limit is up to 1,000,000 items per sync instance per device.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Support for syncing up to 1,000,000 items per sync instance per device is available in public preview for Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Microsoft Support describes the higher limit as already available in public preview for Windows and macOS.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Support for syncing up to 1,000,000 items per sync instance per device is available in public preview for Windows and macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The million-item preview does not support VDI environments.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "This preview doesn't support virtual desktop infrastructure (VDI) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Participation requires the latest OneDrive sync app with the OneDrive Insider program enabled.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Sync app: Use the latest OneDrive sync app with the OneDrive Insider program enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The listed Windows operating systems are Windows 11 and Windows Server 2025, not Windows 10.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "To participate in this preview, you must meet the following requirements: ... Windows 11, Windows Server 2025, or macOS Golden Gate 27.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope; Governance guidance; rationale: cost",
+      "type": "behaviour",
+      "claim": "The memory requirement is 8 GB RAM minimum, with 16 GB recommended.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Memory: 8 GB RAM minimum (16 GB recommended).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: cost",
+      "type": "behaviour",
+      "claim": "The preview requires an SSD.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Storage: Solid-state drive (SSD) required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The Windows processor requirements are Intel i5, AMD Ryzen 5 or later, or Snapdragon X Plus.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Processor: Intel i5 / AMD Ryzen 5 or later, Snapdragon X Plus or Apple silicon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The preview requirements include Microsoft's recommended sync app configuration.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Recommended sync app configuration for Windows or macOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Preview performance is not yet optimised for syncing a high volume of read-only files.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Performance isn't yet optimized for syncing a high volume of read-only files or for accounts under legal hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Preview performance is not yet optimised for accounts under legal hold.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Performance isn't yet optimized for syncing a high volume of read-only files or for accounts under legal hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says it is working to improve performance and reliability in those scenarios.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Microsoft is actively working to improve performance and reliability for these scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Outside the preview, Microsoft recommends syncing no more than 300,000 items in total across cloud storage.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "For optimum performance outside the public preview described below, we recommend syncing no more than a total of 300,000 items across your cloud storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft warns of performance issues above 300,000 items outside the preview.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Performance issues can occur if you have more than 300,000 items, even if you aren't syncing all items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Teams with very large SharePoint libraries have had to narrow what they sync.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive large SharePoint libraries 300000 sync choose folders reduce number items. Read Restrictions and limitations and Recommended sync app configuration; these recommend reducing sync scope, not that teams historically had to do so.",
+      "severity": "major",
+      "fix": "Remove 'Teams with very large SharePoint libraries have had to narrow what they sync;' and start the remaining sentence 'On a qualifying preview device they can sync far more.' The preceding sentence already states Microsoft's documented recommendation."
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not explicitly stated whether the higher limit applies automatically after a device meets the preview requirements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"million items\" \"automatically\"; OneDrive sync 1 million items Windows preview default enable policy. Opened Restrictions and limitations, Use OneDrive policies, and Recommended sync app configuration; requirements are stated, but automatic activation is not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1] (ui and api null); Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate UI setting or automation policy to enable, disable or hold back the million-item limit is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"1 million\" policy limit PowerShell registry Intune enable disable; OneDrive \"million\" \"policy\" \"preview\" enable limit. Read Use OneDrive policies, including its policy index, and the Support preview requirements; neither documents an item-limit switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "A General Availability date for the Windows million-item feature is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"million items\" \"general availability\". Opened Restrictions and limitations and read roadmap 560549: the support page describes public preview; the roadmap's December target has only the Preview release phase.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence, price or meter specific to the higher item limit is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"1 million\" \"license\" pricing preview; \"OneDrive\" \"1,000,000\" \"license\" \"general availability\" storage. Opened OneDrive service description and Restrictions and limitations; neither names a feature-specific licence, price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model rests on OneDrive being included in Microsoft 365, Office 365 and SharePoint plans or purchased as a standalone plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists sync features for standalone, small business, enterprise, education, government and nonprofit plan families.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits |\n| Sync features | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "A local disk-capacity requirement for syncing 1 million items is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"million items\" \"disk space\". Opened Restrictions and limitations and Recommended sync app configuration; the preview specifies an SSD, not a local capacity figure for 1 million items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Clouds; Open questions",
+      "type": "absence",
+      "claim": "The support page provides no preview rollout schedule by cloud.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched the fetched Restrictions and limitations page for GCC, DoD, preview and 1,000,000. Read the preview requirements and rollout note: no separate timing for Worldwide, GCC, GCC High or DoD is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The policy is in Group Policy Management Editor at Computer Configuration > Policies > Administrative Templates > OneDrive > Set the sync app update ring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Under Computer Configuration\\Policies\\Administrative Templates\\OneDrive, navigate to Computer Configuration > Policies.\nComputer Configuration policies in the Group Policy Management Editor\nSet the sync app update ring",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Setting [HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"GPOSetUpdateRing\"=dword:00000004 selects Insider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"GPOSetUpdateRing\"=dword:0000000X\nSet the value 4 for Insider, 5 for Production, or 0 for Deferred.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The update-ring control selects the release ring rather than setting the item limit itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "We release OneDrive sync app (OneDrive.exe) updates to the public through three rings - first to Insiders, then Production, and finally Deferred. This setting lets you specify the ring for users in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The update-ring policy applies through Group Policy and Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Set the sync app update ring\nApplies to: Group Policy, Intune",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Enabling the update-ring policy and selecting a ring prevents users from changing it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "When you enable this setting and select a ring, users can't change it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The registry values are 4 for Insider, 5 for Production and 0 for Deferred.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "Set the value 4 for Insider, 5 for Production, or 0 for Deferred.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can join the Insiders ring when the update-ring policy is disabled or not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "If you disable or don't configure this setting, users can join the Windows Insider program or the Office Insider program to get updates on the \"Insiders ring\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Selecting Production or Deferred hides Get OneDrive Insider preview updates before release on Settings > About.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "When you configure this setting to 5 for Production, or 0 for Deferred, the Get OneDrive Insider preview updates before release checkbox in the sync app doesn't appear on the Settings > About tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Insiders ring receives builds that preview other new OneDrive features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "\"Insiders ring\" users receive builds that let them preview new features coming to OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends several IT early adopters on Insiders and everyone else on the default Production ring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/ideal-state-configuration",
+      "quote": "Select several people in your IT department as early adopters to join the Insiders ring and receive features early. Leave everyone else in the organization on the default Production ring",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "OneDrive GPOs configure computers by setting registry keys.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "The OneDrive GPOs work by setting registry keys on the computers in your domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Security filtering can narrow the GPO's application to a subset of users or computers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/use-group-policy",
+      "quote": "you can use security filtering to narrow the scope of the policy's application to a subset of users or computers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "On Windows, the OneDrive folder's Properties dialog has a Contains field showing its local file and folder count.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+      "quote": "Right-click the OneDrive folder and select Properties.\nReview the Contains field for the number of files and folders.\nThis count describes the selected local folder, not all items across your cloud storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap and the support page's preview description do not describe changes to sign-in, permissions or sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive one million items preview new permissions sign in sharing changes. Read roadmap 560549 and Restrictions and limitations, including the preview section; neither describes a sign-in, permissions or sharing change for this preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The feature adds no new data source or permission and only syncs libraries users could already reach.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive one million items preview new permissions sign in sharing changes; OneDrive sync app only sync files folders permission access SharePoint read permissions. The roadmap and Support preview section describe capacity, not an explicit unchanged-permissions guarantee.",
+      "severity": "major",
+      "fix": "Replace the Data exposure bullet with 'The change raises the supported sync capacity. More content held on a device means more on it to protect if that device is lost.' Replace the risk rationale with 'Low. The roadmap describes a sync-capacity increase for qualifying Windows devices; non-qualifying devices stay at 300,000 items.'"
+    },
+    {
+      "n": 50,
+      "where": "Scope: Platforms; related",
+      "type": "record",
+      "claim": "A separate roadmap item covers syncing up to 1 million items on macOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 570448, \"title\": \"OneDrive: Sync support for up to 1 million items on macOS\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist tells readers to configure has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'narrowed with Group Policy security filtering'. The controls table has only the update-ring policy and the undocumented item-limit switch; it has no security-filtering row.",
+      "severity": "minor",
+      "fix": "Remove ', narrowed with Group Policy security filtering,' from the At rollout bullet, leaving 'Set Set the sync app update ring to Insider for the chosen preview devices and keep everyone else on Production as Microsoft recommends.' Preserve the existing bold formatting of the policy name."
+    },
+    {
+      "n": 52,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Users can access the OneDrive Insider program through the sync app's settings.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/office/how-to-access-onedrive-settings-6173f176-fd9a-4a34-88f5-5646ec6f568b",
+      "quote": "About OneDrive in Windows\nOneDrive Insider program offers you a chance to get prerelease versions of OneDrive.",
+      "severity": "minor",
+      "fix": "Add the source 'How to access OneDrive settings' at https://support.microsoft.com/en-us/office/how-to-access-onedrive-settings-6173f176-fd9a-4a34-88f5-5646ec6f568b, kind docs, for the statement about users joining through sync-app settings."
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The announced change concerns sync capacity rather than introducing an agent or a new autonomous operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive Sync supports syncing up to 1 million items on Windows devices, helping teams manage large document libraries and shared content at scale without compromising access across devices.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T08:08:26.104Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=560549",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/office/restrictions-and-limitations-in-onedrive-and-sharepoint-64883a5d-228e-48f5-b3d2-eb39e07630fa",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/ideal-state-configuration",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which OneDrive sync app update ring Windows devices use (Insiders is needed for the preview)",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "segments": [
+          "Computer Configuration",
+          "Policies",
+          "Administrative Templates",
+          "OneDrive",
+          "Set the sync app update ring"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which OneDrive sync app update ring Windows devices use (Insiders is needed for the preview)",
+        "docs": "https://learn.microsoft.com/sharepoint/use-group-policy",
+        "reachable": true,
+        "token": "[HKLM\\SOFTWARE\\Policies\\Microsoft\\OneDrive]\"GPOSetUpdateRing\"=dword:00000004",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
