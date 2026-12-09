@@ -4,7 +4,7 @@ slug: "outlook-multiple-intune-accounts-for-outlook-on-ios"
 roadmapId: 558252
 topic: "modern-work"
 products: ["Microsoft 365 app","Outlook"]
-summary: "Outlook for iOS is to accept more than one Intune app-protected (MAM) work account, each under its own policy, with one MDM account per device. No admin on/off switch exists; decide whether to restrict it on enrolled iPhones and test mixed views."
+summary: "Outlook for iOS is to accept more than one Intune app-protected (MAM) work account, each under its own policy, with one MDM account per device. No dedicated MMA on/off switch is documented; decide whether to restrict it on enrolled iPhones."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
@@ -14,7 +14,7 @@ previewDate: null
 risk: "medium"
 cost: "low"
 impact: "medium"
-defaultState: "user-opt-in"
+defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
@@ -67,7 +67,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Configuration > Create > Managed devices > Basics > Platform > Targeted app > Settings > Configuration settings format > Use configuration designer"
+      path: "Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > app > Settings > Configuration settings format > Use configuration designer"
       docs: "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios"
     api:
       kind: "graph"
@@ -89,7 +89,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > App selective wipe > Create wipe request"
+      path: "Apps > App selective wipe > Create wipe request > Select user > user > Select the device > device"
       docs: "https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data"
     api:
       kind: "graph"
@@ -105,19 +105,23 @@ changes:
     note: "New briefing: multiple Intune-managed accounts in Outlook for iOS, with the allowed-accounts restriction, app protection, selective wipe and mixed view lockdown."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the default state to on (mixed-view lockdown reaches existing account combinations), replaced the autonomy bullet, qualified the on/off switch wording and completed two admin paths."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 51
-  confirmed: 49
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "24669fa68e0a85880c95e444e21476d7"
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "28dec795a9c5861ae4c46ece7a0b763a"
 ---
 
 ## What's changing
@@ -134,7 +138,7 @@ The roadmap record lists the item as **In development**, General Availability, w
 
 This changes which accounts can sit in Outlook on iPhones and iPads you manage. Learn states that on MDM-enrolled devices, MMA-enabled apps can sign in with managed accounts that don't match the MDM enrolment account, so a corporate iPhone can carry a partner's or acquired company's mailbox under that organisation's app protection policy, not yours. For consultants, mergers and shared mailbox users that removes a common workaround; for organisations that expect corporate devices to carry only their own account, it is a policy decision to take now.
 
-Users can add accounts themselves once their Outlook version supports MMA; Learn documents no admin setting to turn MMA on or off. The visible change for users is the mixed view lockdown: a user who reads a work account and a personal account in Outlook's combined inbox will find copy, paste and screenshots blocked there. Expect help desk calls about this, and brief users before it reaches them.
+Users can add accounts themselves once their Outlook version supports MMA; no dedicated MMA on/off switch is documented, but existing allowed-account configuration can effectively disable MMA on enrolled iOS devices. Adding another managed account is a user choice, but the mixed-view lockdown change also reaches existing single-managed-account and unmanaged-account combinations when the supported app rollout reaches them. The visible change for users is the mixed view lockdown: a user who reads a work account and a personal account in Outlook's combined inbox will find copy, paste and screenshots blocked there. Expect help desk calls about this, and brief users before it reaches them.
 
 ## Risk assessment
 
@@ -147,7 +151,7 @@ Users can add accounts themselves once their Outlook version supports MMA; Learn
 - Where accounts have different PIN or biometric requirements, users may see a separate prompt for each method.
 
 **Autonomy & actions**
-- No change: the feature lets users add accounts; it takes no action on mail by itself.
+- The documented capability lets users add and manage multiple MAM-enabled accounts in a single app.
 
 **Change & support**
 - Full lockdown in Outlook's combined inbox and calendar blocks copy, paste and screenshots for users who mix managed and unmanaged accounts.
@@ -194,9 +198,9 @@ Users can add accounts themselves once their Outlook version supports MMA; Learn
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch to enable or disable multiple managed accounts</strong><br><small>Tenant</small><br><small class="controls__note">Learn states MMA doesn't currently provide first-class admin controls to explicitly enable or disable it.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Outlook for iOS on an enrolled device accepts only one managed account</strong><br><small>App</small><br><small class="controls__note">Key IntuneMAMAllowedAccountsOnly = Enabled, with IntuneMAMUPN; managed devices only. Learn says this effectively disables MMA. The request body sets settings.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Configuration › Create › Managed devices › Basics › Platform › Targeted app › Settings › Configuration settings format › Use configuration designer <a href="https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/mobileAppConfigurations</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Outlook for iOS on an enrolled device accepts only one managed account</strong><br><small>App</small><br><small class="controls__note">Key IntuneMAMAllowedAccountsOnly = Enabled, with IntuneMAMUPN; managed devices only. Learn says this effectively disables MMA. The request body sets settings.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Configuration › Create › Managed devices › Basics › Platform › iOS/iPadOS › Targeted app › Select app › app › Settings › Configuration settings format › Use configuration designer <a href="https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/mobileAppConfigurations</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Data protection, PIN and conditional launch rules for each managed account in Outlook for iOS</strong><br><small>User</small><br><small class="controls__note">Learn says MMA enforces each account's policy independently; Outlook's mixed views apply full lockdown regardless.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Basics › Apps › Data protection › Access requirements › Conditional launch <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/iosManagedAppProtections</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Removal of a user's organisational data from protected apps</strong><br><small>User</small><br><small class="controls__note">The request body sets deviceTag. Per-account wipe with several managed accounts is documented for Teams, not yet for Outlook for iOS.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › App selective wipe › Create wipe request <a href="https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Removal of a user's organisational data from protected apps</strong><br><small>User</small><br><small class="controls__note">The request body sets deviceTag. Per-account wipe with several managed accounts is documented for Teams, not yet for Outlook for iOS.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › App selective wipe › Create wipe request › Select user › user › Select the device › device <a href="https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/users/{usersId}/wipeManagedAppRegistrationsByDeviceTag</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-user-wipemanagedappregistrationsbydevicetag?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -210,19 +214,14 @@ Microsoft Learn states that MMA doesn't currently provide first-class admin cont
 - Can users turn off Outlook's combined inbox and calendar views to avoid full lockdown, and can admins set that?
 
 <!-- rationale
-risk: Medium. Users can add managed accounts from other organisations without an admin switch, and on enrolled devices those accounts need not match the enrolment account; existing app protection and app configuration policies cover most of it.
+risk: Medium. Users can add managed accounts from other organisations without a dedicated MMA switch, and on enrolled devices those accounts need not match the enrolment account; existing app protection and app configuration policies cover most of it.
 cost: Low. App protection already requires a Microsoft Intune licence per user; Microsoft publishes no separate licence or meter for multiple managed accounts, so the cost is admin testing and user communication.
 impact: Medium. Outlook for iOS users who hold several work accounts, or a work account beside personal ones, notice it: Outlook's combined inbox and calendar enforce full lockdown, blocking copy, paste and screenshots.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on mail by itself. | Found: Searched: Outlook multiple managed accounts automatically mail actions. Opened Multiple managed accounts for app protection policies and Outlook app configuration; neither states this blanket negative about mail actions. | Fix: Replace the bullet with 'The documented capability lets users add and manage multiple MAM-enabled accounts in a single app.' Remove 'No change' and 'it takes no action on mail by itself'.
-- [contradicted, blocker] front matter: defaultState / default: The change's default state is user-opt-in. | Found: This behavior change also affects scenarios when there's a single managed account with unmanaged accounts in a mixed view (for example, an Outlook inbox or calendar). | Fix: Set defaultState to 'on'. Add to Why it matters: 'Adding another managed account is a user choice, but the mixed-view lockdown change also reaches existing single-managed-account and unmanaged-account combinations when the supported app rollout reaches them.' | Source: https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; Why it matters; rationale: risk / absence: No admin on/off switch exists for MMA. | Found: MMA doesn't currently provide first-class admin controls to explicitly enable or disable multiple managed accounts. However, some existing platform or MAM settings can indirectly restrict MMA behavior | Fix: Qualify the summary and repeated prose as 'No dedicated MMA on/off switch is documented; existing allowed-account configuration can effectively disable MMA on enrolled iOS devices.' Keep the existing restriction details. | Source: https://learn.microsoft.com/intune/app-management/protection/multiple-managed-accounts
-- [supported, minor] controls[1].ui / admin-path: The printed Intune Apps > Configuration > Create > Managed devices route reaches the configuration designer for the restriction. | Found: Select Apps > Configuration > Create > Managed devices. ... For Platform, select iOS/iPadOS. ... Next to Targeted app, select Select app. ... Use configuration designer | Fix: Use 'Apps > Configuration > Create > Managed devices > Basics > Platform > iOS/iPadOS > Targeted app > Select app > app > Settings > Configuration settings format > Use configuration designer'. Retain the note specifying IntuneMAMAllowedAccountsOnly = Enabled and IntuneMAMUPN; the path stops on the page where those keys are entered. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
-- [supported, minor] controls[2].api / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections creates a policy with data protection, PIN and conditional access requirements. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections "allowedOutboundDataTransferDestinations": "managedApps", "pinRequired": true, "minimumRequiredOsVersion": "Minimum Required Os Version value" | Fix: Append to controls[2].note: 'The request body sets allowedOutboundDataTransferDestinations for outgoing data transfer, pinRequired for the app PIN, and minimumRequiredOsVersion for the minimum OS access requirement.' Keep the existing method and versioned path. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
-- [supported, minor] controls[3].ui / admin-path: Apps > App selective wipe > Create wipe request is the Intune route for creating the selective-wipe request. | Found: Select Apps > App selective wipe > Create wipe request. ... Select Select user, choose the user whose app data you want to wipe ... Select Select the device, choose the device | Fix: Extend the route to 'Apps > App selective wipe > Create wipe request > Select user > user > Select the device > device'. These are the remaining target-selection steps on the cited page; final confirmation need not be included. | Source: https://learn.microsoft.com/intune/app-management/protection/wipe-corporate-data
+- [supported, minor] controls[1].ui / admin-path: The Intune path through Apps > Configuration > Create > Managed devices, iOS/iPadOS and the targeted app reaches Settings > Configuration settings format > Use configuration designer. | Found: Select Apps > Configuration > Create > Managed devices. ... For Platform, select iOS/iPadOS. ... Next to Targeted app, select Select app. ... Select Next to display the Settings page. ... Configuration settings format. ... Use configuration designer | Fix: Keep the cited Intune path. Add this qualification to the governance prose: 'The Exchange configuration article still gives Apps > App configuration policies > Add > Managed devices; the cited Intune article gives Apps > Configuration > Create > Managed devices.' The differing route is at https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
+- [supported, minor] controls[2].api / command: POST /v1.0/deviceAppManagement/iosManagedAppProtections sets data protection, PIN and conditional launch requirements. | Found: POST https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections ... "allowedOutboundDataTransferDestinations": "managedApps", ... "pinRequired": true, ... "minimumRequiredOsVersion": "Minimum Required Os Version value" | Fix: Append to controls[2].note: 'The request body sets allowedOutboundDataTransferDestinations, pinRequired and minimumRequiredOsVersion for data transfer, PIN and minimum-OS launch requirements respectively.' These properties are documented at https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0
 -->

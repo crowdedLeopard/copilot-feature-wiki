@@ -92,15 +92,17 @@ changes:
     note: "Corrected after the independent check: removed unsupported claims that no control covers the feature beyond its licence and that existing Teams Premium holders pay nothing extra, narrowed the autonomy statement, clarified the GCC High wording and video effects policy note, and set action to review."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 50
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -196,8 +198,8 @@ cost: Medium. The feature needs the Teams Premium add-on, licensed per user on t
 impact: Low. Only Teams Premium licensed users on the Windows and Mac desktop clients who choose the effect notice it, along with the people who see their video.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: defaultState; What's changing; Why it matters; rationale: impact / default: The effect is user-opt-in: each licensed user chooses whether to apply it. | Found: Once in the video effects menu, select Decorate. ... Once you've chosen a theme, select Generate to preview options. ... Select Apply and turn on video to apply a background. | Fix: Add 'Change your background in Microsoft Teams meetings' to sources at https://support.microsoft.com/office/change-your-background-in-microsoft-teams-meetings-f77a2381-443a-499d-825e-509a140f4780; it documents the user's choice to generate and apply the effect. | Source: https://support.microsoft.com/office/change-your-background-in-microsoft-teams-meetings-f77a2381-443a-499d-825e-509a140f4780
+- [supported, minor] front matter: defaultState; What's changing; Why it matters; rationale: impact / default: The effect is user-opt-in: a licensed user chooses whether to apply it. | Found: Once in the video effects menu, select Decorate. ... Once you've chosen a theme, select Generate to preview options. ... Select Apply and turn on video to apply a background. | Fix: Add 'Change your background in Microsoft Teams meetings' to sources at https://support.microsoft.com/office/change-your-background-in-microsoft-teams-meetings-f77a2381-443a-499d-825e-509a140f4780; it documents the user's choice to generate and apply the effect. | Source: https://support.microsoft.com/office/change-your-background-in-microsoft-teams-meetings-f77a2381-443a-499d-825e-509a140f4780
 -->

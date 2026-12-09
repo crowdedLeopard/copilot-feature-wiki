@@ -75,15 +75,17 @@ changes:
     note: "Corrected: removed the unsupported 'without opening them' wording and the no-extra-cost assurance; Data exposure now cites Microsoft's Copilot DLP sensitivity-label rules for stored and open files."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0

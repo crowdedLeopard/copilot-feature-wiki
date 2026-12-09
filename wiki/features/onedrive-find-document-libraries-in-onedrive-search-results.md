@@ -94,26 +94,30 @@ changes:
     note: "Corrected: the site search setting now gives the CSOM Web.NoCrawl property as its automation; reworded the search-result and no-actions statements to what the roadmap says."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected: removed the statement that Microsoft has not said whether libraries are permission-trimmed (its search guidance says results are security trimmed); the after-rollout step no longer relies on a report cmdlet outside the controls table."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "2075fa2608a475251ccb6c4cc5d23dca"
+  contradicted: 0
+  attempts: 0
+  hash: "f5589a3b249a33ce71e35e2e82ff6638"
 ---
 
 ## What's changing
 
 Microsoft plans to add SharePoint document libraries to the search results in OneDrive on the web. According to the roadmap item, when users search in OneDrive, "relevant SharePoint document libraries may appear alongside files and folders", so that people can get back to shared team content without navigating site by site.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not said how a library is judged relevant, whether a library appears only when the user can open it, or whether it needs any admin action to turn on.
+Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not said how a library is judged relevant, or whether it needs any admin action to turn on.
 
 The roadmap record lists the item as In development, with a target of August CY2026, for the Web platform, in the Worldwide (Standard Multi-Tenant) cloud, as a General Availability release. The target month has passed while the record still says In development, and the record was last modified on 18 June 2026. No Message center post for this item was supplied.
 
@@ -165,7 +169,7 @@ The control that limits organisation-wide discovery, Restricted Content Discover
 - Watch Message center for a post on roadmap item 566204 that states the default and rollout dates.
 
 ### After rollout
-- Run Start-SPORestrictedContentDiscoverabilityReport to list sites with Restricted Content Discovery on, and remove it from sites whose permissions have been fixed.
+- Remove Restricted Content Discovery from sites whose permissions have been fixed.
 - Revisit libraries set to No for search, because that setting also keeps their items out of search results for the people who use them; see /concepts/oversharing/.
 
 ## Governance controls
@@ -198,13 +202,4 @@ Restricted Content Discovery does not change permissions or remove content from 
 risk: Low. The roadmap describes a shortcut back to shared team content, and Microsoft's SharePoint search documentation says results are security trimmed; the exposure is that broadly permissioned libraries become easier to find.
 cost: Low. The feature is part of OneDrive on the web and no separate licence or meter is published for it; the known cost is admin time to review search exclusions and brief users.
 impact: Medium. Users who search in OneDrive on the web will see library results mixed with files and folders; administrators and site owners notice only if a library they expected to stay hidden appears.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft has not said whether a library appears only when the user can open it. | Found: Search results are always security trimmed, so users will only see content they have permission to see. | Fix: Remove 'whether a library appears only when the user can open it' from the list of undocumented facts. Keep the existing security-trimming statement in Risk assessment and the advice to test with a restricted account; uncertainty about ranking does not establish an absence of permission-trimming guidance. | Source: https://learn.microsoft.com/sharepoint/make-site-content-searchable
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].governs; Why it matters; Governance controls / applicability: Restricted Content Discovery limits a site's content in organisation-wide search and Microsoft Copilot. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add after the description of Restricted Content Discovery: 'Microsoft's Manage Microsoft Copilot Search page describes an exception for content a user owns or has recently interacted with, whereas the Restricted Content Discovery page says it includes recently interacted files.' Cite https://learn.microsoft.com/copilot/manage/copilot-search-manage#manage-access-to-files-and-sites. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to take stock of restricted sites using a report operation that has no corresponding controls-table row. | Found: Run Start-SPORestrictedContentDiscoverabilityReport to list sites with Restricted Content Discovery on ... The controls table lists the tenant switch, library search setting, site search setting and Restricted Content Discovery toggle, but no report operation. | Fix: Replace the first After rollout bullet with 'Remove Restricted Content Discovery from sites whose permissions have been fixed.' This retains the existing recommendation about the control already represented in the table without adding a control row.
 -->

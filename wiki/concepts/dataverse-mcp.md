@@ -4,8 +4,8 @@ title: "Dataverse MCP server: which agents and coding tools can reach your Datav
 slug: "dataverse-mcp"
 summary: "Dataverse's built-in MCP server lets agents and coding tools search, read and change an environment's tables and records. Administrators decide per environment whether it is on, which clients may connect and whether preview tools are exposed."
 created: "2026-12-03"
-updated: "2026-12-03"
-version: 1
+updated: "2026-12-09"
+version: 2
 tags: ["dataverse-mcp","dataverse","mcp","mcp-server","coding-agents","copilot-credits","managed-environments","power-platform-admin-center","write-actions","agent-governance"]
 covers: []
 sources:
@@ -35,6 +35,12 @@ sources:
     kind: "learn"
   - title: "Tutorial: Manage advanced connector policies programmatically"
     url: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies"
+    kind: "learn"
+  - title: "Privileges required for Dataverse customization"
+    url: "https://learn.microsoft.com/power-apps/maker/model-driven-apps/privileges-required-customization"
+    kind: "learn"
+  - title: "Billing rates and management"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management"
     kind: "learn"
 related: ["mcp","security-roles","row-level-security","copilot-credits","managed-environments","business-skills","m365-copilot-use-dataverse-business-skills-in-sales-agent","microsoft-dataverse-enable-ai-powered-business-workflows-in-work-iq-with-dataverse-build-d"]
 controls:
@@ -91,14 +97,14 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Data and privacy > Advanced connector policies"
+      path: "Security > Data and privacy > Advanced connector policies > connector > Remove connector"
       docs: "https://learn.microsoft.com/power-platform/admin/advanced-connector-policies"
     api:
       kind: "power-platform-api"
       call: "POST /governance/ruleBasedPolicies/<policyId>/environments/<environmentId>/assignments?api-version=2024-10-01"
       docs: "https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies"
     note: "The policy uses the same connector allow and block controls as the group experience. Each environment has at most one effective advanced connector policy."
-confidence: "high"
+confidence: "medium"
 dependents: 6
 changes:
   - date: "2026-12-03"
@@ -107,18 +113,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 88 statements contradicted, 4 unconfirmed; taken offline until corrected"
+  - date: "2026-12-09"
+    note: "Corrected Cost and licensing: removed an unsupported charging start date and licence exemptions; the FAQ now says billing depends on how the server is accessed and what the licence covers. Completed the single-environment connector policy path."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 84
-  unconfirmed: 4
+  claims: 82
+  confirmed: 82
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "1882e925ad5d1d7e92f4048ba0e5b604"
+  attempts: 0
+  hash: "3e29c990591921fa8a8f382b8ebdd1b5"
 ---
 
 ## What it is
@@ -145,9 +155,9 @@ Microsoft states that no MCP-specific access controls are needed beyond standard
 
 ## Cost and licensing
 
-Microsoft's FAQ states that, starting 15 December 2025, Dataverse MCP tools are charged when accessed by AI agents created outside Microsoft Copilot Studio, and that customers with qualifying Dynamics 365 Premium licences or a Microsoft 365 Copilot User Subscription Licence (USL) are not charged for accessing Dynamics 365 data.
+Microsoft's FAQ says billable use is measured in [Copilot Credits](/concepts/copilot-credits/) and whether usage is billed depends on how the server is accessed and what the licence covers. For licensing details and rates, the FAQ points to the Copilot Credits Licensing Guide.
 
-The charge is in [Copilot Credits](/concepts/copilot-credits/). The server's tool list says `search_data` uses usage-based Copilot Credit billing, attributed to the calling service and calculated by that service's usage-based rate card. Every other tool, including the metadata `search` tool, follows the text and generative AI tools (basic) Copilot Credit rate per 10 responses, which Copilot Studio's billing rates page publishes. The two pages differ: the FAQ limits the charge to agents created outside Copilot Studio, while the tool list gives the rates without that qualification.
+The server's tool list says `search_data` uses usage-based Copilot Credit billing, attributed to the calling service and calculated by that service's usage-based rate card. Every other tool, including the metadata `search` tool, follows the text and generative AI tools (basic) Copilot Credit rate per 10 responses, which Copilot Studio's billing rates page publishes.
 
 ## Risks and limits
 
@@ -170,7 +180,7 @@ The charge is in [Copilot Credits](/concepts/copilot-credits/). The server's too
 <tr><td data-label="Control"><strong>Which custom Microsoft Entra app may connect to the remote endpoint</strong><br><small>Environment</small><br><small class="controls__note">The request body sets applicationid and isenabled.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Advanced Settings › new client entry › Is Enabled <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-other-clients" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST [organization URI]/api/data/v9.2/allowedmcpclients</code> <a href="https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether preview tools on the /api/mcp_preview endpoint are available in an environment</strong><br><small>Environment</small><br><small class="controls__note">Once on, all users and copilots in the environment gain the preview tools. Preview tools aren't covered by Microsoft support agreements.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environments › environment › Settings › Product › Features › Dataverse Model Context Protocol › Allow MCP clients to interact with Dataverse MCP server (Preview version) <a href="https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-preview-tools" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Microsoft Dataverse MCP Server connector is allowed across an environment group</strong><br><small>Environment group</small><br><small class="controls__note">Host api.powerplatform.com. The request body sets ruleSets (ConnectorManagement). Blocks the whole MCP server; individual tools cannot be selected. Publish rules to apply.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Manage › Environment groups › group › Rules › Advanced connector policies › connector › Remove connector <a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>PATCH /governance/ruleBasedPolicies/&lt;policyId&gt;?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Microsoft Dataverse MCP Server connector is allowed in a single environment</strong><br><small>Environment</small><br><small class="controls__note">The policy uses the same connector allow and block controls as the group experience. Each environment has at most one effective advanced connector policy.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Advanced connector policies <a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>POST /governance/ruleBasedPolicies/&lt;policyId&gt;/environments/&lt;environmentId&gt;/assignments?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Microsoft Dataverse MCP Server connector is allowed in a single environment</strong><br><small>Environment</small><br><small class="controls__note">The policy uses the same connector allow and block controls as the group experience. Each environment has at most one effective advanced connector policy.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Data and privacy › Advanced connector policies › connector › Remove connector <a href="https://learn.microsoft.com/power-platform/admin/advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Power Platform API</strong><br><code>POST /governance/ruleBasedPolicies/&lt;policyId&gt;/environments/&lt;environmentId&gt;/assignments?api-version=2024-10-01</code> <a href="https://learn.microsoft.com/power-platform/admin/programmability-tutorial-manage-advanced-connector-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -188,20 +198,7 @@ The charge is in [Copilot Credits](/concepts/copilot-credits/). The server's too
 
 ## Open questions
 
-- Do Copilot Studio agents that call the Dataverse MCP server consume Copilot Credits at the tool rates, given that the FAQ limits the charge to agents created outside Copilot Studio?
-- Which Dynamics 365 Premium licences qualify for the exemption, and does it cover custom tables as well as Dynamics 365 data?
+- Do Copilot Studio agents that call the Dataverse MCP server consume Copilot Credits at the tool rates?
+- Which licensing exemptions, if any, apply to Dataverse MCP usage?
 - Does Dataverse auditing or Microsoft Purview record which MCP client made a change through the server?
 - Is there an API or CLI equivalent for the environment switch and the preview switch?
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing > first paragraph / date: Microsoft's FAQ states that Dataverse MCP charging starts on 15 December 2025. | Found: Searched: Dataverse MCP December 15 2025 billing; Dataverse MCP December billing 2025. Read the current MCP FAQ, tool list and usage-based billing overview. The FAQ no longer gives a billing start date, and no supporting date was found. | Fix: Remove 'starting 15 December 2025' from Cost and licensing. The current FAQ at https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq gives no charging start date.
-- [unsupported, blocker] Cost and licensing > both paragraphs; Open questions > first bullet / cost: The FAQ limits Dataverse MCP tool charging to agents created outside Microsoft Copilot Studio. | Found: Searched: Dataverse MCP Copilot Studio billing exemption; Dataverse MCP server Copilot Studio charges licensing. Read the current FAQ, tool list and billing overview; none states the claimed outside-Copilot-Studio-only restriction. | Fix: Replace the outside-Copilot-Studio charging statement with: 'Microsoft's FAQ says billable use is measured in Copilot Credits and whether usage is billed depends on how the server is accessed and what the licence covers.' Remove the sentence claiming the two pages differ on this restriction, and remove 'given that the FAQ limits the charge to agents created outside Copilot Studio' from the first Open questions bullet. Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq.
-- [unsupported, blocker] Cost and licensing > first paragraph; Open questions > second bullet / licensing: The FAQ states that customers with qualifying Dynamics 365 Premium licences are not charged for accessing Dynamics 365 data through Dataverse MCP. | Found: Searched: Dataverse MCP Premium license; Dataverse MCP qualifying; Dataverse MCP custom tables license. Read the FAQ and tool list; the FAQ no longer states this exemption. Search results about Sales or ERP MCP do not establish it for Dataverse MCP. | Fix: Remove the Dynamics 365 Premium exemption clause from Cost and licensing. Replace the second Open questions bullet with 'Which licensing exemptions, if any, apply to Dataverse MCP usage?' The current FAQ at https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq does not state the former exemption.
-- [unsupported, blocker] Cost and licensing > first paragraph / licensing: The FAQ states that customers with a Microsoft 365 Copilot USL are not charged for accessing Dynamics 365 data through Dataverse MCP. | Found: Searched: Dataverse MCP Microsoft 365 Copilot charged; Dataverse MCP billing December 15 2025 Dynamics 365 Premium USL exemption. Read the FAQ, tool list and Copilot Studio billing excerpts; no current passage states this Dataverse MCP exemption as written. | Fix: Remove the Microsoft 365 Copilot USL exemption clause. Keep the current FAQ's narrower statement that whether usage is billed depends on how the server is accessed and what the licence covers: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters > System Administrator; sources / role: System Administrator is a broad Dataverse role whose access a connected tool can inherit under the user's permissions. | Found: Has full permission to customize the system and manage the environment. ... Can view all data in the system. | Fix: Add the two missing supporting sources: https://learn.microsoft.com/power-apps/maker/model-driven-apps/privileges-required-customization for the role's broad access, and https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management for the billing-rate publication mentioned in Cost and licensing. | Source: https://learn.microsoft.com/power-apps/maker/model-driven-apps/privileges-required-customization
-- [supported, minor] Risks and limits > Tool names have changed / behaviour: The former describe_table tool was removed in favour of describe. | Found: The previous describe_table, list_tables, and fetch tools are removed and their functionality is provided by other tools: ... describe_table | describe | Fix: After the tool-renaming sentence add: 'Copilot Studio's Dataverse MCP Server reference (preview) still lists describe_table, list_tables, fetch and the older data search description.' Cite https://learn.microsoft.com/microsoft-copilot-studio/mcp-dataverse alongside the FAQ so the differing Microsoft references are explicit. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq
-- [supported, minor] controls[5].ui / admin-path: The single-environment advanced connector policy control is reached through Power Platform admin center > Security > Data and privacy > Advanced connector policies. | Found: In the navigation pane, select Security. ... In the Security pane, select Data and privacy. ... Select Advanced connector policies. ... Define the policy by using the same connector allow and block controls as the environment group experience. | Fix: Complete controls[5].ui.path and its rendered table path as 'Security > Data and privacy > Advanced connector policies > connector > Remove connector'. The cited page refers to the same allow and block controls as the environment-group experience. | Source: https://learn.microsoft.com/power-platform/admin/advanced-connector-policies
--->

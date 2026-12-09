@@ -1,0 +1,864 @@
+{
+  "slug": "windows-365-frontline-in-shared-mode-availability-for-germany-west-central-korea-central-k",
+  "roadmapId": 495262,
+  "title": "Windows 365 Flex (formerly Frontline) in Shared mode: provisioning regions in Germany and South Korea",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "5 blocking findings (claims 13, 33, 55, 56, 57)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 57,
+    "unconfirmed": 2,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: the region automation uses an update operation even though Microsoft says Shared-mode regions cannot be changed after policy creation. The wizard paths omit required choices, the sign-out deletion statement needs its User Experience Sync exception, and the claim about Korea South being absent from the portal is not established by the documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap title names Germany West Central, Korea Central and Korea South.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Windows 365: Frontline in Shared mode availability for Germany West Central, Korea Central, Korea South",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap description names only Korea Central for the Shared-mode expansion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Windows 365 Frontline in Shared Mode is expanding to Korea Central, helping frontline workers in these regions to securely share Cloud PCs across shifts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; What's changing",
+      "type": "date",
+      "claim": "Windows 365 Frontline was renamed Windows 365 Flex in May 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "Week of May 4, 2026\nWindows 365 Frontline is now Windows 365 Flex\nWindows 365 Frontline is renamed to **Windows 365 Flex**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft says the rename leaves the product, licensing and capabilities unchanged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "The product, licensing, and capabilities are unchanged—only the name is different.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "One Shared-mode licence provisions one Cloud PC shared nonconcurrently by a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Lets you provision one Cloud PC that can be shared nonconcurrently among a group of users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Cost and licensing",
+      "type": "licensing",
+      "claim": "Each Shared-mode licence provides one concurrent session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Provides one concurrent session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "All user data is deleted when a Shared-mode user signs out, without an exception in this statement.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-user-experience-sync-overview",
+      "quote": "User Experience Sync preserves a user's Windows settings, application settings, application data, and files across sessions.",
+      "severity": "blocker",
+      "fix": "Replace the deletion statement with: 'Without User Experience Sync, user data is deleted at sign-out. With User Experience Sync enabled, Windows settings, application settings, application data and files persist across sessions.' Cite https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-user-experience-sync-overview. Apply the qualification in What's changing and Data exposure; the existing cloud-storage sentence does not qualify the earlier promise that all data is deleted."
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Scope; changes",
+      "type": "availability",
+      "claim": "Learn documents Shared-mode availability in Germany West Central and Switzerland North.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "Windows 365 Flex in Shared mode is now available in Germany West Central and Switzerland North.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "That regional announcement appears under the week of March 9, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "Week of March 9, 2026\nWindows 365 support for Germany West Central and Switzerland North",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Scope; changes",
+      "type": "availability",
+      "claim": "The supported-regions table lists Korea Central under South Korea.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "| South Korea | Korea Central |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Scope; changes; Open questions",
+      "type": "absence",
+      "claim": "Korea South is not listed in Learn's supported-regions table at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex shared mode Korea South region availability; Windows 365 Flex shared mode Korea South provisioning policy Region list. Opened requirements and What's new; the requirements Asia table lists Korea Central, not Korea South.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "The Flex overview points to the requirements page for Shared-mode supported regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "[Learn more](/en-us/windows-365/enterprise/requirements?tabs=enterprise%2Cent#supported-azure-regions-for-cloud-pc-provisioning) about which regions support provisioning Windows 365 Flex in Shared mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; controls[0].note; rationale: risk",
+      "type": "behaviour",
+      "claim": "Shared mode requires one specific Azure region per policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "Windows 365 Flex in Shared mode requires selection of one specific Azure region.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Multi-region selection is not available for the Shared-mode SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "Multi-region selection is not available for this SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; summary",
+      "type": "admin-path",
+      "claim": "With Microsoft hosted networking, administrators choose Geography and then Region in the provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "Microsoft hosted network: Select a Geography where you want your Cloud PCs provisioned. Then, for Region, you can select:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An Azure network connection used with Shared mode must be in the same region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "For Windows 365 Flex in Shared mode, the ANC must be in the same region.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft attributes lower latency and support for local data residency requirements to the regional expansion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "This regional expansion helps organizations provision Cloud PCs closer to users, supporting lower latency and local data residency requirements for shift‑based and shared access scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: defaultState; Why it matters; Risk assessment; rationale: risk and impact",
+      "type": "default",
+      "claim": "Using these new Shared-mode provisioning regions requires administrator configuration, so the default is admin-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "Windows 365 Flex in Shared mode requires selection of one specific Azure region. Multi-region selection is not available for this SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A specific-region policy provisions Cloud PCs only in that chosen region.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "A specific region: This option makes sure that your Cloud PCs are only provisioned in the region that you choose.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "When User Experience Sync is enabled, user-specific application data and Windows settings are stored in the cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "When UES (User Experience Sync) is enabled, user-specific app data and Windows settings are stored in the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sign-out deletion means moving region does not carry user files across.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex shared mode User Experience Sync change region files migration. Opened Flex and User Experience Sync overviews and provisioning overview; these do not establish this unqualified inference from sign-out deletion to regional migration.",
+      "severity": "major",
+      "fix": "Remove 'so moving region does not carry user files across'. Keep the independently documented sign-out behaviour with its User Experience Sync qualification, rather than infer migration behaviour from it."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "applicability",
+      "claim": "Members of the assigned Microsoft Entra user group can access the shared Cloud PC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Any user in the assigned Microsoft Entra ID user group can use the shared Cloud PC",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Removing a user from the assigned Entra group removes that user's Cloud PC access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "If you remove users from your Microsoft Entra user group, the user loses access to the Cloud PC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The regional expansion documents no new identity path.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex shared mode region expansion identity authentication. Opened What's new, requirements, Flex overview and create-provisioning-policy; the regional announcement describes availability, latency and residency, not a new identity path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Windows 365 automatically starts provisioning after a provisioning policy has been created and assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "After the provisioning policy is created and assigned, Windows 365 automatically starts to provision Cloud PCs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The Flex overview lists cross region disaster recovery as not yet supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "The following features aren't yet supported for Windows 365 Flex.\n- Resize a Cloud PC remote action\n- Cross region disaster recovery",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "Users promised a Korea South host will not find Korea South in the portal's Region list.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex shared mode Korea South provisioning policy Region list; Windows 365 Flex shared mode Korea South region availability. Read requirements, What's new and create-provisioning-policy; none establishes the contents of a tenant's live Region dropdown.",
+      "severity": "blocker",
+      "fix": "Replace the bullet with: 'Korea South is named on the roadmap but is not listed in the Learn supported-regions table at the time of writing (December 2026).' Do not turn absence from the table into a claim that the portal excludes it."
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Shared mode is covered by Windows 365 Flex licences, supporting included for this regional option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Windows 365 Flex has two different modes: Dedicated mode and Shared mode. Windows 365 Flex licenses can be applied to either mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Flex licences are pooled at tenant level rather than assigned directly to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "Windows 365 Flex licenses are pooled licenses applied at the tenant level, not assigned directly to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Flex licences can be purchased through the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "Windows 365 Flex licenses can be purchased through the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Each Flex user needs Windows 11 Enterprise or Windows 10 Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "To use Windows 365 Flex, each user must be licensed for:\n- Windows 11 Enterprise or Windows 10 Enterprise",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Each Flex user needs Microsoft Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "To use Windows 365 Flex, each user must be licensed for:\n- Windows 11 Enterprise or Windows 10 Enterprise\n- Microsoft Intune\n- Microsoft Entra ID P1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Each Flex user needs Microsoft Entra ID P1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "To use Windows 365 Flex, each user must be licensed for:\n- Windows 11 Enterprise or Windows 10 Enterprise\n- Microsoft Intune\n- Microsoft Entra ID P1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E3 includes the Windows Enterprise, Intune and Entra ID prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "In addition to being available independently, Windows Enterprise, Intune, and Microsoft Entra ID licenses are included in:\n- Microsoft 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 E5 includes those prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "Windows Enterprise, Intune, and Microsoft Entra ID licenses are included in:\n- Microsoft 365 E3\n- Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 F3 includes those prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "Windows Enterprise, Intune, and Microsoft Entra ID licenses are included in:\n- Microsoft 365 E3\n- Microsoft 365 E5\n- Microsoft 365 F3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Premium includes those prerequisites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "Windows Enterprise, Intune, and Microsoft Entra ID licenses are included in:\n- Microsoft 365 E3\n- Microsoft 365 E5\n- Microsoft 365 F3\n- Microsoft 365 A3\n- Microsoft 365 A5\n- Microsoft 365 Business Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Shared mode has no concurrency buffer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Concurrency buffer doesn't exist for a Windows 365 Flex Cloud PC in Shared mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The licences allocated to the Shared-mode group set its maximum active sessions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "The maximum number of active Windows 365 Flex Cloud PC sessions in your organization is equal to the number of Windows 365 Flex licenses that you set up for a specific group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No region-specific price is published on the Flex licensing page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 Flex shared mode region pricing regional price Germany Korea; Windows 365 Flex pricing region surcharge price licensing. Opened Flex licensing, requirements and overview; the licensing page gives purchase and prerequisites, not regional prices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope; Governance guidance: At rollout; Governance controls",
+      "type": "role",
+      "claim": "An Intune Administrator or Windows 365 Administrator can provision Cloud PCs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "Admin role: You must be an Intune Administrator in Microsoft Entra ID or Windows 365 Administrator to provision Cloud PCs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "Shared mode is currently available only for Azure Global Cloud.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+      "quote": "Windows 365 Flex in Shared mode is currently only available for Azure Global Cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The GPU page lists Korea Central for GPU Flex Cloud PCs in shared mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/gpu-cloud-pc",
+      "quote": "The GPU Select and GPU Flex Cloud PCs (in shared mode) offerings are available in the following regions:\n- Australia East\n- Brazil South\n- East Asia\n- India Central\n- Italy North\n- Japan East\n- Korea Central",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Germany West Central is not in the GPU page's shared-mode region list.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 GPU Flex shared Germany West Central supported regions. Opened GPU Cloud PCs in Windows 365 and read its shared-mode list and restricted-region note; Germany West Central is not listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Intune default enrollment restrictions must allow Windows (MDM) for corporate enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "Intune default device type enrollment restrictions must be set to Allow Windows (MDM) platform for corporate enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The Shared-mode Cloud PC friendly name appears in the user's Windows App.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "Type in a Friendly name > select a Cloud PC number > Next. The Friendly name shows up in the end user's Windows app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Microsoft 365 admin center shows Flex licences assigned to zero users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "The Microsoft 365 admin center shows Windows 365 Flex licenses as assigned to zero users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft directs administrators to the Windows 365 utilization report to see licence usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+      "quote": "To see how many licenses are being used, use the Windows 365 utilization report.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The printed Create policy route reaches the Shared-mode Region control without an Experience type choice.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "3. Choose Experience type:\n- Access a full Cloud PC desktop\n- Access only apps which run on a Cloud PC\n4. Choose a License type:",
+      "severity": "blocker",
+      "fix": "Replace the path with 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. The cited page requires the experience choice before License type; this route explicitly chooses the desktop experience discussed by the briefing."
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api and note; Governance controls: region update explanation",
+      "type": "command",
+      "claim": "PATCH /v1.0/deviceManagement/virtualEndpoint/provisioningPolicies/{id} sets a Shared-mode policy's region.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/provisioning",
+      "quote": "For Windows 365 Flex devices in Shared mode, you can't change Experience, Entra ID Join type, Network, Geography, or Region settings.",
+      "severity": "blocker",
+      "fix": "Replace the call with 'POST /beta/deviceManagement/virtualEndpoint/provisioningPolicies' and its docs with https://learn.microsoft.com/graph/api/virtualendpoint-post-provisioningpolicies?view=graph-rest-beta. Replace the update explanation and row note with: 'The region is set when creating the policy through domainJoinConfigurations, using regionName for Microsoft Entra joined Cloud PCs on a Microsoft hosted network. Shared-mode Region cannot be changed after policy creation; create a new policy for another region. Requires CloudPC.ReadWrite.All. Beta API.' Cite https://learn.microsoft.com/windows-365/enterprise/provisioning and https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-beta. The create reference documents domainJoinConfigurations; the beta resource documents regionName. Do not retain the claim that the generic PATCH can change a Shared-mode region."
+    },
+    {
+      "n": 57,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "Create policy leads straight to Assignments > Select groups without the intervening wizard choices.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "Choose Experience type:\nChoose a License type:\nIf you choose Windows 365 Flex, you must also select a Windows 365 Flex type:\nOn the Image page, for Image type, select one of the following options:",
+      "severity": "blocker",
+      "fix": "Replace the path with 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region > Image > Image type > Gallery image > Select > image > Configuration > Windows settings > Language & Region > Scope tags > Assignments > Select groups'. This gives the documented desktop, hosted-network and gallery-image route, instead of skipping the choices that determine the wizard's next pages. Names, field values and Next buttons can remain omitted."
+    },
+    {
+      "n": 58,
+      "where": "controls[1].api and note; Governance controls: second table row",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id}/assign assigns a policy to Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+      "quote": "POST /deviceManagement/virtualEndpoint/provisioningPolicies/{id}/assign\nassignments: The collection of Cloud PC provisioning policy resources each to be assigned to the corresponding target group.",
+      "severity": "minor",
+      "fix": "Keep the call and Beta API qualification. Add to the row note: 'The request body sets assignments; each target identifies its group with groupId.' The cited reference and example document these properties."
+    },
+    {
+      "n": 59,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "The cited Graph update operation requires CloudPC.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | CloudPC.ReadWrite.All | Not available.\nApplication | CloudPC.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The cited Graph assign operation requires CloudPC.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+      "quote": "Delegated (work or school account) | CloudPC.ReadWrite.All | Not available.\nApplication | CloudPC.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "regionName identifies the Azure provisioning region for Microsoft Entra joined Cloud PCs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0",
+      "quote": "This option is available only when the IT admin selects Microsoft Entra joined as the domain join type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "regionName is left empty when onPremisesConnectionId is supplied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0",
+      "quote": "If you enter an onPremisesConnectionId, leave the regionName property empty.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; Risk assessment; Governance guidance; controls[1].note",
+      "type": "behaviour",
+      "claim": "Removing the assigned group from a Shared-mode policy deprovisions its Cloud PCs without a grace period.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "If you remove the Microsoft Entra user group from the assignment, the Cloud PCs are automatically deprovisioned without moving into grace period.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: Before rollout and After rollout",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to decide licence allocation and check utilization, but the table has no corresponding controls.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Decide how many Windows 365 Flex licences to allocate to the group' and 'Check the Windows 365 utilization report'. Table: region selection and which Entra groups the policy is assigned to.",
+      "severity": "minor",
+      "fix": "The licence-allocation and utilization-report checklist steps have no corresponding control rows. Remove these two checklist bullets; retain their verified background facts in Cost and licensing. Do not add unverified control rows."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T13:30:16.526Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=495262",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/enterprise/gpu-cloud-pc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Azure region in which a policy's Shared-mode Cloud PCs are provisioned",
+        "docs": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Provision Cloud PCs",
+          "Provisioning policies",
+          "Create policy",
+          "General",
+          "License type",
+          "Windows 365 Flex",
+          "Windows 365 Flex type",
+          "Shared",
+          "Join type",
+          "Microsoft Entra Join",
+          "Network",
+          "Microsoft hosted network",
+          "Geography"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Azure region in which a policy's Shared-mode Cloud PCs are provisioned",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceManagement/virtualEndpoint",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Entra groups a provisioning policy is assigned to",
+        "docs": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Provision Cloud PCs",
+          "Provisioning policies",
+          "Create policy",
+          "Assignments",
+          "Select groups"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Entra groups a provisioning policy is assigned to",
+        "docs": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/virtualEndpoint",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

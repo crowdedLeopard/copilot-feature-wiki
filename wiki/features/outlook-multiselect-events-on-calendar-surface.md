@@ -76,19 +76,23 @@ changes:
     note: "New briefing: multi-select of calendar events for bulk actions in new Outlook, in development; no per-feature admin switch documented."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the cost rationale to say the known indirect cost is briefing the help desk and users and that no separate feature price or meter is published; removed an unsupported claim from the risk rationale."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 50 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 44
-  unconfirmed: 2
+  claims: 50
+  confirmed: 49
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "38320cb61de6f15393eea8438801aa25"
+  attempts: 0
+  hash: "8e982642659416ee23dd2c2a4da85861"
 ---
 
 ## What's changing
@@ -168,15 +172,13 @@ Microsoft Learn documents no setting that turns multi-select of calendar events 
 - With the May CY2026 target passed, when will the feature reach users?
 
 <!-- rationale
-risk: Low. The roadmap describes a user-driven selection of events the user can already see in their calendar; it reads nothing new and acts only when the user chooses an action.
-cost: Low. It comes with Outlook under the Microsoft 365 or Office 365 licence a work mailbox already needs; the only cost is briefing the help desk and users.
+risk: Low. The roadmap describes a user-driven selection of events the user can already see in their calendar; it acts only when the user chooses an action.
+cost: Low. It comes with Outlook under the Microsoft 365 or Office 365 licence a work mailbox already needs; the known indirect cost is briefing the help desk and users; Microsoft has not published a separate feature price or meter.
 impact: Low. Only users who select several events at once in the new Outlook calendar notice it, and no source says the calendar's existing behaviour changes.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] rationale: cost / cost: The only cost is briefing help desk staff and users. | Found: Searched: Outlook multiselect calendar events licensing price meter additional licence. Opened enable-disable-employee-access-new-outlook and Understand licensing in new Outlook for Windows. These state product licence requirements, not that this feature has no other charge. | Fix: Replace "the only cost is briefing the help desk and users" with "the known indirect cost is briefing the help desk and users; Microsoft has not published a separate feature price or meter". Keep the low cost rating and included licensing model.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The feature reads nothing new. | Found: Searched: "Outlook" "multi-select" "calendar"; "new Outlook" "select multiple" "calendar events". Opened release-notes-outlook-new and Calendar surface/Create and manage events training. Neither these pages nor the roadmap specifies what data the feature reads. | Fix: Remove "it reads nothing new and" from the risk rationale. The roadmap describes bulk actions on selected calendar events, not the feature's data-reading behaviour.
+- [unsupported, minor] rationale: impact / behaviour: Only users who select several events at once in the new Outlook calendar notice the change. | Found: Searched: new Outlook bulk delete meetings cancellation; Outlook multiselect calendar events cancellation; new Outlook select multiple events shared. Read roadmap and release notes; no source limits effects to selecting users or rules out effects on attendees. | Fix: Replace the impact rationale with: "Low. The roadmap describes user-invoked bulk actions in the new Outlook calendar; it does not describe changes to existing calendar behaviour."
 -->

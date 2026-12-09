@@ -95,19 +95,23 @@ changes:
     note: "New briefing: planned More for you feed in Teams mobile, with the Teams Engage toggles and Engage mute controls as today's levers."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 66 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: the advice to mute a community now depends on testing that Mute for network affects More for you; added that storyline notifications depend on the experiences each user activates."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 70 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
-  unconfirmed: 1
+  claims: 70
+  confirmed: 70
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "03891e6abeae2f8c188b2b5c37247049"
+  attempts: 0
+  hash: "48d691d412f96345dcc6900ca9b729a0"
 ---
 
 ## What's changing
@@ -116,7 +120,7 @@ Microsoft plans to show a **More for you** feed of other trending posts from acr
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not stated how a post comes to count as trending, whether the feed honours community or user mutes, or what happens on arrival.
 
-Today, Microsoft documents that notifications for announcements, user mentions and other community experiences appear in the Teams Activity feed and that users can deep-link into them ([Manage Viva Engage experiences in Microsoft Teams](https://learn.microsoft.com/microsoftteams/teams-viva-experiences)). By default, storyline also notifies users in Teams when people they follow post ([Manage and set up storyline in Viva Engage](https://learn.microsoft.com/viva/engage/eac-storyline)). The new feed is planned for the moment after the user opens one of those notifications.
+Today, Microsoft documents that notifications for announcements, user mentions and other community experiences appear in the Teams Activity feed and that users can deep-link into them ([Manage Viva Engage experiences in Microsoft Teams](https://learn.microsoft.com/microsoftteams/teams-viva-experiences)). By default, storyline also notifies users in Teams when people they follow post ([Manage and set up storyline in Viva Engage](https://learn.microsoft.com/viva/engage/eac-storyline)). Notifications depend on the experiences that the user activates. The new feed is planned for the moment after the user opens one of those notifications.
 
 The roadmap record lists the item as In development, for General Availability in the Worldwide (Standard Multi-Tenant) cloud, with a target of August CY2026. That target has passed; the record was last modified on 14 April 2026, and no Message center post was supplied for it.
 
@@ -171,7 +175,7 @@ Microsoft has not stated what happens on arrival or whether there will be a sett
 
 ### After rollout
 - Watch Message center and the Manage Viva Engage experiences in Microsoft Teams page for a setting specific to this feed.
-- Mute a community for the network where its posts dominate the feed for non-members, after telling its community admins.
+- If testing confirms that Mute for network reduces a community's visibility in More for you, consider muting it where its posts dominate that feed for non-members, after telling its community admins.
 
 ## Governance controls
 
@@ -206,12 +210,4 @@ The two Teams toggles remove whole Engage experiences from Teams, which is far b
 risk: Low. The roadmap describes a feed of trending Engage posts shown after a user opens a notification in Teams; it describes no new data store, permission or action, though Microsoft has not said whether network mutes apply to it.
 cost: Low. The feed is part of Viva Engage experiences in Teams, which need a Microsoft 365 licence, a Teams licence and access to Viva Engage; the only cost the sources show is admin and communication time.
 impact: Medium. Users who open Engage notifications in Teams on Android or iOS notice extra posts; communicators and community admins see their popular posts reach more people.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance guidance: After rollout, second bullet / applicability: The recommendation to mute a community when its posts dominate the new feed assumes network mute can reduce its visibility there. | Found: Searched: Viva Engage "More for you" mute trending notifications Teams rollout. Opened mute-engage-communities and teams-viva-experiences; documented community-mute reach is Home Feed and weekly discovery emails, not More for you. | Fix: Replace the final After rollout bullet with: 'If testing confirms that Mute for network reduces a community's visibility in More for you, consider muting it where its posts dominate that feed for non-members, after telling its community admins.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: storyline notifications / default: By default, storyline notifies users in Teams when people they follow post. | Found: By default, storyline notifies users in Viva Engage, Teams, the Teams storyline, and by email when people they follow post to their storyline page. Notifications depend on the experiences that the user activates. | Fix: Append to the storyline notification sentence: 'Notifications depend on the experiences that the user activates.' | Source: https://learn.microsoft.com/viva/engage/eac-storyline
 -->

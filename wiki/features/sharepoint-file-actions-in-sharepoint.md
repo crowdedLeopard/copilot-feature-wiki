@@ -100,19 +100,23 @@ changes:
     note: "New briefing on Copilot file actions in SharePoint, with the included versus Copilot Credits boundary and site-level controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the Why it matters opening so it no longer implies Copilot in SharePoint only answered questions before, and reworded the general availability date to note that Learn still labels it public preview."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "693f457ae72d66548e88427c8ea27979"
+  contradicted: 0
+  attempts: 0
+  hash: "bb33d42ef42f6c7e276cb572aeaf8da4"
 ---
 
 ## What's changing
@@ -121,11 +125,11 @@ Microsoft plans to let users find, analyse and organise SharePoint files from th
 
 Microsoft Learn does not describe a feature called File actions at the time of writing (December 2026). The closest documented behaviour is in [Get started with Copilot in SharePoint](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started): it lists "Rename and share individual files" among the capabilities included with the Microsoft 365 Copilot licence, and "Create and edit files, pages, libraries, and lists at scale" among those that require Copilot Credits. Users with credits are asked to confirm before Copilot moves into advanced work that spends them. What follows about planned behaviour is the roadmap's description.
 
-The roadmap record lists the item as In development, for the web, in the Worldwide (Standard Multi-Tenant) cloud, with a preview target of April CY2026 and a general availability target of May CY2026. Both targets have passed while the status remains In development. Separately, the Learn page states that general availability of Copilot in SharePoint began rolling out on September 30, 2026.
+The roadmap record lists the item as In development, for the web, in the Worldwide (Standard Multi-Tenant) cloud, with a preview target of April CY2026 and a general availability target of May CY2026. Both targets have passed while the status remains In development. Separately, Learn still labels Copilot in SharePoint public preview while stating that general availability begins rolling out on September 30, 2026, with capabilities appearing as rollout progresses.
 
 ## Why it matters
 
-This moves Copilot in SharePoint from answering questions about files to changing them: names, folder locations and library structure. A bulk rename or move that a user approves without reading the plan can break links, bookmarks and processes that depend on paths, and records or legal teams may care where files sit. Microsoft has not stated whether file actions are available to licensed users on arrival; the Learn page says everyday Copilot in SharePoint capabilities need no opt-in step, but it does not name file actions.
+The roadmap describes actions that change file names and folder locations in SharePoint libraries. A bulk rename or move that a user approves without reading the plan can break links, bookmarks and processes that depend on paths, and records or legal teams may care where files sit. Microsoft has not stated whether file actions are available to licensed users on arrival; the Learn page says everyday Copilot in SharePoint capabilities need no opt-in step, but it does not name file actions.
 
 The spend question is the boundary between included and billed work. Renaming individual files is included; editing files at scale is advanced work that consumes Copilot Credits once a spending policy covers it. Expect users who organise large libraries to reach the advanced-work threshold first, and plan the spending policy and its audience around them.
 
@@ -212,14 +216,10 @@ cost: Variable. Renaming individual files is included with the Microsoft 365 Cop
 impact: Medium. Users with a Microsoft 365 Copilot licence who manage document libraries notice it, along with the site owners and records teams whose folder structures change.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: opening sentence / behaviour: This feature moves Copilot in SharePoint from answering questions about files to changing files and library structure. | Found: The everyday Copilot in SharePoint capabilities that were in public preview stay included with the Microsoft 365 Copilot license. ... Create and edit pages, libraries, or lists ... Rename and share individual files | Fix: Replace the opening sentence with: 'The roadmap describes actions that change file names and folder locations in SharePoint libraries.' Do not imply that Copilot in SharePoint previously only answered questions. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: final paragraph / date: The Learn page gives September 30, 2026 as the start of the general availability rollout for Copilot in SharePoint. | Found: Copilot in SharePoint is currently in public preview. General availability begins rolling out on September 30, 2026. Capabilities might appear in your tenant after that date as the rollout progresses. | Fix: Replace the final sentence with: 'Separately, Learn still labels Copilot in SharePoint public preview while stating that general availability begins rolling out on September 30, 2026, with capabilities appearing as rollout progresses.' | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] Cost and licensing: Indirect costs; Governance guidance: Before rollout / behaviour: Policies with Allow new agents and services as they become available enabled might automatically cover newly available services. | Found: Existing cost management policies might automatically include newly available services if the Allow new agents and services as they become available option is turned on for the policy. | Fix: Keep the cited label, but add: 'The usage-based billing overview calls this setting Auto-apply new services and says it is enabled by default for spending policies.' Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits, which uses that alternative label. | Source: https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started
-- [supported, minor] controls[0].api; Governance controls table / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending-policy funding and consumption limits. | Found: PATCH /copilot/costManagement/spendingPolicies/{id} ... The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Add to controls[0].note and the rendered note: 'The API updates funding through billingMethods and limits through periodLimit and perUserLimit; this PATCH does not select the audience or covered services.' Keep the existing beta and monthly-limit qualifications. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [supported, minor] controls[1].ui; Governance controls table; Governance guidance / admin-path: Restricted Content Discovery is reached through SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: In the SharePoint admin center, expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the dedicated reference's path. Add to the row note: 'The linked Get ready for Microsoft Copilot and agents with SharePoint Advanced Management article instead labels the setting Restrict content discovery > On.' Both pages are already cited. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [supported, minor] controls[4].api; Governance controls table / command: POST /v1.0/security/auditLog/queries creates an audit-log search query. | Found: Create a new auditLogQuery object. ... POST https://graph.microsoft.com/v1.0/security/auditLog/queries ... keywordFilter ... workload-specific properties inside auditData | Fix: Add to controls[4].note and the rendered note: 'The request body can use keywordFilter for workload-specific auditData properties, including AppHost and accessed-resource details, and filterStartDateTime and filterEndDateTime for the date range.' | Source: https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0
+- [supported, minor] controls[1].note; Governance controls table / behaviour: Restricted Content Discovery also removes the site's content from Copilot and organisation-wide discovery. | Found: Restricted Content Discovery helps you limit discovery of content from specific SharePoint sites, including recently interacted files, in organization-wide search results and Microsoft Copilot responses | Fix: Add: 'Microsoft documentation differs on recently interacted content: https://learn.microsoft.com/sharepoint/restricted-content-discovery includes recently interacted files in the restriction, while https://learn.microsoft.com/sharepoint/sharepoint-advanced-management-features-copilot-license describes an exception when a user had a recent interaction.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates spending-policy funding and monthly limits. | Found: The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Keep the call and append to controls[0].note and the rendered note: 'The PATCH request body uses periodLimit and perUserLimit for limits and billingMethods for funding; this method does not change the policy access scope or selected services.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot reaches Restricted Content Discovery. | Found: expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the documented path and add: 'Microsoft's readiness guide at https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management labels the same setting Restrict content discovery, whereas the control's own page labels it Restrict content from Microsoft Copilot.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

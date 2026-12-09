@@ -1,0 +1,707 @@
+{
+  "slug": "microsoft-viva-viva-pulse-authoring-with-m365-copilot",
+  "roadmapId": 484851,
+  "title": "Viva Pulse: Copilot helps authors add, rewrite and draft survey questions",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 49,
+    "confirmed": 47,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing says Microsoft has not described what informs question recommendations, but the cited setup page explicitly mentions recommendations based on the author's Pulse series. The roadmap facts, licensing, default state and listed administrative controls are supported; the audit checklist also names a control missing from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Copilot assistance to add a Viva Pulse survey question.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Pulse authors can now work with M365 Copilot to add a question",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Copilot assistance to rewrite a Viva Pulse survey question.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "rewrite a question",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Copilot assistance to create a Viva Pulse survey from scratch.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "create a survey from scratch to quickly create and send their surveys to their teams to collect feedback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says Copilot captures the author's needs to recommend scenario-appropriate survey questions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "M365 Copilot can seamlessly capture the author's needs to recommend survey questions that fit their unique scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Teams and Surface Devices as a platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"Teams and Surface Devices\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as a platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"Web\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-02-18T00:00:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-18T00:00:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet give detailed documentation of the planned authoring feature itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Copilot authoring create rewrite survey review send; opened configure-copilot-in-pulse and granular-access-controls. Setup describes authoring as future; results describe existing survey workflows rather than this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Learn documents existing report summaries and describes authoring new Pulse questions and requests as a future capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "Users can access Copilot in Viva Pulse as part of the generated reports. In the future, we'll be bringing newer Copilot capabilities to author new Pulse questions and requests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Copilot capabilities in Viva Pulse are on by default for eligible licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "By default, Copilot capabilities in Viva Pulse are enabled for all users who are assigned a premium Viva Pulse license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The qualifying premium Viva Pulse licence can be obtained through Viva Suite, Viva Glint or Viva Workplace Analytics and Employee Feedback.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "a premium Viva Pulse license, purchased as part of Microsoft Viva Suite or Microsoft Viva Glint or Microsoft Viva Workplace Analytics and Employee Feedback",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; controls[2].note",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot licence also enables Copilot capabilities in Viva Pulse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "or assigned a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Copilot in Viva Pulse is included with the named qualifying licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "Copilot capabilities in Viva Pulse are enabled for all users who are assigned a premium Viva Pulse license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published authoring-specific licensing qualifications beyond its general Copilot in Pulse licensing statement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Copilot authoring pricing meter license; Viva Pulse Copilot authoring questions feature ID CustomizationControl admin switch licensing. Opened Copilot setup, Pulse licensing and Microsoft Viva pricing; none gives authoring-specific qualifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "Viva feature access management manages Copilot in Pulse access at tenant, group and user levels through the admin center or PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "Feature access management allows administrators to create and manage access policies at the tenant, group, and user levels through the Microsoft 365 admin center or PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "CopilotInVivaPulse is explicitly documented as the feature ID controlling Copilot-powered report summaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Use the FeatureID value CopilotInVivaPulse to configure access to Copilot-powered report summarization in Viva Pulse for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether authoring uses CopilotInVivaPulse or a new feature ID.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Copilot authoring questions feature ID CustomizationControl admin switch licensing. Opened granular-access-controls, configure-copilot-in-pulse and feature-access-management; no authoring feature ID or explicit mapping is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Scope: Who configures it; controls[0].note; controls[1].note; Governance controls",
+      "type": "role",
+      "claim": "The Viva Pulse admin manages access to Copilot in Viva Pulse, Customization and the other listed Pulse features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| Pulse | Customization | No | Viva Pulse admin | Viva Pulse |\n|  | Copilot in Viva Pulse | No | Viva Pulse admin | Viva Pulse |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The feature table lists no user opt-out control for Copilot in Viva Pulse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| App | Feature | Control for user opt-out? | Who can manage access | ModuleID |\n|  | Copilot in Viva Pulse | No | Viva Pulse admin | Viva Pulse |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Copilot access policy UI route is Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "select Viva from the settings menu.\nSelect the Settings tab and select Manage feature access.\nSelect Create a policy.\nName the policy and select the app and feature for which you'd like to set the policy.\nSelect the Access setting option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId CopilotInVivaPulse -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide policy disabling the documented Copilot feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "| Pulse | VivaPulse |\nAdd-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com -UserIds user1@contoso.com,user2@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; controls[1]; Governance guidance",
+      "type": "applicability",
+      "claim": "CustomizationControl governs whether authors can add their own questions to stock templates or edit stock questions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Admins can control whether feedback authors can add their own questions to existing stock templates or edit existing stock questions. Use the FeatureID value CustomizationControl to configure customization capability for your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Customization policy UI route is Microsoft 365 admin center > Settings > Viva > Settings > Manage feature access > Create a policy > app > feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "select Viva from the settings menu.\nSelect the Settings tab and select Manage feature access.\nSelect Create a policy.\nName the policy and select the app and feature for which you'd like to set the policy.\nSelect the Access setting option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId CustomizationControl -Name <policy name> -IsFeatureEnabled $false -Everyone creates a tenant-wide policy disabling Customization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "This example adds a policy for the Reflection feature in Viva Insights. The policy disables the feature for the specified users and group members. If you want to disable the feature for all users, use the -Everyone parameter instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; controls[1].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how Copilot's add and rewrite options interact with CustomizationControl.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Pulse\" \"authoring\" \"Copilot\" \"CustomizationControl\". Opened granular-access-controls and Copilot setup; read the in-app Customization search excerpt. None describes Copilot authoring under a disabled CustomizationControl policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity; Cost and licensing; Governance guidance; controls[2]",
+      "type": "licensing",
+      "claim": "Users need a valid licence to create and send Pulse requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+      "quote": "Only users with a valid license can create and send Pulse requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The licence assignment route is Microsoft 365 admin center > Users > Active users > user > Licenses and apps > Licenses > Viva Pulse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+      "quote": "In the Microsoft 365 admin center, select Users and then Active users.\nSelect the users or user group that you want to assign licenses to and select Licenses and apps.\nUnder Licenses, select Viva Pulse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Governance controls",
+      "type": "licensing",
+      "claim": "Assigning a Viva Pulse licence does not cover the separate Microsoft Copilot entitlement route.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+      "quote": "Users with a Microsoft Copilot license have access to the full functionality of Viva Pulse to gather real-time feedback from their teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not described what Copilot reads to recommend questions, including whether it uses earlier Pulse surveys.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "In the future, we'll be bringing newer Copilot capabilities to author new Pulse questions and requests, along with question recommendation based on your Pulse series, etc.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of Data exposure with: \"Microsoft Learn mentions future question recommendation based on your Pulse series.\" The source does not describe the complete input pipeline, but it does name Pulse series as a basis for recommendations."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot in Viva Pulse gives access to large language model technology with Microsoft Responsible AI protections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "Copilot gives users access to Large Language Model (LLM) technology with Microsoft Responsible AI protections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "No privacy page specific to Copilot in Viva Pulse is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"Viva Pulse\" \"privacy\"; Copilot Viva Pulse privacy data question recommendation prompts Pulse series. Opened Pulse Copilot setup; results cover Pulse setup, general Pulse privacy settings and Glint/Insights Copilot privacy, not a Pulse Copilot privacy page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Viva Glint has a Copilot-specific privacy page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/glint/setup/copilot-privacy",
+      "quote": "This article provides information about data, privacy, and security for Microsoft Copilot in Viva Glint",
+      "severity": "minor",
+      "fix": "Remove the uncited comparison \", unlike Viva Glint\"; alternatively cite https://learn.microsoft.com/viva/glint/setup/copilot-privacy in sources."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap does not say Copilot sends a survey autonomously.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Pulse authors can now work with M365 Copilot to add a question, rewrite a question, and create a survey from scratch to quickly create and send their surveys to their teams to collect feedback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "rationale: risk; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes authors building and sending surveys with Copilot-recommended questions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viva Pulse authors can now work with M365 Copilot to add a question, rewrite a question, and create a survey from scratch to quickly create and send their surveys to their teams to collect feedback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter or authoring charge for Copilot in Viva Pulse at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Pulse Copilot authoring pricing meter charge license. Opened Pulse licensing, Copilot setup and microsoft.com/microsoft-viva/pricing; read returned Copilot meter excerpts. No Pulse Copilot or authoring-specific meter or separate charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Policy limits",
+      "type": "behaviour",
+      "claim": "A maximum of 10 policies per feature can be assigned to users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "You can assign a maximum of 10 policies per feature to users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Policy limits",
+      "type": "behaviour",
+      "claim": "Each policy can be assigned to a maximum of 20 users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Each policy can be assigned to a maximum of 20 users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Policy limits; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Policy changes for Copilot in Pulse can take up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+      "quote": "Changes to Copilot may require 24 hours to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaPulse lists the Pulse features and their IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "| Pulse | VivaPulse |\nUse the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "User and group policies take precedence over a tenant policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Policy Scope Levels (Most to Least Restrictive):\nUser or Group Policies\nTenant Policy\nDefaults",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Within a scope level the most restrictive enablement policy wins, with disabling taking precedence over enabling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Enablement Policies (Most to Least Restrictive):\nHardDisable\nSoftDisable\nSoftEnable\nHardEnable",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Copilot policies can also be managed through Copilot settings in the Microsoft 365 admin center and remain synchronized with the admin page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "You can manage Copilot policies through Copilot settings in the Microsoft 365 admin center. These policies remain in sync with policies managed through the admin page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft Purview contains Viva feature access management change logs for policy creation, updates and deletions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "For a history of policy creation, updates, and deletions, see the Viva Feature Access Management (VFAM) change logs for your organization in Microsoft Purview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: After rollout; controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks administrators to review appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review the Viva feature access management change logs in Microsoft Purview for policy creation, updates and deletions. The table contains only Copilot access, Customization and licence assignment.",
+      "severity": "minor",
+      "fix": "Remove the After rollout checklist bullet asking readers to review Microsoft Purview change logs: it has no corresponding control row. Do not add a row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T13:30:10.323Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=484851",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/manage-access-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot in Viva Pulse is on, for the tenant, groups or users",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot in Viva Pulse is on, for the tenant, groups or users",
+        "docs": "https://learn.microsoft.com/viva/manage-access-policies",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether authors can add their own questions or edit stock questions (Customization)",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether authors can add their own questions or edit stock questions (Customization)",
+        "docs": "https://learn.microsoft.com/viva/manage-access-policies",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold a Viva Pulse licence and can send Pulse requests",
+        "docs": "https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and apps",
+          "Licenses",
+          "Viva Pulse"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold a Viva Pulse licence and can send Pulse requests",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

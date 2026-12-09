@@ -68,15 +68,17 @@ changes:
     note: "New briefing: minimised meeting window with raise hand, reactions and compact or expanded views, on by default per MC1266027."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 47 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 53 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 53
+  confirmed: 51
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -173,12 +175,12 @@ cost: Low. It comes with the Teams desktop client under an existing Teams licenc
 impact: High. Every user who minimises a Teams meeting on Windows or Mac desktop sees the new window automatically, so default behaviour changes for most meeting participants.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Meeting video was previously hidden when the meeting window was minimised. | Found: Searched: Teams minimized meeting window previous hidden participant video automatic actions; Teams minimized window previously video. Read roadmap, MC1266027 and returned excerpts; none establishes that participant video was previously hidden. | Fix: Remove 'where it was previously hidden' from the Data exposure bullet; retain the supported statement that the expanded view shows up to four participant videos.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The window takes no action on its own. | Found: Searched: Teams minimized meeting window previous hidden participant video automatic actions. Read roadmap and MC1266027; they describe user-triggered hand-raise and reactions, not a comprehensive guarantee that the window takes no action on its own. | Fix: Replace the bullet with 'Raising a hand and sending a reaction are the user’s own choices, made from a smaller surface.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Participant video was previously hidden when the meeting window was minimized. | Found: Searched: Teams minimized meeting window previous participant video hidden automatic actions; Teams minimized meeting window previously video hidden automatically reactions raise hand. Read roadmap, MC1266027 and returned excerpts; none establishes the previous video behavior. | Fix: Remove 'where it was previously hidden' from the Data exposure bullet.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The minimized window takes no action on its own. | Found: Searched: Teams minimized meeting window previous participant video hidden automatic actions. Read roadmap, MC1266027 and returned excerpts; they describe user actions, not a comprehensive absence of autonomous behavior. | Fix: Remove 'No change: the window takes no action on its own.' Retain 'Raising a hand and sending a reaction are the user's own choices, made from a smaller surface.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: MicrosoftTeams PowerShell supports Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions $false. | Found: Module: MicrosoftTeams PowerShell module. -AllowMeetingReactions: Set to false to disable Meeting Reactions. Type: Boolean. -Identity: Specify the name of the policy being created. | Fix: Keep the Boolean call and add to its note: 'The cmdlet reference documents AllowMeetingReactions as Boolean and says to set it to false; the reactions guidance instead prints Disabled in its example.' Cite https://learn.microsoft.com/microsoftteams/manage-reactions-meetings for that conflicting example. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
-- [supported, minor] Governance guidance: At rollout / admin-path: Teams admin center > Meetings > Meeting policies is the route given for checking policies with Reactions off. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy that you want to edit. Under Meeting engagement, turn the Reactions toggle On or Off. | Fix: Expand the checklist's parenthetical path to 'Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Reactions', matching the existing controls row. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
+- [supported, minor] controls[1].api; Governance controls table / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetingReactions $false disables meeting reactions. | Found: Module: MicrosoftTeams PowerShell module. -AllowMeetingReactions: Set to false to disable Meeting Reactions. Type: Boolean. Default value: True. -Identity: Specify the name of the policy being created. | Fix: Keep the Boolean call. Add to controls[1].note: 'The cmdlet reference specifies Boolean false; the reactions guidance instead shows -AllowMeetingReactions Disabled in its example.' The conflicting example is at https://learn.microsoft.com/microsoftteams/manage-reactions-meetings, already cited. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+- [supported, minor] Governance guidance: At rollout / admin-path: Teams admin center > Meetings > Meeting policies is the route given to check which policies have Reactions off. | Found: In the left navigation of the Teams admin center, go to Meetings > Meeting policies. ... Select the policy that you want to edit. ... Under Meeting engagement, turn the Reactions toggle On or Off. | Fix: Replace the checklist's parenthetical path with 'Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Reactions', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoftteams/manage-reactions-meetings
 -->

@@ -100,15 +100,17 @@ changes:
     note: "MC1528014 moved rollout from December 2026 to February 2027, now matching the roadmap target; added the Who can present meeting policy control and pointed the ScreenSharingMode call at the cmdlet reference."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-09"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0

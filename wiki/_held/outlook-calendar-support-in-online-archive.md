@@ -97,19 +97,23 @@ changes:
     note: "New briefing: planned calendar support in the online archive for Outlook for Mac, with today's Mac limitation and the archive and retention policy controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected archive storage figures to depend on the licence (50 GB for Exchange Online Plan 1 and similar plans; 100 GB rising to 1.5 TB for Plan 2), removed an unsupported storage statement, and described retention behaviour as today's."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 55
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "ea572c09305e592a53a02f6198426ec8"
+  claims: 72
+  confirmed: 71
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 2
+  hash: "64a068377a9d50756cd85257052f6046"
 ---
 
 ## What's changing
@@ -137,18 +141,18 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 - No change is described: the feature is a client capability on an archive mailbox that already exists.
 
 **Autonomy & actions**
-- Server-side moves are unchanged: the Default MRM Policy's default policy tag already moves Calendar folder items to the archive after 730 days. The roadmap does not say whether Mac users will also be able to move calendar items into the archive themselves.
+- Today's documented server-side behaviour is: the Default MRM Policy's default policy tag already moves Calendar folder items to the archive after 730 days. The roadmap does not say whether Mac users will also be able to move calendar items into the archive themselves.
 
 **Change & support**
 - Mac users may find a calendar in their archive for the first time. In estates that mix Outlook for Windows and Mac, items moved by Windows users are the ones the current footnote says Mac can't view, so confirm at preview whether those now appear before updating helpdesk guidance.
 
 ## Cost and licensing
 
-**Licence.** The feature works on the archive mailbox, whose entitlement the Exchange Online Archiving service description sets out. Plans that already include archiving include Exchange Online Plan 2, Microsoft 365 Business Premium, Microsoft 365 E3 and E5, and Office 365 E3 and E5. For plans such as Exchange Online Plan 1, Microsoft 365 Business Basic, Microsoft 365 Business Standard, Office 365 E1 and Microsoft 365 F3, archiving is the Exchange Online Archiving add-on.
+**Licence.** The feature works on the archive mailbox, whose entitlement the Exchange Online Archiving service description sets out. Plans that already include archiving include Exchange Online Plan 2, Microsoft 365 Business Premium, Microsoft 365 E3 and E5, and Office 365 E3 and E5. For plans such as Exchange Online Plan 1, Microsoft 365 Business Basic, Microsoft 365 Business Standard, Office 365 E1 and Microsoft 365 F3, archiving is the Exchange Online Archiving add-on. The service description lists these add-on plans, but the Exchange Online limits table also lists a 50 GB archive for Exchange Online Plan 1, Microsoft 365 Business Basic and Standard, and Office 365 E1.
 
 **Meter and price.** The roadmap item and the Exchange Online Archiving service description publish no separate price or meter for this feature.
 
-**Storage.** Each user initially receives 100 GB of storage in the archive mailbox; with auto-expanding archiving turned on, storage is added incrementally up to 1.5 TB (Exchange Online limits). Showing calendar items on Mac does not change these figures.
+**Storage.** Archive capacity depends on the user's licence: the Exchange Online limits table lists 50 GB for Exchange Online Plan 1, Microsoft 365 Business Basic and Standard, and Office 365 E1; for Exchange Online Plan 2 it lists an initial 100 GB, expandable to 1.5 TB when auto-expanding archiving is enabled (Exchange Online limits).
 
 **Indirect costs.** Admin time to pilot the preview on Mac and to update user guidance.
 
@@ -204,7 +208,7 @@ A mailbox can have only one MRM retention policy at a time, and the Default MRM 
 - Will delegates and shared-mailbox users see archived calendar items on Mac?
 
 <!-- rationale
-risk: Low. The roadmap describes Outlook for Mac reaching calendar items in the user's own archive mailbox; which mailboxes have an archive and what moves into it stay set by existing Exchange Online archive and retention policy settings.
+risk: Low. The roadmap describes Outlook for Mac reaching calendar items in the user's own archive mailbox; today, existing Exchange Online archive and retention policy settings determine which mailboxes have an archive and what moves into it.
 cost: Low. No licence or price specific to this feature is published; the archive mailbox it relies on comes with plans such as Exchange Online Plan 2 and Microsoft 365 E3, or as the Exchange Online Archiving add-on for plans such as Exchange Online Plan 1.
 impact: Low. Noticed by Outlook for Mac users whose archive mailbox holds calendar items, for example items moved there by the default two-year move-to-archive tag.
 -->
@@ -212,9 +216,5 @@ impact: Low. Noticed by Outlook for Mac users whose archive mailbox holds calend
 <!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Storage / cost: Each user initially receives 100 GB of archive mailbox storage. | Found: The mailbox type and the user's subscription license determine the amount of mailbox storage available. ... Exchange Online Plan 1 ... Archive mailboxes ... 50 GB | Fix: Replace the first storage sentence with: 'Archive capacity depends on the user's licence: the Exchange Online limits table lists 50 GB for Exchange Online Plan 1, Microsoft 365 Business Basic and Standard, and Office 365 E1; for Exchange Online Plan 2 it lists an initial 100 GB, expandable to 1.5 TB when auto-expanding archiving is enabled.' Keep the citation to https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits
-- [unsupported, blocker] Cost and licensing: Storage / cost: Showing calendar items on Mac does not change archive storage figures. | Found: Searched: Outlook Mac online archive calendar support release notes license version requirements; Outlook Mac "calendar" "online archive" "price" license. Read roadmap, client-feature page, archive service description and Exchange Online limits; none states the planned feature's effect on quotas. | Fix: Remove 'Showing calendar items on Mac does not change these figures.' The roadmap does not specify the planned feature's storage terms.
-- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: Server-side moves and the existing archive and retention-policy settings will remain unchanged by the planned feature. | Found: Searched: Outlook Mac online archive calendar support 410249 default enable disable preference PowerShell; "410249" calendar archive. Read roadmap, client-feature page and retention documentation; they describe plans and today's controls, not a guarantee of unchanged future processing. | Fix: Replace 'Server-side moves are unchanged:' with 'Today's documented server-side behaviour is:'. In the risk rationale replace 'which mailboxes have an archive and what moves into it stay set by existing Exchange Online archive and retention policy settings' with 'today, existing Exchange Online archive and retention policy settings determine which mailboxes have an archive and what moves into it'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Archive entitlement is mixed: some plans include it and the service description lists an Exchange Online Archiving add-on for other plans. | Found: Cloud-based archive and in-place hold as an add-on for the following plans ... Note that the following plans already include archiving and don't require Exchange Online Archiving as an add-on | Fix: Keep model mixed. After the add-on plan list, add: 'The service description lists these add-on plans, but the Exchange Online limits table also lists a 50 GB archive for Exchange Online Plan 1, Microsoft 365 Business Basic and Standard, and Office 365 E1.' Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#mailbox-storage-limits. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-archiving-service-description/exchange-online-archiving-service-description
+- [unsupported, blocker] Governance controls: opening sentence / absence: No Outlook for Mac preference governs the online archive. | Found: Searched: Outlook for Mac calendar online archive feature enable disable PowerShell Set-CASMailbox preference calendar archive. Read Mac preferences, client features and archive enablement; searched Set-CASMailbox. No source states that no preference exists. | Fix: Replace 'No Outlook for Mac preference governs the online archive: the Outlook for Mac preferences page lists none at the time of writing (December 2026).' with 'The Outlook for Mac preferences page documents no online archive preference at the time of writing (December 2026).' Keep controls[0] as a documentation-gap row, not a claim that no preference exists.
 -->

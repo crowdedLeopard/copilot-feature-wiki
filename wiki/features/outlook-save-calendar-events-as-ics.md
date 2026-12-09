@@ -40,6 +40,12 @@ sources:
   - title: "Release notes for Outlook for Windows (new) Targeted Release"
     url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted"
     kind: "learn"
+  - title: "[RFC5546] Section 6.1.4 Eavesdropping and Data Integrity"
+    url: "https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c"
+    kind: "docs"
+  - title: "Save a calendar to disk"
+    url: "https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-save-a-calendar-to-disk"
+    kind: "learn"
 videos: []
 related: ["outlook-print-calendar-events-in-new-outlook-and-teams","outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments","outlook-insert-signature-into-calendar-events"]
 controls:
@@ -48,7 +54,7 @@ controls:
     ui: null
     api: null
     note: "The attachment and .pst settings on Outlook on the web mailbox policies are described for attachments and .pst files, not for saved events."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-09"
 updated: "2026-12-09"
 roadmapModified: "2026-04-17T22:15:50"
@@ -57,26 +63,30 @@ changes:
     note: "New briefing: planned option to save calendar events as .ics in new Outlook, with no admin setting documented yet."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: cited Microsoft's Open Specifications that new Outlook can save a meeting as .ics, narrowed the ConditionalAccessPolicy ReadOnly description, and removed the OutlookDataFile checklist step."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 43
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "26852654fe920e09544680a67dd6a2fd"
+  contradicted: 0
+  attempts: 0
+  hash: "88814802492a47d020efaef6bb2b8c0e"
 ---
 
 ## What's changing
 
 Microsoft plans to let users save a calendar event as an .ics file (an iCalendar calendar file) from new Outlook for Windows. The roadmap item states: "Users can now save calendar events as .ics in #newoutlookforwindows".
 
-Microsoft Learn does not describe this feature yet, so what is known about its behaviour is the roadmap's one-line description. Microsoft has not said where the option appears, whether it saves one event or a series, or whether attendees, attachments or private details are written into the file.
+Microsoft Learn has no feature-specific guide to this option at the time of writing (December 2026). Microsoft's [Open Specifications](https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c) include new Outlook and state that a user can save a meeting as .ics and that Outlook exports iCalendar data in clear text; the roadmap nevertheless still lists this item as In development. Microsoft has not said where the option appears, whether it saves one event or a series, or whether attendees, attachments or private details are written into the file.
 
 The roadmap record lists the item as **In development** with a target of **May CY2026**, for General Availability in Worldwide (Standard Multi-Tenant), on the **Web** platform. That target has passed and the record has not been updated since 17 April 2026. The release notes for new Outlook for Windows, for both Standard and Targeted Release, do not list the feature up to their 4 December 2026 entries. The record names the Web platform while its description names new Outlook for Windows; Microsoft's policy management page notes that most mailbox policies apply to both Outlook on the web and new Outlook for Windows.
 
@@ -119,11 +129,10 @@ No separate licence, meter or charge for saving events as .ics is published. The
 
 ### Before rollout
 - Decide whether saving single events as .ics files fits your rules on local copies of mailbox content.
-- Check the `OutlookDataFile` setting on your Outlook on the web mailbox policies, if you already restrict .pst export, so you know which export routes are open.
 - Add a line to user guidance on new Outlook saying that saved .ics files carry meeting details outside the mailbox.
 
 ### At rollout
-- Watch the new Outlook for Windows release notes and Message center for the feature, since the roadmap item has no Learn page yet.
+- Watch the new Outlook for Windows release notes and Message center for feature-specific rollout and UI instructions.
 - Open a saved file from a test meeting and check which details (body, attendees, attachments) it contains.
 
 ### After rollout
@@ -140,7 +149,7 @@ No separate licence, meter or charge for saving events as .ics is published. The
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting or Exchange Online PowerShell parameter for saving calendar events as .ics at the time of writing (December 2026). The `Set-OwaMailboxPolicy` settings that limit downloads are described in terms of attachments: `AllowedFileTypes` and `BlockedFileTypes` list the attachment file types that can or can't be saved locally, and `ConditionalAccessPolicy` set to `ReadOnly` stops users downloading attachments on non-compliant computers. The reference does not mention calendar events or .ics files for these settings, so whether they apply to a saved event is open. The `OutlookDataFile` setting, with the value `NoExport`, stops users exporting from a mailbox to a .pst file; it does not cover .ics files. See the [Set-OwaMailboxPolicy reference](https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps).
+Microsoft Learn documents no admin setting or Exchange Online PowerShell parameter for saving calendar events as .ics at the time of writing (December 2026). The `Set-OwaMailboxPolicy` settings that limit downloads are described in terms of attachments: `AllowedFileTypes` and `BlockedFileTypes` list the attachment file types that can or can't be saved locally, and `ConditionalAccessPolicy` set to `ReadOnly` restricts attachment downloads on non-compliant computers when a Conditional Access policy is also configured in the Microsoft Entra admin center; users can still view attachments in the browser, and the restriction does not apply to in-line images. The reference does not mention calendar events or .ics files for these settings, so whether they apply to a saved event is open. The `OutlookDataFile` setting, with the value `NoExport`, stops users exporting from a mailbox to a .pst file; it does not cover .ics files. See the [Set-OwaMailboxPolicy reference](https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps).
 
 ## Open questions
 
@@ -154,16 +163,4 @@ Microsoft Learn documents no admin setting or Exchange Online PowerShell paramet
 risk: Low. A user saves a copy of an event they can already see; new Outlook already lets users export whole mailboxes, calendars included, to .pst files.
 cost: Low. The feature sits inside new Outlook for Windows, which needs a plan with the desktop apps; no separate charge is published, so the only cost is communication and support time.
 impact: Low. Users meet the option only when they choose to save an event; the roadmap describes no change to existing events or calendars.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Governance guidance: At rollout / absence: Microsoft Learn does not describe saving events as .ics in new Outlook, so all known behaviour comes from the roadmap's one-line description. | Found: Microsoft Outlook for Windows (new) Outlook exports iCalendar data in clear text. The user can save a meeting to an .ics file and attach it to an encrypted e-mail to mitigate this. | Fix: Replace the blanket documentation claim with: 'No feature-specific UI guide was found. Microsoft's Open Specifications include new Outlook and state that a user can save a meeting as .ics and that Outlook exports iCalendar data in clear text; the roadmap nevertheless still lists this item as In development.' Cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c. In Governance guidance, replace 'since the roadmap item has no Learn page yet' with 'for feature-specific rollout and UI instructions'. Do not infer that the roadmap item has launched. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c
-- [contradicted, blocker] Governance controls / command: Setting ConditionalAccessPolicy to ReadOnly stops users downloading attachments on non-compliant computers. | Found: For this feature to work properly, you also need to configure a Conditional Access policy in the Microsoft Entra admin center. [...] They can still view attachments in the browser. This doesn't apply to in-line images. | Fix: Replace the ReadOnly clause with: 'ConditionalAccessPolicy set to ReadOnly restricts attachment downloads on non-compliant computers when a Conditional Access policy is also configured in the Microsoft Entra admin center; users can still view attachments in the browser, and the restriction does not apply to in-line images.' Keep the existing Set-OwaMailboxPolicy reference citation and the separate caveat that application to saved events is unconfirmed. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: An .ics file is an iCalendar calendar file. | Found: This example shows how to save an entire calendar to disk in the iCalendar (.ics) file format. | Fix: Cite https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-save-a-calendar-to-disk for the file-format definition only; do not present its Outlook Object Library example as automation for new Outlook. | Source: https://learn.microsoft.com/office/client-developer/outlook/pia/how-to-save-a-calendar-to-disk
-- [supported, minor] Why it matters; Governance guidance; rationale: risk / behaviour: Saving an event as a file creates a copy outside the mailbox on the user's device. | Found: The user can save a meeting to an .ics file and attach it to an encrypted e-mail to mitigate this. | Fix: Cite https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c for the saved meeting file, alongside the existing roadmap citation. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c
-- [supported, minor] Why it matters / behaviour: The saved .ics file can be passed on to another person. | Found: The user can save a meeting to an .ics file and attach it to an encrypted e-mail to mitigate this. | Fix: Use the same Open Specifications citation for the statement that a saved .ics file can be passed on: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c. | Source: https://learn.microsoft.com/openspecs/exchange_standards/ms-stanoical/d644eeec-f590-47a8-8401-90c8b6a5c42c
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks the reader to check OutlookDataFile, but the controls table has no row for that control. | Found: Check the `OutlookDataFile` setting on your Outlook on the web mailbox policies [...] Table: Whether users can save calendar events as .ics files; Admin UI: Not yet documented; API and automation: Not yet documented. | Fix: Remove the checklist bullet beginning 'Check the `OutlookDataFile` setting' because that checklist control has no table row. Do not add a control row as part of this correction.
 -->

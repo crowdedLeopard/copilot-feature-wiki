@@ -79,18 +79,20 @@ changes:
     note: "New briefing: Group Policy to set a custom OneDrive sync folder name on Windows, with its registry value, naming rules and relink steps."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
+  claims: 51
   confirmed: 48
   unconfirmed: 0
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "e7eb2f1b8503d42d6afb86eed57ed236"
 ---
 
@@ -187,10 +189,12 @@ cost: Low. Sync and IT admin features are listed for every OneDrive plan in the 
 impact: Low. Only tenants that enable the policy see a change; new users get the custom name at setup, and existing users notice it only after they unlink and relink.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Change & support; Governance guidance: At rollout / admin-path: The backup procedure starts at Manage backup, or at Stop backup and choose where to keep files, without identifying how to reach those controls. | Found: Go to OneDrive settings and click on Manage backup button. Click on Stop backup and choose where to keep files. Choose Only in OneDrive | Fix: In Risk assessment, give the route as 'OneDrive settings > Manage backup > Stop backup and choose where to keep files > Only in OneDrive'. In the At rollout bullet beginning 'Brief existing users', use the same full route before 'unlink, then relink and restart backup'. This restores the starting settings page omitted from both procedures, as documented at https://learn.microsoft.com/sharepoint/use-group-policy. | Source: https://learn.microsoft.com/sharepoint/use-group-policy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites; Governance guidance: Before rollout / behaviour: The deployment procedure uses the OneDrive build's .admx and .adml templates in the domain Central Store. | Found: Paste the .admx file in your domain's Central Store ... and the .adml file in the appropriate language subfolder ... or use your local policy store under %windir%\policydefinitions. | Fix: In Scope, change 'the OneDrive administrative template files from that build in the Central Store' to 'the OneDrive administrative template files from that build in the domain Central Store or the local policy store under %windir%\policydefinitions', as documented at https://learn.microsoft.com/sharepoint/use-group-policy. | Source: https://learn.microsoft.com/sharepoint/use-group-policy
-- [contradicted, minor] Governance guidance: At rollout, security filtering; Governance controls / consistency: The checklist tells administrators to use security filtering, but the controls table has no security filtering row. | Found: use security filtering to limit the computers it reaches ... Table controls: Name of the local OneDrive sync root folder; Default location of the OneDrive folder; Whether users can change the OneDrive folder location | Fix: The At rollout bullet 'Link the GPO to a pilot organisational unit first and use security filtering to limit the computers it reaches' names security filtering, which has no controls-table row. No additional row is requested by this correction.
-- [contradicted, minor] Governance guidance: At rollout, stop and restart backup; Governance controls / consistency: The checklist tells users to stop and restart backup, but the controls table has no backup control row. | Found: Stop backup and choose where to keep files ... relink and restart backup. ... Table controls: Name of the local OneDrive sync root folder; Default location of the OneDrive folder; Whether users can change the OneDrive folder location | Fix: The At rollout bullet beginning 'Brief existing users on the steps' names the backup control, which has no controls-table row. No additional row is requested by this correction.
+- [supported, minor] Scope: Prerequisites; Governance guidance: Before rollout / behaviour: Microsoft's deployment procedure places the templates in the domain Central Store. | Found: Paste the .admx file in your domain's Central Store ... and the .adml file in the appropriate language subfolder ... or use your local policy store under %windir%\policydefinitions. | Fix: In Scope: Prerequisites, replace 'the OneDrive administrative template files from that build in the Central Store' with 'the OneDrive administrative template files from that build in the domain Central Store or the local policy store under %windir%\policydefinitions', as documented at https://learn.microsoft.com/sharepoint/use-group-policy. | Source: https://learn.microsoft.com/sharepoint/use-group-policy
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist instructs administrators to use security filtering without a corresponding controls-table row. | Found: use security filtering to limit the computers it reaches ... Controls: Name of the local OneDrive sync root folder; Default location of the OneDrive folder; Whether users can change the OneDrive folder location | Fix: The At rollout bullet 'Link the GPO to a pilot organisational unit first and use security filtering to limit the computers it reaches' names security filtering, which has no controls-table row. Remove 'and use security filtering to limit the computers it reaches' from that bullet; no new row is requested.
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The rollout checklist tells users to stop and restart backup without a backup-control row in the controls table. | Found: Stop backup and choose where to keep files ... relink and restart backup. ... Controls: Name of the local OneDrive sync root folder; Default location of the OneDrive folder; Whether users can change the OneDrive folder location | Fix: The At rollout bullet beginning 'Brief existing users on the steps' names the backup control, which has no controls-table row. Replace that bullet with 'Brief existing users on the Microsoft best-practice procedure described in Risk assessment.' Keep the corrected full backup route in Risk assessment; no new row is requested.
 -->

@@ -77,19 +77,23 @@ changes:
     note: "New briefing: planned scanning through Universal Print with email notification; preview targeted December CY2026, general availability June CY2027."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 49 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: the meter no longer says every eligible licence adds to the print-job pool; the notification email and autonomy bullets now keep to the roadmap's wording."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 49
-  confirmed: 46
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "a621eed68071bb9bc131f303ab924c83"
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "726b081acbe19a88051936cdb0d13dfa"
 ---
 
 ## What's changing
@@ -110,14 +114,14 @@ Microsoft has not stated what happens on arrival: whether scanning becomes avail
 
 **Data exposure**
 - Scanned documents become cloud content waiting for download, and Microsoft Learn does not yet say where or for how long. If scans are held in Universal Print, the Data handling page states that Universal Print stores all customer data in the geography the tenant was created in, encrypted at rest and in transit.
-- The notification email points a user to a download. Confirm who can open that download, and whether a forwarded email gives others access, before piloting with sensitive documents.
+- The roadmap promises an email notification when the scan is ready to download. Confirm who can open that download, and whether a forwarded email gives others access, before piloting with sensitive documents.
 
 **Security & identity**
 - Universal Print access is granted per printer share, to named users and groups or to everyone in the organisation. Microsoft has not said whether scanning follows the same share permissions, so treat the share's Access control setting as a print control until it does.
-- An email that links to a download is a pattern phishing imitates. Show users the genuine message once Microsoft publishes it.
+- Treat the planned notification email as a phishing-awareness topic. Show users the genuine message once Microsoft publishes it.
 
 **Autonomy & actions**
-- No change: the roadmap describes a scan a user starts at the printer; nothing acts without a person.
+- The roadmap describes a user scanning documents at a multifunction printer.
 
 **Change & support**
 - Organisations already using a vendor scan route may run two side by side: the Universal Print Partner integrations page, for example, lists Canon devices that provide "scan to myself while using Universal Print". Decide which route users are told to use.
@@ -126,7 +130,7 @@ Microsoft has not stated what happens on arrival: whether scanning becomes avail
 
 **Licence.** The Universal Print Get access page states that "All Universal Print features are included with every eligible license", and that end users and IT administrators need one of the eligible licences to print and manage printing. The commercial list is Microsoft 365 Enterprise E3, E5, F3; Windows 10/11 Enterprise E3, E5; Microsoft 365 Business Premium; and Universal Print (standalone). Education and government lists are on the same page. Nothing specific to scanning is published.
 
-**Meter.** Universal Print measures usage by print jobs, drawn from a tenant-wide monthly pool that each eligible licence adds to. If the organisation exceeds its included volume, users can continue to print, the IT administrator of record receives an alert, and further licences or add-ons must be bought to remain in compliance. Whether a scan counts as a job against that pool is not yet published.
+**Meter.** Universal Print measures usage by print jobs, drawn from a tenant-wide monthly pool. If the organisation exceeds its included volume, users can continue to print, the IT administrator of record receives an alert, and further licences or add-ons must be bought to remain in compliance. Whether a scan counts as a job against that pool is not yet published.
 
 **Indirect costs.** Admin time to run a pilot on chosen printers, communication to users about the notification email, and any work to retire existing scan servers.
 
@@ -181,12 +185,4 @@ The printer share row is today's control over who can print to a share; Microsof
 risk: Medium. Scans become cloud content announced by email, and Microsoft Learn documents neither a default nor a control for scanning yet; Universal Print's residency and encryption statements cover its stored data generally.
 cost: Low. The Get access page states all Universal Print features are included with every eligible licence; whether a scan draws on the monthly print-job pool is not yet published, so the known cost is pilot and admin time.
 impact: Medium. Users who scan on office multifunction printers would notice a new scan route and a ready-to-download email; Microsoft has not stated whether it reaches them without admin action.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure and Security & identity / behaviour: The scanning notification email contains a link pointing the user to the download. | Found: Searched: 'Universal Print scan email download'. Read the roadmap and What's new and search results. The roadmap promises notification that a scan is ready to download, not a link in that email. | Fix: Replace 'The notification email points a user to a download' with 'The roadmap promises an email notification when the scan is ready to download'. Replace 'An email that links to a download is a pattern phishing imitates' with 'Treat the planned notification email as a phishing-awareness topic'. Keep the existing advice to confirm download access.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing in the scanning feature acts without a person. | Found: Searched: 'Universal Print cloud scanning automatic user'. Read the roadmap and What's new and search results. A person scanning is described, but no source establishes the blanket assurance that nothing acts without a person. | Fix: Replace the bullet with 'The roadmap describes a user scanning documents at a multifunction printer.'
-- [contradicted, blocker] Cost and licensing: Meter / cost: Each eligible licence adds print jobs to the tenant's monthly pool. | Found: Only paid student licenses contribute print jobs to the pool. Licenses provided through the Student Use Benefit program do not contribute additional print jobs to the pool. | Fix: Replace the first Meter sentence with 'Universal Print measures usage by print jobs, drawn from a tenant-wide monthly pool.' This removes the unqualified assertion that every eligible licence contributes volume. | Source: https://learn.microsoft.com/universal-print/get-access-to-universal-print
 -->

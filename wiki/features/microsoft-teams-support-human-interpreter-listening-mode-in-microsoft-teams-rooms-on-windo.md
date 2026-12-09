@@ -84,15 +84,17 @@ changes:
     note: "Corrected the Governance controls note that said a room's access to listening mode depends only on the organiser's policy; it now says what LiveInterpretationEnabledType governs."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -194,8 +196,8 @@ cost: Low. The Teams Rooms release notes make it a Teams Rooms Pro feature and n
 impact: Low. Only people in Pro-licensed Teams Rooms on Windows rooms who join meetings where the organiser has turned on language interpretation notice the change.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: distinction from Interpreter agent / behaviour: The separate Interpreter agent uses automated interpretation rather than designated human interpreters. | Found: participants can choose to have Interpreter simulate their own voice when translating to others or select one of the following preset automated voices: Ava (female), Andrew (male), Fable Turbo (neutral). | Fix: Add https://learn.microsoft.com/microsoftteams/interpreter-agent-teams to sources to support the description of the separate AI-based Interpreter agent. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What's changing: distinction from Interpreter agent / behaviour: The AI-based Interpreter agent is distinct from interpretation provided by designated human interpreters. | Found: Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings. | Fix: Add https://learn.microsoft.com/microsoftteams/interpreter-agent-teams to sources to support the description of the separate AI-based Interpreter agent. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

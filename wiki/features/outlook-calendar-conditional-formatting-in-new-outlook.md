@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "user-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
@@ -57,19 +57,23 @@ changes:
     note: "New briefing: calendar conditional formatting in new Outlook, with the passed July CY2026 target and no documented admin control."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 36 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: default state is now Not stated, removed claims that rules are personal and colour differently per viewer, and noted that the mailbox-policy Calendar feature and CalendarEnabled pages disagree for Exchange Online."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 34
-  unconfirmed: 2
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "54b057bc204cc170afe28da5c7768348"
+  attempts: 0
+  hash: "c38c33d9f5397acd4887609b5a0bab59"
 ---
 
 ## What's changing
@@ -82,7 +86,7 @@ The roadmap record lists the item as In development for General Availability, wi
 
 ## Why it matters
 
-For administrators this is a support and expectations change rather than a governance one. The roadmap describes rules that users apply, and no rules applied by default, so the wiki's reading is that calendars look as they do today until a user creates a rule. Once users do, two people looking at the same meeting may see it in different colours, and a user may not remember which rule coloured an event.
+For administrators this is a support and expectations change rather than a governance one. Microsoft has not stated what happens on arrival; no source says existing behaviour changes.
 
 Microsoft Learn documents no setting that turns the feature off or limits it at the time of writing (December 2026), so the practical lever is communication: help-desk notes and adoption material, ready for when the feature appears in the release notes.
 
@@ -98,7 +102,7 @@ Microsoft Learn documents no setting that turns the feature off or limits it at 
 - The roadmap describes formatting rules that change how events look; it describes no rule actions such as moving, deleting or replying to items.
 
 **Change & support**
-- Personal rules mean users' calendars can look different from one another, which can confuse support calls that rely on screenshots. No admin control is documented to stage or withhold the feature, so plan help-desk notes instead.
+- No admin control is documented to stage or withhold the feature, so plan help-desk notes instead.
 
 ## Cost and licensing
 
@@ -119,7 +123,7 @@ Microsoft Learn documents no setting that turns the feature off or limits it at 
 ## Governance guidance
 
 ### Before rollout
-- Brief help-desk staff that calendar conditional formatting rules are personal settings each user creates in new Outlook, so colour differences between users' calendars are expected.
+- Confirm during the pilot whether calendar formatting rules affect only the creator's view before briefing help-desk staff about colour differences.
 - Watch the release notes for Outlook for Windows (new) for a calendar conditional formatting entry, since the July CY2026 target has passed.
 
 ### At rollout
@@ -141,7 +145,7 @@ Microsoft Learn documents no setting that turns the feature off or limits it at 
 </tbody>
 </table>
 
-Microsoft Learn documents no administrator control for calendar conditional formatting at the time of writing (December 2026). The Exchange Online mailbox policy for Outlook on the web and the new Outlook for Windows has a Calendar feature that turns the whole calendar on or off, and lists no feature for conditional formatting. The Set-OwaMailboxPolicy and Set-MailboxCalendarConfiguration references list no parameter for it.
+Microsoft Learn documents no administrator control for calendar conditional formatting at the time of writing (December 2026). The mailbox-policy creation article lists a Calendar feature, but the Set-OwaMailboxPolicy reference says CalendarEnabled is functional only in on-premises Exchange; the pages disagree about its Exchange Online applicability. The mailbox-policy creation article lists no feature for conditional formatting. The Set-OwaMailboxPolicy and Set-MailboxCalendarConfiguration references list no parameter for it.
 
 ## Open questions
 
@@ -153,14 +157,5 @@ Microsoft Learn documents no administrator control for calendar conditional form
 <!-- rationale
 risk: Low. The roadmap describes colour-coding rules that each user applies to events already on their own calendar; it describes no new data access, sharing or actions.
 cost: Low. The feature sits inside new Outlook, which Microsoft's licensing page ties to a plan with the Microsoft 365 desktop apps; no licence or meter specific to this feature is published, so the known cost is help-desk and communication time.
-impact: Low. Only users who choose to create calendar formatting rules see a change; the roadmap describes no rules applied by default.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters: first paragraph; rationale: impact / default: The arrival default is user-opt-in, with calendars unchanged until a user creates a rule and only rule creators seeing a change. | Found: Searched: '"new Outlook" "calendar" "conditional formatting" "default"'; read roadmap, Outlook release notes and policy-management page. 'Users can now apply' establishes a capability, not whether arrival creates, imports or enables any rules. | Fix: Set defaultState to 'unknown'. In Why it matters replace the sentence promising unchanged calendars with 'Microsoft has not stated what happens on arrival; no source says existing behaviour changes.' Replace the impact rationale with 'Low. The roadmap describes a user-applied formatting capability, but does not state its arrival default.'
-- [unsupported, major] Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: Calendar conditional formatting rules are personal settings whose colours can differ between people viewing the same meeting. | Found: Searched: 'new Outlook calendar conditional formatting default personal shared rules' and '"new Outlook" "calendar" "conditional formatting" "personal"'; read roadmap and release notes. No feature documentation established rule visibility across users. | Fix: Remove the statements that these are personal settings and that colours differ between viewers from Why it matters and Change & support. Replace the first Before rollout bullet with 'Confirm during the pilot whether calendar formatting rules affect only the creator's view before briefing help-desk staff about colour differences.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: notes / applicability: The Exchange Online mailbox-policy Calendar feature enables or disables the whole calendar in Outlook on the web and new Outlook for Windows. | Found: Calendar: If set to Enabled, users can use the Calendar in Outlook on the web and the new Outlook for Windows. | Fix: Replace the Calendar sentence with 'The mailbox-policy creation article lists a Calendar feature, but the Set-OwaMailboxPolicy reference says CalendarEnabled is functional only in on-premises Exchange; the pages disagree about its Exchange Online applicability.' Both sources are already cited: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy and https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps#-calendarenabled. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
+impact: Low. The roadmap describes a user-applied formatting capability, but does not state its arrival default.
 -->

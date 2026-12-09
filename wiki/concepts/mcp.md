@@ -4,8 +4,8 @@ title: "MCP (Model Context Protocol): how agents reach tools, and where you can 
 slug: "mcp"
 summary: "MCP is a protocol that lets agents call external tools and read external data. Administrators use Microsoft's separate connector, registry and environment controls to decide which MCP servers and tools agents can reach."
 created: "2026-11-16"
-updated: "2026-11-26"
-version: 8
+updated: "2026-12-09"
+version: 9
 tags: ["mcp","connectors","federated-connectors","data-policies","agent-governance","copilot-studio","m365-copilot","dataverse-mcp","work-iq"]
 covers: ["mcp-server"]
 sources:
@@ -185,7 +185,7 @@ controls:
       docs: "https://learn.microsoft.com/power-apps/developer/data-platform/webapi/reference/allowedmcpclient?view=dataverse-latest"
     note: "The request body sets isenabled to false to disable the selected client, or true to enable it. The API changes individual clients. The environment-wide switch on the Features page is Allow MCP clients to interact with Dataverse MCP server."
 confidence: "medium"
-dependents: 59
+dependents: 62
 changes:
   - date: "2026-11-16"
     note: "First version of the MCP concept page: what the protocol is, where Microsoft governs it, and what it costs."
@@ -231,18 +231,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 135 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 133 statements contradicted, 4 unconfirmed; taken offline until corrected"
+  - date: "2026-12-09"
+    note: "Corrected after the independent check: the Dataverse MCP server cost line now follows Microsoft's FAQ (billable use measured in Copilot Credits, depending on access method and licence); the unsupported start date and licence exemptions are removed."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 132 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 8
+  version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 133
-  confirmed: 129
-  unconfirmed: 4
+  claims: 132
+  confirmed: 132
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "5461fe4d475a8a7154de18e84376d261"
+  attempts: 0
+  hash: "02115ae87417277dfd0ee641c90713bf"
 ---
 
 ## What it is
@@ -275,7 +279,7 @@ No licence or meter for the protocol itself is documented at the time of writing
 - **Governing tools in the Microsoft 365 admin center.** Microsoft's Agent 365 service description lists tenant-wide control of tools (plugins, skills, connectors and Microsoft MCP servers) used by Copilot and Microsoft platform agents as a core capability included with a Microsoft cloud subscription.
 - **Agents on the Microsoft Copilot harness.** Copilot Credits are charged for tools, including MCPs. See [Copilot Credits](/concepts/copilot-credits/).
 - **Work IQ MCP.** Usage is independent of Microsoft 365 Copilot licensing and available through usage-based billing.
-- **Dataverse MCP server.** From 15 December 2025, tools are charged when accessed by AI agents created outside Copilot Studio. Qualifying Dynamics 365 Premium licences or a Microsoft 365 Copilot user subscription licence are not charged for accessing Dynamics 365 data.
+- **Dataverse MCP server.** Billable use of the Dataverse MCP server is measured in Copilot Credits. Whether usage is billed depends on how you access the server and what your licence covers ([Dataverse MCP FAQ](https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq)).
 - **Federated connectors.** A user must hold a Microsoft 365 Copilot licence to see one.
 
 ## Risks and limits
@@ -331,12 +335,3 @@ No licence or meter for the protocol itself is documented at the time of writing
 - Is there a PowerShell, Microsoft Graph or REST call for blocking an MCP server or a tool in the Microsoft 365 admin center? Not yet documented.
 - Are write operations through Work IQ MCP on or off by default? The Work IQ MCP policy page says mutation operations aren't allowed by default; the Copilot Studio what's-new page says Work IQ write operations are enabled by default for new agents powered by the Microsoft Copilot harness, subject to the organisation's permissions and policies.
 - When will tool-level control cover bring-your-own MCP servers? Microsoft calls it a planned future release.
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: Dataverse MCP server / date: Dataverse MCP tool charging starts on 15 December 2025. | Found: Searched: Dataverse MCP server "15 December 2025" "Premium" billing; "Dataverse MCP" "billing" "December"; "Dataverse" "MCP" "15" "2025". Opened current Dataverse MCP FAQ, MCP overview and Copilot Credits usage-based billing overview; none states this start date. | Fix: Remove 'From 15 December 2025'. The current FAQ at https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq does not give a billing start date.
-- [unsupported, blocker] Cost and licensing: Dataverse MCP server / cost: Dataverse MCP tools are charged when accessed by AI agents created outside Copilot Studio. | Found: Searched: Dataverse MCP server billing outside Copilot Studio; "Dataverse" "MCP" "not charged". Opened Dataverse MCP FAQ, MCP overview and Copilot Credits billing overview. Current FAQ makes billing conditional on access method and licence, not this blanket rule. | Fix: Replace the first Dataverse MCP billing sentence with 'Billable use of the Dataverse MCP server is measured in Copilot Credits. Whether usage is billed depends on how you access the server and what your licence covers.' Cite https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq.
-- [unsupported, blocker] Cost and licensing: Dataverse MCP server / licensing: Qualifying Dynamics 365 Premium licences are not charged for accessing Dynamics 365 data through Dataverse MCP. | Found: Searched: "Dataverse MCP" "Dynamics 365 Premium"; "Dataverse MCP" "Premium" "charged"; "Dataverse" "MCP" "not charged". Read current Dataverse MCP FAQ, MCP overview and billing overview; no passage states this exemption. ERP MCP results concern another server. | Fix: Remove the Dynamics 365 Premium exemption from the Dataverse MCP bullet. Retain only the conditional billing wording from https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq; do not carry over the separate ERP MCP server's licensing.
-- [unsupported, blocker] Cost and licensing: Dataverse MCP server / licensing: A Microsoft 365 Copilot user subscription licence exempts access to Dynamics 365 data through Dataverse MCP from charges. | Found: Searched: Dataverse MCP server billing Dynamics 365 Premium Microsoft 365 Copilot subscription license exempt outside Copilot Studio; "Dataverse" "MCP" "not charged". Read current FAQ, MCP overview and Copilot Credits billing overview; no stated Copilot licence exemption. | Fix: Remove the Microsoft 365 Copilot exemption from the Dataverse MCP bullet. The current FAQ says billing depends on access method and licence coverage, without stating this exemption: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-mcp-faq.
--->

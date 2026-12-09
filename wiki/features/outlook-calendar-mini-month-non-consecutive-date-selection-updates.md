@@ -4,7 +4,7 @@ slug: "outlook-calendar-mini-month-non-consecutive-date-selection-updates"
 roadmapId: 502562
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook on the web users will be able to pick several non-consecutive dates in the calendar mini-month. A user-interface change with no new data access; no admin action is needed beyond telling users."
+summary: "Outlook on the web users will be able to pick several non-consecutive dates in the calendar mini-month. The roadmap describes a date-selection change and does not mention new data access; no admin action is needed beyond telling users."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "July CY2026"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "low"
 impact: "low"
 defaultState: "unknown"
 action: "none"
@@ -51,19 +51,23 @@ changes:
     note: "New briefing: non-consecutive date selection in the Outlook on the web calendar mini-month, target July CY2026, still In development."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected after the independent check: cost rated Low rather than None, CalendarEnabled described as on-premises only, and the summary, autonomy bullet and impact rationale narrowed to what the roadmap states."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 39
-  unconfirmed: 4
+  claims: 47
+  confirmed: 45
+  unconfirmed: 1
   contradicted: 1
-  attempts: 1
-  hash: "018b6879709def7dadc2f764034573b7"
+  attempts: 0
+  hash: "951d115511a0418419a67bf121e55ba0"
 ---
 
 ## What's changing
@@ -89,7 +93,7 @@ Microsoft has not stated what happens on arrival, or whether an administrator ca
 - No change: nothing in the roadmap item touches sign-in, permissions or sharing.
 
 **Autonomy & actions**
-- No change: the feature acts only when a user clicks, and the roadmap describes no automated action.
+- The roadmap describes Shift+Click and CTRL+Click date selection and does not describe automated action.
 
 **Change & support**
 - The roadmap names both Shift+Click and CTRL+Click for selecting non-consecutive dates without saying how the two differ. Confirm how each behaves in a pilot before writing the helpdesk note.
@@ -138,7 +142,7 @@ Microsoft has not stated what happens on arrival, or whether an administrator ca
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). The Outlook on the web mailbox policy (Set-OwaMailboxPolicy) has a CalendarEnabled parameter, but that turns access to the whole calendar on or off and is not a control over date selection, so it is not listed as one.
+Microsoft Learn documents no admin setting for this feature at the time of writing (December 2026). Set-OwaMailboxPolicy has a CalendarEnabled parameter, but Microsoft documents it as functional only in on-premises Exchange, where it enables or disables the calendar in Outlook Web App; it is not a date-selection control.
 
 ## Open questions
 
@@ -149,17 +153,14 @@ Microsoft Learn documents no admin setting for this feature at the time of writi
 
 <!-- rationale
 risk: Low. The roadmap describes a new way to choose which dates the calendar shows, with no new data access, sharing or automated action.
-cost: None. The change sits inside Outlook on the web, which the Exchange Online service description lists in every plan it covers; Microsoft publishes no separate licence or meter for it.
-impact: Low. Only users who Shift+Click or CTRL+Click dates in the mini-month will notice, and the roadmap does not describe any change to how a single click behaves.
+cost: Low. The known cost is a short communication to calendar-heavy users and the helpdesk; Microsoft has not published feature-specific licensing or pricing.
+impact: Low. We expect the change to be noticed mainly by users selecting several dates in the mini-month; the roadmap does not describe changes to single-click behaviour.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary: no new data access / behaviour: The change introduces no new data access. | Found: Searched: 'Outlook calendar mini-month non-consecutive date selection data permissions sharing automated actions single click'; read the roadmap, Exchange Online service description and Policy Management. None states that this feature introduces no new data access. | Fix: Replace 'A user-interface change with no new data access' with 'The roadmap describes a date-selection change and does not mention new data access'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when a user clicks. | Found: Searched: 'Outlook calendar mini-month non-consecutive date selection data permissions sharing automated actions single click'; read the roadmap and Policy Management. The roadmap names two click gestures but does not state that clicking is the only trigger or interaction. | Fix: Replace the bullet with 'The roadmap describes Shift+Click and CTRL+Click date selection and does not describe automated action.'
-- [contradicted, blocker] Governance controls: CalendarEnabled turns calendar access on or off / applicability: CalendarEnabled turns access to the whole calendar on or off in this Outlook on the web briefing without an on-premises-only qualification. | Found: This parameter is functional only in on-premises Exchange. The CalendarEnabled parameter specifies whether to enable or disable the calendar in Outlook Web App. | Fix: Replace the second sentence of Governance controls with 'Set-OwaMailboxPolicy has a CalendarEnabled parameter, but Microsoft documents it as functional only in on-premises Exchange, where it enables or disables the calendar in Outlook Web App; it is not a date-selection control.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
-- [unsupported, blocker] front matter: cost; rationale: cost / cost: The feature has cost none because Outlook on the web is licensed and no separate feature licence or meter is published. | Found: Searched: 'Outlook calendar mini-month non-consecutive date selection license pricing meter charge'; read the roadmap and Exchange Online service description. They establish product licensing, not an explicit no-charge statement for this change; absence of a published meter is not proof of no cost. | Fix: Set cost to 'low' and replace the cost rationale with 'Low. The known cost is a short communication to calendar-heavy users and the helpdesk; Microsoft has not published feature-specific licensing or pricing.' Keep the product-level licensing model and notes.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The roadmap describes the feature as selecting dates in a view of the user's own calendar. | Found: Searched: Outlook mini-month select dates calendar own shared; Outlook "mini-month" "non-consecutive". Read the roadmap description; it says calendar mini-month but does not identify calendar ownership. Search results about shared calendars do not establish this feature's scope. | Fix: Replace the Data exposure bullet with: "The roadmap describes date selection in the calendar mini-month and names no new data source."
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only users who Shift+Click or CTRL+Click dates in the mini-month will notice the change. | Found: Searched: 'Outlook calendar mini-month non-consecutive date selection data permissions sharing automated actions single click'; read the roadmap and Policy Management. No passage limits visible effects to users performing those two gestures. | Fix: Replace the impact rationale with 'Low. We expect the change to be noticed mainly by users selecting several dates in the mini-month; the roadmap does not describe changes to single-click behaviour.'
+- [contradicted, minor] front matter: action; Governance guidance; Cost and licensing / consistency: The action rating is none, although the briefing recommends pre-rollout communication and helpdesk preparation. | Found: action: "none"; "Add a line to helpdesk notes explaining that Shift+Click and CTRL+Click in the calendar mini-month will select non-consecutive dates."; "Indirect cost. A short communication to calendar-heavy users and the helpdesk." | Fix: Set action to "prepare": the standard places low-risk, low-cost changes needing communication in that category.
 -->

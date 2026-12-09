@@ -76,15 +76,17 @@ changes:
     note: "New briefing: camera selection in Teams for iOS, with the meeting and mobility policy settings that govern video."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 40
+  claims: 43
+  confirmed: 42
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -179,8 +181,8 @@ cost: Low. The Teams service description says all supported Teams plans can use 
 impact: Low. Only Teams users on iOS notice it, and mainly those who connect an external camera; it adds a choice rather than changing how video behaves.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when the user picks a camera or keeps it off. | Found: Searched: Teams iOS external camera selection pre join; Teams camera selection prerequisites. Read roadmap, audio/video policy and Microsoft's older iPad external-camera announcement. They do not establish that no automatic camera behaviour occurs with the new selector. | Fix: Replace 'No change: the feature acts only when the user picks a camera or keeps it off.' with 'The roadmap describes users choosing an internal or external camera, or keeping it turned off.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when the user picks a camera or keeps it off. | Found: Searched: "Teams" "iOS" "camera selection"; "Teams" "camera" "selection" "persist" "iOS". Read roadmap, video policy and December 2024 iPad external-camera blog. None establishes that the new selector has no automatic camera behaviour. | Fix: Replace 'No change: the feature acts only when the user picks a camera or keeps it off.' with 'The roadmap describes users choosing an internal or external camera, or keeping it turned off.'
 -->

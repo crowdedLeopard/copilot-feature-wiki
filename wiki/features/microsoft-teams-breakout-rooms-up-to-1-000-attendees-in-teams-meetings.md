@@ -81,15 +81,17 @@ changes:
     note: "Corrected: the policy check now uses Get-CsTeamsMeetingPolicy rather than Set-CsTeamsMeetingPolicy; removed an unsupported autonomy statement; added the Limits and specifications page's wording on the 1,000-attendee limit."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -180,8 +182,8 @@ cost: Low. Breakout rooms are part of Teams meetings, which the Teams service de
 impact: Medium. Organisers and trainers who run meetings of more than 300 people notice; meetings under the previous 300-attendee limit see no change to the breakout room experience.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions / absence: The cmdlet reference does not say whether AllowBreakoutRooms is applied per organiser or per participant. | Found: Searched: AllowBreakoutRooms per organizer per participant policy implementation. Read Set-CsTeamsMeetingPolicy's parameter text; it does not specify this. However, utcm-teams-resources says the setting governs meetings created by users with this policy. | Fix: Replace the question and its following sentence with: 'Microsoft's Teams resource reference says AllowBreakoutRooms determines whether meetings created by users with this policy can use breakout rooms.' Cite https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type, which states: 'Determines whether or not meetings created by users with this policy are able to utilize the Breakout Rooms feature.'
+- [supported, minor] Open questions: AllowBreakoutRooms policy implementation / absence: The cmdlet reference does not say whether AllowBreakoutRooms applies per organiser or per participant. | Found: Searched: AllowBreakoutRooms meetings created by users policy organizer participant utcm. Read Set-CsTeamsMeetingPolicy: no distinction. Read utcm-teams-resources: it explicitly governs meetings created by users with this policy. | Fix: Replace this open-question bullet with: 'Microsoft's Teams resource reference says AllowBreakoutRooms determines whether meetings created by users with this policy can use breakout rooms.' Cite https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type, which states: 'Determines whether or not meetings created by users with this policy are able to utilize the Breakout Rooms feature.'
 -->

@@ -143,7 +143,7 @@ controls:
     note: "Turning this off also turns off other Microsoft apps such as Insights and Tasks."
 confidence: "high"
 created: "2026-11-29"
-updated: "2026-11-29"
+updated: "2026-12-09"
 roadmapModified: "2026-08-11T22:53:53"
 changes:
   - date: "2026-11-29"
@@ -156,19 +156,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the per-user limit to 200 call queues and auto attendants combined, removed the two voice applications policy checklist steps, gave the full licence assignment path and dropped the open question on withholding the app."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 80
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "c02f56705376aab72923ab4f97d01ff7"
+  contradicted: 0
+  attempts: 0
+  hash: "50f03a2ca3a5a4519f46de9ed1a498c3"
 ---
 
 ## What's changing
@@ -203,7 +207,7 @@ If nobody acts, licensed users get the app but authorised users have no configur
 **Change & support**
 - The app is not supported on web clients, and authorised users cannot edit auto attendants or call queues nested without a resource account.
 - Turning the app off through the Teams admin center also turns off other Microsoft apps such as Insights and Tasks.
-- Microsoft gives a hard limit of 200 call queues assigned per user and 200 agents per call queue.
+- Microsoft gives a hard limit of 200 total call queues and auto attendants assigned per user, and a limit of 200 agents per call queue.
 
 ## Cost and licensing
 
@@ -225,12 +229,10 @@ If nobody acts, licensed users get the app but authorised users have no configur
 ## Governance guidance
 
 ### Before rollout
-- List the call queue agents and leads who need the app and assign Teams Premium only to them in the Microsoft 365 admin center (**Billing > Licenses**), checking they also hold Teams Phone and are voice enabled.
+- List the call queue agents and leads who need the app and assign Teams Premium only to them in the Microsoft 365 admin center (**Billing > Licenses > licence > Assign licenses**), checking they also hold Teams Phone and are voice enabled.
 - Decide with HR and legal whether supervisors may monitor calls, at which level (Monitor, Whisper, Barge or Takeover), and whether representatives are notified.
-- Check the global voice applications policy still grants no configuration changes before creating custom ones.
 
 ### At rollout
-- Create custom voice applications policies under **Voice > Voice applications policies** with the minimum settings each lead role needs, and assign them only to named leads.
 - Add each lead as an authorised user on the specific call queues they run, in the queue's **Authorized users** step or with `Set-CsCallQueue -AuthorizedUsers`.
 - Tell queue agents the app appears under **View more apps** in Teams desktop and mobile clients, not on the web, and whether calls may be monitored.
 
@@ -267,21 +269,9 @@ If nobody acts, licensed users get the app but authorised users have no configur
 - Does the GCC High and DoD release include every capability the Learn page describes, such as Monitor, Whisper, Barge and Takeover, given that the roadmap item lists only Desktop and Mac? Watch the Manage Queues app page.
 - Are supervisor monitoring sessions and authorised user changes to routing recorded in the audit log, and under which activities? Watch the voice applications Learn pages.
 - Which description of **Agent monitor notification mode** is correct: notifying representatives, or permitting monitoring? Watch the cmdlet reference.
-- Can the Queues app be withheld from licensed users in GCC High and DoD without turning off all Microsoft apps? Watch the Manage Queues app page and Message center.
 
 <!-- rationale
 risk: Medium. Licensed, voice-enabled users get the app by default, and leads can be given powers to change queue routing and to listen in on or take over agents' calls; those powers stay off until an admin assigns a custom voice applications policy.
 cost: Medium. Every Queues app user needs a Teams Premium licence, a per-user Teams add-on, as well as a Teams Phone licence.
 impact: Medium. Call queue agents and leads notice it: the app reaches users who hold both Teams Premium and Teams Phone, are voice enabled and belong to a call queue.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: Microsoft gives a hard limit of 200 call queues assigned per user. | Found: There's a hard limit of 200 total Call queues and Auto attendants assigned per user. | Fix: Replace 'a hard limit of 200 call queues assigned per user' with 'a hard limit of 200 total call queues and auto attendants assigned per user'. The limit is shared, not a separate allowance of 200 call queues. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[6].note; Risk assessment: Change; Governance controls; Open questions / behaviour: The Queues app page's withdrawal method also turns off Microsoft apps such as Insights and Tasks. | Found: You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks. | Fix: Add: 'The general app management page also documents blocking individual apps at Teams admin center > Teams apps > Manage apps > app > Block, whereas the Queues app page describes the broader Microsoft apps switch.' Cite https://learn.microsoft.com/microsoftteams/manage-apps. Replace the final open question with this distinction rather than implying selective app blocking is undocumented. | Source: https://learn.microsoft.com/microsoftteams/manage-queues-app
-- [contradicted, minor] Governance guidance: Before rollout and At rollout / consistency: The checklist instructs readers to check the global policy and create and assign custom policies without corresponding controls rows. | Found: Check the global voice applications policy ... Create custom voice applications policies ... assign them only to named leads. The controls table lists individual policy settings, but no global-policy review or policy creation/assignment control. | Fix: Remove the checklist bullets 'Check the global voice applications policy still grants no configuration changes before creating custom ones' and 'Create custom voice applications policies under Voice > Voice applications policies with the minimum settings each lead role needs, and assign them only to named leads'. Retain the verified policy and delegation explanations; do not add controls rows.
-- [supported, minor] Governance guidance: Before rollout / admin-path: The licensing checklist directs administrators to Microsoft 365 admin center > Billing > Licenses. | Found: Use the Microsoft 365 admin center and go to Billing > Licenses. ... On the product details page, select Assign licenses | Fix: Expand the checklist path to 'Billing > Licenses > licence > Assign licenses'. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-authorized-users
-- [supported, minor] Governance guidance: At rollout / admin-path: The custom-policy creation checklist directs administrators to Teams admin center > Voice > Voice applications policies. | Found: go to Voice > Voice applications policies. ... Select Add. | Fix: If retaining this checklist bullet, expand its creation path to 'Voice > Voice applications policies > Add'; removing the bullet as directed by the checklist consistency finding also resolves this finding. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-manage-voice-applications-policies
 -->
