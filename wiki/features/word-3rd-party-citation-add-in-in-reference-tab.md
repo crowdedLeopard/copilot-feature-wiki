@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "unknown"
 action: "review"
 licensing:
-  model: "unknown"
-  notes: "Microsoft has not published licensing for this integration. Microsoft notes that add-ins downloaded through the Office Store are covered by the add-in provider's terms of use and that some providers may charge a usage fee."
+  model: "included"
+  notes: "Microsoft 365 Apps users need an appropriate Microsoft 365 Apps licence; licensing specific to this integration is not yet published. Microsoft notes that add-ins downloaded through the Office Store are covered by the add-in provider's terms of use and that some providers may charge a usage fee."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["word","office-add-ins","third-party-apps","microsoft-365-apps","m365-admin-center","gcc","gcc-high","dod"]
 sources:
@@ -45,6 +45,9 @@ sources:
     kind: "learn"
   - title: "appsAndServicesSettings resource type"
     url: "https://learn.microsoft.com/graph/api/resources/appsandservicessettings?view=graph-rest-beta"
+    kind: "learn"
+  - title: "Overview of licensing and activation in Microsoft 365 Apps"
+    url: "https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps"
     kind: "learn"
   - title: "Whether users can acquire add-ins from the Office Store (Microsoft Marketplace) themselves (Microsoft Graph)"
     url: "https://learn.microsoft.com/graph/api/adminappsandservices-update?view=graph-rest-beta"
@@ -88,19 +91,23 @@ changes:
     note: "New briefing: roadmap plan for third-party citation providers in Word's References tab, with the existing Office Store and add-in deployment controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the risk rationale and data exposure bullet so they no longer say existing add-in controls apply or that providers set what data is read; licensing now cites the Microsoft 365 Apps licence requirement."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "7e5ab2e69559e1cf6c20a9ad8c96cdc0"
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "cb5e692b5a32c1e1bb59b783cd3209aa"
 ---
 
 ## What's changing
@@ -120,7 +127,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 ## Risk assessment
 
 **Data exposure**
-- A citation provider is a third-party service. What document content or library data it reads is set by each provider's add-in, not by Microsoft; Microsoft has not described what the References-tab integration sends to providers.
+- A citation provider is a third-party service. Microsoft has not described what the References-tab integration sends to providers.
 
 **Security & identity**
 - Microsoft has not described how the integration authenticates to providers or which account it uses; confirm this before approving a provider. Office Store access and centrally deployed add-ins remain the documented controls (rows 1 and 2).
@@ -133,7 +140,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ## Cost and licensing
 
-- **Licence:** Not yet published for this integration. The roadmap record does not say which Word or Microsoft 365 plans include it.
+- **Licence:** Microsoft 365 Apps users need an appropriate Microsoft 365 Apps licence, per the [Microsoft 365 Apps licensing overview](https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps); licensing specific to this integration is not yet published. The roadmap record does not say which Word or Microsoft 365 plans include it.
 - **Third-party charges:** The [optional connected experiences overview](https://learn.microsoft.com/microsoft-365-apps/privacy/optional-connected-experiences) says add-ins downloaded through the Office Store are covered by the add-in provider's terms of use and that some providers may charge a usage fee. Whether a given citation provider needs its own subscription is set by that provider.
 - **Indirect costs:** admin time to decide on and deploy approved providers, and helpdesk time for users who find a provider blocked.
 
@@ -187,16 +194,7 @@ Rows 1 and 2 are existing add-in controls. Microsoft has not said whether provid
 - Which Word plans and versions include the integration, and when will it reach GCC, GCC High and DoD given the July CY2025 target has passed?
 
 <!-- rationale
-risk: Medium. Citation providers are third-party services, and Office Store add-ins are covered by each provider's own terms; existing add-in controls apply, but the Office Store setting is on by default.
+risk: Medium. Citation providers are third-party services; Microsoft has not confirmed whether existing add-in controls govern the References-tab integration.
 cost: Low. The only cost the sources show is admin time; licensing for the integration is not yet published, and Microsoft notes that some Office Store add-in providers may charge a usage fee.
 impact: Medium. Users who write referenced documents, such as researchers, legal and policy teams, notice it; others are unlikely to use it.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The document content or library data read by this integration is set by each provider's add-in, not by Microsoft. | Found: Searched: Word third party citation providers References default authentication data privacy permissions. Read manage-deployment-of-add-ins and privacy-and-security: general manifest permissions are documented, but no source identifies the integration's components or assigns this responsibility. | Fix: Remove 'What document content or library data it reads is set by each provider's add-in, not by Microsoft;' and retain 'Microsoft has not described what the References-tab integration sends to providers.'
-- [contradicted, blocker] rationale: risk; Governance controls / consistency: The risk rationale presents existing add-in controls as applicable to the new integration, while the body says applicability is unconfirmed. | Found: rationale: 'existing add-in controls apply'; Governance controls: 'it is not confirmed that these settings govern the new entry point; that is the term in doubt.' | Fix: Replace the risk rationale with: 'Medium. Citation providers are third-party services; Microsoft has not confirmed whether existing add-in controls govern the References-tab integration.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no licensing specific to the integration is published. | Found: To use Microsoft 365 Apps, your users need the appropriate license. Searched: Word citation providers integration licensing Microsoft 365 Word license; no integration-specific entitlement found. | Fix: Set licensing.model to included and replace the first licensing sentence with: 'Microsoft 365 Apps users need an appropriate Microsoft 365 Apps licence; licensing specific to this integration is not yet published.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps. This is the general product requirement, not confirmation of a particular plan for the integration; retain the caveat about provider fees. | Source: https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps
 -->

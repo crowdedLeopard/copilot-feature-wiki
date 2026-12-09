@@ -1,0 +1,391 @@
+{
+  "slug": "sharepoint-support-for-click-through-rate-metric-in-page-analytics",
+  "roadmapId": 496374,
+  "title": "SharePoint: click-through rate card in page analytics for news posts",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "5 blocking findings (claims 12, 20, 21, 28, 29)"
+    ]
+  },
+  "counts": {
+    "claims": 30,
+    "confirmed": 25,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 5,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: Microsoft documents a Viva suite or Viva Communications and Communities licence requirement for this metric, contrary to the briefing's unpublished-licensing claim. Microsoft Support also documents access and calculation details; the briefing must distinguish that documentation from the stale roadmap status rather than present the card solely as a future capability.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans a click-through rate card in SharePoint page analytics for news posts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This release will enhance SharePoint page analytics by adding click through rate metric.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The card measures the percentage of unique viewers who clicked a link from the news post.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes an aggregate percentage, not a list of the people who clicked.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new card will show the percentage of unique viewers who clicked on a link from the news post",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap record still lists the status as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and does not list US Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap specifies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The record was last modified in June 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-16T23:15:08\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The arrival default is unknown: Microsoft does not explicitly state whether administrators must enable the card.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint page analytics click through rate news post default disable admin setting' and 'SharePoint click through rate news post analytics links buttons web parts counted default automatic enable'; read roadmap, Set-SPOTenant and Microsoft's 'View usage data for SharePoint pages and news'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing; Cost and licensing: Licence; Open questions; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown and licensing for the card has not been published.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee",
+      "quote": "A Microsoft Viva suite or Viva Communications and Communities license is required to view hourly trends (24h), daily data for 365 days, and metrics such as Reactions, Promotions, and Unique viewers who clicked a link",
+      "severity": "blocker",
+      "fix": "Set licensing.model to 'add-on'. Replace the unpublished-licensing statements and the corresponding open question with: 'Microsoft Support states that a Microsoft Viva suite or Viva Communications and Communities licence is required to view the Unique viewers who clicked a link metric.' Cite https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee."
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "record",
+      "claim": "The roadmap item itself names no licence or plan.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This release will enhance SharePoint page analytics by adding click through rate metric. A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Meter",
+      "type": "record",
+      "claim": "The roadmap item describes no meter or consumption charge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This release will enhance SharePoint page analytics by adding click through rate metric. A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Scope: Prerequisites",
+      "type": "record",
+      "claim": "The roadmap item states no prerequisites.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This release will enhance SharePoint page analytics by adding click through rate metric. A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap item does not specify which kinds of links count.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clicked on a link from the news post",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap item does not specify the calculation period.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: second paragraph",
+      "type": "record",
+      "claim": "The roadmap item does not identify which roles can see the card.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: second paragraph; front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the click-through rate card at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SharePoint\" \"page analytics\" \"click\"' and 'SharePoint click through rate page analytics licensing license requirements'; opened SharePoint documentation, SharePoint service description and Set-SPOTenant. Feature-specific documentation was found on Microsoft Support instead.",
+      "severity": "minor",
+      "fix": "Replace the absence-of-Learn sentence with: 'Microsoft Support documents the card as Unique viewers who clicked a link, although the roadmap record still lists In development and a July CY2025 target.' Add https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee to sources."
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Scope: Who sees it; Open questions",
+      "type": "role",
+      "claim": "Microsoft has not described who can open page analytics and see this card.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee",
+      "quote": "If you are a page owner or member of the site where the page resides, you can view analytics for your page or news post by selecting Analytics at the top of the page. Visitors of the site can view analytics by selecting Views at the bottom of the page.",
+      "severity": "blocker",
+      "fix": "Replace the claims that access roles are undocumented with: 'Microsoft Support says page owners and site members can open page or news analytics through Analytics at the top of the page, and site visitors through Views at the bottom. Viewing the Unique viewers who clicked a link metric requires a Microsoft Viva suite or Viva Communications and Communities licence.' Cite https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee. Remove the open question asking which roles can open page analytics; retain advice to verify actual tenant access."
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Change & support; Open questions: calculation period",
+      "type": "absence",
+      "claim": "Microsoft has not documented how the rate is calculated or over what period it is calculated.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee",
+      "quote": "In the example below, during the last 7-days, of the 8 unique users who viewed the page, 3 users also clicked on a link in the page indicating a click rate of 37.5%.",
+      "severity": "blocker",
+      "fix": "Replace the blanket undocumented-calculation claim with: 'Microsoft Support describes CTR as the number and percentage of unique news-post viewers who clicked a link, with selectable time periods; its example is 3 clickers out of 8 viewers over seven days, or 37.5%. The metric is available for SharePoint and Outlook distribution channels only.' Cite https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee. Narrow the corresponding open question to which link types count."
+    },
+    {
+      "n": 22,
+      "where": "controls[0] (ui and api null); Governance controls; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "No tenant-wide or per-site admin UI or automation switch for hiding the click-through rate card is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint page analytics disable click through rate card SharePoint admin center PowerShell Set-SPOSite' and 'Set-SPOTenant page analytics click through DisableVivaConnectionsAnalytics'; read Set-SPOTenant, Set-SPOSite excerpts, the page/news usage article and SharePoint app in Teams analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Set-SPOTenant reference documents no parameter governing SharePoint page analytics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-SPOTenant page analytics click through DisableVivaConnectionsAnalytics'; fetched Set-SPOTenant and searched its full text for page analytics, click-through and analytics. The documented analytics switch concerns Viva Connections, not page analytics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls: final paragraph",
+      "type": "command",
+      "claim": "The Set-SPOTenant reference lists a DisableVivaConnectionsAnalytics parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "### -DisableVivaConnectionsAnalytics\n\nControls whether the Viva Connections analytics feature is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "DisableVivaConnectionsAnalytics is documented for Viva Connections analytics, not as the switch for SharePoint page analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Controls whether the Viva Connections analytics feature is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The described card reports engagement rather than taking action on content or users.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new permission, sign-in mechanism, identity or data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This release will enhance SharePoint page analytics by adding click through rate metric. A new card will show the percentage of unique viewers who clicked on a link from the news post, providing insights into user engagement with the post.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance: Before rollout; front matter: confidence",
+      "type": "availability",
+      "claim": "The briefing presents the card solely as a future capability whose behaviour is known only from the roadmap.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee",
+      "quote": "Represents CTR (click through rate), showing the number and percentage of unique viewers of the news post who have also clicked a link on the news post. You can select different time periods, view a breakdown by distribution channel, and enable or disable specific endpoints from showing.",
+      "severity": "blocker",
+      "fix": "Retain the roadmap status and target exactly, but replace the roadmap-only framing with: 'The roadmap record still lists In development and a July CY2025 target. Microsoft Support already documents the CTR card under Unique viewers who clicked a link, so the record and product documentation differ; confirm availability in your tenant.' Cite https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee. Set confidence to 'medium': Microsoft documents the feature and its licensing, but not an explicit rollout default or a card-specific admin switch."
+    },
+    {
+      "n": 29,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "Cost is low because only indirect costs are known and licensing is unpublished.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee",
+      "quote": "A Microsoft Viva suite or Viva Communications and Communities license is required to view hourly trends (24h), daily data for 365 days, and metrics such as Reactions, Promotions, and Unique viewers who clicked a link",
+      "severity": "blocker",
+      "fix": "Set cost to 'medium' and replace the cost rationale with: 'Medium. Viewing this metric requires a Microsoft Viva suite or Viva Communications and Communities licence; readers who do not already hold one need additional entitlement.' Remove the assertion that admin time is the only known cost."
+    },
+    {
+      "n": 30,
+      "where": "Open questions: which links count",
+      "type": "absence",
+      "claim": "Which link types count towards CTR remains undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint click through rate news post analytics links buttons web parts counted default automatic enable'; read Microsoft's 'View usage data for SharePoint pages and news'. It says 'clicked a link' but does not enumerate body links, buttons or web parts.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T20:17:01.812Z",
+    "summary": {
+      "links": 2,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496374",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

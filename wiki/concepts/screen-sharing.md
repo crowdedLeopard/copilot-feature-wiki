@@ -129,14 +129,16 @@ changes:
     note: "Corrected: PowerShell links now point to the Set-CsTeamsMeetingPolicy reference; meeting sensitivity labels need Teams Premium plus an E5 or F5 compliance subscription; full admin path for sensitive content detection; Screen sharing default stated."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -220,9 +222,10 @@ All rows are settings in a Teams meeting policy, assigned to users or groups as 
 - The Set-CsTeamsMeetingPolicy reference lists an **AllowScreenContentDigitization** parameter; does it decide whether AI features such as recap read on-screen content?
 - Is there an admin setting for pausing a screen share or for the new sharing panel?
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: meeting-policy paragraph / behaviour: The controls live in a Teams meeting policy, a named set of settings assigned to each user. | Found: Users get the global policy unless you create and assign a custom policy. | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources; it supports the explanation of policy assignment and the navigation into meeting policies used alongside the sensitive-content article. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
-- [supported, minor] What it is: Give or request control table row / applicability: The participant-control policy follows the assigned user and determines whether that user can give, receive or request control of a shared desktop or window. | Found: This setting is a per-user policy that controls whether users with this assigned policy can give, be given, or request control of the shared desktop or window. | Fix: Add this note: 'Microsoft's presenter-management article describes Participants can give or request control as following the assigned user; the Set-CsTeamsMeetingPolicy reference instead describes AllowParticipantGiveRequestControl in terms of meetings scheduled by that user.' The conflicting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy, which says 'during meetings scheduled by this user'. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
+- [supported, minor] What it is: meeting-policy paragraph; Governance controls: policy-assignment paragraph / behaviour: These controls belong to meeting policies assigned to users, including through group assignment. | Found: You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type). | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources. It supports policy assignment and supplies Meetings > Meeting policies before the policy-specific Content Protection steps in the sensitive-content article. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
+- [supported, minor] controls[2].governs; What it is: Give or request control table row / applicability: Participants can give or request control follows the assigned user and governs giving, receiving or requesting control of a shared desktop or window. | Found: This setting is a per-user policy that controls whether users with this assigned policy can give, be given, or request control of the shared desktop or window. | Fix: Add this note: 'Microsoft's presenter-management article describes Participants can give or request control as following the assigned user; the Set-CsTeamsMeetingPolicy reference instead describes AllowParticipantGiveRequestControl as applying during meetings scheduled by that user.' The conflicting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/meeting-who-present-request-control
+- [supported, minor] controls[4].api / command: The content-sharing article documents Set-CsTeamsMeetingPolicy -AllowCollaborativeAnnotations $true to enable annotations. | Found: To enable Collaborative Annotations using PowerShell, set the -AllowCollaborativeAnnotations parameter to $true from Set-CsTeamsMeetingPolicy: | Fix: Add this note: 'The content-sharing article documents -AllowCollaborativeAnnotations; the current Set-CsTeamsMeetingPolicy reference instead lists -AllowAnnotations for the Annotation feature and does not list -AllowCollaborativeAnnotations.' The conflicting reference is https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing
 -->

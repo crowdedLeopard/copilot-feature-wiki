@@ -101,19 +101,23 @@ changes:
     note: "Corrected archive storage figures to depend on the licence (50 GB for Exchange Online Plan 1 and similar plans; 100 GB rising to 1.5 TB for Plan 2), removed an unsupported storage statement, and described retention behaviour as today's."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Reworded the controls note to say the Outlook for Mac preferences page documents no online archive preference, rather than that no such preference exists."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 71
-  unconfirmed: 1
+  claims: 67
+  confirmed: 67
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "64a068377a9d50756cd85257052f6046"
+  attempts: 0
+  hash: "a865b1c6641784b48ddcbb73ee8d15b2"
 ---
 
 ## What's changing
@@ -195,7 +199,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 </tbody>
 </table>
 
-No Outlook for Mac preference governs the online archive: the Outlook for Mac preferences page lists none at the time of writing (December 2026). The controls that decide what Mac users will see are on the Exchange side: whether a mailbox has an archive, and which retention policy moves items into it.
+The Outlook for Mac preferences page documents no online archive preference at the time of writing (December 2026). The controls that decide what Mac users will see are on the Exchange side: whether a mailbox has an archive, and which retention policy moves items into it.
 
 A mailbox can have only one MRM retention policy at a time, and the Default MRM Policy is applied automatically to new Exchange Online mailboxes. Enabling or disabling an archive needs the Mail Recipients role. After an archive is disabled it can be reconnected within 30 days; after that its contents are permanently deleted, so do not disable archives to hide calendar items.
 
@@ -211,10 +215,4 @@ A mailbox can have only one MRM retention policy at a time, and the Default MRM 
 risk: Low. The roadmap describes Outlook for Mac reaching calendar items in the user's own archive mailbox; today, existing Exchange Online archive and retention policy settings determine which mailboxes have an archive and what moves into it.
 cost: Low. No licence or price specific to this feature is published; the archive mailbox it relies on comes with plans such as Exchange Online Plan 2 and Microsoft 365 E3, or as the Exchange Online Archiving add-on for plans such as Exchange Online Plan 1.
 impact: Low. Noticed by Outlook for Mac users whose archive mailbox holds calendar items, for example items moved there by the default two-year move-to-archive tag.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: opening sentence / absence: No Outlook for Mac preference governs the online archive. | Found: Searched: Outlook for Mac calendar online archive feature enable disable PowerShell Set-CASMailbox preference calendar archive. Read Mac preferences, client features and archive enablement; searched Set-CASMailbox. No source states that no preference exists. | Fix: Replace 'No Outlook for Mac preference governs the online archive: the Outlook for Mac preferences page lists none at the time of writing (December 2026).' with 'The Outlook for Mac preferences page documents no online archive preference at the time of writing (December 2026).' Keep controls[0] as a documentation-gap row, not a claim that no preference exists.
 -->

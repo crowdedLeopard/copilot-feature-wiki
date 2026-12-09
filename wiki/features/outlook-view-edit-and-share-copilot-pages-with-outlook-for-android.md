@@ -58,6 +58,15 @@ sources:
   - title: "Use sensitivity labels with Microsoft Loop"
     url: "https://learn.microsoft.com/purview/sensitivity-labels-loop"
     kind: "learn"
+  - title: "Supported Copilot resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-copilot-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Create configurationMonitor"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
 videos: []
 related: ["copilot-notebooks","outlook-chat-for-outlook-ios-and-android","outlook-summarize-email-with-copilot-chat-in-outlook","m365-copilot-access-copilot-chat-in-your-m365-apps"]
 controls:
@@ -67,8 +76,11 @@ controls:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Create and view Copilot Pages and Copilot Notebooks"
       docs: "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration"
-    api: null
-    note: "Applies to All users or a chosen group. Existing pages stay viewable and editable. Microsoft has not said whether Outlook for Android checks this setting."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "Applies to All users or a chosen group. Existing pages stay viewable and editable. Microsoft has not said whether Outlook for Android checks this setting. Graph is preview and tenant-level only; body sets mode and properties.value."
   - governs: "Whether Loop components, including shared Copilot Pages, can be created and viewed in Outlook"
     scope: "group"
     ui:
@@ -95,19 +107,23 @@ changes:
     note: "Corrected the default when the Copilot Pages policy is not configured (OneDrive creation exception), replaced the app protection gap with Intune's documented coverage of Outlook, added the scope step to both admin paths and removed the audit checklist step."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the automation for the Copilot Pages Cloud Policy setting: replaced the claim that no Graph operation exists with Microsoft's preview Graph TCM applyOnce call, which works for tenant-level policies only."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "92590c126ea53df70c3347d6e78331b3"
+  contradicted: 0
+  attempts: 0
+  hash: "402ddbc08960e3c44d34ccc4f33c05e5"
 ---
 
 ## What's changing
@@ -180,7 +196,7 @@ Microsoft has not said what happens on arrival: whether the capability reaches e
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and use Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Applies to All users or a chosen group. Existing pages stay viewable and editable. Microsoft has not said whether Outlook for Android checks this setting.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and use Copilot Pages and Copilot Notebooks</strong><br><small>Group</small><br><small class="controls__note">Applies to All users or a chosen group. Existing pages stay viewable and editable. Microsoft has not said whether Outlook for Android checks this setting. Graph is preview and tenant-level only; body sets mode and properties.value.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Copilot Pages and Copilot Notebooks <a href="https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Loop components, including shared Copilot Pages, can be created and viewed in Outlook</strong><br><small>Group</small><br><small class="controls__note">Copilot Pages need Loop components to appear as interactive components in Outlook. Microsoft describes Pages as independent of Loop. Not stated for Outlook for Android.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Create and view Loop files in Outlook <a href="https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Outlook for iOS and Android app configuration setting for Copilot Pages</strong><br><small>App</small><br><small class="controls__note">The Outlook for iOS and Android app configuration reference lists no Copilot, Pages or Loop key at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -188,7 +204,7 @@ Microsoft has not said what happens on arrival: whether the capability reaches e
 
 Both Cloud Policy settings are set in the Microsoft 365 Apps admin center (config.office.com, also reachable in the Microsoft Intune admin center). The recommended role is Office Apps Administrator; Security Administrator and Global Administrator can also manage them. A configuration applies to All users or chosen groups. Where several configurations apply, priority decides, and "0" is the highest.
 
-Disabling the Copilot Pages setting stops new pages without deleting existing ones, which users can still view and edit if they have permission. Microsoft describes Copilot Pages as independent of Loop, enabled or disabled separately; without Loop components, pages are interactive only in the Microsoft Copilot app and supported chat experiences. For Outlook, the **Create and view Loop files in Microsoft apps that support Loop** setting is checked first, then **Create and view Loop files in Outlook**. Microsoft Learn documents no PowerShell or Graph operation for Cloud Policy settings at the time of writing (December 2026).
+Disabling the Copilot Pages setting stops new pages without deleting existing ones, which users can still view and edit if they have permission. Microsoft describes Copilot Pages as independent of Loop, enabled or disabled separately; without Loop components, pages are interactive only in the Microsoft Copilot app and supported chat experiences. For Outlook, the **Create and view Loop files in Microsoft apps that support Loop** setting is checked first, then **Create and view Loop files in Outlook**. Microsoft documents preview Graph Tenant Configuration Management (TCM) automation for the Copilot Pages setting in tenant-level policies only; it fails if the setting is configured in any group-level policy. An `applyOnce` configuration monitor sets it through a baseline resource with resourceType `microsoft.copilot.copilotpagesnotebooks`, resourceVersion 1, and properties.value as the string `0` (disable) or `1` (enable). The calling app needs delegated `ConfigurationMonitoring.ReadWrite.All`; the TCM service principal needs delegated `CopilotPolicySettings.ReadWrite`, and the signed-in user needs AI Administrator.
 
 For data protection, Microsoft's compliance summary lists sensitivity labels for Copilot Pages, DLP rules with policy tips, and retention policies for all SharePoint sites as enforced for all Copilot Pages. See [Summary of governance, lifecycle, and compliance capabilities](https://learn.microsoft.com/microsoft-365/loop/cpcn-compliance-summary).
 
@@ -205,8 +221,8 @@ cost: Low. Copilot Pages need a OneDrive licence and an active OneDrive site, an
 impact: Medium. Users of Outlook for Android who work with Copilot Pages see a new way to open and share them. Other users and other clients are not affected.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls table and final Cloud Policy paragraph / absence: Microsoft documents no Graph automation for the Pages Cloud Policy setting, or for Cloud Policy settings generally. | Found: The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings. TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center. | Fix: Replace the blanket Graph-absence sentence with: 'Microsoft documents preview Graph TCM automation for the Copilot Pages setting in tenant-level policies only; it fails if the setting is configured in any group-level policy.' Set controls[0].api to kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Append to its note: 'Preview, tenant-level automation only: mode is applyOnce; baseline.resources uses resourceType microsoft.copilot.copilotpagesnotebooks, resourceVersion 1, and properties.value as the string 0 (disable) or 1 (enable). The target setting must not be configured in any group-level policy. The calling app needs delegated ConfigurationMonitoring.ReadWrite.All; the TCM service principal needs delegated CopilotPolicySettings.ReadWrite, and the signed-in user needs AI Administrator.' Cite https://learn.microsoft.com/graph/utcm-copilot-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Do not imply this API supports group-scoped configuration or establishes Android-specific enforcement. | Source: https://learn.microsoft.com/graph/utcm-copilot-resources
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support / behaviour: A tenant disabling Loop in Outlook may see hyperlinks instead of interactive components. | Found: Existing messages will no longer render as an interactive Loop component, instead they render as a hyperlink. No interactive content will be displayed within the app that Loop components are disabled. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/loop-components-teams to sources for the hyperlink fallback statement. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-components-teams
 -->

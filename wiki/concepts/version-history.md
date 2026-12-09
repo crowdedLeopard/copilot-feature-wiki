@@ -5,7 +5,7 @@ slug: "version-history"
 summary: "Version history limits decide how many earlier versions of each file a SharePoint document library or OneDrive account keeps, and for how long. Administrators use them, and trim jobs, to balance restore options against storage quota."
 created: "2026-12-09"
 updated: "2026-12-09"
-version: 1
+version: 2
 tags: ["version-history","sharepoint","onedrive","data-lifecycle-management","retention","powershell","admin-controls","cost-management"]
 covers: []
 sources:
@@ -42,6 +42,12 @@ sources:
   - title: "SharePoint Storage report"
     url: "https://learn.microsoft.com/microsoft-365/admin/activity-reports/sharepoint-storage-reports"
     kind: "learn"
+  - title: "Set-SPOTenant"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
+    kind: "learn"
+  - title: "Enable and configure versioning for a list or library"
+    url: "https://support.microsoft.com/en-us/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37"
+    kind: "docs"
 related: ["retention","m365-archive","microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re","sharepoint-optimizing-version-history-for-lists-and-libraries","onedrive-collaborate-on-markdown-files-with-co-authoring-and-autosave"]
 controls:
   - governs: "Default version history limits (Automatic or Manual) for new document libraries and OneDrive accounts"
@@ -59,19 +65,19 @@ controls:
     scope: "tenant"
     ui:
       surface: "SharePoint admin center"
-      path: "Settings > Version history limits > Manually > Number of major versions"
+      path: "Settings > Version history limits > Manually > Delete versions after this period of time"
       docs: "https://learn.microsoft.com/sharepoint/set-default-org-version-limits"
     api:
       kind: "powershell"
       call: "Set-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit <int> -ExpireVersionsAfterDays <int>"
       docs: "https://learn.microsoft.com/sharepoint/set-default-org-version-limits"
-    note: "UI accepts 100 to 50,000 major versions; ExpireVersionsAfterDays 0 means no expiration."
+    note: "The Number of major versions box on the same page accepts 100 to 50,000; ExpireVersionsAfterDays 0 means no expiration."
   - governs: "Version limits for specific file types across the organisation"
     scope: "tenant"
     ui: null
     api:
       kind: "powershell"
-      call: "Set-SPOTenant -FileTypesForVersionExpiration <file-types>"
+      call: "Set-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit <int> -ExpireVersionsAfterDays <int> -FileTypesForVersionExpiration <file-types>"
       docs: "https://learn.microsoft.com/sharepoint/set-default-org-version-limits"
     note: "Microsoft states only PowerShell is currently supported."
   - governs: "Version history limits for a site's new and existing document libraries"
@@ -84,12 +90,15 @@ controls:
     note: "PowerShell only. Updates to existing libraries run as a background job that can take up to 24 hours."
   - governs: "Version history limits for one document library"
     scope: "other"
-    ui: null
+    ui:
+      surface: "SharePoint"
+      path: "library > Settings > Library Settings > Versioning settings"
+      docs: "https://support.microsoft.com/en-us/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37"
     api:
       kind: "powershell"
       call: "Set-SPOListVersionPolicy -Site <site-url> -List <library-name> -EnableAutoExpirationVersionTrim $true"
       docs: "https://learn.microsoft.com/sharepoint/library-version-limits"
-    note: "Library scope. Site owners can also configure library versioning in library settings, documented on Microsoft Support."
+    note: "Library scope. The library settings UI configures the number of versions to retain."
   - governs: "Version storage usage report for a site, used for what-if analysis"
     scope: "site"
     ui: null
@@ -121,18 +130,22 @@ changes:
     note: "New concept page explaining SharePoint and OneDrive version history limits, trim jobs, their licensing and controls."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 6 of 84 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-09"
+    note: "Corrected: lowered library counts can trim existing versions; versions count towards storage, not as full copies; file-type command gains its limit parameters; library settings path and manual expiration path added; unsupported Purview link and a checklist item removed."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 77
-  unconfirmed: 1
-  contradicted: 6
-  attempts: 1
-  hash: "556240ed27258a6a3dc888b88a064e61"
+  claims: 90
+  confirmed: 90
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "530eb8158b128d6fec31a8032ffa1cb2"
 ---
 
 ## What it is
@@ -155,13 +168,13 @@ In the admin centre the count can be 100 to 50,000 major versions. Limits can al
 
 ### Trim jobs
 
-Changing a limit does not remove the versions already stored. To reduce existing version storage, an administrator queues a background **trim job** on a site, library or OneDrive account, or, in public preview, across the whole tenant. A version storage usage report and a what-if analysis estimate the effect before anything is deleted.
+Changing organisation defaults does not trim existing versions. Lowering a library count limit can gradually delete existing versions when the file is updated. To reduce existing version storage, an administrator queues a background **trim job** on a site, library or OneDrive account, or, in public preview, across the whole tenant. A version storage usage report and a what-if analysis estimate the effect before anything is deleted.
 
 ## Why it matters
 
-Versions are full copies held in SharePoint storage, so the limits decide both how far back a user can undo a mistake and how much of the tenant's storage quota version history uses. Microsoft warns that count-only limits can lead to high quota consumption where many files are heavily edited or the limit is set too high, while short expiration limits can leave a file that has not been edited recently with no versions at all.
+Versions contribute to SharePoint storage usage, so the limits decide both how far back a user can undo a mistake and how much of the tenant's storage quota version history uses. Microsoft warns that count-only limits can lead to high quota consumption where many files are heavily edited or the limit is set too high, while short expiration limits can leave a file that has not been edited recently with no versions at all.
 
-The limits also interact with compliance. Content under a Microsoft Purview retention policy or eDiscovery hold ignores library limits until the retention period ends or the hold is released, so trimming does not reclaim that storage. See [Microsoft Purview retention](/concepts/retention/) and the planned [Purview setting to allow trimming of retained versions](/features/microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re/).
+The limits also interact with compliance. Content under a Microsoft Purview retention policy or eDiscovery hold ignores library limits until the retention period ends or the hold is released, so trimming does not reclaim that storage. See [Microsoft Purview retention](/concepts/retention/).
 
 ## Cost and licensing
 
@@ -189,10 +202,10 @@ Tenant-level trimming (public preview) requires a SharePoint Advanced Management
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Default version history limits (Automatic or Manual) for new document libraries and OneDrive accounts</strong><br><small>Tenant</small><br><small class="controls__note">Global or SharePoint admin. Applies to new libraries and OneDrive accounts only; does not trim existing versions.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Version history limits › Automatically <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Manual count and expiration limits for new document libraries and OneDrive accounts</strong><br><small>Tenant</small><br><small class="controls__note">UI accepts 100 to 50,000 major versions; ExpireVersionsAfterDays 0 means no expiration.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Version history limits › Manually › Number of major versions <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit &lt;int&gt; -ExpireVersionsAfterDays &lt;int&gt;</code> <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Version limits for specific file types across the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states only PowerShell is currently supported.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -FileTypesForVersionExpiration &lt;file-types&gt;</code> <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Manual count and expiration limits for new document libraries and OneDrive accounts</strong><br><small>Tenant</small><br><small class="controls__note">The Number of major versions box on the same page accepts 100 to 50,000; ExpireVersionsAfterDays 0 means no expiration.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Settings › Version history limits › Manually › Delete versions after this period of time <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit &lt;int&gt; -ExpireVersionsAfterDays &lt;int&gt;</code> <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Version limits for specific file types across the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states only PowerShell is currently supported.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit &lt;int&gt; -ExpireVersionsAfterDays &lt;int&gt; -FileTypesForVersionExpiration &lt;file-types&gt;</code> <a href="https://learn.microsoft.com/sharepoint/set-default-org-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Version history limits for a site's new and existing document libraries</strong><br><small>Site</small><br><small class="controls__note">PowerShell only. Updates to existing libraries run as a background job that can take up to 24 hours.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSite -Identity &lt;site-url&gt; -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/site-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Version history limits for one document library</strong><br><small class="controls__note">Library scope. Site owners can also configure library versioning in library settings, documented on Microsoft Support.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOListVersionPolicy -Site &lt;site-url&gt; -List &lt;library-name&gt; -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/library-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Version history limits for one document library</strong><br><small class="controls__note">Library scope. The library settings UI configures the number of versions to retain.</small></td><td data-label="Admin UI"><strong>SharePoint</strong><br>library › Settings › Library Settings › Versioning settings <a href="https://support.microsoft.com/en-us/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOListVersionPolicy -Site &lt;site-url&gt; -List &lt;library-name&gt; -EnableAutoExpirationVersionTrim $true</code> <a href="https://learn.microsoft.com/sharepoint/library-version-limits" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Version storage usage report for a site, used for what-if analysis</strong><br><small>Site</small><br><small class="controls__note">Deletes nothing; run before a trim job.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SPOSiteFileVersionExpirationReportJob -Identity &lt;site-url&gt; -ReportUrl &lt;report-url&gt;</code> <a href="https://learn.microsoft.com/sharepoint/tutorial-generate-version-usage-report" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Trimming existing versions on a site, library or OneDrive account</strong><br><small>Site</small><br><small class="controls__note">SharePoint Administrator. Deleted versions bypass the recycle bin. New-SPOListFileVersionBatchDeleteJob targets one library.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SPOSiteFileVersionBatchDeleteJob -Identity &lt;site-url&gt; -Automatic</code> <a href="https://learn.microsoft.com/sharepoint/trim-versions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Applying the tenant version policy and trimming existing versions across all sites</strong><br><small>Tenant</small><br><small class="controls__note">Public preview. Needs a SharePoint Advanced Management or Copilot licence. One job per tenant. -CollectVersionData gathers data for what-if analysis.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-SPOTenantApplyFileVersionPolicyJob -TrimVersions</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/new-spotenantapplyfileversionpolicyjob" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -211,7 +224,6 @@ None of these controls overrides a retention policy, eDiscovery hold or record. 
 - Identify sites and libraries that break inheritance from the organisation default before planning any tenant-wide change.
 - Generate a version storage usage report and run a what-if analysis before queuing any trim job.
 - Confirm a backup exists for content you intend to trim.
-- Check whether large sites are under retention policies or holds, which keep their versions regardless of limits.
 - Confirm your SharePoint Advanced Management or Copilot licensing before relying on tenant-level trimming.
 
 ## Open questions
@@ -220,17 +232,8 @@ None of these controls overrides a retention policy, eDiscovery hold or record. 
 - The organisation limits page says trimming at the organisation level is not supported, while the trim page documents a tenant-level preview: which statement will Microsoft keep?
 - Can site owners set site-level limits themselves, as the overview says, when the site procedure is PowerShell only and connects as a SharePoint Administrator?
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: Trim jobs / behaviour: Changing a limit does not remove the versions already stored. | Found: When library level count limits are updated, if existing versions exceed the new count limit, then those versions are gradually trimmed when the file is updated. | Fix: Replace 'Changing a limit does not remove the versions already stored' with 'Changing organisation defaults does not trim existing versions. Lowering a library count limit can gradually delete existing versions when the file is updated.' This also resolves the conflict with the page's Lowered counts trim gradually bullet. | Source: https://learn.microsoft.com/sharepoint/library-version-limits
-- [contradicted, blocker] Why it matters: opening sentence / behaviour: Versions are full copies held in SharePoint storage. | Found: SharePoint stores only the changes between files to optimize storage requirements however versioning does contribute to site quotas | Fix: Replace 'Versions are full copies held in SharePoint storage' with 'Versions contribute to SharePoint storage usage'. Do not equate storage-quota accounting with the physical storage mechanism. | Source: https://learn.microsoft.com/compliance/anz/e8-backups
-- [contradicted, blocker] controls[2].api / command: Set-SPOTenant -FileTypesForVersionExpiration <file-types> is the operation that configures the file-type version limits. | Found: It is used in combination with the following parameters: - EnableAutoExpirationVersionTrim - MajorVersionLimit - ExpireVersionsAfterDays | Fix: Replace the call with 'Set-SPOTenant -EnableAutoExpirationVersionTrim $false -MajorVersionLimit <int> -ExpireVersionsAfterDays <int> -FileTypesForVersionExpiration <file-types>' in front matter and the rendered table. These parameters choose the actual limits; FileTypesForVersionExpiration alone only identifies the file types. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant
-- [contradicted, blocker] controls[4].ui / absence: No UI is documented for configuring a document library's version history limits. | Found: Select Settings ... and then select List Settings or Library Settings. ... On the Settings page, select Versioning settings. ... Limit the number of versions and drafts to retain. | Fix: Replace controls[4].ui null with surface 'SharePoint', path 'library > Settings > Library Settings > Versioning settings', and docs 'https://support.microsoft.com/en-us/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37'. State that this UI configures the version count; update the rendered table too. The row's existing note already acknowledges this UI. | Source: https://support.microsoft.com/en-us/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37
-- [unsupported, blocker] Why it matters: link to planned Purview setting / availability: Microsoft plans a Purview setting that allows trimming retained versions. | Found: Searched: Microsoft Purview enable version trimming data covered retention policies version trimming retained versions. Read retention-policies-sharepoint excerpts and document-library-version-history-limits; neither documents this planned setting. A linked wiki briefing is not evidence. | Fix: Remove the clause 'and the planned [Purview setting to allow trimming of retained versions](/features/microsoft-purview-data-lifecycle-management-enable-version-trimming-for-data-covered-by-re/)' from Why it matters. No Microsoft page read supports the planned availability; retain the retention concept link.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Automatic and Manual limits; controls[2].note / behaviour: Version limits can differ by file type and are configured with PowerShell only. | Found: Currently only PowerShell is supported. You can run Set-SPOTenant with the FileTypesForVersionExpiration argument to change the limit for a specific file type. | Fix: Add 'The Set-SPOTenant file-type override parameter is documented as preview and may not be available in your tenant' to controls[2].note and qualify the file-type sentence accordingly. The parameter reference states this at https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant#-filetypesforversionexpiration. | Source: https://learn.microsoft.com/sharepoint/set-default-org-version-limits
-- [supported, minor] controls[1].ui / admin-path: Manual count and expiration settings are reached through Settings > Version history limits > Manually > Number of major versions. | Found: Enter a value between 100 and 50,000 in the Number of major versions box. ... Select one of the preset values for Delete versions after this period of time drop-down option. | Fix: The path reaches the count control but leaves off the expiration control on the same page. Replace it with 'Settings > Version history limits > Manually > Delete versions after this period of time' and retain the count-box detail in the note, following https://learn.microsoft.com/sharepoint/set-default-org-version-limits. | Source: https://learn.microsoft.com/sharepoint/set-default-org-version-limits
-- [contradicted, minor] sources; What it is; controls[4].note / consistency: All Microsoft pages relied on for the page's documented facts are included in its sources. | Found: The page says library versioning is 'documented on Microsoft Support', but sources contains no Microsoft Support page; the opening version-history explanation is supported by that page and version-overview. | Fix: Add these sources together: https://support.microsoft.com/en-us/office/enable-and-configure-versioning-for-a-list-or-library-1555d642-23ee-446a-990a-bcab618c7a37 and https://learn.microsoft.com/sharepoint/version-overview. Also cite https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant for the file-type preview qualification. No other new coverage is required.
-- [contradicted, minor] What to check: retention policies or holds / consistency: Every control the checklist tells readers to check has a controls-table row. | Found: What to check says 'Check whether large sites are under retention policies or holds'; the controls table contains version-limit, report and trim-job rows, but no retention-policy or hold row. | Fix: Remove the retention-policy/hold checklist bullet, whose subject is already covered in Why it matters and Risks and limits. It names a control with no table row; do not add a new control row as part of this correction.
+- [supported, minor] Governance controls: site cmdlet role / role: The site procedure connects as a SharePoint Administrator. | Found: Connect to SharePoint as a SharePoint Administrator in Microsoft 365. | Fix: After the sentence about connecting as a SharePoint Administrator, add: 'The Set-SPOSite reference additionally requires the caller to be a site collection administrator.' Add https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-sposite to sources; its description says, 'You must be a SharePoint Online administrator and be a site collection administrator to run the cmdlet.' | Source: https://learn.microsoft.com/sharepoint/site-version-limits
 -->

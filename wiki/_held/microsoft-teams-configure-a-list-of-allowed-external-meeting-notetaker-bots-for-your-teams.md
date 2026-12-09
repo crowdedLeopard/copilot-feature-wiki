@@ -95,18 +95,20 @@ changes:
     note: "Corrected after verification: removed the unsupported statement that the target moved from January CY2027, and the Data exposure bullet now uses Learn's wording that external bots may store meeting data outside the organisation's compliance boundaries."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 5 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 8
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-09"
   version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 63
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 5
+  attempts: 1
   hash: "385fb622b06f4c0ac217a3f78b5ddb7f"
 ---
 
@@ -207,4 +209,14 @@ For the approval option, Learn advises configuring meeting lobby settings so tha
 risk: Low. This is a new control over external bots and Microsoft has not stated its default, so exposure is rated on today's behaviour continuing, where the default meeting policy option holds detected bots in the lobby until they are explicitly admitted.
 cost: Low. The only cost the sources show is admin time to vet bots, build the list and brief organisers; no licence or meter for the list is published beyond the Teams licence each user needs.
 impact: Low. Teams admins and security teams see the control; organisers and bot users notice only where a policy blocks or admits a bot, and Microsoft has not said whether anything changes before an admin configures it.
+-->
+
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].ui and controls[0].api; Governance controls; Governance guidance: At rollout / absence: Microsoft Learn documents neither an admin setting nor a PowerShell parameter or API for the allowed-bots list. | Found: ### -AllowedExternalBotAppIds Specifies the Microsoft Entra application (client) IDs of external meeting bots to allow in meetings governed by this policy. Other meeting policies and admission requirements still apply. | Fix: Keep controls[0].ui null, but set controls[0].api to powershell, call 'Set-CsTeamsMeetingPolicy -Identity <policy name> -ExternalBotAccessMode RequireApprovalWhenDetected -AllowedExternalBotAppIds <bot application IDs>', with https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps as docs. Replace repeated claims that no API or control is documented with: 'Learn documents -AllowedExternalBotAppIds for organizations where the external bot allowlist feature is enabled. It requires ExternalBotAccessMode to be RequireApprovalWhenDetected or BlockDetectedBots; other meeting policies and admission requirements still apply. An admin-center path for the list is not yet documented.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [contradicted, blocker] controls[0].note and scope; Scope; Governance guidance: At rollout; Open questions / absence: The allowlist's configuration and meeting-policy assignment scope are not yet documented. | Found: The Set-CsTeamsMeetingPolicy cmdlet allows administrators to update existing meeting policies that can be assigned to particular users to control Teams features related to meetings. | Fix: Set controls[0].scope to 'user'. Replace the configuration and assignment-scope absence in its note, Scope, the rollout checklist and Open questions with: 'The allowlist is configured on a Teams meeting policy through -AllowedExternalBotAppIds and applies to meetings governed by that policy. Meeting policies can be assigned to particular users. The parameter is available only in organizations where the feature is enabled.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [contradicted, blocker] Security & identity; What's changing; Open questions / absence: Microsoft has not said how a bot is identified or named on the list. | Found: Specifies the Microsoft Entra application (client) IDs of external meeting bots to allow in meetings governed by this policy. | Fix: Replace the identity absence and the question asking whether entries are named by vendor or app with: 'Entries use the bot's Microsoft Entra application (client) ID in GUID format.' In What's changing, replace the obsolete roadmap-only discussion of naming with the same documented fact. Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [contradicted, blocker] Security & identity; Open questions / absence: Whether registration is required for bots on the allowlist remains undocumented. | Found: Each ID is validated against the registered bot catalog when the list is saved. Invalid, duplicate, or unregistered IDs are rejected. | Fix: Replace 'It does not say whether the allow list will use registration' and the question about whether only registered bots can be allowed with: 'The PowerShell reference says entries are validated against the registered bot catalog when saved, and unregistered IDs are rejected.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
+- [contradicted, blocker] What's changing; controls[0].note / absence: Microsoft Learn does not describe this feature yet, so its behavior is known only from the roadmap. | Found: Use **AllowedExternalBotAppIds** to configure an allowlist of registered bots when this parameter is `RequireApprovalWhenDetected` or `BlockDetectedBots`. | Fix: Replace the roadmap-only framing in What's changing and controls[0].note with: 'The roadmap still lists the feature as In development, targeted for March CY2027. Learn now documents an allowlist through Set-CsTeamsMeetingPolicy -AllowedExternalBotAppIds, available only to organizations where the feature is enabled.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps and retain the roadmap attribution for the target. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 -->

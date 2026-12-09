@@ -17,14 +17,17 @@ impact: "medium"
 defaultState: "unknown"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published for this feature. Microsoft's analytics page says all Engage analytics features need Viva Engage Premium (bundled with Viva Suite and Employee Communications and Communities), while some community analytics are available without it."
+  model: "included"
+  notes: "The tier for this update's additions is not yet published. Microsoft's analytics page says all Engage analytics features need Viva Engage Premium (bundled with Viva Suite and Employee Communications and Communities), while some community analytics are available without it."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["viva-engage","analytics","privacy","adoption"]
 sources:
   - title: "View and manage analytics in Viva Engage"
     url: "https://learn.microsoft.com/viva/engage/analytics"
     kind: "learn"
+  - title: "Track engagement in Viva Engage with analytics"
+    url: "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895"
+    kind: "docs"
   - title: "Filter Viva Engage analytics"
     url: "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering"
     kind: "learn"
@@ -54,11 +57,6 @@ controls:
       docs: "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering"
     api: null
     note: "Engage network admins. Not confirmed to include a frequent contributor setting."
-  - governs: "Whether frequent contributor analytics is shown, and to whom"
-    scope: "tenant"
-    ui: null
-    api: null
-    note: "Microsoft Learn documents no setting specific to this feature at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-09"
 updated: "2026-12-09"
@@ -68,19 +66,23 @@ changes:
     note: "New briefing: frequent contributor analytics in Viva Engage, known so far only from the roadmap item; target April CY2026 has passed with status In development."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: removed the claim that no frequent contributor setting exists, as Microsoft documents that Engage network admins can disable frequent contributors in network analytics; licensing model set to included."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 45
+  confirmed: 44
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "bf2f2190d8ca61b45f532b3b817d3cc2"
+  attempts: 2
+  hash: "ac3735764ded8f6d9f21adeeefd264fc"
 ---
 
 ## What's changing
@@ -93,7 +95,7 @@ The roadmap record lists the item as In development, targeted for April CY2026, 
 
 ## Why it matters
 
-Analytics about who contributes most are about individual people, not only aggregate activity. If the redesigned view names or ranks employees, the people who open it may see more detail about colleagues' posting habits than they do today, which in some organisations needs a privacy or works council review before it is shown. Microsoft has not said whether the new metrics identify individuals.
+Microsoft already documents frequent contributors in community and network analytics; the network view shows the top 100 leaders and employees who post most often ([Track engagement in Viva Engage with analytics](https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895)). If the redesigned view names or ranks employees, the people who open it may see more detail about colleagues' posting habits than they do today, which in some organisations needs a privacy or works council review before it is shown. Microsoft has not said whether the new metrics identify individuals.
 
 Microsoft has not stated what happens on arrival, and no source says the update needs to be switched on. Because it changes analytics that already exist, plan on the basis that the redesign may simply appear, and brief the people who use these figures for community or adoption reporting so that a change in the numbers is not read as a change in activity.
 
@@ -110,7 +112,7 @@ Microsoft has not stated what happens on arrival, and no source says the update 
 
 **Change & support**
 - A redesigned view with more metrics may change the figures community managers report on, which can prompt questions to the Engage admin team.
-- Microsoft Learn documents no setting specific to frequent contributor analytics at the time of writing (December 2026). The nearest control is the network-wide **Analytics and AI** page in the Viva Engage admin center (row 1 of the table).
+- Microsoft documents that Engage network admins can disable frequent contributors in network analytics through the Engage admin center ([Track engagement in Viva Engage with analytics](https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895)). The precise navigation path and an API for that switch are not documented at the time of writing (December 2026).
 
 ## Cost and licensing
 
@@ -152,18 +154,17 @@ Microsoft has not stated what happens on arrival, and no source says the update 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Community analytics feature settings for the Engage network</strong><br><small>Tenant</small><br><small class="controls__note">Engage network admins. Not confirmed to include a frequent contributor setting.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup &amp; Configuration › Analytics and AI <a href="https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether frequent contributor analytics is shown, and to whom</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to this feature at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Engage network admins use the **Analytics and AI** page for community analytics feature settings; the same Learn page also reaches analytics settings as **Setup & configuration > Manage analytics**. Microsoft has not said whether a frequent contributor setting will appear there. Microsoft Learn documents no API for these analytics settings at the time of writing (December 2026): the Viva Engage API in Microsoft Graph manages communities and roles, and the Viva feature access management table lists AI Summarization as its Viva Engage feature. For comparison, campaign analytics has an organisation-wide switch on the **Manage analytics** interface for the top content creator feature, which displays employees and leaders who create the most campaign posts; that switch is documented for campaign analytics only.
+Engage network admins use the **Analytics and AI** page for community analytics feature settings; the same Learn page also reaches analytics settings as **Setup & configuration > Manage analytics**. Microsoft documents that Engage network admins can disable frequent contributors in network analytics through the Engage admin center ([Track engagement in Viva Engage with analytics](https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895)). The precise navigation path and an API for that switch are not documented at the time of writing (December 2026). Microsoft Learn documents no API for these analytics settings at the time of writing (December 2026): the Viva Engage API in Microsoft Graph manages communities and roles, and the Viva feature access management table lists AI Summarization as its Viva Engage feature. For comparison, campaign analytics has an organisation-wide switch on the **Manage analytics** interface for the top content creator feature, which displays employees and leaders who create the most campaign posts; that switch is documented for campaign analytics only.
 
 ## Open questions
 
 - Which metrics will frequent contributor analytics add, and do they identify individual employees? Watch the roadmap item and Message center.
 - Which dashboard holds it (community, network or another), and which roles can see it?
 - Does it need Viva Engage Premium, or is it part of the analytics available without it?
-- Will network admins get a switch, like the top content creator setting for campaigns, to turn it off or limit who sees it?
+- Will this update change the existing network frequent-contributors disable control or add audience scoping?
 - Is the April CY2026 target still current, given the status still reads In development?
 
 <!-- rationale
@@ -175,8 +176,5 @@ impact: Medium. People who read Engage analytics, such as community admins, netw
 <!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui and .api; Risk assessment: Change & support; Governance controls; Open questions / absence: No feature-specific control over whether frequent contributor analytics is shown is documented. | Found: All metrics reflect the activity of each frequent contributor. Engage network admins can disable this feature through the Engage admin center. | Fix: Remove controls[1] and its rendered row: the absence of an exact navigation path does not establish that no UI control exists. Replace the corresponding no-setting statements in the prose with: 'Microsoft documents that Engage network admins can disable frequent contributors in network analytics through the Engage admin center. The precise navigation path and an API for that switch are not documented in the sources checked.' Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895. Replace the switch question with: 'Will this update change the existing network frequent-contributors disable control or add audience scoping?' | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Contributor analytics concern individual people rather than only aggregate activity. | Found: Shows the top 100 leaders and employees across your network who post most often. | Fix: Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895 and replace the opening sentence with: 'Microsoft already documents frequent contributors in community and network analytics; the network view shows the top 100 leaders and employees who post most often.' Keep questions about which metrics this planned update adds separate from these documented existing capabilities. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: To use all analytics features, users must have Viva Engage Premium [...] Users without those licenses can still access conversations, live events, and some community analytics | Fix: Set licensing.model to 'included', retaining the existing general analytics licensing explanation and the caveat that the tier for this update's additions is not published. Under the standard, uncertainty about a new view's precise tier does not make the product's published entitlement model unknown. | Source: https://learn.microsoft.com/viva/engage/analytics
+- [contradicted, blocker] Cost and licensing: Licence, first sentence / licensing: Microsoft has not published which licence tier frequent contributor analytics needs. | Found: Community admins in premium licensed networks can see advanced analytics such as Time saved, People helped, Frequent contributors and Dormant conversations. | Fix: Replace the first sentence with: "The licence tier for this update's new metrics is not yet published; Microsoft documents existing community frequent-contributor analytics as an advanced feature for community admins in premium-licensed networks." Retain the existing support article citation. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
 -->

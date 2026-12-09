@@ -82,18 +82,20 @@ changes:
     note: "New briefing: intelligent recap draws on on-screen content per the roadmap; recap and screen sharing policies, and the gaps Learn leaves, described."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 53
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "2e86ace09601303c153997d2ab7c7e05"
 ---
 
@@ -193,11 +195,13 @@ cost: Low. Intelligent recap already needs a Teams Premium or Microsoft Copilot 
 impact: Medium. People who read intelligent recaps, which needs a Teams Premium or Microsoft Copilot licence, notice richer summaries; presenters whose screens feed them are affected too.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance guidance: After rollout; Governance controls / command: The cmdlet reference says AllowIntelligentRecap has not been fully released and has no effect, disagreeing with the admin page. | Found: Set this parameter to `$false` to turn off Intelligent Recap for meetings with or without a saved transcript. ... For newly created meetings that save a transcript, Teams honors the configured value of this policy. | Fix: Remove 'its reference says the parameter has no effect yet' from the structured and rendered control note. Replace the first Governance controls bullet with: 'AllowIntelligentRecap set to $false turns off recap for meetings with or without a saved transcript and takes precedence over the meeting-type controls. It does not turn off Copilot. The cmdlet reference says Teams honours the policy for newly created meetings that save a transcript, not retroactively for earlier meetings.' Delete the After rollout bullet claiming the reference and admin page disagree. The current reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap no longer carries the no-effect warning. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: AI-generated notes are stored in Exchange folders in meeting participants' mailboxes. | Found: AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants. | Fix: Qualify the storage statements: 'Learn's intelligent recap privacy table places AI-generated notes in participants' Exchange mailboxes; for recaps without saved transcripts, Microsoft instead documents a read-only Word summary in the organiser's OneDrive.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts alongside the privacy page. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: AI-generated notes are stored in Exchange folders in meeting participants' mailboxes. | Found: AI-generated notes are stored in an Exchange folder in the mailboxes of the meeting participants. | Fix: Qualify both storage statements: 'Learn's intelligent recap privacy table places AI-generated notes in participants' Exchange mailboxes; for recaps without saved transcripts, Microsoft instead documents a read-only Word summary in the organiser's OneDrive.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
 - [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: AI-generated notes follow the meeting recording retention policy. | Found: All the features listed in the table follow the meeting recording retention policy. | Fix: Replace the unqualified retention statements with: 'Learn's intelligent recap privacy table says its listed features follow the meeting recording retention policy; the management page separately documents configurable expiration for AI summary documents from meetings without a saved transcript.' Cite https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents. | Source: https://learn.microsoft.com/microsoftteams/privacy/intelligent-recap
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Meeting recaps can be shared with external attendees through Outlook. | Found: Intelligent meeting recap for external meetings allows your users to share the meeting's recap with external attendees. | Fix: Add to the external-sharing discussion: 'For the separate experience without saved transcripts, Microsoft says guests and external attendees cannot access the AI summary.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#who-can-access-the-ai-summary. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls / admin-path: The Teams admin center route is Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap. | Found: go to Meetings > Meeting policies. 2. Select the policy you want to change. 3. Under Copilot and other AI, choose one of the Intelligent recap options | Fix: Retain the path. Add to the existing documentation-disagreement discussion: 'The Teams Premium overview also still says intelligent meeting recap has no admin on/off control and directs administrators to support.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Meeting recaps can be shared with external attendees through Outlook. | Found: Intelligent meeting recap for external meetings allows your users to share the meeting's recap with external attendees. | Fix: Add the qualification: 'For the separate experience without saved transcripts, Microsoft says guests and external attendees cannot access the AI summary.' Cite https://learn.microsoft.com/microsoftteams/intelligent-recap-without-saving-transcripts#who-can-access-the-ai-summary. | Source: https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls / admin-path: The Teams admin center path is Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap. | Found: go to Meetings > Meeting policies. 2. Select the policy you want to change. 3. Under Copilot and other AI, choose one of the Intelligent recap options | Fix: Retain the path. Add: 'The Teams Premium overview still says intelligent meeting recap has no admin on/off control and directs administrators to support, unlike the recap management page.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings
 -->

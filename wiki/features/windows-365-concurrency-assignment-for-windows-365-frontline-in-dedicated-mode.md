@@ -125,15 +125,17 @@ changes:
     note: "Corrected the reservation admin path to include the General page's Experience type choice (Access a full Cloud PC desktop) before License type; group and size selection moved to the row note."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-09"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -233,9 +235,9 @@ cost: Low. It works within the Windows 365 Flex licences a Dedicated-mode policy
 impact: Low. Endpoint administrators configure it; Flex users notice only if their group's share is set too low and they cannot connect at peak times.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The reservation is reached through Create policy, the full-desktop Flex Dedicated choices, and Assignments > Assignment > Number of licenses, with group and size selection given in the note. | Found: On the **General** page, enter a **Name** and **Description** (optional) for the new policy. Choose **Experience type:** Access a full Cloud PC desktop | Fix: Insert 'General' immediately after 'Create policy' in controls[0].ui.path and its rendered table path. Keep the existing note describing Select groups and Select one > Available sizes; those choices and the remaining reservation labels are documented at https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
-- [supported, minor] controls[2].ui; controls[2].note; Governance controls table / admin-path: Tenant administration > Cloud PC Alerts > Alert rules > rule reaches the System rule page, where Conditions, Settings and Notifications configure the alert. | Found: Select a rule from the list. 3. On the **System rule** page, make any changes that you want in the **Conditions**, **Settings**, and **Notifications** sections. | Fix: For the alert on/off control, complete controls[2].ui.path and the rendered path as 'Tenant administration > Cloud PC Alerts > Alert rules > rule > System rule > Settings'. Retain the note that Conditions and Notifications are also edited on that page, as documented at https://learn.microsoft.com/windows-365/enterprise/alerts. | Source: https://learn.microsoft.com/windows-365/enterprise/alerts
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Create policy route, Dedicated choices and Assignments > Assignment > Number of licenses reach the reservation control. | Found: On the **General** page, enter a **Name** and **Description** (optional) for the new policy. Choose **Experience type:** Access a full Cloud PC desktop | Fix: Insert 'General' after 'Create policy' in controls[0].ui.path and the rendered path: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Assignment > Number of licenses'. Retain the note describing Select groups and Select one > Available sizes. Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Intune Tenant administration > Cloud PC Alerts > Alert rules > rule reaches the page for configuring an alert. | Found: Select a rule from the list. On the **System rule** page, make any changes that you want in the **Conditions**, **Settings**, and **Notifications** sections. | Fix: Complete controls[2].ui.path and its rendered path as 'Tenant administration > Cloud PC Alerts > Alert rules > rule > System rule > Settings'. Retain the note that Conditions and Notifications are also edited on that page. Source: https://learn.microsoft.com/windows-365/enterprise/alerts. | Source: https://learn.microsoft.com/windows-365/enterprise/alerts
 -->

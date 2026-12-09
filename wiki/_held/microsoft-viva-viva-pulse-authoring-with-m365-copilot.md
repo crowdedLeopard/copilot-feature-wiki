@@ -91,19 +91,9 @@ changes:
     note: "New briefing: Copilot authoring in Viva Pulse, its default for licensed users and the Viva feature access policies that govern Copilot in Pulse."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 49 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
-verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 1
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 49
-  confirmed: 47
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "807c150ab97e23508aded1a41e2ee8d4"
+  - date: "2026-12-09"
+    note: "Corrected Data exposure: Microsoft Learn mentions future question recommendation based on your Pulse series; removed the Viva Glint comparison and the Purview change-log checklist step."
+version: 2
 ---
 
 ## What's changing
@@ -123,7 +113,7 @@ The main governance gap is which switch governs authoring. The one Copilot featu
 ## Risk assessment
 
 **Data exposure**
-- Microsoft has not described what Copilot reads to recommend questions, such as the author's prompt, earlier Pulse surveys or other Microsoft 365 content. The Learn page says only that Copilot gives users access to large language model technology with Microsoft Responsible AI protections. No privacy page specific to Copilot in Viva Pulse is published, unlike Viva Glint.
+- Microsoft Learn mentions future question recommendation based on your Pulse series. The Learn page also says that Copilot gives users access to large language model technology with Microsoft Responsible AI protections. No privacy page specific to Copilot in Viva Pulse is published.
 
 **Security & identity**
 - No change to who can send surveys. Microsoft Learn says only users with a valid Viva Pulse licence can create and send Pulse requests, and Copilot capabilities follow the premium Pulse or Microsoft Copilot licence.
@@ -166,7 +156,6 @@ The main governance gap is which switch governs authoring. The one Copilot featu
 - Allow up to 24 hours after any policy change before testing again.
 
 ### After rollout
-- Review the Viva feature access management change logs in Microsoft Purview for policy creation, updates and deletions.
 - Review who holds a Viva Pulse licence in Active users, since only licensed users can send Pulse requests.
 
 ## Governance controls
@@ -187,7 +176,7 @@ Copilot in Viva Pulse is managed by the Viva Pulse admin, and the feature table 
 ## Open questions
 
 - Will Copilot authoring in Viva Pulse be controlled by the existing CopilotInVivaPulse feature ID or by a new feature ID? Watch the Granular access controls page for Viva Pulse.
-- What does Copilot read when it recommends questions: only the author's prompt, or also earlier Pulse surveys and other Microsoft 365 content? Watch the Set up Microsoft Copilot in Viva Pulse page.
+- Beyond the Pulse series that Microsoft Learn mentions for question recommendation, what does Copilot read when it recommends questions: the author's prompt, or other Microsoft 365 content? Watch the Set up Microsoft Copilot in Viva Pulse page.
 - Does Copilot's add and rewrite question help respect the Customization (CustomizationControl) setting when it is off?
 - Does the roadmap's "work with M365 Copilot" mean inside the Viva Pulse app, inside Microsoft 365 Copilot, or both? Watch Message center for a rollout post.
 - When will the preview start, given that the May CY2026 target has passed while the item is still In development?
@@ -196,13 +185,4 @@ Copilot in Viva Pulse is managed by the Viva Pulse admin, and the feature table 
 risk: Low. Copilot suggests questions that the author still chooses to send, and Copilot in Viva Pulse is managed through Viva feature access policies at tenant, group and user level.
 cost: Low. Microsoft Learn says Copilot in Viva Pulse comes with a premium Viva Pulse licence or a Microsoft Copilot licence; the cost the sources show is admin time and author communication.
 impact: Medium. Pulse survey authors, usually managers and leaders, see the new Copilot options; survey recipients see the questions Copilot helped write.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / absence: Microsoft has not described what Copilot reads to recommend questions, including whether it uses earlier Pulse surveys. | Found: In the future, we'll be bringing newer Copilot capabilities to author new Pulse questions and requests, along with question recommendation based on your Pulse series, etc. | Fix: Replace the first sentence of Data exposure with: "Microsoft Learn mentions future question recommendation based on your Pulse series." The source does not describe the complete input pipeline, but it does name Pulse series as a basis for recommendations. | Source: https://learn.microsoft.com/viva/pulse/copilot-in-pulse/configure-copilot-in-pulse
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Viva Glint has a Copilot-specific privacy page. | Found: This article provides information about data, privacy, and security for Microsoft Copilot in Viva Glint | Fix: Remove the uncited comparison ", unlike Viva Glint"; alternatively cite https://learn.microsoft.com/viva/glint/setup/copilot-privacy in sources. | Source: https://learn.microsoft.com/viva/glint/setup/copilot-privacy
-- [contradicted, minor] Governance guidance: After rollout; controls / consistency: Every control the governance checklist asks administrators to review appears in the controls table. | Found: Review the Viva feature access management change logs in Microsoft Purview for policy creation, updates and deletions. The table contains only Copilot access, Customization and licence assignment. | Fix: Remove the After rollout checklist bullet asking readers to review Microsoft Purview change logs: it has no corresponding control row. Do not add a row as part of this correction.
 -->

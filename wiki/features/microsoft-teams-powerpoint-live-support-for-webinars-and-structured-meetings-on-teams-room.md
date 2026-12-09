@@ -94,15 +94,17 @@ changes:
     note: "New briefing: PowerPoint Live in webinars and structured meetings on Teams Rooms on Android, a Teams Rooms Pro feature from the November 2026 app update."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 42 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
+  claims: 42
+  confirmed: 40
   unconfirmed: 1
   contradicted: 1
   attempts: 0
@@ -199,11 +201,11 @@ cost: Low. Microsoft's release notes mark this as a Teams Rooms Pro feature, so 
 impact: Low. Only people using a Teams Rooms on Android device to attend webinars and structured meetings notice the change.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: This change does not introduce a new data path. | Found: Searched: "Teams Rooms" "PowerPoint Live" "data" storage network. Read release notes, Rooms security, network preparation and Windows PowerPoint Live troubleshooting; none establishes the Android webinar feature's data flow or that it is unchanged. | Fix: Replace 'For service owners this is a room-experience change, not a new data path.' with 'For service owners this is a room-experience change.'
+- [unsupported, major] Why it matters / behaviour: This is not a new data path. | Found: Searched: "Teams Rooms" "PowerPoint" "data" storage network. Read release notes, Android security and network guidance, Windows PowerPoint Live troubleshooting and Rooms Pro Management search excerpts; none establishes this Android feature's unchanged data flow. | Fix: Replace 'For service owners this is a room-experience change, not a new data path.' with 'For service owners this is a room-experience change.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout / applicability: Android room networks should allow the required Microsoft 365 and Office content endpoints, including the cited Office CDN domain. | Found: Teams Android devices have the same network requirements as any Microsoft Teams client, including access through firewalls and other security devices. | Fix: Cite https://learn.microsoft.com/microsoftteams/rooms/security#network-security and https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges#microsoft-365-common-and-office-online beside the Android network advice. The Android security section includes Microsoft 365 Common and Office Online, and endpoint set 47 lists *.office.net as DefaultRequired. Keep the specific Windows troubleshooting attribution. | Source: https://learn.microsoft.com/microsoftteams/rooms/security
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The network allowlist check in the governance checklist has no corresponding controls-table row. | Found: Confirm that room networks allow the Microsoft 365 endpoints PowerPoint Live depends on, including `*.cdn.office.net`. The controls table contains only the sharing policy, room licence assignment and the undocumented room-level switch. | Fix: The Before rollout network-allowlist step has no corresponding row. Remove that checklist step; the separately qualified network discussion can remain in Risk assessment.
+- [supported, minor] Risk assessment: Change & support; Governance guidance: Before rollout; Open questions: endpoints / applicability: Android room networks should allow the required Microsoft 365 and Office content endpoints, including the cited Office CDN domain. | Found: Teams Android devices have the same network requirements as any Microsoft Teams client, including access through firewalls and other security devices. Microsoft Teams, Exchange Online, SharePoint, Microsoft 365 Common, and Office Online | Fix: Cite https://learn.microsoft.com/microsoftteams/rooms/security and https://learn.microsoft.com/microsoft-365/enterprise/urls-and-ip-address-ranges#microsoft-365-common-and-office-online beside the Android network advice. The Android security section includes Microsoft 365 Common and Office Online; endpoint set 47 lists *.office.net as DefaultRequired. Retain the Windows-specific attribution for the troubleshooting example. | Source: https://learn.microsoft.com/microsoftteams/rooms/security
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Confirm that room networks allow the Microsoft 365 endpoints PowerPoint Live depends on, including `*.cdn.office.net`. The controls table lists only the sharing policy, room licence assignment and the undocumented room-level switch. | Fix: Remove the Before rollout bullet 'Confirm that room networks allow the Microsoft 365 endpoints PowerPoint Live depends on, including `*.cdn.office.net`.' It has no corresponding controls-table row; retain the separately qualified network discussion in Risk assessment.
 -->

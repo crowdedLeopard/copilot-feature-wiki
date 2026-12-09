@@ -1,0 +1,644 @@
+{
+  "slug": "sharepoint-text-editor-copilot-refine-update",
+  "roadmapId": 497132,
+  "title": "SharePoint: Copilot 'Refine' in the page text editor adds keep writing and grounding documents",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 47,
+    "confirmed": 46,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The roadmap facts, licensing and documented licence controls check out. Microsoft has not documented the Refine update's pane design, so the claim that authors will see a different pane should be removed; the author-review statement also needs its supporting reference.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title",
+      "type": "record",
+      "claim": "The update extends existing text-rewriting capabilities in SharePoint's text editor Copilot.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "SharePoint is updating the capabilities of its text editor Copilot. Now, you can not only use copilot to rewrite your existing text",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; title",
+      "type": "record",
+      "claim": "Microsoft plans to let authors ask the editor's Copilot to keep writing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "but also use it to keep writing or add a grounding document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Microsoft plans to support adding a grounding document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "but also use it to keep writing or add a grounding document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Authors will be able to answer a free-text question about what Copilot should change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "By answering the question \"what do you want copilot to change\", you can perform any number of refinements to your existing content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes any number of refinements to existing content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you can perform any number of refinements to your existing content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The rich text editor is part of the Text web part used to author SharePoint pages and posts.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "The SharePoint rich text editor helps you author content in SharePoint pages and posts. ... The rich text editor is part of the Text web part",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The current editor's Copilot can change text tone.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "Copilot in the rich text editor can help you rewrite text, change the tone, condense text, and elaborate on text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The current editor's Copilot can condense text.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "Copilot in the rich text editor can help you rewrite text, change the tone, condense text, and elaborate on text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The current editor's Copilot can elaborate on text.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "Copilot in the rich text editor can help you rewrite text, change the tone, condense text, and elaborate on text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The FAQ says rewriting considers only text in the editor.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "When you rewrite with Copilot, only the text in the editor is considered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The FAQ says the current rich text editor has no access to documents.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "SharePoint's rich text editor doesn't have access to your documents or Microsoft Graph data, such as emails, chats, and calendars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The FAQ says the current rich text editor has no access to Microsoft Graph data.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "SharePoint's rich text editor doesn't have access to your documents or Microsoft Graph data, such as emails, chats, and calendars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn and Support do not yet describe the Refine update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor Copilot Refine grounding documents keep writing default rollout license cost; \"SharePoint\" \"Refine\" \"497132\". Opened the cited FAQ and Authoring with Copilot overview; neither describes this update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "How authors select grounding documents and which documents they can select are not yet documented for this update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint text editor Copilot Refine grounding document selection permissions rollout automatic; \"SharePoint\" \"grounding document\" \"text\". Opened the FAQ and authoring overview; neither specifies this update's document picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The grounding-document selector's permission enforcement is not yet documented for this update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint text editor Copilot Refine grounding document selection permissions rollout automatic. Read the FAQ and authoring overview; results about Copilot Studio and Foundry permissions do not describe the editor's grounding selector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\", \"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The record's modification timestamp is unchanged from its creation in July 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"created\": \"2025-07-09T23:00:43\", \"modified\": \"2025-07-09T23:00:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the Refine update arrives automatically or requires an admin step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor Copilot Refine grounding documents keep writing default rollout license cost; SharePoint text editor Copilot Refine grounding document selection permissions rollout automatic. Read roadmap, FAQ and Get started; no Refine-specific arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The editor's Copilot is included within the Microsoft Copilot licence entitlement.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "The rich text editor is part of the Text web part and is available to users with a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; controls[1]; Cost and licensing; Governance controls",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot for SharePoint is the service plan grouping SharePoint agents and the rich text editor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-service-diagnostic-tool",
+      "quote": "Copilot in SharePoint - Includes SharePoint agents and a rich text editor. Service plan name: Microsoft 365 Copilot for SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No licence condition specific to Refine's grounding-document capability is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor Refine grounding document licensing price Copilot Credits. Read FAQ, Copilot service plan diagnostic tool and Get started with Copilot in SharePoint; no Refine-specific entitlement condition found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge or Copilot Credits rate for the Refine update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor Refine grounding document licensing price Copilot Credits. Read Get started licensing table and search excerpts for Billing rates and management; neither identifies Refine or an editor-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The agentic Copilot in SharePoint charges Copilot Credits for advanced work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Everyday individual productivity is included with the Microsoft 365 Copilot license. Advanced work requires usage-based billing and consumes Copilot Credits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Meter; Governance controls",
+      "type": "absence",
+      "claim": "The Get started page does not mention the rich text editor or Text web part.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor Copilot Refine grounding documents keep writing default rollout license cost. Read the complete Get started with Copilot in SharePoint page; neither rich text editor nor Text web part appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Licences can be assigned at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences requires at least the License or User Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Apps and services can be changed at Microsoft 365 admin center > Billing > Licenses > user or group > apps and services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Billing > Licenses page. ... select the row for a specific user or group you want to change. ... select or deselect the apps and services that you want to give access to or remove access from.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId <user-id> -AddLicenses $addLicenses -RemoveLicenses @() disables service plans through SkuId and DisabledPlans in $addLicenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+      "quote": "$addLicenses = @(\n    @{\n        SkuId = $e5Sku.SkuId\n        DisabledPlans = $disabledPlans\n    }\n)\n\nSet-MgUserLicense -UserId \"belinda@litwareinc.com\" -AddLicenses $addLicenses -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "DisabledPlans overwrites the user's existing DisabledPlans value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+      "quote": "The DisabledPlans property of the -AddLicenses parameter in Set-MgUserLicense will overwrite the user's existing DisabledPlans value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling the shared Microsoft 365 Copilot for SharePoint service plan affects both its editor and agent capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/copilot-service-diagnostic-tool",
+      "quote": "If users are missing functionality, it's possible the user is missing a service plan. ... Copilot in SharePoint - Includes SharePoint agents and a rich text editor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2]",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or site UI switch or PowerShell control for the rich text editor's Copilot alone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor disable Copilot tenant site Set-SPOTenant switch; SharePoint Text web part rich text editor Copilot disable tenant site admin PowerShell switch. Read FAQ and Get started; no editor-only switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The agentic Copilot in SharePoint page documents Site AI settings for managing availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "The Site AI settings panel lets site owners manage how users interact with AI on their site, including Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The agentic Copilot in SharePoint page documents Restricted Content Discovery as an availability setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Restricted Content Discovery is an existing setting that's respected. If it's enabled on a site, Copilot in SharePoint and AI actions don't appear on that site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The agentic Copilot in SharePoint page describes retirement of the preview KnowledgeAgentScope parameters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+      "quote": "Copilot in SharePoint is retiring the PowerShell commands used to opt tenants and sites in or out during preview—KnowledgeAgentScope, KnowledgeAgentSelectedSitesList, and KnowledgeAgentSelectedSitesListOperation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The applicability of the agentic availability settings to the Text web part's editor Copilot is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint Text web part rich text editor Copilot disable tenant site admin PowerShell switch. Read FAQ, Get started and authoring overview; the overview's Knowledge Agent requirement concerns AI page authoring, not the separate Rewrite text section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Scope; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft recommends keeping each rich text editor under 3,000 words for Copilot.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "Keep the total word count in each rich text editor under 3,000 words.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Copilot's processing limit is lower than the rich text editor's limit.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "The SharePoint rich text editor has a high word limit of around 30,000 words in English, but Copilot currently has a lower processing limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Authors can submit feedback using thumbs up or thumbs down at the bottom of the rewrite pane.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+      "quote": "In the rewrite text pane, select the thumbs up or thumbs down icon at the bottom of the pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "The author reviews suggested text and decides what to retain before publishing.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/authoring-with-copilot-in-sharepoint-an-overview-a22514c9-7bc5-4c04-a599-455d573a1800",
+      "quote": "Review the suggested text, and then replace the existing text or insert the suggestion below it. ... Always review Copilot-generated content before publishing. You're responsible for the accuracy and appropriateness of the content.",
+      "severity": "minor",
+      "fix": "Add the source 'Authoring with Copilot in SharePoint: An overview' at https://support.microsoft.com/topic/authoring-with-copilot-in-sharepoint-an-overview-a22514c9-7bc5-4c04-a599-455d573a1800 to support the author-review statement."
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes author-requested operations and no unattended operation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, you can not only use copilot to rewrite your existing text but also use it to keep writing or add a grounding document. By answering the question \"what do you want copilot to change\", you can perform any number of refinements to your existing content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Authors will see a different Copilot pane in the Text web part.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: SharePoint rich text editor Copilot Refine grounding documents keep writing default rollout license cost; SharePoint rich text editor Copilot rewrite replace text keep publish author review. Read roadmap, FAQ and authoring overview; none describes the Refine pane's design.",
+      "severity": "major",
+      "fix": "Replace the first sentence under Change & support with 'The roadmap plans additional Copilot refinement capabilities for page authors.' Replace the impact rationale's sentence beginning 'Page and news authors' with 'The planned refinement capabilities concern page and news authors using Copilot in the Text web part.'"
+    },
+    {
+      "n": 47,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "No rollout window beyond the stale roadmap target is published for this Refine update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint text editor Copilot Refine grounding document selection permissions rollout automatic; \"SharePoint\" \"Refine\" \"497132\". Read roadmap, FAQ and Get started; the latter's September 2026 rollout concerns agentic Copilot, not this editor update.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T20:17:02.502Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497132",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-sharepoint-eb1b7668-3d98-4a93-98ef-f0c6dfc694f0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/copilot-service-diagnostic-tool",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft Copilot licence that gives access to Copilot in the rich text editor",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users hold the Microsoft Copilot licence that gives access to Copilot in the rich text editor",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a user has the Microsoft 365 Copilot for SharePoint service plan (agents and rich text editor)",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "user or group",
+          "apps and services"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a user has the Microsoft 365 Copilot for SharePoint service plan (agents and rich text editor)",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

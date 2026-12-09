@@ -1,0 +1,586 @@
+{
+  "slug": "m365-copilot-prompt-gallery-share-a-prompt-to-a-microsoft-teams-team",
+  "roadmapId": 485183,
+  "title": "Copilot Prompt Gallery: share a custom prompt with a Microsoft Teams team",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 46,
+    "confirmed": 45,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "The roadmap facts, export command, administrator role and documented licensing background are supported. The categorical statement that sharing cannot run anything needs narrowing; minor corrections should acknowledge differing tab labels and cite the organizational-prompts documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap describes sharing custom prompts with a Microsoft Teams team's members so they can discover and reuse them in Prompt Gallery.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Share custom prompts with members of a Microsoft Teams team from the Copilot Prompt Gallery App, allowing team members to easily discover and utilize these prompts in Copilot Prompt Gallery App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is In development, even though Learn already documents team sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025, which precedes the December 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "GCC is the cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is a platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment; Scope; rationale: risk",
+      "type": "behaviour",
+      "claim": "Users can share prompts they created with a specific Microsoft Teams team they belong to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "In Copilot Prompt Gallery, users can save or share prompts they created, including sharing prompts with a specific team (in Microsoft Teams) that they're a member of.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Team sharing is user-opt-in: users choose whether to share a prompt, without a documented feature-specific administrator switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "In Copilot Prompt Gallery, users can save or share prompts they created, including sharing prompts with a specific team (in Microsoft Teams) that they're a member of.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in the surrounding Copilot experience rather than a separately documented team-sharing entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "Prompt Gallery is available within Microsoft Copilot or Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need a Microsoft Copilot license for Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A Microsoft Copilot license is not required for Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No license specific to sharing Prompt Gallery prompts with a team is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Prompt Gallery share prompts team license pricing Copilot Chat'; '\"Copilot Prompt Gallery\" \"license\" \"team\"'. Opened Prompt Gallery overview, export, requirements and Sharing prompts with a Team; no team-sharing license requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to sharing prompts with a team is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Prompt Gallery share prompts team license pricing Copilot Chat'; '\"Copilot Prompt Gallery\" \"sharing\" \"meter\" price'. Read Prompt Gallery overview, export, requirements, sharing instructions and the Copilot pay-as-you-go meters excerpt; no sharing price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to sharing prompts with a team is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot Prompt Gallery\" \"sharing\" \"meter\" price'. Read Prompt Gallery overview, export, requirements and Copilot pay-as-you-go meters excerpt. The latter covers agent usage, not sharing gallery prompts; no team-sharing meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Cost and licensing; rationale: cost",
+      "type": "availability",
+      "claim": "Prompt Gallery is available within Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "Prompt Gallery is available within Microsoft Copilot or Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Cost and licensing; rationale: cost",
+      "type": "availability",
+      "claim": "Prompt Gallery is available within Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "Prompt Gallery is available within Microsoft Copilot or Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft-curated prompts appear under Suggested.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "The Prompt Gallery contains Microsoft-curated prompts (under Suggested)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Prompts created and saved by users appear under Your Prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "as well as prompts created and saved by users (under Your Prompts)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Team prompts appear under Teams in Prompt Gallery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "and by team (under Teams).",
+      "severity": "minor",
+      "fix": "Keep the Learn-supported description, but qualify it: 'Learn calls this area Teams; Microsoft's team-sharing instructions call the tab Team prompts.' Cite https://support.microsoft.com/topic/2fa7a228-8645-4dc4-beec-d75d6d0bc752, whose Using your team prompts steps say 'Select the Team prompts tab.'"
+    },
+    {
+      "n": 22,
+      "where": "controls[0]; summary; What's changing; Risk assessment; Governance guidance",
+      "type": "absence",
+      "claim": "No feature-specific tenant switch for team sharing is documented on the admin UI or API surfaces.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Prompt Gallery team sharing disable admin setting Microsoft Graph PowerShell policy'; 'site:learn.microsoft.com/graph \"Prompt Gallery\"'; '\"Copilot Prompt Gallery\" \"Teams PowerShell\" disable'. Opened Copilot settings, Prompt Gallery overview and export; no switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin-center equivalent of the team-shared-prompt export is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Prompt Gallery export team prompts admin center delete remove prompt administrator'. Opened Prompt Gallery overview and export; read organizational-prompts result. Organizational export is for admin-published prompts, not a team's shared collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; summary; Why it matters; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Export-PromptsGroupContent -M365TeamsGroupId <team ID> -ExportDirectory <output location> exports prompts shared with the specified team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Export-PromptsGroupContent -M365TeamsGroupId <team ID> -ExportDirectory <output location>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented command exports existing prompt data rather than configuring team sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "From Windows PowerShell, use the Export-PromptsGroupContent cmdlet to export the prompts published to the specific team in Copilot Prompt Gallery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The account running the export must have the Global Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "The user account running the PowerShell script to export the data needs to be assigned to the Global Administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Scope; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The export requires downloading and loading the CopilotLabDSR script/module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Download the CopilotLabDSR PowerShell script.\nInstall the MSAL.PS module.\nLoad the CopilotLabDSR module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The export requires the MSAL.PS module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Install the MSAL.PS module.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Microsoft describes Global Administrator as highly privileged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Global Administrator is a highly privileged role that should be limited to emergency scenarios when you can't use an existing role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Microsoft recommends using least-privileged roles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Microsoft recommends that you use roles with the fewest permissions. Using lower permissioned accounts helps improve security for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Prompt Gallery accesses user-created prompts stored in user and group collections in the Microsoft 365 Substrate data store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "Prompt Gallery also accesses user-created Copilot prompts from user and group collections in the Microsoft 365 Substrate data store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The user and group collections are within the tenant boundary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "There are collections for users and groups, all of which are within the tenant boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The stored prompt data is encrypted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+      "quote": "All data is encrypted, transported via a secure pipeline, and is accessible only via Substrate APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The team export's PublishedBy field identifies the user who published the prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Prompt.PublishedBy | UPN of the user who published the prompt to the team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "The team export preserves references of the People, File and Meeting entity types in HydratedEntities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Prompt.HydratedEntities | List of entities with type and entity information.\nPrompt.HydratedEntities.Type | Currently People, File, and Meeting entity types are supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The team export includes file-entity names and access URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Prompt.HydratedEntities.Entity.FileName | Name of the file entity.\nPrompt.HydratedEntities.Entity.AccessUrl | Access URL of file entity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The team export includes meeting subjects, organizers and attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Prompt.HydratedEntities.Entity.Subject | Subject of event entity.\nPrompt.HydratedEntities.Entity.OrganizerName | Organizer Name of event entity.\nPrompt.HydratedEntities.Entity.Attendees | Attendees list of event entity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The team export includes prompt text in PromptText.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "Prompt.PromptText | Prompt text",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Sharing a prompt makes the prompt's text, including customer names, document links or meeting references written in it, available to the team's members.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Share custom prompts with members of a Microsoft Teams team from the Copilot Prompt Gallery App, allowing team members to easily discover and utilize these prompts in Copilot Prompt Gallery App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The Prompt Gallery documentation does not explain whether sharing a prompt grants access to a referenced file or how inaccessible file references are displayed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Prompt Gallery shared prompts file references permissions access run prompt team'; '\"Copilot Prompt Gallery\" \"file\" \"permissions\"'. Opened Prompt Gallery overview, export and Sharing prompts with a Team; no referenced-file access behavior found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Sharing does not run anything on its own, and execution always requires a team member's choice.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Prompt Gallery\" \"shared\" \"run\"'; '\"Copilot Prompt Gallery\" \"use\" \"Send\"'. Opened Prompt Gallery overview, export, Sharing prompts with a Team and Get started writing prompts. These describe sharing and prompt reuse, not an explicit no-execution guarantee.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with: 'The roadmap describes sharing custom prompts so team members can discover and reuse them in Prompt Gallery.' This retains the documented behavior without an unqualified guarantee about execution."
+    },
+    {
+      "n": 42,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No administrator-specific method for removing another user's prompt from a team's collection is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Copilot Prompt Gallery export team prompts admin center delete remove prompt administrator'. Opened gallery overview, export and team-sharing instructions; read organizational-prompts results. User removal is described, but no administrator-specific removal authority is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The team ID used for export can be found at Teams > Manage teams in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+      "quote": "To find the ID of the team, go to Teams > Manage teams in the Teams admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An administrator-published organizational-prompts route exists for organization-wide prompt needs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/organizational-prompts",
+      "quote": "Organizational prompts are Microsoft Copilot prompts that your organization creates and publishes for their end users. Administrators can create, view, update, delete, import, and publish prompts so they're shared with users in your organizations.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/manage/organizational-prompts to sources for the statement about the admin-published organizational-prompts route; the linked wiki briefing is not primary evidence."
+    },
+    {
+      "n": 45,
+      "where": "front matter: roadmapId and products",
+      "type": "record",
+      "claim": "This briefing corresponds to Microsoft 365 roadmap item 485183.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 485183, \"title\": \"Microsoft 365: Copilot Prompt Gallery - Share a prompt to a Microsoft Teams team\", \"products\": [\"Microsoft 365\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record's modification timestamp is 2025-04-14T16:45:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-04-14T16:45:06\"",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T20:16:48.076Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=485183",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Export of the prompts shared with a specific team",
+        "docs": "https://learn.microsoft.com/copilot/manage/copilot-prompt-gallery-export-prompts",
+        "reachable": true,
+        "token": "Export-PromptsGroupContent",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

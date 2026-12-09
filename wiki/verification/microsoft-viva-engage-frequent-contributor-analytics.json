@@ -4,10 +4,10 @@
   "title": "Viva Engage: more metrics and a redesign for frequent contributor analytics",
   "status": "held",
   "date": "2026-12-09",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,25 +16,25 @@
     "reason": "failed",
     "since": "2026-12-09",
     "reasons": [
-      "1 blocking finding (claim 37)"
+      "1 blocking finding (claim 27)"
     ]
   },
   "counts": {
-    "claims": 44,
-    "confirmed": 43,
+    "claims": 45,
+    "confirmed": 44,
     "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 1,
     "major": 0,
-    "minor": 2
+    "minor": 0
   },
-  "summary": "Microsoft documents an existing frequent-contributors feature that network admins can disable, so the briefing should not tell administrators that no feature-specific control is documented. The roadmap facts and general analytics licensing background are supported, but documentation of existing contributor metrics needs to be distinguished from unanswered questions about the planned redesign.",
+  "summary": "The roadmap facts and the documented analytics settings check out. Narrow the licensing gap to this update's additions: Microsoft already identifies existing community frequent-contributor analytics as an advanced feature for premium-licensed networks.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans more metrics for Viva Engage frequent contributor analytics.",
+      "claim": "Microsoft plans more metrics for Viva Engage frequent-contributor analytics.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
@@ -43,9 +43,9 @@
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "The planned update includes a redesigned analytics experience.",
+      "claim": "The planned update includes a redesigned analytics layout.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
@@ -67,7 +67,7 @@
       "n": 4,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is April CY2026, presented as a target rather than a commitment.",
+      "claim": "The roadmap target is April CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"April CY2026\"",
@@ -78,7 +78,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -89,7 +89,7 @@
       "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -100,7 +100,7 @@
       "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platforms are Desktop and Web.",
+      "claim": "Desktop is a listed platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -109,7 +109,18 @@
     },
     {
       "n": 8,
-      "where": "front matter: roadmapModified; What's changing",
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is a listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; front matter: roadmapModified",
       "type": "record",
       "claim": "The supplied roadmap record was last modified on 5 November 2025.",
       "status": "supported",
@@ -119,98 +130,65 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; front matter: changes",
-      "type": "record",
-      "claim": "The April CY2026 target has passed while the supplied record still says In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"April CY2026\", \"status\": \"In development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 10,
-      "where": "front matter: previewDate",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The April 2026 target has passed as of the December 2026 run while the record remains In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"status\": \"In development\"; \"targetDate\": \"April CY2026\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: roadmapId, products; title",
-      "type": "record",
-      "claim": "Roadmap item 511814 concerns Microsoft Viva Engage frequent contributor analytics under Microsoft Viva.",
+      "where": "What's changing; summary; Risk assessment; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented which metrics this particular update adds, including whether the additions identify individuals.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"id\": 511814, \"title\": \"Microsoft Viva: Engage Frequent Contributor Analytics\", \"products\": [\"Microsoft Viva\"]",
+      "source": null,
+      "quote": "Searched: Viva Engage frequent contributors analytics new metrics redesign 511814 default rollout license; 511814 frequent. Opened Learn analytics, Filter Viva Engage analytics and Track engagement in Viva Engage with analytics; existing metrics are described, not this update's additions.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing; front matter: changes",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not describe the specific planned redesign beyond the roadmap description.",
+      "claim": "Microsoft has not identified which dashboard will hold this update's new metrics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage frequent contributor analytics metrics license default settings; \"Viva Engage\" \"frequent contributors\" analytics. Opened Learn analytics and filtering pages and linked Support analytics article; no explicit mapping to this roadmap update.",
+      "quote": "Searched: Viva Engage frequent contributors analytics new metrics redesign 511814 default rollout license; 511814 frequent. Opened Learn analytics and Track engagement in Viva Engage with analytics; neither maps the roadmap update to a dashboard.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "summary; What's changing; Risk assessment; Open questions",
+      "where": "What's changing; Risk assessment; Scope: Users; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not identified which metrics are additions made by this particular roadmap update.",
+      "claim": "Microsoft has not published the audience or access rules specific to the new metrics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage \"frequent contributor\" license rollout enable analytics. Opened Learn analytics and linked Support analytics article: existing contributor metrics are listed, but no passage identifies which are additions under this roadmap item.",
+      "quote": "Searched: Viva Engage frequent contributors analytics new metrics redesign 511814 default rollout license. Opened Learn analytics, administrator roles and Track engagement in Viva Engage with analytics; current dashboard audiences are documented, not the additions' access rules.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "The particular dashboard changed by the planned update is not explicitly identified.",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default state of the roadmap update is unknown; Microsoft has not said whether it arrives automatically or requires enablement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"frequent contributors\" analytics. Opened Learn analytics and Support analytics article; Support lists existing community and network contributor metrics without identifying which dashboard this roadmap redesign changes.",
+      "quote": "Searched: Viva Engage frequent contributor default redesign rollout metrics; 511814 frequent. Opened Learn analytics, Filter Viva Engage analytics and Track engagement in Viva Engage with analytics; no default for the update is stated. The roadmap description also states none.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Risk assessment: Data exposure; Scope; Open questions; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly specified a changed audience for the new metrics in this roadmap update.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage frequent contributor analytics metrics license default settings. Opened Learn analytics and Support analytics article; current dashboard audiences are documented, but no passage specifies an audience change for this roadmap update.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The default state of the planned update is unknown; automatic arrival versus administrator activation is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage frequent contributors network analytics license premium settings rollout default; Viva Engage \"frequent contributor\" license rollout enable analytics. Read roadmap, Learn analytics and Support analytics; none states this update's arrival default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Viva Engage has personal, community, audience, campaign, Global Answers and network analytics with different audiences.",
+      "claim": "Engage already has personal, community, audience, campaign, Global Answers and network analytics with different audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "All users can monitor their own engagement metrics through personal, Global Answers, and Community analytics. Leaders and their delegates monitor engagement for their audiences through audience analytics.",
@@ -218,64 +196,42 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 16,
       "where": "What's changing",
       "type": "absence",
       "claim": "The cited Learn analytics overview does not mention frequent contributors.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Viva Engage\" \"frequent contributors\" analytics. Opened and read https://learn.microsoft.com/viva/engage/analytics in full; it does not name frequent contributors. Its linked Support article does.",
+      "quote": "Searched: frequent contributors in the full fetched View and manage analytics in Viva Engage page at learn.microsoft.com/viva/engage/analytics. The overview names other metrics and links to the support article, but does not itself mention frequent contributors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Existing community analytics include frequent contributors.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
+      "quote": "Community admins in premium licensed networks can see advanced analytics such as Time saved, People helped, Frequent contributors and Dormant conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Existing network frequent-contributor analytics show the top 100 leaders and employees who post most often.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
+      "quote": "Shows the top 100 leaders and employees across your network who post most often.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Contributor analytics concern individual people rather than only aggregate activity.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
-      "quote": "Shows the top 100 leaders and employees across your network who post most often.",
-      "severity": "minor",
-      "fix": "Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895 and replace the opening sentence with: 'Microsoft already documents frequent contributors in community and network analytics; the network view shows the top 100 leaders and employees who post most often.' Keep questions about which metrics this planned update adds separate from these documented existing capabilities."
-    },
-    {
-      "n": 20,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not explicitly identified whether the additions in this particular update introduce further per-person metrics.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage frequent contributor analytics metrics license default settings. Opened Learn analytics and Support analytics article; existing individual-level metrics are documented, but their relationship to the planned additions is not specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap description names no new permission, identity, connection or data source.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes an analytics update, not actions taken for users.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
       "where": "Risk assessment: Data exposure",
-      "type": "role",
+      "type": "availability",
       "claim": "All licensed users can access public community analytics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
@@ -284,10 +240,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 20,
       "where": "Risk assessment: Data exposure",
-      "type": "role",
-      "claim": "Community members see analytics for their private communities.",
+      "type": "availability",
+      "claim": "Community members can see analytics for their private communities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "All licensed users have access to public community analytics, while community members see analytics for their private communities.",
@@ -295,7 +251,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 21,
       "where": "Risk assessment: Data exposure; rationale: impact",
       "type": "role",
       "claim": "Network admins and corporate communicators use network analytics.",
@@ -306,76 +262,10 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Access to the full set of analytics features requires Viva Engage Premium.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "To use all analytics features, users must have Viva Engage Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Viva Engage Premium is bundled with Viva Suite and Employee Communications and Communities licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Users without Viva Suite or C&C licences can still access conversations, live events and some community analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Users without those licenses can still access conversations, live events, and some community analytics without the Viva Suite or C&C license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "The service description marks Advanced Analytics as licensed through Viva Suite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
-      "quote": "Advanced Analytics* - Gain a deeper understanding of engagement and trends happening across Viva Engage with views for My Analytics, Org Analytics, My Answers, and Global Answers. [...] Licensed through Viva Suite",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "summary; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A licence tier specifically assigned to the additions in this roadmap update has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage \"frequent contributor\" license rollout enable analytics. Read Learn analytics, service description, setup search excerpt and Support analytics; none maps this update's additions to a tier.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is unknown.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "To use all analytics features, users must have Viva Engage Premium [...] Users without those licenses can still access conversations, live events, and some community analytics",
-      "severity": "minor",
-      "fix": "Set licensing.model to 'included', retaining the existing general analytics licensing explanation and the caveat that the tier for this update's additions is not published. Under the standard, uncertainty about a new view's precise tier does not make the product's published entitlement model unknown."
-    },
-    {
-      "n": 32,
-      "where": "Cost and licensing: Meter",
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap item describes no consumption charge.",
+      "claim": "The roadmap description names no new permission, identity or connection.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
@@ -383,8 +273,151 @@
       "fix": null
     },
     {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The described change is reporting rather than actions performed on users' behalf, with no new data source described.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "role",
+      "claim": "Engage network admins can disable existing network frequent-contributor analytics through the Engage admin center.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
+      "quote": "All metrics reflect the activity of each frequent contributor. Engage network admins can disable this feature through the Engage admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "The precise navigation path for the network frequent-contributors disable switch is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage frequent contributors disable admin center Analytics AI settings API PowerShell Microsoft Graph; Viva Engage frequent contributors disable settings. Opened Track engagement in Viva Engage with analytics, Learn analytics and Filter Viva Engage analytics; no switch-level path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "An API for disabling network frequent-contributor analytics is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage frequent contributors disable admin center Analytics AI settings API PowerShell Microsoft Graph. Opened the Graph Viva Engage API overview, Viva feature access management, Learn analytics and the support analytics article; no matching operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Licence, first sentence",
+      "type": "licensing",
+      "claim": "Microsoft has not published which licence tier frequent contributor analytics needs.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
+      "quote": "Community admins in premium licensed networks can see advanced analytics such as Time saved, People helped, Frequent contributors and Dormant conversations.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence with: \"The licence tier for this update's new metrics is not yet published; Microsoft documents existing community frequent-contributor analytics as an advanced feature for community admins in premium-licensed networks.\" Retain the existing support article citation."
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model and notes",
+      "type": "licensing",
+      "claim": "Engage analytics are included within the product licences described in the licensing notes, with premium and non-premium entitlements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "To use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Using all Engage analytics features requires Viva Engage Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "To use all analytics features, users must have Viva Engage Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Viva Engage Premium is bundled with Viva Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Viva Engage Premium is bundled with Employee Communications and Communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users without Viva Suite or C&C can still access conversations, live events and some community analytics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Users without those licenses can still access conversations, live events, and some community analytics without the Viva Suite or C&C license.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 33,
-      "where": "controls[0].note; Scope: Roles; Governance guidance; Governance controls",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description marks Advanced Analytics as licensed through Viva Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+      "quote": "Advanced Analytics* - Gain a deeper understanding of engagement and trends happening across Viva Engage with views for My Analytics, Org Analytics, My Answers, and Global Answers. * Licensed through Viva Suite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "summary; front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not specified a premium-versus-base tier for this roadmap update's additions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage frequent contributors license; Viva Engage frequent contributors analytics new metrics redesign 511814 default rollout license. Opened Learn analytics, service description and Track engagement in Viva Engage with analytics; none identifies licensing for this update's additions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Meter",
+      "type": "record",
+      "claim": "The roadmap description specifies no consumption charge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updating analytics related to frequent contributors to include more metrics and an enhanced design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Roles; Governance guidance; Governance controls; controls[0].note",
       "type": "role",
       "claim": "Engage network admins change community analytics feature settings on the Analytics and AI page.",
       "status": "supported",
@@ -394,7 +427,7 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 37,
       "where": "Scope: Roles",
       "type": "role",
       "claim": "Network Administrator permissions include managing analytics for campaigns, answers and the overall network.",
@@ -405,54 +438,54 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Viva Engage admin center > Setup & Configuration > Analytics and AI reaches the page holding analytics settings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "From the gear icon in the top navigation menu, select the Admin center. [...] On the Setup & Configuration tab, select Analytics and AI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "controls[0].api; Governance controls table and following paragraph",
-      "type": "absence",
-      "claim": "No API is documented for the community analytics feature settings or contributor-specific switch represented by these rows.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage analytics settings API PowerShell Microsoft Graph beta community analytics feature access. Read Graph overview, feature access table, Learn analytics and Support analytics; no API found for the rows' settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].ui and .api; Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No feature-specific control over whether frequent contributor analytics is shown is documented.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
-      "quote": "All metrics reflect the activity of each frequent contributor. Engage network admins can disable this feature through the Engage admin center.",
-      "severity": "blocker",
-      "fix": "Remove controls[1] and its rendered row: the absence of an exact navigation path does not establish that no UI control exists. Replace the corresponding no-setting statements in the prose with: 'Microsoft documents that Engage network admins can disable frequent contributors in network analytics through the Engage admin center. The precise navigation path and an API for that switch are not documented in the sources checked.' Cite https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895. Replace the switch question with: 'Will this update change the existing network frequent-contributors disable control or add audience scoping?'"
-    },
-    {
       "n": 38,
-      "where": "controls[0].note; Governance controls",
+      "where": "Scope: Rollout mechanics and prerequisites",
       "type": "absence",
-      "claim": "A frequent-contributor setting specifically on the Analytics and AI page is not confirmed.",
+      "claim": "Rollout mechanics and prerequisites specific to this update have not been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Viva Engage \"frequent contributors\" \"disable\"; Viva Engage community analytics settings automation API Analytics and AI frequent contributor. Read Learn analytics, filtering and Support analytics: a disable control exists, but its exact page is not specified.",
+      "quote": "Searched: Viva Engage frequent contributor default redesign rollout metrics; Viva Engage frequent contributors analytics new metrics redesign 511814 default rollout license. Opened Learn analytics and Track engagement in Viva Engage with analytics; no update-specific rollout or prerequisites.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Viva Engage admin center path Setup & Configuration > Analytics and AI reaches the analytics settings page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "On the Setup & Configuration tab, select Analytics and AI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no API for these community analytics feature settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage community analytics feature settings API Graph beta PowerShell Manage analytics frequent contributors. Opened the Graph Viva Engage API overview, Viva feature access management, Learn analytics and Filter Viva Engage analytics; no corresponding settings operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].note; Governance controls table",
+      "type": "absence",
+      "claim": "The documented community-settings route is not confirmed to include a frequent-contributor setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage frequent contributors disable admin center Analytics AI settings API PowerShell Microsoft Graph. Opened Learn analytics, Filter Viva Engage analytics and the support analytics article; none places the frequent-contributor switch on the community-settings route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Governance controls",
       "type": "admin-path",
-      "claim": "The Learn analytics page also gives Setup & configuration > Manage analytics in the Viva Engage admin center.",
+      "claim": "Microsoft also documents Setup & configuration > Manage analytics in the Viva Engage admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
       "quote": "Select the Setup & configuration tab, and select Manage analytics.",
@@ -460,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The Viva Engage Microsoft Graph API manages communities and roles.",
+      "claim": "The Viva Engage API in Microsoft Graph manages communities and roles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
       "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage.",
@@ -471,54 +504,32 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Viva feature access management table lists AI Summarization for Viva Engage.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/feature-access-management",
-      "quote": "| | AI Summarization | Yes | Engage admin | Viva Engage |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Campaign analytics has an organization-wide top-content-creator switch in Manage analytics.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Use the Manage analytics interface to enable or disable the top content creator feature for the organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Scope: Rollout mechanics and prerequisites",
-      "type": "absence",
-      "claim": "Rollout mechanics and prerequisites specific to this roadmap update have not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Viva Engage \"frequent contributor\" license rollout enable analytics. Read roadmap, Learn analytics, filtering, service description and linked Support analytics; no update-specific rollout procedure or prerequisite found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 44,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The campaign top-content-creator feature displays employees and leaders who create the most campaign posts.",
+      "claim": "The feature access management table lists AI Summarization for Viva Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "| App | Feature | Control for user opt-out? | Who can manage access | ModuleID |\n|  | AI Summarization | Yes | Engage admin | Viva Engage |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Campaign analytics has a documented organisation-wide top-content-creator switch in Manage analytics, displaying the employees and leaders who create the most campaign posts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "This feature displays employees and leaders who create the most campaign posts.",
+      "quote": "Use the Manage analytics interface to enable or disable the top content creator feature for the organization. This feature displays employees and leaders who create the most campaign posts.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T13:30:09.140Z",
+    "at": "2026-12-09T20:16:50.439Z",
     "summary": {
-      "links": 7,
+      "links": 8,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
@@ -529,6 +540,11 @@
     "linkChecks": [
       {
         "url": "https://learn.microsoft.com/viva/engage/analytics",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895",
         "ok": true,
         "status": 200
       },
@@ -579,5 +595,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-09",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

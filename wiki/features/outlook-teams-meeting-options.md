@@ -86,15 +86,17 @@ changes:
     note: "Corrected after the independent check: narrowed what the meeting policy decides to the lobby default, removed unsupported data and autonomy assurances, and reworded two checklist steps so they no longer promise Meeting options opens with policy values."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 39
+  confirmed: 38
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -191,9 +193,9 @@ cost: Low. The Teams Meeting button in Outlook for Mac needs Outlook activated w
 impact: Medium. Mac users who schedule Teams meetings from Outlook notice a changed invite-writing experience; Windows, web and mobile users are not named in the roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / behaviour: Meeting options changes are specific to the meeting rather than tenant-policy changes. | Found: A meeting organizer can change the settings for a specific meeting from the meeting options. | Fix: Replace the first At rollout bullet with 'Tell Mac users where the Meeting Options button is and that the roadmap describes it as a way to change the Teams meeting settings before sending.' This preserves the record-backed advice without adding the uncited 'that meeting only' qualification. | Source: https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to decide on meeting templates or sensitivity labels, but neither enforcement control has a table row. | Found: decide whether a meeting template or sensitivity label (Teams Premium) is needed to enforce them. ... Controls rows: Outlook add-in; Who can bypass the lobby default; separate admin switch for the Meeting Options button. | Fix: Remove the Before rollout bullet beginning 'Identify meetings whose lobby settings must not change'. Keep the documented enforcement explanation in the prose and existing row note; do not add a controls-table row.
+- [supported, minor] Governance guidance: At rollout / behaviour: Meeting options changes affect the specific meeting rather than changing tenant meeting policy. | Found: A meeting organizer can change the settings for a specific meeting from the meeting options. | Fix: Add https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting to sources for the At rollout statement that changes apply to that meeting only. | Source: https://learn.microsoft.com/microsoftteams/platform/apps-in-teams-meetings/teams-apps-in-meetings#user-roles-in-teams-meeting
+- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks readers to decide on meeting templates or sensitivity labels, but neither enforcement control appears in the controls table. | Found: Identify meetings whose lobby settings must not change, and decide whether a meeting template or sensitivity label (Teams Premium) is needed to enforce them. ... Controls: Outlook scheduling; lobby default; separate Meeting Options button switch. | Fix: Remove the Before rollout bullet beginning 'Identify meetings whose lobby settings must not change'. Retain the documented enforcement explanation in the prose and existing control note; do not add a control row.
 -->

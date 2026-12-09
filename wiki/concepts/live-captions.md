@@ -94,9 +94,11 @@ changes:
     note: "Corrected: sensitivity labels for meetings now note the Microsoft 365 E5, E5 Compliance, F5 Compliance or F5 Security + Compliance requirement; the captions path names the Recording & transcription section; translated-caption licence check and Teams Rooms profanity default discrepancy noted."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-09"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -178,8 +180,10 @@ All three policy controls are per-user and are assigned to users or groups, or a
 
 - Microsoft's captions article labels the default **Live captions** value "Not enabled, but users can enable", while its accessibility guide gives "Off, but organizers and co-organizers can turn them on". Does the default let every user with the policy turn captions on, or only organisers and co-organisers?
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: Interpreter agent speech translation is a separate mechanism from live translated text captions. | Found: Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings. | Fix: Add https://learn.microsoft.com/microsoftteams/interpreter-agent-teams, titled 'Manage Interpreter agent for your organization', to sources for the existing Interpreter distinction. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] What it is / Variants built on captions; Cost and licensing; What to check / licensing: The organiser must hold Teams Premium for attendees to use live translated captions. | Found: The meeting or event organizer must have a Teams Premium license for attendees to use live translated captions. | Fix: After the organiser licensing statement, add: 'Microsoft's end-user captions guide also lists Microsoft Copilot as an eligible organiser licence, and says individually licensed Teams Premium or Microsoft 365 Copilot participants can use translated captions even without an eligible organiser licence.' Retain attribution of the narrower Teams Premium requirement to the Learn article; the sources disagree. The end-user guide is https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [supported, minor] Cost and licensing / licensing: For events optimised for large audiences, organisers can preselect up to ten caption languages for attendees without Teams Premium. | Found: For events optimized for large audiences, such as town halls, organizers can preselect up to ten languages for attendees to use during the event without Teams Premium. | Fix: Keep the ten-language statement attributed to the Learn captions article, and add: 'Microsoft's end-user captions guide instead says town hall and live event organisers can select six languages, or ten with Premium.' The conflicting guide is https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260. | Source: https://learn.microsoft.com/microsoftteams/meeting-transcription-captions
+- [supported, minor] Governance controls; sources / behaviour: Interpreter agent speech translation is a separate mechanism from live translated text captions. | Found: Interpreter performs real-time speech-to-speech (STS) translation using Azure Cognitive Services, supporting multi-speaker, mixed-language conversations in Teams meetings. | Fix: Add the Microsoft pages relied on but absent from sources: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams ('Manage Interpreter agent for your organization'); https://support.microsoft.com/office/use-cart-captions-in-a-microsoft-teams-meeting-human-generated-captions-2dd889e8-32a8-4582-98b8-6c96cf14eb47 ('Use CART captions in a Microsoft Teams meeting (human generated captions)'); and https://support.microsoft.com/office/use-live-captions-in-microsoft-teams-meetings-4be2d304-f675-4b57-8347-cbd000a21260 ('Use live captions in Microsoft Teams meetings'). | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
 -->

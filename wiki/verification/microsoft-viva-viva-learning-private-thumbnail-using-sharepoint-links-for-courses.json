@@ -1,0 +1,548 @@
+{
+  "slug": "microsoft-viva-viva-learning-private-thumbnail-using-sharepoint-links-for-courses",
+  "roadmapId": 357562,
+  "title": "Viva Learning: private SharePoint-hosted thumbnails for SAP SuccessFactors courses",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "1 blocking finding (claim 37)"
+    ]
+  },
+  "counts": {
+    "claims": 37,
+    "confirmed": 34,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing infers where administrators will configure private thumbnails even though Microsoft has not documented that procedure. The roadmap details and existing integration controls are supported, but Microsoft's public-image URL recommendation is also overstated as a requirement.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Risk assessment; rationales: risk and impact",
+      "type": "record",
+      "claim": "Microsoft plans private SharePoint-linked thumbnail display in Viva Learning for courses hosted in SuccessFactors.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Private thumbnail using SharePoint links for courses hosted at SuccessFactors can be displayed at Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "General availability is targeted for July CY2025, a target already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for July CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Desktop is the platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The roadmap record was last modified on 27 May 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-27T23:15:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; summary; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the private SharePoint thumbnail feature or a required administrator action for it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SuccessFactors\" \"private\" \"thumbnail\"' and '\"Viva Learning\" \"SuccessFactors\" \"thumbnail\" \"SharePoint\"'; opened the SuccessFactors overview, onboarding instructions, provider management and SharePoint FAQ. No private-thumbnail procedure was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "SuccessFactors images uploaded through the Image property are excluded from the extract package and cannot be displayed by Viva Learning through that package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/sfsf-introduction",
+      "quote": "For thumbnail support, images hosted or uploaded in SuccessFactors as part of the \"Image\" property on items won't be available as part of the SuccessFactors data extract package and hence Viva Learning won't be able to display those images on content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "The current SuccessFactors overview recommends a publicly accessible URL in the course's Image URL: property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/sfsf-introduction",
+      "quote": "The best practice to get images from SuccessFactors is to provide a publicly accessible URL in \"Image URL:\" property for content in SuccessFactors, so that users are able to view these images in Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Why it matters: first sentence",
+      "type": "behaviour",
+      "claim": "SuccessFactors course images currently have to sit on a publicly accessible URL to appear in Viva Learning.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Viva Learning\" \"SuccessFactors\" \"thumbnail\" \"SharePoint\"'; opened sfsf-introduction and SuccessFactors onboarding. The overview calls a public Image URL best practice, not a universal requirement.",
+      "severity": "major",
+      "fix": "Replace the first sentence with: 'For tenants that integrate SuccessFactors with Viva Learning, Microsoft currently recommends a publicly accessible URL in the course image property.'"
+    },
+    {
+      "n": 13,
+      "where": "Why it matters: public URL exposure",
+      "type": "behaviour",
+      "claim": "A publicly accessible image link can be used by anyone who has the link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide#unauthenticated-file-and-folder-access",
+      "quote": "Anyone links give access to the shared item to anyone who has the link. Anyone links can be shared with others, giving those people access to the file or folder.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide#unauthenticated-file-and-folder-access for the public-link exposure explanation."
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The default state of private thumbnails, including whether enabling configuration is required, is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Learning private SharePoint thumbnails SuccessFactors admin enable switch default'; opened SuccessFactors overview, onboarding, set-up and provider management. Neither those pages nor the roadmap specifies this feature's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure and Security & identity; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented the identity or permissions used to authorise private SharePoint thumbnail access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"SuccessFactors\" \"Image URL\" \"SharePoint\" authentication permissions' and '\"SuccessFactors\" \"private\" \"thumbnail\"'; opened SuccessFactors overview and onboarding. Results describe public image URLs or unrelated content permissions, not private-image authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; controls[0].note; rationale: cost",
+      "type": "licensing",
+      "claim": "The integration requires a Viva Suite or Viva Learning licence, supporting included entitlement for a new option within that licensed integration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/sfsf-manage-permissions",
+      "quote": "Viva Suite or Viva Learning license is required to set up SAP SuccessFactors integration with Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The SuccessFactors overview describes ingestion as available to organisations with a Viva Learning Premium licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/sfsf-introduction",
+      "quote": "Organizations with a Viva Learning Premium license who use SAP SuccessFactors as their learning management system (LMS) can ingest course catalogs, assignments, learning paths, program, and permission defined at SuccessFactors into Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 or Office 365 Enterprise subscriptions include Viva Learning basic features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/set-up-viva-learning",
+      "quote": "Your Microsoft 365 or Office 365 Enterprise subscription includes Viva Learning with basic features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Premium Viva Learning features require a Viva Learning or Viva Suite licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/set-up-viva-learning",
+      "quote": "However, you need a Viva Learning or Viva Suite license to access premium features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter specific to private thumbnails is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Learning\" \"private thumbnails\" pricing licensing' and 'Viva Learning SuccessFactors private SharePoint thumbnail links default permissions configuration price license meter'; opened the integration, permissions and licensing set-up pages. No feature meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No licence, price or condition specific to private SharePoint thumbnails is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Learning\" \"private thumbnails\" pricing licensing' and '\"SuccessFactors\" \"private\" \"thumbnail\"'; opened the SuccessFactors overview, permissions, onboarding and Viva Learning set-up pages. These give integration licensing, not thumbnail-specific terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Scope: Roles; controls[0].note",
+      "type": "role",
+      "claim": "Adding a Viva Learning provider requires the Global Admin or Knowledge Admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/use-tabs",
+      "quote": "Adding a provider requires either a Global Admin or Knowledge Admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Knowledge managers have read-only access to Manage Providers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/use-tabs",
+      "quote": "Manage Providers: global admin, knowledge admin, knowledge manager (read only)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "SuccessFactors learning administrators manage learning content through Learning Administration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/sfsf-introduction",
+      "quote": "Learning administrators use the Learning Administration module to manage the Learning Management System (LMS), including learner profiles, learning content, and learning needs management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The SuccessFactors onboarding page states that synchronisation occurs twice a day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source",
+      "quote": "Synchronization occurs twice a day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: Before rollout; controls[1].governs",
+      "type": "role",
+      "claim": "A Knowledge Administrator can add, edit or delete the SuccessFactors provider.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/content-sources-365-admin-center",
+      "quote": "You must be a Microsoft 365 global administrator or knowledge admin to perform these tasks. To edit or delete the already configured provider, select Edit or Delete from the provider menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The SuccessFactors provider's sync status and error logs can be reviewed on the Manage Providers dashboard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source",
+      "quote": "Once the configuration is saved, the SuccessFactors provider is listed in the Manage Providers dashboard screen of the tenant. Sync status and error logs can be reviewed on the dashboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls: first table row",
+      "type": "admin-path",
+      "claim": "The Viva Learning route for adding SuccessFactors is Admin > Manage Providers > Add Provider > SAP SuccessFactors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source",
+      "quote": "Go to the Admin tab in Viva Learning and select Manage Providers. Select Add Provider. Select SAP SuccessFactors from the Provider list and select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document an API for configuring the out-of-the-box SuccessFactors provider integration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Learning SuccessFactors provider configuration Microsoft Graph beta PowerShell integration settings API'; opened the SuccessFactors onboarding and Graph employee learning overview. Results cover UI configuration and Graph push providers, not an integration configuration API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft distinguishes out-of-the-box pull integrations from the employee learning API used to push content metadata.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/viva-learning-api-overview?view=graph-rest-1.0",
+      "quote": "You can also use the employee learning API in Microsoft Graph to push content metadata from your LMS or learning provider into Viva Learning.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance controls: second table row",
+      "type": "admin-path",
+      "claim": "Knowledge Administrator assignment is reached through Microsoft 365 admin center > Roles > Role assignments > Microsoft Entra ID > Knowledge Administrator > Assigned admins > Add.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/content-sources-365-admin-center",
+      "quote": "go to Roles and select Role assignments. On the Role Assignments page, on the Microsoft Entra ID tab, select Knowledge Administrator. On the Knowledge Administrator panel, select Assigned admins, and then select Add.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; Governance controls: second table row",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+      "quote": "POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments\n\"principalId\": \"<Object ID of user or group>\",\n\"roleDefinitionId\": \"<ID of role definition>\",\n\"directoryScopeId\": \"/\"",
+      "severity": "minor",
+      "fix": "Keep the call unchanged and append to controls[1].note: 'The Graph request body sets roleDefinitionId to the Knowledge Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.'"
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls: final sentence",
+      "type": "role",
+      "claim": "Assigning Knowledge Administrator requires a Microsoft 365 global administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/content-sources-365-admin-center",
+      "quote": "Assign the knowledge admin role (Optional)\nYou must be a Microsoft 365 global administrator to perform these tasks.",
+      "severity": "minor",
+      "fix": "Replace the role-assignment requirement in the note, rendered table and final sentence with: 'The Microsoft 365 admin center instructions specify a global administrator; the Microsoft Entra role-assignment guidance specifies at least Privileged Role Administrator.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal, whose prerequisites list Privileged Role Administrator."
+    },
+    {
+      "n": 34,
+      "where": "controls[2].ui and api; controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide private SharePoint thumbnail switch is documented on either an admin UI or API surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Learning private SharePoint thumbnails SuccessFactors admin enable switch default' and 'Viva Learning SuccessFactors provider configuration Microsoft Graph beta PowerShell integration settings API'; opened onboarding, provider management and Graph learning overview. No switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Open questions: existing 16:9 image rules",
+      "type": "behaviour",
+      "claim": "Existing SharePoint thumbnail guidance specifies a 16:9 aspect ratio, without establishing whether it applies to the planned SuccessFactors private thumbnails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/learning/sharepoint-faq",
+      "quote": "What size do the thumbnails have to be to properly render in Viva Learning?\nThe aspect ratio has to be 16:9.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: At rollout and After rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to agree SharePoint image edit permissions and review sync logs, but those controls have no corresponding table rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Agree with the SharePoint site owner ... who can edit them'; 'Review the SuccessFactors provider's sync status and logs'. Table rows cover provider ingestion, Knowledge Administrator assignment and an undocumented thumbnail switch.",
+      "severity": "minor",
+      "fix": "The At rollout bullet about who can edit the SharePoint images and the After rollout bullet about sync status and logs have no corresponding control rows. Remove these checklist bullets to resolve the mismatch without adding unverified controls."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "Switching to private SharePoint-hosted thumbnails is configured in SuccessFactors and SharePoint rather than in a Microsoft 365 admin centre.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Viva Learning\" \"SuccessFactors\" \"thumbnail\" \"SharePoint\"' and 'Viva Learning private SharePoint thumbnails SuccessFactors admin enable switch default'; opened overview and onboarding. Existing Image URL guidance does not establish the planned feature's configuration surfaces.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence under Change & support with: 'The current course image URL is a property in SuccessFactors; Microsoft has not yet documented the setup procedure for private SharePoint thumbnails.' Do not infer that the planned feature requires no Microsoft 365 admin-centre configuration."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T20:16:52.451Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=357562",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/sfsf-introduction",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/sfsf-manage-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/set-up-viva-learning",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/use-tabs",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/viva-learning-api-overview?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/sharepoint-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/learning/content-sources-365-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether SAP SuccessFactors courses are ingested into Viva Learning",
+        "docs": "https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source",
+        "reachable": true,
+        "segments": [
+          "Admin",
+          "Manage Providers",
+          "Add Provider",
+          "SAP SuccessFactors"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who holds Knowledge Administrator and can manage Viva Learning providers",
+        "docs": "https://learn.microsoft.com/viva/learning/content-sources-365-admin-center",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Role assignments",
+          "Microsoft Entra ID",
+          "Knowledge Administrator",
+          "Assigned admins",
+          "Add"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who holds Knowledge Administrator and can manage Viva Learning providers",
+        "docs": "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

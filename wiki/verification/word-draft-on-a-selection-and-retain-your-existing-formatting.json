@@ -1,0 +1,644 @@
+{
+  "slug": "word-draft-on-a-selection-and-retain-your-existing-formatting",
+  "roadmapId": 473461,
+  "title": "Word desktop: Copilot keeps your existing formatting when drafting on a selection",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "2 blocking findings (claims 16, 21)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 44,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing says the release channel is unpublished, but the cited release notes explicitly cover Current Channel. Its categorical assurances that eligibility and content access do not change also go beyond the published formatting description; the documented controls themselves check out.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; governance; rationale: risk and impact",
+      "type": "record",
+      "claim": "Microsoft plans for Word drafting on a selection to retain existing formatting and fit the document.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Draft on a selection and retain your existing formatting so that your content is seamless and fits with your document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap record still lists the feature as In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025, a target already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is the roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The record's modification timestamp is 2025-07-21T23:15:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-07-21T23:15:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope; Risk assessment",
+      "type": "date",
+      "claim": "The July 22, 2025 release notes report preservation of surrounding styling in drafted Word content on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#july-22,-2025",
+      "quote": "Preserve text formatting in drafted content [Windows]\nWord Copilot now preserves the styling of surrounding content when generating text",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Windows formatting preservation covers lists, tables, headings and styled paragraphs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#july-22,-2025",
+      "quote": "Copilot now understands and respects more contextual formatting-whether the user is writing in a list, table, heading, or styled paragraph.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Windows formatting support includes bold, italic, underline and links.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#july-22,-2025",
+      "quote": "This includes support for bold, italic, underline, and links.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The September 3, 2025 release notes report retained formatting when drafting from selected text on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "Preserve formatting when drafting from selected text [Web]\nWhen Copilot generates drafts based on a selection of text, Copilot retains the formatting of the selected text",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The web drafting experience also allows users to apply new formatting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#september-3,-2025",
+      "quote": "allows users to apply new formatting, like bold, underline, italic, and more.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The June 10, 2025 notes say Windows drafting from a highlighted sentence or list item no longer expands to the entire paragraph or table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#june-10,-2025",
+      "quote": "Write a prompt for selected text in Word [Windows]\nDraft content based only on the sentence or list item you highlight-no more expanding the selection to the entire paragraph or table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The cited release notes do not identify their formatting entry as roadmap item 473461.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 473461 and 473444 in the fetched 2025 Microsoft 365 Copilot release notes; neither identifier occurs. Read the July 22 Windows and September 3 web formatting entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Rollout; Open questions; governance: After rollout",
+      "type": "absence",
+      "claim": "Neither the roadmap nor the release notes publishes the release channel for the described Windows formatting behaviour.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes",
+      "quote": "It includes changes that were generally available (Current Channel for Microsoft 365 apps) and specific to each platform.",
+      "severity": "blocker",
+      "fix": "Replace the channel-absence statements with: 'The 2025 release notes cover generally available changes in Current Channel for Microsoft 365 apps; the roadmap record does not name a channel or build.' In the rollout bullet, questions and watch-list item, ask only for the specific build and confirmation linking the July entry to this roadmap item."
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "A specific Word build for this retained-formatting change is not published in the sources checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting selection rollout Current Channel build. Read the roadmap record and 2025 release notes, including July 22; search returned no build tied to this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft has a separate record, 473444, for the same retained-formatting description on Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 473444; \"title\": \"Word: Draft on a selection and retain your existing formatting\"; \"targetDate\": \"January CY2025\"; \"platforms\": [\"Mac\"]",
+      "severity": "minor",
+      "fix": "Add the Mac record to sources: https://www.microsoft.com/microsoft-365/roadmap?id=473444."
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The default state of this specific roadmap feature is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word retain existing formatting default enabled. Read the roadmap, July 22 and September 3 release entries, and configure-copilot-admin-center; none states this item's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2]; summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate user setting, tenant UI switch or automation operation for retained formatting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting drafting selection disable setting policy default Graph API; Copilot Word drafting formatting policy Cloud Policy Microsoft Graph PowerShell. Opened configure-copilot-admin-center and manage-privacy-controls; no feature-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "licensing",
+      "claim": "Nothing about who can use Copilot in Word changes with this item.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting selection changes permissions identity licensing data access. Read the roadmap, 2025 formatting release notes and Copilot overview; they describe formatting and general eligibility, not an assurance of unchanged eligibility.",
+      "severity": "blocker",
+      "fix": "Replace 'Nothing about who can use Copilot in Word, or which content it can process, changes with this item.' with 'The roadmap and formatting release notes describe formatting changes, not changes to Copilot eligibility or content access.'"
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Nothing about which content Copilot in Word can process changes with this item.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting selection changes permissions identity licensing data access. Read the roadmap, formatting release entries and Copilot privacy page; none explicitly guarantees unchanged content-processing scope for this item.",
+      "severity": "major",
+      "fix": "Use the same replacement sentence as for the eligibility claim: 'The roadmap and formatting release notes describe formatting changes, not changes to Copilot eligibility or content access.'"
+    },
+    {
+      "n": 23,
+      "where": "summary; Why it matters; Scope: Prerequisites; governance; controls[0].governs",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyse content makes Copilot features, including drafting, unavailable in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure; governance; controls[1].governs",
+      "type": "applicability",
+      "claim": "A sensitivity label configured to block content analysis excludes labelled content from Microsoft 365 Copilot in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps, the content remains available to Microsoft 365 Copilot for other scenarios.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure and Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "The feature sources document no new data access, sign-in, permission or identity mechanism for this formatting change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting selection changes permissions identity licensing data access. Read the supplied roadmap description and the 2025 formatting release notes; they describe formatting, not a new identity, permission or data-access mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Drafting from a selection is initiated by the user's selection and prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#june-10,-2025",
+      "quote": "Write a prompt for selected text in Word [Windows]\nDraft content based only on the sentence or list item you highlight-no more expanding the selection to the entire paragraph or table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The user decides whether to use the generated draft in place of selected text.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes#april-29,-2025",
+      "quote": "Replace your selection with generated content [Web, Mac, Windows]\nSelecting the Replace button lets you instantly replace your selected text with content that was generated in Draft with Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; governance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft guidance asks users to review generated Copilot output rather than trust it automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Basic) users without the Copilot add-on licence can use Copilot in Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "The Microsoft 365 Copilot add-on licence provides the full Copilot in Word experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Some features of both Copilot licence experiences are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published a tier-specific entitlement for drafting on a selection with retained formatting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word draft selection retain formatting licensing Basic meter build channel 473461 473444; Copilot Word formatting license pricing drafting selection. Opened Copilot overview and 2025 release notes; neither assigns retained formatting to a tier.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model describes the general Basic and add-on routes to Copilot in Word, with this feature's tier unresolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to this retained-formatting change is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting separate license consumption meter. Read Copilot overview, its usage-based billing comparison and 2025 formatting release entries; no retained-formatting meter was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to retained formatting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word preserve formatting separate license consumption meter; Copilot Word formatting license pricing drafting selection. Read Copilot overview and licensing search results; none names a separate retained-formatting licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The stated Group Policy Management path reaches Allow the use of connected experiences in Office that analyze content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "UserContentDisabled = 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the named policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "| Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled |\n[HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The connected-experiences policy controls the content-analysis category, not just Copilot or retained formatting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These are experiences that use your Office content to provide you with design recommendations, editing suggestions, data insights, and similar features. For example, PowerPoint Designer or Translator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0].note",
+      "type": "default",
+      "claim": "If the content-analysis policy is unconfigured, those connected experiences are available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don’t configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "The BlockContentAnalysisServices label configuration has no documented Microsoft Purview portal UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"} configures the label to block content analysis.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "Set-Label -Identity \"8faca7b8-8d20-48a3-8ea2-0f96310a848e\" -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The label advanced setting is configured through Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "You must use the PowerShell advanced setting BlockContentAnalysisServices with the Set-Label or New-Label cmdlet after you've connected to Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Content bearing that label remains available to Microsoft 365 Copilot in other scenarios, including Teams and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The connected-experiences policy can be implemented with Group Policy or Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "For Win32 Office apps, Group Policy takes precedence when both Group Policy and Cloud Policy are used.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
+      "quote": "Rich client Office applications (Win32 apps) are controlled by both Group Policy and Cloud Policy, with Group Policy taking precedence where both are in use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "For example, creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Selection-based drafting is an existing Copilot capability, rather than a capability introduced by this formatting change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes-archive#june,-2024",
+      "quote": "Use Draft with Copilot in Word based on text, list, or table selection [Windows, Mac]\nUse Draft with Copilot in Word with the on-canvas Copilot menu when a user selects text, a list, or a table",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/copilot/release-notes-archive to sources to support the statement that selection-based drafting already existed."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T20:17:05.121Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=473461",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Copilot features, including drafting, are available in Word on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "segments": [
+          "User Configuration",
+          "Policies",
+          "Administrative Templates",
+          "Microsoft Office 2016",
+          "Privacy",
+          "Trust Center",
+          "Allow the use of connected experiences in Office that analyze content"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Copilot features, including drafting, are available in Word on Windows",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+        "reachable": true,
+        "token": "Registry: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether documents with a given sensitivity label are processed by Copilot in Word",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+        "reachable": true,
+        "token": "Set-Label",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

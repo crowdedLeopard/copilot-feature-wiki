@@ -5,7 +5,7 @@ slug: "monitor-hub"
 summary: "Monitor is the Power Platform admin center area that turns runtime activity of apps, flows and agents into daily health metrics, logs, recommendations and threshold alerts. Admins use it to see degraded resources and be told when a metric crosses a limit."
 created: "2026-12-09"
 updated: "2026-12-09"
-version: 1
+version: 2
 tags: ["monitor-hub","monitoring","power-platform-admin-center","power-platform","managed-environments","copilot-managed-runtime","telemetry"]
 covers: []
 sources:
@@ -29,6 +29,9 @@ sources:
     kind: "learn"
   - title: "Monitor the health of apps in Copilot Managed Runtime"
     url: "https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring"
+    kind: "learn"
+  - title: "Licensing requirements for managed environments"
+    url: "https://learn.microsoft.com/power-platform/admin/managed-environment-licensing"
     kind: "learn"
 related: ["managed-environments","microsoft-power-platform-governance-and-administration-low-latency-alerts-and-metrics-in-m","microsoft-power-platform-governance-and-administration-export-monitor-metrics-via-api-or-p","microsoft-power-platform-governance-and-administration-operational-health-metrics-for-powe"]
 controls:
@@ -98,18 +101,22 @@ changes:
     note: "New page explaining Monitor: its data dependency on tenant-level analytics, alert rule limits, metrics export and where each control sits."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 97 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-09"
+    note: "Corrected the alert rule limit (turned-off 24-hour rules do not count), the alert email senders, the licence needed to turn off tenant-level analytics and what alerts do; removed the claim that metrics older than 28 days are lost; added the managed environment licensing source."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 92
-  unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "47d6873d091f884dc1df1af1ba168a4d"
+  claims: 110
+  confirmed: 109
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "60e66b5e9abb8c973adf1cb89105ddd3"
 ---
 
 ## What it is
@@ -118,7 +125,7 @@ verification:
 
 ### How it works
 
-- **Metrics** are calculated by aggregating daily event logs from runtime activity; they are not real-time. Resources nobody uses do not appear. Time-based metrics report the 75th percentile.
+- **Metrics** aggregate runtime event logs daily by default; a low-latency alert enables hourly aggregation for its selected resource and metric. They are not real-time. Resources nobody uses do not appear. Time-based metrics report the 75th percentile.
 - **Logs**: the event logs behind the metrics can be reviewed and downloaded on the **Logs** page, but only logs associated with metric recommendations.
 - **Recommendations** come from runtime logs and from static analysis of resource properties, and appear only for resources in a [managed environment](/concepts/managed-environments/).
 - **Alerts**: admins set thresholds on metrics. Custom alert rules work only in managed environments; Microsoft's predefined alerts watch high-use resources tenant-wide.
@@ -151,14 +158,14 @@ Recommendations, custom alerts and the metrics export all need a managed environ
 
 ## Risks and limits
 
-- **Short history.** Metrics are available for up to 28 days and event logs for up to seven days. Anything older is gone unless it was exported.
+- **Short history.** Metrics are available for up to 28 days and event logs for up to seven days.
 - **Turning analytics off deletes data.** Turning off tenant-level analytics permanently deletes the tenant-level aggregation of metrics, user object IDs and resource names, and Monitor has no data without it.
 - **Data moves region.** Tenant-level analytics copies data from environments in all regions into the default environment's region. Check this against residency commitments before turning it on.
 - **Sovereign clouds.** Tenant-level analytics is pending availability in Government and Sovereign clouds.
-- **Alert rule ceiling.** A tenant can hold up to 10 rules with a 1-hour data review period and 50 with a 24-hour period, 60 in all. Turned-off hourly rules still count towards the 10, so an unused hourly rule blocks a new one until it is deleted.
+- **Alert rule ceiling.** The allowance is up to 10 rules with a 1-hour data review period and up to 50 enabled rules with a 24-hour period, 60 counted rules in all; turned-off 24-hour rules do not count towards the limit. Turned-off hourly rules still count towards the 10, so an unused hourly rule blocks a new one until it is deleted.
 - **Hourly alerts are narrow.** Low-latency (hourly) alerts are in preview, resource-scoped only, one per resource per metric, and not real-time. They cannot feed the connector trigger.
 - **Predefined alerts are fixed.** They are on by default, cannot be edited or disabled, and send no notification.
-- **Email delivery.** Alert emails come from PowerPlat-noreply@microsoft.com; mail filtering that drops it silences the alert.
+- **Email delivery.** The Power Platform alert-creation instructions name PowerPlat-noreply@microsoft.com. For Copilot Managed Runtime app alerts, Microsoft also asks admins to allow microsoft-noreply@microsoft.com and azure-noreply@microsoft.com. Mail filtering that drops these senders silences the alert.
 - **Export is a preview pull.** Only tenant admins can call it, from managed environments, for 1 to 10 resource IDs per request and dates within the last 30 days. Microsoft says preview features aren't meant for production use.
 
 ## Governance controls
@@ -178,18 +185,18 @@ Recommendations, custom alerts and the metrics export all need a managed environ
 </tbody>
 </table>
 
-**Roles.** Power Platform admin, Microsoft 365 Global admin or Delegated admin can turn tenant-level analytics on or off; environment admins cannot turn it off. Admin views of Monitor are for Power Platform service and Dynamics 365 admins, and viewing resource names in an environment needs that environment's System Administrator role. Tenant or environment administrators create and manage Power Platform alert rules; the connector trigger and the export API need a tenant admin. In the Microsoft 365 admin center, Global or Power Platform admins manage app alerts, while AI Admins, Global Reader and AI reader can only view them.
+**Roles.** Power Platform admin, Microsoft 365 Global admin or Delegated admin can enable tenant-level analytics without being a licensed user; turning it off requires one of those roles and a licence. Environment admins cannot turn it off. Admin views of Monitor are for Power Platform service and Dynamics 365 admins, and viewing resource names in an environment needs that environment's System Administrator role. Tenant or environment administrators create and manage Power Platform alert rules; the connector trigger and the export API need a tenant admin. In the Microsoft 365 admin center, Global or Power Platform admins manage app alerts, while AI Admins, Global Reader and AI reader can only view them.
 
 **How they interact.** Tenant-level analytics gates all Monitor data; managed environment status gates recommendations, custom alerts and export. Hourly rules share one tenant-wide allowance of 10.
 
-**What they do not do.** Alerts notify; they do not block, pause or fix a resource. No API for creating alert rules or for the tenant-level analytics switch is documented.
+**What they do not do.** Alerts flag threshold crossings and can notify recipients. No API for creating alert rules or for the tenant-level analytics switch is documented.
 
 ## What to check
 
 - Confirm that tenant-level analytics is enabled under Tenant settings > Analytics, and who approved the cross-region copy.
 - List which business-critical apps, flows and agents sit outside a managed environment, since custom alerts and recommendations do not reach them.
 - Review the Alert rules tab for turned-off hourly rules and delete the ones that hold slots in the limit of 10.
-- Check that alert emails from PowerPlat-noreply@microsoft.com reach their recipients.
+- Check that alert emails from PowerPlat-noreply@microsoft.com, microsoft-noreply@microsoft.com and azure-noreply@microsoft.com reach their recipients.
 - Decide whether metric history beyond 28 days is needed and, if so, who will run the export and where the data will be stored.
 
 ## Open questions
@@ -199,15 +206,9 @@ Recommendations, custom alerts and the metrics export all need a managed environ
 - Will predefined alerts gain an off switch, and will alert rules gain a documented API?
 - Which Power Platform API permission does the export endpoint require, and will environment admins be able to call it?
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risks and limits > Short history, Anything older is gone / behaviour: Metric data older than 28 days is gone unless previously exported. | Found: Monitor retains daily metric aggregates for 30 days. | Fix: Remove 'Anything older is gone unless it was exported.' The page already reports the conflicting 28-day overview and 30-day export documentation in Open questions; it must not additionally assert irreversible loss after 28 days. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitor-data-export
-- [contradicted, blocker] Risks and limits > Alert rule ceiling / behaviour: A tenant can hold at most 50 daily rules and 10 hourly rules, 60 in all, without an exemption for disabled daily rules. | Found: Alert rules with a 24-hour data review period that are turned off don't count towards the alert rule limit. | Fix: Replace the first sentence with 'The allowance is up to 10 rules with a 1-hour data review period and up to 50 enabled rules with a 24-hour period, 60 counted rules in all; turned-off 24-hour rules do not count towards the limit.' | Source: https://learn.microsoft.com/power-platform/admin/monitoring/alerts
-- [contradicted, blocker] Risks and limits > Email delivery; What to check / behaviour: Alert emails for the monitoring experiences described on the page come from PowerPlat-noreply@microsoft.com. | Found: Validate email routing: Ensure recipients can receive emails from azure-noreply@microsoft.com and microsoft-noreply@microsoft.com. | Fix: Narrow the existing sender statement to 'The Power Platform alert-creation instructions name PowerPlat-noreply@microsoft.com.' Add 'For Copilot Managed Runtime app alerts, Microsoft also asks admins to allow microsoft-noreply@microsoft.com and azure-noreply@microsoft.com.' Make the email-routing checklist name these senders too; both cited alerts pages document them. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/alerts
-- [contradicted, blocker] Governance controls > Roles, turn tenant-level analytics on or off / role: The listed admin roles can turn analytics off, without stating the additional licence prerequisite. | Found: Administrators with the following roles and a license can turn off tenant-level analytics: | Fix: Replace the first Roles sentence with 'Power Platform admin, Microsoft 365 Global admin or Delegated admin can enable tenant-level analytics without being a licensed user; turning it off requires one of those roles and a licence. Environment admins cannot turn it off.' | Source: https://learn.microsoft.com/power-platform/admin/tenant-level-analytics
-- [unsupported, major] Governance controls > What they do not do / behaviour: Alerts do not block, pause or fix a resource. | Found: Searched: 'Power Platform Monitor alerts automatically fix'; read both cited alerts pages, including connector routing. They document threshold detection, notifications and workflows, but do not state this categorical prohibition on blocking, pausing or fixing a resource. | Fix: Replace 'Alerts notify; they do not block, pause or fix a resource.' with 'Alerts flag threshold crossings and can notify recipients.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What it is > How it works, Metrics / behaviour: Monitor metrics are calculated by aggregating daily runtime event logs. | Found: Metrics are calculated by aggregating daily event logs from runtime activity; they're not real-time. | Fix: Qualify this as the default: 'Metrics aggregate runtime event logs daily by default; a low-latency alert enables hourly aggregation for its selected resource and metric.' The cited alerts page documents this exception at https://learn.microsoft.com/power-platform/admin/monitoring/alerts#how-low-latency-alerts-work. | Source: https://learn.microsoft.com/power-platform/admin/monitoring/monitoring-overview
-- [supported, minor] Cost and licensing, managed environment licensing condition / licensing: Managed Environments carry their own licensing condition. | Found: When you activate managed environments in an environment, all active usage requires one of these standalone licenses or pay-as-you-go meters. | Fix: Add https://learn.microsoft.com/power-platform/admin/managed-environment-licensing to sources. The linked wiki concept is not Microsoft evidence for the licensing condition. | Source: https://learn.microsoft.com/power-platform/admin/managed-environment-licensing
+- [supported, minor] What it is: Microsoft 365 admin center paragraph / admin-path: Microsoft 365 admin center has a Monitor tab under Apps for Copilot Managed Runtime app health. | Found: To measure and improve operational health metrics for apps in Copilot Managed Runtime for your organization, go to the Monitor page under Apps in the Microsoft 365 admin center. ... | App open success rate | ... | Preview | | Fix: Replace the paragraph's first sentence with: 'The Microsoft 365 admin center has its own Monitor tab under Apps for apps built with Copilot Managed Runtime; its health metrics and app alerts are in preview and use the same daily/hourly metric and threshold-alert model.' Keep the following sentence. | Source: https://learn.microsoft.com/copilot/managed-runtime/admin/apps/visibility-monitoring
+- [contradicted, minor] What to check: managed-environment inventory; Governance controls table / consistency: The checklist's instruction to take stock of managed-environment status is represented in the controls table. | Found: List which business-critical apps, flows and agents sit outside a managed environment ... [The table provides analytics, alert creation, alert management, connector routing and export controls, but no managed-environment status control.] | Fix: Remove the What to check bullet beginning 'List which business-critical apps, flows and agents sit outside a managed environment': it asks the reader to take stock of managed-environment status without a corresponding control row. Do not add a control row in this correction.
 -->
