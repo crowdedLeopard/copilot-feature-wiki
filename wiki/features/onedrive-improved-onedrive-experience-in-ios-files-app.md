@@ -86,7 +86,21 @@ roadmapModified: "2026-08-05T22:47:32"
 changes:
   - date: "2026-12-09"
     note: "New briefing: OneDrive's iOS Files app integration moves to Apple's Replicated File Provider API and drops the read-only Shared and Libraries locations."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 1
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-09"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "277293f370cb1c0e33134c00206ec33a"
 ---
 
 ## What's changing
@@ -186,4 +200,12 @@ Intune app protection policies govern the OneDrive app itself, not this change. 
 risk: Low. The roadmap describes no new data access: Add to OneDrive gives write access only where permitted, so existing SharePoint and OneDrive permissions still decide what users reach.
 cost: Low. OneDrive mobile features come with the plans that include OneDrive; the only cost the sources show is the time to tell iOS users how to reach shared content again.
 impact: Medium. iOS users who open shared files or SharePoint libraries through the Files app lose the read-only Shared and Libraries locations and must add that content to OneDrive.
+-->
+
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Why it matters; Governance guidance / record: The roadmap presents Add to OneDrive as the alternative for shared content and libraries. | Found: Users can use Add to OneDrive for shared content and libraries they need to access, including write access where permitted. | Fix: In Why it matters, replace 'the roadmap asks them to add each folder or library they need to OneDrive instead' with 'the roadmap says they can use Add to OneDrive for shared content and libraries they need to access'.
+- [supported, minor] Risk assessment: Data exposure / applicability: The Intune Local Storage save option excludes local unmanaged locations such as the Files app. | Found: Local Storage: managed apps can save copies of org data locally. This does NOT include saving files to the local unmanaged locations such as the Files app on the device. | Fix: Replace 'The Files app sits outside Intune's managed save locations' with 'The Local Storage save option does not include local unmanaged locations such as the Files app'. Keep the existing quotation and advice to test the rebuilt integration. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios
+- [supported, minor] Governance guidance: Before rollout, final bullet / admin-path: Microsoft Intune admin center > Apps > Protection leads to the policies used to review OneDrive app targeting. | Found: Select **Apps** > **Protection**. This selection opens the **Protection** details, where you create new policies and edit existing policies. | Fix: Complete the existing-policy review route in this bullet as 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit', following the cited page's Change existing policies instructions. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 -->

@@ -2,31 +2,1266 @@
   "slug": "microsoft-edge-extensions-monitoring-in-the-edge-management-service",
   "roadmapId": 552597,
   "title": "Microsoft Edge: extensions monitoring page in the Edge management service",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-09",
   "version": 6,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 1,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-09",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 95,
+    "confirmed": 95,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
+  "summary": "The briefing is supported by the roadmap record and Microsoft documentation. The opt-in controls, extension-request restrictions, diagnostic-data settings and GCC preview statement are accurate; searches confirmed the narrowly stated licensing and automation gaps.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "This roadmap item concerns Microsoft Edge extensions monitoring in the Edge management service.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Edge: Extensions monitoring in the Edge management service\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The general availability target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Extensions monitoring is admin-opt-in, with inventory collection and display starting after enablement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Extensions monitoring is an opt-in capability in the Microsoft Edge management service. To view your extensions inventory, you must first turn on the toggle to **Enable monitoring dashboard**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published which licence entitles a tenant to extensions monitoring, so the licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge management service extensions monitoring license licensing price cost meter requirements; opened Extensions monitoring, Get started with configuration policies and Edge for Business Recommended Configuration Settings. No entitlement requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The management service's prerequisite list names no licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge management service license prerequisites. Read the entire Prerequisites section of Get started with configuration policies: its three requirements concern Edge version, Microsoft Edge Administrator access and supported operating systems, not a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No price or charge for extensions monitoring is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge management service extensions monitoring license licensing price cost meter requirements. Opened Extensions monitoring, Get started with configuration policies and Edge for Business Recommended Configuration Settings. No feature price or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter for extensions monitoring is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge management service extensions monitoring license licensing price cost meter requirements; opened Extensions monitoring, Get started with configuration policies and Edge for Business Recommended Configuration Settings. No feature meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The monitoring enablement route is Microsoft 365 admin center > Settings > Microsoft Edge > Enable monitoring dashboard > Extensions monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "To view your extensions inventory, you must first turn on the toggle to **Enable monitoring dashboard**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No automation equivalent for enabling extensions monitoring is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/deployedge CloudProfileReportingEnabled policy extensions monitoring registry API; CloudProfileReportingEnabled Microsoft Edge policy automation. Opened Extensions monitoring and Microsoft Edge - Policies; no setting operation or registry reference found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Governance controls table",
+      "type": "absence",
+      "claim": "The extensions monitoring documentation does not name a tab holding the enablement toggles.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge extensions monitoring Enable monitoring dashboard Settings Microsoft Edge tab; Extensions monitoring tab Enable monitoring dashboard. Read Extensions monitoring and Monitoring dashboard; neither names a tab holding these toggles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Extensions monitoring toggle configures CloudProfileReportingEnabled across the tenant in a configuration policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Then, turn on the toggle for **Extensions monitoring**. This configures the `CloudProfileReportingEnabled` setting across your tenant in a configuration policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The Edge policy reference does not list CloudProfileReportingEnabled at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: CloudProfileReportingEnabled in the full Microsoft Edge - Policies reference; no matches. Learn query: CloudProfileReportingEnabled policy extensions monitoring registry API. Opened Extensions monitoring; it names the setting but provides no policy reference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Request settings are at Microsoft 365 admin center > Settings > Microsoft Edge > Configuration policies > policy > Extensions > Requests > Manage request settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "To turn on this feature, go to a configuration policy and navigate to the **Requests** tab in the **Extensions** pivot. Select **Manage request settings** and set the value to **Enabled** to allow users to request blocked extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "The registry control for extension requests is EdgeManagementExtensionsFeedbackEnabled, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: EdgeManagementExtensionsFeedbackEnabled\n- Value type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Scope: Extension requests; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Manage request settings must be Enabled to allow users to request blocked extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Select **Manage request settings** and set the value to **Enabled** to allow users to request blocked extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].note; Cost and licensing; Scope: Extension requests",
+      "type": "applicability",
+      "claim": "Extension requests are available only with Cloud configuration policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "The following features are currently only available using a Cloud policy:\n\n- **Prioritization:** Configuration policies with conflicting settings will take the value of the policy with the highest priority.\n- **Extension requests:**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Scope: Extension requests; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Starting in Edge 160, extensions explicitly blocked by extension ID cannot be requested.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Starting in Microsoft Edge version 160, extensions explicitly blocked by ID can't be requested; only extensions blocked by the default block-all setting or store-level blocking rules can be requested.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Extension requests",
+      "type": "behaviour",
+      "claim": "From Edge 160, users can request extensions blocked by the default block-all setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Extension requests",
+      "type": "behaviour",
+      "claim": "From Edge 160, users can request extensions blocked by store-level blocking rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "EdgeManagementEnabled must be enabled for EdgeManagementExtensionsFeedbackEnabled to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "'EdgeManagementEnabled' must be enabled for this policy to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "ExtensionSettings or BlockExternalExtensions must be configured through the Edge management service for extension requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "'ExtensionSettings' or 'BlockExternalExtensions' must also be configured through the Microsoft Edge management service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; controls[4].note; Governance controls",
+      "type": "applicability",
+      "claim": "Requests are not sent if ExtensionSettings or BlockExternalExtensions is set through Group Policy or Intune, even when also configured in the management service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Requests aren't sent if either policy is set through Group Policy or Microsoft Intune, even if also configured in the management service (platform policy takes precedence) or merged with 'PolicyDictionaryMultipleSourceMergeList'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance guidance: After rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Installation policy is at Microsoft 365 admin center > Settings > Microsoft Edge > Configuration policies > policy > Extensions > extension > Manage installation policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "1. Select an extension.\n2. Select **Manage installation policy** and choose one of the following options from the dropdown list:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Extension installation policy can be configured through the ExtensionSettings REG_SZ registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: ExtensionSettings\n- Value type: REG\\_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "ExtensionSettings supports installation_mode set to blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "\"installation_mode\": \"blocked\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "ExtensionSettings supports installation_mode set to force_installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "\"installation_mode\": \"force_installed\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The ExtensionSettings reference requires an Active Directory domain or Azure Active Directory join to force-install extensions from outside Edge Add-ons on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "On Windows instances, apps and extensions from outside the Microsoft Edge Add-ons website can only be forced installed if the instance is joined to a Microsoft Active Directory domain or joined to Microsoft Azure Active Directory®.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The diagnostic-data toggle is Microsoft 365 admin center > Settings > Microsoft Edge > Enable version monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "To view device insights on this page, you must first turn on the toggle to **Enable version monitoring**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "The diagnostic-data level can be configured with the DiagnosticData REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: DiagnosticData\n- Value type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].governs; Why it matters; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Both Enable version monitoring options set DiagnosticData at tenant level to send optional diagnostic data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "This option sets the [DiagnosticData](/en-us/deployedge/microsoft-edge-policies#diagnosticdata) policy on your tenant-level to send optional diagnostic data for better product and service improvement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Send optional diagnostic data without URL data disables UrlDiagnosticDataEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "It also disables the [UrlDiagnosticDataEnabled](/en-us/deployedge/microsoft-edge-policies#urldiagnosticdataenabled) policy to not send data about page URLs and per-page usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].note; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Send optional diagnostic data with URL data enables UrlDiagnosticDataEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+      "quote": "It also enables the [UrlDiagnosticDataEnabled](/en-us/deployedge/microsoft-edge-policies#urldiagnosticdataenabled) policy to send data about page URLs and per-page usage to help make browsing and search better.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "DiagnosticData registry value 0 means Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "Off (0) = Off (Not recommended)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "DiagnosticData registry value 1 means RequiredData.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "RequiredData (1) = Required data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].note; Governance controls table",
+      "type": "command",
+      "claim": "DiagnosticData registry value 2 means OptionalData.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "OptionalData (2) = Optional data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Group Policy control is Administrative Templates > Microsoft Edge > Manageability > Microsoft Edge management extensions feedback enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "GP name: Microsoft Edge management extensions feedback enabled\n- GP path (Mandatory): Administrative Templates/Microsoft Edge/Manageability",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[4].api; Governance controls table",
+      "type": "command",
+      "claim": "The user-profile request control is the EdgeManagementExtensionsFeedbackEnabled REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: EdgeManagementExtensionsFeedbackEnabled\n- Value type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[4].note; Governance controls",
+      "type": "default",
+      "claim": "Enabling EdgeManagementExtensionsFeedbackEnabled blocks extensions by default unless ExtensionSettings overrides it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "If you enable this policy, Microsoft Edge blocks extensions by default unless overridden in 'ExtensionSettings' and sends requests to the management service when users try to install a blocked extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Extensions monitoring shows an inventory of extensions installed in managed browsers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "**See what's installed:** View an inventory of the extensions in your organization and how many users have each one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The inventory shows how many users have each extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "**Users with extension installed** | The number of users in your organization who have the extension installed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The monitoring page lists users' requests for blocked extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Blocked extensions that your users request will also appear on this page. Active extension requests are listed at the top of the page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Extensions monitoring presents risk levels and third-party risk assessment scores.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "**Understand risk:** Review risk levels and third-party risk assessment scores to find the extensions that need attention first.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Akamai Security provides extension risk assessment scores.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Risk assessment scores are provided by Akamai Security and Spin.AI, and are available at the extension version level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Spin.AI provides extension risk assessment scores.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Risk assessment scores are provided by Akamai Security and Spin.AI, and are available at the extension version level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing; Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Risk assessment scores are available per extension version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Risk assessment scores are provided by Akamai Security and Spin.AI, and are available at the extension version level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing; Scope: Preview parts",
+      "type": "availability",
+      "claim": "Third-party risk scores are in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Third-party risk scores are currently in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing; Risk assessment: Security & identity; Scope: Who is reported on",
+      "type": "applicability",
+      "claim": "Reports come only from profiles whose identity tenant matches the tenant managing the browser.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Data is only received from user profiles that have a matching identity tenant to the tenant that's managing the browser.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Scope: Who is reported on",
+      "type": "behaviour",
+      "claim": "For a user signed in on multiple devices, only the most recently signed-in device reports extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "If a user signs in to multiple devices, the extensions report is only received from the most recently signed-in device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft warns that extensions installed without visibility or oversight can introduce security, privacy and compliance risks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Extensions can introduce security, privacy, and compliance risks when they're installed without visibility or oversight.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft does not guarantee the accuracy of third-party risk data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Microsoft doesn't guarantee the accuracy or completeness of third-party data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft does not guarantee the completeness of third-party risk data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Microsoft doesn't guarantee the accuracy or completeness of third-party data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Scores can differ between risk assessment providers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Akamai Security and Spin.AI assess extensions independently, so their scores might differ.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Risk scores can change over time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Scores can also change over time as providers identify new vulnerabilities or as an extension's code, permissions, or ownership changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Export downloads the extensions inventory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Use **Filter** and **Search** to narrow the list, or select **Export** to download it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Security & identity; Cost and licensing; Scope; Governance controls",
+      "type": "role",
+      "claim": "Access to the management service experience in Microsoft 365 admin center requires the Microsoft Edge Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be a [Microsoft Edge Administrator](/en-us/azure/active-directory/roles/permissions-reference#edge-administrator) to access the experience in Microsoft 365 Admin Center (Note: GDAP roles are currently not fully supported).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Security & identity; Scope: Who configures it",
+      "type": "role",
+      "claim": "GDAP roles are not fully supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "GDAP roles are currently not fully supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "In its comparison with Intune RBAC, Microsoft says the Edge management service has no role restrictions of its own.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "In Intune, RBAC controls which users can perform actions and make changes to configuration policies. There are no role restrictions in the Edge management service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Optional diagnostic data includes browser usage information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "Optional diagnostic data includes data about how you use the browser, websites you visit, and crash reports to Microsoft for product and service improvement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The DiagnosticData reference includes websites visited in its description of optional diagnostic data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "Optional diagnostic data includes data about how you use the browser, websites you visit, and crash reports to Microsoft for product and service improvement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Optional diagnostic data includes crash reports.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+      "quote": "Optional diagnostic data includes data about how you use the browser, websites you visit, and crash reports to Microsoft for product and service improvement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "controls[2].governs; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Block installation-policy option prevents users from installing the extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Block: Users can't install the extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Block installation-policy option can remove an extension previously installed by a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Block: Users can't install the extension. You can remove the extension if a user previously installed it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The Force installation-policy option automatically installs the extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Force: The extension is automatically installed. Users can't remove it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Users cannot remove an extension installed with the Force option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Force: The extension is automatically installed. Users can't remove it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The self-hosting guidance requires Windows instances installing self-hosted extensions outside Edge Add-ons to be joined to an Active Directory domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore",
+      "quote": "To install a self-hosted extension that's not listed in the Microsoft Edge Add-ons website, Windows instances must be joined to a Microsoft Active Directory domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The self-hosting guidance says self-hosted extensions do not work on Entra joined devices unless they are Entra hybrid joined, differing from the ExtensionSettings reference.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore",
+      "quote": "Self-hosted extensions won't work for Microsoft Entra joined devices unless they're Microsoft Entra hybrid joined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "By default, conflicting GPO policy overrides management service policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "By default, conflicting MDM policy overrides management service policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "EdgeManagementPolicyOverridesPlatformPolicy can reverse platform-policy precedence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service#control-policy-source-precedence",
+      "quote": "If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the [EdgeManagementPolicyOverridesPlatformPolicy](/en-us/deployedge/microsoft-edge-policies#edgemanagementpolicyoverridesplatformpolicy) policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "New extension requests can take up to 24 hours to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "It might take up to 24 hours to see new requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "The management service prerequisites specify Edge 115.0.1901.7 or greater.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must have Microsoft Edge 115.0.1901.7 or greater installed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Cost and licensing",
+      "type": "applicability",
+      "claim": "The management service prerequisites require a supported operating system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be using one of the following supported operating systems: Windows, macOS, iOS, or Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The E3 configuration recommendations recommend configuring the Edge management service without stating a service entitlement requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations",
+      "quote": "For granular controls (such as extension controls, safe AI, blocking insecure browsers, zero-day protection, and customized organizational branding in the browser), configure the Microsoft Edge Management Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Creating an Intune-type configuration policy requires an Intune licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Choose whether you would like to create an Intune type policy or Cloud (you must have an Intune license to be able to create an Intune policy).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The Microsoft Edge management service is available in public preview for GCC customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Intune RBAC governs which users can perform actions and change configuration policies in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "In Intune, RBAC controls which users can perform actions and make changes to configuration policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When Cloud configuration policies conflict, the higher-priority policy wins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "**Prioritization:** Configuration policies with conflicting settings will take the value of the policy with the highest priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Zero is the highest configuration-policy priority.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "The highest priority is applied, with \"0\" being the highest priority that you can assign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Intune configuration policies do not have priority.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Please note that Intune configuration policies do not have priority, and any conflicting settings will not be automatically resolved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Conflicts between Intune configuration-policy settings are not automatically resolved.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Please note that Intune configuration policies do not have priority, and any conflicting settings will not be automatically resolved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Merging platform blocking policies with PolicyDictionaryMultipleSourceMergeList does not make extension requests get sent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Requests aren't sent if either policy is set through Group Policy or Microsoft Intune, even if also configured in the management service (platform policy takes precedence) or merged with 'PolicyDictionaryMultipleSourceMergeList'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Administrators respond to a monitoring-page request by selecting it and updating its installation setting within individual configuration policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Select a request to update the installation setting for the extension within individual configuration policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "The documentation names Enable monitoring dashboard and Enable version monitoring separately without establishing that they are identical switches.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Enable version monitoring Settings Microsoft Edge; Extensions monitoring tab Enable monitoring dashboard. Read Extensions monitoring and Monitoring dashboard in full; the pages use different toggle names and do not equate them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Enabling the monitoring dashboard is mandatory for extensions monitoring to receive the necessary diagnostic data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "This is a mandatory step to ensure that Microsoft Edge receives the necessary diagnostic data to keep the browser secure, up to date, and performing as expected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "summary; What's changing; Risk assessment: Security & identity; Scope: Platforms",
+      "type": "applicability",
+      "claim": "Extensions monitoring data is available only for Windows devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Extensions data is currently only available for Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "controls[1].scope; controls[2].scope",
+      "type": "applicability",
+      "claim": "Configuration policies, including their extension settings, can be assigned to groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Each configuration policy can be assigned to multiple Microsoft Entra groups, and a group can be assigned to multiple configuration policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Scope: Extension requests",
+      "type": "behaviour",
+      "claim": "Blocking an extension by ID rejects its request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Extensions explicitly blocked by extension ID can't be requested; blocking an extension by ID rejects the request and shows it as blocked in the store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Scope: Extension requests",
+      "type": "behaviour",
+      "claim": "Blocking an extension by ID shows it as blocked in the store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Extensions explicitly blocked by extension ID can't be requested; blocking an extension by ID rejects the request and shows it as blocked in the store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "What's changing; Scope: Who configures it; controls[0].ui; controls[1].ui; controls[2].ui; controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Edge management service is accessed in Microsoft 365 admin center under Settings > Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Go to the [Microsoft 365 admin center](https://admin.microsoft.com/Adminportal/Home#/homepage) and sign in.\n2. In the main left navigation bar, go to **Settings** > **Microsoft Edge**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "controls[4].scope",
+      "type": "applicability",
+      "claim": "The extension-feedback policy applies per user profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:12:46.535Z",
+    "summary": {
+      "links": 12,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 3,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business-config-recommendations",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-webstore",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=552597",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service#control-policy-source-precedence",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether extensions monitoring collects and shows the tenant's extension inventory",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Enable monitoring dashboard",
+          "Extensions monitoring"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users covered by a configuration policy can request blocked extensions",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "Requests",
+          "Manage request settings"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users covered by a configuration policy can request blocked extensions",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether a requested or installed extension is allowed, blocked or force-installed",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "extension",
+          "Manage installation policy"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether a requested or installed extension is allowed, blocked or force-installed",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Enable version monitoring"
+        ],
+        "missing": [
+          "Settings"
+        ]
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Whether users can send extension installation requests to the Edge management service",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Manageability",
+          "Microsoft Edge management extensions feedback enabled"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users can send extension installation requests to the Edge management service",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
   "history": [
     {
       "date": "2026-12-06",
@@ -69,6 +1304,12 @@
       "status": "held",
       "version": 5,
       "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "held",
+      "version": 6,
+      "model": "none"
     }
   ]
 }

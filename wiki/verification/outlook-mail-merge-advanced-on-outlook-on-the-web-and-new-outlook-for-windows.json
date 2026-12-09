@@ -1,0 +1,698 @@
+{
+  "slug": "outlook-mail-merge-advanced-on-outlook-on-the-web-and-new-outlook-for-windows",
+  "roadmapId": 423047,
+  "title": "Outlook: Mail Merge (Advanced) sends personalised individual emails in new Outlook for Windows and Outlook on the web",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 50,
+    "confirmed": 48,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "The briefing passes: its roadmap facts, sending limits and PowerShell controls are supported. Remove the unsupported assurance that sending always requires the user to start a merge, and clarify the wizard paths and monitoring guidance.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "Microsoft plans Mail Merge (Advanced) for Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Mail Merge (Advanced) on Outlook on the Web and new Outlook for Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Mail Merge (Basic) will be improved to replace fields with values per email address.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Mail Merge (Basic) will be improved upon to allow fields to be replaced by values per email address.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Each recipient is planned to receive an individual email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When Mail Merge (Advanced) is launched, not only will every recipient receive their own email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Each recipient's email will show only their own email address in the recipient list.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "every recipient receive their own email with only their email address in the recipients list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Messages can be personalised with recipient content such as their name.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the emails can further be personalized to include content such as their name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap general availability target is September CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in this roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope: Clients",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web and does not name classic Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]; \"title\": \"Outlook: Mail Merge (Advanced) on Outlook on the Web and new Outlook for Windows\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The planned release phases are Targeted Release and General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": "minor",
+      "fix": "Replace 'Rollout: Targeted Release then General Availability' with 'Release phases: Targeted Release and General Availability.' The record lists both phases but does not establish their sequence."
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Both roadmap target months have passed as of December 9, 2026, while the supplied record still says In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"targetDate\": \"September CY2026\", \"previewDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the native Mail Merge (Advanced) feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Mail Merge\" \"Advanced\" Outlook' and '\"Outlook\" \"mail merge\" \"423047\"'; read Outlook overview and policy management. Results concerned third-party SecureMailMerge, Word mail merge or Q&A, not native Advanced documentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No feature-specific admin UI setting or mailbox-policy parameter for enabling or disabling native Mail Merge (Advanced) is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mail merge advanced admin disable Set-OwaMailboxPolicy policy' and '\"MailMerge\" \"Outlook\" policy'; read policy management and searched the full Set-OwaMailboxPolicy reference for merge, bulk and personali. No mail-merge control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Whether Mail Merge (Advanced) is available to users automatically on arrival is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Mail Merge\" \"Outlook\" \"default\" \"advanced\" -SecureMailMerge'; read the roadmap, Outlook overview and policy management. None states the native Advanced feature's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented where the native Advanced feature obtains personalised field values.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"mail merge\" \"fields\"' and '\"new Outlook\" \"Mail Merge\" prerequisites roles meter price recipient data source'; read roadmap, Outlook overview and policy management. No native Advanced data-source description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "A maximum recipient count per native Advanced merge beyond Exchange Online sending limits is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mail Merge advanced licensing price prerequisites recipient limit personalized fields default'; read Exchange Online limits and the roadmap. No native Advanced per-merge maximum found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "Prerequisites specific to Mail Merge (Advanced) are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mail Merge advanced licensing price prerequisites recipient limit personalized fields default'; read Outlook overview, Exchange Online service description and roadmap. No Advanced-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "Roles specific to Mail Merge (Advanced) are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"Mail Merge\" prerequisites roles meter price recipient data source'; read policy management, Outlook overview and roadmap. No native Advanced-specific role requirement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to native Mail Merge (Advanced).",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Mail Merge (Advanced)\" licensing' and '\"Mail Merge\" \"Outlook\" \"license\" -SecureMailMerge'; read Exchange Online service description. No native Advanced-specific entitlement found; third-party and Word results are different features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or consumption meter is documented for native Mail Merge (Advanced).",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Mail Merge advanced licensing price prerequisites recipient limit personalized fields default' and '\"new Outlook\" \"Mail Merge\" prerequisites roles meter price recipient data source'; read Exchange Online service description. No native Advanced price or meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included in the product's existing licensed service, with no feature-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Exchange Online feature table lists Outlook on the web as available across all its listed plans, including Business Basic and Exchange Online Kiosk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "| **[Clients and mobile devices](/en-us/exchange/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online)** | Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Outlook for Windows row in that table shows No for Microsoft 365 F3 and Office 365 F3 and for Exchange Online Kiosk.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "|  | EWS application support, Outlook for Windows^1,^^8^, Outlook for Mac^1,^^8^ | Yes^8^ | Yes | Yes^8^ | Yes | No | Yes^8^ | Yes^8^ | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The service-description table does not explicitly identify a row as covering new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Connecting an Office 365 E1, Microsoft 365 Business Basic, Microsoft Exchange Online P1 or P2 to Outlook for Windows, classic Outlook for Windows, and Outlook for Mac requires that those applications first be licensed with an account that includes the rights to Microsoft 365 desktop apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "summary; Why it matters; Scope: Sending limits",
+      "type": "applicability",
+      "claim": "Exchange Online recipient-rate limits apply per user to outbound and internal messages, including the individual messages a merge sends.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "This is the maximum number of recipients that a user or mailbox can send to in a 24-hour period. These limits are applied per user to all outbound and internal messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Exchange Online recipient-rate limit is 10,000 recipients per day.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "| Recipient rate limit | No limit^1^ | 10,000 recipients per day^2^ | 10,000 recipients per day^2^ | 10,000 recipients per day^2^ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Cost and licensing: Limits that act as a ceiling on use",
+      "type": "behaviour",
+      "claim": "The Exchange Online message-rate limit is 30 messages per minute.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "| Message rate limit | No limit | 30 messages per minute | 30 messages per minute | 30 messages per minute |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Limits that act as a ceiling on use; Governance controls",
+      "type": "behaviour",
+      "claim": "The service-level recipient-rate limit is a hard limit that cannot be increased.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-sending-limits-troubleshoot",
+      "quote": "The recipient rate limit and message rate limit are hard limits enforced at the service level and can't be increased.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Limits that act as a ceiling on use; Governance controls",
+      "type": "behaviour",
+      "claim": "The service-level message-rate limit is a hard limit that cannot be increased.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-sending-limits-troubleshoot",
+      "quote": "The recipient rate limit and message rate limit are hard limits enforced at the service level and can't be increased.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "After the recipient-rate limit is reached, the mailbox cannot send until the count of recipients in the past 24 hours drops below the limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "After the recipient rate limit is reached, messages can't be sent from the mailbox until the number of recipients that were sent messages in the past 24 hours drops below the limit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].note; Why it matters; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "The default outbound spam-policy threshold action prevents further sending until the following day based on UTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Restrict the user from sending mail until the following day: This value is the default. Email notifications are sent, and the user can't send any more messages until the following day, based on UTC time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The tenant external recipient rate limit is a shared organisational daily limit on external recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-sending-limits-troubleshoot",
+      "quote": "The Tenant External Recipient Rate Limit (TERRL) is the maximum number of external recipients an organization can send to per day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Outbound spam policies apply to senders selected through user, group and domain conditions, rather than to mail merge alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "On the Users, groups, and domains page, identify the internal senders that the policy applies to (sender conditions):",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Outbound spam policies can set a maximum number of external recipients per sender per hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Set an external message limit: The maximum number of external recipients per hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Outbound spam policies can set a maximum number of internal recipients per sender per hour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Set an internal message limit: The maximum number of internal recipients per hour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].governs; Cost and licensing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Outbound spam policies can set lower total daily recipient limits for senders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+      "quote": "The recipient rate limits are restricted to smaller values that the service defaults.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "Valid daily message-limit values are 0 to 10000.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+      "quote": "The RecipientLimitPerDay parameter specifies the maximum number of recipients that a user can send to per day. A valid value is 0 to 10000.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "A daily message-limit value of 0 uses service defaults.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+      "quote": "The default value is 0, which means the service defaults are used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The default User restricted from sending email alert policy notifies admins of restricted sending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "The alert policy named User restricted from sending email notifies admins (via email and on the Incidents & alerts > View alerts page).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Defender portal > Email & collaboration > Policies & rules > Threat policies > Policies > Anti-spam > Create policy > Outbound > Protection settings > Message limits > Set a daily message limit reaches the daily limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "On the Users, groups, and domains page, identify the internal senders that the policy applies to (sender conditions):",
+      "severity": "minor",
+      "fix": "Use 'Email & collaboration > Policies & rules > Threat policies > Policies > Anti-spam > Create policy > Outbound > Name your policy > Users, groups, and domains > Protection settings > Message limits > Set a daily message limit'. The omitted wizard pages collect names and scope; the printed route is otherwise correct."
+    },
+    {
+      "n": 42,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-HostedOutboundSpamFilterPolicy -Identity Default -RecipientLimitPerDay 1000 sets the Default outbound spam policy's daily recipient limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+      "quote": "Set-HostedOutboundSpamFilterPolicy -Identity Default -RecipientLimitExternalPerHour 500 -RecipientLimitInternalPerHour 1000 -RecipientLimitPerDay 1000 -ActionWhenThresholdReached BlockUser",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Microsoft Defender portal > Email & collaboration > Policies & rules > Threat policies > Policies > Anti-spam > Create policy > Outbound > Protection settings > Restriction placed on users who reach the message limit reaches the threshold-action control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "Restriction placed on users who reach the message limit: Select an action from the dropdown list when any of the limits in the Protection settings section are exceeded.",
+      "severity": "minor",
+      "fix": "Use 'Email & collaboration > Policies & rules > Threat policies > Policies > Anti-spam > Create policy > Outbound > Name your policy > Users, groups, and domains > Protection settings > Restriction placed on users who reach the message limit'. The omitted wizard pages collect names and scope."
+    },
+    {
+      "n": 44,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-HostedOutboundSpamFilterPolicy -Identity Default -ActionWhenThresholdReached BlockUser selects blocking as the action when a policy limit is reached.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+      "quote": "BlockUser: Prevent the user from sending email messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Blocked senders can be reviewed in the Restricted users list in the Microsoft Defender portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+      "quote": "the user is added to Restricted users https://security.microsoft.com/restrictedusers in the Microsoft Defender portal",
+      "severity": "minor",
+      "fix": "Use 'Restricted entities page' instead of 'Restricted users list' in After rollout. The already-cited https://learn.microsoft.com/defender-office-365/outbound-spam-sending-limits-troubleshoot calls it Restricted entities, while the policy-configuration page still calls the same https://security.microsoft.com/restrictedusers destination Restricted users."
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Most Outlook on the web mailbox policies apply to both Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope: Rollout",
+      "type": "availability",
+      "claim": "Tenants or individual users can opt into early access to new Outlook features through Targeted release.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
+      "quote": "Some tenants or individual users in organizations could opt to get early access to features by enrolling in the Targeted release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The roadmap describes a user-initiated send, with nothing sent without the user starting the merge.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"mail merge\" \"new Outlook\" automated user send'; read roadmap, Outlook overview and policy management. The record describes individual personalised messages, not initiation, approval or a guarantee against automatic sending.",
+      "severity": "major",
+      "fix": "Remove the sentence 'No change: the roadmap describes a user-initiated send, with nothing sent without the user starting the merge.' Neither the supplied roadmap nor the Microsoft documentation checked states that assurance."
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises Exchange Online customers needing legitimate bulk commercial email to use specialist third-party providers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+      "quote": "Exchange Online customers who need to send legitimate bulk commercial email (for example, customer newsletters) should use third-party providers that specialize in these services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist's restricted-sender monitoring step has no corresponding control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "After rollout: 'Review the Restricted users list in the Microsoft Defender portal'; the table contains only feature availability, the daily recipient limit and the threshold action.",
+      "severity": "minor",
+      "fix": "The After rollout step that asks administrators to review the Restricted users list has no matching row in Governance controls."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:12:56.523Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=423047",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/overview-new-outlook-windows",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/outbound-spam-sending-limits-troubleshoot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Maximum total recipients a sender can send to per day, below the service default",
+        "docs": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+        "reachable": true,
+        "segments": [
+          "Email & collaboration",
+          "Policies & rules",
+          "Threat policies",
+          "Policies",
+          "Anti-spam",
+          "Create policy",
+          "Outbound",
+          "Protection settings",
+          "Message limits",
+          "Set a daily message limit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Maximum total recipients a sender can send to per day, below the service default",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-HostedOutboundSpamFilterPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "What happens to a sender who reaches an outbound message limit",
+        "docs": "https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure",
+        "reachable": true,
+        "segments": [
+          "Email & collaboration",
+          "Policies & rules",
+          "Threat policies",
+          "Policies",
+          "Anti-spam",
+          "Create policy",
+          "Outbound",
+          "Protection settings",
+          "Restriction placed on users who reach the message limit"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "What happens to a sender who reaches an outbound message limit",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-HostedOutboundSpamFilterPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

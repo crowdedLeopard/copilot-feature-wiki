@@ -103,7 +103,7 @@ controls:
     note: "Set by the tenant that manages the device, not the tenant applying MAM. Configurable through Intune from Edge 148. Requires a browser restart."
 confidence: "high"
 created: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-09"
 roadmapModified: "2026-04-27T23:15:13"
 changes:
   - date: "2026-12-01"
@@ -122,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 75 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the Edge management service's GCC availability (public preview for GCC customers) and reworded the Autonomy & actions bullet to what the feature enforces."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "ce968f63a43a62d65db0f7ce0dfed5f4"
+  claims: 77
+  confirmed: 77
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "ece3a92f2b61a72222d883309635c1ba"
 ---
 
 ## What's changing
@@ -163,7 +167,7 @@ Nothing changes unless an administrator builds the Conditional Access and app pr
 - From Edge version 149, when a Microsoft Defender for Cloud Apps DLP policy and an Intune MAM policy both apply, the Defender for Cloud Apps policy takes precedence.
 
 **Autonomy & actions**
-- No change: the feature enforces restrictions in the browser and takes no actions of its own.
+- The feature enforces configured data-protection restrictions in the browser.
 
 **Change & support**
 - Targeted users see a Conditional Access block on first access and must switch profile and accept the prompt, which will generate help-desk calls from external staff unless they are told beforehand.
@@ -180,7 +184,7 @@ The Edge page publishes no price or meter specific to this feature. The page doe
 - **Users:** the users or groups you target with the Conditional Access policy and the app protection policy; Microsoft says to assign both to the same group.
 - **Devices:** Windows 10/11 devices managed by a different tenant, or unmanaged. Devices managed by the same tenant are not supported with this Conditional Access configuration.
 - **Browser:** Microsoft Edge for Business version 147 or later; the `MAMWithDeviceDLPEnabled` bypass is configurable through Intune from version 148, and through Group Policy or the registry on version 147.
-- **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists. The Edge management service, where watermarking is set, is currently not available to customers with GCC plans.
+- **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists. The Edge management service, where watermarking is set, is available in public preview for GCC customers.
 - **Roles:** the Edge management service requires the Microsoft Edge Administrator role.
 
 ## Governance guidance
@@ -231,15 +235,11 @@ cost: Low. Microsoft lists Microsoft Intune and Microsoft Entra ID P1 or P2 as t
 impact: Low. Only the users an administrator targets notice it: their Edge work profile gets clipboard limits, downloads redirected to OneDrive for Business, screenshot and DevTools restrictions, and optionally a watermark.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Clouds / availability: The Edge management service is currently not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace 'The Edge management service, where watermarking is set, is currently not available to customers with GCC plans.' with 'The Edge management service, where watermarking is set, is available in public preview for GCC customers.' Keep the separate roadmap cloud listing unchanged; the service's availability does not establish this MAM feature's GCC availability. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no actions of its own. | Found: Searched: "Edge" "MAM" "autonomous"; Microsoft Edge cross tenant MAM external users license pricing meter autonomous actions. Read the cross-tenant MAM and DLP guides; neither states a categorical absence of autonomous actions. | Fix: Replace the bullet with: 'The feature enforces configured data-protection restrictions in the browser.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; Scope: Devices / applicability: Edge for Business supports a tenant's Intune app protection policies on Windows devices managed by another tenant. | Found: Edge for Business supports Intune App Protection (MAM) policies on Windows, including for users working on devices managed by a different tenant. | Fix: Add: 'The feature-specific Edge guide supports cross-tenant managed devices, while the general Intune Windows app-protection settings reference says the device must not be Microsoft Entra ID Joined or MDM-enrolled to any tenant.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows alongside the Edge guide. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
-- [supported, minor] What's changing; Scope: Browser / availability: The feature guide lists Microsoft Edge for Business version 147 or later. | Found: Microsoft Edge for Business version 147 or later | Fix: Replace the browser prerequisite sentence with: 'The feature guide lists Microsoft Edge for Business version 147 or later; the Intune Windows app-protection settings reference says the OneDrive for Business destination requires Edge version 158 or later.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection. Preserve the separate bypass-version sentence. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
-- [supported, minor] What's changing; Governance guidance: At rollout; controls[3].note / applicability: Watermarking is configured separately in the Edge management service for users receiving MAM policies. | Found: In your Configuration policy, navigate to Customization Settings → Security Settings. 1. Enable Watermarking for users who are receiving MAM policies. | Fix: Add: 'The separate Watermarking Protection in Microsoft Edge for Business guide labels watermarking In Preview and requires Targeted Release; the MAM-specific DLP guide does not state that prerequisite.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-watermark-protection. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /v1.0/identity/conditionalAccess/policies creates a Conditional Access policy using grantControls in the body. | Found: POST https://graph.microsoft.com/v1.0/identity/conditionalAccess/policies ... "grantControls": { "operator": "OR", "builtInControls": [ "mfa" ] } | Fix: Add https://learn.microsoft.com/graph/api/resources/conditionalaccessgrantcontrols?view=graph-rest-1.0 to sources for the built-in grant control values, including compliantApplication. Keep the existing method, versioned path and grantControls note. | Source: https://learn.microsoft.com/graph/api/conditionalaccessroot-post-policies?view=graph-rest-1.0
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Intune admin center > Apps > App Protection Policies > Windows > policy > Data Protection reaches clipboard configuration. | Found: Go to Apps → App Protection Policies → Windows. ... Modify the App Protection Policy ... Under Data Protection, configure: | Fix: Extend the path to 'Apps > App Protection Policies > Windows > policy > Data Protection > Allow cut, copy, and paste for'. Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows#data-protection for the final setting label. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
+- [supported, minor] What's changing; Scope: Browser / availability: The feature's Learn page lists Microsoft Edge for Business version 147 or later. | Found: Microsoft Edge for Business version 147 or later | Fix: Keep the feature-level minimum, but append to Scope's Browser bullet: 'The Intune settings reference separately requires Edge 158 or later for OneDrive for Business as an allowed data destination.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows, which states 'This setting requires Microsoft Edge version 158 or later.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
+- [supported, minor] title; summary; What's changing; Why it matters; Scope: Devices / availability: Edge work profiles can receive the tenant's Intune MAM policies on Windows devices managed by another tenant or unmanaged. | Found: Edge for Business supports Intune App Protection (MAM) policies on Windows, including for users working on devices managed by a different tenant. | Fix: Append to Scope's Devices bullet: 'Microsoft's Intune settings reference still says devices must not be Entra joined or MDM enrolled to any tenant, whereas the Edge feature guide explicitly supports cross-tenant managed devices.' Cite https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows alongside the existing Edge guide. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-cross-tenant-support-using-intune-mam
+- [supported, minor] controls[1].ui / admin-path: Apps > App Protection Policies > Windows > policy > Data Protection reaches the clipboard policy's configuration area in Intune. | Found: Go to Apps -> App Protection Policies -> Windows. Modify the App Protection Policy you've configured for users receiving MAM policies. Under Data Protection, configure: | Fix: Extend controls[1].ui.path and the rendered row to 'Apps > App Protection Policies > Windows > policy > Data Protection > Allow cut, copy, and paste for'. The final setting label is documented at https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows; add that URL to sources. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
+- [supported, minor] controls[3].note; Governance controls / applicability: Displaying the watermark requires at least one Intune app protection policy and the Edge watermarking policy. | Found: users need at least one Intune app protection policy and this watermarking policy for the watermark to be enabled | Fix: Keep the cited MAM-specific prerequisites, but append to controls[3].note and the watermarking prose: 'The separate Watermarking Protection guide is marked In Preview, lists Targeted Release as a requirement, and says a watermark appears only when a policy applies a restriction action, not audit alone.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-watermark-protection. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
 -->

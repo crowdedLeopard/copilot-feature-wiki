@@ -1,0 +1,753 @@
+{
+  "slug": "outlook-improvements-to-save-contacts-on-iphone-and-ipad",
+  "roadmapId": 567006,
+  "title": "Outlook for iOS: Outlook contacts in caller ID, Phone, Messages and Siri without copying them to the device",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 56,
+    "confirmed": 53,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 0,
+    "major": 1,
+    "minor": 4
+  },
+  "summary": "The roadmap description, Outlook licensing and existing Intune controls are supported, and the briefing appropriately leaves the new method's defaults and policy behaviour open. Minor corrections should complete the navigation paths and reconcile the checklist with the controls table; the statement about how many tenants block contact exports has no supporting evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The planned change concerns Outlook contacts on iPhone and iPad.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Improvements to Save Contacts on iPhone and iPad",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
+      "type": "record",
+      "claim": "The roadmap plans system-wide availability of Outlook contacts in caller ID, Phone, Messages and Siri.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook contacts become available system-wide (caller ID, Phone, Messages, Siri)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The planned integration uses Apple's Contact Provider framework.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "using Apple's Contact Provider framework",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes the new method as working without full address-book access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without full address-book access or copying contacts onto your device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes the new method as not copying contacts onto the device.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "without full address-book access or copying contacts onto your device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap target is January CY2027, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists iOS as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-07-02T23:12:48.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-02T23:12:48\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Today's Save Contacts saves Outlook contacts to the device's native address book.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Saving contacts to the mobile device's native address book allows new calls and text messages to be linked with the user's existing Outlook contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Today's Save Contacts links new calls and text messages with the user's Outlook contacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Saving contacts to the mobile device's native address book allows new calls and text messages to be linked with the user's existing Outlook contacts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Today's Save Contacts requires the user to grant Outlook access to the native Contacts app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If the user doesn't grant access, then contact synchronization can't be enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Today's Save Contacts app default is Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "| Save (or Sync) Contacts | Off |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The FAQ describes iOS contact integration as export, rather than bi-directional synchronization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "| **Export Outlook contacts to native Contacts app** | iOS | iOS | iOS  Android |\n| **Bi-directional sync of Outlook contacts with native Contacts app** | Android | Android | Not supported |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises managing iOS contact data in Outlook, not in the native iOS Contacts app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Only Outlook for iOS should be used for managing contact data and not the native iOS Contacts app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed Intune route reaches Sync policy managed app data with native apps or add-ins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Apps > Protection. Select Create policy and select either iOS/iPadOS or Android. Select Next to display the Apps page. Select Next to display the Data protection page.",
+      "severity": "minor",
+      "fix": "Include the intervening wizard pages, especially the Apps page where the policy's targets are chosen: 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Data protection > Functionality > Sync policy managed app data with native apps or add-ins'. The cited settings page confirms the final heading and control; the already-cited create-policy page confirms the earlier steps."
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /v1.0/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId} updates contactSyncBlocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}\ncontactSyncBlocked | Boolean | Indicates whether contacts can be synced to the user's device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The printed managed-apps configuration route reaches Outlook's Save Contacts setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "On the Basics section, enter a Name, and optional Description, for the app configuration settings. For Public apps, choose Select public apps",
+      "severity": "minor",
+      "fix": "Include the Basics section that contains the public-app selector: 'Apps > App configuration policies > Add > Managed apps > Basics > Select public apps > Outlook > Settings > Outlook configuration settings > Save Contacts'. All printed steps are otherwise supported by the cited page."
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceAppManagement/targetedManagedAppConfigurations/{targetedManagedAppConfigurationId} updates customSettings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-shared-targetedmanagedappconfiguration-update?view=graph-rest-beta",
+      "quote": "PATCH https://graph.microsoft.com/beta/deviceAppManagement/targetedManagedAppConfigurations/{targetedManagedAppConfigurationId}\ncustomSettings | keyValuePair collection | A set of string key and string value pairs to be sent to apps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "Sync policy managed app data with native apps or add-ins defaults to Allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "By default, this setting is set to Allow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].governs; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The existing Intune app protection setting can block Save Contacts for the work or school account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If this setting is set to Block, Save Contacts, Sync Calendars, and Add-ins are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A Block app protection setting causes the associated Save Contacts app configuration settings to be ignored.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If this setting is set to Block, Save Contacts, Sync Calendars, and Add-ins are disabled for the work or school account and their associated App Configuration Policy settings are ignored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "When app protection allows it, app configuration can set the default Save Contacts state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Contacts.LocalSyncEnabled | By default, Outlook doesn't sync contact data with the native Contacts app. This key defines the default sync state behavior. Setting the value to true will enable contact sync.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].governs; Governance controls; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Disabling user choice makes Outlook enforce the admin-defined Save Contacts configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "If the admin disables user choice, Outlook always enforces the admin-defined configuration, regardless of the user's configuration or default app configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Open questions",
+      "type": "behaviour",
+      "claim": "The Save Contacts configuration key is com.microsoft.outlook.Contacts.LocalSyncEnabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Contacts.LocalSyncEnabled | By default, Outlook doesn't sync contact data with the native Contacts app. This key defines the default sync state behavior.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Managed-app configuration can restrict contact fields synchronized to native Contacts, including notes, home phone and address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "The settings allow organizations to control the contact fields that synchronize between Outlook on iOS and Android and the native Contacts apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].scope; controls[1].scope; Scope: Accounts governed today",
+      "type": "behaviour",
+      "claim": "The existing policy controls target users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Because Intune app protection policies target a user's identity, the protection settings for a user can apply to both enrolled (MDM managed) and nonenrolled devices (no MDM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Accounts governed today",
+      "type": "applicability",
+      "claim": "Intune app protection policies can apply on enrolled and unenrolled devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Because Intune app protection policies target a user's identity, the protection settings for a user can apply to both enrolled (MDM managed) and nonenrolled devices (no MDM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A selective wipe removes data synchronized directly from the policy-managed app to the native app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+      "quote": "When you perform a selective wipe to remove work, or school data from the app, data synced directly from the policy managed app to the native app is removed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses Outlook for iOS's existing product-level subscription entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ licenses commercial Outlook mobile use with the listed desktop-app Microsoft 365 and Office 365 subscriptions and their Government or Education equivalents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "E1, F1, A1, Business Basic and Exchange Online-only subscriptions allow Outlook mobile on integrated screens 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Updating iosManagedAppProtection requires DeviceManagementApps.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | DeviceManagementApps.ReadWrite.All |\n| Application | DeviceManagementApps.ReadWrite.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Updating targetedManagedAppConfiguration requires DeviceManagementApps.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-shared-targetedmanagedappconfiguration-update?view=graph-rest-beta",
+      "quote": "| Delegated (work or school account) | DeviceManagementApps.ReadWrite.All |\n| Application | DeviceManagementApps.ReadWrite.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe Outlook's Contact Provider implementation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" caller ID Siri default Intune settings Graph contactSyncBlocked; read Outlook app configuration, Outlook FAQ and iOS app protection settings. These describe native contact export, not Contact Provider.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the Contact Provider change is on by default or arrives without user action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" default automatically existing exported contacts replacement; read roadmap, Outlook FAQ and app configuration. No default for the new method is stated; today's Save Contacts default is separate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether Contact Provider replaces today's contact export.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" default automatically existing exported contacts replacement; read roadmap, Outlook FAQ and app configuration. No replacement or migration behaviour for Contact Provider is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated what the change does to contacts already exported.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" default automatically existing exported contacts replacement; read roadmap and Outlook FAQ. Existing export reconciliation is documented, but no transition treatment for already-exported contacts is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no separate tenant UI setting or automation operation specific to Outlook's Contact Provider method.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" Intune app configuration Graph PowerShell control contacts; read Outlook app configuration and both cited Graph update references. No Contact Provider-specific setting, key or operation is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "The documentation does not establish whether the existing app protection block covers the new non-copying Contact Provider route.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" Intune app configuration Graph PowerShell control contacts; read iOS app protection settings, Outlook configuration and Graph iosManagedAppProtection update. Their stated reach is saving or syncing data to native apps or the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the existing Save Contacts app configuration key governs Contact Provider.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" Intune app configuration Graph PowerShell control contacts; read Outlook configuration and targetedManagedAppConfiguration update. LocalSyncEnabled is described as syncing to native Contacts, not the new method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented selective-wipe behaviour for contacts exposed through Contact Provider.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" selective wipe contact fields; read iOS app protection settings and Outlook FAQ. The wipe passage covers data synced directly to native apps, with no Contact Provider behaviour stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Whether contact-field restrictions shape Contact Provider's caller ID and Siri data is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" selective wipe contact fields; read Outlook app configuration, including contact-field keys. The documented keys describe native Contacts synchronization, without Contact Provider applicability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that existing Intune configuration stops applying when this change arrives.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" Intune app configuration Graph PowerShell control contacts; read roadmap, Outlook configuration and iOS app protection settings. None announces withdrawal of existing Intune configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Prerequisites; Open questions",
+      "type": "absence",
+      "claim": "The Outlook and iOS versions carrying this specific change are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" minimum version licence pricing; read roadmap, Outlook FAQ and app configuration. No Outlook build or iOS version for this integration is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" minimum version licence pricing; read the Outlook FAQ licensing section and app configuration. Product subscription requirements are published, but no Contact Provider-specific entitlement is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate charge for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"Contact Provider\" licensing price version iOS Save Contacts; Outlook iOS \"Contact Provider\" minimum version licence pricing. Read Outlook FAQ licensing and app configuration; no feature-specific charge or meter is published there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap item does not describe autonomous actions taken by the app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook contacts become available system-wide (caller ID, Phone, Messages, Siri) using Apple's Contact Provider framework",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters: opening sentence",
+      "type": "behaviour",
+      "claim": "Many tenants enforce keeping organisational contacts inside Outlook through Intune app protection.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook iOS contact sync Intune many organizations prevent contacts native apps; read Outlook FAQ, Outlook app configuration and iOS app protection settings. They establish the control's capability, not how many tenants use it.",
+      "severity": "major",
+      "fix": "Replace the opening sentence with: 'Tenants can use Intune app protection to block today's Save Contacts export, and this change introduces a different route for Outlook contacts to appear in system apps.'"
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: Before rollout, contact-field checklist item",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to check contact-field restrictions, but the controls table has no row for that control.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check whether a managed apps app configuration policy for Outlook sets Save Contacts or restricts contact fields; the corresponding table row governs only 'Default and user choice for Outlook's Save Contacts'.",
+      "severity": "minor",
+      "fix": "Remove 'or restricts contact fields' from that checklist item, leaving: 'Check whether a managed apps app configuration policy for Outlook sets Save Contacts, and whether it lets users change the setting.'"
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: After rollout, selective-wipe checklist item",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to run a selective wipe, but no controls-table row describes that operation.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Run a selective wipe on a test device and check whether Outlook contacts still appear in caller ID or Siri afterwards. The table contains only native-app sync blocking, Save Contacts configuration and the Contact Provider setting gap.",
+      "severity": "minor",
+      "fix": "Remove the selective-wipe checklist bullet; retain the existing selective-wipe behaviour discussion and open question."
+    },
+    {
+      "n": 55,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing Save Contacts users move to Contact Provider automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS \"Contact Provider\" default automatically existing exported contacts replacement; read roadmap, Outlook FAQ and app configuration. No automatic migration of existing Save Contacts users is described.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:12:55.716Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567006",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-shared-targetedmanagedappconfiguration-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Outlook for iOS may save work contacts to the device's native apps (existing control)",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Protection",
+          "Create policy",
+          "iOS/iPadOS",
+          "Data protection",
+          "Functionality",
+          "Sync policy managed app data with native apps or add-ins"
+        ],
+        "missing": [
+          "Create policy"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Outlook for iOS may save work contacts to the device's native apps (existing control)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/iosManagedAppProtections",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default and user choice for Outlook's Save Contacts on managed apps (existing control)",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "App configuration policies",
+          "Add",
+          "Managed apps",
+          "Select public apps",
+          "Outlook",
+          "Settings",
+          "Outlook configuration settings",
+          "Save Contacts"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default and user choice for Outlook's Save Contacts on managed apps (existing control)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-shared-targetedmanagedappconfiguration-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceAppManagement/targetedManagedAppConfigurations",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -2,30 +2,368 @@
   "slug": "onedrive-upcoming-change-to-shared-folder-experience-in-microsoft-onedrive",
   "roadmapId": 479965,
   "title": "OneDrive: shared folder links open in the People view of the user's own OneDrive",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-09",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
   "attempts": 0,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-09",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
+    "claims": 27,
+    "confirmed": 26,
+    "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
-    "major": 0,
+    "major": 1,
     "minor": 0
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "The briefing passes: the roadmap facts, product-level licensing and absence of a documented navigation switch are supported. The assurance that the feature takes no action on its own should be narrowed to the user-triggered navigation Microsoft actually describes.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Users; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft plans for shared folder links from Teams chat, channels, email and other places to open within the People view of the recipient's own OneDrive.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature update, when a user clicks a link to a shared folder from Teams chat, channels, email, or other places, they will navigate to the shared folder within the People view of their own OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a new view organised by people.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This new view, organized by people, will show and allow access to all the files and folders that have been shared with the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "record",
+      "claim": "The planned view shows and gives access to all the files and folders shared with the user.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This new view, organized by people, will show and allow access to all the files and folders that have been shared with the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; summary; What's changing; Cost and licensing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform for this OneDrive view change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026, a month already past on the December 2026 run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope: Release phase",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-28T22:43:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-28T22:43:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The planned navigation change reaches shared-folder-link users without an administrator enabling it, represented as defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature update, when a user clicks a link to a shared folder from Teams chat, channels, email, or other places, they will navigate to the shared folder within the People view of their own OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model and notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included for a view inside OneDrive, whose service is included in Microsoft 365, Office 365 and SharePoint plans and is also sold standalone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "A licence statement specific to the People view or this navigation change is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"People view\" \"license\"; OneDrive shared folder People view navigation licensing pricing prerequisites admin setting Set-SPOTenant disable. Opened OneDrive service description; results supplied product-level licensing, not a feature-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this navigation feature at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"People\" \"view\" \"license\" \"meter\". Read OneDrive service description and metered-api-list search excerpt; the latter names assignSensitivityLabel, not People-view navigation. No feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific People-view navigation feature at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"People view\"; \"OneDrive\" \"People view\" prerequisites; OneDrive shared folder links People view roadmap 479965 admin disable opt out PowerShell prerequisites license meter. Opened service description, sharing-settings page and Set-SPOTenant; none describes this change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0] (both null sides); summary; Why it matters; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "No admin UI or automation control is documented to defer, disable or opt out of shared-folder links opening in the People view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"People view\" \"disable\"; OneDrive shared folder People view navigation licensing pricing prerequisites admin setting Set-SPOTenant disable. Opened sharing settings and Set-SPOTenant, searched its text; no matching switch or parameter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to this People-view navigation change are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"People view\" prerequisites. Read OneDrive service description and search results; results concern B2B sync, Power BI, hybrid OneDrive and other integrations, not prerequisites for this navigation change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes link-click navigation without mentioning an admin setting or a user choice to enable the change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature update, when a user clicks a link to a shared folder from Teams chat, channels, email, or other places, they will navigate to the shared folder within the People view of their own OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes access to already-shared content and describes no change to sharing permissions or new access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This new view, organized by people, will show and allow access to all the files and folders that have been shared with the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item says nothing about changes to sign-in, guest access or link types.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this feature update, when a user clicks a link to a shared folder from Teams chat, channels, email, or other places, they will navigate to the shared folder within the People view of their own OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"shared folder\" \"People view\" \"automatic\"; \"OneDrive\" \"People view\". Read roadmap, service description and search excerpts. The roadmap states what happens after a click, not an explicit guarantee that no independent actions occur.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'The roadmap describes navigation to the People view after a user clicks a shared folder link.'"
+    },
+    {
+      "n": 22,
+      "where": "Governance controls: paragraph after table",
+      "type": "admin-path",
+      "claim": "Organisation-level SharePoint and OneDrive sharing settings are under SharePoint admin center > Policies > Sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "In the SharePoint admin center, expand Policies, and then select Sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "A SharePoint Administrator can manage the organisation-level sharing settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "As a SharePoint Administrator in Microsoft 365, you can change the organization-level sharing settings for SharePoint and OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "The cited organisation-level sharing-settings page lists no setting for People view or the destination of shared-folder links.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"OneDrive\" \"People view\" \"disable\". Opened and read https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off in full; its settings cover sharing, link defaults, viewers and short links, not this navigation destination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls: paragraph after table",
+      "type": "absence",
+      "claim": "The Set-SPOTenant reference lists no parameter for People view or shared-folder-link navigation at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched Set-SPOTenant reference text for People.?view, shared.folder, SharedFolder and navigation. Only Add shortcut to My files matched shared-folder text; its parameter removes that option, not People-view navigation. Targeted Learn searches found no relevant parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "The cited sharing settings govern sharing, rather than documenting a control over this navigation destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+      "quote": "These settings control sharing at the organization level. You can configure more restrictive settings for specific sites if needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance guidance: Before rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Message center is a place to watch for upcoming OneDrive changes and announcements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "To keep track of upcoming changes, including new and changed features, planned maintenance, or other important announcements, visit the Message Center.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:12:47.270Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/turn-external-sharing-on-or-off",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=479965",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

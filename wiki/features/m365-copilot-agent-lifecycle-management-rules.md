@@ -179,15 +179,17 @@ changes:
     note: "Corrected the launch statement: the roadmap marks the feature Launched with a target of May CY2026, rather than giving May 2026 as the launch date."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 95 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 version: 9
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-09"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -282,8 +284,8 @@ cost: Medium. Conditions-based lifecycle rules are a premium Agent 365 capabilit
 impact: Medium. Users can lose agents; managers inherit ownership.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can change agent user-access configuration. | Found: Create a new configurationMonitor object ... applies a desired-state baseline once in `applyOnce` mode. ... mode ... defaults to `monitorOnly`. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call and existing permission note. Append: 'Preview; production use unsupported. Set mode to applyOnce and supply baseline.resources with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' These properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can change agent user-access configuration. | Found: applies a desired-state baseline once in applyOnce mode. ... mode ... defaults to monitorOnly. ... POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors | Fix: Keep the call and permission note. Append to controls[2].note and the rendered row: 'Preview; production use unsupported. Set mode to applyOnce and supply baseline.resources with resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne.' The operation and properties are documented at https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta and https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta
 -->

@@ -58,7 +58,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > iOS/iPadOS > Data protection > Allow users to open data from selected services"
+      path: "Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Data protection > Allow users to open data from selected services"
       docs: "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios"
     api:
       kind: "graph"
@@ -69,7 +69,7 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > Android > Data protection > Allow users to open data from selected services"
+      path: "Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Allow users to open data from selected services"
       docs: "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android"
     api:
       kind: "graph"
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: roadmap plan for OneDrive signature images in Outlook for iOS and Android, with the Intune app protection settings to test against it."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 44 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: prerequisites and roles now read as not yet published, the Intune app protection rows are no longer said to exclude this feature, and both Intune paths now include the Basics and Apps wizard pages."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
+  claims: 42
   confirmed: 42
-  unconfirmed: 2
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "b6ecaf62bc560f757091fba876bcfe2b"
+  attempts: 0
+  hash: "c967cee2881444a0078736e0a5dd257a"
 ---
 
 ## What's changing
@@ -142,7 +146,7 @@ The service-owner angle is mobile data controls. Organisations that use Intune a
 - **Platforms:** Android and iOS, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.
 - **Release phase:** General Availability, targeted for August CY2026; status In development.
-- **Prerequisites and roles:** not stated. No admin role is involved in using the feature.
+- **Prerequisites and roles:** feature-specific prerequisites and roles are not yet published.
 
 ## Governance guidance
 
@@ -168,14 +172,14 @@ The service-owner angle is mobile data controls. Organisations that use Intune a
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for inserting signature images from OneDrive in Outlook mobile</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for this feature at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which storage services Outlook for iOS may open data from (existing control)</strong><br><small>User</small><br><small class="controls__note">Services: OneDrive, SharePoint, Camera, Photo Library. Request body sets allowedDataIngestionLocations. Not documented as covering the signature picker.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Data protection › Allow users to open data from selected services <a href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which storage services Outlook for Android may open data from (existing control)</strong><br><small>User</small><br><small class="controls__note">Services: OneDrive, SharePoint Online, Camera, Photo Library. Request body sets allowedDataIngestionLocations. Not documented as covering the signature picker.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › Android › Data protection › Allow users to open data from selected services <a href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-android" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId}</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which storage services Outlook for iOS may open data from (existing control)</strong><br><small>User</small><br><small class="controls__note">Services: OneDrive, SharePoint, Camera, Photo Library. Request body sets allowedDataIngestionLocations. Not documented as covering the signature picker.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Basics › Apps › Data protection › Allow users to open data from selected services <a href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which storage services Outlook for Android may open data from (existing control)</strong><br><small>User</small><br><small class="controls__note">Services: OneDrive, SharePoint Online, Camera, Photo Library. Request body sets allowedDataIngestionLocations. Not documented as covering the signature picker.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › Android › Basics › Apps › Data protection › Allow users to open data from selected services <a href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-android" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId}</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Microsoft Learn documents no tenant setting that turns this feature on or off at the time of writing (December 2026). The Outlook for iOS and Android app configuration settings include **Default app signature**, and its page describes it as deciding whether the app uses its default "Get Outlook for [OS]" signature when no custom signature is defined, adding that users can add their own signatures even when it is disabled.
 
-The Intune app protection rows are existing controls, not controls over this feature. The iOS/iPadOS page says **Allow users to open data from selected services** is set when **Open data into Org documents** is **Block**, and is only configurable when **Receive data from other apps** is set to **Policy managed apps**; it also says the control is designed to work on data that is outside of the corporate container. Whether it governs the signature image picker is the thing to test. The Graph property that sets it, allowedDataIngestionLocations, is documented under the beta version.
+The Intune app protection rows are existing controls; their effect on the new signature image picker is not yet documented. The iOS/iPadOS page says **Allow users to open data from selected services** is set when **Open data into Org documents** is **Block**, and is only configurable when **Receive data from other apps** is set to **Policy managed apps**; it also says the control is designed to work on data that is outside of the corporate container. Whether it governs the signature image picker is the thing to test. The Graph property that sets it, allowedDataIngestionLocations, is documented under the beta version.
 
 ## Open questions
 
@@ -189,14 +193,4 @@ The Intune app protection rows are existing controls, not controls over this fea
 risk: Low. The roadmap item describes a new place to pick a signature image from, the user's OneDrive, beside the device photo library that users can already use; it reaches no new data on its own.
 cost: Low. The feature sits inside Outlook for iOS and Android, which commercial users already need a qualifying Office 365 or Microsoft 365 subscription to use; the only cost the sources show is time to test and communicate it.
 impact: Low. Only users who edit their signature in Outlook on a phone or tablet and choose to add an image will notice it.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Scope: Prerequisites and roles / role: No admin role is involved in using the feature. | Found: Searched: 'Outlook OneDrive signature image account embedded prerequisites admin role'. Read roadmap, Outlook mobile FAQ and app configuration documentation. None explicitly establishes that this feature requires no administrator role. | Fix: Remove 'No admin role is involved in using the feature.' Retain the narrower absence: 'Feature-specific prerequisites and roles are not yet published.'
-- [unsupported, blocker] Governance controls: paragraph beginning 'The Intune app protection rows' / applicability: The existing Intune app protection rows are not controls over this feature. | Found: Searched: 'Intune Outlook signature image picker Allow users to open data selected services'. Read both platform settings pages. Neither excludes signature images; their general controls do not establish this categorical non-applicability. | Fix: Replace 'The Intune app protection rows are existing controls, not controls over this feature.' with 'The Intune app protection rows are existing controls; their effect on the new signature image picker is not yet documented.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The iOS storage-services setting is reached through Apps > Protection > Create policy > iOS/iPadOS > Data protection. | Found: Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... Select Next to display the Apps page. ... Select Next to display the Data protection page. | Fix: Expand controls[1].ui.path and its rendered counterpart to 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Data protection > Allow users to open data from selected services'. The cited settings page documents the final control; the already-cited create-policy page supplies the wizard route. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Android storage-services setting is reached through Apps > Protection > Create policy > Android > Data protection. | Found: Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... Select Next to display the Apps page. ... Select Next to display the Data protection page. | Fix: Expand controls[2].ui.path and its rendered counterpart to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Allow users to open data from selected services'. The cited settings page documents the final control; the already-cited create-policy page supplies the wizard route. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
 -->

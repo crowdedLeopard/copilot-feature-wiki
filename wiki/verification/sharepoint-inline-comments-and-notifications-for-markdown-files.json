@@ -1,0 +1,524 @@
+{
+  "slug": "sharepoint-inline-comments-and-notifications-for-markdown-files",
+  "roadmapId": 566202,
+  "title": "OneDrive and SharePoint: inline comments and notifications for Markdown files",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 38,
+    "confirmed": 38,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The roadmap facts, administrative path and three PowerShell controls are supported. The briefing appropriately leaves the rollout default and Markdown notification channels open; minor corrections should name the existing product licensing and describe the general file-comment control without an unnecessary applicability caveat.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans inline comments on specific parts of Markdown files in OneDrive and SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We’re adding inline commenting support for Markdown files in OneDrive and SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Users will receive notifications when they are mentioned in Markdown comments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to leave comments on specific parts of a Markdown file and receive notifications when they are mentioned",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Notifications are also planned for activity needing a user's attention.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or when there is activity that needs their attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The item remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The target is August CY2026, a month already past on the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "No preview date is given in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-17T23:15:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-17T23:15:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The default state of Markdown inline comments on arrival is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Markdown\" \"OneDrive\" \"default\" \"comments\"'; read the roadmap record, OneDrive sample-code excerpts and the file activity notifications page. None states the Markdown feature's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this Markdown inline-commenting feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Markdown\" \"comments\" \"OneDrive\"'; read returned OneDrive file-handler sample and document-translation excerpts. They describe other Markdown capabilities, not this inline-commenting feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[3]; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate tenant switch for Markdown inline comments is documented on either administrative surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneDrive \"Markdown\" \"disable\" \"comments\"'; searched Set-SPOTenant for Markdown and read its comment parameters. Results describe site-page or general file comments, not a Markdown-specific UI or API switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not stated how Markdown inline comments are stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint \"Markdown\" \"comments\" \"storage\" \"notifications\"'; read roadmap, OneDrive service description and returned notification excerpts. No passage describes Markdown comment storage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; controls[1].note; controls[2].note; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "The channels carrying Markdown comment notifications, including use of contextual mention emails, are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint \"Markdown\" \"comments\" \"storage\" \"notifications\"'; read file activity notifications and Set-SPOTenant email-context parameter. Neither identifies the channels used by Markdown comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope: Rollout mechanics and prerequisites; Open questions",
+      "type": "absence",
+      "claim": "Feature-specific rollout mechanics are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Markdown\" \"SharePoint\" \"inline\" \"rollout\" \"prerequisites\"'; read roadmap and returned Roll out SharePoint and OneDrive excerpts. General deployment guidance gives no rollout mechanics for Markdown comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Rollout mechanics and prerequisites",
+      "type": "absence",
+      "claim": "Prerequisites specific to this feature are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Markdown\" \"SharePoint\" \"inline\" \"rollout\" \"prerequisites\"'; read roadmap, product service-description text and general deployment excerpts. None states additional Markdown-comment prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence, plan or charge specific to Markdown comments is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint \"Markdown\" \"comments\" \"licensing\"' and 'SharePoint Markdown inline comments licensing pricing meter prerequisites default rollout notifications storage'; read OneDrive service description and SharePoint service-description excerpt. No feature-specific entitlement or price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Markdown\" \"comments\" \"meter\" \"OneDrive\"'; read OneDrive service description and returned sample-code excerpts. Also read general storage billing excerpts; none meters Markdown commenting or its notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "OneDrive is cloud storage provided for individual licensed users in an organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive for work and school accounts is online storage space in the cloud that's provided for individual licensed users in an organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included in the existing product entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": "minor",
+      "fix": "Keep licensing.model as included. Add to licensing.notes and the Licence bullet: 'OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.' Retain the narrower statement that no licensing specific to Markdown comments is published."
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls; Risk assessment; Governance guidance",
+      "type": "command",
+      "claim": "Set-SPOTenant -CommentsOnFilesDisabled $true disables file commenting at tenant scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Sets properties on the SharePoint Online organization. -CommentsOnFilesDisabled: Disables or enables commenting functionality on the files. PARAMVALUE: True | False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls",
+      "type": "absence",
+      "claim": "No administrative UI for the tenant-wide file-commenting switch is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"CommentsOnFilesDisabled\" \"admin center\"' and 'SharePoint OneDrive \"Markdown\" \"disable\" \"comments\"'; read Set-SPOTenant and returned modern-site-page configuration excerpt. The UI found governs site pages, not this file-comment setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; controls[2].note; Scope: Roles",
+      "type": "role",
+      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The OneDrive notification control is in SharePoint admin center > Settings > Notifications > Allow notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "Go to Settings in the new SharePoint admin center ... Select the Notifications setting for OneDrive. ... Select or clear Allow notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-SPOTenant -NotificationsInOneDriveForBusinessEnabled $false disables OneDrive notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "-NotificationsInOneDriveForBusinessEnabled: Enables or disables notifications in OneDrive for Business. PARAMVALUE: True | False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Scope: Roles",
+      "type": "role",
+      "claim": "A global or SharePoint admin can turn off OneDrive file activity notifications for all users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "As a global or SharePoint admin in Microsoft 365, you can turn off these notifications for all users for compliance purposes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "No administrative UI for the mention-email document-context setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AllowCommentsTextOnEmailEnabled\" \"admin center\"'; read Set-SPOTenant parameter and returned email-setting excerpts. No UI for this SharePoint mention-email context control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Risk assessment: Data exposure; Governance guidance",
+      "type": "command",
+      "claim": "Set-SPOTenant -AllowCommentsTextOnEmailEnabled $false disables surrounding document context in mention emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "When this parameter is true, the email notification that a user receives when is mentioned, includes the surrounding document context. Set it to false to disable this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The existing tenant control governs file commenting, with a caveat that coverage of Markdown inline comments is not stated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Disables or enables commenting functionality on the files. PARAMVALUE: True | False",
+      "severity": "minor",
+      "fix": "Replace the applicability caveat in controls[0].note and its rendered copy with: 'SharePoint Online administrator. The reference describes this tenant setting as disabling or enabling commenting functionality on files.' Use that general reach in the prose instead of saying the general file-comment control is unconfirmed; retain the practical advice to test Markdown inline-comment behaviour."
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The OneDrive Allow notifications setting governs notifications delivered to Office mobile apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "the service sends notifications through the Firebase Cloud Messaging service to the Office mobile app for Android or the Apple Push Notification service to the Office mobile app for iOS.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The setting also covers notifications to the OneDrive sync app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "It also sends notifications to the OneDrive sync app for Windows or Mac.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The notifications page says the service currently notifies users when files are shared with them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "Currently, the service sends notifications to users when files are shared with them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The notifications page describes comment mentions as a later notification scenario.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "Later, it sends notifications when people @mention the user in a comment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When notifications are allowed, users can disable them app by app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+      "quote": "If you allow these notifications, users can select to turn them off app by app where they don't want them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new identity, permission or sharing behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to leave comments on specific parts of a Markdown file and receive notifications when they are mentioned or when there is activity that needs their attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence",
+      "type": "record",
+      "claim": "The roadmap item names no separate licence for Markdown comments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We’re adding inline commenting support for Markdown files in OneDrive and SharePoint, making it easier for teams to review, discuss, and collaborate on Markdown content directly in Microsoft 365.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source found says this feature changes existing Markdown behaviour before people use its comments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Markdown\" \"OneDrive\" \"default\" \"comments\"' and '\"Markdown\" \"SharePoint\" \"inline\" \"rollout\" \"prerequisites\"'; read roadmap and returned OneDrive sample and rollout excerpts. None describes a replacement of existing Markdown behaviour.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:13:00.860Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=566202",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether commenting on files is turned on for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether OneDrive file activity notifications are sent to users",
+        "docs": "https://learn.microsoft.com/sharepoint/turn-on-external-sharing-notifications",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Notifications",
+          "Allow notifications"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether OneDrive file activity notifications are sent to users",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether mention emails include the surrounding document context",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

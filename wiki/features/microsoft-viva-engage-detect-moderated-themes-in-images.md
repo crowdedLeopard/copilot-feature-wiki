@@ -94,7 +94,7 @@ controls:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaEngage -FeatureId <featureId from Get-VivaModuleFeature> -Name <policy name> -IsFeatureEnabled $false -Everyone"
       docs: "https://learn.microsoft.com/viva/manage-access-policies"
-    note: "Engage admin. Disabling it for the tenant stops all processing of Engage threads and deletes its history; it is not an image-only control."
+    note: "Engage admin. A tenant-wide disable stops processing except where a user or group enablement policy overrides it; Microsoft documents such a policy as a way to prevent deletion of all summarization data. Not image-only."
 confidence: "medium"
 created: "2026-12-09"
 updated: "2026-12-09"
@@ -104,19 +104,23 @@ changes:
     note: "New briefing: planned image matching for Viva Engage theme moderation, with the theme, permission and AI Summarization controls that govern it."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected the AI Summarization shutdown and history-deletion statements: user or group enablement policies override a tenant-wide disable and can prevent deletion of summarization data."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "f45a92e8a6f038ff2461e441d60005d3"
+  contradicted: 0
+  attempts: 0
+  hash: "9e07c96a2d034ce95e63922af9c94b20"
 ---
 
 ## What's changing
@@ -186,7 +190,7 @@ Microsoft has not stated what happens on arrival. Tenants that have never config
 
 ### After rollout
 - Narrow or reword themes that draw false matches on images, or switch them from blocking to auto-mute.
-- Review AI Summarization access policies if any are planned, because turning AI Summarization off for the tenant stops all processing of Engage threads and deletes its history.
+- Review AI Summarization access policies before relying on a network-wide shutdown: a tenant-wide AI Summarization disable policy stops processing except where a user or group enablement policy overrides it. Microsoft documents retroactive deletion of summarization history when disabling it for the tenant, but also documents user or group enablement policies as a way to prevent deletion of all summarization data.
 
 ## Governance controls
 
@@ -199,13 +203,13 @@ Microsoft has not stated what happens on arrival. Tenants that have never config
 <tr><td data-label="Control"><strong>Whether a theme blocks new posts, comments and replies that match it</strong><br><small>Tenant</small><br><small class="controls__note">Theme moderation is disabled by default. Blocks don't apply to network admins, corporate communicators and designated leaders.</small></td><td data-label="Admin UI"><strong>Viva Engage</strong><br>Communications dashboard › Advanced moderation › Add theme › Block new content <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a theme auto-mutes matching conversations</strong><br><small>Tenant</small><br><small class="controls__note">Muting removes the thread from the Home feed, storylines feed and email digests and doesn't notify users.</small></td><td data-label="Admin UI"><strong>Viva Engage</strong><br>Communications dashboard › Advanced moderation › Add theme › Auto-mute <a href="https://learn.microsoft.com/viva/engage/manage-security-and-compliance/manage-data-compliance" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a corporate communicator has the advanced moderation permission to create and manage themes</strong><br><small>User</small><br><small class="controls__note">Off by default. Verified Admins, Network Admins and Engage Admins can assign it.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup &amp; Configuration › Admin Roles <a href="https://learn.microsoft.com/viva/engage/lmc-keyword-monitoring-admin-article" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Viva Engage AI Summarization, which theme moderation is built on, processes threads</strong><br><small>Tenant</small><br><small class="controls__note">Engage admin. Disabling it for the tenant stops all processing of Engage threads and deletes its history; it is not an image-only control.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaEngage -FeatureId &lt;featureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Viva Engage AI Summarization, which theme moderation is built on, processes threads</strong><br><small>Tenant</small><br><small class="controls__note">Engage admin. A tenant-wide disable stops processing except where a user or group enablement policy overrides it; Microsoft documents such a policy as a way to prevent deletion of all summarization data. Not image-only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaEngage -FeatureId &lt;featureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/manage-access-policies" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 Control over image matching rests on the themes themselves: Microsoft Learn documents no setting that turns image matching on or off separately from a theme at the time of writing (December 2026), and the roadmap item names none. The Microsoft Graph API for Viva Engage is documented for managing communities and roles, and lists no operation for moderation themes or the advanced moderation permission at the time of writing.
 
-AI Summarization is the broadest control: Microsoft says it controls all AI data processing for the network. Feature access policies for it are managed by an Engage admin; changes generally take effect within 24 hours, and disabling it for the tenant retroactively deletes all its history data. It is not a control over image matching alone. See [/concepts/viva-feature-access-management/](/concepts/viva-feature-access-management/) and [/concepts/content-moderation/](/concepts/content-moderation/).
+AI Summarization is the broadest control: Microsoft says it controls all AI data processing for the network. Feature access policies for it are managed by an Engage admin; changes generally take effect within 24 hours. Microsoft documents retroactive deletion of summarization history when disabling it for the tenant, but also documents user or group enablement policies as a way to prevent deletion of all summarization data. It is not a control over image matching alone. See [/concepts/viva-feature-access-management/](/concepts/viva-feature-access-management/) and [/concepts/content-moderation/](/concepts/content-moderation/).
 
 ## Open questions
 
@@ -219,11 +223,4 @@ AI Summarization is the broadest control: Microsoft says it controls all AI data
 risk: Low. Theme moderation is disabled by default, so the change matters only where admins already run themes; there, a theme that mutes or blocks could start acting on images, and Microsoft has not stated whether that is automatic.
 cost: Low. Image matching extends theme moderation, which already requires at least 50% of users to hold Viva Suite or Viva Employee Communications and Communities; a separate licence or meter for image matching is not yet published.
 impact: Low. Moderators who configure themes see it first; posters notice only where a theme that blocks or mutes matches an image they share.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[4].note; Governance guidance: After rollout / applicability: Turning AI Summarization off for the tenant stops all processing of Engage threads without qualification. | Found: Custom policies take precedence over your org-wide settings. For example, if you have organization-wide access turned off, a custom policy could still allow access for specific users or groups. | Fix: Replace the shutdown wording in controls[4].note and the After rollout bullet with: 'A tenant-wide AI Summarization disable policy stops processing except where a user or group enablement policy overrides it; review those policies before relying on a network-wide shutdown.' Cite https://learn.microsoft.com/viva/engage/engage-ai-summarization. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [contradicted, blocker] controls[4].note; Governance guidance: After rollout; Governance controls / behaviour: Disabling AI Summarization for the tenant retroactively deletes all its history data without qualification. | Found: If you disable AI summarization for the tenant, all history data in the tenant is retroactively deleted. To prevent deletion of all summarization data, create a user or group enablement policy | Fix: Qualify each history-deletion statement in controls[4].note, the After rollout bullet and Governance controls with: 'Microsoft documents retroactive deletion of summarization history when disabling it for the tenant, but also documents user or group enablement policies as a way to prevent deletion of all summarization data.' Cite https://learn.microsoft.com/viva/engage/engage-ai-summarization. | Source: https://learn.microsoft.com/viva/engage/engage-ai-summarization
 -->

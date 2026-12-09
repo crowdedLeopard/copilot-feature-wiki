@@ -3,7 +3,7 @@
   "roadmapId": 570843,
   "title": "Microsoft Teams: upgraded call history in the Calls app",
   "status": "verified",
-  "date": "2026-12-01",
+  "date": "2026-12-09",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 55,
-    "confirmed": 55,
+    "claims": 62,
+    "confirmed": 62,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the automatic call history upgrade and the revised Worldwide rollout ending in late January 2027. The calling policy controls, licensing qualifications and call log retention guidance are supported by Microsoft's documentation.",
+  "summary": "The briefing passes: its rollout dates, history limits and calling-policy controls match the sources checked. The changed calling-features page still supports the native-calling licensing statement, and the briefing explicitly reports the different licensing wording on Microsoft's support page.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing",
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Microsoft is upgrading call history in the Teams Calls app.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Call history in the Teams Calls app is being upgraded to make it easier to find and act on past call activity.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
-      "type": "record",
-      "claim": "Missed calls and their associated voicemails will be consolidated into a single history entry.",
+      "claim": "Missed calls and their associated voicemails will be consolidated into a single call history entry.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Missed calls and associated voicemails will be consolidated into a single call history entry, reducing clutter and simplifying follow-up.",
@@ -47,7 +36,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 2,
       "where": "summary; What's changing; Risk assessment",
       "type": "record",
       "claim": "Call history previously showed 100 records.",
@@ -58,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "The upgraded history has a maximum of 3,000 records.",
+      "claim": "The upgraded call history has a limit of up to 3,000 records.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Call history will also expand from 100 records to up to 3,000 records or 6 months of history, whichever limit is reached first",
@@ -69,10 +58,21 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "summary; What's changing; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "History extends to six months or the record limit, whichever is reached first.",
+      "claim": "The upgraded call history has a limit of 6 months of history.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "up to 3,000 records or 6 months of history, whichever limit is reached first",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The first of the record-count and age limits reached determines how much history is shown.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "up to 3,000 records or 6 months of history, whichever limit is reached first",
@@ -81,6 +81,17 @@
     },
     {
       "n": 6,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The upgrade is intended to make past call activity easier to find and act on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Call history in the Teams Calls app is being upgraded to make it easier to find and act on past call activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target date is November CY2026.",
@@ -102,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
+      "n": 9,
+      "where": "front matter: releasePhase; Scope",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Risk assessment; Scope; Governance guidance",
       "type": "record",
-      "claim": "The listed platforms are Desktop, Mac and Web.",
+      "claim": "The roadmap lists Desktop, Mac and Web as the platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
@@ -124,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -135,24 +146,13 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: releasePhase; Scope",
+      "n": 12,
+      "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap modification timestamp is 2026-11-03T00:14:11.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "MC1485056 was published on 1 October 2026.",
-      "status": "supported",
-      "source": "Message Center post MC1485056",
-      "quote": "Published 2026-10-01; last updated 2026-12-01",
+      "quote": "\"modified\": \"2026-11-03T00:14:11\"",
       "severity": null,
       "fix": null
     },
@@ -160,15 +160,26 @@
       "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "MC1485056 was updated on 1 December 2026.",
+      "claim": "Microsoft published the supplied notice on 1 October 2026.",
       "status": "supported",
       "source": "Message Center post MC1485056",
-      "quote": "Updated December 1, 2026: We have updated the timeline.",
+      "quote": "Published 2026-10-01; last updated 2026-12-01",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
+      "where": "What's changing; changes: 2026-12-01",
+      "type": "record",
+      "claim": "Microsoft updated the notice on 1 December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1485056",
+      "quote": "Updated December 1, 2026: We have updated the timeline. Thank you for your patience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "Targeted Release for Worldwide begins in mid-November 2026.",
@@ -179,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "Targeted Release for Worldwide is expected to finish in mid-November 2026.",
+      "claim": "Targeted Release for Worldwide is expected to complete in mid-November 2026.",
       "status": "supported",
       "source": "Message Center post MC1485056",
       "quote": "Targeted Release (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by mid-November 2026.",
@@ -190,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
       "claim": "General Availability for Worldwide begins in early November 2026.",
@@ -201,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Risk assessment: Change & support",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support; changes: 2026-12-01",
       "type": "record",
-      "claim": "General Availability for Worldwide is expected to finish in late January 2027.",
+      "claim": "General Availability for Worldwide is expected to complete in late January 2027.",
       "status": "supported",
       "source": "Message Center post MC1485056",
       "quote": "General Availability (Worldwide): We will begin rolling out in early November 2026 and expect to complete by late January 2027 (previously late November 2026).",
@@ -212,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "What's changing",
       "type": "record",
-      "claim": "The previous expected General Availability completion was late November 2026.",
+      "claim": "The previously expected General Availability completion was late November 2026.",
       "status": "supported",
       "source": "Message Center post MC1485056",
       "quote": "expect to complete by late January 2027 (previously late November 2026).",
@@ -223,7 +234,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 20,
       "where": "summary; What's changing; Why it matters; controls[2].note; rationale: risk",
       "type": "record",
       "claim": "Microsoft says no admin action is required before rollout.",
@@ -234,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing; Cost and licensing: Indirect cost",
+      "n": 21,
+      "where": "What's changing; Cost and licensing: Indirect cost; Governance guidance",
       "type": "record",
-      "claim": "Microsoft suggests informing users and updating internal support guidance.",
+      "claim": "Microsoft suggests informing users about the upcoming changes.",
       "status": "supported",
       "source": "Message Center post MC1485056",
       "quote": "You may want to inform users about the upcoming changes and update internal support guidance as appropriate.",
@@ -245,7 +256,18 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 22,
+      "where": "What's changing; Cost and licensing: Indirect cost; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft suggests updating internal support guidance as appropriate.",
+      "status": "supported",
+      "source": "Message Center post MC1485056",
+      "quote": "You may want to inform users about the upcoming changes and update internal support guidance as appropriate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Scope; Why it matters; rationale: impact",
       "type": "record",
       "claim": "The affected audience is users of the Microsoft Teams Calls app.",
@@ -256,76 +278,54 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "front matter: defaultState; Why it matters; rationale: impact",
       "type": "default",
       "claim": "The upgrade reaches Calls app users without administrator enablement, so its default state is on.",
       "status": "supported",
       "source": "Message Center post MC1485056",
-      "quote": "What will happen:\n\n- Missed calls and associated voicemails will be consolidated into a single call history entry.\n\nNo admin action is required before rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "Microsoft's notice identifies no compliance considerations.",
-      "status": "supported",
-      "source": "Message Center post MC1485056",
-      "quote": "No compliance considerations identified. Review as appropriate for your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The notice describes no new permissions or sign-in behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: read supplied MC1485056 in full for permissions, identity and sign-in changes; it describes history presentation and rollout, not changes to permissions or authentication.",
+      "quote": "Missed calls and associated voicemails will be consolidated into a single call history entry.\n\nNo admin action is required before rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "The sources describe no automated actions introduced by this upgrade.",
+      "claim": "No Microsoft Learn page documenting this specific upgrade was found; its detailed design is known from the roadmap and notice.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams upgraded call history 3000 6 months enable disable admin policy license; read roadmap and MC1485056 in full and opened Calls overview, calling policies and call history support; no autonomous action is described.",
+      "quote": "Searched: \"upgraded call history\" \"Teams\". Opened Teams admin release notes, Teams calling overview and View your call history in Microsoft Teams; no description of this specific upgrade found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Open questions",
-      "type": "record",
-      "claim": "The supplied notice gives rollout dates only for Worldwide.",
+      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no dedicated tenant or user switch, in the admin UI or API, to enable or disable this upgrade.",
       "status": "supported",
-      "source": "Message Center post MC1485056",
-      "quote": "Targeted Release (Worldwide): We will begin rolling out in mid-November 2026\n\nGeneral Availability (Worldwide): We will begin rolling out in early November 2026",
+      "source": null,
+      "quote": "Searched: \"Teams Calls app\" \"history\" \"disable\"; \"Set-CsTeamsCallingPolicy\" \"call history\" upgrade. Opened Calling policies in Teams and Set-CsTeamsCallingPolicy, including its syntax and parameters; no upgrade switch found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft Learn has no page documenting this specific call history upgrade yet.",
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Included is the applicable product-level licensing model for this new view inside Teams native calling.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams upgraded call history 3000 6 months enable disable admin policy license; Teams upgraded call history license pricing retention. Read returned Teams admin release-note excerpts and call history support; results cover surrounding or shared-call-history features.",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "The Microsoft Teams Enterprise license includes native calling features, and the Teams Phone license unlocks even more features.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "behaviour",
-      "claim": "The Calls app supports placing calls to other Teams users.",
+      "claim": "The Calls app lets users place calls to other Teams users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
       "quote": "The Calls app in Teams allows users to originate calls to other Teams users, view call history, and access voicemail that is automatically set up for all Teams users.",
@@ -334,20 +334,20 @@
     },
     {
       "n": 29,
-      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "behaviour",
-      "claim": "Viewing call history is part of native Teams calling in the Calls app.",
+      "claim": "The Calls app lets users view call history.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
-      "quote": "Native Teams calling\n\nThe Calls app in Teams allows users to originate calls to other Teams users, view call history, and access voicemail that is automatically set up for all Teams users.",
+      "quote": "The Calls app in Teams allows users to originate calls to other Teams users, view call history, and access voicemail that is automatically set up for all Teams users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "behaviour",
-      "claim": "The Calls app provides access to voicemail automatically set up for all Teams users.",
+      "claim": "The Calls app lets users access voicemail.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
       "quote": "The Calls app in Teams allows users to originate calls to other Teams users, view call history, and access voicemail that is automatically set up for all Teams users.",
@@ -356,9 +356,20 @@
     },
     {
       "n": 31,
-      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "where": "Cost and licensing: Licence",
+      "type": "default",
+      "claim": "Voicemail is automatically set up for all Teams users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+      "quote": "access voicemail that is automatically set up for all Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The Microsoft Teams Enterprise license includes native calling features.",
+      "claim": "The Teams Calling features page says the Microsoft Teams Enterprise license includes native calling features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
       "quote": "The Microsoft Teams Enterprise license includes native calling features, and the Teams Phone license unlocks even more features.",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The call history support page separately says call history is available with an Enterprise Voice or Business Voice license as part of a Microsoft 365 subscription.",
+      "claim": "Microsoft's support page separately says call history is available with an Enterprise Voice or Business Voice license as part of a Microsoft 365 subscription.",
       "status": "supported",
       "source": "https://support.microsoft.com/teams/calls-devices/view-your-call-history-in-microsoft-teams",
       "quote": "Your call history is available if you have an Enterprise Voice or Business Voice license as part of your Microsoft 365 subscription.",
@@ -377,24 +388,13 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is the licensing model for this new view within native Teams calling, with the product licence named and differing support-page wording disclosed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
-      "quote": "The Microsoft Teams Enterprise license includes native calling features, and the Teams Phone license unlocks even more features.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "Cost and licensing; front matter: licensing.notes; rationale: cost; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions",
       "type": "absence",
-      "claim": "No licence requirement specific to this upgrade has been published, including in the roadmap and supplied notice.",
+      "claim": "A licensing requirement specific to this upgrade is not published, including in the roadmap item and supplied notice.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams upgraded call history license pricing retention; Teams call history 3000 license. Opened calling overview, Teams Calling features and call history support; read Teams Phone licensing search excerpts, roadmap and MC1485056. No upgrade-specific licence requirement.",
+      "quote": "Searched: \"Teams\" \"upgraded call history\" policy disable license retention charge; \"Teams\" \"call history\" upgrade license pricing retention permissions. Read roadmap, MC1485056, Teams Calling features, Teams Phone licensing and call-history support page; no upgrade-specific licence found.",
       "severity": null,
       "fix": null
     },
@@ -402,10 +402,10 @@
       "n": 35,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "The roadmap and notice describe no meter or charge for the upgraded call history.",
+      "claim": "No meter or charge for the upgraded call history is described in the roadmap item or notice.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams upgraded call history license pricing retention; read roadmap and MC1485056 in full and opened Teams Calling features and calling overview. No upgrade meter or charge is described.",
+      "quote": "Searched: \"Teams\" \"upgraded call history\" policy disable license retention charge; \"Teams\" \"call history\" upgrade license pricing retention permissions. Read roadmap, MC1485056, Teams Phone licensing and Teams Calling features; no meter for this upgrade found.",
       "severity": null,
       "fix": null
     },
@@ -413,127 +413,28 @@
       "n": 36,
       "where": "Cost and licensing: Indirect cost; rationale: cost",
       "type": "absence",
-      "claim": "The cited sources state no storage or other additional cost for this upgrade.",
+      "claim": "The sources state no storage or other additional cost for this upgrade beyond the recommended communications work.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams upgraded call history license pricing retention; read roadmap, MC1485056, calling overview, Teams Calling features, call history support and the call-log sections of both retention pages. No storage or other additional cost for this upgrade is stated.",
+      "quote": "Searched: \"Teams\" \"call history\" upgrade license pricing retention permissions. Read roadmap, MC1485056, Teams Calling features and Teams Phone licensing; no storage or other upgrade-specific cost stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The calling control is at Teams admin center > Voice > Calling policies > policy > Edit > Make private calls.",
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "The sources do not state whether this display upgrade changes retention.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "select Voice > Calling policies.\nSelect the policy or policies that you want to modify, and then select Edit.\nMake private calls - This setting controls all calling capabilities in Teams.",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"upgraded call history\" policy disable license retention charge. Read roadmap, MC1485056, Learn about retention for Microsoft Teams and Create and configure retention policies; no upgrade-specific retention change stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsCallingPolicy -Identity Global -AllowPrivateCalling $false to disable calling.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Set-CsTeamsCallingPolicy\n    [-Identity] <string>\n    [-AllowPrivateCalling <boolean>]\nControls all calling capabilities in Teams. Turning this off will turn off all calling functionality in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Make private calls is an existing general control that disables all Teams calling functionality, not a call-history-only switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "Make private calls - This setting controls all calling capabilities in Teams. Turn this setting off to turn off all calling functionality in Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Scope; Governance guidance; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "Users assigned a policy with Make private calls off cannot see the Calls app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
-      "quote": "If the Make private calls setting is turned off in the calling policy, users with that policy can't see the Calls app in their Teams client",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope",
-      "type": "default",
-      "claim": "Native Teams calling is enabled by policy for all users by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
-      "quote": "By default, Microsoft Teams native calling is turned on via policy for all users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The voicemail routing control is at Teams admin center > Voice > Calling policies > policy > Edit > Voicemail for inbound calls.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
-      "quote": "go to Voice > Calling Policies\nChoose the policy you would like to update or select Add to create a new policy.\nFor Voicemail for inbound calls, select one of the following options:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowVoicemail AlwaysDisabled disables inbound voicemail routing for the Global policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
-      "quote": "this script turns off the ability for users to route inbound calls to voicemail for the Global (default) Teams Calling Policy instance:\n\nSet-CsTeamsCallingPolicy -Identity Global -AllowVoicemail AlwaysDisabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "Voicemail for inbound calls governs whether inbound calls can route to voicemail.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
-      "quote": "For Voicemail for inbound calls, select one of the following options:\nOn Voicemail is always available for inbound calls.\nOff Voicemail isn't available for inbound calls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[2].ui; controls[2].api; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft documents no tenant or user switch, in the admin UI or automation, specifically enabling or disabling upgraded call history.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams upgraded call history admin center enable disable setting; Teams upgraded call history policy Set-CsTeamsCallingPolicy. Opened calling policies, calling overview and Set-CsTeamsCallingPolicy; searched the cmdlet text for history and retention. No dedicated switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[0].note; controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The two documented controls affect availability of calling or voicemail routing, rather than configuring the upgraded history's display.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "calling policies control which calling and call forwarding features are available to users. Calling policies determine whether a user can make private calls, use call forwarding or simultaneous ringing to other users or external phone numbers, route calls to voicemail",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "default",
+      "type": "behaviour",
       "claim": "Teams call logs are retained indefinitely by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-teams",
@@ -542,10 +443,10 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 39,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "A retention policy for Teams call logs can delete those logs.",
+      "claim": "A retention policy for Teams call logs provides deletion of that data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/retention-policies-teams",
       "quote": "Use a retention policy for call logs if you need to delete this data for compliance reasons.",
@@ -553,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 49,
+      "n": 40,
       "where": "Risk assessment: Data exposure; Governance controls",
       "type": "applicability",
-      "claim": "The call log retention policy applies only to new logs created after the policy is configured and active.",
+      "claim": "A call-log retention policy applies only to new call logs created after the policy is configured and active.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "The policy applies only to new call logs that are created after the policy is configured and active.",
@@ -564,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 50,
+      "n": 41,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "The separate retention policy for call logs can be created and modified only using PowerShell.",
+      "claim": "Teams call-log retention policies can be created only with PowerShell.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "This separate retention policy for call logs can be created and modified only by using PowerShell.",
@@ -575,10 +476,21 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 42,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "A created call log retention policy is visible but read-only in the Microsoft Purview portal.",
+      "claim": "Teams call-log retention policies can be modified only with PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies",
+      "quote": "This separate retention policy for call logs can be created and modified only by using PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Teams call-log retention policies are visible but read-only in the Microsoft Purview portal.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/create-retention-policies",
       "quote": "After you create the retention policy for Teams call logs, it's displayed in Data Lifecycle Management > Policies in the Microsoft Purview portal, where it's visible but read-only.",
@@ -586,10 +498,164 @@
       "fix": null
     },
     {
+      "n": 44,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The notice identifies no compliance considerations.",
+      "status": "supported",
+      "source": "Message Center post MC1485056",
+      "quote": "No compliance considerations identified. Review as appropriate for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The notice describes no new permissions for this upgrade.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"upgraded call history\" Teams prerequisites administrator role permissions sign-in automated actions. Read MC1485056, Teams calling overview and Teams admin release notes; no new permissions described for this upgrade.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The notice describes no changed sign-in behaviour for this upgrade.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"upgraded call history\" Teams prerequisites administrator role permissions sign-in automated actions. Read MC1485056, Teams calling overview and Teams admin release notes; no changed sign-in behaviour described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The sources describe no automated follow-up actions by this upgrade.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"upgraded call history\" Teams prerequisites administrator role permissions sign-in automated actions. Read roadmap, MC1485056, Teams calling overview and call-history support page; no automated follow-up described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Make private calls controls all Teams calling functionality, rather than only the upgraded call history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "Make private calls - This setting controls all calling capabilities in Teams. Turn this setting off to turn off all calling functionality in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope; controls[0].note; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Users assigned a calling policy with Make private calls off cannot see the Calls app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+      "quote": "If the Make private calls setting is turned off in the calling policy, users with that policy can't see the Calls app in their Teams client",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope",
+      "type": "default",
+      "claim": "Microsoft Teams native calling is turned on via policy for all users by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+      "quote": "By default, Microsoft Teams native calling is turned on via policy for all users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "Make private calls is reached at Teams admin center > Voice > Calling policies > policy > Edit > Make private calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "select Voice > Calling policies.\nSelect the policy or policies that you want to modify, and then select Edit.\nMake private calls - This setting controls all calling capabilities in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 52,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowPrivateCalling $false turns off calling functionality for users governed by that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Set-CsTeamsCallingPolicy -Identity Global -AllowPrivateCalling $true\n-AllowPrivateCalling\nControls all calling capabilities in Teams. Turning this off will turn off all calling functionality in Teams.\nType: Boolean",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Voicemail for inbound calls is reached at Teams admin center > Voice > Calling policies > policy > Edit > Voicemail for inbound calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
+      "quote": "go to Voice > Calling Policies\nChoose the policy you would like to update\nFor Voicemail for inbound calls, select one of the following options",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity Global -AllowVoicemail AlwaysDisabled disables inbound voicemail routing for the Global calling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
+      "quote": "Set-CsTeamsCallingPolicy -Identity Global -AllowVoicemail AlwaysDisabled\nIf you set -AllowVoicemail to AlwaysDisabled, calls are never routed to voicemail.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Voicemail for inbound calls controls whether calls can route to voicemail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-phone-system-voicemail",
+      "quote": "For Voicemail for inbound calls, select one of the following options:\nOn Voicemail is always available for inbound calls.\nOff Voicemail isn't available for inbound calls.\nLet users decide Users can determine whether they want voicemail to be available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The two existing calling-policy settings are not documented as controls over how upgraded call history is displayed.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"call history\" \"3000\" \"policy\"; \"Set-CsTeamsCallingPolicy\" \"call history\" upgrade. Opened Calling policies in Teams, Set up Cloud Voicemail and Set-CsTeamsCallingPolicy; these settings govern calling and routing, not history presentation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[0].scope; controls[1].scope",
+      "type": "applicability",
+      "claim": "Calling policies govern assigned users, so both existing controls have user scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Administering these Teams calling features requires an account with a privileged role for Teams administration.",
+      "claim": "Administering Teams features, including these calling-policy settings, requires an account with a privileged administration role.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
       "quote": "To administer Teams features, you must use a privileged role assigned to the account that's used to access your Teams tenant.",
@@ -597,41 +663,52 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 59,
       "where": "Scope",
       "type": "absence",
-      "claim": "No administrator role or prerequisite is named for the upgrade itself.",
+      "claim": "No admin role is named for the upgrade itself.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams upgraded call history admin center enable disable setting; Teams upgraded call history 3000 6 months enable disable admin policy license. Read roadmap, MC1485056 and calling documentation; no upgrade-specific administrator role or prerequisite is stated.",
+      "quote": "Searched: \"upgraded call history\" Teams prerequisites administrator role permissions sign-in automated actions. Read MC1485056, roadmap, Teams calling overview and Teams admin release notes; no upgrade-specific role named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Data exposure; Open questions",
+      "n": 60,
+      "where": "Scope",
       "type": "absence",
-      "claim": "The sources do not state whether this upgrade changes retention.",
+      "claim": "No upgrade-specific prerequisite is named.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams upgraded call history license pricing retention; read roadmap and MC1485056, and opened Learn about retention for Microsoft Teams and Create and configure retention policies, including call-log sections. None describes a retention change from this display upgrade.",
+      "quote": "Searched: \"upgraded call history\" Teams prerequisites administrator role permissions sign-in automated actions. Read roadmap, MC1485056, Teams calling overview and Teams admin release notes; no upgrade-specific prerequisite named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Data exposure",
+      "n": 61,
+      "where": "Open questions",
       "type": "record",
-      "claim": "The roadmap's six-month or 3,000-record restriction describes the call history experience rather than a published deletion policy.",
+      "claim": "The supplied notice gives rollout dates for Worldwide only, not separate dates for GCC, GCC High or DoD.",
+      "status": "supported",
+      "source": "Message Center post MC1485056",
+      "quote": "Targeted Release (Worldwide): We will begin rolling out in mid-November 2026 and expect to complete by mid-November 2026.\nGeneral Availability (Worldwide): We will begin rolling out in early November 2026 and expect to complete by late January 2027 (previously late November 2026).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Call history will also expand from 100 records to up to 3,000 records or 6 months of history, whichever limit is reached first, giving users more context when they need it.",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-01T20:07:51.805Z",
+    "at": "2026-12-09T06:13:08.615Z",
     "summary": {
       "links": 10,
       "unreachable": 0,
@@ -760,6 +837,12 @@
       "date": "2026-11-29",
       "status": "verified-with-gaps",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-01",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

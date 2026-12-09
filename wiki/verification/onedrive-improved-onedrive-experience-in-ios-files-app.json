@@ -2,30 +2,577 @@
   "slug": "onedrive-improved-onedrive-experience-in-ios-files-app",
   "roadmapId": 568761,
   "title": "OneDrive for iOS: Files app integration rebuilt, with Shared and Libraries locations removed",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-09",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
   "attempts": 0,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-09",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
+    "claims": 40,
+    "confirmed": 40,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 3
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "The roadmap facts, licensing basis and documented control paths and commands check out. Minor corrections should narrow the Files app policy wording, distinguish the roadmap's suggested alternative from an instruction, and complete the abbreviated policy-review path.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; changes",
+      "type": "record",
+      "claim": "Microsoft plans to move OneDrive's iOS Files app integration to Apple's Replicated File Provider API.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive is updating its integration with the iOS Files app to use Apple's Replicated File Provider API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap names better upload progress as an improvement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update provides end-user improvements such as better upload progress.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The existing read-only Shared and Libraries locations will disappear from the Files app integration.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "As part of the change, read-only Shared and Libraries locations will no longer appear in the Files app integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap presents Add to OneDrive as the alternative for shared content and libraries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can use Add to OneDrive for shared content and libraries they need to access, including write access where permitted.",
+      "severity": "minor",
+      "fix": "In Why it matters, replace 'the roadmap asks them to add each folder or library they need to OneDrive instead' with 'the roadmap says they can use Add to OneDrive for shared content and libraries they need to access'."
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The replacement route provides write access only where permissions allow it, rather than describing an expansion of access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can use Add to OneDrive for shared content and libraries they need to access, including write access where permitted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The target is August CY2026, which has passed as of the December 2026 run without a launched status.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\", \"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers iOS, not the Android, Windows or Mac apps.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The recorded roadmap modification timestamp is 2026-08-05T22:47:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-05T22:47:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The change replaces existing integration behaviour on arrival rather than requiring an administrator to enable a new option.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive is updating its integration with the iOS Files app to use Apple's Replicated File Provider API. ... As part of the change, read-only Shared and Libraries locations will no longer appear in the Files app integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this particular OneDrive integration replacement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS \"Replicated File Provider\" \"Files\"; \"OneDrive\" \"Files app\" \"Shared\" \"Libraries\". Read returned Learn excerpts and opened Intune SDK ios-phase-3; no feature-specific description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Intune SDK guidance defines a Replicated File Provider by implementation of NSFileProviderReplicatedExtension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/developer/app-sdk/ios-phase-3",
+      "quote": "Your app is using a Replicated File Provider if it implements the NSFileProviderReplicatedExtension protocol (added in iOS 16.0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The cited SDK guidance says that protocol was added in iOS 16.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/developer/app-sdk/ios-phase-3",
+      "quote": "Your app is using a Replicated File Provider if it implements the NSFileProviderReplicatedExtension protocol (added in iOS 16.0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0]; summary; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI or automation switch is documented for this replacement or for retaining its removed Shared and Libraries locations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS Files integration disable admin Set-SPOTenant Shared Libraries; \"OneDrive\" \"Replicated\" \"disable\". Opened Set-SPOTenant, sharepoint-sync and configure-managed-apps; no switch for this replacement found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api; Risk assessment; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-SPOTenant -DisableAddShortcutsToOneDrive $true removes the Add shortcut to My files option tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "When the feature is disabled ($true), the option [Add shortcut to My files] will be removed; any folders that have already been added will remain on the user's computer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "An admin-centre setting for DisableAddShortcutsToOneDrive is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DisableAddShortcutsToOneDrive\" \"admin center\". Read returned excerpts and opened Set-SPOTenant and sharepoint-sync; found the PowerShell parameter, not an admin-centre equivalent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[1].note; Scope: Admin roles; Governance controls",
+      "type": "role",
+      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The shortcut-disable parameter leaves folders that users have already added on their computers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "any folders that have already been added will remain on the user's computer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Whether that parameter also governs Add to OneDrive in the iOS app is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"DisableAddShortcutsToOneDrive\" \"iOS\"; \"Add to OneDrive\" \"iOS\" shortcut sync. Searched the fetched Set-SPOTenant text for iOS and Add to OneDrive; its parameter passage does not identify that iOS action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented creation path is Microsoft Intune admin center > Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select **Apps** > **Protection**. ... Select **Create policy** and select either **iOS/iPadOS** or **Android**. ... On the **Basics** page ... Select **Next** to display the **Apps** page. ... **Target policy to**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Intune app protection policy app targeting includes OneDrive in Core Microsoft Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "**Core Microsoft Apps** includes the following apps: Microsoft Edge, Excel, Office, OneDrive, OneNote, Outlook, PowerPoint, SharePoint, Teams, To Do, and Word.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].scope; Governance controls table",
+      "type": "applicability",
+      "claim": "App protection policies take effect through assignment to groups of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "The **Assignments** page allows you to assign the app protection policy to groups of users. You must apply the policy to a group of users to have the policy take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps targets the apps for a managed app policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The targetApps action uses the apps request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "| apps | [managedMobileApp](resources/intune-mam-managedmobileapp?view=graph-rest-1.0) collection |  |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The targetApps action requires DeviceManagementApps.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | DeviceManagementApps.ReadWrite.All | ... | Application | DeviceManagementApps.ReadWrite.All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an [active Intune license](https://go.microsoft.com/fwlink/?linkid=839381) for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The Intune Local Storage save option excludes local unmanaged locations such as the Files app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+      "quote": "Local Storage: managed apps can save copies of org data locally. This does NOT include saving files to the local unmanaged locations such as the Files app on the device.",
+      "severity": "minor",
+      "fix": "Replace 'The Files app sits outside Intune's managed save locations' with 'The Local Storage save option does not include local unmanaged locations such as the Files app'. Keep the existing quotation and advice to test the rebuilt integration."
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A SharePoint document library cannot use both Sync and Add shortcut to My files with the OneDrive sync app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder",
+      "quote": "For a SharePoint document library, you can't use both the **Sync** and **Add shortcut to My files** features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified the roadmap's iOS Add to OneDrive action as the same shortcut mechanism with the documented sync conflict.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Add to OneDrive\" \"iOS\" shortcut sync. Opened cannot-sync-shortcut-folder and sharepoint-sync; read returned excerpts. They describe general shortcuts and sync, not the new iOS action's implementation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model; licensing.notes; Scope: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the applicable product-level licensing model for this new OneDrive mobile integration option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "OneDrive is included in Microsoft 365 and Office 365 plans, in SharePoint plans, and can also be purchased as a standalone plan.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "The service description lists Mobile features across stand-alone, small business, enterprise, education, government and nonprofit plan families.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+      "quote": "| Feature | Stand-alone plans | Small business | Enterprise | Education | Government | Nonprofits | ... | Mobile features | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "No licensing rule specific to this integration replacement is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive iOS Files Replicated File Provider Shared Libraries integration admin disable licensing price; OneDrive \"Files app\" \"license\" pricing meter. Opened the OneDrive service description; no replacement-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this integration replacement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive \"Files app\" \"license\" pricing meter. Opened the OneDrive service description; read returned storage-pricing excerpts. Storage meters are documented, but no meter for this integration replacement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description does not announce a change to sign-in, sharing or permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OneDrive is updating its integration with the iOS Files app to use Apple's Replicated File Provider API. ... Users can use Add to OneDrive for shared content and libraries they need to access, including write access where permitted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Adding the shared content and libraries is presented as a user action, not an autonomous agent action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can use Add to OneDrive for shared content and libraries they need to access, including write access where permitted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance guidance: Before rollout, final bullet",
+      "type": "admin-path",
+      "claim": "Microsoft Intune admin center > Apps > Protection leads to the policies used to review OneDrive app targeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select **Apps** > **Protection**. This selection opens the **Protection** details, where you create new policies and edit existing policies.",
+      "severity": "minor",
+      "fix": "Complete the existing-policy review route in this bullet as 'Microsoft Intune admin center > Apps > Protection > policy > Properties > Apps > Edit', following the cited page's Change existing policies instructions."
+    },
+    {
+      "n": 40,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists OneDrive as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"OneDrive\"]",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:12:46.984Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=568761",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/developer/app-sdk/ios-phase-3",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/sharepoint-sync",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users see the Add shortcut to My files option",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which apps an Intune app protection policy protects on iOS, including OneDrive",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Protection",
+          "Create policy",
+          "iOS/iPadOS",
+          "Basics",
+          "Apps",
+          "Target policy to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which apps an Intune app protection policy protects on iOS, including OneDrive",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/managedAppPolicies",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

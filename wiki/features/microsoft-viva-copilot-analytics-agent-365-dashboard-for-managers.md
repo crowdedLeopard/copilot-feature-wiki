@@ -103,15 +103,17 @@ changes:
     note: "Corrected licensing: Learn gives the Agent 365 Dashboard the same requirements as the Copilot Agent Dashboard (50 Copilot licences, agent activity); licensing set to included, cost to low, action to prepare; added the January 15, 2027 preview end."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-09"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -225,8 +227,9 @@ cost: Low. The current Learn page gives the Agent 365 Dashboard the same require
 impact: Medium. Managers and senior leaders notice it; Learn describes managers with team-level Copilot Analytics access and some senior leaders as the audience, not all users.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].note / admin-path: The listed web app access path reaches Users > Add to add individual users. | Found: Settings ... Microsoft Viva ... Viva Insights ... Set up and management ... Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... select Users. ... At the bottom, select Add. | Fix: Use 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Add'. The cited page instructs administrators to search for and select the people before Add. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: The listed web app access route reaches Users > Add to add individual users. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. Search for the people you'd like to add, and select them from the list. ... At the bottom, select Add. | Fix: Use 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Add' in controls[1].ui.path and the corresponding table cell. The omitted step selects the users the control applies to. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[1].note; Scope: Roles; Governance controls / role: The settings page assigns management of the Viva Insights web app control to the AI Administrator. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Retain the AI Administrator role documented on the settings page, but append: 'The general VFAM feature table instead lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose Viva Insights web app row lists 'Global admin' in 'Who can manage access'. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

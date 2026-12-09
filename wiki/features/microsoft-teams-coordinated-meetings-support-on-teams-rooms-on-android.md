@@ -12,7 +12,7 @@ platforms: ["Android"]
 targetDate: "February CY2027"
 previewDate: null
 risk: "low"
-cost: "low"
+cost: "medium"
 impact: "low"
 defaultState: "unknown"
 action: "review"
@@ -85,19 +85,23 @@ changes:
     note: "Target moved from January to February CY2027; re-checked Microsoft Learn, which still documents coordinated meetings for Teams Rooms on Windows only (December 2026)."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-09"
+    note: "Corrected: cost rating raised to medium, because devices on Teams Rooms Basic need a Teams Rooms Pro licence for coordinated meetings; that licence need moved from indirect costs to the licence paragraph."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "62f1cfd36e97c5331b7b7c85a23a775e"
+  contradicted: 0
+  attempts: 0
+  hash: "8772a358dd4f2a71719ed07d626f7550"
 ---
 
 ## What's changing
@@ -131,13 +135,13 @@ The licence is the decision to take before February. Coordinated meeting is a Te
 
 ## Cost and licensing
 
-**Licence.** The [Microsoft Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) page lists Coordinated meeting under Teams Rooms Pro, with no tick for Teams Rooms Basic, and says that if a feature isn't available for a licence it can't be used on Teams Rooms devices assigned that licence. The same page counts a Teams Rooms on Android device and touch console as a Teams Rooms system. The page does not distinguish platforms for this row.
+**Licence.** The [Microsoft Teams Rooms licenses](https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing) page lists Coordinated meeting under Teams Rooms Pro, with no tick for Teams Rooms Basic, and says that if a feature isn't available for a licence it can't be used on Teams Rooms devices assigned that licence. The same page counts a Teams Rooms on Android device and touch console as a Teams Rooms system. The page does not distinguish platforms for this row. Participating devices currently on Basic need Teams Rooms Pro.
 
 **Room limits on Basic.** A Teams Rooms Basic licence can license a single certified Teams Rooms system in a room, and an organisation can assign up to 25 Basic licences. Logging into more than one Teams Rooms system in a room with the same resource account needs Teams Rooms Pro.
 
 **Meter.** Microsoft documents no meter for this feature.
 
-**Indirect costs.** Admin time to plan device roles and pair accounts in each room, and possibly a Pro licence for each paired device on Basic today.
+**Indirect costs.** Admin time to plan device roles and pair accounts in each room.
 
 ## Scope
 
@@ -187,12 +191,6 @@ Microsoft Learn documents no admin setting or API for coordinated meetings on Te
 
 <!-- rationale
 risk: Low. The change coordinates devices already in the same room and the same meeting; Microsoft describes no new data access, and on Windows each device lists the trusted accounts it accepts meeting join requests from.
-cost: Low. The Teams Rooms licences page lists Coordinated meeting as a Teams Rooms Pro feature, not a Basic one, so the licence cost falls on rooms still on Teams Rooms Basic; otherwise the cost is admin time to plan and pair devices.
+cost: Medium. Participating devices currently on Teams Rooms Basic need Teams Rooms Pro for coordinated meetings; rooms already on Pro need planning and configuration time.
 impact: Low. Only people in rooms where a Teams Rooms on Android device is paired with another device or touch board notice, plus the admins who set the pairing up.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; Cost and licensing: Indirect costs; rationale: cost / consistency: The low cost rating represents indirect cost only despite the briefing identifying a Pro licence purchase for participating devices currently on Basic. | Found: cost: "low" Indirect costs: "possibly a Pro licence for each paired device on Basic today." Rationale: "the licence cost falls on rooms still on Teams Rooms Basic". The scale defines low as "indirect cost only". | Fix: Set cost to "medium". Replace the cost rationale with: "Medium. Participating devices currently on Teams Rooms Basic need Teams Rooms Pro for coordinated meetings; rooms already on Pro need planning and configuration time." The Pro-only entitlement is documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing. In Cost and licensing, move "possibly a Pro licence for each paired device on Basic today" out of Indirect costs and into the Licence paragraph as "Participating devices currently on Basic need Teams Rooms Pro."
 -->

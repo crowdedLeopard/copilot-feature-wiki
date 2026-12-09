@@ -49,7 +49,21 @@ roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-12-09"
     note: "New briefing: shared folder links will open in a People view in the user's own OneDrive on the web; no admin setting documented."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 27 statements not yet confirmed"
 version: 1
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-09"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 27
+  confirmed: 26
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "15fae794eaa708d7b9d26ab34574b97f"
 ---
 
 ## What's changing
@@ -138,4 +152,10 @@ The SharePoint admin center's organisation-level sharing settings (Policies > Sh
 risk: Low. The roadmap item describes a new place to open files and folders already shared with the user, and describes no change to who can open what.
 cost: Low. OneDrive is included in Microsoft 365 and Office 365 plans; the only cost the sources show is the time to update guidance and answer user questions. No feature-specific licence is published.
 impact: High. Users who click a shared folder link in Teams chat, channels or email will land in a new place, which is a change to default behaviour.
+-->
+
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own. | Found: Searched: "OneDrive" "shared folder" "People view" "automatic"; "OneDrive" "People view". Read roadmap, service description and search excerpts. The roadmap states what happens after a click, not an explicit guarantee that no independent actions occur. | Fix: Replace the bullet with: 'The roadmap describes navigation to the People view after a user clicks a shared folder link.'
 -->

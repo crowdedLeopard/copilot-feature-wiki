@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 569430"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=569430"
     kind: "roadmap"
+  - title: "Release notes for Outlook for Windows (new)"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
+    kind: "learn"
   - title: "Create a mailbox policy in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     kind: "learn"
@@ -85,7 +88,7 @@ controls:
       call: "Search-UnifiedAuditLog -Operations New-InboxRule,Set-InboxRule,Remove-InboxRule"
       docs: "https://learn.microsoft.com/purview/audit-log-identify-mailbox-rules"
     note: "Needs the Audit Logs or View-Only Audit Logs role. Monitoring only; it does not restrict the feature."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-04"
 updated: "2026-12-09"
 roadmapModified: "2026-12-09T00:12:07"
@@ -98,26 +101,30 @@ changes:
     note: "Status now Launched; removed the unsupported claims that the feature adds no new reach and reads no new data, dropped the Get-InboxRule checklist step, and cited the inbox rules background pages."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the statements that Microsoft Learn does not describe the feature and that new Outlook for Windows availability is not stated: the December 4, 2026 new Outlook for Windows release notes confirm the bulk actions; removed that open question."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "a5981a810eba730d65485e4584eeaa75"
+  contradicted: 0
+  attempts: 0
+  hash: "fecc30af788d734def6b4178aaeedb55"
 ---
 
 ## What's changing
 
 Outlook on the web is gaining a way to act on several inbox rules at once. According to the roadmap item, a user can select every rule or only the ones they choose, and then delete, enable or disable the selected rules in one action. Inbox rules are the server-side rules that file, forward or delete incoming mail in a user's own mailbox.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap presents it as something each user chooses to use on their own rules and names no admin setting; Microsoft documents none specific to it at the time of writing (December 2026).
+The roadmap describes the bulk actions for Web. Microsoft's [December 4, 2026 release notes](https://learn.microsoft.com/officeupdates/release-notes-outlook-new) also confirm bulk delete, enable and disable in new Outlook for Windows. The roadmap presents it as something each user chooses to use on their own rules and names no admin setting; Microsoft documents none specific to it at the time of writing (December 2026).
 
 The roadmap item is **Launched**, with a target of November CY2026, in the General Availability release phase, for the Worldwide (Standard Multi-Tenant) cloud. It lists Web as the platform. The description also carries the tag #newoutlookforwindows, but the record does not say whether or when new Outlook for Windows gets the same option. No Message Center post was supplied for this item.
 
@@ -152,7 +159,7 @@ It works on rules the user could already change one by one, and the Outlook on t
 
 - **Users:** people who manage their inbox rules in Outlook on the web, under an Outlook on the web mailbox policy that leaves Inbox Rules enabled.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
-- **Platforms:** Web, per the record. Whether new Outlook for Windows gets it is not stated, although Microsoft documents that all mailbox policies set for Outlook on the web also affect new Outlook for Windows.
+- **Platforms:** Web, per the record. Microsoft's [December 4, 2026 release notes](https://learn.microsoft.com/officeupdates/release-notes-outlook-new) confirm that new Outlook for Windows can delete, enable or disable multiple inbox rules at once, and Microsoft documents that all mailbox policies set for Outlook on the web also affect new Outlook for Windows.
 - **Roles:** users need no admin role to use it. Changing the mailbox policy needs the permissions in the "Outlook on the web mailbox policies" entry of Feature permissions in Exchange Online; searching the audit log needs the Audit Logs or View-Only Audit Logs role.
 - **Rollout:** status Launched, target November CY2026.
 
@@ -190,7 +197,6 @@ For investigation, [Identify who modified mailbox rules](https://learn.microsoft
 
 - Does a bulk enable, disable or delete in Outlook on the web write one audit record per rule, and under which operation names? Test in a pilot mailbox and watch the Purview audit documentation.
 - Can a user or administrator recover inbox rules deleted in bulk? Watch the Outlook support articles on inbox rules.
-- Will new Outlook for Windows get the same option, given the #newoutlookforwindows tag on the item? Watch the roadmap item and Message center.
 - Does the bulk delete ask the user to confirm before removing every rule? Check the rules page once it reaches your tenant.
 
 <!-- rationale
@@ -199,11 +205,9 @@ cost: Low. Outlook on the web and inbox rules are Exchange Online plan features,
 impact: Low. Only users who open their inbox rules and choose to select several of them notice the change.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet. | Found: ## December 4, 2026 - Outlook now shows a status bar when classic Outlook styling is enabled. - You can now customize the ribbon. - You can now delete, enable, or disable multiple inbox rules at once. | Fix: Replace the sentence beginning 'Microsoft Learn does not describe this feature yet' with: 'The roadmap describes the bulk actions for Web. Microsoft's December 4, 2026 release notes also confirm bulk delete, enable and disable in new Outlook for Windows.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [contradicted, blocker] Scope: Platforms; Open questions: new Outlook for Windows / absence: Whether new Outlook for Windows gets the same bulk-action option is not stated and remains an open question. | Found: You can now delete, enable, or disable multiple inbox rules at once. | Fix: In Scope, replace 'Whether new Outlook for Windows gets it is not stated' with 'Microsoft's December 4, 2026 release notes confirm that new Outlook for Windows can delete, enable or disable multiple inbox rules at once'. Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new and remove the Windows availability open question. Keep the roadmap platform field as Web and retain the distinction between that record and the release notes. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: **Features**: Select **Manage features**. In the **Edit features** flyout that opens, the available settings are visible in the following expandable sections: | Fix: Include the intervening flyout and section headings: 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Inbox Rules'. The cited modification page supplies the route; the already-cited create-outlook-web-app-mailbox-policy page places Inbox Rules under Information management. No printed step is wrong. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Exchange admin center route is Roles > Outlook web app policies > policy > Manage features > Information management > Inbox Rules. | Found: go to Roles > Outlook web app policies ... Features: Select Manage features ... Information management | Fix: Include the omitted Features heading: 'Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules'. The cited page supplies the edit route, and the already-cited create-outlook-web-app-mailbox-policy page documents Inbox Rules under Information management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] front matter: licensing.notes; Cost and licensing / licensing: The service description lists Inbox rules among features included in its Exchange Online plans. | Found: These features are available for all Business ... Enterprise ... and Exchange Online plans (1, 2 and Kiosk) ... Recipients ... Inbox rules | Fix: Keep the service-description attribution, but append: 'Microsoft documentation conflicts on kiosk plans: its troubleshooting article says, "Inbox rules aren't available in Microsoft 365 kiosk plans."' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error alongside the service description. | Source: https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description
 -->

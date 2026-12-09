@@ -103,15 +103,17 @@ changes:
     note: "Corrected: call reporting is now marked as not supported in Microsoft 365 GCC, GCC High or DoD, and the reporting checklist steps apply to non-government tenants; noted that Defender for Office 365 Plan 1 is also listed for reporting."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-09"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -210,8 +212,8 @@ cost: Low. The only cost the sources show is admin and communication time; licen
 impact: Low. Per the roadmap item, only users of Teams on desktop and Mac who receive a first-contact call from an external user are in scope.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: row 3; Governance guidance: Before rollout / admin-path: The cited preview reporting guide gives Teams admin center > Voice > Calling policies > policy > Report call. | Found: In the left navigation of the Teams Admin Center, go to Voice > Calling policies. 3. Select a policy. 4. Turn on the setting: Report call. | Fix: Append to controls[2].note and its rendered note: "The preview guide gives this route; https://learn.microsoft.com/defender-office-365/submissions-teams instead directs admins to https://admin.teams.microsoft.com/one-policy/settings/calling, then General > Report a call." Preserve the existing qualifications. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] controls[2].ui; Governance controls: row 3; Governance guidance: Before rollout / admin-path: The preview reporting guide gives Teams admin center > Voice > Calling policies > policy > Report call. | Found: In the left navigation of the Teams Admin Center, go to Voice > Calling policies. 3. Select a policy. 4. Turn on the setting: Report call. | Fix: Append to controls[2].note and its rendered note: "The preview guide gives this route; https://learn.microsoft.com/defender-office-365/submissions-teams instead directs admins to https://admin.teams.microsoft.com/one-policy/settings/calling, then General > Report a call." Preserve the existing qualifications. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
 -->

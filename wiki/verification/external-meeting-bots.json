@@ -1,0 +1,742 @@
+{
+  "slug": "external-meeting-bots",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "External meeting bots in Teams: which note-taking and transcription bots can join your meetings?",
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 55,
+    "confirmed": 55,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The page passes: Microsoft's documentation supports the bot-handling modes, organiser scope, allowlist constraints and control paths. One minor correction should acknowledge conflicting Microsoft guidance about automating the lobby-admission setting.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "External meeting bots include third-party transcription and note-taking assistants that join meetings as participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "External meeting assistant tools (such as transcription or note-taking bots) are increasingly used in meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Teams identifies joining external bots and applies the meeting organiser's assigned meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "When bot detection is enabled, Teams identifies external bots attempting to join meetings and applies the behavior configured by the meeting organizer's assigned meeting policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "behaviour",
+      "claim": "Built-in detection uses signals collected during the meeting join process.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Teams uses built-in detection mechanisms to identify external AI bots based on signals collected during the meeting join process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "behaviour",
+      "claim": "Detection combines infrastructure and behavioural signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "We utilize a combination of infrastructural and behavioral signals leading to high accuracy levels and detection coverage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "availability",
+      "claim": "The Teams Bot Identification Program is in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-bot-identification",
+      "quote": "Microsoft Teams Bot Identification Program (Public Preview)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "behaviour",
+      "claim": "The program lets eligible bot providers register their bots with Microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-bot-identification",
+      "quote": "Through this program, eligible bot providers can register with Microsoft and include a self-identification marker in their meeting join requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "behaviour",
+      "claim": "Registered bots identify themselves through a marker in their join requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-bot-identification",
+      "quote": "When Teams recognizes this marker, it can identify the bot as a registered participant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "behaviour",
+      "claim": "Registered bots appear under Waiting in the meeting lobby.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "In the meeting lobby, registered bots appear in the Waiting section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: How Teams recognises a bot; What to check",
+      "type": "behaviour",
+      "claim": "Unverified bots identified by infrastructure and behavioural detection appear under Suspected threats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "unverified bots detected through behavioral and infrastructure signals appear under Suspected threats.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: How Teams recognises a bot",
+      "type": "behaviour",
+      "claim": "Registration does not automatically grant a bot permission to join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Registration identifies a bot but doesn't automatically grant it permission to join a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The bot setting is at Teams admin center > Meetings > Meeting policies > policy > Meeting join & lobby > Manage external bots and their access to meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "select Meetings > Meeting policies.\n3. Select the policy you want to modify, or create a new policy.\n4. Under Meeting join & lobby, find Manage external bots and their access to meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ExternalBotAccessMode BlockDetectedBots configures blocking of detected bots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "BlockDetectedBots: When detected, external third-party meeting bots and meeting assistants are blocked from joining meetings hosted in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What it is: What the policy does",
+      "type": "default",
+      "claim": "RequireApprovalWhenDetected is the default bot-access mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "RequireApprovalWhenDetected: When detected, bots will be enforced to the meeting lobby, regardless of the lobby setting of the meeting. They will require approval before getting access to the meetings. This is the default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: What the policy does; Risks and limits: The admitter is the control",
+      "type": "behaviour",
+      "claim": "Require approval holds detected bots in the lobby regardless of the meeting's lobby configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Detected bots are placed in the meeting lobby regardless of the meeting's lobby configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: What the policy does; Why it matters",
+      "type": "behaviour",
+      "claim": "Block all detected bots prevents lobby admission by the organiser, including manual admission of someone incorrectly detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Detected bots are automatically blocked from joining the meeting. They aren't placed in the meeting lobby for organizer approval, and meeting organizers can't admit them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: What the policy does",
+      "type": "command",
+      "claim": "The cmdlet reference names AllowAllBots as the mode that disables bot detection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "AllowAllBots: Don't detect bots; Bots will appear the same as other participants. Standard lobby policies will apply to them. They may get mistakenly admitted to meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: What the policy does",
+      "type": "behaviour",
+      "claim": "With Do not detect bots, bots are unmarked and follow ordinary external-participant access and lobby settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Bots aren't detected or marked in the lobby or in the meeting. They appear as any other external participant in the meetings and follow the meeting's existing access and lobby settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; What it is; Risks and limits: Organiser's policy only",
+      "type": "applicability",
+      "claim": "The setting governs meetings hosted by users assigned the policy, including users targeted through custom policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Configure this meeting policy at the tenant level with the default org-wide meeting policy or configure for a specific user group/user by creating or modifying the appropriate targeted meeting policy. The setting applies to meetings hosted by users assigned the meeting policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowedExternalBotAppIds <application IDs> sets an allowlist using Microsoft Entra application client IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Specifies the Microsoft Entra application (client) IDs of external meeting bots to allow in meetings governed by this policy. Other meeting policies and admission requirements still apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: What the policy does",
+      "type": "applicability",
+      "claim": "Allowlisted bots remain subject to other meeting policies and admission requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Other meeting policies and admission requirements still apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document a Teams admin center control for the external bot allowlist.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external bots AllowedExternalBotAppIds allowlist Teams admin center configure. Read manage-external-bots and Set-CsTeamsMeetingPolicy; the former documents the access-mode UI, and the latter the allowlist parameter, not an allowlist UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risks and limits: Allowlist constraints",
+      "type": "behaviour",
+      "claim": "The allowlist supports up to 400 application IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "The list can contain up to 400 unique IDs in GUID format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risks and limits: Allowlist constraints; What to check",
+      "type": "behaviour",
+      "claim": "Allowlist IDs are validated against the registered bot catalogue and unregistered IDs are rejected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Each ID is validated against the registered bot catalog when the list is saved. Invalid, duplicate, or unregistered IDs are rejected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Risks and limits: Allowlist constraints",
+      "type": "command",
+      "claim": "AllowedExternalBotAppIds is rejected when ExternalBotAccessMode is AllowAllBots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "The service rejects this parameter when ExternalBotAccessMode is AllowAllBots, including when clearing the list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Risks and limits: Allowlist constraints",
+      "type": "availability",
+      "claim": "The allowlist parameter is available only in organisations where that feature is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "This parameter is available only for organizations where the external bot allowlist feature is enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "External bots may record or transcribe meetings without participants knowing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Record or transcribe meetings without participant awareness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "External bots may store meeting data in third-party systems outside organisational compliance boundaries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Store meeting data in third-party systems outside of the organization's compliance boundaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft does not document a Teams control over an admitted external assistant's subsequent handling of captured content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external bots control content recording after admitted third party compliance. Read manage-external-bots and search passages on meeting-recording and teams-recording-compliance; none documents control of these external assistants' downstream content handling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Who can admit from lobby defaults to Organizers and presenters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+      "quote": "By default, the Who can admit from lobby policy is set to Organizers and presenters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "role",
+      "claim": "Presenters can admit detected bots when the lobby-admission setting permits presenters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Organizers (also presenters, depending on the meeting setting), need to explicitly admit these bots into the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft's setting documentation does not publish a bot-specific licence or add-on requirement for detection, blocking or the allowlist.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external bot detection blocking license Teams Premium ExternalBotAccessMode. Read manage-external-bots, Set-CsTeamsMeetingPolicy and Teams Premium licensing's comparison tables; no bot-specific licence requirement was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Bot Identification Program has not yet published onboarding guidance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-bot-identification",
+      "quote": "When the program becomes generally available, we’ll publish onboarding guidance and next steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The program's public preview has reached its current bot-provider capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-bot-identification",
+      "quote": "The public preview has reached its current bot provider capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risks and limits: Detection is not complete",
+      "type": "behaviour",
+      "claim": "Some bots may evade detection and join according to ordinary meeting access settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Some bots may not be detected and may continue to join meetings according to existing meeting access settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits: Detection is not complete",
+      "type": "behaviour",
+      "claim": "Block all detected bots does not guarantee blocking every external bot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "The Block all detected bots option applies to bots identified by Teams detection mechanisms. It does not guarantee that all external bots will be blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits: False positives",
+      "type": "behaviour",
+      "claim": "Bot detection may incorrectly identify a human participant as a bot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Detection may incorrectly identify a human participant as a bot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits: False positives",
+      "type": "behaviour",
+      "claim": "Under require approval, organisers can admit falsely detected humans and use This is not a bot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Organizers can admit the participant from the lobby and use the This is not a bot option to correct the participant's representation in that meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: False positives",
+      "type": "behaviour",
+      "claim": "Blocking may prevent falsely detected humans from joining, with email verification recovery for eligible participants where supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Participants incorrectly identified as bots may be prevented from joining the meeting. Where supported, eligible participants can use the email verification recovery experience to verify their identity and attempt to join.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits: The admitter is the control; What to check",
+      "type": "behaviour",
+      "claim": "Microsoft recommends restricting lobby admission to organisers and co-organisers when requiring bot approval.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "If you use the Require approval before joining option, configure meeting lobby settings so that only organizers and co-organizers can admit participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits: Organiser's policy only",
+      "type": "absence",
+      "claim": "Microsoft does not document a bot-access policy controlling meetings that the organisation's users attend in other organisations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams ExternalBotAccessMode meeting options organizer override external meetings other organizations. Read manage-external-bots and Set-CsTeamsMeetingPolicy plus external-meeting guidance excerpts; the bot control is documented for hosted meetings, not attendees' external meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits: Inconsistent value names; Open questions",
+      "type": "command",
+      "claim": "The bot-management how-to names AllowBots for Do not detect bots, unlike the cmdlet reference's AllowAllBots.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Do not detect bots | AllowBots | Bots aren't detected or marked in the lobby or in the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits: Inconsistent value names",
+      "type": "command",
+      "claim": "The bot-management how-to's examples use Set-CsTeamsEventsPolicy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Set-CsTeamsEventsPolicy -Identity \"<policy name>\" -ExternalBotAccessMode BlockDetectedBots",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits: Inconsistent value names; What to check",
+      "type": "command",
+      "claim": "Get-CsTeamsMeetingPolicy can read the policy's configured ExternalBotAccessMode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Get-CsTeamsMeetingPolicy -Identity \"<policy name>\" | Select-Object Identity, ExternalBotAccessMode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Lobby admission is at Teams admin center > Meetings > Meeting policies > policy > Meeting join & lobby > Who can admit from lobby.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection",
+      "quote": "In the Teams admin center, expand Meetings and select Meeting policies.\n2. Select the policy that you want to update.\n3. Under Meeting join & lobby, for Who can admit from lobby, choose either Organizers and presenters(default value) or Organizers and co-organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -UsersCanAdmitFromLobby <value> controls who can admit from the lobby.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "### -UsersCanAdmitFromLobby\n\nThis policy controls who can admit from the lobby.",
+      "severity": "minor",
+      "fix": "Keep the documented command. Append to controls[2].note: 'The cmdlet reference documents this parameter; the baseline-protection guide instead says to manage this setting through the Teams admin center.' The conflicting text is 'You must manage this setting through the Teams admin center' at https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection."
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Governance controls",
+      "type": "default",
+      "claim": "Who can admit from lobby is a per-organiser default that organisers can change in Meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection",
+      "quote": "This per-organizer policy sets a default that your organizers can change through their Meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "Teams Administrators can manage meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Administrator | Manage the Teams service, and manage and create Microsoft 365 Groups. | Everything in the Microsoft Teams admin center and associated PowerShell controls, including:\n- Manage meetings, including meeting policies, configurations, and conference bridges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: roles",
+      "type": "role",
+      "claim": "Teams Communications Administrators can manage meeting policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+      "quote": "Teams Communications Administrator | Manage calling and meetings features within the Teams service. | Manage meetings, including meeting policies, configurations, and conference bridges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not document whether organisers can override the bot-access mode for an individual meeting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams ExternalBotAccessMode meeting options organizer override external meetings other organizations; \"external bots\" \"meeting options\" override organizer. Read manage-external-bots, its cmdlet reference and lobby guidance; no organiser bot-mode override was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "MeetingParticipantDetail records meeting participants and their join and leave times.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-log-activities",
+      "quote": "Teams added information about the participants of a meeting, including the user ID of each participant, the time a participant joined the meeting, the time a participant left the meeting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: Watching it; Open questions",
+      "type": "absence",
+      "claim": "A detected-external-bot flag in MeetingParticipantDetail is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external bot activity report detection audit MeetingParticipantDetail bot flag registered bot catalog; office 365 management activity API schema MeetingParticipantDetail. Read audit-log-activities and the Management Activity API's Microsoft Teams schema; no such flag was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: Watching it; Open questions",
+      "type": "absence",
+      "claim": "A Teams admin center report of external bot detection and activity is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"external bot\" \"report\" \"admin center\". Read manage-external-bots and report search excerpts; external-domain and user-submission reports do not document external bot detection activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What to check",
+      "type": "behaviour",
+      "claim": "Microsoft suggests testing bot blocking with a selected user group before organisation-wide application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+      "quote": "Consider testing the blocking policy with a selected group of users before applying it organization-wide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Open questions: registered bot catalogue",
+      "type": "absence",
+      "claim": "Microsoft has not documented how an administrator can enumerate the registered external bot catalogue.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"registered bot catalog\" list external bot Teams administrator; Teams external bots AllowedExternalBotAppIds allowlist Teams admin center configure. Read Teams Bot Identification Program and Set-CsTeamsMeetingPolicy; validation is described, but no catalogue listing procedure is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Open questions: allowlist enablement",
+      "type": "absence",
+      "claim": "Microsoft does not publish when the allowlist will be enabled for every organisation in the documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams external bots AllowedExternalBotAppIds allowlist Teams admin center configure. Read manage-external-bots and Set-CsTeamsMeetingPolicy; the reference limits availability to enabled organisations without a universal enablement date.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T06:12:48.386Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-bot-identification",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/who-can-bypass-meeting-lobby",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/using-admin-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-log-activities",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "How detected external bots are handled in meetings the user organises: require approval, block, or do not detect",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-external-bots",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting join & lobby",
+          "Manage external bots and their access to meetings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "How detected external bots are handled in meetings the user organises: require approval, block, or do not detect",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Allowlist of registered external bots, by Microsoft Entra application (client) ID",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who can admit participants, including detected bots, from the lobby",
+        "docs": "https://learn.microsoft.com/microsoftteams/configure-meetings-baseline-protection",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting join & lobby",
+          "Who can admit from lobby"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who can admit participants, including detected bots, from the lobby",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

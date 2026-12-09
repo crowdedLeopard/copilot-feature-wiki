@@ -62,19 +62,23 @@ changes:
     note: "New briefing: Flexible Section layout guides, grid toggle and one-click conversion, with the status difference between the roadmap and Microsoft's September 2026 blog."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 50 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected unsupported statements: the Data exposure and Autonomy & actions bullets, the risk and impact rationales and the Why it matters opening now say only what Microsoft's blog states."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 45
-  unconfirmed: 5
+  claims: 44
+  confirmed: 44
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "5e2f14c3115207eb3438f5a4286f4826"
+  attempts: 0
+  hash: "3932734544b3b24c80f9971d488b8178"
 ---
 
 ## What's changing
@@ -89,20 +93,20 @@ The roadmap record lists the item as In development, targeted for August CY2026,
 
 ## Why it matters
 
-This is an authoring change, not a data or security change. Its effect is on how intranet pages look and how consistently they render: the roadmap and the blog both say the aim is layouts that hold up across desktop, mobile and email. Expect page authors to start converting existing standard sections now that it no longer means rebuilding a page, which can change how a published page looks to readers.
+This is an authoring change, focused on page layout. Its effect is on how intranet pages look and how consistently they render: the roadmap and the blog both say the aim is layouts that hold up across desktop, mobile and email. Expect page authors to start converting existing standard sections now that it no longer means rebuilding a page, which can change how a published page looks to readers.
 
 The tools sit in the page editor and each author chooses whether to use them; Microsoft documents no admin switch for them. If nobody acts, authors who use Flexible Sections will see the guides, and any author who edits a page can convert its sections. Intranet owners with page design standards or templates will want to say whether conversion is welcome.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the improvements alter page layout only and read or share nothing new.
+- Microsoft describes these as layout-authoring usability improvements.
 
 **Security & identity**
 - No change: Microsoft describes no new permission or identity. Who can edit a page is still decided by the site's permissions.
 
 **Autonomy & actions**
-- No change: nothing runs without an author acting. Web parts snapping to the guide's column width happens only when an author adds one.
+- The blog describes authors choosing the grid toggle and section conversion. When an author adds a web part to the canvas, it automatically matches the layout guide's column width.
 
 **Change & support**
 - Converting a standard section changes the section type on a published page. Microsoft says placement and stacking order are preserved, but has not said whether a converted section can be turned back into a standard section.
@@ -157,18 +161,7 @@ Microsoft documents no tenant or site setting that turns Flexible Sections or th
 - Will Microsoft add an admin or site setting to limit Flexible Sections or conversion on key pages such as the home site?
 
 <!-- rationale
-risk: Low. These are page-editor tools for authors; Microsoft describes conversion to a Flexible Section as non-destructive, and nothing new is read, shared or run.
+risk: Low. These are page-editor tools for authors; Microsoft describes conversion to a Flexible Section as non-destructive.
 cost: Low. Pages are listed in the SharePoint service description as available in every plan that includes SharePoint; the only cost is the time to brief page authors.
-impact: Medium. Page and news authors notice the new guides and the conversion option; people who only read pages see no change unless an author converts a section.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The improvements read no new data. | Found: Searched: SharePoint Flexible Sections new permissions data security automatic author layout guides. Opened feature blog and modern-page settings; read security excerpts. No passage states that no new data is read. | Fix: Replace the Data exposure bullet with 'Microsoft describes these as layout-authoring usability improvements.' Remove the assertion that nothing new is read from the risk rationale, and replace 'not a data or security change' in Why it matters with 'focused on page layout'.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The improvements share no new data. | Found: Searched: SharePoint flexible sections authoring improvements data access sharing autonomous actions existing pages rendering. Opened the feature blog; read returned authoring and sharing excerpts. No passage states that these improvements share nothing new. | Fix: Replace the Data exposure bullet with 'Microsoft describes these as layout-authoring usability improvements.' Remove the assertion that nothing new is shared from the risk rationale; retain its supported statement that conversion is non-destructive.
-- [unsupported, major] Risk assessment: Autonomy & actions; rationale: risk / behaviour: Nothing runs without an author acting. | Found: Searched: SharePoint flexible sections authoring improvements data access sharing autonomous actions existing pages rendering. Opened feature blog; read Authoring pages excerpts. No passage excludes all execution without an author's action. | Fix: Replace 'No change: nothing runs without an author acting' with 'The blog describes authors choosing the grid toggle and section conversion'. Remove 'or run' from the risk rationale's unsupported assurance.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Snapping to the layout guide's column width happens only when an author adds a web part. | Found: Searched: SharePoint "flexible sections" "guides". Opened feature blog and read returned section-authoring walkthroughs. The blog says 'When you add a web part', not that addition is the only possible trigger. | Fix: Replace the sentence with: When an author adds a web part to the canvas, it automatically matches the layout guide's column width.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: People who only read pages see no change unless an author converts a section. | Found: Searched: SharePoint flexible sections authoring improvements data access sharing autonomous actions existing pages rendering. Opened feature blog; read Authoring pages excerpts. No passage makes conversion the exclusive condition for reader-visible layout changes. | Fix: Replace the impact rationale with 'Medium. Page and news authors notice the new guides and the conversion option.'
+impact: Medium. Page and news authors notice the new guides and the conversion option.
 -->

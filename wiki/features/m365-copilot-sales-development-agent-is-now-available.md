@@ -152,15 +152,17 @@ changes:
     note: "Corrected the Public Preview availability date for the Sales Development agent's Microsoft 365 Resources for Agents billing from December 3, 2026 to December 7, 2026, as the service description lists it."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 122 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-09"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 122
-  confirmed: 122
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -265,9 +267,10 @@ cost: Variable. Microsoft publishes Copilot Credit billing for the agent's resou
 impact: Medium. Sales managers who create instances and the prospects who receive outreach notice it; admins choose which users or groups can create instances.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: The agent overview says the preview is available to customers who opt into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After this statement, add: 'The general Frontier guide instead distinguishes Frontier access to pre-GA features from Targeted release access early within general availability, and says Targeted release retires in January 2027; confirm the applicable enrolment in your tenant.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
-- [supported, minor] Risk assessment: Data exposure / behaviour: Certain service data might be processed outside the selected region when in-region capacity is unavailable. | Found: When in-region processing capacity or required service components are unavailable, certain data associated with the service might be processed outside your selected geographic region. | Fix: Add to this paragraph: 'The overview also says that, for customers within the EU Data Boundary, this consent does not modify, waive or otherwise affect existing EU Data Boundary commitments, which remain in effect.' This preserves the qualification at https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview and avoids implying that any cross-region processing necessarily contradicts an applicable residency boundary. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] What's changing; Scope / availability: Learn's agent overview says the preview is available to customers opting into Microsoft 365 Targeted release. | Found: The Sales Development agent is available to customers who opt into the Microsoft 365 Targeted release program. | Fix: After the Targeted release statement, add: 'The general Frontier guide instead distinguishes pre-GA Frontier access from Targeted release access early within general availability, and says Targeted release retires in January 2027; confirm the applicable enrolment in your tenant.' Cite https://learn.microsoft.com/microsoft-365/admin/manage/get-started-frontier. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] Risk assessment: Data exposure / behaviour: The overview says certain service data might be processed outside the selected region when in-region capacity is unavailable. | Found: When in-region processing capacity or required service components are unavailable, certain data associated with the service might be processed outside your selected geographic region. | Fix: Add to the paragraph: 'For customers within the EU Data Boundary, the overview says this consent does not modify, waive or otherwise affect existing EU Data Boundary commitments, which remain in effect.' This preserves the overview's qualification rather than implying that its notice necessarily conflicts with an applicable residency boundary. | Source: https://learn.microsoft.com/dynamics365/sales/sales-dev-agent/sales-development-agent-overview
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The Anthropic path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose who can access Anthropic models for Copilot and generative AI experiences, select your users or groups and Save. | Fix: The Learn search excerpt supports the printed wording, but both fetched versions now use 'Choose which users can access Anthropic models'. Update controls[2].ui.path and its rendered row to 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models', keeping https://learn.microsoft.com/microsoft-365/copilot/connect-to-ai-subprocessor as docs. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#opt-in-to-use-claude-models
 -->

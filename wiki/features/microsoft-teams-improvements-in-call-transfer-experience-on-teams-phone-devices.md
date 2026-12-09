@@ -83,16 +83,18 @@ changes:
     note: "Corrected: Admin Agent updates cannot be paused; PSTN transfers also need a PSTN connection and number; Teams admin center auto-updates stopped except for the Admin Agent; no-meter claim narrowed; audit-log step removed."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
-  unconfirmed: 0
+  claims: 55
+  confirmed: 54
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "f4624838d42d88ae570b94aea9004522"
@@ -188,9 +190,11 @@ cost: Low. Microsoft lists call transfer with the Microsoft Teams Enterprise lic
 impact: Medium. Everyone who transfers calls on a Teams desk phone notices, with receptionists and front-desk staff affected most.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: The update leaves who may transfer calls and to which destinations unchanged. | Found: Searched: Teams phones improved call transfer new data permissions; Teams phones transfer call new flow disable old interface setting. Read devices-release-notes and Teams Calling features; they describe the redesign and current entitlements, not an explicit before-and-after permission comparison. | Fix: Remove the assertion that permissions are unchanged from Security & identity and the risk rationale. Keep the verified sentence: 'Transfers to PSTN numbers require a Teams Phone licence, a PSTN connection and a phone number, per the Teams Calling features page.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The manual-update path is Teams admin center > Teams devices > Phones > device > Update > Manual updates. | Found: Navigate to **Teams Devices** and then select **Phones**. 3. Select one or more devices and then select **Update**. 4. Under **Manual updates**, select **Schedule** if you want to schedule the update | Fix: The path reaches the right pane but stops at its Manual updates section. Extend it to 'Teams devices > Phones > device > Update > Manual updates > update type > Update', following https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones; keep the existing qualification that manual TAC updates work until that experience is retired. | Source: https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones
-- [supported, minor] controls[2].api; Governance controls table / command: POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware updates software on a selected Teams device. | Found: POST https://graph.microsoft.com/beta/teamwork/devices/0f3ce432-e432-0f3c-32e4-3c0f32e43c0f/updateSoftware Content-Type: application/json Content-length: 64 { "softwareType": "teamsClient", "softwareVersion": "1.0.96.22" } | Fix: Keep the call unchanged and add to controls[2].note: 'The request body sets softwareType to teamsClient and softwareVersion to the available Teams app version to install.' These properties are documented at https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Teams admin center > Teams devices > Phones > device > Update > Manual updates reaches the phone's manual-update pane. | Found: Navigate to **Teams Devices** and then select **Phones**. ... Select one or more devices and then select **Update**. ... Under **Manual updates**, select **Schedule** | Fix: Extend controls[2].ui.path and the corresponding rendered path to 'Teams devices > Phones > device > Update > Manual updates > update type > Update'. The reference says to select the available update type and then Update; the existing path stops early on the correct pane. | Source: https://learn.microsoft.com/microsoftteams/phones/remote-update-teams-phones
+- [supported, minor] controls[2].api; Governance controls table / command: POST /beta/teamwork/devices/{teamworkDeviceId}/updateSoftware updates software on the selected Teams device. | Found: POST https://graph.microsoft.com/beta/teamwork/devices/0f3ce432-e432-0f3c-32e4-3c0f32e43c0f/updateSoftware ... "softwareType": "teamsClient", "softwareVersion": "1.0.96.22" | Fix: Keep the call unchanged and append to controls[2].note and the rendered note: 'The request body sets softwareType to teamsClient and softwareVersion to the available Teams app version to install.' Both properties are documented at https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/teamworkdevice-updatesoftware?view=graph-rest-beta
 -->
