@@ -110,10 +110,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 76 statements not yet confirmed"
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 87 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 87 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -218,11 +220,11 @@ cost: Variable. Account recovery needs Microsoft Entra ID P1 plus a Face Check l
 impact: Low. Admins who set the policies notice first, and users notice only if they have lost every authentication method and go through recovery.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Conditional Access does not change the recovery identity-verification data flow. | Found: Searched: account recovery Conditional Access identity verification biometric data flow unchanged. Read recovery overview, settings, FAQ and CA identity-verification guidance; none states that Conditional Access leaves the data flow unchanged. | Fix: Replace 'CA does not change that data flow; it adds conditions to the journey.' with 'CA adds conditions to the recovery journey.'
+- [unsupported, major] Risk assessment: Data exposure / behaviour: Conditional Access does not change the recovery identity-verification data flow. | Found: Searched: 'account recovery Conditional Access biometric identity verification data flow unchanged'; read recovery overview, settings, FAQ and CA identity-verification guidance. None explicitly says Conditional Access leaves that data flow unchanged. | Fix: Replace 'CA does not change that data flow; it adds conditions to the journey.' with 'CA adds conditions to the recovery journey.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: Recovery enablement and TAP issuance are on Microsoft Entra admin center > Entra ID > Account recovery > Settings (preview). | Found: Go to Entra ID > Account recovery. Open Settings (preview). Use Actions after recovery in Account recovery settings to choose how users register replacement methods. | Fix: The path reaches the correct page but stops before its controls. Keep the shared path and append to the row note: 'On this page, enable the Account recovery policy; under Actions after recovery, choose Issue Temporary Access Pass.' | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist asks the reader to configure an ID verification profile in Evaluation mode, but the controls table has no profile-mode row. | Found: start with a test group and an ID verification profile in Evaluation mode; table rows cover recovery settings, Conditional Access user-action policies, global exclusions and sign-in logs. | Fix: Remove 'and an ID verification profile in Evaluation mode' from the first At rollout checklist step; that control has no corresponding table row. Do not add a row in this correction.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: Recovery enablement and TAP issuance are on Microsoft Entra admin center > Entra ID > Account recovery > Settings (preview). | Found: Go to Entra ID > Account recovery. Open Settings (preview). Use Actions after recovery in Account recovery settings to choose how users register replacement methods. | Fix: The path reaches the correct settings page but stops before its controls. Append to controls[0].note and the rendered row note: 'On this page, enable the Account recovery policy; under Actions after recovery, choose Issue Temporary Access Pass.' | Source: https://learn.microsoft.com/entra/identity/authentication/how-to-account-recovery-enable
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist's instruction to configure an ID verification profile in Evaluation mode is represented in the controls table. | Found: Checklist: 'start with a test group and an ID verification profile in Evaluation mode.' Table rows cover recovery settings, the CA user-action policy, the global exclusion and sign-in logs; none covers profile mode. | Fix: Remove 'and an ID verification profile in Evaluation mode' from the first At rollout checklist step. That profile control has no corresponding table row; do not add a row in this correction.
 -->

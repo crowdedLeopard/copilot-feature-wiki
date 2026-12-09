@@ -4,7 +4,7 @@ slug: "microsoft-teams-show-your-shared-content-on-both-room-displays"
 roadmapId: 582052
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams Rooms on Android with two displays will be able to show HDMI-shared content on both screens, even outside a Teams meeting. The roadmap targets February CY2027; no setting exists yet, but check your dual display profiles."
+summary: "Teams Rooms on Android with two displays will be able to show HDMI-shared content on both screens, even outside a Teams meeting. The roadmap targets February CY2027; no setting for this feature is documented yet, but check your dual display profiles."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -91,19 +91,23 @@ changes:
     note: "Target moved from January to February CY2027; added today's Android HDMI behaviour (extended display only), the on-device automatic sharing setting, and dual screen support as a Teams Rooms Pro feature."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 55 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-09"
+    note: "Corrected after verification: the summary now says no setting for this feature is documented yet, rather than that no setting exists."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
-  unconfirmed: 1
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "ec45edc9c29d54b013b687a40f3c1615"
+  attempts: 0
+  hash: "d5d82b856a78bf4c36614df56f0ae9ef"
 ---
 
 ## What's changing
@@ -198,12 +202,4 @@ The settings the roadmap says admins will get are not yet documented. The Teams 
 risk: Low. The roadmap describes content appearing on the room's own two displays, started and stopped from the room controls; it names no new data access, identity change or default that alters existing rooms.
 cost: Low. Microsoft lists dual screen support as a Teams Rooms Pro feature, so the rooms in scope already need that licence; no feature-specific charge is published, and the known cost is admin time to check profiles and brief presenters.
 impact: Low. The change concerns HDMI presentations in Teams Rooms on Android rooms with two displays; the roadmap describes making presentations easier to see from anywhere in the room.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / absence: No setting exists yet for the planned Android two-screen HDMI feature. | Found: Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read home-screen controls, Android release notes and remote settings; none states that no setting exists. | Fix: Replace 'no setting exists yet' in the summary with 'no setting for this feature is documented yet'. Searches establish an absence of published documentation, not the nonexistence of a setting.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters / default: The home-screen page says Windows dual-screen rooms share HDMI content onto both front-of-room displays by default. | Found: If dual screens are connected to your **Teams Rooms on Windows** device, by default, HDMI content is shared onto both front-of-room displays. | Fix: After the Windows default sentence, add: 'Microsoft's remote-management settings page instead lists Allow content duplication as disabled by default for Windows, so its documentation differs on the default: https://learn.microsoft.com/microsoftteams/rooms/device-settings-available.' That page describes the checkbox as showing content on both screens outside a meeting. | Source: https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh
 -->

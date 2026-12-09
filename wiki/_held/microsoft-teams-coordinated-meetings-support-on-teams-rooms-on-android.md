@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Android"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -40,8 +40,8 @@ sources:
   - title: "Settings available for remote management in Teams Rooms Pro management portal"
     url: "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available"
     kind: "learn"
-  - title: "teamworkDeviceConfiguration resource type"
-    url: "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta"
+  - title: "Release notes for Microsoft Teams Rooms"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note"
     kind: "learn"
   - title: "Which Teams Rooms resource accounts hold a Teams Rooms Pro licence, which coordinated meetings needs (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
@@ -70,8 +70,8 @@ controls:
     note: "Coordinated meeting is listed under Teams Rooms Pro, not Basic. Needs at least License Administrator or User Administrator."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
-roadmapModified: "2026-09-11T22:10:10"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-12-06"
     note: "New briefing: coordinated meetings planned for Teams Rooms on Android, targeted January CY2027; needs Teams Rooms Pro, Android settings not yet documented."
@@ -81,19 +81,23 @@ changes:
     note: "Corrected: removed the claims that Android pairing and trust work as on Windows and that touch boards join automatically, and reworded the default-state open question."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
-version: 2
+  - date: "2026-12-09"
+    note: "Target moved from January to February CY2027; re-checked Microsoft Learn, which still documents coordinated meetings for Teams Rooms on Windows only (December 2026)."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 3
 verification:
-  status: "verified"
-  date: "2026-12-06"
-  version: 2
+  status: "held"
+  date: "2026-12-09"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 40
+  confirmed: 39
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "defab18747e2076b12449fc99384d695"
+  contradicted: 1
+  attempts: 1
+  hash: "62f1cfd36e97c5331b7b7c85a23a775e"
 ---
 
 ## What's changing
@@ -102,13 +106,13 @@ Microsoft plans to bring coordinated meetings to Teams Rooms on Android. The roa
 
 Microsoft Learn does not describe the Android version yet, so what follows about its behaviour is the roadmap's description. At the time of writing (December 2026), Learn documents coordinated meetings for Teams Rooms on Windows only: the meeting room guidance says "Coordinated meeting join configuration is only supported on Teams Rooms on Windows", and the Teams device feature comparison lists Coordinated meetings as available on Windows and not available on Android. On Windows, joining a meeting on one device also joins the other devices in the room, each device needs its own Teams Rooms resource account, and each device holds a list of trusted device accounts (UPNs) it accepts join requests from or sends them to. Whether Android works the same way is not yet documented.
 
-The roadmap item is **In development**, targeted for **January CY2027**, as General Availability for Worldwide, GCC, GCC High and DoD on Android. Microsoft has not stated whether the feature is on by default for Android devices or needs configuring.
+The roadmap item is **In development**, targeted for **February CY2027**, as General Availability for Worldwide, GCC, GCC High and DoD on Android. Microsoft has not stated whether the feature is on by default for Android devices or needs configuring.
 
 ## Why it matters
 
 For service owners with Android-based rooms, this closes a gap with Windows rooms. The roadmap plans coordinated join and leave for Android room devices and touch boards. Use the Windows planning guidance as a starting point for device roles, and confirm Android's trust model before pairing devices. Microsoft's Windows guidance warns that enabling the microphone on more than one device causes echo and feedback, which is the most likely support call in a badly paired room.
 
-The licence is the decision to take before January. Coordinated meeting is a Teams Rooms Pro feature, and a Teams Rooms Basic licence covers a single Teams Rooms system in a room, so rooms that would pair two devices on Basic licences need Pro. Microsoft has not stated what happens on arrival for Android; no source says existing rooms change behaviour.
+The licence is the decision to take before February. Coordinated meeting is a Teams Rooms Pro feature, and a Teams Rooms Basic licence covers a single Teams Rooms system in a room, so rooms that would pair two devices on Basic licences need Pro. Microsoft has not stated what happens on arrival for Android; no source says existing rooms change behaviour.
 
 ## Risk assessment
 
@@ -141,7 +145,7 @@ The licence is the decision to take before January. Coordinated meeting is a Tea
 - **Licences:** Teams Rooms Pro, per the licences page. The licences page lists Teams Rooms Pro for Commercial, Education, Non-Profit, GCC, GCC-High and DoD segments; Teams Rooms Basic is not listed for the government segments.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, per the roadmap record.
 - **Platform:** Android.
-- **Rollout:** In development, targeted for January CY2027 as General Availability.
+- **Rollout:** In development, targeted for February CY2027 as General Availability.
 - **Prerequisites:** on Windows, each device needs its own Teams Rooms resource account. Android prerequisites are not yet documented.
 
 ## Governance guidance
@@ -183,6 +187,12 @@ Microsoft Learn documents no admin setting or API for coordinated meetings on Te
 
 <!-- rationale
 risk: Low. The change coordinates devices already in the same room and the same meeting; Microsoft describes no new data access, and on Windows each device lists the trusted accounts it accepts meeting join requests from.
-cost: Low. The Teams Rooms licences page lists Coordinated meeting as a Teams Rooms Pro feature, not a Basic one, so Pro rooms pay nothing extra; rooms on Basic would need Pro. Otherwise the cost is admin time to plan and pair devices.
+cost: Low. The Teams Rooms licences page lists Coordinated meeting as a Teams Rooms Pro feature, not a Basic one, so the licence cost falls on rooms still on Teams Rooms Basic; otherwise the cost is admin time to plan and pair devices.
 impact: Low. Only people in rooms where a Teams Rooms on Android device is paired with another device or touch board notice, plus the admins who set the pairing up.
+-->
+
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: cost; Cost and licensing: Indirect costs; rationale: cost / consistency: The low cost rating represents indirect cost only despite the briefing identifying a Pro licence purchase for participating devices currently on Basic. | Found: cost: "low" Indirect costs: "possibly a Pro licence for each paired device on Basic today." Rationale: "the licence cost falls on rooms still on Teams Rooms Basic". The scale defines low as "indirect cost only". | Fix: Set cost to "medium". Replace the cost rationale with: "Medium. Participating devices currently on Teams Rooms Basic need Teams Rooms Pro for coordinated meetings; rooms already on Pro need planning and configuration time." The Pro-only entitlement is documented at https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing. In Cost and licensing, move "possibly a Pro licence for each paired device on Basic today" out of Indirect costs and into the Licence paragraph as "Participating devices currently on Basic need Teams Rooms Pro."
 -->

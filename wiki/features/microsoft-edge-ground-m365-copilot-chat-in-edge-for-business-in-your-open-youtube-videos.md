@@ -70,7 +70,7 @@ controls:
       path: "Settings > Microsoft Edge > Copilot > Access to browser context"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features"
     api: null
-    note: "Microsoft Edge management service; needs the Microsoft Edge Administrator role; not available to GCC plans. A conflicting GPO or MDM policy on the device overrides it by default."
+    note: "Microsoft Edge management service; needs the Microsoft Edge Administrator role; available in public preview for GCC; not available for GCC High or DoD. A conflicting GPO or MDM policy on the device overrides it by default."
   - governs: "Separate switch for YouTube video grounding only"
     scope: "tenant"
     ui: null
@@ -78,7 +78,7 @@ controls:
     note: "Microsoft documents video transcript access only as part of EdgeEntraCopilotPageContext, together with page content and browsing history."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-08"
+updated: "2026-12-09"
 roadmapModified: "2026-06-16T23:00:10"
 changes:
   - date: "2026-12-03"
@@ -95,19 +95,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the Microsoft Edge management service availability: it is in public preview for GCC customers and not available for GCC High or DoD, rather than unavailable to GCC plans."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "ff994120e1b3f41900809188205b599a"
+  contradicted: 0
+  attempts: 0
+  hash: "17a472bcc1185f704dbac7cd8e6cec49"
 ---
 
 ## What's changing
@@ -154,7 +158,7 @@ Microsoft publishes no meter or separate charge for YouTube grounding, and no fa
 - **Platforms:** the roadmap item lists Web. The `EdgeEntraCopilotPageContext` policy supports Windows and macOS from version 130 and is not supported on Android or iOS.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Rollout:** controlled feature rollout, documented in Edge Beta 146.0.3856.13 and listed in Edge Stable 146.0.3856.72.
-- **Configuration:** Group Policy, registry or macOS preference for `EdgeEntraCopilotPageContext`, or **Access to browser context** in the Microsoft Edge management service, which requires the Microsoft Edge Administrator role and is not available to customers with GCC plans.
+- **Configuration:** Group Policy, registry or macOS preference for `EdgeEntraCopilotPageContext`, or **Access to browser context** in the Microsoft Edge management service, which requires the Microsoft Edge Administrator role and is available in public preview for GCC customers but is not available for GCC High or DoD customers.
 
 ## Governance guidance
 
@@ -178,7 +182,7 @@ Microsoft publishes no meter or separate charge for YouTube grounding, and no fa
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot in the Edge side pane can read page content, browsing history and video transcripts</strong><br><small>User</small><br><small class="controls__note">Mandatory only. Windows and macOS 130+ (macOS preference key EdgeEntraCopilotPageContext). Entra profiles only. Disabling also disables M365LinksAutoOpenCopilotEnabled.</small></td><td data-label="Admin UI"><strong>Group Policy Editor</strong><br>Administrative Templates › Microsoft Edge › Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: SOFTWARE\Policies\Microsoft\Edge, value EdgeEntraCopilotPageContext (REG_DWORD), 0x00000000 disables, 0x00000001 enables</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Microsoft 365 Copilot Chat may use browser context such as page content, set from the cloud</strong><br><small>Group</small><br><small class="controls__note">Microsoft Edge management service; needs the Microsoft Edge Administrator role; not available to GCC plans. A conflicting GPO or MDM policy on the device overrides it by default.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Copilot › Access to browser context <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft 365 Copilot Chat may use browser context such as page content, set from the cloud</strong><br><small>Group</small><br><small class="controls__note">Microsoft Edge management service; needs the Microsoft Edge Administrator role; available in public preview for GCC; not available for GCC High or DoD. A conflicting GPO or MDM policy on the device overrides it by default.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Copilot › Access to browser context <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for YouTube video grounding only</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents video transcript access only as part of EdgeEntraCopilotPageContext, together with page content and browsing history.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -198,10 +202,4 @@ Policies set through the Microsoft Edge management service are overridden by a c
 risk: Low. The feature reads YouTube videos the user has open, and Microsoft documents it as governed by the existing EdgeEntraCopilotPageContext policy, which can switch off Copilot's access to video transcripts.
 cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and lists Copilot Chat in Edge as a way to reach it; no separate charge for video grounding is published.
 impact: Medium. Users who open Copilot Chat in the Edge for Business side pane while watching YouTube notice it; administrators see no new setting.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].note; Scope: Configuration; Governance controls table / availability: The Microsoft Edge management service is not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace 'not available to GCC plans' in controls[1].note and the corresponding table note with 'available in public preview for GCC; not available for GCC High or DoD'. Replace 'is not available to customers with GCC plans' in Scope with 'is available in public preview for GCC customers but is not available for GCC High or DoD customers'. Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-service. This describes management-service availability, not availability of YouTube grounding in government clouds. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

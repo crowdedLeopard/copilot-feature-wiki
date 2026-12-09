@@ -5,7 +5,7 @@ roadmapId: 500872
 topic: "m365-copilot"
 products: ["Microsoft Viva","Microsoft Copilot (Microsoft 365)"]
 summary: "Copilot Dashboard users with company-level access can export weekly, user-level Copilot usage as de-identified files. It is on by default; admins can switch it off with Viva feature access policies. GA is targeted for November 2026."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -59,7 +59,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Metrics Export > Access setting"
+      path: "Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Metrics Export > Access setting"
       docs: "https://learn.microsoft.com/viva/control-access-admin-center"
     api:
       kind: "powershell"
@@ -70,7 +70,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting"
+      path: "Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting"
       docs: "https://learn.microsoft.com/viva/control-access-admin-center"
     api:
       kind: "powershell"
@@ -79,8 +79,8 @@ controls:
     note: "Existing, broader control, not specific to the export: off disables the whole app, including the dashboard. The settings page lists the AI Administrator."
 confidence: "high"
 created: "2026-11-21"
-updated: "2026-12-08"
-roadmapModified: "2026-10-15T22:47:30"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-21"
     note: "First briefing: the export is on by default for company-level dashboard users, and Viva feature access policies can switch it off."
@@ -100,19 +100,23 @@ changes:
     note: "Correction: admin paths now include the app and feature selection; the completed-weeks note is limited to the week-level export; removed checklist steps with no matching control row; added MC1173208's updated GA window (to late December 2026)."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
-version: 3
+  - date: "2026-12-09"
+    note: "Correction: both admin paths now start at the Settings menu (Settings > Viva); the status line now matches the roadmap record (Rolling out)."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 3
+  status: "verified"
+  date: "2026-12-09"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "bc8eeae3370a29460d6751cce6c9aa9b"
+  hash: "92623f617592d33c253bb31161e09b89"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ Message Center post MC1173208 says the dataset is weekly, user-level metrics fro
 
 The Learn page for the feature is marked as a public preview and describes more than the post: a week-level export (six months) and a day-level export (28 days), with identifiers replaced by anonymised IDs 'unless your administrator has enabled identifiable export for you'. That identifiable option is covered in [Microsoft Viva: identifiable export of Copilot metrics from the Copilot Dashboard](/features/microsoft-viva-copilot-analytics-identifiable-export-metrics-in-the-copilot-dashboard/).
 
-The roadmap record shows status In development, with a preview target of October CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1173208 (updated December 8, 2026; end date 2026-12-31) gives public preview from early to late October 2026 and general availability beginning in mid-November 2026 and completing by late December 2026. It sets no act-by date.
+The roadmap record shows status Rolling out, with a preview target of October CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1173208 (updated December 8, 2026; end date 2026-12-31) gives public preview from early to late October 2026 and general availability beginning in mid-November 2026 and completing by late December 2026. It sets no act-by date.
 
 ## Why it matters
 
@@ -185,8 +189,8 @@ Administrators therefore have a short window to decide whether that audience, an
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether company-level dashboard users can export Copilot metrics (tenant, group or user policy)</strong><br><small>Tenant</small><br><small class="controls__note">Learn calls the setting User-level export and insights. Global admin per the feature table. Takes up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Viva › Settings › Manage feature access › Create a policy › Viva Insights › Copilot Metrics Export › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &lt;FeatureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Viva Insights web app, which hosts the Copilot Dashboard, is on</strong><br><small>Tenant</small><br><small class="controls__note">Existing, broader control, not specific to the export: off disables the whole app, including the dashboard. The settings page lists the AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Viva › Settings › Manage feature access › Create a policy › Viva Insights › Viva Insights web app › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether company-level dashboard users can export Copilot metrics (tenant, group or user policy)</strong><br><small>Tenant</small><br><small class="controls__note">Learn calls the setting User-level export and insights. Global admin per the feature table. Takes up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › Viva Insights › Copilot Metrics Export › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &lt;FeatureId from Get-VivaModuleFeature&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Insights web app, which hosts the Copilot Dashboard, is on</strong><br><small>Tenant</small><br><small class="controls__note">Existing, broader control, not specific to the export: off disables the whole app, including the dashboard. The settings page lists the AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › Viva Insights › Viva Insights web app › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -208,11 +212,4 @@ Who holds company-level access is decided elsewhere. Automatic access for senior
 risk: Medium. The export is on by default for company-level dashboard users and puts one row per user per week, with Organization and Job function attributes, into a downloaded file; user IDs are hashed.
 cost: Low. The only cost the sources show is admin time to review access and brief leaders. Neither the roadmap record, MC1173208 nor the Learn export page names a separate price or meter.
 impact: Medium. Only people with company-level Copilot Dashboard access see the export option: senior leaders, admin-assigned users, delegates, analysts and Global Administrators. Managers with team-level views do not.
--->
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The export policy can be configured at Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Metrics Export > Access setting. | Found: select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option | Fix: Include the initial Settings menu heading: 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Copilot Metrics Export > Access setting'. The app and feature names are supplied by MC1173208 and the cited feature-access-management table; retain the note about Learn's renamed setting. | Source: https://learn.microsoft.com/viva/control-access-admin-center
-- [supported, minor] controls[1].ui / admin-path: The web-app policy can be configured at Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting. | Found: select Viva from the settings menu. ... Select the Settings tab and select Manage feature access. ... Select Create a policy. ... select the app and feature ... Select the Access setting option | Fix: Include the initial Settings menu heading: 'Settings > Viva > Settings > Manage feature access > Create a policy > Viva Insights > Viva Insights web app > Access setting'. The cited feature-access-management and dashboard settings pages supply the app and feature names. | Source: https://learn.microsoft.com/viva/control-access-admin-center
 -->

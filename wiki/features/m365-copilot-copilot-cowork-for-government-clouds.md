@@ -1,13 +1,13 @@
 ---
-title: "Microsoft 365 Copilot: Copilot Cowork for GCC and GCC High"
+title: "Microsoft 365 Copilot: Copilot Cowork for GCC"
 slug: "m365-copilot-copilot-cowork-for-government-clouds"
 roadmapId: 571637
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Copilot Cowork, which carries out tasks across mail, calendar, Teams and files, is planned for GCC and GCC High. Learn says admins turn it on by adding users to a spending policy; it is billed on usage."
-status: "in-development"
+summary: "Copilot Cowork, which carries out tasks across mail, calendar, Teams and files, has launched for GCC. Learn says admins turn it on by adding users to a spending policy; it is billed on usage."
+status: "launched"
 releasePhase: ["General Availability"]
-clouds: ["GCC","GCC High"]
+clouds: ["GCC"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
 targetDate: "November CY2026"
 previewDate: null
@@ -20,7 +20,7 @@ licensing:
   model: "mixed"
   notes: "Microsoft's GCC page says Cowork requires a Microsoft 365 GCC Copilot license, with no separate Cowork license, and is billed based on usage. Prepaid Copilot Credits, pay-as-you-go or pre-purchase packs are the funding options it lists."
 audiences: ["m365-admin","security","finops","compliance"]
-tags: ["cowork","m365-copilot","copilot-credits","spending-policies","usage-based-billing","web-search","m365-admin-center","gcc","gcc-high"]
+tags: ["cowork","m365-copilot","copilot-credits","spending-policies","usage-based-billing","web-search","m365-admin-center","gcc"]
 sources:
   - title: "Microsoft 365 Roadmap 571637"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=571637"
@@ -65,7 +65,7 @@ sources:
     url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
     kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-cowork-access-business-applications-with-work-iq","spending-policies","copilot-credits","m365-copilot-mcp-based-agent-enablement-for-u-s-government-clouds","m365-copilot-m365-accounting-skills"]
+related: ["m365-copilot-copilot-cowork-access-business-applications-with-work-iq","spending-policies","copilot-credits","web-search","m365-copilot-m365-accounting-skills"]
 controls:
   - governs: "Which users can use Cowork (spending policy that selects Cowork)"
     scope: "group"
@@ -82,7 +82,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings"
+      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     api:
       kind: "graph"
@@ -96,8 +96,8 @@ controls:
     note: "In GCC, local browsing is governed by the default-off Local Browsing Allowed policy. Microsoft has not documented its admin UI path or automation at the time of checking (December 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-06"
-roadmapModified: "2026-09-18T22:00:04"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-20"
     note: "New briefing: Cowork for GCC and GCC High, with the GCC page's access, licensing, approval and web search details and the roadmap and Learn differences."
@@ -115,26 +115,30 @@ changes:
     note: "Corrected the spending-policy role to delegated access, replaced the worldwide browser path with the GCC Local Browsing Allowed policy (path not yet documented), and noted that Microsoft pages differ on TCM government-cloud availability."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
-version: 3
+  - date: "2026-12-09"
+    note: "Status updated to Launched and clouds to GCC only, as the roadmap now lists them; the web search row's path now ends at the Allow web search in Copilot policy."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 3
+  status: "verified"
+  date: "2026-12-09"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "3c5cf6c382f37bce66c620034ebc578b"
+  hash: "1f5e1edd323323a81d8c73bfc6754c8a"
 ---
 
 ## What's changing
 
-Copilot Cowork, the Microsoft 365 Copilot capability that carries out tasks on a user's behalf, is on the roadmap for GCC and GCC High. The roadmap item states that Cowork "automatically grounds the work in your emails, meetings, messages, files, and data". It is In development, with a target of November CY2026, release phase General Availability, and platforms Android, Desktop, iOS, Mac and Web.
+Copilot Cowork, the Microsoft 365 Copilot capability that carries out tasks on a user's behalf, is on the roadmap for GCC. The roadmap item states that Cowork "automatically grounds the work in your emails, meetings, messages, files, and data". It is Launched, with a target of November CY2026, release phase General Availability, and platforms Android, Desktop, iOS, Mac and Web.
 
-Microsoft Learn already has a page for GCC that says "Copilot Cowork is available in Government Community Cloud (GCC)". The roadmap status and that page differ, and this briefing reports both. The same page says it covers GCC only, and Microsoft Learn has no Cowork page for GCC High at the time of writing (November 2026). Treat what follows as the GCC description, and confirm it for GCC High when Microsoft publishes one.
+Microsoft Learn has a page for GCC that says "Copilot Cowork is available in Government Community Cloud (GCC)", which agrees with the roadmap's Launched status.
 
 The GCC page lists these differences from the worldwide experience: GPT-6.1 models hosted in Azure Government with Anthropic models not available; every action needs the user's explicit approval, with Always allow as an option for users; web search is off by default; event-driven tasks support mail and calendar triggers only; App Builder and functional plugins are listed as not currently available; and device access is listed as web. The Cowork overview adds that GCC access includes the Microsoft 365 Copilot web app and mobile progress checks and approvals, which is narrower than the five platforms on the roadmap item.
 
@@ -174,7 +178,7 @@ The decisions land on three teams: the service owner (who is in the pilot group)
 
 ## Scope
 
-**Clouds and platforms.** The roadmap item lists GCC and GCC High, and platforms Android, Desktop, iOS, Mac and Web. Microsoft Learn's Cowork page covers GCC only and lists Web; the overview adds mobile progress checks and approvals.
+**Clouds and platforms.** The roadmap item lists GCC, and platforms Android, Desktop, iOS, Mac and Web. Microsoft Learn's Cowork page covers GCC only and lists Web; the overview adds mobile progress checks and approvals.
 
 **Users and licences.** Users need a Microsoft 365 GCC Copilot license and must be in the scope of a spending policy that includes Cowork.
 
@@ -185,7 +189,7 @@ The decisions land on three teams: the service owner (who is in the pilot group)
 ## Governance guidance
 
 ### Before rollout
-- Check Message Center and the Learn GCC page for availability in your tenant, and confirm whether your tenant is GCC or GCC High; the Cowork page covers GCC only.
+- Check Message Center and the Learn GCC page for availability in your tenant.
 - Confirm that pilot users hold a Microsoft 365 GCC Copilot licence, and decide with finance whether the billing method is prepaid Copilot Credits or an Azure subscription.
 - Ask compliance to accept or reject running Cowork while Purview features are not yet supported in GCC.
 
@@ -205,7 +209,7 @@ The decisions land on three teams: the service owner (who is in the pilot group)
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users can use Cowork (spending policy that selects Cowork)</strong><br><small>Group</small><br><small class="controls__note">Access grant for Cowork. The reference's example uses another serviceId and gives no Cowork value; the body needs serviceId and state. Beta API. The GCC page says worldwide spending-policy steps aren't government setup guidance.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Policy scope › Identity › Specific groups › group › Select agents and services › Cowork <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/copilot/costManagement/spendingPolicies/{id}/serviceSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicyservicesetting-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Cowork can search the web</strong><br><small>Tenant</small><br><small class="controls__note">Preview TCM: mode applyOnce, resource microsoft.copilot.allowwebsearch, value &quot;0&quot; enables, &quot;1&quot; disables. Tenant-level policies only. Needs AI Administrator. Government-cloud availability differs between Microsoft pages; see below.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Cowork can search the web</strong><br><small>Tenant</small><br><small class="controls__note">Preview TCM: mode applyOnce, resource microsoft.copilot.allowwebsearch, value &quot;0&quot; enables, &quot;1&quot; disables. Tenant-level policies only. Needs AI Administrator. Government-cloud availability differs between Microsoft pages; see below.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Cowork can use Microsoft Edge on users' devices</strong><br><small>Tenant</small><br><small class="controls__note">In GCC, local browsing is governed by the default-off Local Browsing Allowed policy. Microsoft has not documented its admin UI path or automation at the time of checking (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -218,7 +222,6 @@ The web search automation is the preview Tenant Configuration Management (TCM) A
 
 ## Open questions
 
-- When will Cowork reach GCC High tenants, and will Microsoft publish a GCC High page? Watch Message Center and the Learn GCC page; the roadmap target is November CY2026.
 - Does the **Auto-apply new services** setting, which Microsoft's spending policy page says is selected by default, add Cowork to existing GCC spending policies automatically? The GCC page does not say.
 - Which roadmap platforms (Android, Desktop, iOS, Mac) will be available in GCC beyond web and mobile progress checks and approvals?
 - When will Purview features, which Microsoft says are not yet supported for Cowork in GCC, be available, and will Cowork activity be auditable in the meantime?
@@ -228,10 +231,4 @@ The web search automation is the preview Tenant Configuration Management (TCM) A
 risk: Medium. Cowork acts on mail, calendar, Teams and files, and Microsoft's GCC page says every action needs explicit approval, with Always allow as a user option. Purview features are not yet supported in GCC.
 cost: Variable. Cowork needs a Microsoft 365 GCC Copilot licence and is billed on usage, so Copilot Credits consumption is the meter. The GCC page gives no Cowork credit rate.
 impact: Low. Microsoft's GCC page has admins turn Cowork on by adding users to a spending policy, so the people who notice are the groups an admin chooses.
--->
-
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: row 2 / admin-path: The Apps admin center route Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings reaches the policy-selection page. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Set controls[1].ui.path to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. The final policy name is documented at https://learn.microsoft.com/copilot/plan/manage-public-web-access; keep the existing source citation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

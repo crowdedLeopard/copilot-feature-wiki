@@ -85,14 +85,16 @@ changes:
     note: "Corrected: removed the unsupported claim that trial-built policies stop working, reworded the EPM licensing open question, noted the pricing page's different Plan 2 description, and completed the Billing > Licenses assignment route."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
   contradicted: 0
   attempts: 0

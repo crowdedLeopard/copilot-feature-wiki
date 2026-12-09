@@ -1,0 +1,630 @@
+{
+  "slug": "outlook-insert-signature-image-from-onedrive",
+  "roadmapId": 568079,
+  "title": "Outlook for iOS and Android: insert a signature image from OneDrive",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "2 blocking findings (claims 25, 34)"
+    ]
+  },
+  "counts": {
+    "claims": 44,
+    "confirmed": 42,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The roadmap facts, Outlook licensing requirements and Intune API calls are supported. The page nevertheless asserts an undocumented absence of administrator-role requirements and categorically excludes Intune controls whose effect on the picker it otherwise describes as unknown; those statements need narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "This roadmap change concerns Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Insert Signature Image from OneDrive\"; \"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans to let users insert signature images directly from OneDrive without first saving them to the phone.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now insert images into their email signature directly from OneDrive, in addition to the device photo library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The device photo library is an existing source for signature images.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now insert images into their email signature directly from OneDrive, in addition to the device photo library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026, which is already past on the December 2026 run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platforms are Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-04T22:45:42.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-04T22:45:42\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The planned capability is user-opt-in: users choose to insert a signature image.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now insert images into their email signature directly from OneDrive, in addition to the device photo library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in the qualifying subscription required for commercial use of Outlook mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Outlook for iOS and Android is free for consumer use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Outlook for iOS and Android is free for consumer usage from the iOS App store and from Google Play.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "The commercial subscription requirement includes Microsoft 365 Apps for enterprise and Office 365 Enterprise E3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "E1, Business Basic and Exchange Online-only users may use Outlook mobile on devices with integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "No licence specific to OneDrive signature images is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile signature images licensing' and 'Outlook mobile signature OneDrive'. Opened Outlook mobile FAQ and app configuration documentation; these give the app subscription requirement, not a feature-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "absence",
+      "claim": "No charge specific to this feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile signature images licensing' and 'Outlook signature OneDrive license price meter commercial'. Opened the Outlook mobile FAQ and configuration page; no signature-image charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile signature images licensing' and 'Outlook signature OneDrive license price meter commercial'. Read the Outlook mobile FAQ licensing section and searched the configuration page; no feature meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide UI setting or automation control specifically switches OneDrive signature images on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile signature image disable app configuration'; 'Outlook signature OneDrive disable Set-OwaMailboxPolicy Set-MailboxMessageConfiguration app configuration'. Read Outlook configuration and Exchange cmdlet excerpts; none controls this mobile picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the OneDrive signature-image feature itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook mobile signature OneDrive' and 'Outlook iOS Android OneDrive signature image'. Opened Outlook mobile configuration, FAQ and release notes; signature and OneDrive matches describe other capabilities, not this picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which work or personal OneDrive account the signature picker opens.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook OneDrive signature image account embedded prerequisites admin role' and 'Outlook mobile signature OneDrive'. Read the roadmap, Outlook mobile FAQ, configuration and release-note matches; none specifies the signature picker's account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether the chosen image is copied into the signature or linked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook OneDrive signature image account embedded prerequisites admin role' and 'Outlook mobile signature OneDrive'. Read roadmap, Outlook mobile FAQ and configuration; returned desktop-signature guidance does not establish this mobile feature's storage mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how this picker supplies the image with each outgoing message.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook OneDrive signature image account embedded prerequisites admin role' and 'Outlook mobile signature OneDrive'. Opened Outlook mobile FAQ, configuration and release notes; none states this feature's message-delivery mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Prerequisites and roles",
+      "type": "absence",
+      "claim": "Feature-specific prerequisites and roles have not been stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook OneDrive signature image account embedded prerequisites admin role'. Read roadmap, Outlook mobile FAQ and configuration documentation; these identify product-level requirements but no prerequisites or roles for this new picker.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Prerequisites and roles",
+      "type": "role",
+      "claim": "No admin role is involved in using the feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook OneDrive signature image account embedded prerequisites admin role'. Read roadmap, Outlook mobile FAQ and app configuration documentation. None explicitly establishes that this feature requires no administrator role.",
+      "severity": "blocker",
+      "fix": "Remove 'No admin role is involved in using the feature.' Retain the narrower absence: 'Feature-specific prerequisites and roles are not yet published.'"
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The iOS storage-services setting is reached through Apps > Protection > Create policy > iOS/iPadOS > Data protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... Select Next to display the Apps page. ... Select Next to display the Data protection page.",
+      "severity": "minor",
+      "fix": "Expand controls[1].ui.path and its rendered counterpart to 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Data protection > Allow users to open data from selected services'. The cited settings page documents the final control; the already-cited create-policy page supplies the wizard route."
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId} updates an iOS app protection policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "Update the properties of a iosManagedAppProtection object. ... PATCH /deviceAppManagement/iosManagedAppProtections/{iosManagedAppProtectionId}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Android storage-services setting is reached through Apps > Protection > Create policy > Android > Data protection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... Select Next to display the Apps page. ... Select Next to display the Data protection page.",
+      "severity": "minor",
+      "fix": "Expand controls[2].ui.path and its rendered counterpart to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Allow users to open data from selected services'. The cited settings page documents the final control; the already-cited create-policy page supplies the wizard route."
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "PATCH /beta/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId} updates an Android app protection policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "Update the properties of a androidManagedAppProtection object. ... PATCH /deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "The iOS setting selects services users may open data from, including OneDrive, SharePoint, Camera and Photo Library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+      "quote": "Select the application storage services that users can open data from. All other services are blocked. ... Supported services: ... OneDrive ... SharePoint ... Camera ... Photo Library",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Android setting selects services users may open data from, including OneDrive, SharePoint Online, Camera and Photo Library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+      "quote": "Select the application storage services that users can open data from. All other services are blocked. ... Supported services: ... OneDrive ... SharePoint Online ... Camera ... Photo Library",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].scope; controls[2].scope",
+      "type": "applicability",
+      "claim": "App protection policies have user scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+      "quote": "Because Intune app protection policies target a user's identity, the protection settings for a user can apply to both enrolled (MDM managed) and nonenrolled devices (no MDM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; controls[2].note; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how the new signature image picker interacts with the listed Intune storage-services controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Intune Outlook signature image picker Allow users to open data selected services'. Read iOS and Android protection settings and data-transfer search excerpts. They describe general ingestion controls but do not identify the new signature picker or its OneDrive account boundary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: paragraph beginning 'The Intune app protection rows'",
+      "type": "applicability",
+      "claim": "The existing Intune app protection rows are not controls over this feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Intune Outlook signature image picker Allow users to open data selected services'. Read both platform settings pages. Neither excludes signature images; their general controls do not establish this categorical non-applicability.",
+      "severity": "blocker",
+      "fix": "Replace 'The Intune app protection rows are existing controls, not controls over this feature.' with 'The Intune app protection rows are existing controls; their effect on the new signature image picker is not yet documented.'"
+    },
+    {
+      "n": 35,
+      "where": "Governance controls: iOS prerequisite",
+      "type": "behaviour",
+      "claim": "On iOS, setting Open data into Org documents to Block allows configuration of the selected-services setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+      "quote": "When set to Block you can configure the Allow user to open data from selected services to specify which services are allowed for Org data locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: iOS prerequisite",
+      "type": "behaviour",
+      "claim": "On iOS, Open data into Org documents is configurable only when Receive data from other apps is Policy managed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+      "quote": "This setting is only configurable when the setting Receive data from other apps is set to Policy managed apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: corporate-container qualification",
+      "type": "applicability",
+      "claim": "The iOS selected-services control is designed for data outside the corporate container.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+      "quote": "This control is designed to work on data that is outside of the corporate container.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "The beta iOS policy update documents allowedDataIngestionLocations as a request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "allowedDataIngestionLocations ... managedAppDataIngestionLocation collection ... Possible values are: oneDriveForBusiness, sharePoint, camera, photoLibrary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The beta Android policy update documents allowedDataIngestionLocations as a request-body property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "allowedDataIngestionLocations ... managedAppDataIngestionLocation collection ... Possible values are: oneDriveForBusiness, sharePoint, camera, photoLibrary.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Indirect costs",
+      "type": "licensing",
+      "claim": "Using the Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: Default app signature",
+      "type": "behaviour",
+      "claim": "Default app signature governs the default Get Outlook for [OS] signature when no custom signature is defined.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Indicates whether the app uses its default signature, \"Get Outlook for [OS]\", during message composition, if a custom signature isn't defined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: Default app signature",
+      "type": "behaviour",
+      "claim": "Users can add custom signatures even when Default app signature is disabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Users can add their own signatures even when the default signature is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a user inserting a chosen image, rather than an autonomous image-selection action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now insert images into their email signature directly from OneDrive, in addition to the device photo library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The selected OneDrive image becomes content in the user's email signature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now insert images into their email signature directly from OneDrive, in addition to the device photo library.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T04:14:50.732Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 2,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=568079",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which storage services Outlook for iOS may open data from (existing control)",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-ios",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Protection",
+          "Create policy",
+          "iOS/iPadOS",
+          "Data protection",
+          "Allow users to open data from selected services"
+        ],
+        "missing": [
+          "Create policy"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which storage services Outlook for iOS may open data from (existing control)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceAppManagement/iosManagedAppProtections",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which storage services Outlook for Android may open data from (existing control)",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Protection",
+          "Create policy",
+          "Android",
+          "Data protection",
+          "Allow users to open data from selected services"
+        ],
+        "missing": [
+          "Create policy"
+        ]
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which storage services Outlook for Android may open data from (existing control)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceAppManagement/androidManagedAppProtections",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

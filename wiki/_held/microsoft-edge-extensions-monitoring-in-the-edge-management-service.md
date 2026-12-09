@@ -112,7 +112,7 @@ controls:
     note: "Needs EdgeManagementEnabled, and ExtensionSettings or BlockExternalExtensions set through the service; no requests if either is set by Group Policy or Intune. Enabling it blocks extensions by default unless ExtensionSettings overrides."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-08"
+updated: "2026-12-09"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-12-06"
@@ -139,19 +139,9 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
-verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 5
-  model: "gpt-6.1-sol"
-  engine: "copilot"
-  claims: 89
-  confirmed: 88
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "fad0a29a75fd41ec6ffd19a9c680f490"
+  - date: "2026-12-09"
+    note: "Corrected the Clouds line in Scope: Learn states the Edge management service is available in public preview for GCC customers, not unavailable to them."
+version: 6
 ---
 
 ## What's changing
@@ -198,7 +188,7 @@ No meter or charge for this feature is published at the time of writing (Decembe
 - **Who is reported on:** managed users on Windows devices whose Edge profile is signed in with an identity from the managing tenant; for a user on several devices, only the most recently signed-in device.
 - **Extension requests:** available only in Cloud configuration policies, and only where **Manage request settings** is set to **Enabled** for that policy. Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules, but not extensions explicitly blocked by extension ID; blocking an extension by ID rejects the request and shows it as blocked in the store.
 - **Preview parts:** the third-party risk scores are in public preview.
-- **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). Learn states that the Microsoft Edge management service is currently not available to customers with GCC plans.
+- **Clouds:** the roadmap item lists Worldwide (Standard Multi-Tenant). Learn states that the Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers.
 - **Platforms:** the roadmap lists Web; Learn states the extensions data comes from Windows devices only.
 
 ## Governance guidance
@@ -250,10 +240,4 @@ EdgeManagementExtensionsFeedbackEnabled (rows 2 and 5) controls whether Edge let
 risk: Low. Nothing is collected until an administrator turns on two toggles; turning them on sends extension reports to the Edge management service.
 cost: Low. No licence or meter specific to extensions monitoring is published; the known cost is administrator time to review the inventory and the request queue.
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Clouds / availability: Microsoft Learn states that the Edge management service is currently unavailable to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace the second sentence of Scope's Clouds bullet with: "Learn states that the Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers." Keep the roadmap's Worldwide (Standard Multi-Tenant) statement unchanged; service availability does not establish feature availability in GCC. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

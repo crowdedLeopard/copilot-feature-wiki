@@ -90,7 +90,7 @@ controls:
     note: "Configure TargetChannel and EdgePreviewEnrollmentType using Add setting on Settings; assign the Intune policy to target user groups on Assignments. For the Intune policy, -Assignments supplies the assignment targets."
 confidence: "high"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-09"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-12-06"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the cloud availability note: the Edge management service is in public preview for GCC customers. Removed the After rollout step on comparing the flighting population on the Monitoring dashboard."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 67
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5cef842406f5e237e985be455fbe274f"
+  contradicted: 0
+  attempts: 0
+  hash: "81e8127838ac99731ce482685cee83fd"
 ---
 
 ## What's changing
@@ -161,7 +165,7 @@ Indirect costs are admin time to build and size the pilot group, and helpdesk ti
 - **Channels:** TargetChannel must be Beta or Dev for the enrolment policy to take effect.
 - **Roles:** the Edge management service requires the Microsoft Edge Administrator role; Microsoft notes GDAP roles are not fully supported.
 - **Monitoring:** Monitoring dashboard data is available only for Windows devices.
-- **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). Microsoft states the Edge management service is not available to customers with GCC plans.
+- **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). Microsoft states the Edge management service is available in public preview for Government Community Cloud (GCC) customers.
 - **Platform:** the record lists Web.
 
 ## Governance guidance
@@ -178,7 +182,6 @@ Indirect costs are admin time to build and size the pilot group, and helpdesk ti
 - Tell pilot users that they are on a pre-release build and, under Allow opt-out, where the toggle is on edge://about.
 
 ### After rollout
-- Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on.
 - Remove TargetChannel and EdgePreviewEnrollmentType from devices leaving the pilot, expecting them to stay on pre-release patches until Stable catches up.
 
 ## Governance controls
@@ -208,12 +211,4 @@ The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless 
 risk: Low. Nothing changes until an administrator sets TargetChannel to Beta or Dev; where it is already set, the new enrolment policy's default lets users leave the preview, so the main exposure is a smaller pilot than planned.
 cost: Low. No price or meter is published for enterprise preview; the Edge management service route requires Intune, and the main cost is admin and helpdesk time for the pilot group.
 impact: Low. Only the devices an administrator places in the pilot notice; Microsoft recommends between 0.1% and 10% of devices depending on estate size.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Clouds / availability: Microsoft states the Edge management service is not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace 'Microsoft states the Edge management service is not available to customers with GCC plans.' with 'Microsoft states the Edge management service is available in public preview for Government Community Cloud (GCC) customers.' Keep the separate roadmap cloud statement unchanged. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells administrators to compare the flighting population on the Monitoring dashboard, but the controls table contains no monitoring control. | Found: Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on. The table covers only channel selection, enrolment type and group assignment. | Fix: Remove the After rollout bullet 'Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on.' Retain the existing monitoring explanations elsewhere; do not add a control row.
 -->

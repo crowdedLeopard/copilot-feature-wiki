@@ -5,7 +5,7 @@ slug: "channels"
 summary: "Channels are the sections inside a Teams team. Their type (standard, private or shared) decides who sees the conversation and files, where they are stored and whether other organisations can join. Admins govern creation and external sharing through the channels policy."
 created: "2026-12-09"
 updated: "2026-12-09"
-version: 1
+version: 2
 tags: ["channels","teams","guest-access","cross-tenant","sharepoint","retention","admin-controls","powershell","entra-id"]
 covers: []
 sources:
@@ -42,12 +42,15 @@ sources:
   - title: "B2B direct connect overview"
     url: "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview"
     kind: "learn"
-  - title: "Enable B2B collaboration across Microsoft clouds"
-    url: "https://learn.microsoft.com/entra/external-id/cross-cloud-settings"
+  - title: "Configure cross-tenant access settings for B2B direct connect"
+    url: "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect"
     kind: "learn"
   - title: "Update crossTenantAccessPolicyConfigurationPartner"
     url: "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0"
     kind: "docs"
+  - title: "Manage site storage limits in SharePoint in Microsoft 365"
+    url: "https://learn.microsoft.com/sharepoint/manage-site-collection-storage-limits"
+    kind: "learn"
 related: ["external-access","app-management","microsoft-teams-private-channels-increased-limits-and-transition-to-group-complianc-500380","microsoft-teams-apps-in-shared-channels-for-microsoft-teams","planner-microsoft-planner-tab-support-for-shared-and-private-channels-in-microsoft-teams","microsoft-teams-channel-agent"]
 controls:
   - governs: "Who can create private channels"
@@ -98,8 +101,8 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Entra admin center"
-      path: "Entra ID > External Identities > Cross-tenant access settings > Organizational settings > Add organization"
-      docs: "https://learn.microsoft.com/entra/external-id/cross-cloud-settings"
+      path: "Entra ID > External Identities > Cross-tenant access settings > Organizational settings > organization > Inbound access > B2B direct connect > Customize settings > External users and groups > Access status"
+      docs: "https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect"
     api:
       kind: "graph"
       call: "PATCH /v1.0/policies/crossTenantAccessPolicy/partners/{tenant-id}"
@@ -112,18 +115,22 @@ changes:
     note: "New page explaining standard, private and shared Teams channels, the channels policy and B2B direct connect for shared channels."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 87 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-09"
+    note: "Corrected: channel sites draw from pooled SharePoint storage by default (storage open question removed); the Entra B2B direct connect path now reaches the setting; removed a checklist item with no control row."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-09"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 85
+  claims: 92
+  confirmed: 91
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "04af6c94d1f17ba4e4d780ec5b612a02"
+  contradicted: 1
+  attempts: 0
+  hash: "fff6861baa5a031fb040d52778675c3f"
 ---
 
 ## What it is
@@ -154,7 +161,7 @@ Private and shared channels take content out of sight of the people who run the 
 
 ## Cost and licensing
 
-Channels are part of Microsoft Teams, which can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. The Teams service description lists standard, private and shared channels as features of both Teams Business and Teams Enterprise plans rather than as add-ons. Shared channels are listed as not available in GCC High and DoD. Whether the SharePoint site each private or shared channel receives affects SharePoint storage differently from other sites is not yet documented on Microsoft's channel pages.
+Channels are part of Microsoft Teams, which can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. The Teams service description lists standard, private and shared channels as features of both Teams Business and Teams Enterprise plans rather than as add-ons. Shared channels are listed as not available in GCC High and DoD. By default, private and shared channel sites draw from the organisation's pooled SharePoint storage, like other SharePoint sites ([Manage site storage limits](https://learn.microsoft.com/sharepoint/manage-site-collection-storage-limits)).
 
 ## Risks and limits
 
@@ -178,7 +185,7 @@ Channels are part of Microsoft Teams, which can be licensed as part of qualifyin
 <tr><td data-label="Control"><strong>Who can create shared channels</strong><br><small>User</small><br><small class="controls__note">Only team owners can create shared channels.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Create shared channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowSharedChannelCreation $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether shared channel owners and members can invite external participants</strong><br><small>User</small><br><small class="controls__note">Existing external members or teams keep access when set to off.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Invite external users to shared channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowChannelSharingToExternalUser $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can join shared channels hosted by other organisations</strong><br><small>User</small><br><small class="controls__note">The other organisation's Teams policies apply in its channels.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams › Teams policies › policy › Edit › Join external shared channels <a href="https://learn.microsoft.com/microsoftteams/teams-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsChannelsPolicy -Identity &lt;policy name&gt; -AllowUserToParticipateInExternalSharedChannel $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which external organisations can connect to shared channels through B2B direct connect</strong><br><small>Tenant</small><br><small class="controls__note">Body properties b2bDirectConnectInbound and b2bDirectConnectOutbound. Both organisations must allow it. At least Security Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Organizational settings › Add organization <a href="https://learn.microsoft.com/entra/external-id/cross-cloud-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/partners/{tenant-id}</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which external organisations can connect to shared channels through B2B direct connect</strong><br><small>Tenant</small><br><small class="controls__note">Body properties b2bDirectConnectInbound and b2bDirectConnectOutbound. Both organisations must allow it. At least Security Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › External Identities › Cross-tenant access settings › Organizational settings › organization › Inbound access › B2B direct connect › Customize settings › External users and groups › Access status <a href="https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/policies/crossTenantAccessPolicy/partners/{tenant-id}</code> <a href="https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -195,20 +202,15 @@ Channels are part of Microsoft Teams, which can be licensed as part of qualifyin
 - List the organisations in Entra cross-tenant access settings that allow B2B direct connect, inbound or outbound.
 - Ask owners of shared channels to add a second owner from your organisation, so a departure does not leave the channel ownerless.
 - Run `Get-TenantPrivateChannelMigrationStatus` to see whether private channels have moved to group compliance.
-- Confirm retention and DLP policies scoped to teams cover the private and shared channels in those teams.
 
 ## Open questions
 
-- Does storage in private and shared channel SharePoint sites count against tenant storage in the same way as other sites?
 - Is there an admin report that lists every shared channel with external participants across the tenant?
 - When will the Next Generation channel settings in `CsTeamsChannelsPolicy` take effect, and how will they relate to the current creation settings?
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: storage sentence; Open questions: storage / absence: How private and shared channel sites count against tenant SharePoint storage remains undocumented and an open question. | Found: By default, your SharePoint storage is available in a central pool from which all sites can draw. In the left column, select the site, or for a channel site, select the link in the Channel sites column. | Fix: Replace the final sentence of Cost and licensing with 'Private and shared channel sites draw from the organisation's pooled SharePoint storage, like other SharePoint sites.' Cite https://learn.microsoft.com/sharepoint/manage-site-collection-storage-limits and remove the first Open questions bullet. Although the current sentence limits its absence to Microsoft's channel pages, the linked open question incorrectly leaves a storage rule unresolved when SharePoint's storage documentation expressly covers channel sites. | Source: https://learn.microsoft.com/sharepoint/manage-site-collection-storage-limits
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: The Entra route to partner-specific B2B direct connect starts Entra ID > External Identities > Cross-tenant access settings > Organizational settings > Add organization. | Found: Browse to Entra ID > External Identities > Cross-tenant access settings, then select Organizational settings. Select Add organization. | Fix: The printed steps are correct but stop at adding a partner, not setting direct connect. Use docs https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect and the existing-partner route 'Entra ID > External Identities > Cross-tenant access settings > Organizational settings > organization > Inbound access > B2B direct connect > Customize settings > External users and groups > Access status'. In the note add: 'For outbound settings, open Outbound access > B2B direct connect > Customize settings > Users and groups > Access status.' The current citation documents cross-cloud B2B collaboration, not the remaining direct-connect settings. | Source: https://learn.microsoft.com/entra/external-id/cross-cloud-settings
-- [supported, minor] What it is; Risks and limits: The type cannot be changed later / behaviour: Shared channels cannot be converted to standard or private channels, or vice versa. | Found: You can't change a shared channel into a standard or private channel and vice versa. Once you create a shared channel, you can't change its host team. | Fix: Add the supporting Microsoft Support page to sources: https://support.microsoft.com/office/why-use-a-shared-channel-versus-other-channel-types-in-microsoft-teams-e6ad61d0-6b3f-4e1b-baac-63e2978bd92e (it currently opens 'Create a standard, private, or shared channel in Microsoft Teams'). The cited shared-channels Learn page explicitly covers conversion to standard, but this page also states conversion to private is impossible. | Source: https://support.microsoft.com/office/why-use-a-shared-channel-versus-other-channel-types-in-microsoft-teams-e6ad61d0-6b3f-4e1b-baac-63e2978bd92e
-- [contradicted, minor] What to check: final bullet; Governance controls table / consistency: Every control the checklist tells the reader to review has a controls-table row. | Found: Confirm retention and DLP policies scoped to teams cover the private and shared channels in those teams. Who can create private channels Who can create shared channels Which external organisations can connect to shared channels through B2B direct connect | Fix: Remove the final What to check bullet about retention and DLP policies: neither control has a row in the table. Do not add rows as part of this correction.
+- [supported, minor] What it is: channel type is fixed; Risks and limits: The type cannot be changed later / behaviour: A channel's membership type cannot be changed after creation. | Found: You cannot update the membershipType value for an existing channel. | Fix: Add https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0 to sources for channel-type immutability, and https://learn.microsoft.com/microsoft-copilot-studio/guidance/channels for the separate meaning of Copilot Studio publishing channels. These are the supporting Microsoft pages missing from sources. | Source: https://learn.microsoft.com/graph/api/channel-patch?view=graph-rest-1.0
+- [contradicted, minor] What to check: second owner; Governance controls table / consistency: Every ownership control the checklist tells readers to set is represented in the controls table. | Found: Ask owners of shared channels to add a second owner from your organisation, so a departure does not leave the channel ownerless. The table covers private/shared creation, external invitations, external participation and B2B direct connect, not channel ownership. | Fix: Remove the What to check bullet beginning 'Ask owners of shared channels to add a second owner'. Keep the existing Ownerless shared channels explanation in Risks and limits; do not add a control row.
 -->

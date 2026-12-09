@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Web"]
-targetDate: "February CY2027"
+targetDate: "January CY2027"
 previewDate: null
 risk: "low"
 cost: "none"
@@ -41,7 +41,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy"
     kind: "learn"
 videos: []
-related: ["outlook-all-accounts-view-unified-inbox-brings-your-email-into-a-single-inbox-view","outlook-new-cloud-policy-controls"]
+related: ["outlook-all-accounts-view-unified-inbox-brings-your-email-into-a-single-inbox-view"]
 controls:
   - governs: "Admin switch or default for expanding or collapsing all accounts in the folder pane"
     scope: "tenant"
@@ -50,8 +50,8 @@ controls:
     note: "Microsoft Learn documents no Cloud Policy or mailbox policy setting for this option at the time of writing (November 2026)."
 confidence: "low"
 created: "2026-11-27"
-updated: "2026-11-27"
-roadmapModified: "2026-11-11T00:56:01"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-27"
     note: "New briefing: planned option to expand or collapse all accounts in Outlook's folder pane at once, targeted for February CY2027."
@@ -61,19 +61,23 @@ changes:
     note: "Corrected the multi-account licensing sentence to say that, once an account with a qualifying desktop-app licence is added, secondary Business Basic or E1 accounts can also be added."
   - date: "2026-11-27"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
-version: 2
+  - date: "2026-12-09"
+    note: "Added the Supported accounts page's conflicting guidance on accounts without Outlook client-app licences; target date updated to January CY2027 to match the roadmap record."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-27"
-  version: 2
+  status: "verified"
+  date: "2026-12-09"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "29d427063f7485c0acedc77e51b5dec3"
+  hash: "8013028b03c04c2ea594f107b2a6a129"
 ---
 
 ## What's changing
@@ -84,7 +88,7 @@ Microsoft Learn does not describe this feature yet, so what follows about its be
 
 This is a separate change from the [All Accounts view](/features/outlook-all-accounts-view-unified-inbox-brings-your-email-into-a-single-inbox-view/), which brings email from connected accounts into one view and for which Microsoft documents a Cloud Policy.
 
-The roadmap item lists the feature as In development, for General Availability, with a target of February CY2027, on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud.
+The roadmap item lists the feature as In development, for General Availability, with a target of January CY2027, on Desktop and Web, in the Worldwide (Standard Multi-Tenant) cloud.
 
 ## Why it matters
 
@@ -108,7 +112,7 @@ If nobody acts, the roadmap describes users gaining an option they choose to use
 
 ## Cost and licensing
 
-**Licence.** The option is part of Outlook. Microsoft's page *Understand licensing in new Outlook for Windows* states that using the Outlook for Windows desktop app with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps, and that the Business Basic plan provides the web and mobile versions of Outlook. For people with several accounts, the same page says that once an account with a qualifying desktop-app licence is added, secondary accounts licensed for Business Basic or E1 can also be added.
+**Licence.** The option is part of Outlook. Microsoft's page *Understand licensing in new Outlook for Windows* states that using the Outlook for Windows desktop app with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps, and that the Business Basic plan provides the web and mobile versions of Outlook. For people with several accounts, the same page says that once an account with a qualifying desktop-app licence is added, secondary accounts licensed for Business Basic or E1 can also be added. The separate [Supported accounts in new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types) page gives conflicting guidance, stating that accounts associated with SKUs that don't carry licences for Outlook client apps are not supported.
 
 **Meter.** Microsoft publishes no meter, charge or licence specific to this option.
 
@@ -119,13 +123,13 @@ If nobody acts, the roadmap describes users gaining an option they choose to use
 - **Users:** people who use Outlook with more than one account in the folder pane.
 - **Platforms:** Desktop and Web, as the roadmap item lists them; the description is tagged for the new Outlook for Windows and does not mention classic Outlook.
 - **Clouds:** Worldwide (Standard Multi-Tenant) on the roadmap item.
-- **Rollout:** In development, General Availability, target February CY2027.
+- **Rollout:** In development, General Availability, target January CY2027.
 - **Admin roles:** none to assign; Microsoft Learn documents no admin setting for this option at the time of writing (November 2026).
 
 ## Governance guidance
 
 ### Before rollout
-- Note the February CY2027 target in your Outlook change calendar and watch Message center for a post about roadmap item 579189.
+- Note the January CY2027 target in your Outlook change calendar and watch Message center for a post about roadmap item 579189.
 - List the internal guides and helpdesk scripts that show the folder pane with several accounts, so they can be updated when the option ships.
 
 ### At rollout
@@ -158,10 +162,4 @@ Microsoft Learn documents no admin setting for this option at the time of writin
 risk: Low. The roadmap describes a change to how accounts already added to Outlook are shown in the folder pane, not to which data users can reach or what Outlook does on its own.
 cost: None. The option is part of Outlook, which users already need a licence for; Microsoft publishes no separate licence or charge for it. The only indirect cost is updating user guides.
 impact: Low. Only people with several accounts in Outlook who choose to use the option will notice it.
--->
-
-<!-- verifier-findings (2026-11-27, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence / licensing: After an account with a qualifying desktop-app licence is added, secondary Business Basic accounts can be added. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: After the secondary-account licensing sentence, add: "The separate Supported accounts page gives conflicting guidance, stating that accounts associated with SKUs without Outlook client-app licences are not supported." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types alongside https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

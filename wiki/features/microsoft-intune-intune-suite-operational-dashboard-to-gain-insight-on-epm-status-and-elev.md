@@ -108,15 +108,17 @@ changes:
     note: "Corrected: the Microsoft 365 E5 licensing route is now limited to commercial E5, with Education, frontline and Government plans noted; removed the unmatched elevation-rule checklist step; added the endpoint security licensing source."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 82 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-09"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. The dashboard belongs to Endpoint Privilege Management, which Microso
 impact: Low. Only Intune administrators with EPM report access see the dashboard. No source says existing EPM behaviour or elevation prompts change when the planned dashboard arrives.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reporting scope is reached through Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Reporting scope. | Found: Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. On Basics On Configuration settings Reporting scope: Choose what type of information a device reports to Intune | Fix: Add this note to controls[1]: 'The EPM policy guide uses Windows and Windows elevation settings policy; the Dev Box walkthrough instead uses Windows 10 and later and Elevation settings policy (https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box#deploy-an-elevation-settings-policy).' Keep the path supported by the EPM policy guide. | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Reporting scope is reached via Endpoint security > Endpoint Privilege Management > Policies > Create Policy > Windows > Windows elevation settings policy > Create > Basics > Configuration settings > Reporting scope. | Found: Set the Platform to Windows, Profile to Windows elevation settings policy, and then select Create. On Basics ... On Configuration settings ... Reporting scope: Choose what type of information a device reports to Intune | Fix: Keep the path supported by the EPM policy guide. Add to controls[1].note: 'The EPM policy guide uses Windows and Windows elevation settings policy; the Dev Box walkthrough instead uses Windows 10 and later and Elevation settings policy (https://learn.microsoft.com/azure/dev-box/how-to-elevate-privilege-dev-box#deploy-an-elevation-settings-policy).' | Source: https://learn.microsoft.com/intune/epm/manage-elevation-settings
 -->

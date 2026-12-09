@@ -5,7 +5,7 @@ roadmapId: 562994
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Microsoft plans to cut the Purview DLP policy sync status wait from up to 2 hours to 30 minutes for GCC, GCC High and DoD, targeted for December CY2026. The roadmap item names no admin action; tell security teams."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
@@ -40,6 +40,9 @@ sources:
   - title: "security: runHuntingQuery"
     url: "https://learn.microsoft.com/graph/api/security-security-runhuntingquery"
     kind: "learn"
+  - title: "Proactively hunt for threats with advanced hunting in Microsoft Defender"
+    url: "https://learn.microsoft.com/defender-xdr/advanced-hunting-overview"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro"]
 controls:
@@ -61,8 +64,8 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (November 2026); the roadmap item names none."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-08-25T23:13:41"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-22"
     note: "New briefing: Microsoft plans to cut the DLP policy sync status wait from up to 2 hours to 30 minutes in GCC, GCC High and DoD, targeted for December CY2026."
@@ -70,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
-version: 1
+  - date: "2026-12-09"
+    note: "Status now Rolling out, per the roadmap record; the At rollout step now asks only to time Policy sync status after a pilot policy change; added the advanced hunting access page as a source."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 45 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-29"
-  version: 1
+  status: "verified"
+  date: "2026-12-09"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 45
+  confirmed: 45
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "10adfa04228853f0242d562c7399b1d9"
+  hash: "665c0ff188713dce81690777d4a8c54e"
 ---
 
 ## What's changing
@@ -91,7 +98,7 @@ Microsoft plans to shorten the wait for Microsoft Purview Data Loss Prevention (
 
 This page covers roadmap item 562994, which lists the GCC, GCC High and DoD clouds on the web. Microsoft lists the same feature under a separate roadmap item, 558682, for the Worldwide (Standard Multi-Tenant) cloud, with a November CY2026 target; that item has its own page at /features/microsoft-purview-data-loss-prevention-reduce-policy-sync-status-sla-on-the-purview-ui-fro/.
 
-The roadmap item is In development, with a General Availability target of December CY2026 and no preview date. These are Microsoft's targets, not commitments.
+The roadmap item is Rolling out, with a General Availability target of December CY2026 and no preview date. These are Microsoft's targets, not commitments.
 
 Microsoft Learn does not yet describe the 30-minute target, so what follows about behaviour is the roadmap's description. The only Learn page that gives the current figure is the Endpoint DLP troubleshooting page: for a device whose policy sync status is Not updated, it says "It might take up to 2 hours for the status in the devices list to update." The roadmap text does not say whether the change is limited to Endpoint DLP, so confirm that with Microsoft before relying on it. A separate Endpoint DLP page says that after a policy is updated in the Microsoft Purview portal, it generally takes about an hour for the updates to synchronise across the service. Both figures are as the pages read at the time of writing (November 2026).
 
@@ -141,7 +148,7 @@ Microsoft lists the feature under two roadmap items: 558682 for the Worldwide cl
 
 ### At rollout
 - Watch the roadmap item and Message center for a rollout window, because none is stated in the record.
-- Change one DLP policy in a pilot scope and note how long Policy sync status takes to show Updated for a test device.
+- Note how long Policy sync status takes to show Updated for a test device after a pilot policy change.
 
 ### After rollout
 - Review Policy sync status for onboarded devices at the Device onboarding page and follow the details pane for any device that stays Not updated.
@@ -174,11 +181,4 @@ The advanced hunting route runs in the Microsoft Defender portal, and the Graph 
 risk: Low. The roadmap item describes a timing change only, with no new data access, and no source says the change alters what a policy does; the exposure left is that policy edits would take effect sooner.
 cost: Low. The only cost the sources show is admin time to update runbooks; Endpoint DLP is listed as included in Microsoft 365 E5, and no licence or meter specific to this change is published.
 impact: Low. Administrators who watch policy sync status notice it first; the roadmap item describes a shorter wait and no change to what users see or do.
--->
-
-<!-- verifier-findings (2026-11-29, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / role: The advanced hunting route requires advanced hunting access. | Found: You need to be assigned permissions before you can run advanced hunting queries. | Fix: Add https://learn.microsoft.com/defender-xdr/advanced-hunting-overview to sources with the title 'Proactively hunt for threats with advanced hunting in Microsoft Defender' to support the access requirement. | Source: https://learn.microsoft.com/defender-xdr/advanced-hunting-overview
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist instructs administrators to change a DLP policy, but the controls table has no policy-editing row. | Found: Change one DLP policy in a pilot scope and note how long Policy sync status takes to show Updated for a test device. Table: Per-device policy sync status for Endpoint DLP; Switch to turn the faster policy sync on or off. | Fix: Replace the At rollout bullet with 'Note how long Policy sync status takes to show Updated for a test device after a pilot policy change.' The policy-changing instruction has no controls-table row; do not add a row in this correction.
 -->

@@ -14,7 +14,7 @@ previewDate: "May CY2026"
 risk: "medium"
 cost: "variable"
 impact: "medium"
-defaultState: "unknown"
+defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "mixed"
@@ -65,7 +65,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list"
     kind: "learn"
 videos: []
-related: ["m365-copilot-copilot-cowork-access-business-applications-with-work-iq","spending-policies","copilot-credits","security-roles","dynamics-365-customer-service-copilot-and-ai-innovation-improve-customer-outcomes-with-ser"]
+related: ["spending-policies","copilot-credits","security-roles","dynamics-365-customer-service-copilot-and-ai-innovation-improve-customer-outcomes-with-ser"]
 controls:
   - governs: "Which users can use Cowork at all (spending policies that select Cowork)"
     scope: "group"
@@ -125,19 +125,23 @@ changes:
     note: "Correction: added the Microsoft Graph List Copilot packages reference as a source for the Package Management API's coverage of plugins and skills; the caveat that the references do not name the Service app stays."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-09"
+    note: "Correction: the default is now user opt-in, as Microsoft documents deployed Cowork plugins as off until each user turns them on; the roadmap's feature scope is quoted as Users (enabled by admins or makers)."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-09"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 86
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5996cd733a6b937b3fb871078942bf24"
+  contradicted: 0
+  attempts: 0
+  hash: "d1d02361743b7d194f8863e0477e399b"
 ---
 
 ## What's changing
@@ -146,7 +150,7 @@ The roadmap item says the Customer Service plugin in Copilot Cowork is available
 
 Microsoft Learn documents the plugin on [Use Customer Service skills in Copilot Cowork](https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills). It says the skills are delivered through the Service app, which "might already be installed in your organization". A representative opens Cowork, goes to Customize, searches for Service and turns on the toggle, then selects the Dynamics 365 environment in the plugin's Settings. Every task is grounded in live Dynamics 365 case data and Microsoft 365 context such as emails, meetings and chats. Checkpoints let representatives review and approve proposed field updates and actions before anything is committed to Dynamics 365, and the page notes that service-related tool calls "might require user approval".
 
-The sources describe arrival differently. The roadmap says an administrator enables the plugin; the Learn page gives a user toggle and an app that may already be installed; and the Cowork plugin page says Dynamics 365 Customer Service and Sales integrations are enabled by default and can be disabled in the Microsoft 365 admin center. The default state is therefore treated as not stated.
+The sources describe arrival differently. The roadmap says an administrator enables the plugin; the Learn page gives a user toggle and an app that may already be installed; and the Cowork plugin page says Dynamics 365 Customer Service and Sales integrations are enabled by default and can be disabled in the Microsoft 365 admin center. Microsoft documents deployed Cowork plugins as turned off until each user enables them. The Customer Service page gives that user toggle under Customize > Service. Service app assignment, Cowork access and the integration's enabled-by-default setting are separate prerequisites.
 
 The roadmap record shows status Launched, with a preview target of May CY2026 and a general availability target of June CY2026 (release phases: General Availability and Preview), for Worldwide (Standard Multi-Tenant) on the web.
 
@@ -154,7 +158,7 @@ The roadmap record shows status Launched, with a preview target of May CY2026 an
 
 This puts an agentic workflow in front of service representatives, with Dynamics 365 case data and their Microsoft 365 content in the same task. Two administrative gates decide who gets it: the Service app's assignment in the Microsoft 365 admin center, and Cowork access, which Microsoft says is granted by any spending policy that selects Cowork. Dynamics 365 security roles then decide which records the plugin can touch.
 
-Because the Service app might already be installed and Cowork access follows spending-policy scope, check both today rather than after representatives start asking. No source says existing behaviour changes if you do nothing, but Microsoft has not stated what happens on arrival, so the safe assumption is that a licensed representative already in a Cowork spending policy could find the plugin.
+Because the Service app might already be installed and Cowork access follows spending-policy scope, check both today rather than after representatives start asking. No source says existing behaviour changes if you do nothing, but users enable the plugin before using its skills, so the safe assumption is that a licensed representative already in a Cowork spending policy could find the plugin.
 
 ## Risk assessment
 
@@ -190,7 +194,7 @@ Because the Service app might already be installed and Cowork access follows spe
 
 ## Scope
 
-Representatives who hold the Service app assignment, have Cowork access, and have Dynamics 365 security-role access to the intended Customer Service environment. The roadmap lists Worldwide (Standard Multi-Tenant) and the web platform, and describes the plugin as enabled by admins, makers or marketers for end users.
+Representatives who hold the Service app assignment, have Cowork access, and have Dynamics 365 security-role access to the intended Customer Service environment. The roadmap lists Worldwide (Standard Multi-Tenant) and the web platform, and gives the feature scope as Users (enabled by admins or makers).
 
 Administrators who manage plugins need to be a tenant administrator or hold the Copilot administrator role. A read-only role is not sufficient to install or consent to the Service app. Each representative selects the Dynamics 365 environment: Cowork picks it automatically only where one environment is available. Custom skills can also be created and installed from the user's OneDrive, per the Learn page.
 
@@ -232,7 +236,6 @@ The spending-policy update API can change a policy's display name, limits and bi
 
 ## Open questions
 
-- What is the default on arrival: does the Customer Service plugin appear for Cowork users once the Service app is installed, does each user turn it on, or does an administrator enable it, as the roadmap says? Watch the roadmap item and the Learn plugin page.
 - Which specific Dynamics 365 Customer Service licence does a representative need, and does the plugin's use consume Copilot Credits beyond Cowork's own usage? Watch the Learn plugin page.
 - Which Customer Service MCP configuration and Dynamics 365 privileges must be in place, and which tool calls require approval? Watch Learn's Customer Service MCP tools overview.
 - Does the Package Management API in Microsoft Graph expose the Service app as a package? Watch the Microsoft Graph reference for copilotPackage.
@@ -241,11 +244,4 @@ The spending-policy update API can change a policy's display name, limits and bi
 risk: Medium. The plugin reads live case data with Microsoft 365 context and proposes field updates, but it runs within each user's existing permissions and proposed updates go through representative checkpoints.
 cost: Variable. Cowork is billed by usage in Copilot Credits, and the plugin also needs Dynamics 365 Customer Service licensing. A credit rate specific to the plugin is not published on its Learn page.
 impact: Medium. Service representatives and their supervisors notice it; other users are unaffected unless the Service app is also assigned to them.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters; Open questions: first bullet / default: Microsoft has not stated the plugin's default on arrival, so its defaultState is unknown. | Found: The plugin is turned off by default, so each user enables it before its skills and connectors become available in their Cowork conversations. | Fix: Set defaultState to user-opt-in. Replace the conclusion that the default is unstated and the first Open questions bullet with: 'Microsoft documents deployed Cowork plugins as turned off until each user enables them. The Customer Service page gives that user toggle under Customize > Service. Service app assignment, Cowork access and the integration's enabled-by-default setting are separate prerequisites.' Cite https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins and https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills. Retain the attributed roadmap statement about administrator enablement, but replace 'Microsoft has not stated what happens on arrival' in Why it matters with 'users enable the plugin before using its skills'. | Source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
-- [contradicted, blocker] Scope: first paragraph / record: The roadmap describes the plugin as enabled by admins, makers or marketers for end users. | Found: Feature Scope Users (enabled by admins or makers) | Fix: Replace 'enabled by admins, makers or marketers for end users' with 'Users (enabled by admins or makers)', matching the roadmap record.
 -->
