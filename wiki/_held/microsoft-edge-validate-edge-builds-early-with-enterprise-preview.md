@@ -101,18 +101,20 @@ changes:
     note: "Corrected the Edge management service assignment path to end at Assignments > Select group, added Set-MgBetaDeviceManagementConfigurationPolicy for assigning the Intune policy, and removed an unsupported sign-in statement."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
+  claims: 69
   confirmed: 67
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "5cef842406f5e237e985be455fbe274f"
 ---
 
@@ -208,8 +210,10 @@ cost: Low. No price or meter is published for enterprise preview; the Edge manag
 impact: Low. Only the devices an administrator places in the pilot notice; Microsoft recommends between 0.1% and 10% of devices depending on estate size.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Clouds / availability: Microsoft states the Edge management service is not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace 'Microsoft states the Edge management service is not available to customers with GCC plans.' with 'Microsoft states the Edge management service is available in public preview for Government Community Cloud (GCC) customers.' Keep the separate roadmap cloud statement unchanged. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to compare flighting population on the Monitoring dashboard, but the controls table has no corresponding monitoring row. | Found: Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on. The table contains only channel selection, enrolment type and policy assignment. | Fix: Remove the After rollout bullet 'Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on.' It names a control with no table row; retain the existing monitoring explanation elsewhere.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells administrators to compare the flighting population on the Monitoring dashboard, but the controls table contains no monitoring control. | Found: Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on. The table covers only channel selection, enrolment type and group assignment. | Fix: Remove the After rollout bullet 'Compare the flighting population with the recommended size on the Monitoring dashboard, if version monitoring is on.' Retain the existing monitoring explanations elsewhere; do not add a control row.
 -->

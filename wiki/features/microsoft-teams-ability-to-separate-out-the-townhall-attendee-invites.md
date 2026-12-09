@@ -6,11 +6,11 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Teams town hall invites will be split by role, so presenters get their own calendar invite and attendee invites can be managed separately. Automatic rollout is expected to begin in February 2027; Microsoft says no admin action is required."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
 platforms: ["Desktop","Mac"]
-targetDate: "January CY2027"
-previewDate: null
+targetDate: "February CY2027"
+previewDate: "February CY2027"
 risk: "low"
 cost: "low"
 impact: "medium"
@@ -61,8 +61,8 @@ controls:
     note: "General control: Microsoft has not confirmed it applies to the separated invites. It governs editing of email templates, not who receives which invite. The Set-CsTeamsEventsPolicy reference labels this policy as preview."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-08"
-roadmapModified: "2026-11-17T18:36:41"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-18"
     note: "New briefing: town hall invites split by role, with the timeline MC1009930 updated on 16 November 2026."
@@ -74,19 +74,23 @@ changes:
     note: "Corrected licensing to included (Teams events licensing overview), noted the events policy is in preview, and updated rollout dates to MC1009930's 8 December 2026 timeline (February 2027)."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
-version: 2
+  - date: "2026-12-09"
+    note: "Corrected the impact rationale to say only what MC1009930 states (organizer role email, separate presenter invites), and updated the roadmap dates and release phase to the record (Preview and General Availability, February CY2027)."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 2
+  status: "verified"
+  date: "2026-12-09"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
-  unconfirmed: 1
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "82d3c5bc37c889ca0a9caf974073444b"
+  hash: "0ae8025191217b0bd5fef6b37b3e4224"
 ---
 
 ## What's changing
@@ -95,7 +99,7 @@ Microsoft Teams will send town hall invite emails according to each participant'
 
 The roadmap item describes this as a backend change that addresses the "separation of attendee" invites from the events crew. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's and the notice's description. Neither says what each invite contains or how the roles are set in the invite, and neither names a setting.
 
-The roadmap lists the item as In development, with a target date of January CY2027, for Worldwide (Standard Multi-Tenant), GCC and GCC High, on Desktop and Mac, in Targeted Release and General Availability. MC1009930 was updated on 8 December 2026 with a later timeline than the roadmap's January target. Public Preview: rollout begins early February 2027 (previously early January) and is expected to complete by mid-February 2027 (previously mid-January). General Availability (Worldwide, GCC, GCC High): rollout begins mid-February 2027 (previously mid-January) and is expected to complete by late February 2027 (previously late January). The notice has no act-by date.
+The roadmap lists the item as In development, with a preview date and a target date of February CY2027, for Worldwide (Standard Multi-Tenant), GCC and GCC High, on Desktop and Mac, in Preview and General Availability. MC1009930 was updated on 8 December 2026 with a later timeline. Public Preview: rollout begins early February 2027 (previously early January) and is expected to complete by mid-February 2027 (previously mid-January). General Availability (Worldwide, GCC, GCC High): rollout begins mid-February 2027 (previously mid-January) and is expected to complete by late February 2027 (previously late January). The notice has no act-by date.
 
 ## Why it matters
 
@@ -178,11 +182,5 @@ The event email page says organizers and co-organizers can edit a listed set of 
 <!-- rationale
 risk: Low. The change alters which invite each participant role receives and describes no new data access; no setting for it is documented, so the exposure is mainly confusion if users are not told.
 cost: Low. The roadmap item and Microsoft's notice MC1009930 name no licence or meter; the known cost is admin and communications time. No licensing specific to role-separated invites is published.
-impact: Medium. Town hall organizers, co-organizers and presenters get different invites, with rollout expected to begin in February 2027, so event teams notice; Microsoft's notice says the change arrives automatically.
--->
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Co-organizers will get different invites as a result of this change. | Found: Searched: "town hall" "co-organizers" "separate" "invite". Read MC1009930, roadmap, Plan for Teams events and Manage email communications; no passage specifies a new co-organizer invitation experience. | Fix: Replace the impact rationale's first sentence with: "Medium. Town hall organizers receive an email explaining participant roles and presenters receive separate calendar invites, with rollout expected to begin in February 2027, so event teams notice."
+impact: Medium. Town hall organizers receive an email explaining participant roles and presenters receive separate calendar invites, with rollout expected to begin in February 2027, so event teams notice. Microsoft's notice says the change arrives automatically.
 -->

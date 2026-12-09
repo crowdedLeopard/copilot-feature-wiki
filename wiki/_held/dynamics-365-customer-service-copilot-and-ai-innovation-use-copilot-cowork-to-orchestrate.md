@@ -61,6 +61,9 @@ sources:
   - title: "Manage personas and custom security roles in Customer Service"
     url: "https://learn.microsoft.com/dynamics365/customer-service/administer/role-persona-mapping"
     kind: "learn"
+  - title: "List Copilot packages"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list"
+    kind: "learn"
 videos: []
 related: ["m365-copilot-copilot-cowork-access-business-applications-with-work-iq","spending-policies","copilot-credits","security-roles","dynamics-365-customer-service-copilot-and-ai-innovation-improve-customer-outcomes-with-ser"]
 controls:
@@ -99,8 +102,8 @@ controls:
     note: "Blocking can also affect Service Agent. Requires a Microsoft Agent 365 licence. Beta API; the reference page does not name the Service app."
 confidence: "high"
 created: "2026-11-22"
-updated: "2026-12-06"
-roadmapModified: "2026-10-16T19:09:47"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:44:05"
 changes:
   - date: "2026-11-22"
     note: "New briefing: Customer Service plugin in Copilot Cowork, with the Service app and Cowork spending-policy controls, and the sources' conflicting statements on its default."
@@ -118,19 +121,23 @@ changes:
     note: "Correction: the spending-policy update API is no longer described as changing only name, limits and billing methods; the Cowork access path now ends at Cowork; the checklist no longer asks to confirm MCP configuration."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 94 statements not yet confirmed"
-version: 3
+  - date: "2026-12-09"
+    note: "Correction: added the Microsoft Graph List Copilot packages reference as a source for the Package Management API's coverage of plugins and skills; the caveat that the references do not name the Service app stays."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 88 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
-  version: 3
+  status: "held"
+  date: "2026-12-09"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 94
-  confirmed: 94
+  claims: 88
+  confirmed: 86
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
-  hash: "a6a86fc403cd653e3e8968ae9e222001"
+  contradicted: 2
+  attempts: 1
+  hash: "5996cd733a6b937b3fb871078942bf24"
 ---
 
 ## What's changing
@@ -236,8 +243,9 @@ cost: Variable. Cowork is billed by usage in Copilot Credits, and the plugin als
 impact: Medium. Service representatives and their supervisors notice it; other users are unaffected unless the Service app is also assigned to them.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[2].api; Open questions: Package Management API / applicability: The generic Copilot Package Management API covers packages containing plugins and skills, the class in which the Service app is documented. | Found: Retrieves a list of the packages available in the tenant. ... To return titles that contain tools, such as plugins, MCP servers, and skills, filter on elementTypes. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list to sources to support the package API's coverage of plugins. Keep the existing caveat that the operation references do not name the Service app. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: defaultState; What's changing; Why it matters; Open questions: first bullet / default: Microsoft has not stated the plugin's default on arrival, so its defaultState is unknown. | Found: The plugin is turned off by default, so each user enables it before its skills and connectors become available in their Cowork conversations. | Fix: Set defaultState to user-opt-in. Replace the conclusion that the default is unstated and the first Open questions bullet with: 'Microsoft documents deployed Cowork plugins as turned off until each user enables them. The Customer Service page gives that user toggle under Customize > Service. Service app assignment, Cowork access and the integration's enabled-by-default setting are separate prerequisites.' Cite https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins and https://learn.microsoft.com/dynamics365/customer-service/use/use-copilot-cowork-service-skills. Retain the attributed roadmap statement about administrator enablement, but replace 'Microsoft has not stated what happens on arrival' in Why it matters with 'users enable the plugin before using its skills'. | Source: https://learn.microsoft.com/copilot/cowork/cowork-manage-plugins
+- [contradicted, blocker] Scope: first paragraph / record: The roadmap describes the plugin as enabled by admins, makers or marketers for end users. | Found: Feature Scope Users (enabled by admins or makers) | Fix: Replace 'enabled by admins, makers or marketers for end users' with 'Users (enabled by admins or makers)', matching the roadmap record.
 -->

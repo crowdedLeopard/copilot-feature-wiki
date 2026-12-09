@@ -3,8 +3,8 @@
   "roadmapId": 582103,
   "title": "Microsoft Teams Rooms on Android: view two shared screens side by side in meetings",
   "status": "verified-with-gaps",
-  "date": "2026-12-02",
-  "version": 2,
+  "date": "2026-12-09",
+  "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
   "attempts": 0,
@@ -14,43 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 45,
+    "claims": 48,
+    "confirmed": 47,
     "unconfirmed": 0,
-    "contradicted": 0,
+    "contradicted": 1,
     "blocker": 0,
     "major": 0,
-    "minor": 2
+    "minor": 1
   },
-  "summary": "The briefing accurately reports the planned Android room experience, Pro entitlement and January target. The documented meeting-policy commands and navigation are correct, and searches did not identify a feature-specific room switch or default. The references for the two related roadmap capabilities should be added to the sources.",
+  "summary": "The briefing passes: its February 2027 target, Teams Rooms Pro entitlement and documented meeting-policy controls are supported. Feature-specific configuration and rollout details remain unpublished. The licensing-inventory checklist step has no corresponding controls-table row, a minor consistency issue.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products",
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
       "type": "record",
-      "claim": "This is a Microsoft Teams change.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Teams\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 2,
-      "where": "title; What's changing; Scope",
-      "type": "record",
-      "claim": "The feature concerns Teams Rooms on Android.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Keep meetings in Teams Rooms on Android moving with fewer interruptions from passing screen sharing back and forth.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft plans to display up to two shared screens side by side in meetings, reducing screen-sharing handoffs.",
+      "claim": "Microsoft plans side-by-side viewing of shared screens during meetings in Teams Rooms on Android.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Keep meetings in Teams Rooms on Android moving with fewer interruptions from passing screen sharing back and forth. You can now view up to two shared screens side by side",
@@ -58,10 +36,21 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The planned room view supports up to two shared screens simultaneously.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now view up to two shared screens side by side",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "What's changing; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Room participants can switch to an expanded view to focus on one screen.",
+      "claim": "Room participants can switch to an expanded view to focus on one shared screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "switch to an expanded view when you want to focus on one.",
@@ -69,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "What's changing; Governance guidance",
       "type": "record",
-      "claim": "Participants can identify who is presenting each screen.",
+      "claim": "The planned experience identifies who is presenting each screen.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can see who is presenting each screen",
@@ -80,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "What's changing; Why it matters; Scope",
+      "n": 5,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
       "type": "record",
-      "claim": "The planned layouts are optimised for rooms with one or two displays.",
+      "claim": "Layouts are optimised for rooms with one or two displays.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "layouts are optimized for rooms with one or two displays.",
@@ -91,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; What's changing; Cost and licensing; Scope; rationale: cost",
-      "type": "record",
-      "claim": "The roadmap states that the feature is available with Teams Rooms Pro.",
+      "n": 6,
+      "where": "front matter: licensing.model and notes; summary; What's changing; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is available with Teams Rooms Pro, supporting an included licensing model for rooms already licensed Pro.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This feature is available with Teams Rooms Pro.",
@@ -102,29 +91,18 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: targetDate; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target is January CY2027, not a committed release date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The listed release phase is General Availability.",
@@ -135,10 +113,21 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
+      "where": "front matter: targetDate; summary; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2027, not a committed release date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -146,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "front matter: platforms; Scope",
+      "n": 11,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platform is Android.",
+      "claim": "The roadmap platform is Android.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\"]",
@@ -157,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 12,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The record provides no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -168,208 +157,65 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-12-01T23:59:32.",
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this Android side-by-side shared-screen feature.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-01T23:59:32\"",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms on Android\" \"two shared screens\"; Teams Rooms Android two shared screens side by side multiple screenshare setting default licensing. Read Rooms release notes and search excerpts; no feature-specific Learn description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Teams Rooms on Android release notes contain no entry announcing this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: two shared, multiple screen and side-by-side in the fetched microsoftteams/rooms/rooms-release-note text. Android matches concern transcripts or content beside participant video, not two screen shares.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The equivalent Windows capability is a separate roadmap item.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether this feature appears automatically or requires enablement, so its default state is unknown.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "579184: Microsoft Teams: Multiple screen shares in Teams Rooms on Windows. You can now view up to two shared screens side by side during meetings, reducing interruptions from screen hand-offs.",
-      "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=579184 to sources as the original source for the Windows capability; retain the related-briefing link."
+      "source": null,
+      "quote": "Searched: Teams Rooms Android two shared screens side by side multiple screenshare setting default licensing; Teams Rooms Android side by side shared screens enable configuration Graph PowerShell default app version rollout. Read roadmap, release notes and device settings; no feature default.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing; Scope",
       "type": "record",
-      "claim": "The meeting-side change allows two presenters to share screens or windows simultaneously.",
+      "claim": "The equivalent Teams Rooms on Windows capability has a separate roadmap item.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "80239: Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously",
-      "severity": "minor",
-      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=80239 to sources as the original source for simultaneous presenter sharing; retain the related-briefing link."
+      "quote": "579184: Microsoft Teams: Multiple screen shares in Teams Rooms on Windows. You can now view up to two shared screens side by side during meetings",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 17,
       "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific Android two-screen-sharing feature.",
+      "type": "record",
+      "claim": "A separate meeting-side roadmap item describes two presenters sharing simultaneously.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android two shared screens side by side multiple screenshare setting default January 2027; opened rooms-release-note, device-settings-available and teamworkDisplayConfiguration. Results describe other display features, not this capability.",
+      "source": "roadmap record",
+      "quote": "80239: Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The Teams Rooms Android release notes have no entry introducing this feature at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: rooms-release-note text for multiple sharing, two shared screens and side-by-side; opened its Android release entries. Matches concern transcription, Whiteboard or existing dual displays, not two simultaneous shared screens.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default is unknown: Microsoft has not stated whether the new layouts appear automatically or require enabling.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android two shared screens side by side multiple screenshare setting default January 2027; Teams Rooms side by side screens default setting. Read roadmap, rooms-release-note and device-settings-available; no feature-specific default found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].ui; controls[0].api; summary; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No room-level or tenant-level UI or API switch is documented specifically for the Android side-by-side viewing feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android multiple screenshare Graph configuration enable; Teams Rooms side by side screens default setting. Opened device-settings-available, teamworkDisplayConfiguration, rooms-release-note and Set-CsTeamsMeetingPolicy; no room-view switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The Pro Management portal settings page marks its full Teams Android settings documentation as coming soon.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-      "quote": "Teams Android Devices\nThe full settings list documentation is coming soon.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].ui",
-      "type": "absence",
-      "claim": "An admin UI for controlling Multiple Screenshare meeting options is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: AllowMultipleScreenshare Teams admin center meeting policies multiple screenshare. Read Set-CsTeamsMeetingPolicy and meeting-policies-content-sharing; search also returned settings-policies-reference excerpts. No Multiple Screenshare admin UI path found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMultipleScreenshare $false is the documented call to hide MultiVBSS meeting options for organisers, subject to the stated no-effect caveat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "$false: MultiVBSS meeting options are not available (hidden) for the organizer.\nThis feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note",
-      "type": "default",
-      "claim": "AllowMultipleScreenshare has a documented default value of True.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "### -AllowMultipleScreenshare\nType: Boolean\nDefault value: True",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "behaviour",
-      "claim": "The reference says Multiple Screenshare is not fully released and its setting currently has no effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The AllowMultipleScreenshare parameter description does not mention Teams Rooms or document its effect on room layouts.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android multiple screenshare Graph configuration enable; searched the fetched Set-CsTeamsMeetingPolicy reference for AllowMultipleScreenshare and Teams Rooms. The parameter section describes organiser meeting options, not Teams Rooms rendering.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[1].scope; controls[1].governs",
-      "type": "applicability",
-      "claim": "The Multiple Screenshare meeting-policy setting can control options for a particular user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "It controls whether Multiple Screenshare is on or off for the entire tenant or for a particular user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Screen sharing mode is reached in Teams admin center through Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect the policy that you want to edit.\nGo to the Content sharing section.\nSelect the settings you want to use. These settings are described in the Screen sharing mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode Disabled prohibits the user's screen sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-      "quote": "Determines the mode in which a user can share a screen in calls or meetings.\nSet this to Disabled to prohibit the user from sharing their screens.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[2].scope; controls[2].note; Risk assessment; Governance controls",
-      "type": "applicability",
-      "claim": "Screen sharing mode is a per-user policy governing whether a presenter can share a desktop or window in a Teams meeting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "This setting is a per-user policy. The setting controls whether a user can share a desktop and window in a Teams meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "The documented Screen sharing mode control governs sharing permissions rather than room layout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Entire screen: Full desktop sharing and application sharing are allowed in the meeting.\nSingle application: Application sharing is allowed in the meeting.\nNot enabled: Screen sharing and application sharing turned off in the meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Why it matters; Governance controls",
       "type": "default",
-      "claim": "Teams Rooms on Android dual display mode is disabled by default.",
+      "claim": "Dual display mode on Teams Rooms on Android is disabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "By default, the dual display setting is disabled",
@@ -377,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 19,
       "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "Teams Rooms on Android dual display mode must be explicitly enabled in the configuration profile.",
+      "claim": "Dual display mode must be explicitly enabled in the Android device configuration profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "If you're deploying Teams Rooms on Android devices with dual displays, be aware that dual display mode must be explicitly enabled in the configuration profile.",
@@ -388,41 +234,140 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Governance controls",
+      "n": 20,
+      "where": "controls[2].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Screen sharing mode is a per-user policy governing the presenting user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This setting is a per-user policy. The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].governs and note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Screen sharing mode governs permission to share a desktop or window, rather than a receiving room's two-share layout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new room sign-in mechanism.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now view up to two shared screens side by side and switch to an expanded view when you want to focus on one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new permission requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can see who is presenting each screen, and layouts are optimized for rooms with one or two displays. This feature is available with Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new account for the room.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Keep meetings in Teams Rooms on Android moving with fewer interruptions from passing screen sharing back and forth.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes viewing and switching shared screens, not autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now view up to two shared screens side by side and switch to an expanded view when you want to focus on one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new data-access mechanism beyond displaying shared screens.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now view up to two shared screens side by side and switch to an expanded view when you want to focus on one. You can see who is presenting each screen",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui and api; summary; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "The exact relationship between this feature's two-display layout and a room's display configuration is not yet documented.",
+      "claim": "No feature-specific room or tenant switch is documented for Android side-by-side screen shares on either the UI or automation surface.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android two shared screens side by side multiple screenshare setting default January 2027. Opened rooms-release-note, device-settings-available and teamworkDisplayConfiguration; none describes this feature's layout selection.",
+      "quote": "Searched: \"Teams Rooms\" \"multiple screenshare\" \"Graph\"; Teams Rooms Android side by side shared screens enable configuration Graph PowerShell default app version rollout. Read device settings, teamworkDisplayConfiguration, release notes and AllowMultipleScreenshare; no layout switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing",
+      "n": 28,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The Pro Management portal's Teams Android Devices settings documentation says the full settings list is coming soon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "# [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A Teams Rooms on Android device and connected touch console constitute a Teams Rooms system.",
+      "claim": "A Teams Rooms on Android device and connected touch console count as a Teams Rooms system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "A Teams Rooms system can be one of the following:\nA Teams Rooms on Android device and touch console connected via either an IP-based or USB connection",
+      "quote": "A Teams Rooms system can be one of the following:\n\n- A Teams Rooms on Windows compute module and attached touch console\n- A Teams Rooms on Android device and touch console connected via either an IP-based or USB connection",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A device cannot use a feature unavailable under its assigned licence; it must receive a licence containing the feature.",
+      "claim": "A feature unavailable for a licence cannot be used on a Teams Rooms device assigned that licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license. To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing; Governance guidance",
+      "n": 31,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "To use a feature, assign the device a licence in which that feature is available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Basic rooms; Governance guidance",
       "type": "licensing",
       "claim": "An organisation can assign up to 25 Teams Rooms Basic licences.",
       "status": "supported",
@@ -432,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Cost and licensing",
+      "n": 33,
+      "where": "Cost and licensing: Basic rooms",
       "type": "licensing",
-      "claim": "Licences for rooms beyond the 25 Basic licences must be Teams Rooms Pro.",
+      "claim": "Additional rooms beyond the 25 Basic licences require Teams Rooms Pro licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "If you need to license more than 25 Teams Rooms systems, those additional licenses need to be Teams Rooms Pro licenses.",
@@ -443,92 +388,180 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The planned feature is included with Teams Rooms Pro, so Basic rooms seeking it need Pro rather than a separate feature add-on.",
+      "n": 34,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no feature-specific consumption meter for viewing two shared screens.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This feature is available with Teams Rooms Pro.",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android multiple screen shares licensing meter price; \"Teams Rooms\" \"side by side\" \"two\" \"price\". Read Rooms licensing and returned licensing/pricing excerpts; no meter for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "No separate price specific to this feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android multiple screen shares licensing meter price; \"Teams Rooms\" \"side by side\" \"two\" \"price\". Read Rooms licensing and search excerpts; entitlement is Pro, with no separate feature price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Rollout mechanics",
+      "type": "absence",
+      "claim": "Feature-specific rollout mechanics beyond the roadmap target are not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android side by side shared screens enable configuration Graph PowerShell default app version rollout. Read roadmap, Android release notes and device settings; no feature-specific rollout mechanism.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Rollout mechanics; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The Teams Rooms on Android app version introducing this feature has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android side by side shared screens enable configuration Graph PowerShell default app version rollout. Searched the fetched Rooms release notes for two shared, multiple screen and side-by-side; no introducing Android version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "admin-path",
+      "claim": "The Teams Rooms Pro Management portal's Rooms view has a License Type column showing device licensing status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Go to **Rooms** and **Inventory** views.\n3. In both views, locate the **License Type** column to see device licensing status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No administrator UI route is documented for the AllowMultipleScreenshare policy setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"AllowMultipleScreenshare\" \"admin center\". Read returned policy-reference excerpts, Set-CsTeamsMeetingPolicy's AllowMultipleScreenshare section and Manage meeting policies for content sharing; no UI route for that setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft documents no feature-specific usage meter.",
+      "where": "controls[1].api; controls[1].governs; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMultipleScreenshare $false is the documented policy operation for hiding Multiple Screenshare options from organisers.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android two shared screens side by side licensing price meter; Teams Rooms two shared screens price meter. Opened rooms-licensing and rooms-release-note; found Pro entitlement but no meter for this feature.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "**$false**: MultiVBSS meeting options are not available (hidden) for the organizer.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "A price specific to this feature has not been published.",
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "The documented default for AllowMultipleScreenshare is True.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android two shared screens side by side licensing price meter; Teams Rooms two shared screens price meter. Read rooms-licensing and the roadmap; neither lists a separate feature price and searches found none.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "| Default value: | True |",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Feature-specific rollout mechanics and the introducing Android app version have not been published.",
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The AllowMultipleScreenshare reference warns that the feature has not been fully released and the setting has no effect yet.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android two shared screens side by side licensing price meter release version. Opened rooms-release-note and searched its full text for multiple sharing and two shared screens; no introducing app version or rollout mechanics found.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "The Teams Rooms Pro Management portal Rooms view has a License Type column for checking Pro and Basic device licensing.",
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The AllowMultipleScreenshare parameter description does not specify how it affects Teams Rooms receiving two shares.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "Go to Rooms and Inventory views.\nIn both views, locate the License Type column to see device licensing status.\nIn the Rooms view, you'll find:\nPro: Devices with Pro licenses.\nBasic: Devices with basic licenses.",
+      "source": null,
+      "quote": "Searched: \"AllowMultipleScreenshare\" \"admin center\"; \"Teams Rooms\" \"multiple screenshare\" \"Graph\". Read the parameter's complete reference section: it describes organiser meeting options but gives no Teams Rooms receiving-layout behaviour.",
       "severity": null,
       "fix": null
     },
     {
       "n": 44,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap names no new sign-in, permission or account for the room.",
+      "where": "controls[2].ui; rendered Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Meeting policies > policy > Content sharing > Screen sharing mode reaches the documented control.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can now view up to two shared screens side by side and switch to an expanded view when you want to focus on one. You can see who is presenting each screen, and layouts are optimized for rooms with one or two displays. This feature is available with Teams Rooms Pro.",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "In the left navigation of the Teams admin center, go to **Meetings** > **Meeting policies**.\n2. Select the policy that you want to edit.\n3. Go to the **Content sharing** section.\n4. Select the settings you want to use.",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap describes displaying shared screens and switching views without naming autonomous actions.",
+      "where": "controls[2].api; rendered Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode Disabled prohibits the targeted policy's users from sharing screens.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can now view up to two shared screens side by side and switch to an expanded view when you want to focus on one. You can see who is presenting each screen, and layouts are optimized for rooms with one or two displays.",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set this to Disabled to prohibit the user from sharing their screens.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: final bullet",
+      "type": "absence",
+      "claim": "The precise two-display layout and its prerequisites for this feature are not yet documented beyond the roadmap's description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms on Android\" \"two shared screens\". Read Android release notes, device-settings-available and teamworkDisplayConfiguration; no feature-specific two-display layout rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance guidance: Before rollout, first bullet; controls",
+      "type": "consistency",
+      "claim": "The checklist's licensing-inventory instruction is represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: \"List which Teams Rooms on Android devices are licensed Pro and which Basic, using the License Type column\". Controls table: room/tenant switch, Multiple Screenshare policy, and Screen sharing mode; no licensing-inventory row.",
+      "severity": "minor",
+      "fix": "Replace the first Before rollout bullet with 'List the Teams Rooms on Android rooms to include in layout testing.' This removes the unmatched licensing-inventory control instruction without adding a control row."
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: Basic rooms; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "Basic-licensed rooms would need Pro entitlement for the planned Pro feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license. To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T06:01:58.486Z",
+    "at": "2026-12-09T02:12:49.066Z",
     "summary": {
-      "links": 7,
-      "unreachable": 0,
+      "links": 9,
+      "unreachable": 6,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 1,
       "apiCalls": 2,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 2,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -539,31 +572,41 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/graph/api/resources/teamworkdisplayconfiguration?view=graph-rest-beta",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=579184",
         "ok": true,
         "status": 200
       },
       {
-        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=80239",
         "ok": true,
         "status": 200
       }
@@ -574,32 +617,37 @@
         "side": "api",
         "governs": "Whether Multiple Screenshare meeting options are available to organisers",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether a user can share a desktop or window in meetings (existing control)",
         "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Content sharing",
           "Screen sharing mode"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Content sharing",
+          "Screen sharing mode"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether a user can share a desktop or window in meetings (existing control)",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -609,6 +657,12 @@
       "date": "2026-12-02",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-02",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

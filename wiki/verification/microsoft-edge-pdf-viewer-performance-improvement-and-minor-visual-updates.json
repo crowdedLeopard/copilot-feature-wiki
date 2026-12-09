@@ -3,7 +3,7 @@
   "roadmapId": 516043,
   "title": "Microsoft Edge: faster PDF viewer with minor visual updates",
   "status": "verified",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,32 +14,32 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 68,
-    "confirmed": 68,
+    "claims": 69,
+    "confirmed": 69,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing matches the roadmap and the documented PDF policies. The December 7 Beta release notes add only general fixes and do not resolve the update's default state, licensing, rollout details or dedicated controls.",
+  "summary": "The briefing matches the roadmap and the documented PDF policy controls. The December 8 Beta release notes do not document this particular refresh; its default, version, licensing and update-specific controls remain appropriately identified as unpublished.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: products; title; What's changing",
+      "where": "front matter: products; title",
       "type": "record",
       "claim": "This roadmap item concerns the PDF viewer in Microsoft Edge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Edge: PDF Viewer Performance Improvement and Minor Visual Updates",
+      "quote": "\"title\": \"Microsoft Edge: PDF Viewer Performance Improvement and Minor Visual Updates\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; rationale: risk",
+      "where": "summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "Microsoft plans to improve the PDF viewer's responsiveness and underlying performance.",
+      "claim": "Microsoft plans improved PDF viewer responsiveness.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The PDF Viewer in Microsoft Edge is enhancing responsiveness",
@@ -50,10 +50,10 @@
       "n": 3,
       "where": "title; summary; What's changing; Change & support; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans subtle visual changes to the PDF viewer.",
+      "claim": "Microsoft plans small visual changes to the PDF viewer.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "introducing a series of subtle visual upgrades aimed at improving overall usability and utility.",
+      "quote": "introducing a series of subtle visual upgrades aimed at improving overall usability and utility",
       "severity": null,
       "fix": null
     },
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap describes a migration that aligns the viewer's interface with the browser.",
+      "claim": "The roadmap describes a migration that aligns the viewer interface with the browser.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This migration ensures UI coherence with the rest of the browser",
@@ -72,21 +72,21 @@
       "n": 5,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says the migration maintains the same user experience.",
+      "claim": "The roadmap says the same user experience is maintained.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "while maintaining the same user experience.",
+      "quote": "while maintaining the same user experience",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "summary; What's changing; Why it matters; Governance guidance; rationale: impact",
+      "where": "summary; What's changing; Why it matters; Governance guidance; rationales",
       "type": "record",
       "claim": "The roadmap says existing user workflows are not altered.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "without altering any existing workflows for users.",
+      "quote": "without altering any existing workflows for users",
       "severity": null,
       "fix": null
     },
@@ -94,7 +94,7 @@
       "n": 7,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -103,23 +103,23 @@
     },
     {
       "n": 8,
-      "where": "front matter: releasePhase; What's changing; Scope",
+      "where": "front matter: targetDate; summary; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap target is January CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"targetDate\": \"January CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; front matter: targetDate; What's changing; Scope; Open questions",
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap targets January CY2027.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
       "severity": null,
       "fix": null
     },
@@ -130,7 +130,7 @@
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
       "severity": null,
       "fix": null
     },
@@ -138,10 +138,10 @@
       "n": 11,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists only the Web platform.",
+      "claim": "Web is the only platform listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"platforms\": [ \"Web\" ]",
       "severity": null,
       "fix": null
     },
@@ -158,64 +158,251 @@
     },
     {
       "n": 13,
-      "where": "front matter: roadmapModified",
+      "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-12-04T23:12:53.",
+      "claim": "The roadmap description names no new data read or sent by the viewer.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-12-04T23:12:53\"",
+      "quote": "The update focuses on improving underlying performance, consistency in design elements, and a smoother interaction without altering any existing workflows for users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated the default state of this performance and visual update.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description does not mention a security-behaviour change.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read the roadmap, PDF reader page, policy references and Stable/Beta PDF entries; none states this update's default. The older Adobe migration is a separate announcement.",
+      "source": "roadmap record",
+      "quote": "The update focuses on improving underlying performance, consistency in design elements, and a smoother interaction without altering any existing workflows for users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.model; summary; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Licensing specific to this update is not yet published, so the model is unknown.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes no new autonomous action by the viewer.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 license pricing subscription prerequisites. Read the PDF reader page and its prerequisites, Stable/Beta PDF entries and search results; none identifies an entitlement for this refresh. MIP and premium Acrobat tools concern other capabilities.",
+      "source": "roadmap record",
+      "quote": "The update focuses on improving underlying performance, consistency in design elements, and a smoother interaction without altering any existing workflows for users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The PDF reader Learn page names a licence requirement only for Microsoft Purview Information Protection.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap record names no licence.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "A license is required for MIP.",
+      "source": "roadmap record",
+      "quote": "The PDF Viewer in Microsoft Edge is enhancing responsiveness and introducing a series of subtle visual upgrades aimed at improving overall usability and utility.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The PDF reader is deployed with the rest of Microsoft Edge.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap record names no meter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "The PDF reader gets deployed and updated with the rest of the Microsoft Edge browser.",
+      "source": "roadmap record",
+      "quote": "The update focuses on improving underlying performance, consistency in design elements, and a smoother interaction without altering any existing workflows for users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap record gives no price.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The PDF Viewer in Microsoft Edge is enhancing responsiveness and introducing a series of subtle visual upgrades aimed at improving overall usability and utility.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Governance controls",
+      "type": "record",
+      "claim": "The roadmap item names no policy.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The update focuses on improving underlying performance, consistency in design elements, and a smoother interaction without altering any existing workflows for users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated the default state of this performance and visual update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"PDF Viewer\" \"visual\" \"default\"; read the roadmap, PDF reader page, PDF policies and Stable/Beta release notes, including Beta 160 on December 8. No default for this specific refresh was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing specific to this update is not yet published, so its licensing model is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge for Business licensing requirements free PDF reader; \"Edge\" \"PDF\" \"licensing\" \"performance\" \"visual\". Read PDF reader prerequisites and licensing passages and policy references; no entitlement for this specific update was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Learn does not yet describe this particular performance and visual refresh or additional PDF-handling changes for it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PDF Viewer Performance Improvement Minor Visual Updates 516043; read PDF reader documentation and searched Stable/Beta notes for PDF, responsiveness and visual upgrades. Read December 8 Beta 160 updates; none describes this refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified whether this refresh affects the Adobe-powered reader, the earlier reader, or both.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Viewer Performance Improvement Minor Visual Updates policy default rollout version licensing 516043; read PDF reader, NewPDFReaderEnabled and Stable/Beta notes. No reader-specific scope for this roadmap refresh was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope; Open questions",
+      "type": "absence",
+      "claim": "The Edge version carrying this refresh is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Viewer Performance Improvement Minor Visual Updates policy default rollout version licensing 516043; read the roadmap and searched current Stable/Beta release notes, including December 8 Beta 160. No version identifies this refresh.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Edge version and channel; Open questions",
+      "type": "absence",
+      "claim": "The first release channel carrying this refresh is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PDF viewer performance improvement minor visual updates 516043 December 2026 Beta; read current Stable and Beta notes, including December 8 Beta 160. Neither assigns this refresh to a channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated the rollout mechanics of this refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Viewer Performance Improvement Minor Visual Updates policy default rollout version licensing 516043; read roadmap, PDF reader and Stable/Beta release notes. No rollout mechanics for this specific refresh were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No policy UI or registry/API control specifically delaying or disabling this refresh is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"PDF\" \"516043\" \"policy\" and PDF Viewer Performance Improvement Minor Visual Updates policy; read the Edge policy index, its PDF Reader list, all three cited policy references and Stable/Beta notes. No update-specific control was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not linked the existing PDF policies or the OOPIF architecture to this specific refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"PDF\" \"516043\" \"policy\"; read AlwaysOpenPdfExternally, NewPDFReaderEnabled, PdfViewerOutOfProcessIframeEnabled and current Stable/Beta notes. None identifies this performance/visual roadmap refresh as its scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Edge has a built-in PDF reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "Microsoft Edge comes with a built-in PDF reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The built-in reader opens local PDF files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "lets you open your local pdf files, online pdf files, or pdf files embedded in web pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The built-in reader opens online PDF files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "lets you open your local pdf files, online pdf files, or pdf files embedded in web pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The built-in reader opens PDFs embedded in web pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "lets you open your local pdf files, online pdf files, or pdf files embedded in web pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Users; Open questions",
+      "type": "availability",
+      "claim": "Learn documents the PDF reader on Windows desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "works across the Windows and macOS desktop platforms",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Users; Open questions",
+      "type": "availability",
+      "claim": "Learn documents the PDF reader on macOS desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "works across the Windows and macOS desktop platforms",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "behaviour",
-      "claim": "The PDF reader is updated with the rest of Microsoft Edge.",
+      "claim": "The PDF reader is deployed and updated with the rest of Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
       "quote": "The PDF reader gets deployed and updated with the rest of the Microsoft Edge browser.",
@@ -223,175 +410,87 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0]; summary; Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No dedicated policy to delay or disable this performance and visual update is documented.",
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The PDF reader article mentions a licence requirement only in its MIP protected-files discussion.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"PDF Viewer\" \"visual\" \"policy\"; Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read microsoft-edge-policies PDF Reader list, all three cited policy pages and Stable/Beta PDF entries; no dedicated refresh control found.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "A license is required for MIP. For more information, see this Microsoft 365 licensing guidance.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[1].ui",
-      "type": "admin-path",
-      "claim": "Group Policy exposes Administrative Templates > Microsoft Edge > Always open PDF files externally.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Group Policy (ADMX) info\n- GP unique name: AlwaysOpenPdfExternally\n- GP name: Always open PDF files externally\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[1].api",
-      "type": "command",
-      "claim": "AlwaysOpenPdfExternally is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: AlwaysOpenPdfExternally\n- Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Group Policy exposes Administrative Templates > Microsoft Edge > Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "GP name: Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated)\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "NewPDFReaderEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended\n- Value name: NewPDFReaderEnabled\n- Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Group Policy exposes Administrative Templates > Microsoft Edge > Use out-of-process iframe PDF Viewer.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-      "quote": "Group Policy (ADMX) info\n- GP unique name: PdfViewerOutOfProcessIframeEnabled\n- GP name: Use out-of-process iframe PDF Viewer\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "PdfViewerOutOfProcessIframeEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: PdfViewerOutOfProcessIframeEnabled\n- Value type: REG\\_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[1].note; Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "AlwaysOpenPdfExternally disables the internal PDF viewer as a whole rather than targeting this refresh.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Disables the internal PDF viewer in Microsoft Edge.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Scope: Viewer disabled by policy",
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Enabling AlwaysOpenPdfExternally makes Edge treat PDFs as downloads for opening with the default application.",
+      "claim": "The current reader supports opening Microsoft Purview Information Protection protected PDFs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "If you enable this policy Microsoft Edge treats PDF files as downloads and lets users open them with the default application.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "With Microsoft Edge, users can view MIP protected files saved locally, or in the cloud.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[1].note; Scope: Viewer disabled by policy",
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "When Edge is the default PDF reader, PDFs continue opening in Edge despite AlwaysOpenPdfExternally.",
+      "claim": "The current reader supports PDFs in IRM-protected SharePoint libraries.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "PDF files in Information Rights Management (IRM) protected SharePoint libraries can also be opened natively in the browser.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "AlwaysOpenPdfExternally is per profile.",
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Learn says PDFs from different websites are process isolated.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Per Profile: Yes",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "PDFs opened from different web sites are completely process isolated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "AlwaysOpenPdfExternally does not apply to a profile signed in with a Microsoft account.",
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Stable release notes describe the NewPDFReaderEnabled deprecation as part of the transition to the new PDF viewer.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "As part of the transition to the new PDF viewer experience, Microsoft Edge version 156 marks the NewPDFReaderEnabled enterprise policy as deprecated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[2].governs; Why it matters; Governance guidance",
-      "type": "applicability",
-      "claim": "NewPDFReaderEnabled selects between the Adobe Acrobat powered reader and the existing PDF reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files.\n\nIf you disable or don't configure this policy, Microsoft Edge will use the existing PDF reader to open all PDF files.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 41,
       "where": "controls[2].note; What's changing; Why it matters; Governance controls",
-      "type": "date",
-      "claim": "NewPDFReaderEnabled is deprecated starting with Edge version 156.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "Starting in Microsoft Edge version 156, this policy is deprecated as the built-in PDF reader experience has transitioned to the newer version.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[2].note; Why it matters; Governance controls",
-      "type": "date",
-      "claim": "NewPDFReaderEnabled is planned to become obsolete starting with Edge version 162.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[2].note; Why it matters; Change & support",
       "type": "behaviour",
-      "claim": "Once obsolete, NewPDFReaderEnabled will no longer let organisations opt out of the new PDF reader.",
+      "claim": "NewPDFReaderEnabled is deprecated starting in Edge 156.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "Starting in Microsoft Edge version 156, this policy is deprecated",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "NewPDFReaderEnabled is planned to become obsolete starting with Edge 162.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "is planned to become obsolete starting in Microsoft Edge version 162",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Once obsolete, NewPDFReaderEnabled cannot be used to opt users out of the new reader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "Once obsolete, organizations will no longer be able to use this policy to opt out of the new PDF reader.",
@@ -399,32 +498,10 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[2].note; Governance controls",
-      "type": "applicability",
-      "claim": "NewPDFReaderEnabled is per profile.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "Per Profile: Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "NewPDFReaderEnabled does not apply to a profile signed in with a Microsoft account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
+      "n": 44,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The NewPDFReaderEnabled reference asks organisations to remove the policy before it becomes obsolete.",
+      "claim": "Microsoft asks organisations to remove NewPDFReaderEnabled before it becomes obsolete.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "Your organization should remove this policy before it becomes obsolete.",
@@ -432,21 +509,142 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "controls[3].governs; Why it matters; Governance guidance",
-      "type": "applicability",
-      "claim": "PdfViewerOutOfProcessIframeEnabled selects the PDF viewer architecture.",
+      "n": 45,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Always open PDF files externally.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-      "quote": "Determines whether the PDF viewer in Microsoft Edge uses an out-of-process iframe (OOPIF).",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "GP name: Always open PDF files externally\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[3].governs; Why it matters; Change & support",
+      "n": 46,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "AlwaysOpenPdfExternally is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AlwaysOpenPdfExternally\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "AlwaysOpenPdfExternally disables the internal viewer as a whole rather than targeting this refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "Disables the internal PDF viewer in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Viewer disabled by policy",
       "type": "behaviour",
-      "claim": "Disabling PdfViewerOutOfProcessIframeEnabled keeps the existing GuestView PDF viewer architecture.",
+      "claim": "Enabling AlwaysOpenPdfExternally makes Edge treat PDFs as downloads, subject to the stated default-reader exception.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "If you enable this policy Microsoft Edge treats PDF files as downloads and lets users open them with the default application.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Viewer disabled by policy",
+      "type": "behaviour",
+      "claim": "AlwaysOpenPdfExternally lets users open the downloaded PDFs with the default application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "lets users open them with the default application",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Scope: Viewer disabled by policy",
+      "type": "behaviour",
+      "claim": "Where Edge is the default PDF reader, PDFs continue opening in Edge despite AlwaysOpenPdfExternally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "GP name: Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated)\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "NewPDFReaderEnabled is a REG_DWORD registry value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: NewPDFReaderEnabled\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].governs; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "NewPDFReaderEnabled chooses between the Adobe Acrobat powered reader and the existing PDF reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files.\n\nIf you disable or don't configure this policy, Microsoft Edge will use the existing PDF reader to open all PDF files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Use out-of-process iframe PDF Viewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
+      "quote": "GP name: Use out-of-process iframe PDF Viewer\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "PdfViewerOutOfProcessIframeEnabled is a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: PdfViewerOutOfProcessIframeEnabled\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].governs; Governance guidance",
+      "type": "applicability",
+      "claim": "PdfViewerOutOfProcessIframeEnabled selects the OOPIF or GuestView PDF viewer architecture.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
+      "quote": "Determines whether the PDF viewer in Microsoft Edge uses an out-of-process iframe (OOPIF).\n\nIf you disable this policy, Microsoft Edge strictly uses the existing GuestView PDF viewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "PdfViewerOutOfProcessIframeEnabled can currently retain the older GuestView architecture.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
       "quote": "If you disable this policy, Microsoft Edge strictly uses the existing GuestView PDF viewer.",
@@ -454,10 +652,10 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[3].note; Why it matters; Change & support",
+      "n": 58,
+      "where": "controls[3].note; Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "PdfViewerOutOfProcessIframeEnabled will be removed after the OOPIF PDF viewer has fully rolled out.",
+      "claim": "PdfViewerOutOfProcessIframeEnabled will be removed after the OOPIF feature fully rolls out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
       "quote": "This policy will be removed in the future, after the OOPIF PDF viewer feature has fully rolled out.",
@@ -465,7 +663,7 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 59,
       "where": "controls[3].note; Governance controls",
       "type": "behaviour",
       "claim": "PdfViewerOutOfProcessIframeEnabled requires a browser restart.",
@@ -476,7 +674,29 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 60,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "AlwaysOpenPdfExternally is per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "NewPDFReaderEnabled is per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "controls[3].note; Governance controls",
       "type": "applicability",
       "claim": "PdfViewerOutOfProcessIframeEnabled is per profile.",
@@ -487,8 +707,30 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls",
+      "n": 63,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "AlwaysOpenPdfExternally does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: final paragraph",
+      "type": "applicability",
+      "claim": "NewPDFReaderEnabled does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: final paragraph",
       "type": "applicability",
       "claim": "PdfViewerOutOfProcessIframeEnabled does not apply to a profile signed in with a Microsoft account.",
       "status": "supported",
@@ -498,290 +740,59 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls",
+      "n": 66,
+      "where": "Governance controls: final paragraph",
       "type": "admin-path",
-      "claim": "AlwaysOpenPdfExternally is an Edge browser policy provided by MSEdge.admx.",
+      "claim": "AlwaysOpenPdfExternally is an Edge Group Policy setting in MSEdge.admx.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "GP ADMX file name: MSEdge.admx",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "NewPDFReaderEnabled is an Edge browser policy provided by MSEdge.admx.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "GP ADMX file name: MSEdge.admx",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Governance controls",
-      "type": "admin-path",
-      "claim": "PdfViewerOutOfProcessIframeEnabled is an Edge browser policy provided by MSEdge.admx.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-      "quote": "GP ADMX file name: MSEdge.admx",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this specific performance and minor visual update.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Edge\" \"PDF Viewer Performance Improvement and Minor Visual Updates\". Read PDF reader documentation and PDF matches in Stable/Beta release notes, including December 7 Beta changes. Results describe other PDF changes, not this roadmap refresh.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edge's built-in PDF reader opens local PDF files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "Microsoft Edge comes with a built-in PDF reader that lets you open your local pdf files, online pdf files, or pdf files embedded in web pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edge's built-in PDF reader opens online PDF files.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "Microsoft Edge comes with a built-in PDF reader that lets you open your local pdf files, online pdf files, or pdf files embedded in web pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edge's built-in PDF reader opens PDFs embedded in web pages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "Microsoft Edge comes with a built-in PDF reader that lets you open your local pdf files, online pdf files, or pdf files embedded in web pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Scope: Users; Open questions",
-      "type": "availability",
-      "claim": "Learn says the existing PDF reader works on Windows desktops.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "The Microsoft Edge PDF reader is a secure and reliable application that works across the Windows and macOS desktop platforms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Scope: Users; Open questions",
-      "type": "availability",
-      "claim": "Learn says the existing PDF reader works on macOS desktops.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "The Microsoft Edge PDF reader is a secure and reliable application that works across the Windows and macOS desktop platforms.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The Stable release notes describe NewPDFReaderEnabled deprecation as part of the transition to the new PDF viewer experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "As part of the transition to the new PDF viewer experience, Microsoft Edge version 156 marks the [NewPDFReaderEnabled](/en-us/deployedge/microsoft-edge-policies/newpdfreaderenabled) enterprise policy as deprecated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether this refresh affects the Adobe powered reader, the older reader or both.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read roadmap, PDF reader page, NewPDFReaderEnabled and Stable/Beta PDF entries; none connects this refresh to either reader.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "What's changing; Scope: Edge version and channel; Open questions",
-      "type": "absence",
-      "claim": "The Edge version carrying this refresh is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read roadmap, PDF reader page and Stable/Beta PDF entries, including the December 7 Beta update; no Edge version is identified for this refresh.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "Scope: Edge version and channel; Open questions",
-      "type": "absence",
-      "claim": "The Edge channel first carrying this refresh is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read roadmap and Stable/Beta PDF entries; no initial release channel for this refresh is specified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft has not described how this refresh rolls out.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read roadmap and Stable/Beta PDF entries; phased Adobe-reader migration announcements concern the older reader transition, not this refresh's rollout mechanism.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "The roadmap names no new data the viewer reads or sends.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: roadmap record description for data access or transmission changes. It describes responsiveness, visual upgrades, UI coherence and unchanged workflows; it names no new data read or sent.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "behaviour",
-      "claim": "Learn documents opening Microsoft Purview Information Protection protected PDFs in the existing reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "With Microsoft Edge, users can view MIP protected files saved locally, or in the cloud.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "behaviour",
-      "claim": "Learn documents opening PDFs from IRM protected SharePoint libraries in the browser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "In addition to MIP protected files, PDF files in [Information Rights Management (IRM)](/en-us/microsoft-365/compliance/set-up-irm-in-sp-admin-center?preserve-view=true&view=o365-worldwide) protected SharePoint libraries can also be opened natively in the browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Risk assessment: Data exposure; Why it matters",
-      "type": "absence",
-      "claim": "The roadmap does not describe changes to protected-PDF handling.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: roadmap record description for MIP, IRM, protection and file-handling changes. It describes performance and visual consistency without altering workflows; protected-PDF handling is not mentioned.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Learn says PDFs opened from different websites are process isolated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "PDFs opened from different web sites are completely process isolated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The roadmap item does not mention changes to security behaviour.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: roadmap record description for security and identity changes. The complete description covers responsiveness, appearance and unchanged workflows, with no security-behaviour change stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 64,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The roadmap describes no new action the viewer takes.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: roadmap record description for new viewer actions. It describes performance and design changes without altering existing workflows, not a new autonomous action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap item names no licence.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: the complete roadmap record for a licence or entitlement requirement. Neither the description nor another field names one; moreInfoLink is null.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 66,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The roadmap item names no meter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: the complete roadmap record for a meter or consumption unit. The record describes performance and visual changes and names no meter.",
+      "quote": "GP unique name: AlwaysOpenPdfExternally\nGP ADMX file name: MSEdge.admx",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The roadmap item names no price.",
+      "where": "Governance controls: final paragraph",
+      "type": "admin-path",
+      "claim": "NewPDFReaderEnabled is an Edge Group Policy setting in MSEdge.admx.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: the complete roadmap record for a price, rate or charge. None is stated.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "GP unique name: NewPDFReaderEnabled\nGP ADMX file name: MSEdge.admx",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not said whether the existing viewer-selection policies affect this refresh.",
+      "where": "Governance controls: final paragraph",
+      "type": "admin-path",
+      "claim": "PdfViewerOutOfProcessIframeEnabled is an Edge Group Policy setting in MSEdge.admx.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF viewer visual refresh 516043 rollout version channel default policy disable. Read roadmap, NewPDFReaderEnabled, PdfViewerOutOfProcessIframeEnabled and Stable/Beta PDF entries; none links those selectors or OOPIF architecture to this specific refresh.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
+      "quote": "GP unique name: PdfViewerOutOfProcessIframeEnabled\nGP ADMX file name: MSEdge.admx",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The recorded roadmap modification timestamp is 2026-12-04T23:12:53.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T23:12:53\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T02:05:22.434Z",
+    "at": "2026-12-09T02:12:52.256Z",
     "summary": {
       "links": 8,
-      "unreachable": 0,
+      "unreachable": 7,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -792,38 +803,38 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -832,66 +843,78 @@
         "side": "ui",
         "governs": "Whether Edge opens PDF files in its built-in viewer",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Always open PDF files externally"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Always open PDF files externally"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether Edge opens PDF files in its built-in viewer",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Whether Edge uses the Adobe Acrobat powered built-in PDF reader",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Whether Edge uses the Adobe Acrobat powered built-in PDF reader",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Whether the PDF viewer uses the out-of-process iframe (OOPIF) or GuestView architecture",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Use out-of-process iframe PDF Viewer"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Use out-of-process iframe PDF Viewer"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether the PDF viewer uses the out-of-process iframe (OOPIF) or GuestView architecture",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/pdfvieweroutofprocessiframeenabled",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -899,6 +922,12 @@
   "history": [
     {
       "date": "2026-12-05",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
       "status": "verified",
       "version": 1,
       "model": "gpt-6.1-sol"

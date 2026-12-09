@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "December CY2026"
 risk: "medium"
 cost: "variable"
@@ -110,7 +110,7 @@ controls:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "Select Work IQ API for custom apps and agents in the policy's services. The request body sets periodLimit and perUserLimit."
+    note: "Select Work IQ API for custom apps and agents in the policy's services. The request body sets periodLimit and perUserLimit. This Microsoft Graph API is beta, is subject to change, and is not supported for production applications."
   - governs: "Whether organisers and users can transcribe meetings"
     scope: "user"
     ui:
@@ -124,8 +124,8 @@ controls:
     note: "Work IQ does not start transcription; an app receives a transcript only while transcription is running."
 confidence: "high"
 created: "2026-11-15"
-updated: "2026-12-04"
-roadmapModified: "2026-12-04T00:17:04"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-15"
     note: "New briefing: Work IQ real-time Teams transcripts, with setting effective 14 November 2026."
@@ -159,19 +159,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
-version: 7
+  - date: "2026-12-09"
+    note: "General availability target moved to January CY2027; the spending-policy Graph call now notes it is a beta API not supported in production; removed a consumption-review step that had no control row."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 89 statements not yet confirmed"
+version: 8
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
-  version: 7
+  date: "2026-12-09"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 89
+  confirmed: 89
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "38eec9f9b07ea0ad9d201a626e124dcf"
+  hash: "d1a04ba314319d42394ec9452fa11ba5"
 ---
 
 ## What's changing
@@ -182,7 +186,7 @@ The [developer guide](https://learn.microsoft.com/microsoft-365/copilot/extensib
 
 A **WorkIQ access** setting in the Teams admin centre controls this. It is separate from Microsoft Graph transcript access and off by default. Microsoft's [admin page](https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts) says the setting takes effect on 14 November 2026, and that organisations whose apps already received real-time transcripts had to turn it on before then to keep them working.
 
-The roadmap lists the item as In development, with preview and general availability both targeted for December CY2026. Microsoft Learn already documents the capability as available in public preview, and warns that features, schemas and payload fields can change before general availability.
+The roadmap lists the item as In development, with preview targeted for December CY2026 and general availability for January CY2027. Microsoft Learn already documents the capability as available in public preview, and warns that features, schemas and payload fields can change before general availability.
 
 ## Why it matters
 
@@ -238,7 +242,6 @@ If nobody acts, nothing flows: WorkIQ access is off by default and Work IQ reque
 - Check that transcription is allowed in the meeting policies of the pilot's organisers.
 
 ### After rollout
-- Review Work IQ API consumption by service, policy and user in Copilot > Cost management.
 - Re-check which app registrations hold consent for WorkIQAgent.Ask.
 - Turn WorkIQ access off to withdraw access quickly, expecting transcripts in progress to continue until each meeting ends.
 
@@ -252,7 +255,7 @@ If nobody acts, nothing flows: WorkIQ access is off by default and Work IQ reque
 <tr><td data-label="Control"><strong>Whether apps and agents can receive real-time meeting transcripts through Work IQ</strong><br><small>Tenant</small><br><small class="controls__note">Off by default. The organiser's organisation's setting applies. The parameter needs the latest Teams PowerShell module.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting settings › Transcript API access › WorkIQ access <a href="https://learn.microsoft.com/microsoftteams/meeting-transcript-api-access#manage-work-iq-access-to-real-time-transcripts" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingConfiguration -Identity Global -EnableWorkIQTranscriptAccess $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which apps hold admin consent for the Work IQ delegated permission</strong><br><small>App</small><br><small class="controls__note">The permission is WorkIQAgent.Ask. The request body sets clientId, consentType, resourceId and scope. Programmatic grants are not subject to review or confirmation and take effect immediately.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Entra ID › App registrations › All applications › app › Manage › API permissions › Grant admin consent <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent#grant-admin-consent-in-app-registrations-pane" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/v1.0/oauth2PermissionGrants</code> <a href="https://learn.microsoft.com/entra/identity/enterprise-apps/grant-admin-consent" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Work IQ MCP policy on or off for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Transcript subscriptions use the create_entity, do_action and delete_entity tools, which the policy must allow. Changes can take up to 24 hours.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Monthly Copilot Credit limits for users of Work IQ API</strong><br><small>Group</small><br><small class="controls__note">Select Work IQ API for custom apps and agents in the policy's services. The request body sets periodLimit and perUserLimit.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Define the policy scope › Identity › Select agents and services › Work IQ API for custom apps and agents › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Monthly Copilot Credit limits for users of Work IQ API</strong><br><small>Group</small><br><small class="controls__note">Select Work IQ API for custom apps and agents in the policy's services. The request body sets periodLimit and perUserLimit. This Microsoft Graph API is beta, is subject to change, and is not supported for production applications.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Define the policy scope › Identity › Select agents and services › Work IQ API for custom apps and agents › Set limits and alerts <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether organisers and users can transcribe meetings</strong><br><small>User</small><br><small class="controls__note">Work IQ does not start transcription; an app receives a transcript only while transcription is running.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -272,9 +275,8 @@ cost: Variable. Work IQ API usage is billed in Copilot Credits through usage-bas
 impact: Low. Until an admin enables it nobody notices; afterwards it reaches the users of the specific apps the organisation consents to and the transcribed meetings they join.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; controls[3].note / command: PATCH /beta/copilot/costManagement/spendingPolicies/{id} updates policy limits through periodLimit and perUserLimit. | Found: APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported. ... The following properties can be updated: displayName, periodLimit, perUserLimit, and billingMethods. | Fix: Append to controls[3].note: 'This Microsoft Graph API is beta, is subject to change, and is not supported for production applications.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update
-- [contradicted, minor] Governance guidance: After rollout / consistency: The consumption-monitoring checklist step has no corresponding controls-table row. | Found: Checklist: 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' Controls rows cover transcript access, app consent, MCP policy, spending limits and transcription, not consumption monitoring. | Fix: Remove the checklist bullet 'Review Work IQ API consumption by service, policy and user in Copilot > Cost management.' It names a monitoring control that has no table row.
+- [supported, minor] Cost and licensing: Limit / cost: Users who reach a spending limit lose access to the policy's agents and services for the rest of the month. | Found: When users hit the limit, they lose access to agents and services for the rest of the month until credits reset on the first of the month. | Fix: Add: 'Microsoft's monitoring guidance also says a running task that exceeds a per-user limit can complete without interruption.' Cite https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-monitor-spending#consumption-tab, which states: 'If a running task exceeds the per-user limit, it can complete without interruption.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

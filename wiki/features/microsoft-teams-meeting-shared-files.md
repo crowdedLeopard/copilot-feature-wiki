@@ -4,9 +4,9 @@ slug: "microsoft-teams-meeting-shared-files"
 roadmapId: 570427
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Preview targeted for January CY2027, release for February CY2027: users add files and links to a Teams meeting, which are shared with all participants and used by Facilitator for grounding. Default and controls are not yet documented."
+summary: "Preview targeted for January CY2027 and release for February CY2027: users add files and links to a Teams meeting, which are shared with all participants and used by Facilitator for grounding. Default and controls are not yet documented."
 status: "in-development"
-releasePhase: ["General Availability","Preview","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Mac","Web"]
 targetDate: "February CY2027"
@@ -18,9 +18,9 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before using Teams, according to Manage Teams licenses. Licensing specific to Meeting Shared Files is not yet published."
+  notes: "Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Except for joining Teams meetings anonymously, each user must have a Teams license to use Teams, per Manage Teams licenses. Licensing specific to Meeting Shared Files is not yet published."
 audiences: ["m365-admin","service-owner","security"]
-tags: ["teams","facilitator","m365-copilot","knowledge-grounding","microsoft-365-files","sharing","oversharing","meeting-policy"]
+tags: ["teams","facilitator","m365-copilot","knowledge-grounding","microsoft-365-files","sharing","oversharing"]
 sources:
   - title: "Microsoft 365 Roadmap: Microsoft Teams: Meeting Shared Files"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570427"
@@ -31,14 +31,11 @@ sources:
   - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
-  - title: "Use app centric management to manage access to apps"
-    url: "https://learn.microsoft.com/microsoftteams/app-centric-management"
-    kind: "learn"
   - title: "Manage Teams licenses"
     url: "https://learn.microsoft.com/microsoftteams/user-access"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-facilitator-in-gcc","teams-ai-generated-meeting-memory","meeting-policy","microsoft-teams-default-meeting-templates","meeting-transcripts"]
+related: ["oversharing","guest-access","external-access","sensitivity-labels"]
 controls:
   - governs: "Whether Facilitator is allowed or blocked for the organisation"
     scope: "tenant"
@@ -55,11 +52,11 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no such setting at the time of writing (November 2026); the feature is still In development."
+    note: "Microsoft Learn documents no such setting at the time of writing (December 2026); the feature is still In development."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:18:46"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-20"
     note: "New briefing: Meeting Shared Files is known only from the roadmap item (target January CY2027); Facilitator's allow or block control is the only documented lever."
@@ -75,47 +72,51 @@ changes:
     note: "Corrected after the independent check: added the Teams licence requirement from Manage Teams licenses; the After rollout step now refers to the tenant-level Facilitator control. Dates now match the roadmap: preview January CY2027, target February CY2027."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
-version: 3
+  - date: "2026-12-09"
+    note: "Re-checked against Microsoft Learn in December 2026: release phases now match the roadmap (General Availability and Preview); Meeting Shared Files still has no Learn page or admin setting."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+version: 4
 verification:
   status: "verified"
-  date: "2026-12-08"
-  version: 3
+  date: "2026-12-09"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b72f47ff62e0318c168bc7de04afca9b"
+  hash: "55112e74e718b876ff53f3584bcaf03d"
 ---
 
 ## What's changing
 
-Meeting Shared Files lets users add files and links to a Teams meeting so they are easy to reach and are shared automatically with all meeting participants. The roadmap item also says AI in the meeting, such as the Facilitator agent, uses these files for targeted grounding (answering from a chosen set of content) to answer questions and enhance skill functionality.
+Meeting Shared Files lets users add files and links to a Teams meeting so they are easy to reach, and shares that content automatically with all meeting participants. The roadmap item also says AI in the meeting, such as the Facilitator agent, uses these files for targeted grounding (answering from a chosen set of content) to answer questions and enhance skill functionality.
 
-Microsoft Learn does not describe Meeting Shared Files yet, so what follows about its behaviour is the roadmap's description. Which file locations are supported, how sharing is granted, whether sensitivity labels or external participants are handled, and where users add the files are not stated at the time of writing (November 2026).
+Microsoft Learn does not describe Meeting Shared Files at the time of writing (December 2026), so what follows about its behaviour is the roadmap's description. Which file locations are supported, how participants are given access, how external participants are treated and where in Teams users add the files are not yet documented.
 
-The roadmap item lists the status as In development, with a preview target of January CY2027 and a target of February CY2027. Release phases are General Availability, Preview and Targeted Release, platforms are Desktop, Mac and Web, and the cloud is Worldwide (Standard Multi-Tenant). These dates are targets, not commitments.
+The roadmap item lists the status as In development, with a preview target of January CY2027 and a target of February CY2027. Release phases are General Availability and Preview, platforms are Desktop, Mac and Web, and the cloud is Worldwide (Standard Multi-Tenant). These dates are targets, not commitments.
 
-Facilitator itself is documented. Microsoft's Facilitator page describes it as an agent that acts like an assistant in meetings: if a user prompts Facilitator, all users can view that communication and Facilitator's response in the meeting conversation.
+Facilitator itself is documented. Microsoft's Facilitator page describes it as acting like an assistant in users' meetings: if a user prompts Facilitator, all users can view that communication, and Facilitator displays its response within the meeting's conversation for everyone to see. The page lists AI-powered Q&A from meeting and web content among Facilitator's generally available capabilities, and does not yet mention files added to a meeting.
 
 ## Why it matters
 
 This feature puts user-added content in front of every participant and in front of an AI agent whose answers everyone in the meeting can read. The roadmap says users add the content; it does not identify which meeting roles can do so.
 
-Microsoft has not stated what happens on arrival, so plan on the basis that no source says existing behaviour changes, and watch the roadmap item and Message center for the rollout notice. Decide now who in your organisation hosts meetings with sensitive material, and what you will tell them before the target month.
+Microsoft has not stated what happens on arrival, so plan on the basis that no source says existing behaviour changes, and watch the roadmap item and Message center for the rollout notice. Decide now who in your organisation hosts meetings with sensitive material, and what you will tell them before the preview month.
 
 ## Risk assessment
 
 **Data exposure**
 - The roadmap says added files and links are shared automatically with all meeting participants. Microsoft has not said whether this grants access to the underlying file, or how it treats external, guest or anonymous participants. Confirm this before telling organisers it is safe for confidential files.
-- Facilitator's Q&A responses are visible to everyone in the meeting, per the Facilitator page. An answer grounded on a shared file could therefore show its content to all participants.
-- The Facilitator page says it is currently not supported in external chats and meetings. Whether Meeting Shared Files is limited the same way is not stated.
+- Facilitator's responses are visible to everyone in the meeting, per the Facilitator page. An answer grounded on a shared file could therefore show its content to all participants.
+- The Facilitator page says Facilitator currently isn't supported in external chats and meetings. Whether Meeting Shared Files is limited the same way is not stated.
 
 **Security & identity**
 - Microsoft Learn does not say which identity Facilitator uses to read the files, or whether sensitivity labels or retention labels on a file are respected. Treat both as items to confirm.
-- The Facilitator page says the meeting settings Prevent copy and paste and Watermarks are not applied to Facilitator's responses or AI-generated notes, so a shared file's content can reach participants through an answer without those meeting protections.
+- The Facilitator page says the meeting settings Prevent copy and paste and Watermarks aren't applied to Facilitator's responses or AI-generated notes, so a shared file's content can reach participants through an answer without those meeting protections.
 
 **Autonomy & actions**
 - The roadmap describes Facilitator using the files to answer questions and to enhance skill functionality. Microsoft has not said which skills read the files or whether any write actions result.
@@ -125,24 +126,24 @@ Microsoft has not stated what happens on arrival, so plan on the basis that no s
 
 ## Cost and licensing
 
-Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Its prerequisites are an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, and the page says only licensed users can initiate Facilitator; unlicensed users can see others' prompts and Facilitator's responses.
+Microsoft's Facilitator page says Facilitator is included with a Microsoft Copilot license and subject to available capacity. Its prerequisites are an eligible Microsoft 365 base licence, an eligible Teams licence and a Microsoft Copilot licence, and the page says only licensed users can initiate Facilitator; unlicensed users can see others' prompts to Facilitator and Facilitator's responses.
 
-Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before using Teams, according to Manage Teams licenses.
+Except for joining Teams meetings anonymously, each user in the organisation must have a Teams license before they can use Teams, according to Manage Teams licenses.
 
 A price, meter or licence specific to Meeting Shared Files is not yet published. The roadmap item names Microsoft Teams and Microsoft Copilot (Microsoft 365) as the products. The known indirect cost is admin and communication time for users and organisers.
 
 ## Scope
 
-The roadmap item lists the Worldwide (Standard Multi-Tenant) cloud only, with Desktop, Mac and Web as platforms. It lists no other clouds; the item does not state whether the feature will be offered elsewhere.
+The roadmap item lists the Worldwide (Standard Multi-Tenant) cloud only, with Desktop, Mac and Web as platforms and General Availability and Preview as release phases. It lists no other clouds and does not state whether the feature will be offered elsewhere.
 
-The roadmap describes users adding files and links, meeting participants receiving them, and Facilitator in the meeting using them. The Facilitator page says users need the Facilitator licence prerequisites above, and Loop experiences in Teams for Facilitator in meetings turned on, to use Facilitator in a meeting. Whether Meeting Shared Files itself has those prerequisites is not stated.
+The roadmap describes users adding files and links, meeting participants receiving them, and Facilitator in the meeting using them. The Facilitator page says users need the licensing prerequisites above, and Loop experiences in Teams for Facilitator in meetings turned on, to use Facilitator. Whether Meeting Shared Files itself has those prerequisites is not stated.
 
 ## Governance guidance
 
 ### Before rollout
 - Confirm with your Microsoft contact or in Message center how files shared to a meeting are granted to participants, and whether external participants receive them.
-- Check whether Facilitator is allowed in the Teams admin center, because it is allowed by default, and decide whether the groups that handle sensitive meetings should keep it.
-- Brief meeting organisers that anything they add to a meeting is intended to reach all participants.
+- Check whether Facilitator is allowed in the Teams admin center, because it is allowed by default, and decide whether your organisation should keep it before files can be added to meetings.
+- Brief meeting organisers that anything added to a meeting is intended to reach all participants.
 
 ### At rollout
 - Watch the roadmap item and Message center for the rollout notice and any admin setting that ships with the feature.
@@ -150,7 +151,7 @@ The roadmap describes users adding files and links, meeting participants receivi
 
 ### After rollout
 - Review support requests about files visible to the wrong participants and decide whether to allow or block Facilitator for the organisation.
-- Re-read the Facilitator and meeting policy pages for a setting that governs the feature, and add it to your runbook if one appears.
+- Re-read the Facilitator page for a setting that governs the feature, and add it to your runbook if one appears.
 
 ## Governance controls
 
@@ -160,20 +161,20 @@ The roadmap describes users adding files and links, meeting participants receivi
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Facilitator is allowed or blocked for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Governs Facilitator, not Meeting Shared Files. The reference calls IsBlocked the tenant app state, but its Example 3 describes $true as unblocking; confirm the intended state before using automation.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Facilitator › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/facilitator-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>A tenant switch for Meeting Shared Files</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (November 2026); the feature is still In development.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>A tenant switch for Meeting Shared Files</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026); the feature is still In development.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No setting for Meeting Shared Files itself is documented on Microsoft Learn at the time of writing (November 2026). The table documents Facilitator's availability as an alternative lever, and it governs whether Facilitator is available, not whether users can add files to a meeting.
+No setting for Meeting Shared Files itself is documented on Microsoft Learn at the time of writing (December 2026). The table documents Facilitator's availability as an alternative lever, and it governs whether Facilitator is available, not whether users can add files to a meeting.
 
-Per the Facilitator page, Facilitator is allowed by default, and if all apps are blocked for the organisation Facilitator is also blocked. Facilitator access for groups can be managed with app-centric management. In tenants migrated to app-centric management, app permission policies are no longer available. Whether blocking Facilitator also stops it using Meeting Shared Files is not stated.
+Per the Facilitator page, Facilitator is allowed by default, and if all apps are blocked for the organisation Facilitator is also blocked. The same page says app centric management can also be used to allow and block Facilitator, create policies and assign users. Whether blocking Facilitator also stops it using Meeting Shared Files is not stated.
 
 ## Open questions
 
 - Is Meeting Shared Files on by default, and will an admin setting or meeting policy control it? Watch Message center and the Teams admin center documentation.
 - How is access to a shared file granted to participants, and are external, guest or anonymous participants included?
 - Do sensitivity labels, retention labels and Restricted Content Discovery affect files that Facilitator uses for grounding?
-- Is any licence beyond the Facilitator prerequisites needed to add or see shared files?
+- Is any licence beyond a Teams licence needed to add or see shared files, and beyond the Facilitator prerequisites for Facilitator to use them?
 
 <!-- rationale
 risk: Medium. The roadmap says content added to a meeting is shared automatically with all participants and used by AI in the meeting, and Microsoft Learn documents no setting for the feature yet.

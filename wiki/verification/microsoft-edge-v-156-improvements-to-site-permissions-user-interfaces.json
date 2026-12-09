@@ -3,7 +3,7 @@
   "roadmapId": 552598,
   "title": "Microsoft Edge: redesigned site permission prompts, Page Info dialog and Settings pages in version 156",
   "status": "verified",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,24 +22,35 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: its roadmap facts, release history, policy paths and registry settings are supported. The notification policies' Microsoft-account exclusions are correctly stated, and independent searches confirmed the reported documentation gaps.",
+  "summary": "The briefing passes: its roadmap facts, release history, policy paths and registry settings are supported. The updated Beta notes retain the described feature, and the notification policies' Microsoft-account exclusions are correctly stated.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing; Scope",
+      "where": "title; front matter: products; What's changing",
       "type": "record",
-      "claim": "The roadmap status is Launched.",
+      "claim": "This roadmap item concerns improvements to site permission interfaces in Microsoft Edge version 156.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"title\": \"Microsoft Edge: v.156 - Improvements to site permissions user interfaces\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -47,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is October CY2026.",
@@ -58,7 +69,18 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -69,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists the Web platform.",
@@ -80,32 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "title; front matter: products",
-      "type": "record",
-      "claim": "The item concerns Microsoft Edge version 156 site permission interface improvements.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"title\": \"Microsoft Edge: v.156 - Improvements to site permissions user interfaces\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap provides no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "What's changing; summary; rationale: impact",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Site permissions now look and work consistently on websites requesting permissions and in Settings.",
+      "claim": "Permissions now look and work consistently on websites requesting them and in Settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "They now look and work consistently both on websites that request permissions and in Settings.",
@@ -114,53 +114,53 @@
     },
     {
       "n": 9,
-      "where": "What's changing; summary; title",
-      "type": "record",
-      "claim": "The change alters the Omnibox on websites requesting permissions.",
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The redesign changes permission interfaces in the Omnibox.",
       "status": "supported",
-      "source": "roadmap record",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "On a website that is requesting permissions, there are changes to the Omnibox and the Page Info dialog",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing; summary; title",
-      "type": "record",
-      "claim": "The change alters the Page Info dialog on websites requesting permissions.",
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "The redesign changes the Page Info dialog.",
       "status": "supported",
-      "source": "roadmap record",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "On a website that is requesting permissions, there are changes to the Omnibox and the Page Info dialog",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; summary; title",
-      "type": "record",
-      "claim": "Permissions become easier to see and modify in Settings.",
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Permissions are easier to see and modify in Settings.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "permissions will be easier to see and modify in Settings.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "permissions are easier to see and modify in Settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft documents Page Info as the list opened by selecting the lock icon in the address bar.",
+      "claim": "Microsoft describes Page Info as the list opened by selecting the lock icon in the address bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
-      "quote": "This list appears when you select the lock icon in the address bar.",
+      "quote": "using various widgets and toggles in the **page info** dropdown. This list appears when you select the lock icon in the address bar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft says users rarely use the site permission Settings page directly.",
+      "claim": "Microsoft says users rarely use the site permissions Settings page directly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
       "quote": "Users rarely use the Settings page directly",
@@ -169,20 +169,20 @@
     },
     {
       "n": 14,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft says users instead make permission choices while browsing through the Page Info widgets and toggles.",
+      "claim": "Users instead make permission choices while browsing through Page Info widgets and toggles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
-      "quote": "instead they make choices while browsing and using various widgets and toggles in the page info dropdown.",
+      "quote": "instead they make choices while browsing and using various widgets and toggles in the **page info** dropdown.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing: first paragraph",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Permission prompts and buttons also appear at the right edge of the address bar.",
+      "claim": "Permission prompts or buttons also appear at the right edge of the address bar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
       "quote": "You can also use the various prompts or buttons at the right-edge of the address bar.",
@@ -191,7 +191,7 @@
     },
     {
       "n": 16,
-      "where": "What's changing: second paragraph; Scope: Release",
+      "where": "What's changing; Scope: Release",
       "type": "date",
       "claim": "Stable version 156.0.4314.42 is dated October 22, 2026.",
       "status": "supported",
@@ -203,11 +203,11 @@
     {
       "n": 17,
       "where": "summary; What's changing; Scope: Users",
-      "type": "behaviour",
-      "claim": "The Stable version 156 release notes list the redesign as a feature update.",
+      "type": "availability",
+      "claim": "The Stable version 156 notes list the permissions redesign as a feature update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-      "quote": "Feature Updates\n1. Improvements to site permissions user interfaces. Site permissions are changing to better align with user expectations.",
+      "quote": "### Feature Updates\n\n- **Improvements to site permissions user interfaces**.",
       "severity": null,
       "fix": null
     },
@@ -224,42 +224,75 @@
     },
     {
       "n": 19,
-      "where": "What's changing: third paragraph",
+      "where": "What's changing",
       "type": "date",
-      "claim": "The February 19, 2026 version 146 Beta release notes described the same permission interface improvements.",
+      "claim": "The Beta version 146 notes described these improvements on February 19, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 146.0.3856.13: February 19, 2026\nImprovements to site permissions user interfaces. To better align with user expectations, site permissions are changing to look and work both in context on a website",
+      "quote": "Version 146.0.3856.13: February 19, 2026\n\nFixed various bugs and performance issues, feature updates, policy updates, and web platform release notes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing: third paragraph",
+      "where": "What's changing",
       "type": "date",
-      "claim": "The March 13, 2026 version 146 Stable release notes described the same improvements.",
+      "claim": "The Stable version 146 notes described these improvements on March 13, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 146.0.3856.59: March 13, 2026 (Stable)\nImprovements to site permissions user interfaces. Site permissions have been redesigned to better align with user expectations.",
+      "quote": "Version 146.0.3856.59: March 13, 2026 (Stable)",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing: third paragraph; Open questions: rollout history",
+      "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The version 146 Stable notes marked this change as a controlled feature rollout.",
+      "claim": "The Stable version 146 permissions redesign was marked as a controlled feature rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Improvements include changes to the Omnibox and Page Info dialog, and permissions are easier to review and modify in Settings.\nNote: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
+      "quote": "Improvements include changes to the Omnibox and Page Info dialog, and permissions are easier to review and modify in Settings.\n\n    **Note:** This is a controlled feature rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: defaultState; Why it matters: arrives with browser update",
+      "where": "What's changing; controls[0].note",
+      "type": "absence",
+      "claim": "The Stable version 156 policy updates list no new policy for the redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge site permissions design policy 156 disable; opened Stable 156 Feature Updates and Policy Updates and the Edge policy reference. The only new policy listed is RemixAvailability; none governs the permission design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn describes the redesign in release-note sentences without showing its new screens.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge site permissions redesigned Page Info managed policy Settings screenshots permissions interfaces. Opened Stable, Beta and archived Stable notes, per-site configuration and the policy reference; found no new-screen walkthrough.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Scope: Out of scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not enumerate which individual permissions the redesigned screens cover.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge site permissions redesigned Page Info managed policy Settings screenshots permissions interfaces. Read the redesign entries in Stable 156, Beta 156, Stable 146 and Beta 146, plus per-site configuration; none enumerates covered permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters",
       "type": "default",
-      "claim": "The redesign is on for its intended users with the browser update, rather than requiring an administrator to enable it.",
+      "claim": "The redesign arrives with the browser update without an administrator enabling it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
       "quote": "Site permissions are changing to better align with user expectations. They now look and work consistently both on websites that request permissions and in Settings.",
@@ -267,142 +300,21 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 26,
       "where": "controls[0]; summary; Why it matters; Scope; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no admin UI or automation policy to keep the previous permission prompt and Page Info design.",
+      "claim": "No administrator control to retain the previous permission prompts or Page Info design is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Edge 156 site permissions redesign policy disable previous Page Info; site permission redesign policy rollback registry. Read Edge policy reference matches for permission, design and Settings, Stable/Beta notes and per-site configuration; no redesign switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].note; What's changing: second paragraph",
-      "type": "absence",
-      "claim": "The version 156 Stable policy updates list no new policy for this redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Version 156.0.4314.42\" \"New policies\". Read the Stable release's Policy Updates: the new policy is RemixAvailability; the deprecated policies concern autofill and the PDF reader, not this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing: second paragraph",
-      "type": "absence",
-      "claim": "Learn describes this redesign in release-note text without showing the new screens.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge site permissions redesign screens permissions; Edge 156 site permissions new screens. Read Stable/Beta/archived notes and per-site configuration; found release-note descriptions and a general Page Info screenshot, not new-screen documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Scope: Out of scope; Open questions: permissions",
-      "type": "absence",
-      "claim": "Microsoft has not listed the individual permissions covered by the redesigned screens.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge 156 site permissions new screens permissions policy managed display rollout default; Microsoft Edge site permissions redesign screens permissions. Read release notes, per-site configuration and policy reference; none enumerates permissions covered by this redesign.",
+      "quote": "Searched: site:learn.microsoft.com/deployedge \"site permissions\" \"design\" policy 156 disable. Opened Edge policy reference, per-site configuration, Stable 156 and Beta 156 notes; no UI or registry policy retaining the old design was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented how these redesigned screens display a permission set by policy.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge 156 site permissions new screens permissions policy managed display rollout default; site permission redesign Page Info policy rollback registry managed permission indicators. Read release notes, per-site configuration and policy references; no redesigned managed-state display found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Scope: Users",
-      "type": "absence",
-      "claim": "Microsoft supplies no more detailed user scope for the version 156 redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Edge 156 site permissions new screens permissions policy managed display rollout default. Read the Stable and Beta feature entries and version 146 rollout entry; no more detailed version 156 user population or exclusions are stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.model; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model for this change is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser licensing free price site permissions 156; Microsoft Edge for Business browser free no additional cost license. Read Edge for Business and feature release notes; found no licence requirement covering this redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "The cited Edge release notes and Edge for Business page name no licence or charge for the browser or this redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser licensing free price site permissions 156; Edge for Business browser free no additional cost license. Read Edge for Business and the cited release-note entries; no browser or redesign licence/charge is named there.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter is documented for this redesign.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser licensing free price site permissions 156; Microsoft Edge for Business browser free no additional cost license. Read Edge for Business and feature release notes; neither documents metered consumption for the permission UI redesign.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters: permission prompts; Risk assessment",
-      "type": "behaviour",
-      "claim": "A website can request location access, which users can grant through a permission prompt.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-      "quote": "Set whether websites can track users' physical locations. You can allow tracking by default ('AllowGeolocation'), deny it by default ('BlockGeolocation'), or ask the user each time a website requests their location ('AskGeolocation').",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Why it matters: permission prompts; Risk assessment",
-      "type": "behaviour",
-      "claim": "A website can request permission to display notifications.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-      "quote": "have the user be asked each time a website wants to show a notification ('AskNotifications').",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters: other device features",
-      "type": "behaviour",
-      "claim": "Site permissions also govern access to other device features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-      "quote": "SerialAllowUsbDevicesForUrls | Automatically grant sites permission to connect to USB serial devices",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Why it matters: Default policies",
+      "where": "Why it matters; Governance guidance",
       "type": "applicability",
-      "claim": "Microsoft documents Default policies that control the default behaviour of a setting.",
+      "claim": "Many Edge policies containing Default control the default behaviour of a setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
       "quote": "There are also many policies (whose names contain \"Default\") that control the default behavior for a given setting.",
@@ -410,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Why it matters: ForUrls policies",
+      "n": 28,
+      "where": "Why it matters",
       "type": "applicability",
-      "claim": "ForUrls policies allow or block browser behaviour according to the site's URL.",
+      "claim": "Edge ForUrls policies allow or block behaviour according to a site's URL.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
       "quote": "search for \"ForUrls\" to find the policies that allow and block behavior based on the loaded site's URL.",
@@ -421,21 +333,43 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 29,
       "where": "Why it matters; rationale: risk",
       "type": "absence",
       "claim": "The version 156 policy updates deprecate no content settings policy.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Version 156.0.4314.42\" \"New policies\" and \"Policy updates\" \"Deprecated\". Read the complete deprecated list: AutofillAddressEnabled, AutofillCreditCardEnabled and NewPDFReaderEnabled; no Content settings policy is listed.",
+      "quote": "Searched: deprecated policies in Stable 156 Policy Updates; compared with Content settings in the Edge policy reference. The deprecated policies are AutofillAddressEnabled, AutofillCreditCardEnabled and NewPDFReaderEnabled, not content settings policies.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "n": 30,
+      "where": "Why it matters; Risk assessment; controls[1].governs",
       "type": "applicability",
-      "claim": "Existing per-site settings and policies govern the permissions users can grant, independently of this interface redesign.",
+      "claim": "DefaultNotificationsSetting determines whether websites may display desktop notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
+      "quote": "Set whether websites can display desktop notifications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment; controls[3].governs",
+      "type": "applicability",
+      "claim": "DefaultGeolocationSetting determines whether websites may track users' physical locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
+      "quote": "Set whether websites can track users' physical locations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
+      "type": "applicability",
+      "claim": "Site permission choices remain governed by user settings or the applicable content settings policies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
       "quote": "In Microsoft Edge, most per-site permissions are controlled using settngs and policies expressed using a simple syntax with limited wild-card support.",
@@ -443,43 +377,76 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Microsoft describes interface changes rather than a new autonomous capability.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "On a website that is requesting permissions, there are changes to the Omnibox and the Page Info dialog and permissions will be easier to see and modify in Settings.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
+      "n": 33,
       "where": "controls[1].ui",
       "type": "admin-path",
-      "claim": "Default notification setting is at Administrative Templates > Microsoft Edge > Content settings > Default notification setting.",
+      "claim": "The notification default is at Administrative Templates > Microsoft Edge > Content settings > Default notification setting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-      "quote": "Group Policy (ADMX) info\nGP name: Default notification setting\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
+      "quote": "GP name: Default notification setting\n- GP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 34,
       "where": "controls[1].api",
       "type": "command",
-      "claim": "DefaultNotificationsSetting is a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "The notification default registry value is DefaultNotificationsSetting, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-      "quote": "Registry settings\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: DefaultNotificationsSetting\nValue type: REG_DWORD",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: DefaultNotificationsSetting\n- Value type: REG\\_DWORD",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 35,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The notification block list is at Administrative Templates > Microsoft Edge > Content settings > Block notifications on specific sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
+      "quote": "GP name: Block notifications on specific sites\n- GP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "The notification block list uses SOFTWARE\\Policies\\Microsoft\\Edge\\NotificationsBlockedForUrls with numbered REG_SZ values.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\NotificationsBlockedForUrls\n- Path (Recommended): N/A\n- Value name: 1, 2, 3, ...\n- Value type: List of REG\\_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "The geolocation default is at Administrative Templates > Microsoft Edge > Content settings > Default geolocation setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
+      "quote": "GP name: Default geolocation setting\n- GP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "The geolocation default registry value is DefaultGeolocationSetting, REG_DWORD, under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): N/A\n- Value name: DefaultGeolocationSetting\n- Value type: REG\\_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
       "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "DefaultNotificationsSetting value 1 allows sites to show notifications.",
+      "claim": "Notification policy value 1 allows desktop notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
       "quote": "AllowNotifications (1) = Allow sites to show desktop notifications",
@@ -487,10 +454,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[1].note; Risk assessment: Security & identity",
+      "n": 40,
+      "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "DefaultNotificationsSetting value 2 blocks sites from showing notifications.",
+      "claim": "Notification policy value 2 blocks desktop notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
       "quote": "BlockNotifications (2) = Don't allow any site to show desktop notifications",
@@ -498,10 +465,10 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 41,
       "where": "controls[1].note",
       "type": "behaviour",
-      "claim": "DefaultNotificationsSetting value 3 asks each time a site wants to show notifications.",
+      "claim": "Notification policy value 3 asks each time a website wants to display notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
       "quote": "AskNotifications (3) = Ask every time a site wants to show desktop notifications",
@@ -509,21 +476,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 42,
       "where": "controls[1].note",
       "type": "default",
-      "claim": "If DefaultNotificationsSetting is unconfigured, notifications are allowed by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-      "quote": "If you don't configure this policy, notifications are allowed by default",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "controls[1].note; Why it matters: unset policies",
-      "type": "behaviour",
-      "claim": "Users can change the notification setting when its default policy is unconfigured.",
+      "claim": "If DefaultNotificationsSetting is not configured, notifications are allowed by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
       "quote": "If you don't configure this policy, notifications are allowed by default, and the user can change this setting.",
@@ -531,10 +487,21 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 43,
+      "where": "controls[1].note; Why it matters",
+      "type": "behaviour",
+      "claim": "The user may change the notification setting when its default policy is unconfigured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
+      "quote": "If you don't configure this policy, notifications are allowed by default, and the user can change this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Default notification setting does not apply to a Microsoft-account profile.",
+      "claim": "DefaultNotificationsSetting does not apply to a profile signed in with a Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
       "quote": "Applies to a profile that is signed in with a Microsoft account: No",
@@ -542,32 +509,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "Block notifications on specific sites is at Administrative Templates > Microsoft Edge > Content settings > Block notifications on specific sites.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "Group Policy (ADMX) info\nGP name: Block notifications on specific sites\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "controls[2].api",
-      "type": "command",
-      "claim": "NotificationsBlockedForUrls uses the registry key SOFTWARE\\Policies\\Microsoft\\Edge\\NotificationsBlockedForUrls with numbered REG_SZ values.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "Registry settings\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\NotificationsBlockedForUrls\nValue name: 1, 2, 3, ...\nValue type: List of REG_SZ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
+      "n": 45,
       "where": "controls[2].governs; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "NotificationsBlockedForUrls blocks notification display for sites matching its URL patterns.",
+      "type": "applicability",
+      "claim": "NotificationsBlockedForUrls specifies URL patterns for sites that may not display notifications.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
       "quote": "Allows you to create a list of url patterns to specify sites that aren't allowed to display notifications.",
@@ -575,32 +520,32 @@
       "fix": null
     },
     {
-      "n": 51,
+      "n": 46,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "Sites without a notification block-list rule fall back to DefaultNotificationsSetting when it is configured.",
+      "claim": "Sites without a notification block-list override use DefaultNotificationsSetting when it is set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "If you don't set this policy, the global default value is used for all sites. This default value is from the DefaultNotificationsSetting policy if it's set, or from the user's personal configuration.",
+      "quote": "If you don't set this policy, the global default value is used for all sites. This default value is from the [DefaultNotificationsSetting](defaultnotificationssetting) policy if it's set, or from the user's personal configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
+      "n": 47,
       "where": "controls[2].note; Governance controls",
       "type": "behaviour",
-      "claim": "The fallback notification configuration is the user's personal configuration when the default policy is not set.",
+      "claim": "Without a notification block-list override or a configured default policy, the user's personal configuration supplies the notification default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "This default value is from the DefaultNotificationsSetting policy if it's set, or from the user's personal configuration.",
+      "quote": "This default value is from the [DefaultNotificationsSetting](defaultnotificationssetting) policy if it's set, or from the user's personal configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 48,
       "where": "controls[2].note; Governance controls; Governance guidance: After rollout",
       "type": "applicability",
-      "claim": "Block notifications on specific sites does not apply to a profile signed in with a Microsoft account.",
+      "claim": "NotificationsBlockedForUrls does not apply to a profile signed in with a Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
       "quote": "Applies to a profile that is signed in with a Microsoft account: No",
@@ -608,32 +553,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "controls[3].ui",
-      "type": "admin-path",
-      "claim": "Default geolocation setting is at Administrative Templates > Microsoft Edge > Content settings > Default geolocation setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-      "quote": "Group Policy (ADMX) info\nGP name: Default geolocation setting\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Content settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "controls[3].api",
-      "type": "command",
-      "claim": "DefaultGeolocationSetting is a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-      "quote": "Registry settings\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: DefaultGeolocationSetting\nValue type: REG_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 49,
       "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "DefaultGeolocationSetting value 1 allows location tracking.",
+      "claim": "Geolocation policy value 1 allows location tracking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "AllowGeolocation (1) = Allow sites to track users' physical location",
@@ -641,10 +564,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "controls[3].note; Risk assessment: Security & identity",
+      "n": 50,
+      "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "DefaultGeolocationSetting value 2 blocks location tracking.",
+      "claim": "Geolocation policy value 2 blocks location tracking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "BlockGeolocation (2) = Don't allow any site to track users' physical location",
@@ -652,10 +575,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 51,
       "where": "controls[3].note",
       "type": "behaviour",
-      "claim": "DefaultGeolocationSetting value 3 asks when a site requests location.",
+      "claim": "Geolocation policy value 3 asks whenever a site requests location tracking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "AskGeolocation (3) = Ask whenever a site wants to track users' physical location",
@@ -663,10 +586,10 @@
       "fix": null
     },
     {
-      "n": 59,
+      "n": 52,
       "where": "controls[3].note",
       "type": "default",
-      "claim": "AskGeolocation is used when DefaultGeolocationSetting is unconfigured.",
+      "claim": "An unconfigured DefaultGeolocationSetting uses AskGeolocation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "If you don't configure this policy, 'AskGeolocation' is used and the user can change it.",
@@ -674,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "controls[3].note; Why it matters: unset policies",
+      "n": 53,
+      "where": "controls[3].note; Why it matters",
       "type": "behaviour",
-      "claim": "Users can change the geolocation setting when its default policy is unconfigured.",
+      "claim": "The user may change the geolocation setting when its default policy is unconfigured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "If you don't configure this policy, 'AskGeolocation' is used and the user can change it.",
@@ -685,10 +608,10 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls: Microsoft-account applicability",
+      "n": 54,
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Default geolocation setting applies to a profile signed in with a Microsoft account.",
+      "claim": "DefaultGeolocationSetting applies to profiles signed in with a Microsoft account.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "Applies to a profile that is signed in with a Microsoft account: Yes",
@@ -696,147 +619,224 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls: mandatory policies",
+      "n": 55,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Default notification setting can be mandatory but not recommended.",
+      "claim": "DefaultNotificationsSetting can be mandatory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-      "quote": "Can be mandatory: Yes\nCan be recommended: No",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "DefaultNotificationsSetting cannot be recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
+      "quote": "Can be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "DefaultNotificationsSetting applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "NotificationsBlockedForUrls can be mandatory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "NotificationsBlockedForUrls cannot be recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
+      "quote": "Can be recommended: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "NotificationsBlockedForUrls applies per profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
+      "quote": "Per Profile: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "DefaultGeolocationSetting can be mandatory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
+      "quote": "Can be mandatory: Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "DefaultGeolocationSetting cannot be recommended.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
+      "quote": "Can be recommended: No",
       "severity": null,
       "fix": null
     },
     {
       "n": 63,
-      "where": "controls[1].scope; Governance controls: per-profile policies",
+      "where": "controls[3].scope; Governance controls",
       "type": "applicability",
-      "claim": "Default notification setting applies per profile.",
+      "claim": "DefaultGeolocationSetting applies per profile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
       "quote": "Per Profile: Yes",
       "severity": null,
       "fix": null
     },
     {
       "n": 64,
-      "where": "Governance controls: mandatory policies",
+      "where": "Scope: Configuration",
       "type": "behaviour",
-      "claim": "Block notifications on specific sites can be mandatory but not recommended.",
+      "claim": "The notification default Group Policy setting is provided by MSEdge.admx.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "Can be mandatory: Yes\nCan be recommended: No",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
+      "quote": "GP ADMX file name: MSEdge.admx",
       "severity": null,
       "fix": null
     },
     {
       "n": 65,
-      "where": "Governance controls: per-profile policies",
-      "type": "applicability",
-      "claim": "Block notifications on specific sites applies per profile.",
+      "where": "Scope: Configuration",
+      "type": "behaviour",
+      "claim": "The notification block-list Group Policy setting is provided by MSEdge.admx.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "Per Profile: Yes",
+      "quote": "GP ADMX file name: MSEdge.admx",
       "severity": null,
       "fix": null
     },
     {
       "n": 66,
-      "where": "Governance controls: mandatory policies",
+      "where": "Scope: Configuration",
       "type": "behaviour",
-      "claim": "Default geolocation setting can be mandatory but not recommended.",
+      "claim": "The geolocation default Group Policy setting is provided by MSEdge.admx.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-      "quote": "Can be mandatory: Yes\nCan be recommended: No",
+      "quote": "GP ADMX file name: MSEdge.admx",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[3].scope; Governance controls: per-profile policies",
+      "where": "Governance controls",
       "type": "applicability",
-      "claim": "Default geolocation setting applies per profile.",
+      "claim": "Other permissions have policies in the Content settings section of the Edge policy reference.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-      "quote": "Per Profile: Yes",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
+      "quote": "[DefaultWebBluetoothGuardSetting](microsoft-edge-policies/defaultwebbluetoothguardsetting) | Control use of the Web Bluetooth API",
       "severity": null,
       "fix": null
     },
     {
       "n": 68,
-      "where": "Scope: Configuration",
-      "type": "behaviour",
-      "claim": "Default notification setting is supplied in the MSEdge.admx administrative template.",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "A licensing entitlement for this permission-interface redesign is not published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-      "quote": "GP unique name: DefaultNotificationsSetting\nGP ADMX file name: MSEdge.admx",
+      "source": null,
+      "quote": "Searched: Microsoft Edge browser licensing price site permissions feature license free; \"Microsoft Edge for Business\" \"license\" \"free\". Read Edge for Business and Stable/Beta feature notes; results named no licensing entitlement for the redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 69,
-      "where": "Governance controls: other permissions",
-      "type": "behaviour",
-      "claim": "Other permissions have policies in the Content settings section of the Edge policy reference.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The cited Edge release notes and Edge for Business page name no browser or redesign licence or charge.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
-      "quote": "Most of the relevant settings are listed in the Group Policy for Content Settings section.",
+      "source": null,
+      "quote": "Searched: Microsoft Edge browser licensing price site permissions feature license free. Opened Stable, Beta and archived Stable notes and Edge for Business; no browser or redesign licence or charge was stated there. Optional MAM prerequisites do not license this redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 70,
-      "where": "Open questions: policy to delay or retain previous design",
-      "type": "behaviour",
-      "claim": "Microsoft has provided policies to manage other Edge experience changes.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented for the permission-interface redesign.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Admins can manage the experience using the NewPDFReaderEnabled policy, which controls the default viewer in Edge for Windows",
+      "source": null,
+      "quote": "Searched: Microsoft Edge browser licensing price site permissions feature license free; site:learn.microsoft.com/deployedge \"Microsoft Edge\" \"site permissions\" \"license\" \"meter\". Read Edge for Business and the feature release notes; no redesign meter was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 71,
-      "where": "Scope: Configuration",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Block notifications on specific sites is supplied in the MSEdge.admx administrative template.",
+      "claim": "Microsoft describes permission-interface improvements rather than a new autonomous capability.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-      "quote": "GP unique name: NotificationsBlockedForUrls\nGP ADMX file name: MSEdge.admx",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
+      "quote": "On a website that is requesting permissions, there are changes to the Omnibox and the Page Info dialog, and permissions are easier to see and modify in Settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 72,
-      "where": "Scope: Configuration",
-      "type": "behaviour",
-      "claim": "Default geolocation setting is supplied in the MSEdge.admx administrative template.",
+      "where": "Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "How the redesigned screens display a permission set by policy is not yet documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-      "quote": "GP unique name: DefaultGeolocationSetting\nGP ADMX file name: MSEdge.admx",
+      "source": null,
+      "quote": "Searched: Microsoft Edge site permissions redesigned Page Info managed policy Settings screenshots permissions interfaces. Read Stable/Beta redesign notes, per-site configuration and three policy references; none explains the redesigned managed-permission presentation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 73,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft uses Omnibox to refer to the address bar.",
+      "where": "Scope: Users",
+      "type": "absence",
+      "claim": "Microsoft does not give a more detailed user scope for the redesign than its listing in Stable version 156.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Moving Managed Site Indicator (Briefcase icon) into the lock icon in the address bar omnibox.",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 156 site permissions user interfaces Omnibox Page Info October 22 2026. Read Stable 156 and Beta 156 feature entries and the roadmap; none specifies a narrower user cohort for this redesign.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T03:50:58.865Z",
+    "at": "2026-12-09T02:12:51.065Z",
     "summary": {
       "links": 10,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 3,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 3,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -847,48 +847,48 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-stable-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/per-site-configuration-by-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-for-business",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -897,44 +897,54 @@
         "side": "ui",
         "governs": "Whether websites can display notifications by default",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Content settings",
           "Default notification setting"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Content settings",
+          "Default notification setting"
+        ]
       },
       {
         "index": 1,
         "side": "api",
         "governs": "Whether websites can display notifications by default",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultnotificationssetting",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Sites that are not allowed to display notifications",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Content settings",
           "Block notifications on specific sites"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Content settings",
+          "Block notifications on specific sites"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Sites that are not allowed to display notifications",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/notificationsblockedforurls",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry key",
         "found": false
       },
@@ -943,23 +953,28 @@
         "side": "ui",
         "governs": "Whether websites can track users' physical location by default",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Content settings",
           "Default geolocation setting"
         ],
-        "missing": []
+        "missing": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Content settings",
+          "Default geolocation setting"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Whether websites can track users' physical location by default",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/defaultgeolocationsetting",
-        "reachable": true,
+        "reachable": false,
         "token": "Registry value",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -987,6 +1002,12 @@
       "date": "2026-12-08",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

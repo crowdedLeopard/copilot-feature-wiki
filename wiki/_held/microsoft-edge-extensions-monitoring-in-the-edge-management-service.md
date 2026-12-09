@@ -137,18 +137,20 @@ changes:
     note: "Corrected extension requests: from Edge 160, extensions blocked by ID can't be requested; added the EdgeManagementExtensionsFeedbackEnabled registry policy with its prerequisites, and the self-hosting hybrid-join guidance."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-09"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 89
+  confirmed: 88
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "fad0a29a75fd41ec6ffd19a9c680f490"
 ---
 
@@ -248,4 +250,10 @@ EdgeManagementExtensionsFeedbackEnabled (rows 2 and 5) controls whether Edge let
 risk: Low. Nothing is collected until an administrator turns on two toggles; turning them on sends extension reports to the Edge management service.
 cost: Low. No licence or meter specific to extensions monitoring is published; the known cost is administrator time to review the inventory and the request queue.
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
+-->
+
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Scope: Clouds / availability: Microsoft Learn states that the Edge management service is currently unavailable to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace the second sentence of Scope's Clouds bullet with: "Learn states that the Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers." Keep the roadmap's Worldwide (Standard Multi-Tenant) statement unchanged; service availability does not establish feature availability in GCC. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

@@ -1,0 +1,1191 @@
+{
+  "slug": "channels",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Teams channels: who can create private and shared channels, and who can reach them?",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "1 blocking finding (claim 55)"
+    ]
+  },
+  "counts": {
+    "claims": 87,
+    "confirmed": 85,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the storage question is presented as undocumented, although Microsoft's SharePoint storage guidance covers channel sites and says all sites draw from the organisation's storage pool. The Teams policy controls are supported; the Entra route needs completing and the compliance checklist names controls absent from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Create private channels is at Teams > Teams policies > policy > Edit > Create private channels in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "go to Teams > Teams policies.\nSelect the policy by clicking to the left of the policy name, and then click Edit.\nCreate private channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowPrivateChannelCreation $false prohibits private-channel creation through that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "-AllowPrivateChannelCreation\nDetermines whether a user is allowed to create a private channel. Set this to TRUE to allow. Set this FALSE to prohibit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Create shared channels is at Teams > Teams policies > policy > Edit > Create shared channels in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "go to Teams > Teams policies.\nSelect the policy by clicking to the left of the policy name, and then click Edit.\nCreate shared channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowSharedChannelCreation $false controls shared-channel creation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "[-AllowSharedChannelCreation <Boolean>]\nThis cmdlet allows you to update existing policies of this type.\nTeam owners can create shared channels for people within and outside the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Invite external users to shared channels is at Teams > Teams policies > policy > Edit in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "Select the policy by clicking to the left of the policy name, and then click Edit.\nInvite external users to shared channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowChannelSharingToExternalUser $false controls external invitations to shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "[-AllowChannelSharingToExternalUser <Boolean>]\nOwners of a shared channel can invite external users to join the channel if Microsoft Entra external sharing policies are configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Join external shared channels is at Teams > Teams policies > policy > Edit in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "Select the policy by clicking to the left of the policy name, and then click Edit.\nJoin external shared channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Set-CsTeamsChannelsPolicy -Identity <policy name> -AllowUserToParticipateInExternalSharedChannel $false controls participation in external shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "[-AllowUserToParticipateInExternalSharedChannel <Boolean>]\nUsers and teams can be invited to external shared channels if Microsoft Entra external sharing policies are configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "The Entra route to partner-specific B2B direct connect starts Entra ID > External Identities > Cross-tenant access settings > Organizational settings > Add organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-cloud-settings",
+      "quote": "Browse to Entra ID > External Identities > Cross-tenant access settings, then select Organizational settings.\nSelect Add organization.",
+      "severity": "minor",
+      "fix": "The printed steps are correct but stop at adding a partner, not setting direct connect. Use docs https://learn.microsoft.com/entra/external-id/cross-tenant-access-settings-b2b-direct-connect and the existing-partner route 'Entra ID > External Identities > Cross-tenant access settings > Organizational settings > organization > Inbound access > B2B direct connect > Customize settings > External users and groups > Access status'. In the note add: 'For outbound settings, open Outbound access > B2B direct connect > Customize settings > Users and groups > Access status.' The current citation documents cross-cloud B2B collaboration, not the remaining direct-connect settings."
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "PATCH /v1.0/policies/crossTenantAccessPolicy/partners/{tenant-id} updates partner B2B direct connect using b2bDirectConnectInbound and b2bDirectConnectOutbound.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/policies/crossTenantAccessPolicy/partners/90e29127-71ad-49c7-9ce8-db3f41ea06f1\nb2bDirectConnectInbound\nb2bDirectConnectOutbound",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Channels are sections inside a team organised around topics or projects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "Channels are dedicated sections within a team to keep conversations organized by specific topics, projects, disciplines—whatever works for your team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Channels bring together conversation, files and apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "Files that you share in a channel (on the Files tab) are stored in SharePoint.\nChannels are most valuable when extended with apps that include tabs, connectors, and bots",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Every channel has one parent team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels",
+      "quote": "Channel is hosted under a host team | ✔️ | ✔️",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Standard channels are visible to all team members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "Channels can be open to all team members (standard channels)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Private-channel access is restricted to channel members who already belong to the team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Only the users on the team who are owners or members of the private channel can access the channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Shared-channel members need not belong to the parent team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Shared channels in Microsoft Teams create collaboration spaces where you can invite people who aren't in the team. Only the users who are owners or members of the shared channel can access the channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Guests can participate in standard channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "Guests can participate in the channel. | Yes | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Guests can participate in private channels if they belong to the team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Anyone, including guests, can be added as a member of a private channel as long as they're existing members of the team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: Three types; Risks and limits: Guests and external participants",
+      "type": "behaviour",
+      "claim": "Microsoft Entra guest accounts cannot be added to shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "guests (people with Microsoft Entra guest accounts in your organization) can't be added to a shared channel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "B2B direct connect external participants cannot participate in standard channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "External participants (B2B Direct Connect) can participate in the channel. | No | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "B2B direct connect external participants cannot participate in private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "External participants (B2B Direct Connect) can participate in the channel. | No | No | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: Three types; Risks and limits: Guests and external participants",
+      "type": "behaviour",
+      "claim": "External participants join shared channels using Microsoft Entra B2B direct connect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "you can invite people outside your organization to participate in a shared channel by using Microsoft Entra B2B direct connect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Standard-channel files are stored in the team's SharePoint site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels",
+      "quote": "Standard | All team members by default | Ideal for team-wide collaboration where agents or tabs must be available to everyone | Team’s SharePoint site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Each private channel has its own SharePoint site for files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Each private channel has its own SharePoint site. The separate site is to ensure access to private channel files is restricted to only members of the private channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is: Three types",
+      "type": "behaviour",
+      "claim": "Each shared channel has its own SharePoint site for files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Each shared channel has its own SharePoint site. The separate site is to ensure access to shared channel files is restricted to only members of the shared channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: Three types",
+      "type": "role",
+      "claim": "Team owners set members' permissions to create standard channels in team settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+      "quote": "Team owners can manage team-wide settings directly in Teams. Settings include the ability to add a team picture, set permissions across team members for creating standard, private, and shared channels",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: Three types; controls[0]",
+      "type": "role",
+      "claim": "Team owners and members can create private channels subject to policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "Create private channels | When On, team owners and members can create private channels. (Team owners can control if members can create private channels in each team.)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: Three types",
+      "type": "role",
+      "claim": "Guests cannot create private channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "By default, any team owner or team member can create a private channel. Guests can't create them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; What it is: Three types",
+      "type": "role",
+      "claim": "Only team owners can create shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Only team owners can create a shared channel. Team members can't create them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What it is; Risks and limits: The type cannot be changed later",
+      "type": "behaviour",
+      "claim": "A private channel remains linked to its parent team and cannot be moved to another team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "When a private channel is created, it links to the parent team and can't be moved to a different team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is; Risks and limits: The type cannot be changed later",
+      "type": "behaviour",
+      "claim": "A shared channel remains linked to its parent team and cannot be moved to another team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "When a shared channel is created, it links to the parent team and can't be moved to a different team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What it is; Risks and limits: The type cannot be changed later",
+      "type": "behaviour",
+      "claim": "Private channels cannot be converted to another channel type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "It isn't possible to convert a private channel to another channel type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is; Risks and limits: The type cannot be changed later",
+      "type": "behaviour",
+      "claim": "Shared channels cannot be converted to standard or private channels, or vice versa.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/why-use-a-shared-channel-versus-other-channel-types-in-microsoft-teams-e6ad61d0-6b3f-4e1b-baac-63e2978bd92e",
+      "quote": "You can't change a shared channel into a standard or private channel and vice versa. Once you create a shared channel, you can't change its host team.",
+      "severity": "minor",
+      "fix": "Add the supporting Microsoft Support page to sources: https://support.microsoft.com/office/why-use-a-shared-channel-versus-other-channel-types-in-microsoft-teams-e6ad61d0-6b3f-4e1b-baac-63e2978bd92e (it currently opens 'Create a standard, private, or shared channel in Microsoft Teams'). The cited shared-channels Learn page explicitly covers conversion to standard, but this page also states conversion to private is impossible."
+    },
+    {
+      "n": 34,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Private-channel SharePoint site membership is synchronised with channel membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Membership to the site owner and member groups are kept in sync with the membership of the private channel within Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Shared-channel SharePoint site membership is synchronised with channel membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Membership to the site owner and member groups are kept in sync with the membership of the shared channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Private-channel site permissions cannot be managed independently through SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Site permissions for a private channel site can't be managed independently through SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Shared-channel site permissions cannot be managed independently through SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Site permissions for a shared channel site can't be managed independently through SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Compliance copies of private-channel messages are delivered to the group mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Compliance copies of messages sent in a private channel are now delivered to the group mailbox (instead of mailbox of all private channel members).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Shared-channel messages are stored in a dedicated channel system mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Shared channel messages are stored in a dedicated system mailbox associated with the Shared channel rather than the group mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].note; What it is; Governance controls",
+      "type": "behaviour",
+      "claim": "Within policy permissions, team owners can enable or disable member creation of private channels in the team's Settings tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Once you set the policies, team owners can turn off or turn on the ability for members to create private channels in the Settings tab for a team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[4].note; What it is; Governance controls",
+      "type": "applicability",
+      "claim": "External shared-channel collaboration requires both organisations to allow B2B direct connect through cross-tenant access settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview",
+      "quote": "B2B direct connect is possible only when both organizations allow access to and from the other organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "External chat, calls and meetings are distinct from shared-channel external collaboration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide",
+      "quote": "Guest accounts aren't used as part of external chat and meetings. External participants remain signed in to their organization or to Skype and can communicate directly with people in your organization. They don't have access to your teams or channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Users automatically receive the global channels policy unless assigned a custom policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "Users in your organization will automatically get the global policy unless you create and assign a custom policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "By default any team owner or member can create a private channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "By default, any team owner or team member can create a private channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "Shared channels are enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Shared channels are enabled by default in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters",
+      "type": "default",
+      "claim": "External collaboration in shared channels is disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide",
+      "quote": "While shared channels is turned on by default in Teams, external collaboration with shared channels is disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Team owners cannot see a shared channel's files, conversations or member list unless they belong to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Team owners can't see the files in a shared channel or the conversations and member list of a shared channel unless they're members of that shared channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Admins do not have private-channel site access unless they are channel members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "People in the parent team and admins don't have access unless they're also channel members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams is licensed through qualifying Microsoft 365 offerings or a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Standard channels are included features of Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nChannels - Standard | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Private channels are included features of Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nChannels - Private | Yes | Yes^3^ | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Shared channels are included features of Teams Business and Enterprise plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nChannels - Shared | Yes | Yes | Yes | No | No | Yes^4^",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The Teams service description lists shared channels as unavailable in GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nChannels - Shared | Yes | Yes | Yes | No | No | Yes^4^",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The Teams service description lists shared channels as unavailable in DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education\nChannels - Shared | Yes | Yes | Yes | No | No | Yes^4^",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: storage sentence; Open questions: storage",
+      "type": "absence",
+      "claim": "How private and shared channel sites count against tenant SharePoint storage remains undocumented and an open question.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/manage-site-collection-storage-limits",
+      "quote": "By default, your SharePoint storage is available in a central pool from which all sites can draw.\nIn the left column, select the site, or for a channel site, select the link in the Channel sites column.",
+      "severity": "blocker",
+      "fix": "Replace the final sentence of Cost and licensing with 'Private and shared channel sites draw from the organisation's pooled SharePoint storage, like other SharePoint sites.' Cite https://learn.microsoft.com/sharepoint/manage-site-collection-storage-limits and remove the first Open questions bullet. Although the current sentence limits its absence to Microsoft's channel pages, the linked open question incorrectly leaves a storage rule unresolved when SharePoint's storage documentation expressly covers channel sites."
+    },
+    {
+      "n": 56,
+      "where": "controls[2].note; Risks and limits: Turning off external sharing",
+      "type": "behaviour",
+      "claim": "Existing external members or teams retain shared-channel access when AllowChannelSharingToExternalUser is FALSE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "If the channel has been shared with an external member or team, they will continue to have access to the channel even if this parameter is set to FALSE.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits: Turning off external sharing",
+      "type": "behaviour",
+      "claim": "New members of a team participating in an external shared channel retain access even when AllowUserToParticipateInExternalSharedChannel is FALSE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "If a team in your organization is part of an external shared channel, new team members will have access to the channel even if this parameter is set to FALSE.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits: File links outlive membership",
+      "type": "behaviour",
+      "claim": "Removing private-channel or team membership does not revoke separately granted SharePoint item access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Sharing a OneNote notebook in a private channel site is the same as sharing access to any other item. If a user is granted access to a notebook in a private channel through SharePoint, removing the user from the team or private channel doesn't remove the user's access to the notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits: File links outlive membership",
+      "type": "behaviour",
+      "claim": "Removing shared-channel or team membership does not revoke separately granted SharePoint access to files, folders or notebooks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "If a user is granted access to a file, folder, or notebook in a shared channel through SharePoint, removing the user from the team or shared channel won't remove the user's access to the file, folder, or notebook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Ownerless shared channels; What to check",
+      "type": "behaviour",
+      "claim": "If the last owner leaves and no internal member can be promoted, a shared channel remains ownerless until a Teams admin assigns an owner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "If there are no members from your organization to promote, the shared channel remains ownerless. A Teams admin has to manually assign a channel owner. Consider adding more than one owner to avoid this situation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: Guests and external participants",
+      "type": "applicability",
+      "claim": "Teams guest access must be enabled to invite external shared-channel participants despite their not using guest accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "While shared channels with external participants don't use guest accounts, guest access in Teams must be enabled to invite them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: Compliance reach ends at your tenant",
+      "type": "applicability",
+      "claim": "Admins cannot place an external shared-channel participant on legal hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Admins can't place an external participant on hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: Compliance reach ends at your tenant",
+      "type": "applicability",
+      "claim": "Information barrier policies do not apply to users participating externally in another organisation's shared channel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "If users are external participants in another organization's shared channel, information barrier policies don't apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: Labels and Conditional Access",
+      "type": "applicability",
+      "claim": "Shared channels and their SharePoint sites inherit the parent team's sensitivity label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Shared channels and their associated SharePoint sites inherit the label from the parent team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits: Labels and Conditional Access",
+      "type": "applicability",
+      "claim": "IP-based Conditional Access for shared channels is enforced at the SharePoint file level rather than blocking channel access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "IP-based policies are supported at the SharePoint file level. So an external participant could access shared channel from a restricted location, but be blocked when trying to open a file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits: Limits",
+      "type": "behaviour",
+      "claim": "Private channels count towards the overall support limit of up to 1,000 channels per team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "private channels are included in the overall support limit of up to 1,000 channels per team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: Limits",
+      "type": "availability",
+      "claim": "Tenants in special cloud environments are currently excluded from that private-channel enhancement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Currently, this excludes tenants in special cloud environments - for those tenants, the enhanced functionality comes later this year.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Grant-CsTeamsChannelsPolicy assigns custom channel policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamschannelspolicy?view=teams-ps",
+      "quote": "The Grant-CsTeamsChannelsPolicy allows you to assign specific policies to users that have been created in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Get-CsTeamsChannelsPolicy retrieves existing channel policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamschannelspolicy?view=teams-ps",
+      "quote": "The Get-CsTeamsChannelsPolicy returns policies that are available for use within your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Editing or assigning a channels policy can take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "After you edit the global policy or assign a policy, it may take 24 hours for changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls",
+      "type": "admin-path",
+      "claim": "The new Teams admin center experience places this policy under Settings & policies > Custom Policies for users and groups > Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "To access this policy in the new experience, navigate to Settings & policies -> Custom Policies for users and groups -> Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "B2B direct connect initially blocks all inbound and outbound access for external tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview",
+      "quote": "Initially, Microsoft Entra ID blocks all inbound and outbound B2B direct connect capabilities by default for all external Microsoft Entra tenants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[4].note; Governance controls",
+      "type": "role",
+      "claim": "Microsoft's portal procedure for adding a partner starts with signing in as at least a Security Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/external-id/cross-cloud-settings",
+      "quote": "Sign in to the Microsoft Entra admin center as at least a Security Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "AllowCreateChannel is a Next Generation channel setting that has no effect yet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "-AllowCreateChannel\nThis setting enables/disables Next Generation Channel creation and editing.\nThis feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "DefaultChannelTypeOnCreation has no effect yet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+      "quote": "-DefaultChannelTypeOnCreation\nThis setting sets the default channel type that users will have available.\nThis feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Teams app availability governance determines which apps are available in shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "Teams apps that are available for your organization are also available in shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Only the tab capability of allowlisted apps is supported by default in shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Only the tab capability of the allowlisted apps listed above is supported by default in shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: Watching; What to check",
+      "type": "command",
+      "claim": "Get-TenantPrivateChannelMigrationStatus checks whether private channels have moved to the new compliance model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "To check if all private channels in your tenant have been moved to the new compliance model, please refer to the PowerShell module: Get-TenantPrivateChannelMigrationStatus (MicrosoftTeams) | Microsoft Learn.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: Watching",
+      "type": "applicability",
+      "claim": "Actions corresponding to existing audit events are audited in shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "All the actions performed for existing audit events are audited in shared channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Why it matters; What to check",
+      "type": "applicability",
+      "claim": "Team-scoped retention policies reach the team's channels, including shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Admins can apply a retention policy on a team where all channels, including shared channels, inherit the retention policy. Shared channels inherit the policy of the parent team.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Why it matters; What to check",
+      "type": "applicability",
+      "claim": "Team-scoped DLP policies reach the team's channels, including shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Admins can apply Microsoft Purview DLP policies to a team where all channels, including shared channels, inherit the policy. Shared channels inherit the policy of the host organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "What to check: final bullet; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the checklist tells the reader to review has a controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm retention and DLP policies scoped to teams cover the private and shared channels in those teams.\nWho can create private channels\nWho can create shared channels\nWhich external organisations can connect to shared channels through B2B direct connect",
+      "severity": "minor",
+      "fix": "Remove the final What to check bullet about retention and DLP policies: neither control has a row in the table. Do not add rows as part of this correction."
+    },
+    {
+      "n": 83,
+      "where": "controls[2].governs; What it is; Governance controls",
+      "type": "role",
+      "claim": "When policy allows it, shared-channel owners and members can invite external participants from organisations with a configured trust.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "When On, owners and members of shared channels can invite external participants from organizations where a cross-organization trust has been configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "The hosting organisation's Teams policies apply in its external shared channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "When On, users can participate in shared channels created by other organizations where a cross-organization trust has been configured. Teams policies for the other organization apply to these channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[0..3].scope; What it is; Governance controls",
+      "type": "applicability",
+      "claim": "The four Teams channel settings belong to a channels policy assigned to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-policies",
+      "quote": "The following policies are available for channels in Teams:\nCreate private channels\nCreate shared channels\nInvite external users to shared channels\nJoin external shared channels\nYou can assign a policy directly to users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Teams manages a private channel's SharePoint site lifecycle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/private-channels",
+      "quote": "Teams manages the lifecycle of the private channel site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "What it is",
+      "type": "behaviour",
+      "claim": "Teams manages a shared channel's SharePoint site lifecycle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/shared-channels",
+      "quote": "Teams manages the lifecycle of the shared channel site.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-09T02:12:44.932Z",
+    "summary": {
+      "links": 13,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/private-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/shared-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamschannelspolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamschannelspolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/platform/build-apps-for-shared-private-channels",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/external-id/b2b-direct-connect-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/external-id/cross-cloud-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can create private channels",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Create private channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can create private channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Who can create shared channels",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Create shared channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Who can create shared channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether shared channel owners and members can invite external participants",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Invite external users to shared channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether shared channel owners and members can invite external participants",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether users can join shared channels hosted by other organisations",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-policies",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams policies",
+          "Edit",
+          "Join external shared channels"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can join shared channels hosted by other organisations",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamschannelspolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsChannelsPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which external organisations can connect to shared channels through B2B direct connect",
+        "docs": "https://learn.microsoft.com/entra/external-id/cross-cloud-settings",
+        "reachable": true,
+        "segments": [
+          "Entra ID",
+          "External Identities",
+          "Cross-tenant access settings",
+          "Organizational settings",
+          "Add organization"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which external organisations can connect to shared channels through B2B direct connect",
+        "docs": "https://learn.microsoft.com/graph/api/crosstenantaccesspolicyconfigurationpartner-update?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/policies/crossTenantAccessPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

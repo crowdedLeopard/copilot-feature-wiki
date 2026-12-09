@@ -102,18 +102,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "db155125c5bf0a2858b9af0742b73ea0"
 ---
 
@@ -206,8 +208,10 @@ cost: Low. Summaries run in Microsoft 365 Copilot Chat, which Microsoft describe
 impact: Medium. Users browsing in Edge for Business with a work profile see a new prompt in the address bar; Microsoft has not stated whether it shows by default or how often.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: closing paragraph / availability: The management service is not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace the final sentence with 'The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Group Policy exposes Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions. | Found: GP name: Enable Copilot address bar suggestions; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: Use 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions' in controls[0].ui.path and the rendered table. The scope selection and Policies node are documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge, already cited. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Group Policy path is Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions. | Found: GP name: Enable Copilot address bar suggestions GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: Use 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Enable Copilot address bar suggestions' in controls[0].ui.path and the rendered table. The omitted scope selection and Policies node are documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge, already cited. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotaddressbarsuggestionsenabled
 -->

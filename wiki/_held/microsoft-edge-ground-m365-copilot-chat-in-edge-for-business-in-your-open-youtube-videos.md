@@ -93,18 +93,20 @@ changes:
     note: "Corrected the rollout line, which no longer says the feature was first noted in Edge Beta 146, and removed an unsupported statement that the YouTube content Copilot reads is public rather than organisational data."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-09"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
-  confirmed: 67
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "ff994120e1b3f41900809188205b599a"
 ---
 
@@ -196,4 +198,10 @@ Policies set through the Microsoft Edge management service are overridden by a c
 risk: Low. The feature reads YouTube videos the user has open, and Microsoft documents it as governed by the existing EdgeEntraCopilotPageContext policy, which can switch off Copilot's access to video transcripts.
 cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and lists Copilot Chat in Edge as a way to reach it; no separate charge for video grounding is published.
 impact: Medium. Users who open Copilot Chat in the Edge for Business side pane while watching YouTube notice it; administrators see no new setting.
+-->
+
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Scope: Configuration; Governance controls table / availability: The Microsoft Edge management service is not available to customers with GCC plans. | Found: The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers. It is currently not available for GCC High or Department of Defense (DoD) customers. | Fix: Replace 'not available to GCC plans' in controls[1].note and the corresponding table note with 'available in public preview for GCC; not available for GCC High or DoD'. Replace 'is not available to customers with GCC plans' in Scope with 'is available in public preview for GCC customers but is not available for GCC High or DoD customers'. Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-service. This describes management-service availability, not availability of YouTube grounding in government clouds. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

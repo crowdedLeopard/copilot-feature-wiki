@@ -52,18 +52,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 31 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 30 statements not yet confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 29 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-09"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 30
-  confirmed: 28
+  claims: 29
+  confirmed: 25
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "b75be3e9f2aec262e7e32f4f40341f60"
 ---
 
@@ -149,9 +151,11 @@ cost: Low. The only cost the sources show is admin and service desk time; licens
 impact: Low. Users notice it only when they open Page Info on a website that completes qualified certificate verification.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action. | Found: Searched: Microsoft Edge QWAC qualified certificate verification browsing behavior actions data collection. Read roadmap, TLS verification, Beta notes, Policies and returned privacy excerpts; none states that this feature takes no action. | Fix: Replace 'No change: the feature displays information and takes no action.' with 'The roadmap item describes additional identity information in Page Info; it describes no action taken on behalf of the user.'
-- [unsupported, major] Why it matters: first sentence / behaviour: Most users rarely open Page Info. | Found: Searched: Microsoft Edge Page Info users rarely open usage frequency. Read per-site configuration, privacy and browser usage report excerpts; none establishes Page Info usage frequency. The per-site page says users rarely use Settings directly, not Page Info. | Fix: Replace 'This is a display change in a part of the browser most users rarely open.' with 'The roadmap describes additional identity information in Page Info.'
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet, so its behaviour is known only from the roadmap. | Found: Microsoft Edge will support Qualified Website Authentication Certificates (QWACs), allowing users to view verified organization identity information in Page Info for websites that successfully complete qualified certificate verification. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.' with 'Microsoft Learn now describes this feature in the Edge Beta Channel release notes for version 160.0.4443.8 (December 8, 2026).' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel
+- [contradicted, blocker] What's changing: second paragraph; Scope: Rollout; Open questions; Governance guidance: Before rollout / availability: Microsoft has not published which Edge version introduces qualified website identity information. | Found: ## Version 160.0.4443.8: December 8, 2026 | Fix: Remove 'which Edge version brings it,' from What's changing. In Scope replace 'The Edge version and any controlled rollout are not yet published.' with 'Any controlled rollout for this feature is not yet published.' Remove ', and from which Edge version' from the first Open question. Replace the first Before rollout bullet with 'Watch the Microsoft Edge Beta and Stable Channel release notes for further details on qualified website identity information.' The replacement for the preceding documentation-gap finding supplies the documented Beta version; do not present it as a Stable release. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel
+- [unsupported, major] Why it matters: first sentence / behaviour: Most users rarely open Page Info. | Found: Searched: Microsoft Edge Page Info users rarely open usage frequency. Read per-site configuration, privacy and browser usage report excerpts; none establishes Page Info usage frequency. Rare use of Settings is not rare use of Page Info. | Fix: Replace 'This is a display change in a part of the browser most users rarely open.' with 'The roadmap describes additional identity information in Page Info.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action. | Found: Searched: Microsoft Edge QWAC qualified certificate verification browsing behavior actions data collection. Read roadmap, Beta entry, policy reference, TLS verification and privacy excerpts; none states that this feature takes no action. | Fix: Replace 'No change: the feature displays information and takes no action.' with 'The roadmap item describes additional identity information in Page Info; it describes no action taken on behalf of the user.'
 -->

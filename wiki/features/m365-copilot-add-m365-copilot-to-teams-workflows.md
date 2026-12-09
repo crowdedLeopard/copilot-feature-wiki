@@ -4,12 +4,12 @@ slug: "m365-copilot-add-m365-copilot-to-teams-workflows"
 roadmapId: 582104
 topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let Teams workflows use Microsoft 365 Copilot to summarise, generate and transform content, with optional human review steps. Target February CY2027. Default and licensing for this item are not yet published; review Workflows app access now."
+summary: "Microsoft plans to let Teams workflows use Microsoft 365 Copilot to summarise, generate and transform content, with optional human review steps. Target January CY2027. Default and licensing for this item are not yet published; review Workflows app access now."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
-targetDate: "February CY2027"
+targetDate: "January CY2027"
 previewDate: null
 risk: "medium"
 cost: "medium"
@@ -36,6 +36,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot"
     url: "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot"
+    kind: "learn"
+  - title: "Implement a data policy strategy"
+    url: "https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy"
     kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
@@ -100,8 +103,8 @@ controls:
     note: "For AI workflow templates. Learn states the environment has a fixed data policy and tenant or environment-level policies don't apply to it."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:19:29"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-12-05"
     note: "New briefing: Microsoft 365 Copilot steps planned for Teams workflows, with the Workflows app, licence and environment controls Learn documents today."
@@ -115,11 +118,15 @@ changes:
     note: "Corrected the connections wording to 'do not have direct access', reworded the human-review checklist step and added the Microsoft 365 Copilot service description as a source; target date (February CY2027) and platforms (now including Web) follow the updated roadmap record."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
-version: 3
+  - date: "2026-12-09"
+    note: "Added Microsoft Learn's data policy strategy page as the source for tenant data policies applying to the default environment; target date now January CY2027, following the updated roadmap record."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 3
+  status: "verified"
+  date: "2026-12-09"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 66
@@ -127,7 +134,7 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "355c9e4142b440c8dc55034f255d81a5"
+  hash: "16dda72725369bcd76ea00908906d5d3"
 ---
 
 ## What's changing
@@ -136,13 +143,13 @@ Microsoft plans to add Microsoft 365 Copilot to workflows in Microsoft Teams. Th
 
 It builds on two things Learn already documents. The Workflows app in Teams creates flows from a template or from scratch, and flows created in it are always created in the organisation's default Power Platform environment. Separately, the Microsoft 365 Copilot release notes for November 4, 2026 describe **AI Workflows in Workflows app** (roadmap item 500379) as Copilot-powered scheduled prompts, controlled through Teams app management settings and "off by default unless the Workflows app is enabled". Learn's page on the Microsoft 365 environment for recurring Copilot prompts lists AI workflow templates from the Workflows app among the features that run there. Microsoft has not said whether the custom workflows in this item run in that environment or in the default environment.
 
-The roadmap record lists the item as **In development**, targeted for general availability in February CY2027, in Worldwide (Standard Multi-Tenant) only, on Android, Desktop, iOS, Mac and Web. Microsoft has not stated what happens on arrival for this item.
+The roadmap record lists the item as **In development**, targeted for general availability in January CY2027, in Worldwide (Standard Multi-Tenant) only, on Android, Desktop, iOS, Mac and Web. Microsoft has not stated what happens on arrival for this item.
 
 ## Why it matters
 
 This puts Copilot's output into automated processes in Teams, and the roadmap presents human review as a step added when needed rather than a fixed gate. The governance question is less whether Copilot is allowed than which environment and which data policy cover each workflow. For the existing AI workflow templates, Learn says the Microsoft 365 environment has a fixed data policy that tenant-level and environment-level policies do not touch, so a tenant's own Power Platform data policies would not shape those runs.
 
-Microsoft has not stated whether this item is on by default. Until it does, treat access to the Workflows app in the Teams admin center and Microsoft 365 Copilot licence assignment as the levers Learn documents today, and check them before February CY2027.
+Microsoft has not stated whether this item is on by default. Until it does, treat access to the Workflows app in the Teams admin center and Microsoft 365 Copilot licence assignment as the levers Learn documents today, and check them before January CY2027.
 
 ## Risk assessment
 
@@ -175,7 +182,7 @@ Microsoft has not stated whether this item is on by default. Until it does, trea
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the record lists.
 - **Platforms:** Android, Desktop, iOS, Mac and Web.
 - **Prerequisite:** Learn states the Workflows app must be enabled in the Teams admin center for flows to be created in Teams.
-- **Rollout:** general availability targeted for February CY2027; status In development.
+- **Rollout:** general availability targeted for January CY2027; status In development.
 
 ## Governance guidance
 
@@ -220,10 +227,4 @@ The Teams admin center needs the Teams Administrator role. If the organisation i
 risk: Medium. Copilot steps can run inside automated workflows; for the existing AI workflow templates, Learn says tenant and environment data policies do not apply to the environment they run in, and the roadmap makes human review optional.
 cost: Medium. Learn requires a Microsoft 365 Copilot licence for users of the Workflows app's existing AI workflow templates; licensing or any meter specific to this item is not yet published.
 impact: Medium. Users of the Teams Workflows app who hold Microsoft 365 Copilot licences notice it, along with the people and channels their workflows post to.
--->
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: first question / applicability: Tenant data policies can apply to the default Power Platform environment. | Found: A tenant-wide restrictive data policy that applies to all environments in the tenant except some specific environments that they exclude from the policy scope. ... This policy also applies to the default environment. | Fix: Add https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy (Implement a data policy strategy) to sources for the first Open questions item's statement about tenant data policies applying to the default environment. | Source: https://learn.microsoft.com/power-platform/guidance/adoption/dlp-strategy
 -->

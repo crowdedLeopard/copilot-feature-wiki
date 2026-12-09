@@ -5,7 +5,7 @@ roadmapId: 560538
 topic: "m365-copilot"
 products: ["Microsoft Viva","Microsoft Copilot (Microsoft 365)"]
 summary: "Microsoft is rolling out an export of de-identified, per-user agent metrics from the Viva Insights Agent Dashboard to leaders, analysts and admins with company-level access. It is on by default; admins can switch it off in VFAM."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -82,8 +82,8 @@ controls:
     note: "IdentifiableExport is documented for the Agent 365 export (preview), off by default; Global or AI Administrators manage it. Not stated whether it applies to the notice's Copilot agent export."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-08"
-roadmapModified: "2026-10-20T23:00:34"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-17"
     note: "New briefing: agent metrics export from the Viva Insights Agent Dashboard, on by default with a VFAM switch; Learn documents the Agent 365 view only."
@@ -107,19 +107,23 @@ changes:
     note: "MC1288531 updated on 8 December 2026: general availability rollout now runs to the end of December 2026. Added the identification role, the exclusion list and the audit log gap."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 100 statements not yet confirmed"
-version: 4
+  - date: "2026-12-09"
+    note: "Roadmap status is now Rolling out; corrected the VFAM timing note to say a policy set today may not stop exports immediately, since Microsoft allows up to 24 hours."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 4
+  status: "verified"
+  date: "2026-12-09"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 99
-  unconfirmed: 1
+  claims: 97
+  confirmed: 97
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "0560ba6367544fff26723fe0c1700427"
+  hash: "59bda9e3a78f9c5fc16ed545f9ba342b"
 ---
 
 ## What's changing
@@ -130,7 +134,7 @@ Microsoft's notice MC1288531 says the export covers user-level Copilot agent met
 
 Microsoft Learn's page "Export data from the Agent Dashboard (preview)" describes the export for the Agent 365 Dashboard view rather than the Copilot agent data the notice lists. It documents a .zip package of .csv files generated on request, with week-level data for up to the past six months or day-level data for up to the past 28 days, each subject to Agent 365 data availability, and says you can only export data from within the Agent 365 Dashboard view. Separately, the Agent Dashboard page says the public preview of the Copilot Agent Dashboard view ends on January 15, 2027; after that, the view and its associated export will no longer be available, and agent reporting continues through the Agent 365 Dashboard. Treat the Learn export page as the closest documentation, not as a description of the notice's export.
 
-The roadmap item is In development, with a preview target of May CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1288531, updated 8 December 2026, gives public preview rollout from late May 2026 to early June 2026, and general availability (Worldwide) rollout from mid-November 2026 (previously late October) to the end of December 2026 (previously end of November). The notice sets no act-by date.
+The roadmap item is Rolling out, with a preview target of May CY2026 and a general availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. MC1288531, updated 8 December 2026, gives public preview rollout from late May 2026 to early June 2026, and general availability (Worldwide) rollout from mid-November 2026 (previously late October) to the end of December 2026 (previously end of November). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -157,7 +161,7 @@ The files leave the dashboard once downloaded, and they combine per-user rows wi
 **Change & support**
 
 - Expect questions from leaders who find a new Export data icon, and from analysts whose export totals differ from the dashboard: Learn says week-level exports use completed weeks only, while the dashboard can include a partial current week.
-- VFAM changes take up to 24 hours to take effect, so a policy set today will not stop exports immediately.
+- VFAM changes take up to 24 hours to take effect, so a policy set today may not stop exports immediately.
 
 ## Cost and licensing
 
@@ -226,13 +230,4 @@ The VFAM change logs in Microsoft Purview record policy creation, updates and de
 risk: Medium. The export is on by default for eligible users and puts per-user agent data into downloadable files; Microsoft says user identifiers are removed, and Viva Feature Access Management can switch it off.
 cost: Low. No separate price or meter for the export is published; the notice requires at least 50 Microsoft 365 Copilot licenses, so the known cost is admin time to set access and brief users.
 impact: Low. Only users with full company-level Agent Dashboard access can export; Microsoft says group managers limited to their own teams will not have access.
--->
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support / behaviour: The policy propagation warning says a policy set today will not stop exports immediately. | Found: Searched: Viva Agent Metrics Export VFAM policy immediate disable 24 hours. Read Learn export-agent-data, feature-access-management and control-access-admin-center. They give an allowance of up to 24 hours, not a guaranteed minimum delay. | Fix: Replace "so a policy set today will not stop exports immediately" with "so a policy set today may not stop exports immediately". Microsoft gives a maximum propagation window, not a guaranteed minimum delay.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / availability: Microsoft's identification overview lists Agent Dashboard data export identification as Private Preview. | Found: Agent Dashboard data export (Private Preview) | Fix: After this sentence add: "The export page instead says identifiable export is for public preview customers only; Microsoft's pages differ on the preview designation (https://learn.microsoft.com/viva/insights/org-team-insights/export-agent-data)." | Source: https://learn.microsoft.com/viva/insights/identification-copilot-analytics
-- [supported, minor] controls[1].ui; Governance controls: second table row / admin-path: Identification policies can be created through the same Settings > Viva > Settings > Manage feature access > Create a policy route. | Found: From the Microsoft 365 admin center, select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy. | Fix: Keep the cited general VFAM route. Append to the second row's note: "The identification overview gives different navigation: Settings > Viva > Feature access management, and its methods table gives Settings > Org settings > Viva feature access (https://learn.microsoft.com/viva/insights/identification-copilot-analytics)." | Source: https://learn.microsoft.com/viva/control-access-admin-center
 -->

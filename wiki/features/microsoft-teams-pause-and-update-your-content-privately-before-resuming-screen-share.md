@@ -4,13 +4,13 @@ slug: "microsoft-teams-pause-and-update-your-content-privately-before-resuming-s
 roadmapId: 582049
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Presenters in Teams meetings on desktop and Mac will be able to pause a screen share while attendees see the last frame, then resume. No admin setting is documented; tell presenters and the service desk before the January CY2027 target."
+summary: "Presenters in Teams meetings on desktop and Mac will be able to pause a screen share while attendees see the last frame, then resume. No admin setting is documented; tell presenters and the service desk before the January CY2027 preview target."
 status: "in-development"
-releasePhase: ["General Availability"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Mac"]
-targetDate: "January CY2027"
-previewDate: null
+targetDate: "February CY2027"
+previewDate: "January CY2027"
 risk: "low"
 cost: "low"
 impact: "medium"
@@ -64,8 +64,8 @@ controls:
     note: "Per-user policy; default Entire screen. Values: EntireScreen, SingleApplication, Disabled. Decides whether a user can share at all, not whether they can pause."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-03"
-roadmapModified: "2026-12-02T23:58:27"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-12-03"
     note: "New briefing: presenters can pause a screen share in Teams meetings on desktop and Mac, targeted for January CY2027."
@@ -73,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 34 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
-version: 1
+  - date: "2026-12-09"
+    note: "Corrected: the roadmap places only resuming on the sharing toolbar, not pausing; dates updated to the record's Preview target of January CY2027 and General Availability target of February CY2027."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 1
+  status: "verified"
+  date: "2026-12-09"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 37
-  unconfirmed: 1
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "d3cd65727aa1c63ded120bded70dc62f"
+  hash: "e401ea2c157dc0afb3195bcedf668ccb"
 ---
 
 ## What's changing
@@ -94,7 +98,7 @@ Microsoft plans to let presenters pause a screen share during a Teams meeting, c
 
 According to the roadmap item, while a share is paused attendees see the last frame that was shared, so they can keep reading the paused content. The presenter resumes sharing from the sharing toolbar. The item presents pausing as something the presenter chooses during a meeting.
 
-The roadmap item lists the change as In development, with a General Availability target of January CY2027, for the Worldwide (Standard Multi-Tenant) cloud on Desktop and Mac. No Message Center post about it has been supplied.
+The roadmap item lists the change as In development, with a Preview target of January CY2027 and a General Availability target of February CY2027, for the Worldwide (Standard Multi-Tenant) cloud on Desktop and Mac. No Message Center post about it has been supplied.
 
 ## Why it matters
 
@@ -112,7 +116,7 @@ The operational risk is confusion rather than exposure. Attendees looking at a f
 - No change described: the roadmap item mentions no new identity, permission or data store.
 
 **Autonomy & actions**
-- No change: pausing and resuming are actions the presenter takes from the sharing toolbar, per the roadmap item.
+- No change: pausing and resuming are actions the presenter chooses; the roadmap places resuming on the sharing toolbar.
 
 **Change & support**
 - Attendees who see a still frame may report a frozen meeting to the service desk; the roadmap item does not say whether attendees are told that the share is paused.
@@ -131,7 +135,7 @@ The operational risk is confusion rather than exposure. Attendees looking at a f
 - **Users:** presenters in Teams meetings, per the roadmap item. Who can be a presenter is set separately by meeting organisers and by the **Who can present** meeting policy setting.
 - **Platforms:** Desktop and Mac, as the roadmap item lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap item lists it.
-- **Release:** General Availability, targeted for January CY2027; status In development.
+- **Release:** Preview targeted for January CY2027 and General Availability targeted for February CY2027; status In development.
 - **Prerequisite:** the presenter must be allowed to share a screen or window under the **Screen sharing mode** setting of their meeting policy.
 
 ## Governance guidance
@@ -142,7 +146,7 @@ The operational risk is confusion rather than exposure. Attendees looking at a f
 - Check which meeting policies set **Screen sharing mode** to Entire screen, Single application or Not enabled, since that setting still decides who can share at all.
 
 ### At rollout
-- Confirm on a Teams desktop client and a Mac client that the pause and resume options appear on the sharing toolbar when the feature reaches your tenant.
+- Confirm on a Teams desktop client and a Mac client that presenters can pause a screen share and resume from the sharing toolbar when the feature reaches your tenant.
 - Watch Message center for a post on this item that gives the rollout window or any admin setting.
 
 ### After rollout
@@ -174,11 +178,5 @@ Microsoft Learn documents no admin setting or PowerShell parameter for pausing a
 <!-- rationale
 risk: Low. Pausing hides the presenter's edits from attendees, who keep seeing the last shared frame, and screen sharing itself stays governed by the existing Screen sharing mode meeting policy setting.
 cost: Low. Screen sharing is listed in the Teams Business and Enterprise plans in the Teams service description; the only cost the sources show is the time to brief presenters and the service desk. No licence specific to pausing is published.
-impact: Medium. Presenters on Teams desktop and Mac get a new choice on the sharing toolbar, and attendees in their meetings will see a still frame while a share is paused.
--->
-
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: impact / behaviour: The pause action, as well as resume, is on the sharing toolbar. | Found: Searched: "Teams" "pause" "sharing toolbar"; "Teams" "pause" "screen sharing". Read roadmap, content-sharing, settings reference and presentation-experience pages. Only resume is placed on the toolbar by the roadmap; no source locates pause there. | Fix: Replace the Autonomy & actions bullet with 'No change: pausing and resuming are actions the presenter chooses; the roadmap places resuming on the sharing toolbar.' Replace the first At rollout bullet with 'Confirm on a Teams desktop client and a Mac client that presenters can pause a screen share and resume from the sharing toolbar when the feature reaches your tenant.' In the impact rationale, replace 'a new choice on the sharing toolbar' with 'a new choice to pause a screen share'.
+impact: Medium. Presenters on Teams desktop and Mac get a new choice to pause a screen share, and attendees in their meetings will see a still frame while a share is paused.
 -->

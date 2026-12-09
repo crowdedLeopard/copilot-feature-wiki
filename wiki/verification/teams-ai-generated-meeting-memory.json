@@ -2,33 +2,27 @@
   "slug": "teams-ai-generated-meeting-memory",
   "roadmapId": 558933,
   "title": "Microsoft Teams: AI-generated meeting memory for knowledge retention",
-  "status": "held",
-  "date": "2026-12-08",
-  "version": 6,
+  "status": "verified-with-gaps",
+  "date": "2026-12-09",
+  "version": 7,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-08",
-    "reasons": [
-      "4 blocking findings (claims 60, 65, 71, 72)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 79,
-    "confirmed": 75,
+    "claims": 74,
+    "confirmed": 74,
     "unconfirmed": 0,
-    "contradicted": 4,
-    "blocker": 4,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "Hold for corrections to the governance instructions. Microsoft documents an organiser interface for deleting memory, the retention path omits the required policy-type choice, and the prose incorrectly describes both Teams commands as retrospective operations requiring a meeting thread ID.",
+  "summary": "The briefing's rollout dates, default, licensing prerequisites and controls are supported. The Purview navigation reaches the correct location selection but should continue to the retention settings page.",
   "claims": [
     {
       "n": 1,
@@ -37,7 +31,7 @@
       "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
@@ -45,37 +39,26 @@
       "n": 2,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
-      "claim": "The roadmap target is January CY2027.",
+      "claim": "The roadmap target is February CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: previewDate",
+      "where": "front matter: previewDate; What's changing",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap preview date is February CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"previewDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: releasePhase",
-      "type": "record",
-      "claim": "The record lists General Availability and Targeted Release.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -86,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: platforms",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -97,10 +80,21 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
       "where": "front matter: products",
       "type": "record",
-      "claim": "The listed products are Microsoft Teams and Microsoft Copilot (Microsoft 365).",
+      "claim": "The roadmap products are Microsoft Teams and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Copilot (Microsoft 365)\"]",
@@ -109,9 +103,9 @@
     },
     {
       "n": 8,
-      "where": "What's changing; summary; Scope; licensing notes; rationale: impact",
+      "where": "What's changing; licensing.notes; Scope; rationale: impact",
       "type": "behaviour",
-      "claim": "Meeting memory generation requires intelligent recap to be on for the meeting.",
+      "claim": "Meeting memory generation requires Intelligent Recap to be turned on for the meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "When enabled in the Teams Admin Center, meeting memory is generated for meetings where:\n1. Intelligent recap was turned on for the meeting,",
@@ -120,31 +114,20 @@
     },
     {
       "n": 9,
-      "where": "What's changing; licensing notes; Cost and licensing; Scope; rationale: impact",
+      "where": "What's changing; licensing.notes; Scope; rationale: impact",
       "type": "licensing",
-      "claim": "Generation requires a Copilot-licensed participant to have been invited.",
+      "claim": "At least one Copilot-licensed participant must have been invited to the meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "2. A Copilot-licensed participant was invited to the meeting",
+      "quote": "A Copilot-licensed participant was invited to the meeting",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "What's changing",
+      "where": "summary; What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Meeting memory was formerly called AI meeting archive.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "The meeting memory (formerly called AI meeting archive) is an AI-generated artifact",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; summary; Governance guidance",
-      "type": "behaviour",
-      "claim": "Memory is stored in a file with the .meeting extension.",
+      "claim": "Meeting memory is stored as a file with the .meeting extension.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Meeting memory is stored as a file with the .meeting extension",
@@ -152,10 +135,21 @@
       "fix": null
     },
     {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Meeting memory was formerly called AI meeting archive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "The meeting memory (formerly called AI meeting archive)",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Memory includes meeting metadata such as title, date and invite list.",
+      "claim": "The file includes meeting metadata such as title, date and invite list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "includes meeting metadata, such as the meeting title, date and invite list",
@@ -166,10 +160,10 @@
       "n": 13,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Memory contains an AI-generated summary of key insights and meeting discussion.",
+      "claim": "The file contains an AI-generated summary of key insights and meeting discussion.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "as well as a summary of the key insights and meeting discussion.",
+      "quote": "an AI-generated artifact that condenses and stores the essential knowledge from a meeting's discussion and metadata",
       "severity": null,
       "fix": null
     },
@@ -177,7 +171,7 @@
       "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft says memory contains no raw user data, only AI-generated content.",
+      "claim": "Microsoft says the memory includes no raw user data or transcript excerpts, only AI-generated content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "No raw user data or transcript excerpts are included in meeting memory, only AI-generated content.",
@@ -186,20 +180,20 @@
     },
     {
       "n": 15,
-      "where": "What's changing",
+      "where": "What's changing; Risk assessment; Cost and licensing; Governance controls",
       "type": "behaviour",
-      "claim": "Memory contains no raw transcript excerpts.",
+      "claim": "Memory files are stored in Teams-owned SharePoint Embedded containers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "No raw user data or transcript excerpts are included in meeting memory, only AI-generated content.",
+      "quote": "Meeting memory is built on SharePoint Embedded and files are stored using Teams-owned Microsoft 365 File Storage Containers",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment; Cost and licensing; Governance controls",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Memory is stored in Teams-owned SharePoint Embedded containers rather than a user's OneDrive.",
+      "claim": "Meeting memory is not stored in an individual user's OneDrive space.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "The memory file is stored within a Teams-owned SharePoint Embedded container rather than a particular user's space",
@@ -210,29 +204,29 @@
       "n": 17,
       "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "Users cannot directly see, open or access the memory file.",
+      "claim": "Users cannot directly see, open or access memory files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Content in meeting memory is only accessible through Copilot, Facilitator, and other Microsoft AI tools. Users can't open or view the memory file directly.",
+      "quote": "Users can't open or view the memory file directly.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; summary; Why it matters",
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Learn describes Copilot, Facilitator and other Microsoft AI tools using memory to answer meeting questions beyond transcript retention, subject to memory retention.",
+      "claim": "Learn says Copilot, Facilitator and other Microsoft AI tools reason over meeting memory to answer meeting questions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "may allow Copilot and Facilitator to continue answering questions about meetings beyond transcript retention periods, depending on the memory expiration date and retention policies set for your organization.",
+      "quote": "Copilot, Facilitator, and other Microsoft AI tools use memory to answer questions about the meeting for users who have access.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
       "where": "What's changing; Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "Learn limits memory access to meeting invitees and people given access by sharing the recap.",
+      "type": "availability",
+      "claim": "Learn restricts memory access to meeting invitees and people given access by sharing the recap.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Meeting memory is only available to users invited to the meeting and users who are given access by sharing the meeting recap.",
@@ -243,7 +237,7 @@
       "n": 20,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "MC1429018 additionally restricts grounded memory knowledge to users in the organiser's tenant.",
+      "claim": "MC1429018 restricts memory knowledge sharing to users in the organiser's tenant.",
       "status": "supported",
       "source": "Message Center post MC1429018",
       "quote": "Memory knowledge is only shared with users who are in the same tenant as the meeting organizer.",
@@ -254,7 +248,7 @@
       "n": 21,
       "where": "What's changing",
       "type": "record",
-      "claim": "The Message Center post says Facilitator will use memory at release.",
+      "claim": "At release, Facilitator will use memory to answer meeting questions.",
       "status": "supported",
       "source": "Message Center post MC1429018",
       "quote": "When the feature is released, Facilitator will use the memory to answer questions about meetings",
@@ -265,7 +259,7 @@
       "n": 22,
       "where": "What's changing",
       "type": "record",
-      "claim": "The Message Center post places Copilot's use of memory in the future rather than at initial release.",
+      "claim": "MC1429018 says Copilot will use meeting memory in the future.",
       "status": "supported",
       "source": "Message Center post MC1429018",
       "quote": "In the future, Copilot will also use the memory to answer questions about meetings.",
@@ -309,7 +303,7 @@
       "n": 26,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "A memory file cannot be moved.",
+      "claim": "Memory files cannot be moved, renamed or modified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "The memory file can't be moved, renamed, or modified.",
@@ -318,31 +312,9 @@
     },
     {
       "n": 27,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A memory file cannot be renamed.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "The memory file can't be moved, renamed, or modified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A memory file cannot be modified.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "The memory file can't be moved, renamed, or modified.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
       "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Memory is not generated for meetings with sensitivity labels that include encryption.",
+      "type": "behaviour",
+      "claim": "Meetings with encrypting sensitivity labels do not generate memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Memory won't be created for meetings with sensitivity labels which include encryption",
@@ -350,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Memory is not generated for end-to-end encrypted meetings.",
+      "type": "behaviour",
+      "claim": "End-to-end encrypted meetings do not generate memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Memory won't be created for meetings with sensitivity labels which include encryption, meetings with end-to-end encryption",
@@ -361,21 +333,21 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 29,
       "where": "What's changing; Scope",
-      "type": "applicability",
-      "claim": "Memory is not generated where copying and forwarding meeting content is restricted.",
+      "type": "behaviour",
+      "claim": "Meetings with restricted copying and forwarding do not generate memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "or meetings where copying and forwarding content is restricted.",
+      "quote": "Memory won't be created for meetings with sensitivity labels which include encryption, meetings with end-to-end encryption, or meetings where copying and forwarding content is restricted.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
       "where": "front matter: defaultState; summary; What's changing; Scope; rationales",
       "type": "default",
-      "claim": "Meeting memory is on by default for each tenant.",
+      "claim": "Meeting memory generation is on by default for each tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Meeting memory is enabled by default for every tenant.",
@@ -383,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 31,
       "where": "summary; What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Default memory expiration is five years, or 1,825 days.",
+      "type": "default",
+      "claim": "The default memory expiration is five years, or 1,825 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "The default expiration time for memory files is five years (1,825 days)",
@@ -394,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Why it matters; Governance controls",
+      "n": 32,
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can customise default memory expiration in the Teams admin center.",
+      "claim": "Administrators can customize default memory expiration through the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Default expiration of memory files is controlled through the Teams Admin Center. The default expiration time for memory files is five years (1,825 days), but admins can customize the expiration time as needed for their organization.",
@@ -405,7 +377,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 33,
       "where": "summary; What's changing; Governance controls",
       "type": "applicability",
       "claim": "Purview retention policies take precedence over the Teams memory expiration setting.",
@@ -416,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 34,
       "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Transcript expiry does not automatically delete meeting memory.",
+      "claim": "Deleting or expiring the transcript or recording does not automatically delete meeting memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "Meeting memory won't automatically be deleted if the transcript or recording is deleted or expired.",
@@ -427,274 +399,21 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "What's changing",
+      "n": 35,
+      "where": "What's changing; controls[1].note; Governance controls",
       "type": "behaviour",
-      "claim": "Recording expiry does not automatically delete meeting memory.",
+      "claim": "Organisers can delete memory by deleting recap content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Meeting memory won't automatically be deleted if the transcript or recording is deleted or expired.",
+      "quote": "The meeting organizer can delete meeting memory by deleting the meeting recap. First, navigate to the meeting recap. Then, open the … menu, and select Delete recap content.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing",
-      "type": "role",
-      "claim": "The meeting organiser can delete memory by deleting recap content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "The meeting organizer can delete meeting memory by deleting the meeting recap. First, navigate to the meeting recap. Then, open the ... menu, and select Delete recap content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "The All SharePoint Sites workload supports eDiscovery searches of memory content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Admins can perform eDiscovery searches on all SharePoint Embedded content using the All SharePoint Sites workload.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "What's changing; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Specific memory containers can be targeted in eDiscovery by container URL.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Admins can also specify specific meeting memory containers using container URLs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "What's changing",
-      "type": "applicability",
-      "claim": "Memory file content supports eDiscovery hold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "eDiscovery admins can perform eDiscovery Hold and Export on memory file content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "applicability",
-      "claim": "Memory files do not yet support Information Barriers.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Meeting memory files do not yet support Information Barriers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The 8 December notice targets Public Preview controls for early to mid-February 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1429018",
-      "quote": "Updated December 8, 2026: We have updated the timeline. Thank you for your patience.\nPublic Preview: Beginning early February 2027 (previously early January) and expected to complete mid-February 2027 (previously mid-January)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice targets Worldwide General Availability controls for mid- to late February 2027.",
-      "status": "supported",
-      "source": "Message Center post MC1429018",
-      "quote": "General Availability (Worldwide): Beginning mid-February 2027 (previously mid-January) and expected to complete late February 2027 (previously late January)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The notice's rollout dates refer to availability of admin controls, not memory generation.",
-      "status": "supported",
-      "source": "Message Center post MC1429018",
-      "quote": "The dates above reflect when admin controls become available.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "What's changing; Why it matters; Governance guidance: At rollout; rationale: impact",
-      "type": "record",
-      "claim": "Memory generation begins four weeks after the setting reaches the organisation.",
-      "status": "supported",
-      "source": "Message Center post MC1429018",
-      "quote": "Memory file generation will begin 4 weeks after the setting is released to your organization.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "What's changing; licensing notes; Scope",
-      "type": "availability",
-      "claim": "Learn marks meeting memory as preview and limits it to Teams TAP organisations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Meeting memory is in preview and only available to organizations in the Teams TAP program.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "What's changing; licensing notes",
-      "type": "behaviour",
-      "claim": "TAP means Technology Adoption Program.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-update",
-      "quote": "New updates for the Teams desktop client are released twice a month after thorough internal testing and validation through our Technology Adoption Program (TAP).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Deactivating the organiser does not remove tenant-owned memory, which remains subject to expiry and Purview retention.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "the meeting memory still exists even if the meeting organizer's account is deactivated. The memory remains until the default expiration time specified in the Teams Admin Center, unless Purview retention policies are set.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Administrators cannot directly manage these containers through SharePoint Embedded APIs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Meeting memory containers are fully managed in Microsoft Teams' services. Admins can't directly use SharePoint Embedded APIs to manage meeting memory containers.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Memory deleted at expiration cannot be recovered.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "When the expiration time is reached, the memory file is deleted and can't be recovered.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Intelligent recap requires a Teams Premium or Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The per-user licensing model reflects the documented Copilot-licensed participant prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "When enabled in the Teams Admin Center, meeting memory is generated for meetings where:\n1. Intelligent recap was turned on for the meeting,\n2. A Copilot-licensed participant was invited to the meeting",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "licensing notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not stated a separate additional meeting-memory licence requirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting memory\" \"additional\" \"license\"; Teams meeting memory licensing storage billing charge .meeting. Read ai-archive-teams-meetings and intelligent-recap-calls-meetings; prerequisites name recap and a Copilot-licensed invitee, not a separate memory licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No customer-visible meeting-memory storage charge or feature-specific storage billing arrangement is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting memory\" \"storage\" \"billing\"; SharePoint Embedded Microsoft owned applications Teams meeting memory storage billing Microsoft 365. Read Teams memory, Embedded overview and choose-billing-model; no billing arrangement for Teams-owned memory is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "controls[0].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "Meeting memory is reached in Teams admin center through Meetings > Meeting policies > policy > Meeting memory.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Go to Meetings > Meeting policies.\nFind the Meeting memory setting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "controls[0].api; rendered controls table",
+      "n": 36,
+      "where": "controls[1].api; What's changing; Governance guidance; Governance controls",
       "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy accepts Identity, Boolean AllowMeetingKnowledgeGeneration and KnowledgeGenerationMeetingTypes values AllMeetings, TranscribedMeetings or None.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-      "quote": "This setting allows admins to control whether an AI-generated meeting knowledge file is created for meetings organized by the user.\nAllMeetings: Allow generation for all meetings, including meetings without transcription.\nTranscribedMeetings: Allow generation only for meetings with transcription.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The AllowMeetingKnowledgeGeneration reference warns that the feature is not fully released and the setting has no effect.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "KnowledgeGenerationMeetingTypes applies only when AllowIntelligentRecap and AllowMeetingKnowledgeGeneration are both true.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-      "quote": "This setting applies only when both AllowIntelligentRecap and AllowMeetingKnowledgeGeneration are set to $True. If either parameter is set to $False, meeting knowledge files aren't generated, regardless of the KnowledgeGenerationMeetingTypes value.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 60,
-      "where": "controls[1].ui; rendered controls table",
-      "type": "absence",
-      "claim": "No UI is documented for removing generated meeting memory.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "The meeting organizer can delete meeting memory by deleting the meeting recap. First, navigate to the meeting recap. Then, open the ... menu, and select Delete recap content.",
-      "severity": "blocker",
-      "fix": "Narrow controls[1].governs to 'Administrator deletion of generated memory for a meeting' and add note 'The UI gap refers to administrator deletion; meeting organisers can delete memory by deleting recap content.' Keep the existing PowerShell call and reflect the narrower scope in the rendered row. The organiser deletion procedure is documented at https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings."
-    },
-    {
-      "n": 61,
-      "where": "controls[1].api; What's changing; Governance guidance: At rollout",
-      "type": "command",
-      "claim": "A Teams administrator can delete a meeting's memory with Remove-AIGeneratedKnowledge -ThreadId <id>.",
+      "claim": "Remove-AIGeneratedKnowledge -ThreadId <id> deletes a meeting's existing memory.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
       "quote": "A Microsoft Teams admin can also delete a meeting memory file through PowerShell:\nRun the following command (ThreadId is required; CallId is optional)\nRemove-AIGeneratedKnowledge -ThreadId <String> -CallId <String>",
@@ -702,32 +421,285 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "controls[2].ui; rendered controls table",
-      "type": "admin-path",
-      "claim": "The Copilot control is at Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "n": 37,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "Purview eDiscovery can search memory through All SharePoint Sites or specific container URLs.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nGo to the Recording & transcription section and find the Copilot setting.",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Admins can perform eDiscovery searches on all SharePoint Embedded content using the All SharePoint Sites workload. Admins can also specify specific meeting memory containers using container URLs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 63,
-      "where": "controls[2].api; rendered controls table",
+      "n": 38,
+      "where": "What's changing",
+      "type": "applicability",
+      "claim": "Memory content is in scope for eDiscovery hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "eDiscovery admins can perform eDiscovery Hold and Export on memory file content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Meeting memory does not yet support Information Barriers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Meeting memory files do not yet support Information Barriers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "MC1429018 was updated on 8 December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1429018",
+      "quote": "Updated December 8, 2026: We have updated the timeline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice targets Public Preview from early February 2027 through mid-February 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1429018",
+      "quote": "Public Preview: Beginning early February 2027 (previously early January) and expected to complete mid-February 2027 (previously mid-January)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice targets Worldwide General Availability from mid-February 2027 through late February 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1429018",
+      "quote": "General Availability (Worldwide): Beginning mid-February 2027 (previously mid-January) and expected to complete late February 2027 (previously late January)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The notice's rollout dates refer to availability of admin controls.",
+      "status": "supported",
+      "source": "Message Center post MC1429018",
+      "quote": "The dates above reflect when admin controls become available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Memory generation begins about four weeks after the controls reach the organisation.",
+      "status": "supported",
+      "source": "Message Center post MC1429018",
+      "quote": "Teams admin center controls for this feature will be available approximately four weeks before memory file generation begins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "licensing.notes; What's changing; Scope",
+      "type": "availability",
+      "claim": "Learn marks meeting memory as preview and limits it to Teams TAP tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Meeting memory is in preview and only available to organizations in the Teams TAP program.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Deactivating the organiser does not remove tenant-owned memory, which remains subject to expiration and retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "the meeting memory still exists even if the meeting organizer's account is deactivated. The memory remains until the default expiration time specified in the Teams Admin Center, unless Purview retention policies are set.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Admins cannot directly manage memory containers through SharePoint Embedded APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Meeting memory containers are fully managed in Microsoft Teams' services. Admins can't directly use SharePoint Embedded APIs to manage meeting memory containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Memory deleted upon expiration cannot be recovered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "When the expiration time is reached, the memory file is deleted and can't be recovered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Meeting memory setting offers On for all meetings, Only for meetings with transcription, and Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "On for all meetings (default): Memory is created for meetings with Intelligent Recap.\nOnly for meetings with transcription: Memory is created for meetings with Intelligent Recap that are transcribed.\nOff: Memory is turned off for your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Intelligent recap requires a Teams Premium or Microsoft Copilot user licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not stated an additional licence specific to meeting memory.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"meeting memory\" \"license\"; \"AI meeting archive\" licensing cost storage. Opened Memory for Microsoft Teams Meetings and Intelligent recap for Teams calls, meetings, and events; found Copilot and recap prerequisites, not a separate memory licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Customer-visible storage billing for Teams-owned meeting memory has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"meeting memory\" \"storage\" \"billing\". Opened memory documentation, Embedded overview, Billing meters and Choose a billing model. General Embedded meters exist; none identifies memory's billing model or a customer charge for these Teams-owned containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Meeting memory is reached through Teams admin center > Meetings > Meeting policies > policy > Meeting memory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Go to Meetings > Meeting policies.\nFind the Meeting memory setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy accepts -Identity <policy>, -AllowMeetingKnowledgeGeneration <Boolean> and -KnowledgeGenerationMeetingTypes <AllMeetings|TranscribedMeetings|None>.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
+      "quote": "Specifies which meetings organized by users assigned this policy can generate an AI-generated meeting knowledge file.\nAllMeetings: Allow generation for all meetings, including meetings without transcription.\nTranscribedMeetings: Allow generation only for meetings with transcription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The cmdlet reference warns that AllowMeetingKnowledgeGeneration has no effect because the feature is not fully released.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
+      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "KnowledgeGenerationMeetingTypes applies only when AllowIntelligentRecap and AllowMeetingKnowledgeGeneration are both true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
+      "quote": "This setting applies only when both AllowIntelligentRecap and AllowMeetingKnowledgeGeneration are set to $True.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "An administrator UI for deleting a meeting's memory is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"meeting memory\" administrator delete Teams admin center expiration; \"meeting memory\" \"delete\" \"admin\" \"portal\". Opened Memory for Microsoft Teams Meetings: organiser recap deletion and admin PowerShell deletion, not an administrator deletion UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls; controls[1].api",
+      "type": "command",
+      "claim": "The memory deletion command requires ThreadId.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Run the following command (ThreadId is required; CallId is optional)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; controls[1].governs",
+      "type": "role",
+      "claim": "A Microsoft Teams admin can delete meeting memory using PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "A Microsoft Teams admin can also delete a meeting memory file through PowerShell",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Copilot setting is under Teams admin center > Meetings > Meeting policies > policy > Recording & transcription > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
+      "quote": "go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nGo to the Recording & transcription section and find the Copilot setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
       "type": "command",
       "claim": "The Copilot guide documents Set-CsTeamsMeetingPolicy -Identity <policy> -Copilot with Enabled, EnabledWithTranscript, EnabledWithTranscriptDefaultOn or Disabled.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription",
+      "source": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
       "quote": "The following table shows the behaviors of the settings for the -Copilot parameter:\nOn | Enabled\nOn with saved transcript required | EnabledWithTranscript\nOn with transcript saved by default | EnabledWithTranscriptDefaultOn\nOff | Disabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 64,
+      "n": 62,
       "where": "controls[2].note",
-      "type": "command",
-      "claim": "The cmdlet reference currently lists only Enabled and EnabledWithTranscript for Copilot, unlike the guide's four values.",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsMeetingPolicy reference currently lists only Enabled and EnabledWithTranscript for Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
       "quote": "### -Copilot\nThis setting allows the admin to choose whether Copilot will be enabled with a persisted transcript or a non-persisted transcript.\nPossible values are:\n- Enabled\n- EnabledWithTranscript",
@@ -735,131 +707,54 @@
       "fix": null
     },
     {
-      "n": 65,
-      "where": "controls[3].ui; rendered controls table",
+      "n": 63,
+      "where": "controls[3].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The printed retention wizard path proceeds from New retention policy directly to Choose locations without the policy-type selection.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "For the Choose the type of retention policy to create page, select Adaptive or Static\nIf you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage.",
-      "severity": "blocker",
-      "fix": "Insert 'Choose the type of retention policy to create > Static' between 'New retention policy' and 'Choose locations' in controls[3].ui.path and the rendered row. The note already gives this choice, but the path must include the wizard choice that determines the next page. Keep all other path steps."
+      "claim": "The printed Purview route through New retention policy, Static and Choose locations reaches the SharePoint location used for memory retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
+      "quote": "If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage.\nFor Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content.",
+      "severity": "minor",
+      "fix": "Extend controls[3].ui.path and its rendered counterpart to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both', following https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy. The printed route is correct but stops before the retention settings page."
+    },
+    {
+      "n": 64,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "New-RetentionComplianceRule supports -Name <rule> -Policy <existing-policy> -RetentionDuration <days> -RetentionComplianceAction <Keep|Delete|KeepAndDelete>.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
+      "quote": "New-RetentionComplianceRule -Name SeptOneYear -Policy \"Internal Company Policy\" -RetentionDuration 365 -RetentionComplianceAction KeepAndDelete -ExpirationDateOption ModificationAgeInDays",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "controls[3].note; Governance controls",
+      "type": "command",
+      "claim": "The retention rule must be added to an existing retention policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
+      "quote": "The retention rule must be added to an existing retention policy using the Policy parameter.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 66,
-      "where": "controls[3].api; rendered controls table",
+      "where": "Governance controls",
       "type": "command",
-      "claim": "New-RetentionComplianceRule accepts Name, Policy, RetentionDuration in days and RetentionComplianceAction Keep, Delete or KeepAndDelete.",
+      "claim": "Creating a retention policy requires at least one location parameter.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
-      "quote": "The RetentionComplianceAction parameter specifies the retention action for the rule. Valid values are:\n- Delete\n- Keep\n- KeepAndDelete\nThe RetentionDuration parameter specifies the hold duration for the retention rule. Valid values are:\n- An integer: The hold duration in days.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps",
+      "quote": "at least one location parameter must be defined to create a retention policy or retention label policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 67,
-      "where": "controls[3].note; Governance controls",
-      "type": "applicability",
-      "claim": "A retention policy can target memory container URLs.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Retention policies on memory files are managed in the Purview Data lifecycle management tool.\nTo target memory with a different policy, you can use the include or exclude settings to scope your search to your meeting memory container URLs.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 68,
-      "where": "controls[3].note; Governance controls",
-      "type": "command",
-      "claim": "The Purview retention cmdlets run in Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
-      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 69,
-      "where": "controls[3].note",
-      "type": "admin-path",
-      "claim": "The retention wizard leaves Assign admin units at its Full directory default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "For the Assign admin units page, keep the default of Full directory. Currently, admin units aren't supported for this policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 70,
-      "where": "controls[3].note",
-      "type": "admin-path",
-      "claim": "Choosing Static leads to Choose locations, where inclusions can scope the policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/create-retention-policies",
-      "quote": "If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. For each location, you can leave it at the default to apply the policy to the entire location, or specify includes and excludes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "Governance controls: 'The two Teams cmdlets act on content after the fact'",
-      "type": "command",
-      "claim": "Both Teams commands shown in the table operate on existing meeting content after the fact.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-      "quote": "This setting allows admins to control whether an AI-generated meeting knowledge file is created for meetings organized by the user.",
-      "severity": "blocker",
-      "fix": "Replace 'The two Teams cmdlets act on content after the fact and need the meeting's thread ID.' with 'Remove-AIGeneratedKnowledge deletes existing meeting memory and requires the meeting thread ID.' Set-CsTeamsMeetingPolicy configures generation policy rather than acting on existing content."
-    },
-    {
-      "n": 72,
-      "where": "Governance controls: 'need the meeting's thread ID'",
-      "type": "command",
-      "claim": "Both Teams commands in the table require a meeting thread ID.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-      "quote": "Set-CsTeamsMeetingPolicy\n    [[-Identity] <XdsIdentity>]\n### -Identity\nSpecify the name of the policy being created.",
-      "severity": "blocker",
-      "fix": "Use the same replacement sentence: 'Remove-AIGeneratedKnowledge deletes existing meeting memory and requires the meeting thread ID.' The Set-CsTeamsMeetingPolicy reference has Identity for the policy and no ThreadId parameter."
-    },
-    {
-      "n": 73,
-      "where": "Governance controls: default expiration navigation",
-      "type": "absence",
-      "claim": "Learn states that memory expiration is configured in Teams admin center without supplying its navigation path.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams meeting memory default expiration Teams admin center navigation export human readable Information Barriers. Read ai-archive-teams-meetings and searched Set-CsTeamsMeetingPolicy; the memory expiration section names Teams admin center but supplies no path.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 74,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Organisers can stop generation for a particular meeting by disabling intelligent recap in meeting options.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-      "quote": "Memory generation can be turned off for a specific meeting by turning off Intelligent Recap in the meeting options.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 75,
-      "where": "Governance controls: Purview policy prerequisites",
-      "type": "command",
-      "claim": "Creating a retention policy requires at least one location parameter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps",
-      "quote": "In addition, at least one location parameter must be defined to create a retention policy or retention label policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 76,
-      "where": "Governance controls: Purview policy prerequisites",
-      "type": "command",
-      "claim": "A retention policy is not valid until a rule is added.",
+      "claim": "A retention policy is not valid until a rule is added, so an unscoped policy alone does not enforce retention.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps",
       "quote": "Policies are not valid until a rule is added (for retention policies) or a label is added (for retention label policies).",
@@ -867,48 +762,92 @@
       "fix": null
     },
     {
-      "n": 77,
-      "where": "Open questions: human-readable export",
-      "type": "absence",
-      "claim": "Whether .meeting content can be exported in a human-readable form remains unspecified, notwithstanding documented eDiscovery export support.",
+      "n": 68,
+      "where": "controls[3].note",
+      "type": "admin-path",
+      "claim": "The wizard's retention and deletion options follow location selection on Decide if you want to retain content, delete it, or both.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"meeting memory\" \"export\" \"human\". Read ai-archive-teams-meetings and the Learn search excerpts; eDiscovery Hold and Export are documented, but no human-readable .meeting export format or conversion procedure is specified.",
+      "source": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
+      "quote": "For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 78,
-      "where": "Open questions; Governance guidance: After rollout",
+      "n": 69,
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "A timeline for Information Barriers support for meeting memory is not documented.",
+      "claim": "The memory Learn page names Teams admin center for default expiration but provides no navigation path to that setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"meeting memory\" \"Information Barriers\" \"support\"; Teams meeting memory default expiration Teams admin center navigation export human readable Information Barriers. Read memory feature page and search excerpts; they say not yet supported without a support date.",
+      "quote": "Searched: \"meeting memory\" \"expiration\" \"Teams admin center\" path. Opened Memory for Microsoft Teams Meetings in full; Setting Default Expiration of Meeting Memory Files names the admin center but gives no setting navigation steps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 79,
+      "n": 70,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Organisers can stop memory generation for a particular meeting by turning off Intelligent Recap in meeting options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Memory generation can be turned off for a specific meeting by turning off Intelligent Recap in the meeting options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is per-user, reflecting the documented Copilot-licensed invited participant prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "A Copilot-licensed participant was invited to the meeting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans memory to preserve meeting knowledge for Copilot and Facilitator beyond transcript retention.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "allowing Copilot (and Facilitator) to retain key insights from meetings beyond transcript retention periods and when a transcript was not saved.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[3].note; Governance controls; Governance guidance",
+      "type": "applicability",
+      "claim": "Purview retention covers meeting memory through the SharePoint classic and communication sites location, with container URLs usable for inclusion or exclusion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
+      "quote": "Meeting memory sites included in SharePoint classic and communication sites, so no other configuration is needed to target memory files with the same retention policy as other SharePoint content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
       "where": "controls[3].note; Governance controls",
       "type": "command",
-      "claim": "A new retention rule must be added to an existing retention policy.",
+      "claim": "The retention rule cmdlet is in Security & Compliance PowerShell and accepts Keep, Delete and KeepAndDelete actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
-      "quote": "The retention rule must be added to an existing retention policy using the Policy parameter. Only one rule can be added to each retention policy.",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.\nThe RetentionComplianceAction parameter specifies the retention action for the rule. Valid values are:\n- Delete\n- Keep\n- KeepAndDelete",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-08T20:04:45.831Z",
+    "at": "2026-12-09T02:12:49.881Z",
     "summary": {
       "links": 11,
-      "unreachable": 0,
+      "unreachable": 9,
       "uiPaths": 3,
-      "uiPathsWithMissingWords": 0,
+      "uiPathsWithMissingWords": 3,
       "apiCalls": 4,
-      "apiCallsNotOnPage": 0,
+      "apiCallsNotOnPage": 4,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -924,48 +863,48 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancepolicy?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-client-update#teams-client-updates-timeline",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -974,81 +913,101 @@
         "side": "ui",
         "governs": "Whether meeting memory is generated and for which meetings",
         "docs": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Meeting memory"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Meeting memory"
+        ]
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether meeting memory is generated and for which meetings",
         "docs": "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 1,
         "side": "api",
-        "governs": "Removing generated memory for a meeting",
+        "governs": "Administrator deletion of generated memory for a meeting",
         "docs": "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings",
-        "reachable": true,
+        "reachable": false,
         "token": "Remove-AIGeneratedKnowledge",
-        "found": true
+        "found": false
       },
       {
         "index": 2,
         "side": "ui",
         "governs": "Copilot in meetings and events",
         "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Meetings",
           "Meeting policies",
           "Recording & transcription",
           "Copilot"
         ],
-        "missing": []
+        "missing": [
+          "Meetings",
+          "Meeting policies",
+          "Recording & transcription",
+          "Copilot"
+        ]
       },
       {
         "index": 2,
         "side": "api",
         "governs": "Copilot in meetings and events",
         "docs": "https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events",
-        "reachable": true,
+        "reachable": false,
         "token": "Set-CsTeamsMeetingPolicy",
-        "found": true
+        "found": false
       },
       {
         "index": 3,
         "side": "ui",
         "governs": "Retention of memory containers",
         "docs": "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Solutions",
           "Data Lifecycle Management",
           "Policies",
           "Retention policies",
           "New retention policy",
+          "Choose the type of retention policy to create",
+          "Static",
           "Choose locations",
-          "SharePoint classic and communication sites",
-          "Decide if you want to retain content, delete it, or both"
+          "SharePoint classic and communication sites"
         ],
-        "missing": []
+        "missing": [
+          "Solutions",
+          "Data Lifecycle Management",
+          "Policies",
+          "Retention policies",
+          "New retention policy",
+          "Choose the type of retention policy to create",
+          "Static",
+          "Choose locations",
+          "SharePoint classic and communication sites"
+        ]
       },
       {
         "index": 3,
         "side": "api",
         "governs": "Retention of memory containers",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps",
-        "reachable": true,
+        "reachable": false,
         "token": "New-RetentionComplianceRule",
-        "found": true
+        "found": false
       }
     ],
     "roadmapDrift": []
@@ -1088,6 +1047,12 @@
       "date": "2026-11-30",
       "status": "verified-with-gaps",
       "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-08",
+      "status": "held",
+      "version": 6,
       "model": "gpt-6.1-sol"
     }
   ]

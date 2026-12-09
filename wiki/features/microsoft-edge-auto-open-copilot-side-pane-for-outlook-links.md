@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "February CY2027"
 previewDate: null
 risk: "medium"
 cost: "low"
@@ -33,6 +33,12 @@ sources:
     kind: "learn"
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
+    kind: "learn"
+  - title: "Microsoft 365 Copilot Chat in Edge and Access to Page Content"
+    url: "https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results"
+    kind: "learn"
+  - title: "What's new in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/whats-new/#week-of-june-8,-2026-service-release-2605"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 557561"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557561"
@@ -75,8 +81,8 @@ controls:
     note: "Does not control Copilot with enterprise data protection; EdgeEntraCopilotPageContext does. Applies per Edge profile."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-11-22"
-roadmapModified: "2026-10-16T22:00:35"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-22"
     note: "First briefing for this item, built from the roadmap record and Microsoft's Edge policy pages."
@@ -90,34 +96,38 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
-version: 2
+  - date: "2026-12-09"
+    note: "Correction: noted that Intune's June 2026 release notes describe the feature in present terms while the policy page says not yet supported; added two Microsoft sources; target date updated to February CY2027 to match the roadmap."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
-  version: 2
+  status: "verified"
+  date: "2026-12-09"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "7b59f84e71527865d82d6518206cbdf0"
+  hash: "840622d158185dcef6d82fa9520214d6"
 ---
 
 ## What's changing
 
 Microsoft Edge plans to open the Copilot side pane automatically when a user opens an eligible web link from an Outlook email. The roadmap item says the pane offers contextual insights and actionable suggestion chips based on the email and the destination content, such as highlighting key points and recommending next actions.
 
-Microsoft's policy page for M365LinksAutoOpenCopilotEnabled narrows the scope: it covers eligible web links from Outlook emails sent from the same tenant, and Copilot can use the originating Outlook email as context. The page lists support on Windows and macOS from Edge version 148, and none on Android or iOS. The same page says the policy "is not yet supported", so it is a description of planned behaviour, not shipped behaviour.
+Microsoft's policy page for M365LinksAutoOpenCopilotEnabled narrows the scope: it covers eligible web links from Outlook emails sent from the same tenant, and Copilot can use the originating Outlook email as context. The page lists support on Windows and macOS from Edge version 148, and none on Android or iOS. The same page says the policy "is not yet supported", so it is a description of planned behaviour, not shipped behaviour. Microsoft's Intune June 8, 2026 release notes describe automatic opening from Edge 148 in present terms, while the policy reference still says it is not yet supported and the roadmap remains In development.
 
-The roadmap item is In development, with a General Availability target of December CY2026, for Worldwide (Standard Multi-Tenant). These are Microsoft's targets, not commitments. The policy page does not define which links are "eligible".
+The roadmap item is In development, with a General Availability target of February CY2027, for Worldwide (Standard Multi-Tenant). These are Microsoft's targets, not commitments. The policy page does not define which links are "eligible".
 
 ## Why it matters
 
 Unless an administrator sets the policy, Microsoft's policy page says the Copilot side pane opens automatically for eligible links. That means a new, unrequested Copilot surface when a user opens an eligible web link from an Outlook email sent from the same tenant, with Copilot reading page content and the email to produce its suggestions.
 
-The feature depends on Copilot's access to page content, so disabling either page-context policy also disables the auto-open feature. DLP-protected page content remains inaccessible to Copilot. Settle those before December, then decide whether to leave the auto-open on or switch it off and tell users.
+The feature depends on Copilot's access to page content, so disabling either page-context policy also disables the auto-open feature. DLP-protected page content remains inaccessible to Copilot. Settle those before February, then decide whether to leave the auto-open on or switch it off and tell users.
 
 ## Risk assessment
 
@@ -143,7 +153,7 @@ The cost known today is indirect: administrator time to review the policies belo
 
 ## Scope
 
-The roadmap item lists Worldwide (Standard Multi-Tenant) and the General Availability phase; the item is In development with a December CY2026 target. The policy page lists Windows and macOS from Edge version 148 and no support on Android or iOS.
+The roadmap item lists Worldwide (Standard Multi-Tenant) and the General Availability phase; the item is In development with a February CY2027 target. The policy page lists Windows and macOS from Edge version 148 and no support on Android or iOS.
 
 The feature applies to eligible links in Outlook emails sent from the same tenant. The page-context policy it depends on applies to users signed in to Edge with a Microsoft Entra account. When EdgeEntraCopilotPageContext is not configured, its page says access is enabled by default in non-EU regions and disabled by default in EU regions.
 
@@ -189,11 +199,4 @@ M365LinksAutoOpenCopilotEnabled is documented as mandatory-only and applies per 
 risk: Medium. Copilot would read the destination page and the originating email for contextual suggestions, and the policy page says an unconfigured tenant gets the side pane; page-content and DLP controls exist but must be checked.
 cost: Low. The only cost the sources show is admin time to review the policies; the licence this feature needs is not yet published.
 impact: High. It changes what happens when users click links in Outlook emails: a side pane opens without the user asking, for every user the feature reaches.
--->
-
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[0].note; Governance controls; Governance guidance: After rollout / availability: The policy page says the policy is not yet supported, so the briefing describes planned rather than shipped behaviour. | Found: This policy is not yet supported. When support becomes available, eligible links from Outlook emails sent from the same tenant can open with the Copilot side pane. | Fix: After this statement add: 'Microsoft's Intune June 8, 2026 release notes describe automatic opening from Edge 148 in present terms, while the policy reference still says it is not yet supported and the roadmap remains In development.' Add https://learn.microsoft.com/intune/whats-new/#week-of-june-8,-2026-service-release-2605 to sources; it states: 'Starting in Microsoft Edge version 148, when users open eligible links from Outlook emails sent from the same tenant, Microsoft Edge automatically opens the Copilot side pane with contextual insights.' | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/m365linksautoopencopilotenabled
-- [supported, minor] Governance controls: paragraph below table / applicability: EdgeEntraCopilotPageContext covers Microsoft 365 Copilot Chat's page access in the Edge side pane. | Found: This chart covers the behavior of Microsoft 365 Copilot Chat in Edge for Business which is accessible in the sidepane. Please use our EdgeEntraCopilotPageContext group policy to block Copilot's access to page content in your tenant. | Fix: Add https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results to sources for the existing statement identifying Microsoft 365 Copilot Chat in the Edge side pane. | Source: https://learn.microsoft.com/deployedge/edge-learnmore-copilot-page-summary-results
 -->

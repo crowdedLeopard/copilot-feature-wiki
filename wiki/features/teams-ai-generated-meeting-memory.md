@@ -6,11 +6,11 @@ topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
 summary: "Teams will store an AI-generated .meeting memory file for recapped meetings so Copilot and Facilitator can answer questions after the transcript expires. On by default, kept five years unless admins or Purview say otherwise."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
-previewDate: null
+targetDate: "February CY2027"
+previewDate: "February CY2027"
 risk: "high"
 cost: "low"
 impact: "high"
@@ -69,13 +69,14 @@ controls:
       call: "Set-CsTeamsMeetingPolicy -Identity <policy> -AllowMeetingKnowledgeGeneration <Boolean> -KnowledgeGenerationMeetingTypes <AllMeetings|TranscribedMeetings|None>"
       docs: "https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy"
     note: "The reference warns the feature is not fully released, so the setting currently has no effect. The meeting-type choice applies only when AllowIntelligentRecap and AllowMeetingKnowledgeGeneration are both $True."
-  - governs: "Removing generated memory for a meeting"
+  - governs: "Administrator deletion of generated memory for a meeting"
     scope: "other"
     ui: null
     api:
       kind: "powershell"
       call: "Remove-AIGeneratedKnowledge -ThreadId <id>"
       docs: "https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings"
+    note: "The UI gap refers to administrator deletion; meeting organisers can delete memory by deleting recap content."
   - governs: "Copilot in meetings and events"
     scope: "user"
     ui:
@@ -91,17 +92,17 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both"
+      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites"
       docs: "https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy"
     api:
       kind: "powershell"
       call: "New-RetentionComplianceRule -Name <rule> -Policy <existing-policy> -RetentionDuration <days> -RetentionComplianceAction <Keep|Delete|KeepAndDelete>"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps"
-    note: "Security & Compliance PowerShell; needs an existing policy scoped to the memory container URL. Wizard: keep Full directory, choose Static before Choose locations, and include the container URLs."
+    note: "Security & Compliance PowerShell; needs an existing policy scoped to the memory container URL. The retain and delete settings are on the next wizard page, Decide if you want to retain content, delete it, or both."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-12-08"
-roadmapModified: "2026-11-03T00:14:11"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-13"
     note: "Initial briefing"
@@ -129,19 +130,23 @@ changes:
     note: "Rollout dates updated to MC1429018's 8 December revision (controls from early February 2027); Purview retention path extended through the wizard pages; checklist no longer names container-URL lookup or an eDiscovery test; added the TAP source."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-09"
+    note: "Corrected: the removal row now covers administrator deletion only (organisers delete memory via recap content); the Purview path includes the policy-type choice; the controls notes no longer say both Teams cmdlets need a thread ID; target dates follow the record (February CY2027)."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
-  date: "2026-12-08"
-  version: 6
+  status: "verified-with-gaps"
+  date: "2026-12-09"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 75
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "10ff77ae8809fb95dc91ccff6997bd14"
+  contradicted: 0
+  attempts: 0
+  hash: "a9ec4f77b83b8aa0bf12e319255bf3fc"
 ---
 
 ## What's changing
@@ -152,7 +157,7 @@ The file is stored in a **Teams-owned SharePoint Embedded container**, not in an
 
 Memory generation is **on by default** for each tenant. Default expiry is **five years (1,825 days)**, configurable in the Teams admin center; Purview retention policies take precedence over that setting. Memory is not deleted when the transcript or recording expires; organisers delete it by deleting recap content, and Teams admins can delete it with `Remove-AIGeneratedKnowledge`. Memory files are in scope for eDiscovery and hold through the All SharePoint Sites workload or by container URL; they do not yet support Information Barriers.
 
-The roadmap item is In development with a target of January CY2027. MC1429018 (updated 8 December 2026) gives a later sequence: Public Preview begins early February 2027 and is expected to complete mid-February 2027; Worldwide General Availability begins mid-February 2027 and is expected to complete late February 2027. The post says these dates reflect when admin controls become available, and that Teams admin center controls arrive about four weeks before memory file generation begins, so generation begins four weeks after the setting reaches the organisation. Learn marks meeting memory as in preview and limited to Teams Technology Adoption Program tenants.
+The roadmap item is In development with a target of February CY2027 and a preview date of February CY2027. MC1429018 (updated 8 December 2026) gives a later sequence: Public Preview begins early February 2027 and is expected to complete mid-February 2027; Worldwide General Availability begins mid-February 2027 and is expected to complete late February 2027. The post says these dates reflect when admin controls become available, and that Teams admin center controls arrive about four weeks before memory file generation begins, so generation begins four weeks after the setting reaches the organisation. Learn marks meeting memory as in preview and limited to Teams Technology Adoption Program tenants.
 
 ## Why it matters
 
@@ -211,13 +216,13 @@ For compliance and records teams the questions are concrete: is a `.meeting` fil
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether meeting memory is generated and for which meetings</strong><br><small>User</small><br><small class="controls__note">The reference warns the feature is not fully released, so the setting currently has no effect. The meeting-type choice applies only when AllowIntelligentRecap and AllowMeetingKnowledgeGeneration are both $True.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting memory <a href="https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -AllowMeetingKnowledgeGeneration &lt;Boolean&gt; -KnowledgeGenerationMeetingTypes &lt;AllMeetings|TranscribedMeetings|None&gt;</code> <a href="https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Removing generated memory for a meeting</strong></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-AIGeneratedKnowledge -ThreadId &lt;id&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Administrator deletion of generated memory for a meeting</strong><br><small class="controls__note">The UI gap refers to administrator deletion; meeting organisers can delete memory by deleting recap content.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Remove-AIGeneratedKnowledge -ThreadId &lt;id&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Copilot in meetings and events</strong><br><small>User</small><br><small class="controls__note">The Copilot guide lists these four values; the Set-CsTeamsMeetingPolicy reference currently lists only Enabled and EnabledWithTranscript.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -Copilot Enabled|EnabledWithTranscript|EnabledWithTranscriptDefaultOn|Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Retention of memory containers</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell; needs an existing policy scoped to the memory container URL. Wizard: keep Full directory, choose Static before Choose locations, and include the container URLs.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Choose locations › SharePoint classic and communication sites › Decide if you want to retain content, delete it, or both <a href="https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Name &lt;rule&gt; -Policy &lt;existing-policy&gt; -RetentionDuration &lt;days&gt; -RetentionComplianceAction &lt;Keep|Delete|KeepAndDelete&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Retention of memory containers</strong><br><small>Tenant</small><br><small class="controls__note">Security &amp; Compliance PowerShell; needs an existing policy scoped to the memory container URL. The retain and delete settings are on the next wizard page, Decide if you want to retain content, delete it, or both.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Choose the type of retention policy to create › Static › Choose locations › SharePoint classic and communication sites <a href="https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Name &lt;rule&gt; -Policy &lt;existing-policy&gt; -RetentionDuration &lt;days&gt; -RetentionComplianceAction &lt;Keep|Delete|KeepAndDelete&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-PowerShell documents -AllowMeetingKnowledgeGeneration, but its reference warns that the feature is not fully released and the setting currently has no effect. The Learn page says the default expiration of memory files is controlled through the Teams admin center and gives no navigation path for it, so it is not a row in the table. The two Teams cmdlets act on content after the fact and need the meeting's thread ID. Memory containers live in SharePoint, so Purview retention and eDiscovery reach them by container URL; Learn describes the precedence between the policy's default expiry and a retention policy. Organisers can also turn off intelligent recap per meeting, which stops memory generation for that meeting.
+PowerShell documents -AllowMeetingKnowledgeGeneration, but its reference warns that the feature is not fully released and the setting currently has no effect. The Learn page says the default expiration of memory files is controlled through the Teams admin center and gives no navigation path for it, so it is not a row in the table. Remove-AIGeneratedKnowledge deletes existing meeting memory and requires the meeting thread ID. Memory containers live in SharePoint, so Purview retention and eDiscovery reach them by container URL; Learn describes the precedence between the policy's default expiry and a retention policy. Organisers can also turn off intelligent recap per meeting, which stops memory generation for that meeting.
 
 The Purview retention call is a sequence in Security & Compliance PowerShell: a policy needs at least one location parameter and is not valid until a rule is added, and the rule's action is Keep, Delete or KeepAndDelete. The rule cmdlet is documented at https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule?view=exchange-ps. An unscoped policy on its own does not enforce retention.
 
@@ -233,11 +238,8 @@ cost: Low. Compliance review, configuration and communication are the known cost
 impact: High. Memory generation begins four weeks after the controls arrive, for eligible meetings with Intelligent Recap enabled and a Copilot-licensed invitee, so most recapped meetings are affected unless an admin changes the default.
 -->
 
-<!-- verifier-findings (2026-12-08, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; rendered controls table / absence: No UI is documented for removing generated meeting memory. | Found: The meeting organizer can delete meeting memory by deleting the meeting recap. First, navigate to the meeting recap. Then, open the ... menu, and select Delete recap content. | Fix: Narrow controls[1].governs to 'Administrator deletion of generated memory for a meeting' and add note 'The UI gap refers to administrator deletion; meeting organisers can delete memory by deleting recap content.' Keep the existing PowerShell call and reflect the narrower scope in the rendered row. The organiser deletion procedure is documented at https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings. | Source: https://learn.microsoft.com/microsoftteams/ai-archive-teams-meetings
-- [contradicted, blocker] controls[3].ui; rendered controls table / admin-path: The printed retention wizard path proceeds from New retention policy directly to Choose locations without the policy-type selection. | Found: For the Choose the type of retention policy to create page, select Adaptive or Static If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. | Fix: Insert 'Choose the type of retention policy to create > Static' between 'New retention policy' and 'Choose locations' in controls[3].ui.path and the rendered row. The note already gives this choice, but the path must include the wizard choice that determines the next page. Keep all other path steps. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, blocker] Governance controls: 'The two Teams cmdlets act on content after the fact' / command: Both Teams commands shown in the table operate on existing meeting content after the fact. | Found: This setting allows admins to control whether an AI-generated meeting knowledge file is created for meetings organized by the user. | Fix: Replace 'The two Teams cmdlets act on content after the fact and need the meeting's thread ID.' with 'Remove-AIGeneratedKnowledge deletes existing meeting memory and requires the meeting thread ID.' Set-CsTeamsMeetingPolicy configures generation policy rather than acting on existing content. | Source: https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy
-- [contradicted, blocker] Governance controls: 'need the meeting's thread ID' / command: Both Teams commands in the table require a meeting thread ID. | Found: Set-CsTeamsMeetingPolicy [[-Identity] <XdsIdentity>] ### -Identity Specify the name of the policy being created. | Fix: Use the same replacement sentence: 'Remove-AIGeneratedKnowledge deletes existing meeting memory and requires the meeting thread ID.' The Set-CsTeamsMeetingPolicy reference has Identity for the policy and no ThreadId parameter. | Source: https://learn.microsoft.com/powershell/module/teams/set-csteamsmeetingpolicy
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[3].ui; Governance controls table / admin-path: The printed Purview route through New retention policy, Static and Choose locations reaches the SharePoint location used for memory retention. | Found: If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Extend controls[3].ui.path and its rendered counterpart to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both', following https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy. The printed route is correct but stops before the retention settings page. | Source: https://learn.microsoft.com/purview/create-retention-policies#create-and-configure-a-retention-policy
 -->

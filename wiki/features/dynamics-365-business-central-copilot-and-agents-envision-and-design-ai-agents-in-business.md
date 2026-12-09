@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "October CY2026"
+targetDate: "April CY2027"
 previewDate: "February CY2026"
 risk: "medium"
 cost: "variable"
@@ -93,8 +93,8 @@ controls:
     note: "Body sets scope.environmentId, allocatedEntitlements[].entitlementId MCSMessages and .allocation.quantity. Needs Power Platform Administrator or Global Administrator. Applies once linked (internal admins only)."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-04"
-roadmapModified: "2026-10-23T22:46:03"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item: sandbox-only preview of agent design in Business Central, with the billing events for custom agents not yet published."
@@ -126,19 +126,23 @@ changes:
     note: "Corrected the custom agent model update (GPT-5.6-Ceres and GPT-6-Luna, gradual rollout across all regions) and stated that Allow data movement applies to Business Central Copilot and agent capabilities; dropped the related open question."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
-version: 6
+  - date: "2026-12-09"
+    note: "Narrowed the third Before rollout step to checking prepaid capacity or pay-as-you-go (the control row it cites), and updated the roadmap target to April CY2027 as the record now gives it."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+version: 7
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
-  version: 6
+  status: "verified"
+  date: "2026-12-09"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 103
-  confirmed: 102
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "ecf7cdbd7362083a46d5ed08175e2b94"
+  hash: "d29d34813812c9ac0e12661ea0f69800"
 ---
 
 ## What's changing
@@ -149,7 +153,7 @@ The Learn page for the toolkit describes it as prerelease documentation for a pr
 
 The roadmap description adds that these custom agents use the same agent runtime as the built-in Sales Order and Payables agents, and that agent definitions can be exported and imported as JSON files. The Learn page for exporting describes the exported definition as an .xml file instead. The roadmap description also says there are no built-in email, event or scheduled triggers for custom agents yet; professional developers can implement these using the APIs in the AI Development Toolkit.
 
-The roadmap item lists the status as In development, with a target of October CY2026 and a preview date of February CY2026, for Worldwide (Standard Multi-Tenant) on the web. These are Microsoft's targets: the target month has passed at the time of writing (November 2026) and the status has not moved.
+The roadmap item lists the status as In development, with a target of April CY2027 and a preview date of February CY2026, for Worldwide (Standard Multi-Tenant) on the web. These are Microsoft's targets.
 
 ## Why it matters
 
@@ -200,7 +204,7 @@ The record lists Worldwide (Standard Multi-Tenant) and the web client. Default s
 ### Before rollout
 - Decide whether the Custom Agent capability should be active in each environment, and check its status on the Copilot & agent capabilities page (first control row).
 - Confirm which sandboxes hold copies of production data, since agent runs there can read it within the agent's permissions.
-- Agree who pays: check prepaid Copilot Credit capacity or pay-as-you-go, and the Power Platform environment linked to each sandbox (third control row).
+- Agree who pays: check prepaid Copilot Credit capacity or pay-as-you-go (third control row).
 
 ### At rollout
 - Allocate a bounded amount of prepaid capacity to the Power Platform environment linked to the sandbox where agents are tested, and clear both Draw from the available capacity in my tenant and Bill to my pay-as-you-go billing plan so that the allocation is the cap.
@@ -235,17 +239,11 @@ The capacity row limits credits for the linked environment, but it cannot be set
 ## Open questions
 
 - What billing events and Copilot Credit rates will apply to custom agents built with the AI development toolkit? The billing page says they will be announced in a future update.
-- When will the designer move beyond sandbox-only preview, and will production use be allowed? The roadmap target of October CY2026 has passed with the status still In development.
+- When will the designer move beyond sandbox-only preview, and will production use be allowed? The roadmap targets April CY2027, with the status In development.
 - Is the exported agent definition JSON, as the roadmap states, or XML, as the Learn page states? Watch the Learn export page.
 
 <!-- rationale
 risk: Medium. Designed agents act through the Business Central UI under an assigned profile and permission sets, and sandboxes can hold copies of production data; Learn documents the capability as sandbox-only preview.
 cost: Variable. Business Central bills agent capabilities in Copilot Credits (prepaid capacity or pay-as-you-go), but Learn says billing events for the AI development toolkit will be announced in a future update.
 impact: Low. Learn aims the designer at product owners, domain experts, consultants and developers working in sandboxes; most Business Central users will not see it in day-to-day work.
--->
-
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist tells readers to check the linked Power Platform environment and points to the third row, but that row documents credit allocation, not the environment-link setting. | Found: check prepaid Copilot Credit capacity or pay-as-you-go, and the Power Platform environment linked to each sandbox (third control row). / Copilot Credit capacity available to the environment's agents | Fix: Replace the third Before rollout bullet with: 'Agree who pays: check prepaid Copilot Credit capacity or pay-as-you-go (third control row).' This removes the checklist control that has no corresponding row without adding a control.
 -->

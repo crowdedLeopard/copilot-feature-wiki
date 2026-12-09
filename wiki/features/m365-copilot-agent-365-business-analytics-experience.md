@@ -7,7 +7,7 @@ products: ["Microsoft Viva","Microsoft Copilot (Microsoft 365)"]
 summary: "Agent 365 Business Analytics, now listed as Launched, shows leaders AI cost, usage, value and forecasts. Preview documentation gives some leaders, managers and global admins access by default; admins should set who sees named users and exports."
 status: "launched"
 releasePhase: ["General Availability","Preview"]
-clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
+clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
 targetDate: "December CY2026"
 previewDate: "November CY2026"
@@ -20,7 +20,7 @@ licensing:
   model: "mixed"
   notes: "The Frontier preview requires at least 50 assigned Copilot licences in the tenant. An Agent 365 licence is not required to access the app but is required to view third-party agent data. Spending policies are a prerequisite for cost insights; no separate app price is published."
 audiences: ["finops","m365-admin","service-owner","change-adoption"]
-tags: ["agent-365","analytics","finops","cost-management","spending-policies","copilot-credits","viva-insights","m365-copilot","viva-feature-access-management","gcc","gcc-high","dod"]
+tags: ["agent-365","analytics","finops","cost-management","spending-policies","copilot-credits","viva-insights","m365-copilot","viva-feature-access-management"]
 sources:
   - title: "Microsoft 365 Roadmap 577548"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=577548"
@@ -60,6 +60,9 @@ sources:
     kind: "learn"
   - title: "Manage settings for the Microsoft Copilot Dashboard, Agent Dashboard, Consumption Dashboard, and Viva Insights web app"
     url: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
+    kind: "learn"
+  - title: "Add-VivaModuleFeaturePolicy (ExchangePowerShell)"
+    url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy"
     kind: "learn"
   - title: "Set up usage-based billing for Copilot Credits"
     url: "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup"
@@ -118,8 +121,8 @@ controls:
     note: "Value of at least 5. Does not apply to user-level insights that are not aggregated."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-12-05"
-roadmapModified: "2026-12-04T23:18:04"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:44:05"
 changes:
   - date: "2026-11-17"
     note: "First briefing: roadmap item 577548, with the Frontier preview documentation for access, value metrics, privacy settings and the spend controls it reports on."
@@ -165,19 +168,23 @@ changes:
     note: "Status moved from In development to Launched while Learn still shows a Frontier preview; re-checked controls and licensing, and added export connection types, delegation limits and the dashboard auto-enablement question."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 108 statements not yet confirmed"
-version: 9
+  - date: "2026-12-09"
+    note: "Correction after verification: removed the calculator change-log checklist item, added the Add-VivaModuleFeaturePolicy reference to sources, and aligned cloud mentions with the roadmap's Worldwide-only listing."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
+version: 10
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
-  version: 9
+  status: "verified"
+  date: "2026-12-09"
+  version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 108
-  confirmed: 107
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "d8ce8a143dc4e51763431f417ab16f6b"
+  hash: "32628143c2bfe28251e564fcde408e8d"
 ---
 
 ## What's changing
@@ -188,7 +195,7 @@ Microsoft Learn documents it as a Frontier preview (the program that gives custo
 
 The Cost & forecast page covers usage-based billing; Microsoft Copilot user subscription licence costs are not included. It offers base and growth forecasts and what-if scenarios for a spend cap or model mix. A reporting budget target creates no spending policy, and a scenario changes only the forecast comparison. AI value is an estimate, documented for Cowork, and Microsoft says it does not represent realised cost savings.
 
-The roadmap item now lists the status as Launched, with a preview date of November CY2026 and a target of December CY2026, on the web, for Worldwide, GCC, GCC High and DoD, in both Preview and General Availability phases. The Learn pages still carry the Frontier preview notice at the time of writing (December 2026), and Microsoft has not published what changes at general availability.
+The roadmap item now lists the status as Launched, with a preview date of November CY2026 and a target of December CY2026, on the web, for Worldwide (Standard Multi-Tenant), in both Preview and General Availability phases. The Learn pages still carry the Frontier preview notice at the time of writing (December 2026), and Microsoft has not published what changes at general availability.
 
 ## Why it matters
 
@@ -224,7 +231,7 @@ The app reports spend; it does not enforce it. Copilot Credits limits are set in
 
 ## Scope
 
-The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, the web platform, and both Preview and General Availability phases. Two Microsoft pages sit awkwardly with that list: the Microsoft Agent 365 service description gives GCC availability as No for the Business Analytics Frontier public preview capabilities, and the Viva feature access management page says its access controls are not available in GCC High or DoD.
+The roadmap lists Worldwide (Standard Multi-Tenant), the web platform, and both Preview and General Availability phases. The Microsoft Agent 365 service description gives GCC availability as No for the Business Analytics Frontier public preview capabilities, and the Viva feature access management page says its access controls are not available in GCC High or DoD.
 
 Access, as the preview documentation states: leaders in the top three layers get tenant-level access, managers whose teams meet the minimum team size of 10 people get their own organisation, and global admins have access by default. Insights analysts, Insights admins and other leaders or GMs who are not detected automatically need a Global admin to assign access, and leaders can assign delegates. Default access is based on the manager hierarchy in Microsoft Entra ID data, which uploaded organisational data can replace. Existing Viva Insights role assignments and the minimum group size carry over. Global administrators, AI administrators and Viva Insights administrators manage access policies.
 
@@ -243,7 +250,6 @@ Access, as the preview documentation states: leaders in the top three layers get
 
 ### After rollout
 - Compare the Spending limits section with the spending policies in row 3, and change limits there, not in the app.
-- Review the calculator change log after anyone edits time or hourly-rate assumptions.
 
 ## Governance controls
 
@@ -272,7 +278,6 @@ Microsoft Learn documents no PowerShell or API for Business Analytics access pol
 
 - What changes at general availability, now that the roadmap lists the item as Launched while Learn still describes a Frontier preview? Watch the Learn introduction and Message center.
 - Will the prerequisites (50 assigned Copilot licences; an Agent 365 licence for third-party agent data) change at general availability, and will the app carry a price of its own?
-- Will the app be available in GCC, GCC High and DoD as the roadmap lists, given the Agent 365 service description gives GCC availability as No and the Viva access controls are unavailable in GCC High and DoD?
 - Which Viva feature ID, if any, switches Business Analytics off, and does the dashboard auto-enablement control stop automatic access to it?
 - Will Microsoft document automation (PowerShell or Graph) for Business Analytics access policies, calculators and privacy settings?
 
@@ -280,11 +285,4 @@ Microsoft Learn documents no PowerShell or API for Business Analytics access pol
 risk: Medium. Leaders and managers can see AI cost and usage by user, group and model, and can export it, under access rules that an admin has to review. Scenarios and budget targets do not change live policies.
 cost: Medium. The preview needs at least 50 assigned Copilot licences; an Agent 365 licence is not required for the app but is required to view third-party agent data. No separate app price is published.
 impact: Medium. Executives, general managers, managers whose teams meet the minimum team size of 10 people, and global admins are the audience, not most users.
--->
-
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone creates a tenant-wide disabled policy for that feature. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> [-Everyone]; $false: The feature is not enabled by the policy. The Everyone switch specifies that the policy applies to all users in the organization. | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources as the syntax reference; retain the existing feature-settings reference for the documented Viva Insights web app FeatureId. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist asks administrators to review the calculator change log without a corresponding monitoring control row. | Found: Review the calculator change log after anyone edits time or hourly-rate assumptions. Controls rows cover access, Viva web app availability, spending limits, Cowork value visibility and minimum group size, not the calculator change log. | Fix: Remove the After rollout checklist bullet 'Review the calculator change log after anyone edits time or hourly-rate assumptions.' Do not add another controls row as part of this correction.
 -->

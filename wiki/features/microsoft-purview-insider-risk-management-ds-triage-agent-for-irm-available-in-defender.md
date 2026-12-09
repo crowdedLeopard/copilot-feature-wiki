@@ -9,7 +9,7 @@ status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "December CY2026"
+targetDate: "January CY2027"
 previewDate: "August CY2026"
 risk: "medium"
 cost: "variable"
@@ -75,8 +75,8 @@ controls:
     note: "Links to the Security Copilot usage monitoring tool, where consumption is tracked. Monitors usage; it does not cap it."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-08"
-roadmapModified: "2026-07-09T23:00:39"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-20"
     note: "New briefing: IRM triage agent summaries reach the Defender alert queue, with rollout per MC1438568, agent licensing and SCU consumption, and the controls Learn documents."
@@ -92,19 +92,23 @@ changes:
     note: "Corrected after the independent check: data sharing path now ends at the Share user risk details toggle, agent identity options and Microsoft 365 E5 and E7 included SCU capacity added, and general availability dates updated to late January to February 2027 per the updated MC1438568."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
-version: 3
+  - date: "2026-12-09"
+    note: "Corrected after the independent check: removed the Before rollout step on agent identity, which had no controls-table row; the roadmap target date now reads January CY2027 as the record gives it."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 3
+  date: "2026-12-09"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 89
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "950b4584ef255d008293e37dadbc6d98"
+  hash: "44113343786456a393001ec6b2c30bf5"
 ---
 
 ## What's changing
@@ -113,7 +117,7 @@ Microsoft plans to show Insider Risk Management (IRM) triage agent summaries on 
 
 Microsoft's notice MC1438568 (published 2026-07-24, last updated 2026-12-08) gives the rollout: public preview from mid-August 2026, expected to finish in early September 2026, and general availability (Worldwide) from late January 2027 (previously early December 2026), expected to finish in February 2027 (previously late December 2026). It states the feature will be enabled automatically for organisations that meet the prerequisites, that existing alert-sharing configurations are preserved, and that there is no impact on existing configurations or workflows. The notice sets no act-by date.
 
-The roadmap record still shows the status as In development, with a preview date of August CY2026 and a target date of December CY2026, for Worldwide (Standard Multi-Tenant) on the web. Release phases are listed as General Availability and Preview. The notice's updated general availability window now starts after the record's December CY2026 target, and the record's status has not moved to match the preview start the notice describes.
+The roadmap record still shows the status as In development, with a preview date of August CY2026 and a target date of January CY2027, for Worldwide (Standard Multi-Tenant) on the web. Release phases are listed as General Availability and Preview. The notice's updated general availability window starts in late January 2027, in line with the record's January CY2027 target, and the record's status has not moved to match the preview start the notice describes.
 
 At the time of writing (November 2026), the Learn page on investigating insider risk alerts in the Defender portal does not mention agent summaries, so what follows about how the summaries look in Defender rests on the roadmap and the notice. Learn does document the **Agent summary** in the Purview portal, where the agent sorts alerts into **Needs attention** or **Less urgent**.
 
@@ -162,7 +166,6 @@ The Learn page on investigating insider risk alerts in Defender lists two prereq
 ### Before rollout
 - Confirm that **Data sharing** is turned on in Insider Risk Management settings and that IRM alerts appear in the Defender alert queue under the **Service source** filter (see the data sharing row in the controls table).
 - Check that SCUs are provisioned and agree who pays for them, using the **Usage monitoring** page for the agent.
-- Confirm which identity your deployed agent uses and, where it runs as the account that last saved the agent configuration, set a reminder before its 90-day authentication lapses.
 
 ### At rollout
 - Brief security operations and IRM investigators on the new summaries, as the notice asks, and say that a missing summary does not mean a low-risk alert.
@@ -205,8 +208,8 @@ cost: Variable. The agent consumes Security Compute Units (SCUs) and Learn says 
 impact: Medium. Security analysts and insider risk investigators who work Insider Risk Management alerts in Defender will notice; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The identity and authentication-renewal control that the checklist tells administrators to check is represented in the controls table. | Found: Confirm which identity your deployed agent uses and, where it runs as the account that last saved the agent configuration, set a reminder before its 90-day authentication lapses. | Table rows cover data sharing, agent deactivation and SCU monitoring, not identity or authentication renewal. | Fix: Remove the Before rollout checklist bullet beginning 'Confirm which identity your deployed agent uses'. Retain the sourced identity and 90-day authentication discussion in Risk assessment; the checklist currently has no corresponding controls-table row.
+- [supported, minor] Risk assessment: Security & identity / behaviour: The get-started article says agents run in the security context of the last user who saved their configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: After the identity discussion, add: "Microsoft's agent catalogue instead describes the IRM agent as running as the administrator who turned it on (https://learn.microsoft.com/purview/copilot-in-purview-agents#available-agents); the get-started article says the last user who saved the configuration." | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started
 -->

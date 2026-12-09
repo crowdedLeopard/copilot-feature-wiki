@@ -112,10 +112,12 @@ changes:
     note: "Corrected: Block notifications on specific sites is now shown, in its control note, the controls notes and the after-rollout step, as not applying to profiles signed in with a Microsoft account."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-09"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

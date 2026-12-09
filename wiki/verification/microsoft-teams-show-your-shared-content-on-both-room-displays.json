@@ -1,34 +1,40 @@
 {
   "slug": "microsoft-teams-show-your-shared-content-on-both-room-displays",
   "roadmapId": 582052,
-  "title": "Microsoft Teams Rooms on Android: show HDMI content on both room displays",
-  "status": "verified",
-  "date": "2026-12-02",
-  "version": 3,
+  "title": "Microsoft Teams Rooms on Android: show HDMI content on both room displays outside meetings",
+  "status": "held",
+  "date": "2026-12-09",
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 48,
-    "confirmed": 48,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 0
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-09",
+    "reasons": [
+      "1 blocking finding (claim 14)"
+    ]
   },
-  "summary": "The briefing passes: its planned behaviour, scope and January 2027 target match the roadmap. Microsoft documentation supports the existing dual-display controls and licensing background; the briefing appropriately distinguishes those from the unpublished Android duplication setting and its default.",
+  "counts": {
+    "claims": 55,
+    "confirmed": 54,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The summary says no setting exists, but the evidence establishes only that Microsoft has not documented an Android setting for this feature. Narrow that statement before publishing. The roadmap details, existing room controls and general licensing requirements are supported.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The planned change concerns Microsoft Teams Rooms on Android with dual displays.",
+      "claim": "Microsoft plans HDMI content on both front-of-room displays at once for Teams Rooms on Android with dual displays.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "On Microsoft Teams Rooms on Android with dual displays, content you share through an HDMI connection can now appear on both screens at once.",
@@ -37,62 +43,29 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; Scope",
+      "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "HDMI-shared content is planned to appear on both room screens simultaneously.",
+      "claim": "The planned capability includes showing content outside a Teams meeting.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "content you share through an HDMI connection can now appear on both screens at once.",
+      "quote": "Make presentations easier to see from anywhere in the room, even when you're not in a Teams meeting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Scope; Governance guidance",
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes the capability as usable outside a Teams meeting.",
+      "claim": "People can start or stop displaying content on both screens from the room controls.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Make presentations easier to see from anywhere in the room, even when you're not in a Teams meeting.",
+      "quote": "You can start or stop showing your content on both screens from the room controls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; Scope",
-      "type": "record",
-      "claim": "The roadmap description encompasses use in a Teams meeting as well as outside one.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Make presentations easier to see from anywhere in the room, even when you're not in a Teams meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "People can start showing content on both screens from the room controls.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can start or stop showing your content on both screens from the room controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
-      "type": "record",
-      "claim": "People can stop showing content on both screens from the room controls.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "You can start or stop showing your content on both screens from the room controls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing; controls[1].note; Governance controls",
+      "where": "What's changing; controls[2].note; Governance controls",
       "type": "record",
       "claim": "The roadmap says administrators will have settings to manage the capability.",
       "status": "supported",
@@ -102,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 5,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -113,18 +86,18 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance; Open questions",
+      "n": 6,
+      "where": "front matter: targetDate; summary; What's changing; Scope; Governance guidance",
       "type": "record",
-      "claim": "The roadmap targets January CY2027.",
+      "claim": "The roadmap target is February CY2027.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"targetDate\": \"January CY2027\"",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
@@ -135,10 +108,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "Android is the listed roadmap platform.",
+      "claim": "Android is the roadmap platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\"]",
@@ -146,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -157,7 +130,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 10,
       "where": "front matter: previewDate; What's changing",
       "type": "record",
       "claim": "The roadmap lists no preview date.",
@@ -168,76 +141,87 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The new Android HDMI duplication feature's state on arrival is not stated.",
+      "n": 11,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android HDMI both displays content duplication settings default licensing 582052; Android content duplication licensing price default. Read roadmap, rooms-release-note, room-planning-guidance and device-settings-available; no new Android default found.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the planned Android HDMI duplication feature.",
+      "n": 12,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the new Android two-screen HDMI capability's default on arrival.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android HDMI both displays content duplication settings default licensing 582052; Teams Rooms Android HDMI both 2027 rollout. Read rooms-release-note, room-planning-guidance and device-settings-available; results describe existing functionality.",
+      "quote": "Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read roadmap, mtr-home-refresh, Android release notes and device-settings-available; none states this feature's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the planned Android two-screen HDMI feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI both displays outside meeting content duplication default licensing price 582052. Opened home-screen controls, room guidance, Android release notes and remote settings; found existing behaviour, not this new feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary",
+      "type": "absence",
+      "claim": "No setting exists yet for the planned Android two-screen HDMI feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read home-screen controls, Android release notes and remote settings; none states that no setting exists.",
+      "severity": "blocker",
+      "fix": "Replace 'no setting exists yet' in the summary with 'no setting for this feature is documented yet'. Searches establish an absence of published documentation, not the nonexistence of a setting."
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Existing Teams Rooms devices automatically share connected HDMI audio and video by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "By default, upon plugging in an HDMI device to the room system, all **Teams Rooms (Windows and Android)** devices automatically share the audio and video output of a connected HDMI ingest device.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Existing Android release notes describe projecting HDMI content to the front-of-room display without joining an online Teams meeting.",
+      "claim": "Today's documented Android dual-screen behaviour shares HDMI content only onto the extended front-of-room display.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "Users can consume HDMI content in 4K quality on Teams Rooms on Android devices that support 4K HDMI input when users project content to the front-of-room display without joining an online Teams meeting.",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "On **Teams Rooms on Android** devices with a dual screen deployment, HDMI content is only shared onto the extended front-of-room display.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The room guidance describes the extended display as showing date and time.",
+      "where": "What's changing; Why it matters",
+      "type": "default",
+      "claim": "The home-screen page says Windows dual-screen rooms share HDMI content onto both front-of-room displays by default.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-      "quote": "Extended display (left side): Shows date/time, room name, and shared content (HDMI content, whiteboard, or screen share from remote participants).",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "If dual screens are connected to your **Teams Rooms on Windows** device, by default, HDMI content is shared onto both front-of-room displays.",
+      "severity": "minor",
+      "fix": "After the Windows default sentence, add: 'Microsoft's remote-management settings page instead lists Allow content duplication as disabled by default for Windows, so its documentation differs on the default: https://learn.microsoft.com/microsoftteams/rooms/device-settings-available.' That page describes the checkbox as showing content on both screens outside a meeting."
     },
     {
       "n": 18,
-      "where": "What's changing",
+      "where": "Why it matters; Risk assessment: Change & support; controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "The room guidance describes the extended display as showing the room name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-      "quote": "Extended display (left side): Shows date/time, room name, and shared content (HDMI content, whiteboard, or screen share from remote participants).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The room guidance describes the extended display as showing shared content, including HDMI content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-      "quote": "Extended display (left side): Shows date/time, room name, and shared content (HDMI content, whiteboard, or screen share from remote participants).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "Microsoft's release notes say Android dual display mode must be explicitly enabled in the configuration profile.",
+      "claim": "The release notes say dual display mode must be explicitly enabled in the configuration profile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "If you're deploying Teams Rooms on Android devices with dual displays, be aware that dual display mode must be explicitly enabled in the configuration profile.",
@@ -245,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "controls[0].note; Why it matters; Risk assessment; Governance controls",
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Change & support; controls[0].note; Governance controls",
       "type": "default",
-      "claim": "The existing dual display configuration setting is disabled by default.",
+      "claim": "The dual display configuration-profile setting is disabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "By default, the dual display setting is disabled",
@@ -256,8 +240,8 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Why it matters; Risk assessment; Governance guidance",
+      "n": 20,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Applying an existing profile designed for single-display devices may disable dual display mode in existing dual-display rooms.",
       "status": "supported",
@@ -267,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "Governance guidance: Before rollout; Risk assessment",
+      "n": 21,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Microsoft's release notes advise maintaining a separate configuration profile for devices that require dual display support.",
+      "claim": "Microsoft advises maintaining a separate configuration profile for devices requiring dual display support.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
       "quote": "To avoid this, you must create and maintain a separate configuration profile for any devices that require dual display support.",
@@ -278,21 +262,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].governs and note; Why it matters; Governance controls",
-      "type": "applicability",
-      "claim": "Dual display mode is a prerequisite control for a feature scoped to Android rooms running with dual displays, not documentation of the new duplication setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-      "quote": "If you're deploying Teams Rooms on Android devices with dual displays, be aware that dual display mode must be explicitly enabled in the configuration profile.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment; Scope",
+      "n": 22,
+      "where": "Risk assessment: Change & support; Scope",
       "type": "behaviour",
-      "claim": "A touch console is required for dual display configurations.",
+      "claim": "Dual display configurations require a touch console.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
       "quote": "A touch console is required for dual display configurations.",
@@ -300,10 +273,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 23,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Dual display configurations without a touch console are outside the certified setup.",
+      "claim": "Dual display mode without a touch console is neither supported nor certified.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
       "quote": "Dual display mode without a touch console is not supported nor certified.",
@@ -311,21 +284,120 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Rooms need a Teams Rooms licence, and Microsoft names Teams Rooms Basic and Teams Rooms Pro as the current licences.",
+      "n": 24,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Devices > Teams Rooms on Android > Configuration profiles > General > Dual display mode configures Android dual display mode.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "Teams Rooms devices should only be assigned Teams Rooms Basic or Teams Rooms Pro licenses (Teams Rooms legacy licenses are also valid).",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
+      "quote": "**Teams Rooms on Android:** In Teams Admin center, go to **Configuration profiles** > **General** > **Dual display mode**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for configuring Android Dual display mode is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph teamworkDeviceConfiguration update Android dual display; MicrosoftTeams PowerShell Teams Rooms Android configuration profile Dual display mode. Read Graph device/configuration/display resources and both PowerShell references; no Android setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The existing Dual display mode control is not documented as the switch for the new Android two-screen HDMI feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI both displays outside meeting content duplication default licensing price 582052. Read room guidance and Android release notes; they describe enabling dual displays, not the new HDMI duplication feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "On an Android room device, Teams Admin Settings > Meeting > Automatically share to the room display controls automatic HDMI sharing onto the front-of-room display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "To do so, open **Teams Admin Settings** > select **Meeting** and toggle **Include Audio** and/or **Automatically share to the room display** to Off as desired.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation for Android Automatically share to the room display is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms on Android\" \"Automatically share\" PowerShell API. Read home-screen controls, teamworkDeviceConfiguration, teamworkDevice, client configuration, Update-MgBetaTeamworkDevice and Set-CsTeamsIPPhonePolicy; no documented Android setter for this setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Disabling automatic HDMI sharing onto the Android room display also disables automatic sharing into a Teams meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "you can disable HDMI ingest audio and automatic HDMI content sharing onto the front-of-room display (which also disables automatic sharing into a Teams meeting).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Automatically share to the room display is not documented as controlling the new two-screen HDMI feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read home-screen HDMI controls, Android release notes and remote settings; none links this toggle to the planned two-screen option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; controls[2].api; Governance controls table; Governance controls",
+      "type": "absence",
+      "claim": "No Android UI control or automation operation for displaying HDMI content on both screens is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI both displays outside meeting content duplication; Microsoft Graph teamworkDeviceConfiguration update Android dual display. Read Android release notes, home controls, remote settings and Graph resources; no Android feature control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The licensing page's definition of a Teams Rooms system includes an Android device and touch console.",
+      "claim": "A Teams Rooms licence is required for each room's shared meeting device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "A device used as a shared meeting device requires a Teams Rooms license whether it participates by signing in to a Microsoft Teams client, by anonymous join, or by authenticating a Microsoft 365 identity",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft offers Teams Rooms Basic and Teams Rooms Pro licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Microsoft offers two licenses for Teams Rooms systems that participate in Teams meetings and calls: ... Microsoft Teams Rooms Pro ... Microsoft Teams Rooms Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A Teams Rooms system can comprise an Android device and connected touch console.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
       "quote": "A Teams Rooms on Android device and touch console connected via either an IP-based or USB connection",
@@ -333,18 +405,29 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft lists dual screen support under Teams Rooms Pro rather than Basic.",
+      "claim": "Dual screen support is included under Teams Rooms Pro, not Teams Rooms Basic.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Dual screen support** |  | ✔ |",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro | ... | **Dual screen support** |  | ✔ |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Devices cannot use a feature unavailable under their assigned licence and must have the licence offering that feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license. To use a feature on a Teams Rooms device, assign the license in which that feature is available to that device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Teams Rooms Basic includes content sharing.",
@@ -355,142 +438,98 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "front matter: licensing.model",
+      "n": 38,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model identifies a new option inside the already licensed Teams Rooms product, while the notes preserve the Pro dual-screen requirement and feature-specific uncertainty.",
+      "claim": "The licensing model is included in the existing Teams Rooms Pro entitlement required for dual screen support, with no feature-specific entitlement yet published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-      "quote": "Microsoft Teams Rooms Pro delivers enhanced in-room meeting experiences like intelligent audio and video, front row and large galleries, and dual screen support.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "A licence requirement specific to the new Android HDMI duplication option is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android content duplication licensing price default; HDMI both displays settings default licensing 582052. Read rooms-licensing and rooms-release-note. Found general Pro dual-screen entitlement, not a licence statement specific to the new option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A price specific to the new Android duplication option is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android content duplication licensing price default; HDMI both displays settings default licensing 582052. Read rooms-licensing, rooms-release-note and device-settings-available; no option-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "A meter specific to the new Android duplication option is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android HDMI both displays content duplication settings default licensing 582052; Android content duplication licensing price default. Read rooms-licensing and rooms-release-note; no duplication-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Cost and licensing",
-      "type": "record",
-      "claim": "The roadmap record names no licence.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "On Microsoft Teams Rooms on Android with dual displays, content you share through an HDMI connection can now appear on both screens at once.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "Rollout mechanics specific to the new HDMI duplication option are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android HDMI both 2027 rollout. Read roadmap and Android rooms-release-note entries; found general update history but no deployment mechanics for this planned option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "A release channel specific to the new HDMI duplication option is not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android HDMI both 2027 rollout. Read roadmap and rooms-release-note; the roadmap names General Availability as a phase but no option-specific release channel was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "Additional prerequisites specific to the new HDMI duplication option are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams Rooms Android HDMI both displays content duplication settings default licensing 582052; HDMI both 2027 rollout. Read rooms-release-note, room-planning-guidance and rooms-licensing; found surrounding product requirements, not additional option-specific prerequisites.",
+      "quote": "**Microsoft Teams Rooms Pro** delivers enhanced in-room meeting experiences like intelligent audio and video, front row and large galleries, and dual screen support.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The existing control is at Teams admin center > Devices > Teams Rooms on Android > Configuration profiles > General > Dual display mode.",
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No licensing statement specific to the new Android HDMI duplication feature has been published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-      "quote": "Teams Rooms on Android: In Teams Admin center, go to Configuration profiles > General > Dual display mode.",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI content both screens outside meetings licence pricing meter billing. Read rooms-licensing and Android release notes; found Pro dual screen entitlement but no statement specific to the new HDMI duplication option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].api; Governance controls table",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No automation operation that sets Android dual display mode is documented.",
+      "claim": "No price specific to the new Android HDMI duplication feature has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Rooms Android dual display mode configuration profile Microsoft Graph API PowerShell; Teams PowerShell dual display; Graph teamworkDevice configuration display. Read teamworkDisplayConfiguration and teamworkDeviceConfiguration: display properties exist, but only Get is documented.",
+      "quote": "Searched: Teams Rooms Android HDMI content both screens outside meetings licence pricing meter billing. Read rooms-licensing, home-screen controls and Android release notes; no separate price for this option was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].ui and api; Risk assessment; Governance controls; Open questions",
+      "where": "Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Neither an Android UI setting nor an automation operation for the new both-displays HDMI option is yet documented.",
+      "claim": "No meter specific to the new Android HDMI duplication feature has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Android HDMI both displays content duplication settings 582052; Android dual display PowerShell Graph. Read release notes, device-settings-available and Graph teamworkDeviceConfiguration; no Android duplication setting route or mutation found; Graph exposes read-only configuration.",
+      "quote": "Searched: Teams Rooms Android HDMI content both screens outside meetings licence pricing meter billing. Read rooms-licensing, home-screen controls and Android release notes; no meter for HDMI duplication was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 42,
-      "where": "Governance controls: on-device path",
-      "type": "admin-path",
-      "claim": "The on-device Android path is Home screen > Settings > Teams admin settings > General > Turn on dual display mode.",
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Managing Teams Rooms devices in Teams admin center requires Global Administrator, Teams Administrator or Teams Device Administrator.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-      "quote": "On the device: Home screen > Settings > Teams admin settings > General > Turn on dual display mode > Swap screen.",
+      "source": "https://learn.microsoft.com/training/modules/configure-deploy-manage-teams-devices/3-manage-microsoft-teams-room-systems",
+      "quote": "To manage devices using the Teams admin center, you need a privileged account with one of the following roles assigned: Global Administrator, Teams Administrator, or Teams Device Administrator.",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
-      "where": "Governance controls: final paragraph",
+      "where": "Governance controls: on-device dual display route",
+      "type": "admin-path",
+      "claim": "The on-device Android route is Home screen > Settings > Teams admin settings > General > Turn on dual display mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
+      "quote": "On the device: **Home screen** > **Settings** > **Teams admin settings** > **General** > **Turn on dual display mode** > **Swap screen**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: automatic HDMI sharing",
       "type": "behaviour",
-      "claim": "The Android tab of the Pro Management portal settings page says the full settings list documentation is coming soon.",
+      "claim": "The Teams Rooms Pro Management portal can adjust the existing Android HDMI sharing settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "Alternatively, you can adjust these settings through the [Teams Pro Management Portal](enrolling-mtrp-managed-service).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: automatic HDMI sharing",
+      "type": "absence",
+      "claim": "The home-screen page does not provide the Pro Management portal navigation path for adjusting Android HDMI sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms on Android\" \"Automatically share\" PowerShell API. Opened and read mtr-home-refresh, including HDMI input; it links to the Pro Management portal but supplies no portal navigation path for those Android settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: Teams Android Devices tab",
+      "type": "behaviour",
+      "claim": "The remote-management page's Teams Android Devices tab says full settings-list documentation is coming soon.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
       "quote": "# [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
@@ -498,32 +537,87 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Governance controls: final paragraph",
-      "type": "applicability",
-      "claim": "Allow content duplication appears in the Windows tab, not as a documented control for this Android feature.",
+      "n": 47,
+      "where": "Governance controls: Allow content duplication",
+      "type": "availability",
+      "claim": "Allow content duplication appears under the remote-management page's Teams Rooms on Windows tab, not its Android tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-      "quote": "Teams Rooms on Windows\n| Allow content duplication | Checkbox | Disabled by default. | When checkbox is selected, content is shown on both screens in dual screen mode, when out of meeting. Available for Individual or bulk changes. |",
+      "quote": "# [Teams Rooms on Windows](#tab/WindowsSettings) ... | Allow content duplication | Checkbox | Disabled by default. | ... # [Teams Android Devices](#tab/Android)\nThe full settings list documentation is coming soon.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Data exposure; rationale: risk",
+      "n": 48,
+      "where": "Governance controls: Allow content duplication",
+      "type": "behaviour",
+      "claim": "The Windows Allow content duplication setting shows content on both screens in dual-screen mode outside meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "When checkbox is selected, content is shown on both screens in dual screen mode, when out of meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "Rollout mechanics specific to the new Android two-screen HDMI capability are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read roadmap and Android release notes; no feature-specific rollout mechanism was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "The Android app version required for the planned two-screen HDMI capability is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read Android version history and searched release-note HDMI and dual-display entries; no app version is identified for this capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "The name of the admin setting for the planned Android HDMI duplication capability is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Android HDMI content both displays outside meeting rollout app version default admin settings 582052. Read roadmap, home-screen controls, Android release notes and remote settings; no Android-specific label for the new feature is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing",
       "type": "record",
-      "claim": "The roadmap describes the room's displays and does not describe new data access, content leaving the room or transmission into a meeting.",
+      "claim": "The roadmap item names no licence.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "On Microsoft Teams Rooms on Android with dual displays, content you share through an HDMI connection can now appear on both screens at once. You can start or stop showing your content on both screens from the room controls.",
+      "quote": "On Microsoft Teams Rooms on Android with dual displays, content you share through an HDMI connection can now appear on both screens at once.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
+      "n": 53,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes display within the room without describing content leaving the room, meeting sharing or new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Make presentations easier to see from anywhere in the room, even when you're not in a Teams meeting. On Microsoft Teams Rooms on Android with dual displays, content you share through an HDMI connection can now appear on both screens at once.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no change to the room account's sign-in, permissions or identity.",
+      "claim": "The roadmap mentions no room-account sign-in, permission or identity change.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can start or stop showing your content on both screens from the room controls. Admins can use settings to manage how this works in their rooms.",
@@ -531,35 +625,24 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 55,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap describes people starting and stopping the display, not autonomous actions.",
+      "claim": "The roadmap does not describe autonomous behaviour, instead describing people starting and stopping the two-screen display.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "You can start or stop showing your content on both screens from the room controls.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 48,
-      "where": "rationale: impact",
-      "type": "record",
-      "claim": "The roadmap describes the intended benefit as making presentations easier to see from anywhere in the room.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Make presentations easier to see from anywhere in the room, even when you're not in a Teams meeting.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-02T02:10:03.181Z",
+    "at": "2026-12-09T02:12:49.711Z",
     "summary": {
-      "links": 6,
-      "unreachable": 0,
-      "uiPaths": 1,
-      "uiPathsWithMissingWords": 0,
+      "links": 8,
+      "unreachable": 7,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 2,
       "apiCalls": 0,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
@@ -571,29 +654,39 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+        "ok": false,
+        "status": 429
+      },
+      {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/training/modules/configure-deploy-manage-teams-devices/3-manage-microsoft-teams-room-systems",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -602,7 +695,7 @@
         "side": "ui",
         "governs": "Whether a Teams Rooms on Android device runs in dual display mode",
         "docs": "https://learn.microsoft.com/microsoftteams/rooms/room-planning-guidance",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Devices",
           "Teams Rooms on Android",
@@ -610,7 +703,30 @@
           "General",
           "Dual display mode"
         ],
-        "missing": []
+        "missing": [
+          "Devices",
+          "Teams Rooms on Android",
+          "Configuration profiles",
+          "General",
+          "Dual display mode"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether HDMI content is automatically shared onto the front-of-room display on a Teams Rooms on Android device",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+        "reachable": false,
+        "segments": [
+          "Teams Admin Settings",
+          "Meeting",
+          "Automatically share to the room display"
+        ],
+        "missing": [
+          "Teams Admin Settings",
+          "Meeting",
+          "Automatically share to the room display"
+        ]
       }
     ],
     "roadmapDrift": []
@@ -626,6 +742,12 @@
       "date": "2026-11-25",
       "status": "verified-with-gaps",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-02",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

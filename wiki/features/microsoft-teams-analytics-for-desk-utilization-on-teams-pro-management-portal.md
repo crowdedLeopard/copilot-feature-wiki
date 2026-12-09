@@ -4,8 +4,8 @@ slug: "microsoft-teams-analytics-for-desk-utilization-on-teams-pro-management-po
 roadmapId: 570648
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft plans utilisation analytics for bookable desks in the Teams Pro Management portal. A desk needs an associated peripheral and a Shared Space licence to report. The default state is not stated."
-status: "rolling-out"
+summary: "Utilisation analytics for bookable desks are rolling out in the Teams Pro Management portal. A desk reports only with an associated peripheral and a Teams Shared Space licence, so admins decide which desks to license and instrument."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -18,9 +18,9 @@ defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "add-on"
-  notes: "Per the roadmap item and MC1490906, a desk needs a Microsoft Teams Shared Space or Shared Space - Single Space licence for analytics. Microsoft Learn lists $8 per desk per month for the paid licence and $0 for single-space licences."
+  notes: "Per the roadmap item and MC1490906, a desk needs a Microsoft Teams Shared Space or Shared Space - Single Space licence for analytics. Microsoft Learn lists $8 per desk per month for the paid licence and $0 for single-space licences, three per paid licence."
 audiences: ["m365-admin","finops","service-owner"]
-tags: ["teams","analytics","usage-reports","licensing","telemetry","powershell"]
+tags: ["teams","bookable-desks","pro-management-portal","teams-shared-space","analytics","usage-reports","telemetry","licensing","powershell"]
 sources:
   - title: "Microsoft 365 Roadmap 570648"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=570648"
@@ -37,32 +37,26 @@ sources:
   - title: "Buy and set up Microsoft Teams Shared Space licenses for desks"
     url: "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks"
     kind: "learn"
+  - title: "License requirements"
+    url: "https://learn.microsoft.com/microsoft-365/places/what-is-places/license-requirements"
+    kind: "learn"
   - title: "Role-based access control in the Microsoft Teams Rooms Pro Management Portal"
     url: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac"
-    kind: "learn"
-  - title: "Add peripherals to inventory"
-    url: "https://learn.microsoft.com/microsoftteams/rooms/get-peripheral-information"
     kind: "learn"
   - title: "Bring Your Own Device Rooms in Teams Pro Management portal"
     url: "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device"
     kind: "learn"
-  - title: "Assign Teams add-on licenses to users"
-    url: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses"
+  - title: "Add peripherals to inventory"
+    url: "https://learn.microsoft.com/microsoftteams/rooms/get-peripheral-information"
     kind: "learn"
   - title: "Set-PlacesSettings"
     url: "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings"
     kind: "learn"
-  - title: "Get-PlacesSettings"
-    url: "https://learn.microsoft.com/microsoft-365/places/powershell/get-placessettings"
-    kind: "learn"
-  - title: "Configure buildings and floors"
-    url: "https://learn.microsoft.com/microsoft-365/places/get-started/quick-setup-buildings-floors"
-    kind: "learn"
-  - title: "user: assignLicense"
-    url: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
+  - title: "Assign Microsoft 365 licenses to user accounts with PowerShell"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: []
+related: ["bookable-desks","microsoft-teams-pro-management-portal-analytics-and-reports-design-refresh","microsoft-teams-byod-space-peripheral-health-signals-and-reports-in-the-pro-management-por","microsoft-teams-enhanced-bookable-desk-experience-with-teams-panel-based-desk-dock-devices","licensing"]
 controls:
   - governs: "Which desks are licensed to produce analytics"
     scope: "other"
@@ -72,9 +66,9 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks"
     api:
       kind: "powershell"
-      call: "Connect-Graph -Scopes User.ReadWrite.All, Organization.Read.All; Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()"
-      docs: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses"
-    note: "MCA: buy under Marketplace (billing account administrator or billing profile contributor). EA: Volume Licensing Center. The PowerShell page covers Teams add-on licences generally and does not name Shared Space."
+      call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
+      docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    note: "Choose Microsoft Teams Shared Space - Single for a single-space licence. MCA: buy under Marketplace (billing account administrator or billing profile contributor). EA: Volume Licensing Center."
   - governs: "Whether peripheral data is ingested for BYOD rooms and desks"
     scope: "tenant"
     ui:
@@ -82,15 +76,15 @@ controls:
       path: "Settings > General > BYOD Rooms and Desk management"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device"
     api: null
-    note: "Enabled by default per Learn. The portal setting controls peripheral-data ingestion; Microsoft says disabling it stops any BYOD room or desk reports and hides inventory devices. General control, not a dedicated analytics switch."
-  - governs: "Portal-specific role assignments"
+    note: "Enabled by default per Learn. Disabling it stops reports for BYOD rooms and desks and hides inventory devices. General control, not a dedicated analytics switch."
+  - governs: "Portal-specific role assignments, including who can view reports"
     scope: "tenant"
     ui:
       surface: "Teams Rooms Pro Management portal"
       path: "Settings > Roles > role > Assignments > Add assignment"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac"
     api: null
-    note: "Create or edit roles: Global Administrator, Teams Administrator or Teams Rooms Pro Manager. Assign roles: those, or a custom role with role management permissions. Administrative-unit-scoped Teams admins cannot open the portal."
+    note: "Assign roles: Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions. Administrative-unit-scoped Teams admins can't access the portal."
   - governs: "Which peripherals are linked to each desk"
     scope: "other"
     ui:
@@ -98,32 +92,32 @@ controls:
       path: "Planning > Inventory > Devices > Import"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/get-peripheral-information"
     api: null
-    note: "Run the downloaded Get-TeamsBYODSpaceDevices.ps1 script from its directory to collect peripheral information, then import the prepared file through the portal to update desk associations."
+    note: "Imports the file prepared with the downloadable Get-TeamsBYODSpaceDevices.ps1 script; its first sheet must be titled PERIPHERALS."
   - governs: "Whether Teams clients send peripheral and desk usage data"
     scope: "user"
     ui: null
     api:
       kind: "powershell"
-      call: "Set-CSTeamsBYODAndDesksPolicy -Identity <name> -DeviceDataCollection Enabled; Grant-CSTeamsBYODAndDesksPolicy -PolicyName <name> -Identity <user>"
+      call: "Set-CSTeamsBYODAndDesksPolicy -Identity <policy name> -DeviceDataCollection Disabled"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/bookable-desks"
-    note: "Needs MicrosoftTeams 6.5.0 or later. Controls the peripheral-data feed Microsoft says is required to generate Bookable Desks reports. General collection control, not a dedicated analytics switch. Off by default in government clouds."
-  - governs: "Whether individual desks appear in the portal (enableBuildings)"
+    note: "Apply with Grant-CSTeamsBYODAndDesksPolicy. Needs MicrosoftTeams 6.5.0 or higher. Feeds BYOD and Bookable Desks reports; not a dedicated analytics switch. Off by default in government clouds."
+  - governs: "Whether users can see buildings, on which individual desks in the portal depend (enableBuildings)"
     scope: "tenant"
     ui: null
     api:
       kind: "powershell"
       call: "Set-PlacesSettings -EnableBuildings 'Default:true'"
       docs: "https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings"
-    note: "Set needs the Exchange MailRecipients and Places TenantPlacesManagement roles. Read-only check: Get-PlacesSettings -ReadFromPrimary. By default, buildings are not visible across Microsoft Places experiences."
+    note: "Needs the Exchange MailRecipients and Places TenantPlacesManagement roles. Building experiences are not automatically enabled for newly onboarded tenants."
   - governs: "Dedicated switch to turn the new desk analytics on or off"
     scope: "tenant"
     ui: null
     api: null
-    note: "No such control is documented at the time of writing (November 2026); the rows above are the nearest existing controls."
+    note: "No such control is documented at the time of writing (December 2026); the rows above are the nearest existing controls."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-02"
-roadmapModified: "2026-12-01T23:59:32"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this roadmap item: rollout now targeted early December 2026 to mid-January 2027 per MC1490906."
@@ -151,71 +145,75 @@ changes:
     note: "Status now Rolling out per the roadmap record; licence-assignment path completed to the licence choice, the Teams Shared Space page's wording on single-space licences added, and two checklist steps without matching control rows narrowed or removed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 100 statements confirmed"
-version: 7
+  - date: "2026-12-09"
+    note: "Status now Launched per the roadmap record; added the Desks usage report path and metrics, the April 2026 per-space licensing change, and a confirmed licence-assignment command."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
+version: 8
 verification:
-  status: "verified"
-  date: "2026-12-02"
-  version: 7
+  status: "verified-with-gaps"
+  date: "2026-12-09"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 100
-  confirmed: 100
+  claims: 106
+  confirmed: 105
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "7c69868777b3f1db09580abefdfb0de6"
+  hash: "0a24eed80cdd9d3b39329a040b1c279a"
 ---
 
 ## What's changing
 
-Microsoft plans to add utilisation analytics for Teams bookable desks to the Teams Pro Management portal, in the same way the portal already reports on meeting rooms. Microsoft's notice MC1490906 says the insights cover desk utilisation, reservations, occupancy and peak usage patterns, with desk-specific filters including location and desk mode. Microsoft Learn calls the portal the Teams Rooms Pro Management portal.
+Microsoft is adding utilisation analytics for Teams bookable desks to the Teams Pro Management portal, alongside the analytics the portal already gives for meeting rooms. Microsoft's notice MC1490906 says the insights cover desk utilisation, reservations, occupancy and peak usage patterns, with desk-specific filters including location and desk mode. Microsoft Learn calls the portal the Teams Rooms Pro Management portal.
 
-For analytics to be enabled, the roadmap item and MC1490906 both say a desk must have one or more peripheral devices associated and be licensed with a Microsoft Teams Shared Space or Microsoft Teams Shared Space - Single Space licence. The notice's action section asks for those two conditions and names nothing else. It sets no act-by date.
+The roadmap item and MC1490906 both say that, for analytics to be enabled, a desk must have one or more peripheral devices associated and be licensed with a Microsoft Teams Shared Space or Microsoft Teams Shared Space - Single Space licence. The notice asks for those two conditions and sets no act-by date. Microsoft has not stated whether the analytics appear for qualifying desks without an administrator turning anything on.
 
-The roadmap item is Rolling out, targeted for December CY2026, General Availability, Worldwide (Standard Multi-Tenant), Web. MC1490906, updated 28 October 2026, says rollout begins in early December 2026 (previously early November) and is expected to complete by mid-January 2027 (previously mid-December 2026).
+The roadmap item is Launched, targeted for December CY2026, General Availability, Worldwide (Standard Multi-Tenant), Web. MC1490906, updated 28 October 2026, says rollout begins in early December 2026 (previously early November) and is expected to complete by mid-January 2027 (previously mid-December 2026), so expect some tenants not to see it until then.
 
-Microsoft Learn already documents a Desks usage report in the portal and describes the desk usage reports as currently in preview. Microsoft has not said how the planned analytics relate to that report. Its metrics count only 8:00 AM to 5:00 PM on weekdays.
+Microsoft Learn's bookable desks page already documents a Desks usage report under Analytics & Reports > Reports > Desks usage, with utilisation, reservations, reservation occupancy and a peak utilisation table by day and hour. Its metrics only measure usage between 8:00 AM and 5:00 PM on weekdays. The same page's FAQ says these reports are currently in preview and don't require a licence to access, while the roadmap lists General Availability and a licence per desk. Microsoft has not said whether that report is the analytics this item announces.
 
 ## Why it matters
 
-This gives workplace and IT teams a measured view of which desks are used, and ties that view to a licensing decision. Because analytics need a licensed desk with an associated peripheral, the desks you licence and instrument decide which desks you can see. Expect an unlicensed or uninstrumented desk to be a blind spot in the reports.
+This gives workplace and IT teams a measured view of which desks are used, and ties that view to a per-desk licence. Because analytics need a licensed desk with an associated peripheral, the desks you license and instrument decide which desks you can see. Expect an unlicensed or uninstrumented desk to be a blind spot in the reports.
 
-If nobody acts, the feature may arrive between December 2026 and mid-January 2027 and show nothing for those desks. Decide before then which buildings you want measured and what the licences will cost, and confirm that the existing device data collection is not switched off for the users who sit at those desks.
+Microsoft has not stated what happens on arrival, and no source says desk booking changes for users. The rollout runs to mid-January 2027, so decide now which buildings you want measured and what the licences will cost, and confirm that the Teams client data collection that feeds the reports is not switched off for the people who sit at those desks.
 
 ## Risk assessment
 
 **Data exposure**
 
-- The reports draw on desk reservations and on peripheral signals the Teams desktop client sends to the service. The bookable desks page says no personally identifiable data is collected. Anyone with a portal role that includes reports can see the results; the roles are a row in the controls table.
+- The reports draw on desk reservations and on peripheral data crowdsourced from the Teams desktop client; the bookable desks page says no personally identifiable data is collected. The detailed view for a desk also counts the Teams meetings held at it and the share rated Good for quality. Anyone with a portal role that can view reports sees the results; the role assignment path is a row in the controls table.
 
 **Security & identity**
 
-- Portal access is role-based. Site Lead has access to reports, and the Microsoft Entra roles Global Administrator, Teams Administrator, Teams Devices Administrator and Global Reader are listed with portal access. A Teams Administrator or Teams Devices Administrator scoped to an administrative unit cannot open the portal.
+- Portal access is role-based. Site Lead has access to reports, and the RBAC page gives Reports view to Global Administrator, Teams Administrator, Teams Devices Administrator and Global Reader. A Teams Administrator or Teams Devices Administrator assigned to an administrative unit can't access the portal.
 
 **Autonomy & actions**
 
-- No action is documented: the roadmap item describes reporting only, and nothing in the sources says the analytics release, reassign or change a desk.
+- No change: the roadmap item and MC1490906 describe reporting only, and neither says the analytics release, reassign or change a desk.
 
 **Change & support**
 
-- Missing data is the likely support issue. A peripheral is not supported if its serial number cannot be collected, is not unique or contains special characters, and individual desks do not appear in the portal if enableBuildings is off for the tenant.
-- Microsoft says disabling the BYOD Rooms and Desk management setting stops any BYOD room or desk reports. It also says DeviceDataCollection controls the peripheral-data feed that is required to generate Bookable Desks reports, and that disabling it for some users stops BYOD and desk information flowing to the service. Both are general controls, not dedicated analytics switches, so check reports after any change.
+- Missing data is the likely support issue. A peripheral is not supported if its serial number cannot be collected, is not unique or contains special characters, and individual desks don't show in the portal if enableBuildings is not enabled for the tenant.
+- Disabling the portal's BYOD Rooms and Desk management setting stops reports for BYOD rooms and desks, and disabling DeviceDataCollection for some users stops BYOD and desk information flowing to the service. Neither is a dedicated analytics switch, so check the reports after changing either.
 
 ## Cost and licensing
 
-A desk needs a Microsoft Teams Shared Space or Microsoft Teams Shared Space - Single Space licence for analytics, according to the roadmap item and MC1490906. The Places licensing page says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics.
+Each analysed desk needs a Microsoft Teams Shared Space or Microsoft Teams Shared Space - Single Space licence, according to the roadmap item and MC1490906. The [Places desk licensing page](https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks) says each desk needs exactly one licence to unlock reservation, auto-release/check-in and analytics. The [Teams Shared Space licensing page](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license) says individual desk booking changed from a per-user to a per-space licensing model in April 2026, and that IT admins can view usage analytics for bookable desks in the Teams Rooms Pro Management portal and the Places Management Web app.
 
-The Places licensing page lists the paid Shared Space licence at $8 per desk per month, with three Single Space licences at $0 per paid licence, an effective desk rate of about $2 per desk per month. Costs shown exclude taxes, fees and other charges. The single-space licences are not provisioned automatically: you acquire them yourself, and they are for desks, not Teams devices. The [Teams Shared Space licensing page](https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license) instead says that when a Shared Space licence is provisioned for a desk or BYOD room, the admin will see three additional $0 Single Space licences; the Places page explicitly says to acquire them yourself.
+The Places page lists the paid Shared Space licence at $8 per desk per month and the Single Space licence at $0, three per paid licence, for an effective rate of about $2 per desk per month. Costs shown exclude applicable taxes, fees and other charges. The Places page says the single-space licences are not generated or provisioned automatically and must be acquired; the Teams Shared Space page instead says the admin will see three additional $0 Single Space licences once a Shared Space licence is provisioned for a bookable desk. Single-space licences are for desks, and Teams devices will not accept them. The Teams Shared Space page also says a Shared Space licence used for a device, such as a desk dock, can't be used to acquire Single Space licences.
 
-How you buy depends on your agreement. For a Microsoft Customer Agreement (MCA), the Places page documents Marketplace in the Microsoft 365 admin center and needs billing account administrator or billing profile contributor permissions. For an Enterprise Agreement (EA), it says to use the Volume Licensing Center instead. The Teams Shared Space licensing page separately says the Single Space licence is only available for purchase with an MCA billing account, so confirm the route with your reseller.
+The purchase route depends on your agreement. For a Microsoft Customer Agreement (MCA), the Places page documents Marketplace in the Microsoft 365 admin center, which needs billing account administrator or billing profile contributor permissions. For an Enterprise Agreement (EA), it says to use the Volume Licensing Center. The Teams Shared Space page says the Single Space licence is only available for purchase with an MCA billing account, so confirm the route with your reseller.
 
-Microsoft Learn's bookable desks page says the desk usage reports are currently in preview and do not require a licence to access. That statement and the roadmap item's licensing condition are both Microsoft's, and Microsoft has not reconciled them. No separate meter for the analytics is documented at the time of writing (November 2026). Indirect costs are admin time for peripheral collection and licence assignment, and procurement lead time.
+The bookable desks page says the desk usage reports are currently in preview and don't require a licence to access; Microsoft has not reconciled that with the roadmap's licensing condition. The Places licensing pages publish no separate meter or charge for desk analytics at the time of writing (December 2026). Indirect costs are admin time for peripheral association and licence assignment, and procurement lead time: the Places page says reseller orders can take several weeks.
 
 ## Scope
 
 The roadmap item lists Microsoft Teams, Worldwide (Standard Multi-Tenant), the Web platform and General Availability. MC1490906 gives a rollout window of early December 2026 to mid-January 2027.
 
-The analytics apply to desks. Microsoft Learn describes individual desks and desk pools, and recommends individual desks for more detailed utilisation analytics. Auto-association of peripherals is supported for individual desks only. Individual desks also need enableBuildings enabled for the tenant to appear in the portal.
+The analytics apply to desks. Microsoft Learn describes individual desks and desk pools, and Microsoft recommends individual desks for more detailed utilisation analytics. Automatic peripheral association is supported only for individual desks at this time, and individual desks also need enableBuildings for the tenant to appear in the portal. The bookable desks prerequisites include the new Teams desktop app on Windows or Mac for users.
 
 Portal roles and licence purchase need the permissions listed in the controls table.
 
@@ -224,20 +222,20 @@ Portal roles and licence purchase need the permissions listed in the controls ta
 ### Before rollout
 
 - Decide which buildings and desks you want measured, and count them against the one-paid-to-three-single-space licence ratio before ordering.
-- Confirm which agreement (MCA or EA) your organisation buys on, and who holds the billing permissions the matching purchase route needs.
-- Check that enableBuildings is on for the tenant, because individual desks do not appear in the portal otherwise.
-- Review who holds Teams Rooms Pro Manager and Site Lead, and add portal roles through Settings > Roles > role > Assignments > Add assignment where needed.
+- Confirm which agreement (MCA or EA) your organisation buys on, and who holds the billing permissions that purchase route needs.
+- Check that enableBuildings is on for the tenant, because individual desks don't appear in the portal otherwise.
+- Review who can view reports in the portal (Teams Rooms Pro Manager, Site Lead and the Microsoft Entra roles), and add assignments under Settings > Roles where needed.
 
 ### At rollout
 
 - Assign a Shared Space or Shared Space - Single Space licence to each desk account in the Microsoft 365 admin center.
-- Associate a peripheral with each desk by importing a PERIPHERALS file or by letting the portal auto-associate it, and verify the peripheral reports a unique serial number.
+- Associate peripherals with each desk by importing a PERIPHERALS file or by letting the portal auto-associate them, and confirm each peripheral reports a unique serial number.
 - Confirm that BYOD Rooms and Desk management is enabled in the portal and that DeviceDataCollection is not disabled for the users who sit at measured desks.
 
 ### After rollout
 
-- Compare portal figures with Places or Teams bookings for a sample of desks, since the report window is 8:00 AM to 5:00 PM on weekdays.
-- Reconcile assigned licences against desks that report, and release licences from desks you retire.
+- Open Analytics & Reports > Reports > Desks usage and compare figures with bookings for a sample of desks, allowing for the 8:00 AM to 5:00 PM weekday window.
+- Reconcile assigned licences against desks that report, and remove licences from desks you retire.
 
 ## Governance controls
 
@@ -246,32 +244,39 @@ Portal roles and licence purchase need the permissions listed in the controls ta
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which desks are licensed to produce analytics</strong><br><small class="controls__note">MCA: buy under Marketplace (billing account administrator or billing profile contributor). EA: Volume Licensing Center. The PowerShell page covers Teams add-on licences generally and does not name Shared Space.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › desk account › Assign licenses › Microsoft Teams Shared Space <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Connect-Graph -Scopes User.ReadWrite.All, Organization.Read.All; Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether peripheral data is ingested for BYOD rooms and desks</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default per Learn. The portal setting controls peripheral-data ingestion; Microsoft says disabling it stops any BYOD room or desk reports and hides inventory devices. General control, not a dedicated analytics switch.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › BYOD Rooms and Desk management <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Portal-specific role assignments</strong><br><small>Tenant</small><br><small class="controls__note">Create or edit roles: Global Administrator, Teams Administrator or Teams Rooms Pro Manager. Assign roles: those, or a custom role with role management permissions. Administrative-unit-scoped Teams admins cannot open the portal.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which peripherals are linked to each desk</strong><br><small class="controls__note">Run the downloaded Get-TeamsBYODSpaceDevices.ps1 script from its directory to collect peripheral information, then import the prepared file through the portal to update desk associations.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Planning › Inventory › Devices › Import <a href="https://learn.microsoft.com/microsoftteams/rooms/get-peripheral-information" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Teams clients send peripheral and desk usage data</strong><br><small>User</small><br><small class="controls__note">Needs MicrosoftTeams 6.5.0 or later. Controls the peripheral-data feed Microsoft says is required to generate Bookable Desks reports. General collection control, not a dedicated analytics switch. Off by default in government clouds.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CSTeamsBYODAndDesksPolicy -Identity &lt;name&gt; -DeviceDataCollection Enabled; Grant-CSTeamsBYODAndDesksPolicy -PolicyName &lt;name&gt; -Identity &lt;user&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/bookable-desks" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether individual desks appear in the portal (enableBuildings)</strong><br><small>Tenant</small><br><small class="controls__note">Set needs the Exchange MailRecipients and Places TenantPlacesManagement roles. Read-only check: Get-PlacesSettings -ReadFromPrimary. By default, buildings are not visible across Microsoft Places experiences.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlacesSettings -EnableBuildings 'Default:true'</code> <a href="https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Dedicated switch to turn the new desk analytics on or off</strong><br><small>Tenant</small><br><small class="controls__note">No such control is documented at the time of writing (November 2026); the rows above are the nearest existing controls.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which desks are licensed to produce analytics</strong><br><small class="controls__note">Choose Microsoft Teams Shared Space - Single for a single-space licence. MCA: buy under Marketplace (billing account administrator or billing profile contributor). EA: Volume Licensing Center.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › desk account › Assign licenses › Microsoft Teams Shared Space <a href="https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether peripheral data is ingested for BYOD rooms and desks</strong><br><small>Tenant</small><br><small class="controls__note">Enabled by default per Learn. Disabling it stops reports for BYOD rooms and desks and hides inventory devices. General control, not a dedicated analytics switch.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › General › BYOD Rooms and Desk management <a href="https://learn.microsoft.com/microsoftteams/rooms/bring-your-own-device" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Portal-specific role assignments, including who can view reports</strong><br><small>Tenant</small><br><small class="controls__note">Assign roles: Global Administrator, Teams Administrator, Teams Rooms Pro Manager, or a custom role with role management permissions. Administrative-unit-scoped Teams admins can't access the portal.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Roles › role › Assignments › Add assignment <a href="https://learn.microsoft.com/microsoftteams/rooms/rooms-pro-rbac" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which peripherals are linked to each desk</strong><br><small class="controls__note">Imports the file prepared with the downloadable Get-TeamsBYODSpaceDevices.ps1 script; its first sheet must be titled PERIPHERALS.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Planning › Inventory › Devices › Import <a href="https://learn.microsoft.com/microsoftteams/rooms/get-peripheral-information" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Teams clients send peripheral and desk usage data</strong><br><small>User</small><br><small class="controls__note">Apply with Grant-CSTeamsBYODAndDesksPolicy. Needs MicrosoftTeams 6.5.0 or higher. Feeds BYOD and Bookable Desks reports; not a dedicated analytics switch. Off by default in government clouds.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CSTeamsBYODAndDesksPolicy -Identity &lt;policy name&gt; -DeviceDataCollection Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/bookable-desks" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can see buildings, on which individual desks in the portal depend (enableBuildings)</strong><br><small>Tenant</small><br><small class="controls__note">Needs the Exchange MailRecipients and Places TenantPlacesManagement roles. Building experiences are not automatically enabled for newly onboarded tenants.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlacesSettings -EnableBuildings 'Default:true'</code> <a href="https://learn.microsoft.com/microsoft-365/places/powershell/set-placessettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Dedicated switch to turn the new desk analytics on or off</strong><br><small>Tenant</small><br><small class="controls__note">No such control is documented at the time of writing (December 2026); the rows above are the nearest existing controls.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No dedicated switch for the new desk analytics is documented at the time of writing (November 2026), so the practical levers are licensing, peripheral association, the portal's cloud data setting and the Teams client policy. The portal setting controls peripheral-data ingestion, and Microsoft says disabling it stops any BYOD room or desk reports. DeviceDataCollection controls the peripheral-data feed that Microsoft says is required to generate Bookable Desks reports. Both are general controls, not dedicated analytics switches.
+Microsoft Learn documents no dedicated switch for the new desk analytics at the time of writing (December 2026), so the practical levers are licensing, peripheral association, the portal's BYOD Rooms and Desk management setting and the Teams client policy. Both also affect BYOD room reports, not only the new desk analytics.
 
-For portal roles, the RBAC page says creating, editing or assigning roles needs Global Administrator or Teams Administrator in Microsoft Entra ID, or Teams Rooms Pro Manager in the portal. It adds that assigning roles also works with a custom role that has role management permissions.
+For portal roles, the RBAC page says creating or editing roles needs Global Administrator or Teams Administrator in Microsoft Entra ID, or Teams Rooms Pro Manager in the portal; assigning roles also works with a custom role that has role management permissions.
 
-The DeviceDataCollection policy needs MicrosoftTeams module 6.5.0 or later, and the bookable desks page says it is off by default for government clouds. Get-PlacesSettings requires either Exchange Admin or Places TenantPlacesManagement; Set-PlacesSettings requires both Exchange MailRecipients and Places TenantPlacesManagement.
+The DeviceDataCollection policy needs the MicrosoftTeams module at version 6.5.0 or higher, and the bookable desks page says the policy is off by default for government clouds. Set-PlacesSettings needs both the Exchange MailRecipients role and the Places TenantPlacesManagement role, and changes can take up to 12 hours to take effect. Places analytics has its own -SpaceAnalyticsEnabled parameter, which the reference says controls whether users have access to Analytics; that page does not mention the Pro Management portal.
 
 ## Open questions
 
-- Is the new analytics view the same as the Desks usage report that Learn describes as in preview, or a separate release? Watch MC1490906 and the bookable desks page on Learn.
-- Do administrators need a licence to view the reports (Learn's FAQ says the preview reports need none), or only the desks (the roadmap item)?
-- Will desks without a licence or peripheral show as unused or be omitted, and will the location and desk mode filters be documented on Learn?
-- Is there a tenant setting or API specific to desk analytics, or an export beyond the CSV that Learn describes for the Desks usage report?
-- Which default state applies on arrival?
+- Is the new analytics view the Desks usage report that Learn describes as in preview, or a separate release? Watch MC1490906 and the bookable desks page on Learn.
+- Do people who view the reports need a licence (Learn's FAQ says the preview reports need none), or only the desks (the roadmap item)?
+- Do desk pools get the new analytics, given that the licensing condition is worded for a desk? Watch the bookable desks page.
+- Will desks without a licence or peripheral show as unused or be left out, and where will the location and desk mode filters be documented?
+- Will a tenant setting or API specific to desk analytics in the Pro Management portal be published?
 
 <!-- rationale
-risk: Low. This adds admin-facing reports on desk use and nothing in the roadmap item or notice says it changes any desk or user; the exposure that matters is the existing Teams client data collection that feeds bookable desks.
-cost: Medium. The roadmap item says each desk needs a Microsoft Teams Shared Space or Shared Space - Single Space licence; Microsoft Learn lists the paid licence at $8 per desk per month and gives three $0 single-space licences per paid one.
+risk: Low. The change adds admin-facing reports on desk use, and neither the roadmap item nor MC1490906 says it changes any desk or user; the data feeding it is the existing Teams client peripheral collection.
+cost: Medium. Each analysed desk needs a Microsoft Teams Shared Space or Shared Space - Single Space licence; Microsoft Learn lists the paid licence at $8 per desk per month with three $0 single-space licences per paid one.
 impact: Low. Administrators and portal role holders see the analytics; the roadmap item and Microsoft's notice describe no change for people who book desks.
+-->
+
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing: single-space licence scope / licensing: Single-space licences are for desks. | Found: A free sub-SKU, three per paid license. Assignable only to desks; Teams devices will not accept it. | Fix: Replace 'Single-space licences are for desks' with 'The Places desk licensing page describes single-space licences as assignable only to desks; the Teams Shared Space licensing page also permits their use for BYOD rooms.' Both pages are already cited: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks and https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/teams-shared-device-license. | Source: https://learn.microsoft.com/microsoft-365/places/what-is-places/buy-set-up-teams-shared-space-licenses-desks
+- [contradicted, minor] Governance guidance: After rollout / consistency: Every monitoring control the governance checklist tells readers to check has a controls-table row. | Found: Open Analytics & Reports > Reports > Desks usage and compare figures with bookings for a sample of desks, allowing for the 8:00 AM to 5:00 PM weekday window. The controls table contains no Desks usage report row. | Fix: Remove the 'Open Analytics & Reports > Reports > Desks usage and compare figures...' checklist bullet. Its report path and measurement window already remain in What's changing; no additional control row is requested.
 -->

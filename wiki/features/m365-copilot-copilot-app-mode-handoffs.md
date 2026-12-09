@@ -129,15 +129,17 @@ changes:
     note: "Re-checked against Microsoft Learn: added that users who reach a limited monthly budget lose access until the month resets, the 2,000-credit minimum per user, asynchronous limit enforcement, and that Graph's Copilot policy settings include none for the card."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-09"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
   contradicted: 0
   attempts: 0

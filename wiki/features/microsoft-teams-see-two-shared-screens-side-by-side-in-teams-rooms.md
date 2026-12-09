@@ -4,12 +4,12 @@ slug: "microsoft-teams-see-two-shared-screens-side-by-side-in-teams-rooms"
 roadmapId: 582103
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Microsoft plans to let Teams Rooms on Android show up to two shared screens side by side, targeted for January CY2027 and available with Teams Rooms Pro. No admin setting is documented yet; brief room users and the service desk."
+summary: "Microsoft plans to let Teams Rooms on Android show up to two shared screens side by side, targeted for February CY2027 and available with Teams Rooms Pro. No admin setting is documented yet; brief room users and the service desk."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -43,6 +43,12 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
+  - title: "Microsoft 365 Roadmap 579184: Microsoft Teams: Multiple screen shares in Teams Rooms on Windows"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=579184"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 80239"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=80239"
+    kind: "roadmap"
 videos: []
 related: ["microsoft-teams-multiple-screen-shares-in-teams-rooms-on-windows","microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin","microsoft-teams-show-your-shared-content-on-both-room-displays","meeting-policy"]
 controls:
@@ -72,8 +78,8 @@ controls:
     note: "Per-user policy for presenters; it decides whether they can share at all, not how a room lays out two shares."
 confidence: "low"
 created: "2026-12-02"
-updated: "2026-12-02"
-roadmapModified: "2026-12-01T23:59:32"
+updated: "2026-12-09"
+roadmapModified: "2026-12-09T00:12:07"
 changes:
   - date: "2026-12-02"
     note: "New briefing: planned side-by-side view of two shared screens on Teams Rooms on Android with a Pro licence, with the related meeting policy settings."
@@ -83,19 +89,23 @@ changes:
     note: "Corrected the Change & support risk: removed the unsupported claim that a phased rollout by room cannot be planned; it now says only that no feature-specific room or tenant setting is documented."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
-version: 2
+  - date: "2026-12-09"
+    note: "Target moved from January to February CY2027 in line with the roadmap record; added the roadmap items for the Windows version (579184) and for two presenters sharing at once (80239) as sources."
+  - date: "2026-12-09"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 2
+  date: "2026-12-09"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 45
+  claims: 48
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 0
+  contradicted: 1
   attempts: 0
-  hash: "2a21964af1a721b965437eebd2f5832c"
+  hash: "ad65a4860d0e7f6c40ba5fc50d9c7695"
 ---
 
 ## What's changing
@@ -104,13 +114,13 @@ Microsoft plans to let Teams Rooms on Android show up to two shared screens side
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The [Teams Rooms release notes](https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note) list no such entry for Teams Rooms on Android at the time of writing (December 2026), and Microsoft has not stated whether the layouts appear automatically on Pro-licensed rooms or need a setting.
 
-The roadmap item is **In development**, with a General Availability target of **January CY2027**, for the Worldwide (Standard Multi-Tenant) cloud and the Android platform. The same capability for Teams Rooms on Windows has its own briefing at [/features/microsoft-teams-multiple-screen-shares-in-teams-rooms-on-windows/](/features/microsoft-teams-multiple-screen-shares-in-teams-rooms-on-windows/), and the meeting-side change that lets two presenters share at once is at [/features/microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin/](/features/microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin/).
+The roadmap item is **In development**, with a General Availability target of **February CY2027**, for the Worldwide (Standard Multi-Tenant) cloud and the Android platform. The same capability for Teams Rooms on Windows has its own briefing at [/features/microsoft-teams-multiple-screen-shares-in-teams-rooms-on-windows/](/features/microsoft-teams-multiple-screen-shares-in-teams-rooms-on-windows/), and the meeting-side change that lets two presenters share at once is at [/features/microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin/](/features/microsoft-teams-two-presenters-can-share-their-screens-or-windows-simultaneously-in-meetin/).
 
 ## Why it matters
 
 For room service owners, this changes what people see on front-of-room displays when two people share. Because the roadmap ties it to Teams Rooms Pro, an Android estate that mixes Pro and Basic rooms should expect different behaviour from room to room. The roadmap also says layouts differ for one and two displays, and on Teams Rooms on Android dual display mode is off by default and has to be enabled in the device's configuration, so a two-screen room set up as single-display may not show the two-display layout.
 
-Microsoft has not stated what happens on arrival. With a target about a month away, plan as though Pro rooms may start showing two shares once the Teams Rooms on Android app update lands, and have a short note for room users and the service desk ready before January CY2027.
+Microsoft has not stated what happens on arrival. With a target about two months away, plan as though Pro rooms may start showing two shares once the Teams Rooms on Android app update lands, and have a short note for room users and the service desk ready before February CY2027.
 
 ## Risk assessment
 
@@ -141,7 +151,7 @@ Microsoft has not stated what happens on arrival. With a target about a month aw
 - **Licence:** Teams Rooms Pro, per the roadmap item.
 - **Displays:** the roadmap says layouts are optimised for rooms with one or two displays.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the record lists it.
-- **Release phase:** General Availability, target January CY2027.
+- **Release phase:** General Availability, target February CY2027.
 - **Rollout mechanics:** Not yet published, including the Teams Rooms on Android app version that will carry it.
 
 ## Governance guidance
@@ -191,9 +201,8 @@ cost: Low. The roadmap says the feature is available with Teams Rooms Pro, so ro
 impact: Medium. People meeting in Pro-licensed Teams Rooms on Android see new layouts and a view switch when two people share, and the service desk fields their questions.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: The equivalent Windows capability is a separate roadmap item. | Found: 579184: Microsoft Teams: Multiple screen shares in Teams Rooms on Windows. You can now view up to two shared screens side by side during meetings, reducing interruptions from screen hand-offs. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=579184 to sources as the original source for the Windows capability; retain the related-briefing link.
-- [supported, minor] What's changing / record: The meeting-side change allows two presenters to share screens or windows simultaneously. | Found: 80239: Two presenters can share a screen or window at the same time in a Teams meeting. Participants can see both shared content streams simultaneously | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=80239 to sources as the original source for simultaneous presenter sharing; retain the related-briefing link.
+- [contradicted, minor] Governance guidance: Before rollout, first bullet; controls / consistency: The checklist's licensing-inventory instruction is represented in the controls table. | Found: Checklist: "List which Teams Rooms on Android devices are licensed Pro and which Basic, using the License Type column". Controls table: room/tenant switch, Multiple Screenshare policy, and Screen sharing mode; no licensing-inventory row. | Fix: Replace the first Before rollout bullet with 'List the Teams Rooms on Android rooms to include in layout testing.' This removes the unmatched licensing-inventory control instruction without adding a control row.
 -->
