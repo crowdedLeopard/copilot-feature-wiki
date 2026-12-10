@@ -104,15 +104,17 @@ changes:
     note: "Corrected after the independent check: shortened the Purview DLP path to end at the Copilot location, reworded today's drafting behaviour and the DLP help-desk note, and extended the licence review step to the product page with the group-based assignment caveat."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 72
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,8 +220,8 @@ cost: Low. Grounding in emails and meetings is part of the Microsoft 365 Copilot
 impact: Medium. Users with a Microsoft 365 Copilot licence who draft in Word for the web would notice different, more personal drafts. Admins and compliance teams need to check what those drafts can draw on.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls: DLP row / admin-path: The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify that the printed path ends at selecting the policy location, not at the label-exclusion setting. Retain the existing note giving the remaining configuration: 'Add a rule with Content contains > Sensitivity labels and the action Prevent Copilot and Cowork from processing content.' The cited Learn page supports both parts. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[2].ui; Governance controls: DLP row / admin-path: The Purview path through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Prepend this sentence to controls[2].note and the rendered row note: 'The path ends at selecting the policy location.' Retain the existing instructions to add Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content, as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

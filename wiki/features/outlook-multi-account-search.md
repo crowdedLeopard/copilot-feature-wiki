@@ -103,15 +103,17 @@ changes:
     note: "Corrected: Targeted Release notes for new Outlook for Windows list multi-mailbox search from November 20, 2026, delivered automatically; default now On, action Prepare; Full Access hidden-mailbox limit added."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -212,8 +214,8 @@ cost: Low. Outlook on the web comes with every Exchange Online plan in Microsoft
 impact: Medium. People who work across more than one mailbox, such as shared-mailbox teams and delegates, will notice; single-mailbox users are unlikely to.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: New Outlook for Windows / licensing: After adding a qualifying desktop-app licence account, users can add secondary Business Basic or E1 accounts in new Outlook for Windows. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Append: "Microsoft's Supported accounts in new Outlook for Windows page says accounts with SKUs lacking Outlook client-app licences are not supported; that statement differs from the licensing page's explicit allowance for secondary accounts." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types alongside the existing licensing page. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [supported, minor] Cost and licensing: New Outlook for Windows / licensing: After an account with a qualifying licence is added to new Outlook, users can add secondary Business Basic or E1 accounts without desktop-app licences. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Append: "Microsoft's Supported accounts in new Outlook for Windows page says accounts with SKUs lacking Outlook client-app licences are not supported; that statement differs from the licensing page's explicit allowance for secondary accounts." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types alongside the licensing page. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

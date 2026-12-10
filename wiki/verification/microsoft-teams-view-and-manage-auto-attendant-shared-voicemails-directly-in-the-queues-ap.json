@@ -1,0 +1,805 @@
+{
+  "slug": "microsoft-teams-view-and-manage-auto-attendant-shared-voicemails-directly-in-the-queues-ap",
+  "roadmapId": 567457,
+  "title": "Microsoft Teams: auto attendant shared voicemails in the Queues app",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "3 blocking findings (claims 27, 43, 50)"
+    ]
+  },
+  "counts": {
+    "claims": 57,
+    "confirmed": 53,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the collection control's PowerShell call creates a destination object but does not update the auto attendant. The briefing also presents a history display limit as retention and omits the Teams-support requirement for Microsoft 365 voicemail groups.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This roadmap change is for Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary",
+      "type": "record",
+      "claim": "Microsoft plans to show calls routed from an auto attendant to shared voicemail directly in the Queues app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Calls to an Auto Attendant that are routed to voicemail will now appear directly within Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes a centralized experience for tracking, triaging and responding to shared auto attendant voicemail.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This enables organizations to manage shared Auto Attendant voicemails in a centralized experience, making it easier for teams to track, triage, and respond to customer messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is August CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Desktop and Mac are the only platforms listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-08-03T22:55:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-03T22:55:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; summary; Why it matters; rationales",
+      "type": "default",
+      "claim": "Auto attendant shared voicemail history is admin-opt-in through template assignment, rather than automatically collected without configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+      "quote": "When this template is assigned to an Auto Attendant, historical data for shared voicemails is collected and displayed in the Shared Call History within the Teams Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Queues app entitlement requires the Teams Premium add-on, supporting an add-on licensing model and medium cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams",
+      "quote": "Microsoft Teams Premium is a Teams add-on license that allows organizations with Microsoft 365 subscriptions to enhance their Teams experience",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams to sources to substantiate the add-on classification."
+    },
+    {
+      "n": 13,
+      "where": "summary; licensing.notes; controls[2].note; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Queues app users require a Teams Phone licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Users must have a Teams Phone and a Teams Premium license to use Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; licensing.notes; Cost and licensing; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "All Queues app users require a Teams Premium licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "All Queues App users require a Teams Premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "At least one Teams Phone licence is required to enable the auto attendant service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "At least one Teams Phone license to enable Teams Phone Agent, Auto Attendant, and Call Queue services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Each resource account requires a free Microsoft Teams Phone Resource Account licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+      "quote": "A free Microsoft Teams Phone Resource Account license for each resource account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[2].note; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Queues app availability can take up to 48 hours after Teams Premium assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Once a user is licensed for Teams Premium, it can take up to 48 hours for Queues app to be available in the Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Queues app eligibility; controls[2].note",
+      "type": "default",
+      "claim": "Queues app is enabled by default for users assigned Teams Premium and Teams Phone who are voice enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Queues app is enabled by default for all Teams users in your organization who are assigned both a Teams Premium and Teams Phone license and who are voice enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The Shared Call History template determines who can see auto attendant shared voicemail history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "A Shared Call History template defines who can see the auto attendant shared voicemail history.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The template permission control is at Teams admin center > Voice > Templates and resources > Templates > Shared Call History > Add > Auto attendant and shared voicemails permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "go to Voice > Templates and resources. ... Select Templates. ... Select Shared Call History as the template type. ... Select Add ... Select the appropriate Auto attendant and shared voicemails permissions level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "New-CsSharedCallHistoryTemplate -Name <String> -Description <String> -IncomingRedirectedCalls AuthorizedUsersAndGroupMembers creates a template with the stated auto attendant history visibility.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate",
+      "quote": "New-CsSharedCallHistoryTemplate\n    -Name <String>\n    -Description <String>\n    [-IncomingMissedCalls <Object>]\n    [-AnsweredAndOutboundCalls <Object>]\n    [-IncomingRedirectedCalls <Object>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Why it matters; Governance guidance",
+      "type": "behaviour",
+      "claim": "Auto attendant shared voicemail history visibility accepts None, AuthorizedUsersOnly and AuthorizedUsersAndGroupMembers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate",
+      "quote": "Who sees AutoAttendant Shared Voicemails events in the shared call history.\n\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndGroupMembers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note",
+      "type": "default",
+      "claim": "The template's auto attendant shared voicemail visibility defaults to None.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate",
+      "quote": "Visibility to Auto Attendant Shared Voicemails is not defined, so it will be none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "One Shared Call History template can serve multiple auto attendants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "The same Shared Call History template can be used across multiple auto attendants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Editing a template changes all auto attendants that reference it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "When a Shared Call History template is changed, all the auto attendants that reference the template are also changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Template assignment is at Teams admin center > Voice > Auto attendants > auto attendant > Shared Call History template.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "go to Voice > Auto attendants. ... Select the auto attendant ... At any location where calls are redirected to Voicemail, the Shared Call History template is shown. ... Select the appropriate Shared Call History template from the dropdown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "New-CsAutoAttendantCallableEntity -Identity <group object ID> -Type SharedVoicemail -SharedVoicemailHistoryTemplateId <template ID> changes whether an auto attendant collects voicemail history.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+      "quote": "The New-CsAutoAttendantCallableEntity cmdlet lets you create a callable entity for use with call transfers from the Auto Attendant service.",
+      "severity": "blocker",
+      "fix": "Replace the row's call with 'Set-CsAutoAttendant -Instance <auto attendant object>' and its docs with https://learn.microsoft.com/powershell/module/microsoftteams/set-csautoattendant. State in the note: 'Persist the auto attendant object after configuring its shared-voicemail callable entity with SharedVoicemailHistoryTemplateId. New-CsAutoAttendantCallableEntity creates that destination object; it does not save it to an auto attendant.' Retain the private-preview qualification for SharedVoicemailHistoryTemplateId and cite its existing reference."
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "The Shared Call History template selector appears wherever auto attendant calls are redirected to Voicemail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "At any location where calls are redirected to Voicemail, the Shared Call History template is shown.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Assigning the template starts collecting and displaying shared voicemail historical data in Queues app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+      "quote": "When this template is assigned to an Auto Attendant, historical data for shared voicemails is collected and displayed in the Shared Call History within the Teams Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Removing the template stops further Queues app history collection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+      "quote": "Removing the SharedVoicemailHistoryTemplateId stops further historical data collection for Queues App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The shared voicemail history template parameter does not change the Outlook shared voicemail experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+      "quote": "This parameter does not affect the Shared Voicemail experience in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Business hours, After hours and Holiday call flows using the same shared voicemail destination cannot have different Shared Call History templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "It's not possible to have a different Shared Call History template on the Business hours, After hours, or Holiday call flows if the same shared voicemail destination is used.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Scope: Who sees it; rationale: impact",
+      "type": "behaviour",
+      "claim": "Authorized users and voicemail group members can see auto attendant shared voicemail history according to the template's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "Authorized users and voicemail group members can see an evolving history of shared voicemails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Scope: Who sees it",
+      "type": "behaviour",
+      "claim": "Authorized users and voicemail group members need Queues app to view this history.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "Authorized users and voicemail group members require Queues App to see the Shared Call History for auto attendant information.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: authorized users definition",
+      "type": "role",
+      "claim": "Authorized users are delegated leads or supervisors who can manage auto attendants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Admins can now delegate authorized users, also known as leads or supervisors, to manage and configure Call queues and Auto attendants directly from the Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing: auto attendant definition",
+      "type": "behaviour",
+      "claim": "An auto attendant answers incoming calls and routes callers through menu options.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-overview",
+      "quote": "The primary purpose of an auto attendant is to direct a caller to an appropriate person or department based on the caller's input to the provided menu options.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/aa-cq-plan-overview to sources for the auto attendant definition."
+    },
+    {
+      "n": 37,
+      "where": "What's changing: Queues app definition",
+      "type": "behaviour",
+      "claim": "Queues app provides representatives and supervisors with call queue and auto attendant functionality inside Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "The Queues app is a Teams-native solution designed to empower organizations to manage customer engagements efficiently, unlocking a set of advanced call functionalities for Teams Phone Call queues and Auto attendants",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Governance controls",
+      "type": "availability",
+      "claim": "The cited Teams admin center setup page describes template setup without a preview label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+      "quote": "Create the Shared Call History template ... Assign the template to the auto attendant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "Manage Shared Voicemail still describes auto attendant shared voicemail in Queues app as a future update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "Shared voicemails sent to an Auto Attendant will become available in a future update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; What's changing; Governance controls; Open questions",
+      "type": "availability",
+      "claim": "The SharedVoicemailHistoryTemplateId reference restricts the parameter to Voice Applications private preview customers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+      "quote": "The following configuration parameters will only work for customers that are participating in the Voice Applications private preview for these features. General Availability for this functionality has not been determined at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Shared voicemail for a Microsoft 365 group is delivered to the group's Outlook folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "With a Microsoft 365 group, Shared Voicemails are delivered to the group's associated folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "For a distribution list or mail-enabled security group, each user receives a voicemail copy in their Outlook Inbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "when using a distribution list or a mail-enabled security group, each user receives a copy of the voicemail in their individual Outlook Inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters: history kept",
+      "type": "behaviour",
+      "claim": "Shared Call History is kept for the last 3,000 entries or six months of calls per voice application.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"auto attendant\" \"Shared Call History\" \"retention\"'. Opened Shared Call History planning and auto attendant template setup. Planning says 'shows the last 3,000 entries, or 6 months of calls'; it does not establish a retention period.",
+      "severity": "blocker",
+      "fix": "Replace 'with history kept for the last 3,000 entries or 6 months of calls per voice application' with 'with Shared Call History showing the last 3,000 entries or 6 months of calls per voice application', as documented at https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history. Do not describe this display limit as retention."
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "A visibility level including authorized users can expose history to authorized users independently of voicemail group membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate",
+      "quote": "Who sees AutoAttendant Shared Voicemails events in the shared call history.\n\nSupported values: None | AuthorizedUsersOnly | AuthorizedUsersAndGroupMembers",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Reusing a shared voicemail group across queues or auto attendants exposes their shared voicemails to the group's members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "If you configure call redirection so that multiple Call Queues with different agents share a common Shared Voicemail group, every user in that group has permission to manage voicemails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a separate shared voicemail group for each auto attendant or call queue to prevent oversharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "For this reason, we recommend creating a separate Shared Voicemail group for each individual Call Queue or Auto Attendant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No sign-in or identity change is documented for the auto attendant shared voicemail history feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"auto attendant\" \"Shared Call History\" \"sign-in\" \"automatic\"' and 'auto attendant shared call history voicemail sign in identity automatic actions authorized users group members listen transcription audit'. Opened template setup, planning and Manage Queues app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The shared voicemail history feature does not document autonomous voicemail-handling actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'auto attendant shared call history voicemail sign in identity automatic actions authorized users group members listen transcription audit'. Read template setup and planning; no autonomous handling described. Search results describe AI triage separately, not as this history feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no usage meter for viewing auto attendant shared voicemail in Queues app.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Queues app auto attendant shared voicemail Shared Call History price meter billing'. Read voice applications licensing, Manage Queues app and Shared Call History planning. Metered shared voicemail AI triage is separately described; no viewing meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Shared voicemail targets",
+      "type": "applicability",
+      "claim": "Microsoft 365 groups, distribution lists and mail-enabled security groups are visible as shared voicemail targets in Queues app without a Microsoft 365 group configuration qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "If you select a non-Teams supported Microsoft 365 group, then your organization can only manage voicemails addressed to this group in Outlook.",
+      "severity": "blocker",
+      "fix": "Add to the Shared voicemail targets bullet: 'For a Microsoft 365 group, Microsoft requires Teams support; voicemails addressed to a non-Teams-supported Microsoft 365 group can only be managed in Outlook.' Keep the existing group-type comparison and cite https://learn.microsoft.com/microsoftteams/manage-shared-voicemail."
+    },
+    {
+      "n": 51,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "Queues app is not supported on web clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "It's not supported on web clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Product licence assignment is at Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page. ... Select a product. ... On the product details page, select Assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: Queues app turn-off path",
+      "type": "admin-path",
+      "claim": "Queues app can be turned off at Teams admin center > Teams apps > Manage apps > Actions > Org-wide app settings > Microsoft apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "Navigate to Teams apps > Manage apps. Select Actions > Org-wide app settings > Microsoft apps. Select Off and Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: Queues app turn-off warning",
+      "type": "behaviour",
+      "claim": "Turning off Queues app through the documented Microsoft apps setting also turns off other Microsoft apps such as Insights and Tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+      "quote": "You can turn off the Queues app via the Teams admin center. However, doing so also turns off other Microsoft apps like Insights and Tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls: Outlook delivery",
+      "type": "applicability",
+      "claim": "Group membership governs access to the underlying shared voicemail delivered through Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+      "quote": "Only members of the designated Microsoft 365 group, distribution list, or mail-enabled security group can access their associated Shared Voicemail. Each Shared Voicemail is linked to a single group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: Before rollout; Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks administrators to configure appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Split any shared voicemail group that serves several auto attendants or call queues'. The table covers template permissions, template assignment and licence assignment, but not shared voicemail group configuration.",
+      "severity": "minor",
+      "fix": "Remove 'Split any shared voicemail group that serves several auto attendants or call queues, as Microsoft recommends, before exposing its history in the Queues app' from the governance checklist. Retain the already-supported separate-group recommendation in Risk assessment; do not add a control row in this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T05:57:24.634Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-shared-voicemail",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/aa-cq-plan-shared-call-history",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-queues-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/aa-cq-reference-prerequisites-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-cssharedcallhistorytemplate",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=567457",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who can see auto attendant shared voicemail history in the Queues app",
+        "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Templates and resources",
+          "Templates",
+          "Shared Call History",
+          "Add",
+          "Auto attendant and shared voicemails permissions"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who can see auto attendant shared voicemail history in the Queues app",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate",
+        "reachable": true,
+        "token": "New-CsSharedCallHistoryTemplate",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether an auto attendant's shared voicemail history is collected for the Queues app",
+        "docs": "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Auto attendants",
+          "auto attendant",
+          "Shared Call History template"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether an auto attendant's shared voicemail history is collected for the Queues app",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csautoattendantcallableentity",
+        "reachable": true,
+        "token": "New-CsAutoAttendantCallableEntity",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold the Teams Premium licence the Queues app requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold the Teams Premium licence the Queues app requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

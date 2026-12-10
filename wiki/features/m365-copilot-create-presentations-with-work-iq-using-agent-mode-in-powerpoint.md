@@ -62,7 +62,7 @@ controls:
     note: "Needs at least the License Administrator or User Administrator role. Existing licence control; its page does not mention this feature."
 confidence: "medium"
 created: "2026-11-25"
-updated: "2026-12-06"
+updated: "2026-12-10"
 roadmapModified: "2026-04-21T23:00:01"
 changes:
   - date: "2026-11-25"
@@ -85,19 +85,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-10"
+    note: "Corrected the licence statement: Microsoft 365 Copilot (Basic) users can use Copilot in PowerPoint without the add-on, while Copilot Chat (Basic) users have no in-app access; Change & support now names the Basic tier."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "edb46b167fa23d7326eb122dffc7ac1e"
+  contradicted: 0
+  attempts: 0
+  hash: "155643698e7928638042af3582792c84"
 ---
 
 ## What's changing
@@ -131,11 +135,11 @@ Microsoft has not stated what happens on arrival or whether an administrator has
 
 **Change & support**
 
-- Users on the web, desktop and Mac may see the capability at different times, because Microsoft lists them under separate roadmap items. Expect questions from users without the Microsoft 365 Copilot add-on licence, since the Copilot overview describes a Basic experience in PowerPoint and a full one with the licence.
+- Users on the web, desktop and Mac may see the capability at different times, because Microsoft lists them under separate roadmap items. Expect questions from Microsoft 365 Copilot (Basic) users, who the Copilot overview says do not have the Copilot add-on licence but can use Copilot in PowerPoint, while the full experience comes with the add-on licence.
 
 ## Cost and licensing
 
-**Licence.** Microsoft's Copilot overview says users with the Microsoft 365 Copilot add-on licence have the full experience of Copilot in Word, Excel, PowerPoint and OneNote, and that users without it can use Copilot in those apps in a Basic experience subject to fair use limits. The Work IQ overview says that for Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.
+**Licence.** Microsoft's Copilot overview says users with the Microsoft 365 Copilot add-on licence have the full experience of Copilot in Word, Excel, PowerPoint and OneNote. Microsoft 365 Copilot (Basic) users do not have the Copilot add-on but can use Copilot in Word, Excel, PowerPoint and OneNote; Copilot Chat (Basic) users do not have that in-app access. The same page says chat experiences in Microsoft 365 apps vary by tenant configuration and licence, and that some features are subject to fair use limits. The Work IQ overview says that for Microsoft 365 Copilot licensed users, Work IQ is available in all Microsoft 365 Copilot experiences and agents.
 
 **Meter.** The same Work IQ page says usage-based billing applies to custom and third-party agents, and that Work IQ API access is independent of Microsoft 365 Copilot licensing. The roadmap item describes no meter for this feature.
 
@@ -190,10 +194,4 @@ The one row is the existing way to decide who holds the Microsoft 365 Copilot li
 risk: Medium. The feature gathers a user's files, meetings and emails into new slides, and Microsoft says Work IQ requests run in that user's context, so existing permissions decide what can be exposed.
 cost: Low. The roadmap item names no meter or price; the known cost is the Microsoft 365 Copilot licence Microsoft ties to the full Copilot experience in PowerPoint, plus admin time.
 impact: Medium. People who use Copilot in PowerPoint on the web see it directly; the roadmap item lists the Web platform and Worldwide (Standard Multi-Tenant) only.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence; Risk assessment: Change & support / licensing: Users without the Microsoft 365 Copilot add-on can use Copilot in Word, Excel, PowerPoint and OneNote in a Basic experience. | Found: Copilot Chat (Basic) license: You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote. | Fix: Replace the unqualified no-add-on statement with: 'Microsoft 365 Copilot (Basic) users do not have the Copilot add-on but can use Copilot in Word, Excel, PowerPoint and OneNote; Copilot Chat (Basic) users do not have that in-app access. Availability varies by tenant configuration and licence, and some features have fair use limits.' In Change & support, name Microsoft 365 Copilot (Basic) specifically rather than implying all users without the add-on receive it. Source: https://learn.microsoft.com/copilot/plan/copilot-overview. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

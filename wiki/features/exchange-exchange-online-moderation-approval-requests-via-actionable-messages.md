@@ -46,6 +46,9 @@ sources:
   - title: "Mail flow rule actions in Exchange Online"
     url: "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions"
     kind: "learn"
+  - title: "Set-DistributionGroup"
+    url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-distributiongroup"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -81,7 +84,7 @@ controls:
     note: "Set-MailContact, Set-MailUser and Set-MailPublicFolder take the same moderation parameters."
 confidence: "medium"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-10"
 roadmapModified: "2026-12-08T00:17:32"
 changes:
   - date: "2026-12-08"
@@ -90,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected who approves moderated mail: distribution-group owners approve when no moderators are set; qualified the expiry notice to senders, which may not arrive during heavy usage."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7a0896c2ae497164aabd9b05af0864c2"
+  contradicted: 0
+  attempts: 0
+  hash: "6762bb75c24de642e1f1e62766038482"
 ---
 
 ## What's changing
@@ -115,7 +122,7 @@ The sources disagree. The Outlook for iOS and Android FAQ on Microsoft Learn sti
 
 ## Why it matters
 
-Moderation stalls when moderators are away from a desktop. In Exchange Online an approval request expires after two days, and because expired messages are processed every seven days a held message can expire at any time between two and nine days; on expiry the sender gets an expiration message. Approving from a phone should shorten those delays for groups such as all-staff lists that a few people moderate.
+Moderation stalls when moderators are away from a desktop. In Exchange Online an approval request expires after two days, and because expired messages are processed every seven days a held message can expire at any time between two and nine days; on expiry an expiration message is normally sent to the sender; during heavy usage, some senders may not receive it. Approving from a phone should shorten those delays for groups such as all-staff lists that a few people moderate.
 
 The support load is the immediate effect. Moderators who were told mobile approval does not work, and helpdesk staff working from the Learn FAQ, will give conflicting answers. Because Microsoft has not stated whether the change reaches moderators without an admin step, check how approval requests arrive in your own tenant before telling people what to expect.
 
@@ -125,7 +132,7 @@ The support load is the immediate effect. Moderators who were told mobile approv
 - The approval request carries the original message as an attachment. The roadmap describes a change in how the request is presented and acted on, not in who receives it; moderators remain those set on each recipient.
 
 **Security & identity**
-- No change described to who may approve: the moderator list (**Group moderators**, or `-ModeratedBy` in PowerShell) still decides it. Review that list, since the roadmap item says approvals can now be given from Outlook for Mac, iOS and Android as well.
+- No change described to who may approve. The **Group moderators** list (`-ModeratedBy`) specifies moderators; for distribution groups with moderation enabled and no specified moderators, owners listed in `-ManagedBy` approve instead. Review both, since the roadmap item says approvals can now be given from Outlook for Mac, iOS and Android as well.
 
 **Autonomy & actions**
 - No change: the roadmap item describes moderators approving or rejecting each message themselves.
@@ -188,13 +195,5 @@ These controls set who moderates and what is moderated; none is specific to the 
 <!-- rationale
 risk: Low. The change is to how existing approval requests are presented; who moderates and which messages need approval stay as set on each recipient.
 cost: Low. Microsoft documents Actionable Messages as available to all Exchange Online mailboxes with a supported client; the only cost shown is admin and helpdesk time.
-impact: Medium. Only people set as moderators on groups, mailboxes or other recipients notice, but for them the approval request looks and works differently.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; rationale: impact / role: The Group moderators or -ModeratedBy list decides who may approve, and only people explicitly set as moderators notice the change. | Found: For distribution groups, if you set the ModerationEnabled parameter to the value $true, but you don't use this parameter to specify any moderators, the group owners that are specified by the ManagedBy parameter are responsible for approving messages sent to the group. | Fix: Replace the moderator-list assertion with 'The Group moderators list (-ModeratedBy) specifies moderators; for distribution groups with moderation enabled and no specified moderators, owners listed in -ManagedBy approve instead.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-distributiongroup. In the impact rationale, replace 'Only people set as moderators on groups, mailboxes or other recipients notice' with 'People responsible for moderating groups, mailboxes or other recipients notice, including distribution-group owners acting as fallback moderators'. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-distributiongroup
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: first paragraph / behaviour: An expiration message is sent to the sender when an unanswered moderation request expires. | Found: Ignore or delete the approval message An expiration message is sent to the sender. | Fix: Qualify 'on expiry the sender gets an expiration message' as 'on expiry an expiration message is normally sent to the sender; during heavy usage, some senders may not receive it', as stated at https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#moderation-limits. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo
+impact: Medium. People responsible for moderating groups, mailboxes or other recipients notice, including distribution-group owners acting as fallback moderators, but for them the approval request looks and works differently.
 -->

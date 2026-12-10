@@ -1,0 +1,899 @@
+{
+  "slug": "microsoft-viva-engage-communities-in-microsoft-teams",
+  "roadmapId": 513274,
+  "title": "Viva Engage: communities appear in Microsoft Teams alongside teams, chats and channels",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 71,
+    "confirmed": 69,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 2,
+    "minor": 1
+  },
+  "summary": "The roadmap facts, default-on setting, licensing and administrative controls are supported. Remove the unsupported assurances that the experience adds no automated actions and that users receive no notice; also include the Messaging settings page in the administrative path.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Teams and Microsoft Viva as the products.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\", \"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; rationale: impact",
+      "type": "record",
+      "claim": "Viva Engage communities are available in Teams alongside teams, chats and channels.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Your Viva Engage communities will now be available in Teams along side teams, chats and channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is marked Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phases are General Availability, Preview and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "Communities in Teams is on by default across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Viva Engage experiences in Teams include communities and storylines. Both are enabled by default across your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Teams admin center path is Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Select either Global (Org-wide default) settings or Custom policies for users & groups. ... On the Messaging settings page, find the Viva Engage section.",
+      "severity": "minor",
+      "fix": "Use 'Settings & policies > Global (Org-wide default) settings > Messaging > Messaging settings > Viva Engage > communities in Teams' in controls[0].ui.path and the table. The cited page confirms Global (Org-wide default) settings; the pre-check's missing-word warning is a false positive. Only the Messaging settings page label is omitted."
+    },
+    {
+      "n": 11,
+      "where": "controls[0].governs; controls[0].note; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The communities setting can be configured organisation-wide or through custom policies for users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Select either Global (Org-wide default) settings or Custom policies for users & groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; Open questions",
+      "type": "absence",
+      "claim": "An API or PowerShell operation for the communities-in-Teams administrative setting is not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"communities in Teams\" \"PowerShell\" \"policy\"'; 'Viva Engage communities Teams disable Graph API Set-CsTeamsMessagingPolicy'. Read teams-viva-experiences; searched Set-CsTeamsMessagingPolicy for Engage, communities, storyline, Viva and Yammer. No setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The Microsoft Entra admin center path is Identity > Applications > Enterprise Applications > Viva Engage > Properties > Enabled for users to sign-in?.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Go to Identity > Applications > Enterprise Applications > Viva Engage > Properties. ... Select Yes for the Enabled for users to sign-in? option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[1].api; controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "PATCH /v1.0/servicePrincipals/{id} updates the service principal, with accountEnabled setting whether its account is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/serviceprincipal-update",
+      "quote": "PATCH https://graph.microsoft.com/v1.0/servicePrincipals/{id} ... accountEnabled | Boolean | true if the service principal account is enabled; otherwise, false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[1].governs; Risk assessment; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Engage experiences in Teams require Viva Engage user sign-ins to be enabled in Microsoft Entra ID.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Admin requirements for Viva Engage experiences in Teams ... Enable sign-ins for the Office 365 Viva Engage service in Microsoft Entra ID",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The enterprise application control enables or disables the Viva Engage service principal generally, rather than only the communities experience in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/serviceprincipal-update",
+      "quote": "Update the properties of servicePrincipal ... accountEnabled | Boolean | true if the service principal account is enabled; otherwise, false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The tenant must not block Viva Engage's IPs and URLs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Ensure that your tenant doesn't block Viva Engage's IPs and URLs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Users need a Microsoft 365 licence for Engage features in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "To access Engage features, Teams users must have the following: ... A Microsoft 365 license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Users need a Microsoft Teams licence for Engage features in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "To access Engage features, Teams users must have the following: ... A Microsoft Teams license",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Users need access to Viva Engage, with or without Viva Engage licence enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Access to Viva Engage either with or without Viva Engage license enforcement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "A bundled Microsoft 365 subscription such as Microsoft 365 Enterprise supplies a Viva Engage Core licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "When you assign user licenses as part of a bundled Microsoft 365 subscription plan, such as Microsoft 365 Enterprise, the user receives a Viva Engage Core license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The core communities capability is included in Microsoft 365 licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Where Engage licensing is not enforced, users can still access the Viva Engage Core experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Community analytics in the Teams experience requires a premium Viva Engage licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Review analytics for insight into engagement trends (requires premium Viva Engage license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Viva Suite is a plan that supplies premium Viva Engage experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans: ... Microsoft Viva Suite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Viva Employee Communications and Communities is a plan that supplies premium Viva Engage experiences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/setup",
+      "quote": "Your organization can use premium Viva Engage experiences if your tenant owns either of these plans: ... Microsoft Viva Employee Communications and Communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The setup page publishes no meter or usage charge for Engage.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Viva Engage\" \"communities\" \"Teams\" \"meter\" \"usage charge\"'. Read the full Viva Engage setup requirements page and licensing sections: Core and premium plans are described, but no meter or usage charge is published there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "The Microsoft Learn admin page still labels communities in Teams public preview in December 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The Engage communities experience in Teams is currently in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Microsoft Learn admin page labels storylines in Teams generally available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The Engage storylines experience in Teams is generally available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "In unified view, Communities appears in the Teams navigation pane in the Chat app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Find Communities in the Teams navigation pane (Chat app for unified view or Teams and Channels app for split view)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "In split view, Communities appears in the Teams and Channels app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Find Communities in the Teams navigation pane (Chat app for unified view or Teams and Channels app for split view)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can show or hide communities in Teams navigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Show (or hide) communities that are most important to them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can create custom sections for communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Create custom sections for tailored organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can sort the default Communities section alphabetically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Use a-z or recency-based sort order for the default Communities section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Users can sort the default Communities section by recency.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Use a-z or recency-based sort order for the default Communities section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users can discover and browse communities from Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Users can browse and join communities aligned with interests and organizational priorities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can join communities from Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Users can browse and join communities aligned with interests and organizational priorities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users can read the community feed in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Users can scroll through the community feed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can post discussions from the Teams community experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "post discussions, questions, praise, or polls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can post questions from the Teams community experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "post discussions, questions, praise, or polls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can post praise from the Teams community experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "post discussions, questions, praise, or polls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can post polls from the Teams community experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "post discussions, questions, praise, or polls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can react to community posts in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "react to posts and see who else reacts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can search within a community in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Use community-scoped search to search in communities for specific content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can search across communities in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "search across communities with the Teams search bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users can join community events from Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Join and engage with events in communities: ask questions, upvote, view live, or rewatch events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Community announcement notifications arrive in the Teams Activity feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Notifications for announcements, user mentions, and other community experiences appear in the Teams Activity feed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Community mention notifications arrive in the Teams Activity feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Notifications for announcements, user mentions, and other community experiences appear in the Teams Activity feed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing; Scope: Roles",
+      "type": "role",
+      "claim": "Community admins can manage community settings in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Manage community settings, membership, admin, and expert roles seamlessly from the new experience (community admin only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What's changing; Scope: Roles",
+      "type": "role",
+      "claim": "Community admins can manage community membership in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Manage community settings, membership, admin, and expert roles seamlessly from the new experience (community admin only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Community admins can manage community admin roles in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Manage community settings, membership, admin, and expert roles seamlessly from the new experience (community admin only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Community admins can manage community expert roles in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Manage community settings, membership, admin, and expert roles seamlessly from the new experience (community admin only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Creating communities remains in the Viva Engage app or web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The following Engage features and activities are usable only in the Viva Engage App or web experience: ... Create communities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Assigning leaders remains in the Viva Engage app or web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The following Engage features and activities are usable only in the Viva Engage App or web experience: ... Assign leaders in Viva Engage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Assigning and managing delegates remains in the Viva Engage app or web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The following Engage features and activities are usable only in the Viva Engage App or web experience: ... Assign and manage delegates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "What's changing; Governance guidance",
+      "type": "behaviour",
+      "claim": "Managing campaigns remains in the Viva Engage app or web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The following Engage features and activities are usable only in the Viva Engage App or web experience: ... Manage campaigns and Topics pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Managing Topics pages remains in the Viva Engage app or web experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "The following Engage features and activities are usable only in the Viva Engage App or web experience: ... Manage campaigns and Topics pages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risk assessment; Open questions",
+      "type": "behaviour",
+      "claim": "The admin page lists right-rail features such as community campaigns and events as not currently supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Several right rail features, such as community campaigns and events, aren't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "Storylines in Teams is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Viva Engage experiences in Teams include communities and storylines. Both are enabled by default across your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "What's changing; Governance controls",
+      "type": "applicability",
+      "claim": "Communities and storylines in Teams have separate settings and can be disabled independently.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "each has its own setting so it can be disabled independently in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "What's happening across your organization has no separate setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "What's happening across your organization doesn't have a separate setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[0].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Turning off Communities prevents community content appearing in What's happening across your organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "To prevent community content from appearing in this section, turn off the Communities setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Viva Engage content in Teams supports Engage security and compliance standards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Viva Engage content in Teams supports Engage security and compliance standards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Engage experiences in Teams are not available for educational tenants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't available for educational (EDU) tenants",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Engage experiences in Teams are not available for tenants that do not support the Engage app, including special clouds, GCC and GCC-H.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "or for tenants that don't support the Engage app, such as special clouds, GCC, and GCC-H.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Why it matters; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Engage experiences in Teams are not usable in networks that configure and use segmentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Engage experiences in Teams aren't usable for organizations that configure and use segmentation in their network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Out of scope",
+      "type": "availability",
+      "claim": "Members of hub tenants can see MTO communities in Teams navigation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "members of hub tenants can see MTO communities in the Teams navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Out of scope; Governance guidance",
+      "type": "availability",
+      "claim": "Members of spoke tenants cannot see MTO communities in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Members of spoke tenants can't see MTO communities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "role",
+      "claim": "Delegated posting in Teams requires delegates to be set up in Viva Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+      "quote": "Delegated posting for designated roles (requires delegate set up in Viva Engage).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The experience adds no automated actions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"communities in Teams\" \"automated actions\"'. Read teams-viva-experiences, including Rich Engagement Features, and the returned Learn excerpts. They describe user actions and notifications, but do not state that the change adds no automated actions.",
+      "severity": "major",
+      "fix": "Remove 'No change: the experience adds no automated actions.' Retain the separately supported sentence about delegated posting."
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users encounter the new navigation section without notice.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"communities in Teams\" \"notice\"'; 'Viva Engage communities Teams rollout user notification notice'. Read teams-viva-experiences and service-description communication excerpts. No feature-specific passage establishes that users receive no notice.",
+      "severity": "major",
+      "fix": "Replace 'On by default, so users meet a new section in Teams navigation without notice.' with 'On by default, so users meet a new section in Teams navigation.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T05:57:25.169Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=513274",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/serviceprincipal-update",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Viva Engage communities appear in Teams for the organisation or for users and groups",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "reachable": true,
+        "segments": [
+          "Settings & policies",
+          "Global  settings",
+          "Messaging",
+          "Viva Engage",
+          "communities in Teams"
+        ],
+        "missing": [
+          "Global  settings"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can sign in to the Viva Engage enterprise application, a prerequisite for Engage in Teams",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-viva-experiences",
+        "reachable": true,
+        "segments": [
+          "Identity",
+          "Applications",
+          "Enterprise Applications",
+          "Viva Engage",
+          "Properties",
+          "Enabled for users to sign-in?"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can sign in to the Viva Engage enterprise application, a prerequisite for Engage in Teams",
+        "docs": "https://learn.microsoft.com/graph/api/serviceprincipal-update",
+        "reachable": true,
+        "token": "/v1.0/servicePrincipals",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

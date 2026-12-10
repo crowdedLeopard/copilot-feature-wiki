@@ -86,15 +86,17 @@ changes:
     note: "Corrected: the summary and impact rationale no longer say no admin action is needed; no feature-specific switch is documented and Microsoft has not said whether admin action is required. Dropped the claim that the licence page lists prerequisite plans."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -4,7 +4,7 @@ slug: "onedrive-new-shortcuts-folder-option-when-adding-shortcuts"
 roadmapId: 565028
 topic: "modern-work"
 products: ["OneDrive"]
-summary: "When users add a shortcut in OneDrive on the web they can now send it to an automatically created Shortcuts folder instead of the root of My files. It is a user choice; no admin action is needed unless you want to turn shortcuts off entirely."
+summary: "When users add a shortcut in OneDrive on the web they can now send it to an automatically created Shortcuts folder instead of the root of My files. It is a user choice; the roadmap describes an optional destination."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -40,6 +40,9 @@ sources:
   - title: "You can't sync a shared folder that's set as a shortcut in OneDrive sync app"
     url: "https://learn.microsoft.com/troubleshoot/sharepoint/sync/cannot-sync-shortcut-folder"
     kind: "learn"
+  - title: "Add shortcuts to shared folders in OneDrive"
+    url: "https://support.microsoft.com/office/add-shortcuts-to-shared-folders-in-onedrive-for-work-or-school-d66b1347-99b7-4470-9360-ffc048d35a33"
+    kind: "docs"
 videos: []
 related: ["onedrive-upcoming-change-to-shared-folder-experience-in-microsoft-onedrive"]
 controls:
@@ -50,12 +53,12 @@ controls:
       kind: "powershell"
       call: "Set-SPOTenant -DisableAddShortcutsToOneDrive $true"
       docs: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
-    note: "Removes the whole option, so also the Shortcuts folder destination; folders already added stay on users' computers. Requires a SharePoint Online administrator."
+    note: "Disables the existing Add shortcut to My files option; folders already added remain on users' computers. Requires a SharePoint Online administrator. Microsoft has not documented its effect on the new Shortcuts folder destination."
   - governs: "Whether the Shortcuts folder destination is offered while shortcuts stay available"
     scope: "tenant"
     ui: null
     api: null
-    note: "No separate switch documented at the time of writing (December 2026); the only lever is turning shortcuts off entirely."
+    note: "No separate switch documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -65,19 +68,23 @@ changes:
     note: "New briefing: Shortcuts folder destination in OneDrive on the web, with the tenant switch that turns off shortcuts altogether."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 34 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the page no longer says the Set-SPOTenant shortcut switch removes the new Shortcuts folder destination, as Microsoft has not documented its effect on it; added the OneDrive shortcuts support page as a source."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
-  unconfirmed: 1
+  claims: 37
+  confirmed: 37
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "bd792fbed0ea192d25f4b7a9fd0d8eb4"
+  attempts: 0
+  hash: "625b9b1043f44260feb406ac3ee699cb"
 ---
 
 ## What's changing
@@ -86,7 +93,7 @@ OneDrive on the web gains a second destination for shortcuts: when a user adds a
 
 The roadmap item states that the folder is created automatically the first time a user chooses it, and that it is marked with a distinct colour and a building icon. The roadmap says it behaves like any other folder: users can move it, rename it, share it or remove it. The roadmap presents the destination as a choice each user makes when adding a shortcut.
 
-The shortcut itself is the existing **Add shortcut to My files** feature, which places a link to a shared folder or SharePoint library folder in the user's OneDrive. Microsoft's sync guidance recommends shortcuts over the library **Sync** button because they work across all of a user's devices.
+For existing shared-folder shortcuts, **Add shortcut to My files** adds a shortcut to the user's OneDrive. Microsoft's sync guidance recommends shortcuts over the library **Sync** button because they work across all of a user's devices.
 
 The roadmap record lists the item as Launched, General Availability, with a target of July CY2026, for OneDrive on the web in Worldwide, GCC, GCC High and DoD.
 
@@ -94,7 +101,7 @@ The roadmap record lists the item as Launched, General Availability, with a targ
 
 This is a tidiness change for users who add many shortcuts: it keeps them out of the root of My files. The roadmap describes no new access to content. What changes for the service desk is where shortcuts may now sit, and that users can rename, move or delete the folder that holds them.
 
-If nobody acts, the option appears for users when they add a shortcut on the web and is used only by those who pick it. The one tenant control Microsoft documents is a PowerShell switch that removes the **Add shortcut to My files** option altogether; there is no documented way to keep shortcuts while hiding only the new Shortcuts folder destination.
+If nobody acts, the option appears for users when they add a shortcut on the web and is used only by those who pick it. The one tenant control Microsoft documents is a PowerShell switch that removes the **Add shortcut to My files** option altogether; Microsoft has not documented its effect on the new Shortcuts folder destination, and documents no setting that hides only that destination.
 
 ## Risk assessment
 
@@ -124,13 +131,12 @@ If nobody acts, the option appears for users when they add a shortcut on the web
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the record lists them.
 - **Release:** General Availability, status Launched, target July CY2026.
 - **Roles:** turning the underlying shortcut feature off takes `Set-SPOTenant`, which the reference says requires a SharePoint Online administrator.
-- **Prerequisites:** the roadmap offers the destination when a user adds a shortcut, so it depends on the **Add shortcut to My files** option being available in the tenant.
 
 ## Governance guidance
 
 ### Before rollout
-- Confirm whether your tenant has run `Set-SPOTenant -DisableAddShortcutsToOneDrive $true`; if it has, users do not have the **Add shortcut to My files** option from which the roadmap says this destination is chosen.
-- Decide whether shortcuts to shared folders should stay available; if they should not, a SharePoint Online administrator runs `Set-SPOTenant -DisableAddShortcutsToOneDrive $true`, accepting that it removes the whole option and not only the Shortcuts folder.
+- Confirm whether your tenant has run `Set-SPOTenant -DisableAddShortcutsToOneDrive $true`; if it has, users do not have the **Add shortcut to My files** option.
+- Decide whether shortcuts to shared folders should stay available; if they should not, a SharePoint Online administrator runs `Set-SPOTenant -DisableAddShortcutsToOneDrive $true`.
 
 ### At rollout
 - Tell users who add shortcuts on the web that they can now send them to a Shortcuts folder, and that renaming or deleting that folder affects the shortcuts inside it.
@@ -147,12 +153,12 @@ If nobody acts, the option appears for users when they add a shortcut on the web
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can add shortcuts to shared folders in their OneDrive (Add shortcut to My files)</strong><br><small>Tenant</small><br><small class="controls__note">Removes the whole option, so also the Shortcuts folder destination; folders already added stay on users' computers. Requires a SharePoint Online administrator.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -DisableAddShortcutsToOneDrive $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Shortcuts folder destination is offered while shortcuts stay available</strong><br><small>Tenant</small><br><small class="controls__note">No separate switch documented at the time of writing (December 2026); the only lever is turning shortcuts off entirely.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can add shortcuts to shared folders in their OneDrive (Add shortcut to My files)</strong><br><small>Tenant</small><br><small class="controls__note">Disables the existing Add shortcut to My files option; folders already added remain on users' computers. Requires a SharePoint Online administrator. Microsoft has not documented its effect on the new Shortcuts folder destination.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -DisableAddShortcutsToOneDrive $true</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Shortcuts folder destination is offered while shortcuts stay available</strong><br><small>Tenant</small><br><small class="controls__note">No separate switch documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The only documented tenant control is the `Set-SPOTenant` switch, and it acts on the whole **Add shortcut to My files** option: the reference says that when it is set to `$true` the option is removed and folders already added remain on users' computers. It does not distinguish the root of My files from the new Shortcuts folder destination. Microsoft Learn documents no SharePoint admin center setting for shortcuts at the time of writing (December 2026). Running `Set-SPOTenant` requires a SharePoint Online administrator.
+The only documented tenant control is the `Set-SPOTenant` switch, and it acts on the whole **Add shortcut to My files** option: the reference says that when it is set to `$true` the option is removed and folders already added remain on users' computers. Microsoft has not documented its effect on the new Shortcuts folder destination. Microsoft Learn documents no SharePoint admin center setting for shortcuts at the time of writing (December 2026). Running `Set-SPOTenant` requires a SharePoint Online administrator.
 
 ## Open questions
 
@@ -165,12 +171,4 @@ The only documented tenant control is the `Set-SPOTenant` switch, and it acts on
 risk: Low. The option only changes where a user's own shortcut is placed in their OneDrive; it is a choice each user makes, and the roadmap describes nothing new that it can read or share.
 cost: Low. It is part of OneDrive on the web, which OneDrive's service description lists in every plan; no separate licence or meter is published, so the only cost is service desk and communication time.
 impact: Low. Only users who add shortcuts on the web see the extra destination, and nothing moves unless they pick it.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].note; What's changing; Scope: Prerequisites; Governance guidance: Before rollout / applicability: The new destination is part of the existing Add shortcut to My files feature, so disabling that option also disables the Shortcuts folder destination. | Found: Searched: '"DisableAddShortcutsToOneDrive" "Shortcuts"', '"Shortcuts" "folder" "Set-SPOTenant" destination Microsoft Graph'. Opened Set-SPOTenant and Add shortcuts support: neither identifies the new destination; support explicitly excludes individual files from Add shortcut to My files. | Fix: Describe the existing control without asserting its effect on the new destination. Replace controls[0].note with 'Disables the existing Add shortcut to My files option; folders already added remain on users' computers. Requires a SharePoint Online administrator. Microsoft has not documented its effect on the new Shortcuts folder destination.' Replace the third paragraph's opening sentence in What's changing with 'For existing shared-folder shortcuts, Add shortcut to My files adds a shortcut to the user's OneDrive.' Remove Scope's Prerequisites bullet and the assertions in both Before rollout bullets that this command removes the new destination. In the summary, replace 'no admin action is needed unless you want to turn shortcuts off entirely' with 'the roadmap describes an optional destination'. In controls[1].note, remove '; the only lever is turning shortcuts off entirely'. Keep the existing command and its documented shared-folder behaviour, but remove any remaining assertion that it is confirmed to disable this new destination.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: existing shortcut background / behaviour: The existing Add shortcut to My files feature adds shared folders or SharePoint library folders to the user's OneDrive. | Found: When someone shares a folder in Microsoft OneDrive, SharePoint, or Teams, you can add a shortcut to the shared folder in your OneDrive to easily find and work with the files. | Fix: Add 'Add shortcuts to shared folders in OneDrive' to sources: https://support.microsoft.com/office/add-shortcuts-to-shared-folders-in-onedrive-for-work-or-school-d66b1347-99b7-4470-9360-ffc048d35a33. | Source: https://support.microsoft.com/office/add-shortcuts-to-shared-folders-in-onedrive-for-work-or-school-d66b1347-99b7-4470-9360-ffc048d35a33
 -->

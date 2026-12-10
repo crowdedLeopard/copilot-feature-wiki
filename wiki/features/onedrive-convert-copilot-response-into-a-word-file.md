@@ -92,15 +92,17 @@ changes:
     note: "Corrected the licensing requirement to the requirements page's current wording (no qualifying Microsoft 365 subscription needed; app and service licences needed) and removed the claim that the licence-options page lists prerequisite plans."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 48
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. The roadmap item requires the Copilot licence that Copilot in OneDriv
 impact: Low. Only users with a Microsoft Copilot licence who use Copilot in OneDrive on the web see the option, and each chooses whether to use it.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / licensing: The requirements page says Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: After this sentence add: 'Microsoft's service description still describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites; confirm eligibility in the Product Terms before purchasing.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, whose Available plan section states that differing requirement. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [supported, minor] Cost and licensing: Licence / licensing: The requirements page says Microsoft Copilot can be purchased without a qualifying Microsoft 365 subscription. | Found: You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. | Fix: After this statement add: 'Microsoft's service description still describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites; confirm eligibility in the Product Terms before purchasing.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot, whose Available plan section states that differing requirement. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 - [supported, minor] Governance guidance: Before rollout / admin-path: Users > Active users in the Microsoft 365 admin center is the route for checking individual users' Copilot licences. | Found: go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section | Fix: Replace the checklist's '(Users > Active users)' with '(Users > Active users > user > Licenses and Apps > Licenses)', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

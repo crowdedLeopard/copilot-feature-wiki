@@ -4,7 +4,7 @@ slug: "m365-updates-to-the-m365-app"
 roadmapId: 471003
 topic: "modern-work"
 products: ["Microsoft 365"]
-summary: "The Microsoft 365 app gets a new name, icon and layout, with app-level tools and settings moved to the App toolbar on the left. Everyone using the app sees it; administrators mainly need to update user guidance."
+summary: "The Microsoft 365 app gets a new name, icon and layout, with app-level tools and settings consolidated into the App toolbar on the left. Administrators should update user guidance."
 status: "in-development"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -51,19 +51,23 @@ changes:
     note: "New briefing: the Microsoft 365 app's new name, icon and left App toolbar layout, with the 2025 release note that records the name and icon change."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 35 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the page no longer says app-level tools and settings previously sat in the top header, or that every user of the app sees the change; the summary and impact rationale were reworded to match."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 33
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 1
-  hash: "3c97e1e6b9b8ee6c3f50c4a3afcb77cb"
+  claims: 41
+  confirmed: 40
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "d055e944fd8e89bd8eedba518f0b684b"
 ---
 
 ## What's changing
@@ -78,7 +82,7 @@ The roadmap record still shows the item as In development, with a target of Janu
 
 ## Why it matters
 
-The effect of this change is on recognition and support, not on data. Users who look for the "Microsoft 365" app by name or icon, and internal guides, screenshots and training that show the old top header and where settings used to sit, go out of date. Because the name has changed twice (to Microsoft 365 Copilot app, then to Microsoft Copilot), guidance written in 2025 may already be one name behind.
+The effect of this change is on recognition and support, not on data. Users who look for the "Microsoft 365" app by name or icon, and internal guides, screenshots and training that show the previous header and layout, go out of date. Because the name has changed twice (to Microsoft 365 Copilot app, then to Microsoft Copilot), guidance written in 2025 may already be one name behind.
 
 Microsoft has not stated what happens on arrival in a tenant or whether any part of the change can be deferred. For the name and icon, Microsoft's release notes list the change as released in early 2025, so the practical question is whether your guidance has caught up. For the header and App toolbar changes, expect the same kind of support questions when they reach users.
 
@@ -94,7 +98,7 @@ Microsoft has not stated what happens on arrival in a tenant or whether any part
 - No change described: the roadmap item describes interface changes and no new action the app takes on its own.
 
 **Change & support**
-- Moving app-level tools and settings from the top header into the App toolbar on the left changes where users find them, so help desk scripts and screenshots that point to the header become wrong. Microsoft Learn documents no tenant setting to keep the previous name, icon or layout (see the controls table), so communication is the lever.
+- Consolidating app-level tools and settings into the App toolbar on the left changes where users find them, so help desk scripts and screenshots that show the previous layout become wrong. Microsoft Learn documents no tenant setting to keep the previous name, icon or layout (see the controls table), so communication is the lever.
 - A new name and icon can leave users unsure whether the app they see is the one they used before; tell them in advance through your usual channels.
 
 ## Cost and licensing
@@ -124,7 +128,7 @@ Microsoft has not stated what happens on arrival in a tenant or whether any part
 
 ### At rollout
 - Open the app on web and desktop with a pilot account to see which app-level tools and settings now sit in the App toolbar on the left, and capture new screenshots for guides.
-- Replace screenshots and step-by-step instructions that point to the top header.
+- Update screenshots and instructions wherever the verified layout differs.
 
 ### After rollout
 - Review help desk tickets for users who cannot find the app or its settings, and update the guidance they point to.
@@ -153,12 +157,11 @@ Microsoft Learn documents no setting that keeps the previous name, icon or layou
 <!-- rationale
 risk: Low. The roadmap describes a change to the app's name, icon and layout and names no new data access, permission or automated action.
 cost: Low. App features follow the Microsoft 365 licences users already hold; Microsoft publishes no separate licence or meter for this redesign, so the cost is staff time to update guides and brief the help desk.
-impact: High. Every user of the Microsoft 365 app sees a different name and icon, and app-level tools and settings move from the top header to the left App toolbar.
+impact: High. The app name and icon change, and the roadmap plans to consolidate app-level tools and settings into the left App toolbar, affecting recognition and navigation.
 -->
 
 <!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Change & support; Why it matters; Governance guidance; rationale: impact / behaviour: The app-level tools and settings being consolidated previously lived in the top header. | Found: Searched: "Microsoft 365" "app" "top header". Read the roadmap, name-and-icon release entry and app overview. The roadmap states a smaller header and consolidation into the left toolbar, but does not state the tools' previous location. | Fix: Replace 'Moving app-level tools and settings from the top header into the App toolbar on the left' with 'Consolidating app-level tools and settings into the App toolbar on the left'. In the impact rationale, replace 'move from the top header to the left App toolbar' with 'are consolidated into the left App toolbar'. Replace the two checklist instructions to replace screenshots pointing to the top header with 'Update screenshots and instructions wherever the verified layout differs.'
-- [unsupported, blocker] summary; rationale: impact / default: Everyone using the app sees the change, and every user sees a different name and icon. | Found: Searched: Microsoft 365 app January 2025 name icon smaller header App toolbar left rollout automatically default opt out defer; "Microsoft 365 app" "new name" "automatically". Read roadmap, release entry and app overview; none establishes this universal reach. | Fix: Replace 'Everyone using the app sees it; administrators mainly need to update user guidance.' in the summary with 'Administrators should update user guidance.' Replace the impact rationale with 'High. The app name and icon change, and the roadmap plans to consolidate app-level tools and settings into the left App toolbar, affecting recognition and navigation.' Keep defaultState as 'unknown'; do not assert that every user receives the redesign without a source stating that reach.
+- [contradicted, blocker] Why it matters: second paragraph / absence: Microsoft has not stated what happens on arrival in a tenant. | Found: Existing users with a work/school and/or personal account can see these changes reflected on their web, mobile (iOS, Android) and Windows app. If you're signed in and aren't seeing the change, make sure to connect to the internet and then restart the Microsoft Copilot app. | Fix: Replace 'Microsoft has not stated what happens on arrival in a tenant or whether any part of the change can be deferred.' with 'Microsoft has not stated how the smaller header and left App toolbar changes arrive in a tenant, or whether those layout changes can be deferred.' The transition FAQ describes the name and icon changes for existing users, so the uncertainty must be limited to the roadmap's layout changes. | Source: https://support.microsoft.com/office/the-microsoft-365-app-transition-to-the-microsoft-365-copilot-app-22eac811-08d6-4df3-92dd-77f193e354a5
 -->

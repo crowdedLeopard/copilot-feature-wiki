@@ -4,7 +4,7 @@ slug: "planner-smart-backgrounds-for-basic-plans"
 roadmapId: 475059
 topic: "modern-work"
 products: ["Planner"]
-summary: "Smart backgrounds, a plan customisation from the legacy Planner, come to basic plans in the new Planner on the web and in Teams. It is cosmetic, included with Microsoft 365 Planner, and needs no admin action beyond telling users."
+summary: "Smart backgrounds from the legacy Planner come to basic plans in the new Planner on the web and in Teams. Included with Planner; no documented feature-specific admin setting, and Microsoft has not stated whether existing plans change automatically."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -34,16 +34,16 @@ sources:
   - title: "plannerPlan resource type"
     url: "https://learn.microsoft.com/graph/api/resources/plannerplan?view=graph-rest-beta"
     kind: "learn"
-  - title: "Whether Planner is available at all (coarse alternative; not specific to smart backgrounds) (Teams admin center)"
-    url: "https://learn.microsoft.com/microsoftteams/manage-planner-app"
-    kind: "learn"
-  - title: "Whether Planner is available at all (coarse alternative; not specific to smart backgrounds) (PowerShell)"
+  - title: "Turn off Planner for your organization"
     url: "https://learn.microsoft.com/planner/disable-planner"
+    kind: "learn"
+  - title: "Whether Planner is available (coarse alternative; not specific to smart backgrounds) (Teams admin center)"
+    url: "https://learn.microsoft.com/microsoftteams/manage-planner-app"
     kind: "learn"
 videos: []
 related: ["planner-conditional-coloring","planner-custom-views-for-plans","planner-my-tasks-redesign"]
 controls:
-  - governs: "Whether Planner is available at all (coarse alternative; not specific to smart backgrounds)"
+  - governs: "Whether Planner is available (coarse alternative; not specific to smart backgrounds)"
     scope: "tenant"
     ui:
       surface: "Teams admin center"
@@ -53,7 +53,7 @@ controls:
       kind: "powershell"
       call: "Set-PlannerConfiguration -IsPlannerAllowed $false"
       docs: "https://learn.microsoft.com/planner/disable-planner"
-    note: "The Teams admin center blocks the Planner app in Teams; the PowerShell command turns off Planner for the organisation. Neither is specific to backgrounds."
+    note: "The PowerShell article covers basic plans in Planner in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it refers elsewhere for premium plans. Not a backgrounds-specific switch."
   - governs: "Tenant-wide switch for smart backgrounds in Planner"
     scope: "tenant"
     ui: null
@@ -68,19 +68,23 @@ changes:
     note: "New briefing: smart backgrounds return for basic plans in the new Planner; included with Planner in Microsoft 365, with no setting of their own."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the scope of the PowerShell Planner switch (basic plans in Teams and web, other endpoints; not premium plans) and removed the claim that no admin action is needed."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 43 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 37
+  claims: 43
+  confirmed: 40
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "0b7b5b9cb4c9f30fccc77f042a026804"
+  contradicted: 2
+  attempts: 2
+  hash: "22b94089f074668c5c842da8df63b151"
 ---
 
 ## What's changing
@@ -110,7 +114,7 @@ Microsoft has not stated whether backgrounds are applied to plans automatically 
 
 **Change & support**
 - Users may notice plans looking different, or ask how to set a background. Microsoft has not stated whether backgrounds appear without anyone choosing them, so brief the service desk before it lands.
-- Microsoft Learn documents no Planner setting that turns smart backgrounds off on their own at the time of writing (December 2026). The Planner switches Learn documents turn off Planner as a whole.
+- Microsoft Learn documents no Planner setting that turns smart backgrounds off on their own at the time of writing (December 2026). The Planner switches Learn documents disable broader Planner access within each control's documented scope.
 
 ## Cost and licensing
 
@@ -135,7 +139,7 @@ Microsoft has not stated whether backgrounds are applied to plans automatically 
 - Add a line to your Planner end-user guidance that smart backgrounds have returned in the new Planner.
 
 ### At rollout
-- Tell the service desk that plan backgrounds are a cosmetic customisation with no documented tenant setting of their own, and that Microsoft Learn documents no way to switch them off for everyone short of turning off Planner.
+- Tell the service desk that plan backgrounds are a cosmetic customisation with no documented tenant setting of their own, and that Microsoft Learn documents no way to switch them off for everyone short of disabling broader Planner access.
 
 ### After rollout
 - Watch Message center for a post on this item that states whether backgrounds are applied automatically to existing plans.
@@ -147,12 +151,12 @@ Microsoft has not stated whether backgrounds are applied to plans automatically 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Planner is available at all (coarse alternative; not specific to smart backgrounds)</strong><br><small>Tenant</small><br><small class="controls__note">The Teams admin center blocks the Planner app in Teams; the PowerShell command turns off Planner for the organisation. Neither is specific to backgrounds.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Planner is available (coarse alternative; not specific to smart backgrounds)</strong><br><small>Tenant</small><br><small class="controls__note">The PowerShell article covers basic plans in Planner in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it refers elsewhere for premium plans. Not a backgrounds-specific switch.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › Planner › Block <a href="https://learn.microsoft.com/microsoftteams/manage-planner-app" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-PlannerConfiguration -IsPlannerAllowed $false</code> <a href="https://learn.microsoft.com/planner/disable-planner" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for smart backgrounds in Planner</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting specific to smart backgrounds at the time of writing (December 2026). The Planner PowerShell settings documented on Learn cover Planner as a whole and other features, and the Microsoft Graph plannerPlan resource lists no background property. The coarse control in the table turns off all of Planner, not backgrounds, and is not a proportionate response to a cosmetic change. The Turn off Planner page addresses the PowerShell command to global admins.
+Microsoft Learn documents no setting specific to smart backgrounds at the time of writing (December 2026). The Planner PowerShell settings documented on Learn cover broader Planner access and other features, and the Microsoft Graph plannerPlan resource lists no background property. The coarse control in the table disables broader Planner access within each control's documented scope, not backgrounds, and is not a proportionate response to a cosmetic change. The Turn off Planner page addresses the PowerShell command to global admins.
 
 ## Open questions
 
@@ -170,6 +174,9 @@ impact: Low. People who use Planner see a new way to customise how a plan looks;
 <!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls; Risk assessment: Change & support / applicability: The PowerShell coarse control turns off all of Planner, without a plan-type qualification. | Found: This article applies to: - Basic plans in the Planner app in Teams and Web - All plans in other Planner endpoints (including Planner mobile, and Planner connectors). For - premium plans, see Disable Project for the web or Roadmap from Microsoft 365. | Fix: Replace the PowerShell scope description in controls[0].note and the matching table/prose with: 'The PowerShell article covers basic plans in Planner in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it refers readers elsewhere for premium plans. This is not a backgrounds-specific switch.' Replace 'turns off all of Planner' and 'turn off Planner as a whole' with 'disables broader Planner access within each control's documented scope'. Keep the existing command and docs URL. | Source: https://learn.microsoft.com/planner/disable-planner
-- [unsupported, blocker] summary / default: Smart backgrounds need no admin action beyond telling users. | Found: Searched: Planner smart backgrounds basic plans automatic default choose background plan name content. Read roadmap, service description and Planner for admins; none states no admin action is required. | Fix: Replace 'needs no admin action beyond telling users' in the summary with 'has no documented feature-specific admin setting; Microsoft has not stated whether existing plans change automatically'.
+- [contradicted, blocker] What's changing: second paragraph; Open questions: image selection / absence: Microsoft has not described how a smart background is chosen. | Found: Designer matches your plan title with high-quality background images | Fix: Replace 'Microsoft has not described how a background is chosen or applied, or what happens to existing plans.' with 'Microsoft has not stated whether existing plans acquire backgrounds automatically on arrival.' Remove the Open questions bullet asking what smart backgrounds use to pick an image; Microsoft Support documents that Designer matches the plan title to background images. | Source: https://support.microsoft.com/en-us/planner/personalize-your-plans-by-using-smart-backgrounds
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft has not described how a background is applied. | Found: Select the three-dots (...) next to the plan name at the top. 3. Select Plan details > Appearance. 4. Under Suggested backgrounds, select the image you want to use, and then select Save. | Fix: Replace the sentence claiming that selection, application and existing-plan behaviour are all undescribed with 'Microsoft has not stated whether existing plans acquire backgrounds automatically on arrival.' Microsoft Support documents manual application at https://support.microsoft.com/en-us/planner/personalize-your-plans-by-using-smart-backgrounds. | Source: https://support.microsoft.com/en-us/planner/personalize-your-plans-by-using-smart-backgrounds
+- [unsupported, major] rationale: impact; Why it matters / behaviour: Administrators and other workloads are not affected by smart backgrounds. | Found: Searched: Planner "smart backgrounds" "data" "permissions"; "smart backgrounds"; Support: Planner smart backgrounds administrator disable. Read service description, Planner for admins and the Support guide; none states that administrators and all other workloads are unaffected. | Fix: Remove '; administrators and other workloads are not affected' from the impact rationale. In Why it matters, replace 'this is a change to how plans look, not to what Planner can reach or do' with 'this is a change to how plans look'.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance controls: paragraph after table / behaviour: Documented Planner PowerShell settings also cover features other than overall Planner access. | Found: Open PowerShell and run the following command to disable the conversion of basic plans to premium plan by users (it's enabled by default): Set-PlannerConfiguration -AllowDataFlowToDataverse $false | Fix: Add https://learn.microsoft.com/planner/allow-data-flow-to-dataverse to sources to support the statement that Planner PowerShell settings cover other features. | Source: https://learn.microsoft.com/planner/allow-data-flow-to-dataverse#overview
 -->

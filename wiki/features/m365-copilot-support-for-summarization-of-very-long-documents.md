@@ -4,7 +4,7 @@ slug: "m365-copilot-support-for-summarization-of-very-long-documents"
 roadmapId: 478645
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)","Word"]
-summary: "Copilot in Word on desktop can summarise documents of up to about 1,500,000 words or 3,000 pages, with the summary at the top of the document. No new data access; tell users of long documents and check your DLP label exclusions."
+summary: "The roadmap plans Word desktop summaries of up to about 1,500,000 words or 3,000 pages, shown at the top of the document. No new data access; tell users of long documents and check your DLP label exclusions."
 status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -67,13 +67,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "The rule uses Content contains > Sensitivity labels with Prevent Copilot and Cowork from processing content. Evaluated at file open in Word."
+    note: "Tenant needs an E5 licence for the sensitivity-label condition. Condition and action are set in a rule. Evaluated at file open in Word."
   - governs: "Separate switch for long-document summaries or the summary at the top of the document"
     scope: "tenant"
     ui: null
@@ -81,7 +81,7 @@ controls:
     note: "Microsoft documents no such setting at the time of writing (December 2026); use rows 1 and 2."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-10"
 roadmapModified: "2025-06-05T23:00:34"
 changes:
   - date: "2026-12-06"
@@ -90,19 +90,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the DLP sensitivity-label exclusion now states its E5 tenant licence prerequisite; the Purview path runs to the rule action; the summary attributes the limit to the roadmap; removed the DLP monitoring step."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 53
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "9f43c72f9a034b373900036a8cb6e17e"
+  contradicted: 0
+  attempts: 0
+  hash: "d5849176ee6034a163512fa65cfb1bcc"
 ---
 
 ## What's changing
@@ -123,7 +127,7 @@ The governance question is the same as for any Copilot in Word use, at a larger 
 
 **Data exposure**
 - Copilot summarises the open document. Microsoft documents that Copilot only surfaces organisational data that individual users have at least view permission to, and honours the usage rights of content encrypted by Microsoft Purview Information Protection.
-- A DLP policy in the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with a sensitivity label condition disables Copilot skills in Word for files with that label; it is evaluated when the file is opened (controls table, row 2).
+- A DLP policy in the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location with a sensitivity label condition disables Copilot skills in Word for files with that label; it is evaluated when the file is opened (controls table, row 2). Microsoft notes that certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.
 - Microsoft has not said whether the summary at the top of the document is saved in the file or shown to other people who open it.
 
 **Security & identity**
@@ -140,6 +144,7 @@ The governance question is the same as for any Copilot in Word use, at a larger 
 
 - **Licence.** Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) says Microsoft 365 Copilot (Basic) users "don't have the Microsoft 365 Copilot add-on license but can use Copilot in Word", and lists "Word: Draft, rewrite, and summarize documents" among their in-app features. Microsoft 365 Copilot (Premium) users have the add-on licence and "the full experience of Copilot in Word". Both are "subject to fair use limits". Which of these tiers gets the 1,500,000-word limit is not yet published.
 - **Meter.** No meter or separate charge for long-document summaries is published for this feature at the time of writing (December 2026).
+- **DLP label exclusion.** Configuring the sensitivity-label DLP exclusion in the Microsoft Copilot, Copilot Chat, and Copilot Cowork location requires the tenant to have an E5 licence, according to the [Purview DLP page for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about). This is a prerequisite for that control (row 2), not the licence for the summary feature itself.
 - **Indirect costs.** Communication to teams that handle long documents, and review of DLP label exclusions if you want some documents kept out of Copilot.
 
 ## Scope
@@ -153,16 +158,15 @@ The governance question is the same as for any Copilot in Word use, at a larger 
 ## Governance guidance
 
 ### Before rollout
-- Identify which sensitivity labels mark documents that must not be summarised by Copilot, and confirm a DLP policy in the Microsoft Copilot, Copilot Chat, and Copilot Cowork location covers them (row 2).
+- Identify which sensitivity labels mark documents that must not be summarised by Copilot and, if your tenant has the required E5 licence, confirm a DLP policy in the Microsoft Copilot, Copilot Chat, and Copilot Cowork location covers them (row 2).
 - Decide whether any user groups should have Copilot features in Word turned off altogether through the connected experiences that analyse content policy (row 1), knowing it removes every Copilot feature in Word for those users, not only this one.
-- Brief legal, policy and engineering teams that Copilot can now summarise documents of up to about 3,000 pages, and how they should check a summary against the source.
+- Brief legal, policy and engineering teams that the roadmap plans summaries of documents up to about 3,000 pages, and how they should check a summary against the source.
 
 ### At rollout
 - Open a long labelled test document in Word desktop and confirm that Copilot skills are disabled where your DLP policy says they should be.
 - Confirm with a pilot user whether the summary appears at the top of the document, and whether colleagues who open the same file see it.
 
 ### After rollout
-- Review DLP alerts and Activity explorer for Copilot-location policy matches on long documents.
 - Record support questions about summary accuracy and feed them into user guidance.
 
 ## Governance controls
@@ -173,14 +177,14 @@ The governance question is the same as for any Copilot in Word use, at a larger 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot features, including summaries, are available in Word on the device</strong><br><small>User</small><br><small class="controls__note">Turns off all Copilot features in Word, Excel, OneNote, Outlook and PowerPoint, not only long-document summaries. Also settable through Cloud Policy.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy, usercontentdisabled = 2 (Disabled)</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word</strong><br><small>Tenant</small><br><small class="controls__note">The rule uses Content contains &gt; Sensitivity labels with Prevent Copilot and Cowork from processing content. Evaluated at file open in Word.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word</strong><br><small>Tenant</small><br><small class="controls__note">Tenant needs an E5 licence for the sensitivity-label condition. Condition and action are set in a rule. Evaluated at file open in Word.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for long-document summaries or the summary at the top of the document</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft documents no such setting at the time of writing (December 2026); use rows 1 and 2.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Microsoft documents no setting that governs long-document summaries on their own at the time of writing (December 2026). The two documented controls act on Copilot in Word as a whole or on labelled content:
 
-- The **Allow the use of connected experiences in Office that analyze content** policy can also be set through Cloud Policy, the page says. When it is turned off, Microsoft Copilot features are not available in Word, Excel, OneNote, Outlook and PowerPoint on Windows, Mac, iOS and Android. If the policy is not configured, these connected experiences are available.
+- The **Allow the use of connected experiences in Office that analyze content** policy can also be set through Cloud Policy, the page says. When it is turned off, Microsoft Copilot features are not available in Word, Excel, OneNote, Outlook and PowerPoint on Windows, Mac, iOS and Android, when running the most current version of those apps. If the policy is not configured, these connected experiences are available.
 - The DLP label exclusion applies to the users the policy is scoped to, based on the user who submits the prompt, not the owner of the file. It is evaluated when the file is opened, so a label applied mid-session is enforced the next time the file is opened. Identified items can still appear in citations.
 
 ## Open questions
@@ -194,17 +198,4 @@ Microsoft documents no setting that governs long-document summaries on their own
 risk: Low. Copilot summarises a document the user already has open, and Microsoft documents that Copilot only surfaces data the user can access and that DLP label exclusions disable Copilot in Word for labelled files.
 cost: Low. Copilot in Word is listed for Microsoft 365 Copilot (Basic) and (Premium) users; no separate charge or meter for longer summaries is published, so the known cost is communication and admin time.
 impact: Medium. People who work with very long documents in Word desktop, such as legal, policy and engineering teams, notice; other users see no difference.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout; controls[1].note; Cost and licensing / licensing: The recommended Copilot-location sensitivity-label DLP configuration is presented without a licensing prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: ... Content contains > Sensitivity labels | Fix: Add to controls[1].note and the Cost and licensing section: 'Configuring the sensitivity-label DLP exclusion in the Microsoft Copilot, Copilot Chat, and Copilot Cowork location requires the tenant to have an E5 licence.' Qualify the Before rollout DLP instruction with 'If your tenant has the required E5 licence'. Use the already cited Purview page as the source; do not imply this is the licence for the summary feature itself. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; What's changing; Why it matters; Governance guidance: Before rollout / record: Copilot in Word can summarise documents up to about 1,500,000 words. | Found: Copilot in Word can summarize documents up to about 1,500,000 words or 3,000 pages. | Fix: Attribute the capability to the roadmap wherever it is presented as already available: use 'The roadmap plans Word desktop summaries of up to about 1,500,000 words or 3,000 pages, shown at the top of the document' in the summary, and replace 'Copilot can now summarise documents of up to about 3,000 pages' in Before rollout with 'the roadmap plans summaries of documents up to about 3,000 pages'.
-- [supported, minor] What's changing / behaviour: The July 8, 2025 release notes describe an automatic summary generated in the Word window on document open. | Found: Automatic summary of documents on file-open in Word ... When users open a document, Copilot generates a summary in the Word window. | Fix: After this historical statement add: 'The current support page says automatic summaries only show as open with a Microsoft Copilot (work) licence and a document saved in OneDrive or SharePoint; for documents saved elsewhere, users see an option to open and generate a summary.' Cite https://support.microsoft.com/office/create-a-summary-of-your-document-with-copilot-in-word-79bb7a0a-3bf7-41fe-8c09-56f855b669bf. | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
-- [supported, minor] controls[0].note; Risk assessment; Governance guidance; Governance controls / applicability: Turning off content-analysis connected experiences removes Copilot features in Word, Excel, OneNote, Outlook and PowerPoint on Windows, Mac, iOS and Android. | Found: If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: Add 'when running the most current version of those apps' to the Governance controls sentence listing Windows, Mac, iOS and Android. | Source: https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The listed Purview route through Data Loss Prevention, Policies, Create policy, Custom and Custom policy reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Extend the route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the note that the condition and action are configured in a rule. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[1].note; Why it matters; Risk assessment; Governance guidance; rationale: risk / applicability: Copilot-location DLP sensitivity-label exclusions disable Word skills for labelled open files and prevent their contents from being used in summaries. | Found: When a file is open in Word, Excel, or PowerPoint and has a sensitivity label for which DLP policy is configured to prevent processing by Microsoft 365 Copilot and Copilot Chat, the skills in these apps are disabled. | Fix: Qualify the statement that Word skills are disabled with: 'Certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.' Retain the documented block on using labelled content in response summaries. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist instructs readers to review DLP alerts and Activity explorer, but the controls table has no corresponding monitoring row. | Found: Review DLP alerts and Activity explorer for Copilot-location policy matches on long documents. ... The controls table lists connected experiences, DLP label exclusion and a separate-summary switch, but no monitoring control. | Fix: Remove the After rollout bullet 'Review DLP alerts and Activity explorer for Copilot-location policy matches on long documents.' Do not add a control row.
 -->

@@ -1,0 +1,590 @@
+{
+  "slug": "microsoft-teams-user-uploaded-custom-background-images-for-the-new-vdi-solution-for-micros",
+  "roadmapId": 410366,
+  "title": "Microsoft Teams: users upload their own meeting background images on the new VDI solution",
+  "status": "verified",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 42,
+    "confirmed": 42,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing accurately describes user-uploaded backgrounds on the new Teams VDI solution, including OneDrive storage and endpoint connectivity requirements. The meeting-policy controls, licensing distinction and roadmap details are supported by Microsoft's documentation and the supplied record.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary",
+      "type": "record",
+      "claim": "Users on the new Teams VDI solution can blur their background, choose a Teams background or upload their own image.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users on the new VDI solution for Teams can blur their background, choose a Teams virtual background, or replace their background entirely with any image they want by uploading it through the \"Video effects and Settings\" option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The new VDI optimisation uses SlimCore with a media engine on the user's endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "AVD SlimCore Media Optimized = New optimization based on SlimCore.\ninstruct the media engine running on the user's device to download it for local processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "User-uploaded backgrounds are supported on the new optimisation but not on WebRTC optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "| Feature | Available on the new optimization (Windows and MAC) | Available on WebRTC (Windows and MAC) |\n| User-uploaded background effect | Yes ^2^ | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The user uploads through Teams UI, requiring the image to be available in the virtual desktop directly or through Client Drive Mapping.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Uploading custom images requires the user to upload the file via Teams UI, therefore the file must be available in the virtual desktop (directly or indirectly, via Client Drive Mapping).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Risk assessment; Cost and licensing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Teams uploads the image to the user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Teams will then upload the file to the user's OneDrive folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams instructs the endpoint media engine to download the image for local processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "instruct the media engine running on the user's device to download it for local processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The user's endpoint network must allow graph.microsoft.com for uploaded background effects to work.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The user's device network must allow access to graph.microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft does not support placing background files by script in the user's local AppData profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Placing background files via scripts in the user's Appdata profile on their local isn't supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Custom backgrounds are not supported when joining a meeting as a guest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "If you join a meeting as a guest, custom background feature isn't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; controls[1].note",
+      "type": "default",
+      "claim": "The new VDI optimisation is enabled by default globally.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Enable Teams policy if necessary for a specific user group (it's enabled by default at a Global org-wide level).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; controls[0].note",
+      "type": "default",
+      "claim": "Participants can use video effects defaults to All video effects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+      "quote": "| Participants can use video effects | All video effects | Controls if participants can customize their camera feed with video background images and filters. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature is user-opt-in: users on the new optimisation choose to upload an image, with uploads permitted by the default video-effects policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "User has the option to blur their video background, choose from the default set of images, or upload custom images to use as their background.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "Participants can use video effects is a per-user meeting policy governing background customisation rather than a per-device control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "This is a per-user policy. This setting controls whether users can customize their video background in a meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; What's changing; Why it matters",
+      "type": "applicability",
+      "claim": "AllFilters, labelled All video effects in Teams admin center, permits users to upload custom backgrounds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "| AllFilters | All video effects | User has the option to blur their video background, choose from the default set of images, or upload custom images to use as their background. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note",
+      "type": "applicability",
+      "claim": "BlurandDefaultBackgrounds, BlurOnly and NoFilters do not permit user-uploaded backgrounds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "NoFilters: No filters are available.\nBlurOnly: Background blur is the only option available\nBlurAndDefaultBackgrounds: Background blur and a list of pre-selected images are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Teams does not screen images uploaded by users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "Teams doesn't screen the images your users upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Microsoft advises internal policies against offensive, inappropriate or unlicensed background images when All video effects is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "When you use the All video effects setting, you should have internal organization policies to prevent users from uploading offensive or inappropriate images, or images your organization doesn't have rights to use for Teams meeting backgrounds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "licensing.notes; Why it matters; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "A OneDrive account with enough storage is required for user-uploaded background effects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "a OneDrive account with enough storage is required for the feature to work",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Uploaded backgrounds are downloaded from OneDrive into a folder in the user's endpoint profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "custom background effects uploaded to Teams are then downloaded from the user's OneDrive to the 'downloads' folder in this location",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in or permission specific to user-uploaded VDI backgrounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI user uploaded custom backgrounds licensing meter price permissions sign in; \"Teams\" \"VDI\" \"background\" \"permission\". Opened vdi-2 and custom-meeting-backgrounds; background instructions name no additional sign-in or permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Applying a user-uploaded background is a user-selected action rather than an autonomous operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "User has the option to blur their video background, choose from the default set of images, or upload custom images to use as their background.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "User-uploaded meeting backgrounds are included rather than requiring Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds",
+      "quote": "Your users can still upload their own backgrounds for meetings, regardless of whether they have a Teams Premium license or not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Organisational custom backgrounds on the new VDI optimisation require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "| Organizational custom backgrounds | Yes (Teams Premium license required) | No |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Licence",
+      "type": "absence",
+      "claim": "The new VDI solution page names no separate licence for user-uploaded backgrounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI user uploaded custom backgrounds licensing meter price permissions sign in. Opened vdi-2 feature comparison, footnotes and Custom background effects; the upload row names no licence, unlike the organisational-background row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no meter for user-uploaded VDI background images at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"VDI\" \"background\" \"meter\"; Teams VDI user uploaded custom backgrounds licensing meter price permissions sign in. Opened vdi-2 and custom-meeting-backgrounds; neither publishes a feature meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "The new optimisation supports Windows endpoints for Azure Virtual Desktop, Windows 365, Citrix, Omnissa and Amazon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The new optimization supports Windows endpoints for AVD/W365, Citrix, Omnissa and Amazon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Mac endpoints are supported only for Azure Virtual Desktop, Windows 365 and Citrix.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Mac is only supported on AVD/W365 and Citrix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The control is at Teams admin center > Meetings > Meeting policies > policy > Audio & video > Participants can use video effects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies.\nSelect an existing policy or create a new one.\nGo to the Audio & video section and select the values",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -VideoFiltersMode BlurandDefaultBackgrounds sets the named policy to blur and default backgrounds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy\n[[-Identity] <XdsIdentity>]\n[-VideoFiltersMode <String>]\nBlurAndDefaultBackgrounds: Background blur and a list of pre-selected images are available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Disabled disables the new VDI optimisation for users assigned that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "PS C:\\> Set-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"\nDisabled - disallow a user to be VDI 2.0 optimized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Open questions",
+      "type": "absence",
+      "claim": "No Teams admin center path is documented for configuring the Teams VDI optimisation policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI VDI2Optimization Teams admin center policy user uploaded backgrounds VDI only disable. Opened vdi-2, settings-policies-reference and Set-CsTeamsVdiPolicy; the optimisation policy is documented through PowerShell, without an admin-center path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].ui; controls[2].api; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No VDI-only switch is documented that blocks user-uploaded backgrounds while allowing them on physical desktops.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI VDI2Optimization Teams admin center policy user uploaded backgrounds VDI only disable; \"Teams\" \"VDI\" \"background\" \"VideoFiltersMode\". Opened vdi-2, meeting-policies-audio-and-video and Set-CsTeamsVdiPolicy; no VDI-only upload setting is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note",
+      "type": "absence",
+      "claim": "The Teams VDI policy settings do not include a background setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI VDI2Optimization Teams admin center policy user uploaded backgrounds VDI only disable. Opened Set-CsTeamsVdiPolicy: setting parameters are DisableCallsAndMeetings, DisableAudioVideoInCallsAndMeetings and VDI2Optimization, with none for backgrounds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling VDI2Optimization removes the entire new optimisation, not just uploaded backgrounds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+      "quote": "VDI2Optimization; in this example, users with this policy can not be in VDI 2.0 optimized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy assigns a Teams VDI policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "| Grant-CsTeamsVdiPolicy | Allows administrators to assign a Teams VDI policy at a per-user scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft lists graph.microsoft.com among required endpoints used for SlimCore downloads and background effects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "| 47 | Default required | No | *.office.net , graph.microsoft.com | TCP: 443, 80 | Used for SlimCore downloads and background effects |",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T05:57:24.162Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=410366",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/custom-meeting-backgrounds",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2#feature-list-with-the-new-optimization",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy#features-not-supported-in-vdi",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can blur, choose default backgrounds or upload custom background images in meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Audio & video",
+          "Participants can use video effects"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can blur, choose default backgrounds or upload custom background images in meetings",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a user gets the new SlimCore-based VDI optimisation at all",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

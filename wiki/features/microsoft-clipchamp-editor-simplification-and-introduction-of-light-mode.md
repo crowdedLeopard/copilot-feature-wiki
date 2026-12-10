@@ -37,6 +37,9 @@ sources:
   - title: "Product names and service plan identifiers for licensing"
     url: "https://learn.microsoft.com/entra/identity/users/licensing-service-plan-reference"
     kind: "learn"
+  - title: "Overview of Microsoft Clipchamp's video player, camera and homepage"
+    url: "https://learn.microsoft.com/clipchamp/"
+    kind: "learn"
   - title: "Which users have the Microsoft Clipchamp service plan, and so the Clipchamp editor (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -71,19 +74,23 @@ changes:
     note: "New briefing: planned Clipchamp editor simplification and light mode, with Clipchamp licence inclusion and the service plan control that decides who has the editor."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 35 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Removed the unsupported statement that light mode changes nothing until a user picks it; added the Clipchamp overview page as the source for project storage and retention."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 38 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
-  unconfirmed: 1
+  claims: 38
+  confirmed: 38
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f67b63534e29344ac870d2f9fb45b01d"
+  attempts: 0
+  hash: "c9dd067c881a4c9b6cc7a92530abca26"
 ---
 
 ## What's changing
@@ -98,7 +105,7 @@ The roadmap item is marked **In development**, with a target of February CY2025,
 
 This is a change users see rather than one administrators configure. The editor is part of Clipchamp, which Microsoft's service description says is included in several Microsoft 365 and Office 365 plans, so in many tenants anyone who edits video could meet the new layout. Microsoft has not stated whether the simplified editor reaches users automatically or which colour scheme is shown first; no source says that what Clipchamp can access or share will change.
 
-The practical effect is on support and training. Internal guides, screenshots and recorded walkthroughs that show the current editor layout may stop matching what users see, and help desks should expect "where has this button gone" questions when the layout changes. Light mode is described as an option each person chooses, so it changes nothing for a user until they pick it.
+The practical effect is on support and training. Internal guides, screenshots and recorded walkthroughs that show the current editor layout may stop matching what users see, and help desks should expect "where has this button gone" questions when the layout changes. Light mode is described as an option each person chooses.
 
 ## Risk assessment
 
@@ -169,12 +176,4 @@ Microsoft Learn documents no Clipchamp setting for the editor layout or its colo
 risk: Low. The roadmap item describes a layout change and a colour scheme choice in the editor; it mentions no new data access, sharing or automated action.
 cost: Low. Clipchamp Standard is included with Microsoft 365 and Office 365 E3, E5, Business Standard and Business Premium; the only cost the sources show is the time to update guides and training.
 impact: Medium. People who edit video in the Clipchamp editor will notice the changed layout; others in the tenant are not affected.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: final sentence / default: Light mode changes nothing for a user until they pick it. | Found: Searched: 'Clipchamp editor light dark mode default system theme simplified layout automatic rollout' and '"Clipchamp" "light mode"'; read the roadmap and Learn Clipchamp features, FAQ and service description. A choice is stated, but no initial scheme or unchanged-until-chosen guarantee. | Fix: Replace the final sentence of Why it matters with: "Light mode is described as an option each person chooses." Remove the unsupported conclusion that it changes nothing until selected; retain defaultState: unknown.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / applicability: Existing retention settings apply to Clipchamp projects stored in OneDrive or SharePoint. | Found: Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type. ... You get all the core management capabilities that other file types in Microsoft 365 have, such as archiving and versions, eDiscovery, Legal Hold, Retention policies | Fix: Add https://learn.microsoft.com/clipchamp/ to sources to support the statement that existing retention settings apply to editing projects. | Source: https://learn.microsoft.com/clipchamp/
 -->

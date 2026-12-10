@@ -129,15 +129,17 @@ changes:
     note: "Removed Pre-install Copilot Code components from the settings said to have no documented location, since it is a device policy, and dropped the consumption-review step from After rollout."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 121 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 121
-  confirmed: 121
+  claims: 107
+  confirmed: 107
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -247,9 +249,9 @@ cost: Variable. Usage is metered in Copilot Credits through a spending policy, o
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls / admin-path: The Intune Imported Administrative templates route reaches Configuration settings > Microsoft Copilot > Code Tab after the Copilot templates are imported. | Found: Download the Microsoft Copilot policy templates, then import the policy file (windows/admx/copilotapp.admx). ... Policy location: Microsoft Copilot > Code Tab. | Fix: Extend controls[1].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > Windows 10 and later > Templates > Imported Administrative templates (Preview) > Create > Configuration settings > Microsoft Copilot > Code Tab > Code Tab sandbox required'. Add to its note: 'Configure Code Tab outbound network access mode in the same Code Tab policy location.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies for these ADMX labels; it calls them 'Code Tab sandbox required' and 'Code Tab outbound network access mode', while the cited code-admin page calls them 'Copilot sandbox required' and 'Copilot sandbox outbound network access mode'. The Intune entry route is already cited at https://learn.microsoft.com/intune/device-configuration/settings-catalog/import-custom-admx-templates. | Source: https://learn.microsoft.com/copilot/code/code-admin
-- [supported, minor] controls[1].api; Governance guidance: At rollout / command: On macOS, CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot configure the local sandbox requirement and outbound access mode. | Found: Domain: com.microsoft.Copilot. ... Copilot sandbox required ... CopilotDeviceCodeTabSandboxEnabled ... Copilot sandbox outbound network access mode ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Add to controls[1].note: 'Microsoft documentation disagrees on the macOS sandbox key: this row follows code-admin, which names CopilotDeviceCodeTabSandboxEnabled; Configure Microsoft Copilot policies names CopilotDeviceCodeTabSandbox (Boolean). Both name CopilotDeviceCodeTabOutboundNetworkAccessMode for outbound mode.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies alongside https://learn.microsoft.com/copilot/code/code-admin. Do not silently substitute one key for the other. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls / admin-path: After importing Copilot templates, the listed Intune route reaches Configuration settings > Microsoft Copilot > Code Tab. | Found: Download the Microsoft Copilot policy templates, then import the policy file (windows/admx/copilotapp.admx). ... Policy location: **Microsoft Copilot > Code Tab**. | Fix: Extend controls[1].ui.path to 'Devices > Manage devices > Configuration > Create > New policy > Windows 10 and later > Templates > Imported Administrative templates (Preview) > Create > Configuration settings > Microsoft Copilot > Code Tab > Code Tab sandbox required'. Add to its note: 'Configure Code Tab outbound network access mode in the same Code Tab policy location.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies for these ADMX labels. The existing cited Intune import page supplies the entry route; code-admin calls the controls Copilot sandbox required and Copilot sandbox outbound network access mode. | Source: https://learn.microsoft.com/copilot/code/code-admin
+- [supported, minor] controls[1].api; Governance guidance: At rollout; Governance controls / command: code-admin documents CopilotDeviceCodeTabSandboxEnabled and CopilotDeviceCodeTabOutboundNetworkAccessMode in com.microsoft.Copilot on macOS. | Found: Domain: **com.microsoft.Copilot**. ... Copilot sandbox required ... CopilotDeviceCodeTabSandboxEnabled ... Copilot sandbox outbound network access mode ... CopilotDeviceCodeTabOutboundNetworkAccessMode | Fix: Add to controls[1].note: 'Microsoft documentation disagrees on the macOS sandbox key: code-admin names CopilotDeviceCodeTabSandboxEnabled; Configure Microsoft Copilot policies names CopilotDeviceCodeTabSandbox (Boolean). Both name CopilotDeviceCodeTabOutboundNetworkAccessMode for outbound mode.' Cite https://learn.microsoft.com/windows/client-management/configure-microsoft-copilot-policies alongside the existing code-admin source; do not silently substitute either key. | Source: https://learn.microsoft.com/copilot/code/code-admin
 -->

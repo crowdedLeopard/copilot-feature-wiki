@@ -114,18 +114,20 @@ changes:
     note: "Removed the open question on whether agent detections depend on policy indicators; the agent policy path now ends at Edit policy."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 75
-  unconfirmed: 0
+  claims: 70
+  confirmed: 69
+  unconfirmed: 1
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "6a3a04c5a4f1ceede57c0745430f24b6"
 ---
 
@@ -222,4 +224,10 @@ Role groups decide who configures the policy and who sees agent alerts. Members 
 risk: Medium. Learn says the Risky Agents policy is automatically present and ready to generate alerts, so agent prompts, responses and file access become alert material that Insider Risk Management role groups can review.
 cost: Low. The cost Microsoft's pages show is the Insider Risk Management subscription and analyst time; some Insider Risk Management indicators bill pay-as-you-go, and a meter or rate specific to agent monitoring is not yet published.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; the sources describe no change for people who use the agents.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] Risk assessment: Security & identity / admin-path: The agent registry risk details provide a way to open Insider Risk Management alerts with IRM Analyst or IRM Investigator permissions. | Found: Searched: agent registry IRM Investigator; Insider Risk Management agent risk alerts IRM Analyst Global Administrator. Opened registry overview, agent details and IRM permissions. Current registry guidance links Purview DSPM permissions, not this IRM-alert action. | Fix: Remove the sentence beginning 'In the agent registry, the Learn page says opening Insider Risk Management alerts'. The current registry page does not document that action. Keep the separately documented alert-investigation role guidance in Scope and the controls table.
 -->

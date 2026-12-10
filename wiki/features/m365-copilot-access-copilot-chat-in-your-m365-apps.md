@@ -109,15 +109,17 @@ changes:
     note: "Corrected: replaced the outdated prerequisite-licence list with the License options page's current rule; attributed Copilot Chat eligibility to the Copilot overview; limited the connected-experiences effect to the most current app versions; reworded the risk rationale."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
   contradicted: 0
   attempts: 0

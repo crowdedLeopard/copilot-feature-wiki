@@ -105,15 +105,17 @@ changes:
     note: "Corrected: -DeleteComments $False is now qualified as applying only to room mailboxes with AutomateProcessing set to AutoAccept, in the risk, control note and checklist; removed two checklist steps that had no control row."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

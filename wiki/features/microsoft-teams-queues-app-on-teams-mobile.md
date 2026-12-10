@@ -121,19 +121,23 @@ changes:
     note: "New briefing: Queues app on Teams iOS and Android, its licences, default and the call queue and voice applications policy controls."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: removed the unqualified statement about when a queue's No Agents Opted/Logged In handling applies, and the checklist step that relied on it."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 48
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "08b0651f26dababf4c7af09334a51d65"
+  contradicted: 1
+  attempts: 0
+  hash: "d6dff194772ca5095d21e7df56dfa879"
 ---
 
 ## What's changing
@@ -159,7 +163,7 @@ For licensed, voice-enabled users the Queues app is on by default, and Microsoft
 - No new permission model: authorised users act only on the queues they are authorised for, with the capabilities their voice applications policy grants. The global, org-wide default policy disables all configuration change capabilities for all users.
 
 **Autonomy & actions**
-- A supervisor with **Opt agent in/out of queue** allowed can change a representative's opt-in status; the roadmap item says supervisors can do this in bulk on mobile. A mistaken bulk opt-out removes those representatives from routing until someone opts them back in. If no representatives are opted in, the queue's **No Agents Opted/Logged In** exception handling applies.
+- A supervisor with **Opt agent in/out of queue** allowed can change a representative's opt-in status; the roadmap item says supervisors can do this in bulk on mobile. A mistaken bulk opt-out removes those representatives from routing until someone opts them back in.
 
 **Change & support**
 - The two Microsoft pages disagree on whether mobile is supported, so helpdesk staff may give conflicting answers. Microsoft's Queues app page says it can take up to 48 hours after a user is licensed for Teams Premium for the app to appear.
@@ -193,7 +197,6 @@ For licensed, voice-enabled users the Queues app is on by default, and Microsoft
 
 ### After rollout
 - Check each queue's authorised users list (15 at most) against who actually supervises it.
-- Check the queue's **No Agents Opted/Logged In** handling is set to somewhere sensible, in case a bulk opt-out leaves nobody opted in.
 
 ## Governance controls
 
@@ -229,10 +232,8 @@ cost: Medium. Microsoft's Queues app page requires both a Teams Phone and a Team
 impact: Medium. Call queue representatives and supervisor leads who already hold the Queues app licences notice it; other Teams users do not get the app.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / applicability: If no representatives are opted in, the queue's No Agents Opted/Logged In exception handling applies. | Found: The No Agents handling exception occurs under the following conditions: Presence-based routing off: No representatives are opted into the queue. Presence-based routing on: No representatives logged in, or all representatives are in Appear Offline. | Fix: Remove the sentence 'If no representatives are opted in, the queue's No Agents Opted/Logged In exception handling applies.' The cited page qualifies this trigger by presence-based routing, so opting everyone out is not an unconditional description of the documented trigger. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout / consistency: Every control the governance checklist asks administrators to check is represented in the controls table. | Found: Checklist: 'Check the queue's No Agents Opted/Logged In handling is set to somewhere sensible'. Controls: licences; app availability; mobile-only availability; supervisor opt-in; self opt-out; authorised users. No row covers exception handling. | Fix: Remove the After rollout bullet beginning 'Check the queue's No Agents Opted/Logged In handling'. That checklist control has no corresponding row in the controls table.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits the briefing's verified launched status, default-on availability and medium cost. | Found: action: "prepare"; status: "launched"; defaultState: "on"; cost: "medium". The action scale specifies act-now for a launched, automatic change with a decision to take and medium-or-higher risk or cost. | Fix: Change action from "prepare" to "act-now": the feature is launched, reaches eligible users without admin action, and the briefing rates its cost medium and asks administrators to review existing permissions.
 -->

@@ -84,18 +84,20 @@ changes:
     note: "Corrected licensing: Copilot in OneDrive needs a Copilot licence for work or school accounts and is bundled with Microsoft Copilot; reworded the button's placement and clarified the DLP rule's scope."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
+  claims: 46
   confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "7aecb8e81c9772afef51115a4a462e45"
 ---
 
@@ -186,9 +188,11 @@ cost: Low. For work or school accounts, Copilot in OneDrive comes with a Copilot
 impact: Medium. OneDrive web users who have Copilot see a prominent new button and file suggestions.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: Before rollout; controls[1].note; Cost and licensing / licensing: The briefing presents creation of the recommended sensitivity-label DLP exclusion without an E5 tenant-licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add 'Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels exclusion for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' to Cost and licensing and the control note. Qualify the Before rollout instruction with 'If your tenant has the required E5 licence'. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview path reaches the Copilot DLP policy location used for sensitivity-label exclusions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Narrow controls[1].governs to 'DLP policy location for protecting Copilot interactions': the printed path selects the location, not the exclusion rule. Keep the note specifying Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to review DLP alerts, a supported capability, but the controls table has no alert-review row. | Found: Checklist: 'Review DLP alerts for the Copilot policy location'. Table rows cover only the floating-button switch and sensitivity-label processing exclusions, not reviewing alerts. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot policy location to see whether labelled files are being reached from OneDrive.' It names a monitoring control with no table row; do not add a new row during this correction.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview path reaches the Copilot DLP location used for sensitivity-label exclusions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path stops at the policy location, before the exclusion rule. Retain the path and its note, but narrow controls[1].governs and the corresponding rendered row heading to 'DLP policy location for protecting Copilot interactions'. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's instruction to review DLP alerts has a corresponding control row. | Found: Checklist: 'Review DLP alerts for the Copilot policy location'. The two control rows cover only the floating-button switch and sensitivity-label processing exclusions. | Fix: Remove the After rollout bullet 'Review DLP alerts for the Copilot policy location to see whether labelled files are being reached from OneDrive.' It names a monitoring control with no table row; do not add a row during this correction.
 -->

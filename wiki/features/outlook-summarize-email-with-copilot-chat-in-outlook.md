@@ -93,15 +93,17 @@ changes:
     note: "New briefing: mobile-only email and attachment summaries in Copilot chat, with the cancelled desktop rollout and the pinning controls."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-10"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,10 +204,10 @@ cost: None. The roadmap item makes the feature available to users who already ho
 impact: Medium. Licensed Copilot users on Outlook for iOS and Android notice it; desktop, Mac and web users who expected it will not get it, because Microsoft cancelled that rollout.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance guidance: Before rollout / admin-path: The tenant pinning setting is at Microsoft 365 admin center > Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. Go to Copilot > Settings. Select Pin Microsoft Copilot Chat. | Fix: Keep the cited path, but add this note: 'Microsoft also documents Copilot > Settings > User access > Pin Copilot Chat at https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access.' The two Microsoft pages give different navigation. | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
-- [supported, minor] controls[1].ui; Governance guidance: Before rollout / admin-path: Group pinning is configured at Microsoft 365 Apps admin center > Office policies > Go to Microsoft 365 Cloud Policy > Create > Pin Microsoft Copilot Chat. | Found: In the Office policies card, select Go to Microsoft 365 Cloud Policy. Select Create. Customize the basics and scope of the policy. In policies, search for and select "Pin Microsoft Copilot Chat." | Fix: Change controls[1].ui.path to 'Office policies > Go to Microsoft 365 Cloud Policy > Create > policies > Pin Microsoft Copilot Chat' to include the cited section heading. Add to its note: 'The general Cloud Policy overview instead documents Customization > Policy Management > Create > Configure Settings: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy.' | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Copilot Chat in Outlook can ground summaries in the email content the user has open. | Found: Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview for the statement that Copilot Chat uses open content in Outlook. Keep the email-and-attachment summarisation capability attributed to the roadmap. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
+- [supported, minor] controls[0].ui; Governance guidance: Before rollout; Governance controls table / admin-path: Tenant pinning is configured at Microsoft 365 admin center > Copilot > Settings > Pin Microsoft Copilot Chat. | Found: Sign in to the Microsoft 365 admin center. Go to Copilot > Settings. Select Pin Microsoft Copilot Chat. | Fix: Keep the cited path and add: 'Microsoft also documents Copilot > Settings > User access > Pin Copilot Chat at https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-user-access; setting locations can vary by tenant and rollout.' | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
+- [supported, minor] controls[1].ui; Governance guidance: Before rollout; Governance controls table / admin-path: Group pinning is configured at Microsoft 365 Apps admin center > Office policies > Go to Microsoft 365 Cloud Policy > Create > Pin Microsoft Copilot Chat. | Found: In the Office policies card, select Go to Microsoft 365 Cloud Policy. Select Create. Customize the basics and scope of the policy. In policies, search for and select "Pin Microsoft Copilot Chat." | Fix: Set controls[1].ui.path to 'Office policies > Go to Microsoft 365 Cloud Policy > Create > policies > Pin Microsoft Copilot Chat'. Add to its note: 'The general Cloud Policy overview instead documents Customization > Policy Management > Create > Configure Settings: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy.' | Source: https://learn.microsoft.com/copilot/implement/pin-copilot-chat-navbar
+- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Copilot Chat in Outlook can use the content the user has open to ground its responses. | Found: Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it | Fix: Cite https://learn.microsoft.com/copilot/plan/copilot-overview for the statement that Copilot Chat in Outlook uses open content. Keep this particular mobile email-and-attachment summarisation capability attributed to the roadmap. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 411302,
   "title": "Outlook: Copilot marks high-priority mail in the inbox and explains why",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-10",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,109 +22,32 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, user setup, privacy-policy path and registry setting are supported. Targeted searches found no feature-specific licence tier or tenant switch; the policy-effect statement needs Microsoft's qualification about current app versions.",
+  "summary": "The roadmap facts, user opt-in setup and policy controls are supported, including the registry setting flagged by the pre-check. One minor correction remains: the policy-effect sentence should retain Microsoft's qualification that it applies to the most current app versions.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment",
+      "where": "front matter: roadmapId; title",
       "type": "record",
-      "claim": "Copilot marks high-priority messages in the inbox.",
+      "claim": "This briefing concerns roadmap item 411302, Outlook: Prioritize my inbox by Copilot.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox",
+      "quote": "\"id\": 411302, \"title\": \"Outlook: Prioritize my inbox by Copilot\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Copilot provides a short summary of a message's importance in the message list and reading pane.",
+      "claim": "The roadmap products are Outlook and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "provides a short summary of the mail's importance in the message list and the reading pane.",
+      "quote": "\"products\": [\"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "Users can sort mail by Copilot's priority.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Mails can be sorted and filtered by Copilot's priority.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
-      "type": "record",
-      "claim": "Users can filter mail by Copilot's priority.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Mails can be sorted and filtered by Copilot's priority.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes optional low-priority marking for Outlook on the web and new Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "In Web and New Outlook for Windows, you can also choose to have Copilot mark low priority mails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Microsoft Support documents prioritisation criteria and says Copilot reviews inbox emails to determine priority.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
-      "quote": "Copilot reviews your emails as they arrive in your inbox and assigns a priority (high, low, normal) to them based on a list of factors",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
-      "type": "behaviour",
-      "claim": "Users turn on Prioritize during setup.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
-      "quote": "From there Copilot walks you through turning on Prioritize.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Setup requires at least one high-priority instruction.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
-      "quote": "You'll need to give it at least one high priority instruction to get it started.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: defaultState",
-      "type": "default",
-      "claim": "Prioritize is user-opt-in.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
-      "quote": "To turn on Prioritize in Windows, select the arrow next to the Copilot button at the top right of the window, then select Prioritize from the menu that appears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -135,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is April CY2025.",
@@ -146,10 +69,21 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "General Availability is a listed release phase.",
+      "claim": "The release phases are General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -157,18 +91,7 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "Targeted Release is a listed release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -179,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 8,
       "where": "Scope: Cloud",
       "type": "record",
       "claim": "GCC, GCC High and DoD are not listed on this roadmap item.",
@@ -190,10 +113,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 9,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The listed platforms are Android, Desktop, iOS, Mac and Web.",
+      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -201,18 +124,7 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap publishes no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
+      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2025-04-21T23:00:33.",
@@ -223,21 +135,120 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "Risk assessment: Data exposure",
+      "n": 11,
+      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
       "type": "record",
-      "claim": "The roadmap description does not describe showing the priority summaries to other people.",
+      "claim": "Copilot marks inbox messages it judges to be high priority.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane.",
+      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Copilot shows a short summary of a high-priority message's importance in the message list.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "provides a short summary of the mail's importance in the message list and the reading pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "Copilot also shows the explanation of a message's importance in the reading pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "provides a short summary of the mail's importance in the message list and the reading pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Users can sort mail by Copilot's priority.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Mails can be sorted and filtered by Copilot's priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Users can filter mail by Copilot's priority.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Mails can be sorted and filtered by Copilot's priority.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes optional low-priority marking for Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In Web and New Outlook for Windows, you can also choose to have Copilot mark low priority mails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Risk assessment; rationale: impact",
+      "type": "default",
+      "claim": "Prioritize is user-opt-in: each user turns it on during setup.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
+      "quote": "From there Copilot walks you through turning on Prioritize. You'll need to give it at least one high priority instruction to get it started.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Setup requires at least one high-priority instruction.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
+      "quote": "You'll need to give it at least one high priority instruction to get it started.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Copilot reads inbox emails to decide their priority.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/Outlook/copilot-outlook/prioritize-my-inbox",
+      "quote": "Copilot reviews your emails as they arrive in your inbox and assigns a priority (high, low, normal) to them based on a list of factors",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap does not describe displaying the priority information to other people.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap names no new permission, sign-in or account.",
+      "claim": "The roadmap item names no new permission, sign-in or account.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane. Mails can be sorted and filtered by Copilot's priority.",
@@ -245,40 +256,18 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap does not describe Copilot moving mail.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 22,
       "where": "Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The roadmap does not describe Copilot deleting mail.",
+      "claim": "The roadmap describes marking, summaries, sorting and filtering, not Copilot moving, deleting or answering mail.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane.",
+      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane. Mails can be sorted and filtered by Copilot's priority.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The roadmap does not describe Copilot answering mail.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Prioritize my inbox by Copilot marks high priority mails in your inbox and provides a short summary of the mail's importance in the message list and the reading pane.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
       "claim": "Microsoft Copilot supports primary mailboxes hosted in Exchange Online.",
@@ -289,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "availability",
       "claim": "Microsoft Copilot is not available in group mailboxes.",
@@ -300,54 +289,32 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 25,
       "where": "summary; controls[0].note; Why it matters; Risk assessment; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "Disabling connected experiences that analyse content removes Copilot features, including priority marking, in Outlook on Windows, Mac, iOS and Android.",
+      "claim": "Turning off connected experiences that analyze content removes Copilot features, including priority marking, drafting and summarizing, in Outlook on Windows, Mac, iOS and Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot features won't be available to your users in the following apps: ... Outlook ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
       "severity": "minor",
-      "fix": "Add 'when running the most current versions of these apps' to the policy-effect sentence in Risk assessment, matching https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. Retain the separate Windows and non-Windows policy surfaces already described."
+      "fix": "In Risk assessment, add 'when running the most current versions of these apps' to the sentence about disabling Allow the use of connected experiences in Office that analyze content. Keep the separately documented Windows and non-Windows policy surfaces."
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft Copilot requirements page says users need a Microsoft Copilot license for Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 27,
-      "where": "Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Drafting and summarising are Copilot features in Outlook, so a policy removing all its Copilot features also removes them.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The feature uses the included licensing model inside the licensed Copilot product, while its specific tier remains unpublished.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft Copilot requires a Microsoft Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "A Microsoft Copilot licence is not required for Copilot Chat.",
+      "claim": "A Microsoft Copilot license is not required for Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
@@ -355,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 28,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The service description calls Microsoft 365 Copilot an add-on plan with specific licensing prerequisites.",
+      "claim": "The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
@@ -366,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 29,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The overview lists drafting emails, summarising threads and coaching tips as Outlook features in Microsoft 365 Copilot (Basic), without the add-on.",
+      "claim": "The overview lists drafting emails, summarizing threads and coaching tips as Outlook features available under Microsoft 365 Copilot (Basic), without the add-on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license ... Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
@@ -377,54 +344,65 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
       "where": "Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Neither the overview's Basic feature list nor its add-on description names priority marking.",
+      "claim": "Neither the overview's Basic feature list nor its Premium add-on description names priority marking.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Prioritize my inbox' licensing Microsoft 365 Copilot; read the complete Copilot overview, including Basic and Premium descriptions, and the service description. Neither names priority marking.",
+      "quote": "Searched: 'priorit' in the fetched Microsoft Copilot overview; read its Basic feature list and Premium description. Neither names Prioritize my inbox or priority marking.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "licensing.notes; Cost and licensing; Scope; Governance guidance; Open questions; rationale: cost and impact",
+      "type": "absence",
+      "claim": "The specific Copilot license tier that includes Prioritize my inbox is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Prioritize my inbox\" licensing requirements Microsoft 365 Copilot Premium'; opened Prioritize my inbox, Outlook FAQ, Copilot overview, requirements, license options and service description. No feature-specific tier stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included as an option inside the already licensed Microsoft Copilot product, without asserting a published feature-specific tier.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities ... Users need a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The Copilot overview names Copilot Cowork, Copilot Code and Autopilot as capabilities requiring usage-based billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You must set up usage-based billing to use Copilot Cowork, Copilot Code and Autopilot (Frontier) capabilities.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost and impact",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "The licence tier specifically including Prioritize my inbox is not yet published.",
+      "claim": "No meter is documented specifically for Prioritize my inbox at the time of writing in December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Prioritize my inbox' licensing Microsoft 365 Copilot; 'Prioritize' 'Copilot' 'license' Outlook. Read Prioritize Support, Copilot requirements, overview and service description; licensing-options excerpts. No feature-specific tier stated.",
+      "quote": "Searched: 'Outlook Copilot prioritize inbox metered billing Copilot Credits'; opened Prioritize my inbox, Copilot overview and Understand usage-based billing and cost management for Copilot Credits. No Prioritize meter stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Cost and licensing: Meter",
-      "type": "cost",
-      "claim": "The overview names Copilot Cowork, Copilot Code and Autopilot as capabilities requiring usage-based billing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You must set up usage-based billing to use Copilot Cowork, Copilot Code (Frontier) and Autopilot (Frontier) capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented for Prioritize my inbox at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Prioritize' 'Copilot' billing meter credits; 'Prioritize my inbox' license billing. Read Support and Copilot overview; billing FAQ and credit-rate excerpts concern app capabilities or agents, not a Prioritize meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
       "where": "Scope: Users",
       "type": "availability",
-      "claim": "An Exchange Online mailbox is required for Copilot experiences using mailbox data.",
+      "claim": "An Exchange Online mailbox is required for Copilot experiences that use mailbox data.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
       "quote": "An Exchange Online mailbox is required for experiences that use email, calendar, meeting, or other mailbox data.",
@@ -432,46 +410,68 @@
       "fix": null
     },
     {
-      "n": 38,
+      "n": 36,
       "where": "Scope: Users",
-      "type": "availability",
-      "claim": "In Outlook (Microsoft 365 Apps) with an on-premises mailbox, the Copilot icon is greyed out and no Copilot experience can be called.",
+      "type": "behaviour",
+      "claim": "For Outlook (Microsoft 365 Apps) users with an on-premises mailbox, the Copilot icon is grayed out.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/hybrid-deployment/exchange-hybrid-and-copilot-behaviour",
-      "quote": "Outlook (Microsoft 365 Apps) ... On-premises ... Copilot icon exists but is dimmed / grayed-out and no UX can be called",
+      "quote": "Outlook (Microsoft 365 Apps) | Y | Y | On-premises | Copilot icon exists but is dimmed / grayed-out and no UX can be called",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "No Copilot experience can be called in Outlook (Microsoft 365 Apps) when the user's mailbox is on-premises.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/hybrid-deployment/exchange-hybrid-and-copilot-behaviour",
+      "quote": "Outlook (Microsoft 365 Apps) | Y | Y | On-premises | Copilot icon exists but is dimmed / grayed-out and no UX can be called",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "Group Policy Management exposes Allow the use of connected experiences in Office that analyze content under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center. ... Allow the use of connected experiences in Office that analyze content",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Group Policy Management exposes the analyse-content setting under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Setting usercontentdisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyze content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
+      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled  2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy] \"usercontentdisabled\"=dword:00000001",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Setting usercontentdisabled to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyse content.",
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The documented Windows policy is user-scoped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
+      "quote": "User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[1].ui and controls[1].api; Governance guidance; Open questions; rationale: risk",
+      "where": "controls[1]; Why it matters; Governance guidance; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft documents no tenant UI or automation switch disabling only Copilot priority marking.",
+      "claim": "Microsoft Learn documents no tenant admin UI or API switch that disables priority marking alone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook Copilot Prioritize inbox tenant administrator disable Cloud Policy; Outlook Prioritize Copilot Exchange PowerShell Set-OwaMailboxPolicy priority Microsoft Graph; 'Prioritize' 'Copilot' 'policy'. Read policy management and privacy controls; searched full Set-OwaMailboxPolicy.",
+      "quote": "Searched: Outlook \"prioritize\" \"inbox\" admin disable policy Set-OwaMailboxPolicy; \"Copilot\" \"Prioritize\" \"Set-MailboxMessageConfiguration\". Opened Policy Management, both cmdlet references and Prioritize my inbox; no feature-only tenant switch documented.",
       "severity": null,
       "fix": null
     },
@@ -482,15 +482,15 @@
       "claim": "The Group Policy privacy setting applies to Microsoft 365 Apps for enterprise on Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "These policy settings can be implemented by using either Group Policy or Cloud Policy.",
+      "quote": "Use policy settings to manage privacy controls for Microsoft 365 Apps for enterprise ... If you're using the Group Policy Management tool, all these policy settings are located under User Configuration",
       "severity": null,
       "fix": null
     },
     {
       "n": 43,
       "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The privacy controls page links to separate guidance for Mac, iOS, Android and Office for the web.",
+      "type": "applicability",
+      "claim": "The privacy controls page points to separate management pages for Mac, iOS, Android and Office for the web.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "Use preferences to manage privacy controls for Office for Mac ... Office on iOS devices ... Use policy settings to manage privacy controls for Office on Android devices ... Office for the web applications",
@@ -500,11 +500,11 @@
     {
       "n": 44,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The Copilot privacy page lists Windows, Mac, iOS and Android for this policy's effect, but does not list Outlook on the web.",
+      "type": "absence",
+      "claim": "The Copilot privacy page's policy-effect passage lists Windows, Mac, iOS and Android, not Outlook on the web.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "source": null,
+      "quote": "Searched: Outlook and connected experiences in Data, Privacy, and Security for Microsoft Copilot; read the complete policy-effect section. It names Windows, Mac, iOS and Android devices, not Outlook on the web.",
       "severity": null,
       "fix": null
     },
@@ -512,21 +512,21 @@
       "n": 45,
       "where": "Governance guidance: Before rollout; Governance controls",
       "type": "applicability",
-      "claim": "Connected experiences in new Outlook for Windows are managed with Cloud Policy.",
+      "claim": "Connected Experiences settings in new Outlook for Windows are managed through Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-      "quote": "for features that span multiple Microsoft 365 experiences ... as well as settings for Diagnostic Data and Connected Experiences, you should use Cloud Policy.",
+      "quote": "for features that span multiple Microsoft 365 experiences, like Loop and in-product Feedback, as well as settings for Diagnostic Data and Connected Experiences, you should use Cloud Policy.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Connected-experiences settings in new Outlook follow the primary account, initially the first account added.",
+      "type": "applicability",
+      "claim": "New Outlook's Connected Experiences settings follow its primary account, initially the first account added.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-      "quote": "Several App-wide settings ... Diagnostic Data and Connected Experiences are associated with the first account added in new Outlook. This account is considered as the primary account.",
+      "quote": "Several App-wide settings, including Theme, Text Size and Spacing, and Diagnostic Data and Connected Experiences are associated with the first account added in new Outlook. This account is considered as the primary account.",
       "severity": null,
       "fix": null
     },
@@ -534,7 +534,7 @@
       "n": 47,
       "where": "Governance controls",
       "type": "default",
-      "claim": "Connected experiences that analyse content are available if their policy is not configured.",
+      "claim": "Connected experiences that analyze content are available when the policy is not configured.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "If you don't configure this policy setting, these connected experiences will be available to your users.",
@@ -544,8 +544,8 @@
     {
       "n": 48,
       "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Users signed in with work or school accounts cannot themselves switch the included connected experiences on or off.",
+      "type": "applicability",
+      "claim": "Users signed in with organizational credentials cannot themselves turn these included connected experiences on or off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "Your users won't be able to choose whether to turn these connected experiences included with Microsoft 365 Apps for enterprise on or off if they're signed into Office with their organizational credentials",
@@ -556,7 +556,7 @@
       "n": 49,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Disabling Allow the use of connected experiences in Office also makes content-analysing connected experiences unavailable.",
+      "claim": "Disabling Allow the use of connected experiences in Office also disables connected experiences that analyze content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "if you disable the Allow the use of connected experiences in Office policy setting, connected experiences that analyze content won't be available to your users.",
@@ -565,7 +565,7 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-06T07:04:37.471Z",
+    "at": "2026-12-10T05:57:31.578Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -657,6 +657,12 @@
       "date": "2026-12-06",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

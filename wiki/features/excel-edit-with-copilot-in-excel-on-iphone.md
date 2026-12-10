@@ -121,15 +121,17 @@ changes:
     note: "Corrected: rollout now cites the Copilot release notes' safe deployment model; Data exposure narrowed to the roadmap's wording; audit sentence qualified to tenants with auditing enabled; removed the version-history checklist item."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 52
+  confirmed: 51
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -222,12 +224,12 @@ cost: Medium. Microsoft's Copilot service description lists Edit with Copilot in
 impact: Medium. Excel users on iPhone who hold a Microsoft 365 Copilot licence notice it, along with the owners of workbooks they edit with Copilot.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] title / behaviour: Edit with Copilot on iPhone changes workbooks through chat. | Found: Searched: "Edit with Copilot" "iPhone"; "Edit with Copilot" "iOS". Read roadmap and release notes. The roadmap specifies natural language, not the editing interface; the explicit edit-through-chat entry names Windows, Web and Mac. | Fix: Replace the title with 'Excel on iPhone: Edit with Copilot changes workbooks using natural-language requests and keeps working when users leave the app'.
+- [unsupported, major] title / behaviour: Edit with Copilot on iPhone changes workbooks through chat. | Found: Searched: Excel iPhone Edit with Copilot; "Edit with Copilot" "iOS" controls permissions pricing. Read roadmap, release notes and Copilot overview. The roadmap says natural language; the edit-through-chat release note explicitly names Windows, Web and Mac. | Fix: Replace the title with 'Excel on iPhone: Edit with Copilot changes workbooks using natural-language requests and keeps working when users leave the app'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The Cloud Policy route is Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content' in both tables. Keep the iOS preferences docs link, which gives the policy itself; the Cloud Policy overview giving the route is already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Open questions: Purview controls / behaviour: Microsoft documents Purview controls excluding labeled files from Copilot processing. | Found: To set this up, create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed. | Fix: Add https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about to sources for the existing open-question premise. Do not add an assertion about its iPhone-specific behavior. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Open questions: Anthropic subprocessor / behaviour: Microsoft documents an Anthropic subprocessor setting in Microsoft 365 admin center. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings. ... On the User access page, select AI providers operating as Microsoft subprocessors. ... select Disable Anthropic as a Microsoft subprocessor. | Fix: Add https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor to sources for the existing open-question premise. Do not add an assertion about this setting's iPhone-specific behavior. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] controls[1].ui; Governance controls: connected-experiences row / admin-path: The Cloud Policy route is Customization > Policy Management > Policy configurations > Create > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. ... On the Policy configurations page, select Create. ... On the Start with the basics page ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: In both tables use 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The cited iOS preferences page documents the policy; the already-cited Cloud Policy overview documents the route. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Open questions: Purview controls / behaviour: Purview has controls that stop Copilot processing files bearing selected sensitivity labels. | Found: create DLP policies that use the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location with the Content contains > Sensitivity labels condition to exclude items from being processed. | Fix: Add https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about to sources to support the open question's general premise; do not add an assertion about iPhone-specific behaviour. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Open questions: Anthropic subprocessor / behaviour: Microsoft documents an Anthropic subprocessor setting in the Microsoft 365 admin center. | Found: Go to the Microsoft 365 admin center and select Copilot > Settings > View all. ... Select AI providers operating as Microsoft subprocessors. ... under Available subprocessors for your organization, select Anthropic. | Fix: Add https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor to sources to support the open question's general premise; do not add an assertion about iPhone-specific behaviour. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 -->

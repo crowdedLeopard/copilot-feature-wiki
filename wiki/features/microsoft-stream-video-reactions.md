@@ -34,6 +34,9 @@ sources:
   - title: "Analytics for videos in Microsoft 365"
     url: "https://learn.microsoft.com/clipchamp/video-analytics-viewership-retention"
     kind: "learn"
+  - title: "Where to find the Clipchamp player's video and audio settings"
+    url: "https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5"
+    kind: "docs"
   - title: "Microsoft 365 Roadmap: Microsoft Stream: Video reactions"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=375287"
     kind: "roadmap"
@@ -57,26 +60,30 @@ changes:
     note: "New briefing: planned Stream video reactions, with the Set-SPOTenant media reactions parameter and the passed January CY2025 target."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the tenant media reactions parameter is no longer presented as a confirmed switch for this feature, the timeline wording now matches the roadmap, and the per-video reactions switch in Video settings is now cited from Microsoft Support."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 39
-  unconfirmed: 3
-  contradicted: 2
-  attempts: 1
-  hash: "9011d28144c1f2a3ad51c4c220bc79fa"
+  claims: 57
+  confirmed: 55
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 0
+  hash: "62422fcc4a69447cc80c2bd6ad8a7c2b"
 ---
 
 ## What's changing
 
-Microsoft plans to let viewers add or remove reactions at specific points of a recorded video, in the Stream web app and in embedded videos. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+Microsoft plans to let viewers add or remove reactions at specific points of a recorded video, in the Stream web app and in embedded videos. The roadmap describes the planned timeline behaviour. [Microsoft Support](https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5) now lists reactions among the features editors can toggle in Video settings, although the roadmap record remains In development.
 
-According to the roadmap item, reactions appear in the video's timeline to highlight the most-reacted parts and can be used to navigate the video. Viewers see how colleagues feel about a video, and video owners get analytics on when viewers react and can disable the feature for their video. Microsoft has not stated whether reactions are on when the feature arrives.
+According to the roadmap item, reactions appear in the video's timeline to highlight the most important parts and can be used to navigate the video. Viewers see how colleagues feel about a video, and video owners get analytics on when viewers react and can disable the feature for their video. Microsoft has not stated whether reactions are on when the feature arrives.
 
 The SharePoint Online PowerShell reference already documents a tenant parameter, `-EnableMediaReactions` on `Set-SPOTenant`, described only as one that "Controls whether media reactions are enabled." Microsoft's current-features page for the video player (now titled for Clipchamp in Microsoft 365) lists comments on a video's player page but does not list reactions at the time of writing (December 2026).
 
@@ -86,7 +93,7 @@ The roadmap record gives the status as In development, with preview targeted for
 
 Reactions put a visible, public signal on videos that organisations often use for one-way communication: leadership updates, HR announcements and compliance training embedded on intranet pages. Because the roadmap says reactions also work in embeds, they would appear wherever those videos are placed, not only in the web app. Owners of such videos may want to decide in advance whether reactions suit them.
 
-Microsoft has not stated what happens on arrival, so plan on the basis that no source yet says existing videos change. The decision for administrators is whether to leave media reactions available across the tenant or turn them off with the Set-SPOTenant parameter, and whether to tell owners of high-profile videos about the per-video switch the roadmap describes.
+Microsoft has not stated what happens on arrival, so plan on the basis that no source yet says existing videos change. Set-SPOTenant documents a tenant media reactions parameter; confirm its effect on this feature in a test video before relying on it. The other decision for administrators is whether to tell owners of high-profile videos about the per-video switch.
 
 ## Risk assessment
 
@@ -100,7 +107,7 @@ Microsoft has not stated what happens on arrival, so plan on the basis that no s
 - No change: reactions are a manual viewer action and nothing acts on its own.
 
 **Change & support**
-- A new element on the timeline of every video in the web player and embeds may prompt questions from video owners, especially owners of announcement videos who did not ask for feedback. The tenant parameter `-EnableMediaReactions` and the owner's per-video switch the roadmap describes are the levers.
+- Timeline reactions in the web player and embeds may prompt questions from video owners, especially owners of announcement videos who did not ask for feedback. Set-SPOTenant documents a tenant media reactions parameter; confirm its effect on this feature in a test video before relying on it.
 - The record's targets have passed while the status remains In development, so the arrival date is uncertain; expect a Message center post before rollout.
 
 ## Cost and licensing
@@ -120,16 +127,16 @@ The service description's feature availability table does not list reactions, an
 ## Governance guidance
 
 ### Before rollout
-- Decide with the intranet and communications owners whether media reactions should be available across the tenant, and if not, have a SharePoint Online administrator run `Set-SPOTenant -EnableMediaReactions $false`.
+- Decide with the intranet and communications owners whether media reactions should be available across the tenant. Set-SPOTenant documents a tenant media reactions parameter; confirm its effect on this feature in a test video before relying on it.
 - List high-profile videos embedded on intranet pages (leadership, HR, compliance training) and brief their owners that the roadmap says owners will be able to disable reactions per video.
 - Watch Message center for a post on roadmap item 375287 stating the default and rollout window, since the January CY2025 target has passed.
 
 ### At rollout
-- Test on a sample video in the web player and an embedded player whether reactions appear and where the owner's switch sits, and check the result against the tenant value you set.
-- Add a short note to your video owners' guidance on what reactions show and how to turn them off for a video.
+- Test on a sample video in the web player and an embedded player whether reactions appear, and check the result against the tenant value you set.
+- Add a short note to your video owners' guidance on what reactions show.
 
 ### After rollout
-- Review helpdesk tickets and owner feedback after the first weeks, and change the `-EnableMediaReactions` value if reactions cause problems on announcement videos.
+- Review helpdesk tickets and owner feedback after the first weeks to see whether reactions cause problems on announcement videos.
 - Ask owners of training videos whether the reactions analytics add anything beyond the existing views and retention analytics.
 
 ## Governance controls
@@ -143,13 +150,14 @@ The service description's feature availability table does not list reactions, an
 </tbody>
 </table>
 
-The `Set-SPOTenant` reference describes `-EnableMediaReactions` only as controlling whether media reactions are enabled; it does not name Stream video reactions or state the default, so confirm the effect on a test video before relying on it. The cmdlet needs the SharePoint Online administrator role. The roadmap says video owners will also be able to disable reactions for their own video; Microsoft has not documented where that switch is or how it interacts with the tenant parameter.
+The `Set-SPOTenant` reference describes `-EnableMediaReactions` only as controlling whether media reactions are enabled; it does not name Stream video reactions or state the default, so confirm the effect on a test video before relying on it. The cmdlet needs the SharePoint Online administrator role.
+
+For a single video, [Microsoft Support](https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5) documents the switch: open the video on its Clipchamp player page > Video settings > reactions. Only users with edit access can see settings and turn features on or off.
 
 ## Open questions
 
 - Are video reactions on by default when they arrive, and does a value of `$false` for `-EnableMediaReactions` hide them in both the web app and embeds? Watch Message center and the Set-SPOTenant reference.
 - Do reactions or the owner's analytics show the names of people who reacted, or only counts and timings?
-- Does the owner's per-video switch sit in the player's video settings, which Microsoft's features page says let owners enable or disable specific attributes of the video?
 - Who can see the reactions analytics? Today, video analytics are available to the video owner, members of the SharePoint site where the video is stored and people with edit access; will reactions analytics follow the same rule?
 - When will the feature reach general availability, given that the January CY2025 target has passed and the status remains In development?
 
@@ -159,14 +167,10 @@ cost: Low. Stream (on SharePoint) comes with Microsoft 365 plans that include Sh
 impact: Medium. People who watch or own recorded videos in the Stream web app or embedded players would see reactions on the timeline; owners of announcement and training videos notice most.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing / behaviour: According to the roadmap, the timeline highlights the most-reacted parts. | Found: Searched: "Stream" "reactions" "timeline"; read the roadmap description and Current features and upcoming roadmap for Clipchamp in Microsoft 365. The record says 'most important parts', not 'most-reacted parts'; no ranking mechanism was established. | Fix: Replace 'to highlight the most-reacted parts' with 'to highlight the most important parts', matching the roadmap description.
-- [unsupported, blocker] Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout and After rollout / applicability: Administrators can rely on EnableMediaReactions to turn this Stream video reactions feature off across the tenant. | Found: Searched: "EnableMediaReactions" "Stream"; "EnableMediaReactions" "video settings". Read Set-SPOTenant, roadmap and Clipchamp player settings. The parameter is described generically; no passage establishes its effect on this feature or its embedded-player behaviour. | Fix: Replace the definite instruction to disable this feature with 'Set-SPOTenant documents a tenant media reactions parameter; confirm its effect on this feature in a test video before relying on it.' In Why it matters, Risk assessment and the Before/After rollout checklist, remove statements treating it as a confirmed Stream reactions switch. Keep the existing generic control row and its qualification.
-- [unsupported, blocker] Risk assessment: Change & support / default: The change adds a new element to the timeline of every video in the web player and embeds. | Found: Searched: Stream video reactions EnableMediaReactions default admin center disable video owner reactions analytics licensing; "Clipchamp" "reactions" "default". Read roadmap, Clipchamp features and player settings; none states universal automatic enablement for every video. | Fix: Replace 'A new element on the timeline of every video in the web player and embeds may prompt questions' with 'Timeline reactions in the web player and embeds may prompt questions'.
-- [contradicted, blocker] Governance controls; Open questions: owner's per-video switch / absence: Microsoft has not documented where the per-video reactions switch is. | Found: select Video settings or Audio settings to the right side of the player window. In the Video settings or Audio settings panel, toggle a feature on and off. Available options include ... analytics and reactions. | Fix: Replace the switch-location absence and corresponding open question with 'Open the video on its Clipchamp player page > Video settings > reactions. Only users with edit access can see settings and turn features on or off.' Cite this Microsoft Support article. Retain the supplied roadmap's In development status while acknowledging this documented control; do not infer a rollout date. | Source: https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on its own. | Found: Searched: Stream video reactions automatic autonomous actions; "video reactions" "Stream". Read roadmap, current features and Support settings; they describe user actions but do not state this unrestricted assurance. | Fix: Replace 'No change: reactions are a manual viewer action and nothing acts on its own.' with 'The roadmap describes viewers adding or removing reactions; it describes no autonomous actions.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / absence: Microsoft Learn does not describe the Stream video reactions feature yet. | Found: Searched: "Stream" "reactions" "timeline"; "Clipchamp" "reactions" "settings". Read Clipchamp features and Set-SPOTenant. No Learn feature description found, but the features page links to Microsoft Support documentation explicitly listing a reactions toggle. | Fix: Replace the documentation-gap sentence with 'The roadmap describes the planned timeline behaviour. Microsoft Support now lists reactions among the features editors can toggle in Video settings, although the supplied roadmap record remains In development.' Cite https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5.
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks readers to check and explain the per-video reactions switch, but the controls table includes only the tenant parameter. | Found: At rollout: 'where the owner's switch sits' and 'how to turn them off for a video'. Controls: 'Whether media reactions are enabled across the SharePoint Online organisation' is the only row. | Fix: The At rollout steps for checking the owner's switch and explaining per-video disablement have no corresponding control row. Remove 'and where the owner's switch sits' and 'and how to turn them off for a video' from those checklist bullets; retain the corrected per-video control explanation in Governance controls.
+- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a capability whose default and effect on existing videos are not stated. | Found: action: "prepare" [...] Microsoft has not stated what happens on arrival, so plan on the basis that no source yet says existing videos change. | Fix: Set action to 'review'. The assessment scale assigns review to a new optional capability with an unstated default when no source says existing behaviour changes.
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 559993,
   "title": "Microsoft Edge: updated look and feel in version 149, aligned with Copilot and Bing",
   "status": "verified",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,24 +14,24 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 32,
-    "confirmed": 32,
+    "claims": 34,
+    "confirmed": 34,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing is supported by the roadmap and Microsoft's current documentation. The changed Beta notes still confirm the May 2026 introduction, and independent searches found no documented control to restore the previous design or feature-specific licensing, meter or activation default.",
+  "summary": "The briefing passes: the roadmap facts and the documented Edge 149 design changes match the sources. The current policy reference does not document a way to restore the previous design, and the briefing appropriately leaves feature-specific licensing and default activation unstated.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "record",
-      "claim": "Microsoft Edge version 149 refreshes its interface to align with Microsoft's AI surfaces, including Copilot and Bing.",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft Edge version 149 refreshes the browser interface to align with Copilot and Bing.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Microsoft Edge: v.149 - Modern, unified, and updated Look and Feel; Microsoft Edge will update the Look and Feel to give customers a unified experience across all of Microsoft AI surfaces including Copilot and Bing.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
+      "quote": "Microsoft Edge version 149 introduces a refreshed user interface that aligns with the design language used in Copilot and Bing.",
       "severity": null,
       "fix": null
     },
@@ -41,16 +41,16 @@
       "type": "behaviour",
       "claim": "The visual update changes spacing.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
-      "quote": "Changes include updated spacing, rounded corners, new font styles, and revised default color schemes.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This changes multiple elements of the UX such as spacing, corners, fonts, default colors, etc.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "where": "What's changing; summary; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The visual update changes corners, including rounded corners.",
+      "claim": "The visual update includes rounded corners.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
       "quote": "Changes include updated spacing, rounded corners, new font styles, and revised default color schemes.",
@@ -61,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "The visual update introduces new font styles.",
+      "claim": "The visual update includes new font styles.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
       "quote": "Changes include updated spacing, rounded corners, new font styles, and revised default color schemes.",
@@ -81,6 +81,28 @@
     },
     {
       "n": 6,
+      "where": "summary; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The design change is cosmetic and does not affect browser functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
+      "quote": "This unified design enhances consistency across Microsoft AI products without affecting browser functionality or security settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Microsoft says the design does not affect security settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
+      "quote": "This unified design enhances consistency across Microsoft AI products without affecting browser functionality or security settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
       "where": "front matter: status; summary; What's changing",
       "type": "record",
       "claim": "The roadmap item is Launched.",
@@ -91,8 +113,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: targetDate; What's changing",
+      "n": 9,
+      "where": "front matter: targetDate; summary; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
       "status": "supported",
@@ -102,10 +124,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -113,7 +135,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -124,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Web.",
+      "claim": "The roadmap lists the Web platform.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -135,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap does not supply a preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -146,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified on 2026-06-09T20:46:16.",
@@ -157,186 +179,197 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "summary; What's changing; Scope; changes",
-      "type": "date",
-      "claim": "The Stable release notes list the visual update in version 149.0.4022.52, released June 04, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 149.0.4022.52: June 04, 2026 (Stable); Modern, unified, and updated Look and Feel. Microsoft Edge has updated the Look and Feel",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The Beta release notes list the visual update in version 149.0.4022.8, released May 14, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 149.0.4022.8: May 14, 2026; Modern, unified, and updated Look and Feel. Microsoft Edge updates the Look and Feel",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 15,
       "where": "What's changing; Scope",
       "type": "date",
-      "claim": "The visual change appeared in Beta before Stable.",
+      "claim": "The May 14, 2026 Beta release notes for version 149.0.4022.8 list the visual update.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 149.0.4022.8: May 14, 2026; Modern, unified, and updated Look and Feel.",
+      "quote": "## Version 149.0.4022.8: May 14, 2026\n...\n- **Modern, unified, and updated Look and Feel**. Microsoft Edge updates the Look and Feel",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The roadmap and Edge release notes describe changes to multiple UX elements using the quoted spacing, corners, fonts and default colours wording.",
+      "where": "What's changing; Scope; summary; changes: initial briefing",
+      "type": "date",
+      "claim": "The June 04, 2026 Stable release notes for version 149.0.4022.52 list the visual update under Feature Updates.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "This changes multiple elements of the UX such as spacing, corners, fonts, default colors, etc.",
+      "quote": "## Version 149.0.4022.52: June 04, 2026 (Stable)\n...\n### Feature Updates\n...\n- **Modern, unified, and updated Look and Feel**. Microsoft Edge has updated the Look and Feel",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing",
+      "where": "What's changing; Scope",
       "type": "date",
-      "claim": "The fuller design description appears in the Microsoft 365 Copilot release notes for July 15, 2026.",
+      "claim": "The visual update appeared in Beta before Stable.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
-      "quote": "July 15, 2026; Microsoft Edge: v.149 - Modern, unified, and updated Look and Feel; Changes include updated spacing, rounded corners, new font styles, and revised default color schemes.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "## Version 149.0.4022.8: May 14, 2026\n...\n- **Modern, unified, and updated Look and Feel**. Microsoft Edge updates the Look and Feel",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published a before-and-after list of menus or controls moved by this visual update.",
+      "where": "front matter: defaultState; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The default state is unknown because Microsoft does not state default activation for this visual update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Edge\" \"149\" \"look\" \"before\" \"after\"; opened Stable archive, Beta notes and Copilot July 15 notes. These describe visual elements, not a before-and-after list of moved menus or controls.",
+      "quote": "Searched: \"Edge\" \"149\" \"look\" \"default\" \"rollout\"; Microsoft Edge 149 modern updated look feel default enabled policy revert old design registry. Read roadmap, Stable 149, Beta 149 and July 15 Copilot release notes; no feature-specific default stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters; Scope; rationale: impact",
-      "type": "default",
-      "claim": "The default activation state of this visual update is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"149\" \"look\" \"default\" rollout; Microsoft Edge 149 updated look feel policy disable previous design registry default rollout. Read roadmap, Stable and Beta feature entries and Copilot July 15 entry; none states activation by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
       "where": "What's changing; Why it matters; Scope; rationale: impact",
       "type": "absence",
       "claim": "Microsoft does not state rollout mechanics specific to this visual update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Edge\" \"149\" \"look\" \"default\" rollout. Read Stable and Beta feature entries and Copilot July 15 entry; search also returned general browser progressive-update guidance, not activation mechanics for this redesign.",
+      "quote": "Searched: \"Edge\" \"149\" \"look\" \"default\" \"rollout\". Read Stable 149, Beta 149, July 15 Copilot notes and the progressive-rollout search excerpt; the latter describes browser updates, not activation of this design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model and notes; Why it matters; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is unknown: no feature-specific licence is published, and the cited release notes and policy reference name none for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Edge\" \"look and feel\" \"license\"; Microsoft Edge 149 look feel license licensing pricing meter prerequisites configuration role. Read Stable 149, Beta 149, July 15 Copilot notes and searched Edge Policies; no licence for this redesign found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls",
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing: Meter",
       "type": "absence",
-      "claim": "No admin UI, API, Edge policy or registry value is documented to preserve the pre-version-149 design.",
+      "claim": "No meter is documented for this change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge 149 updated look feel policy disable previous design registry default rollout; \"Edge\" \"149\" \"look\" \"policy\" registry disable. Read Stable/Beta policy lists and searched Edge policy reference for look, feel, design, appearance, theme and 149; no matching control.",
+      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites configuration role. Read Stable 149, Beta 149 and July 15 Copilot notes; searched Edge Policies for licence, meter and price. No redesign-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "controls[0].note; What's changing; Risk assessment",
+      "where": "controls[0].ui and api; summary; Why it matters; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "The new policies listed for version 149 do not include a policy for the new look.",
+      "claim": "Microsoft documents no admin UI setting, Edge policy or registry value to restore the pre-149 design as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge 149 updated look feel policy disable previous design registry default rollout. Read the version 149 Stable and Beta New policies, Deprecated policies and Additional policy changes lists; no policy governs the redesign.",
+      "quote": "Searched: \"Edge\" \"149\" \"look\" \"policy\" \"registry\"; Microsoft Edge 149 modern updated look feel default enabled policy revert old design registry. Searched current Edge Policies for look, appearance, design, theme, rounded and fonts; read EdgeThemeEnabled and 149 policy updates.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "front matter: licensing.model and notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Feature-specific licensing is not published; the Edge release notes and policy reference name no licence for this change.",
+      "where": "controls[0].note; What's changing; Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The policy updates listed for version 149 include no policy for the new look.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites administrator role; Microsoft Edge browser licensing requirements free download business pricing. Read Stable/Beta entries, policy reference and Edge enterprise FAQ; no licence for this visual update.",
+      "quote": "Searched: \"Microsoft Edge\" \"Modern, unified\" \"policy\". Read Stable 149.0.4022.52 and Beta 149.0.4022.8 Policy Updates, including New policies and Additional policy changes; none governs the visual redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter is documented for this visual update.",
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Edge policy reference lists theme and new tab page policies.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites administrator role. Read Stable/Beta feature entries, Edge policy reference and Copilot July 15 entry; none names a meter for the visual update.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
+      "quote": "| [EdgeThemeEnabled](microsoft-edge-policies/edgethemeenabled) | Enable Theme and Wallpaper customization in Microsoft Edge |\n...\n| [NewTabPageLocation](microsoft-edge-policies/newtabpagelocation) | Configure the new tab page URL |",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft's description of this visual update identifies no new data access or permissions.",
+      "claim": "Microsoft has not published a before-and-after list of moved menus or controls for this update.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge Modern unified updated Look Feel administrator permissions prerequisites licensing. Read roadmap description, Stable/Beta visual-update entries and Copilot July 15 entry; these identify visual changes, not new data access or permissions.",
+      "quote": "Searched: \"Edge\" \"149\" \"look\" \"before\" \"after\". Read Stable 149, Beta 149 and the July 15 Copilot description; they describe visual elements, not a before-and-after inventory of moved menus or controls.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Why it matters; Risk assessment: Data exposure",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft's description of this visual update identifies no new data transfers.",
+      "claim": "Microsoft's description of this visual update does not identify new data access.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites administrator role. Read roadmap, Stable/Beta visual-update entries and Copilot July 15 entry; none identifies data transfers for this visual update.",
+      "quote": "Searched: \"Microsoft Edge\" \"149\" \"look\" \"data access\" \"data transfers\". Read roadmap description, Stable 149, Beta 149 and July 15 Copilot feature entry; none identifies new data access for the redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "summary; Why it matters; Risk assessment: Security & identity and Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Microsoft describes this design change as not affecting browser functionality.",
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft's description of this visual update does not identify new data transfers.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
-      "quote": "This unified design enhances consistency across Microsoft AI products without affecting browser functionality or security settings.",
+      "source": null,
+      "quote": "Searched: \"Microsoft Edge\" \"149\" \"look\" \"data access\" \"data transfers\". Read roadmap description, Stable 149, Beta 149 and July 15 Copilot feature entry; none identifies new data transfers for the redesign.",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Why it matters; Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "Microsoft describes this design change as not affecting security settings.",
+      "where": "rationale: risk",
+      "type": "absence",
+      "claim": "No source describes new permissions for this visual update.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
-      "quote": "This unified design enhances consistency across Microsoft AI products without affecting browser functionality or security settings.",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites configuration role. Read roadmap description, Stable 149, Beta 149 and July 15 Copilot feature entry; none describes new permissions for the visual update.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
+      "where": "rationale: risk; Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "No source describes new actions introduced by this visual update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Microsoft Edge\" \"149\" \"look\" \"data access\" \"data transfers\". Read roadmap description, Stable 149, Beta 149 and July 15 Copilot feature entry; the design entry describes no new actions and says browser functionality is unaffected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Microsoft has not documented a configuration role specific to this visual change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites configuration role. Read Stable 149, Beta 149 and July 15 Copilot entries; searched the current policy reference. No configuration role specific to this redesign found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Prerequisites; front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The feature arrives in Edge version 149, with no additional feature-specific prerequisites stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 149 look feel license licensing pricing meter prerequisites configuration role. Read Stable 149.0.4022.52, Beta 149.0.4022.8 and July 15 Copilot entries; no additional prerequisite is stated for this design update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Why it matters; Governance controls",
-      "type": "availability",
-      "claim": "The Edge lifecycle policy says security and servicing updates are only available on the latest Stable and Beta releases.",
+      "type": "behaviour",
+      "claim": "The Edge lifecycle policy says security and servicing updates are available only on the latest Stable and Beta channel releases.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-support-lifecycle",
       "quote": "Security updates and servicing updates are only available on the latest Stable channel release and the latest Beta channel release.",
@@ -344,44 +377,33 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Governance controls",
+      "n": 33,
+      "where": "Why it matters; Governance controls",
       "type": "behaviour",
-      "claim": "The Edge policy reference lists theme and new-tab-page policies.",
+      "claim": "Microsoft discourages using older Edge releases because they can miss quality and security updates.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-      "quote": "EdgeThemeEnabled | Enable Theme and Wallpaper customization in Microsoft Edge; NewTabPageAllowedBackgroundTypes | Configure the background types allowed for the new tab page layout",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-support-lifecycle",
+      "quote": "If you use older releases of Microsoft Edge, it's likely that you miss the latest quality and security updates. Using older versions isn't recommended.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Scope: Roles",
+      "n": 34,
+      "where": "What's changing",
       "type": "absence",
-      "claim": "Microsoft has not documented a configuration role specific to this visual change.",
+      "claim": "No Message Center post was supplied for this item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Edge\" \"149\" \"look\" \"role\" prerequisites data; Microsoft Edge Modern unified updated Look Feel administrator permissions prerequisites licensing. Read Stable/Beta visual-update entries and Copilot July 15 entry; no configuration role is named for this change.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Who and Prerequisites",
-      "type": "availability",
-      "claim": "The redesign is part of the Edge version 149 browser update, with no additional feature-specific prerequisites stated.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-      "quote": "Version 149.0.4022.52: June 04, 2026 (Stable); Feature Updates; Modern, unified, and updated Look and Feel. Microsoft Edge has updated the Look and Feel",
+      "quote": "Searched: supplied task, pre-check file and roadmap record for a Message Center post or MC identifier; none was supplied. This is not a claim that no Message Center post exists.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T02:12:51.745Z",
+    "at": "2026-12-10T05:57:29.108Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 0,
@@ -396,28 +418,28 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-support-lifecycle",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-15,-2026",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [],
@@ -438,6 +460,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -43,6 +43,9 @@ sources:
   - title: "Control settings for Microsoft Lists"
     url: "https://learn.microsoft.com/sharepoint/control-lists"
     kind: "learn"
+  - title: "Set-SPOTenant"
+    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 408537"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=408537"
     kind: "roadmap"
@@ -56,7 +59,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents no setting that turns individual dashboard cards on or off at the time of writing (December 2026)."
+    note: "No tenant-wide switch specific to the planned Forms dashboard card is documented."
   - governs: "Who can add and edit dashboard cards (site access on the home site)"
     scope: "site"
     ui:
@@ -85,19 +88,23 @@ changes:
     note: "New briefing: planned Forms card for the Viva Connections dashboard, not yet documented on Learn; target date May CY2025 has passed."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the tenant-switch statement to say no switch specific to the Forms card is documented (Set-SPOTenant can disable the Power Apps card), and reworded the audience-targeting step as something to check."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "232baba23b1b00d169c08b1f78274335"
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "3bb4972da85e3c59a3213c8c47f2599e"
 ---
 
 ## What's changing
@@ -151,7 +158,7 @@ No meter is documented for the dashboard. The indirect cost is editors' time to 
 - Agree with communications owners that no survey goes on the dashboard until Microsoft documents where the card's responses are stored.
 
 ### At rollout
-- Set **Audience to target** on each Forms card so it reaches only the groups it is meant for, and keep sensitive surveys out of the dashboard, since targeting is not access control.
+- Check whether the Forms card supports audience targeting once Microsoft documents it; keep sensitive surveys out of the dashboard, since audience targeting is not access control.
 - Preview the dashboard for each targeted audience on desktop and mobile before selecting **Publish** or **Republish**.
 
 ### After rollout
@@ -165,13 +172,13 @@ No meter is documented for the dashboard. The indirect cost is editors' time to 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Tenant-wide switch for the Forms dashboard card</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting that turns individual dashboard cards on or off at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Tenant-wide switch for the Forms dashboard card</strong><br><small>Tenant</small><br><small class="controls__note">No tenant-wide switch specific to the planned Forms dashboard card is documented.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who can add and edit dashboard cards (site access on the home site)</strong><br><small>Site</small><br><small class="controls__note">Choose visitor, member or owner. Learn pages differ on whether member or owner permission is needed to edit the dashboard. Add-SPOUser needs the SharePoint Admin role and site collection administrator rights.</small></td><td data-label="Admin UI"><strong>SharePoint app in Teams</strong><br>ellipsis › Manage access › Grant access › Site Access <a href="https://learn.microsoft.com/sharepoint/homesites/edit-sharepoint-app-in-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-SPOUser -Site &lt;site collection URL&gt; -LoginName &lt;login name&gt; -Group &lt;SharePoint group name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/add-spouser?view=sharepoint-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which groups see a given dashboard card</strong><br><small>Group</small><br><small class="controls__note">Filters content only; Microsoft says audience targeting isn't a security measure. Publish or republish for it to take effect.</small></td><td data-label="Admin UI"><strong>SharePoint app in Teams</strong><br>Dashboard › Edit › card › Edit › Audience to target <a href="https://learn.microsoft.com/sharepoint/homesites/use-audience-targeting-sharepoint-app-in-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The controls that exist today sit in the SharePoint app in Teams itself, not in an admin centre. Edit rights follow SharePoint site permissions on the home site; the Learn pages disagree on whether member or owner permission is needed to edit the dashboard (see Scope). Add-SPOUser needs the SharePoint Admin role and site collection administrator rights. Audience targeting filters what each person sees and does not restrict access to the form behind a card. At the time of writing (December 2026), Microsoft Learn documents no tenant setting that governs individual dashboard cards.
+The controls that exist today sit in the SharePoint app in Teams itself, not in an admin centre. Edit rights follow SharePoint site permissions on the home site; the Learn pages disagree on whether member or owner permission is needed to edit the dashboard (see Scope). Add-SPOUser needs the SharePoint Admin role and site collection administrator rights. Audience targeting filters what each person sees and does not restrict access to the form behind a card. No tenant-wide switch specific to the planned Forms dashboard card is documented.
 
 ## Open questions
 
@@ -185,11 +192,4 @@ The controls that exist today sit in the SharePoint app in Teams itself, not in 
 risk: Low. The roadmap item describes a card that dashboard operators add, so nothing reaches employees until an editor of the home site places it on the dashboard.
 cost: Low. The Viva service description lists the Viva Connections dashboard in the Microsoft 365 and Office 365 plans it covers; the only cost the sources show is editors' time. No licence specific to this card is published.
 impact: Low. Until an editor adds the card, only the people who edit the dashboard notice it; employees see it only where a card is placed and targeted to them.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls table; Governance controls: final sentence / absence: Microsoft Learn documents no tenant setting that turns individual dashboard cards on or off. | Found: Set-SPOTenant -DisabledAdaptiveCardExtensionIds 0d2d0fd0-9489-47ef-acfb-90edca009cba This example disables the Power Apps Adaptive Card Extension. | Fix: Replace controls[0].note, its rendered table note and the final sentence of Governance controls with: 'No tenant-wide switch specific to the planned Forms dashboard card is documented.' Do not extend DisabledAdaptiveCardExtensionIds to Forms: its reference currently lists only Power Apps. | Source: https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant?view=sharepoint-ps
-- [unsupported, blocker] Governance guidance: At rollout, first bullet / applicability: Each planned Forms card will expose the Audience to target setting. | Found: Searched: "Forms" "dashboard" "card" "Viva Connections" "audience". Opened available-dashboard-cards, create-dashboard and use-audience-targeting-sharepoint-app-in-teams; targeting is available where applicable, but no Forms-card targeting support is established. | Fix: Replace the first At rollout bullet with: 'Check whether the Forms card supports audience targeting once Microsoft documents it; keep sensitive surveys out of the dashboard, since audience targeting is not access control.'
 -->

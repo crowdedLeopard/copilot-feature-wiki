@@ -5,7 +5,7 @@ slug: "skills"
 summary: "A skill is a SKILL.md package of task instructions, with optional files and scripts, that Copilot or an agent loads when a request matches. Administrators decide which skill packages users can reach, and site owners decide which site skills run."
 created: "2026-12-10"
 updated: "2026-12-10"
-version: 1
+version: 2
 tags: ["skills","copilot-in-sharepoint","copilot-chat","cowork","declarative-agents","plugins","agent-governance","admin-controls","agent-365"]
 covers: []
 sources:
@@ -38,6 +38,12 @@ sources:
     kind: "learn"
   - title: "List packages"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list"
+    kind: "learn"
+  - title: "Business skills overview"
+    url: "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview"
+    kind: "learn"
+  - title: "Overview of People Skills"
+    url: "https://learn.microsoft.com/copilot/manage/people-skills-overview"
     kind: "learn"
 related: ["plugins","business-skills","declarative-agents","spending-policies","brand-kits","sharepoint-extending-ai-in-sharepoint-using-custom-skills","microsoft-copilot-studio-discover-and-add-skills-from-the-skill-catalog","powerpoint-skills-in-brand-kit"]
 controls:
@@ -100,18 +106,22 @@ changes:
     note: "New page: what an agent skill is, where each kind of skill is stored, and the package and site controls that govern skills."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-10"
+    note: "Corrected the Graph permissions note: only the block and update calls are beta and need delegated ReadWrite; the list call is v1.0 and accepts Read.All. Removed an unsupported checklist item and cited the Business skills and People Skills pages."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 77 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "714f7dae53b49636bdf513299f30b8a2"
+  contradicted: 0
+  attempts: 0
+  hash: "0e89432414daa5839264c3f048964023"
 ---
 
 ## What it is
@@ -173,7 +183,7 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 </table>
 
 - The admin-centre actions apply to a skill package as a whole. Managing a skill uses the same actions and steps as managing a plugin; publisher-category settings are explained on [/concepts/plugins/](/concepts/plugins/).
-- The Graph calls in the table are in beta and require the delegated permission CopilotPackages.ReadWrite.All. An unfiltered list returns only titles that contain an agent, so filter `elementTypes` on `AgentSkills` to see skills.
+- The block and update calls use beta and require delegated CopilotPackages.ReadWrite.All. The list call uses v1.0 and accepts delegated or application CopilotPackages.Read.All, with CopilotPackages.ReadWrite.All as a higher-privileged permission. An unfiltered list returns only titles that contain an agent, so filter `elementTypes` on `AgentSkills` to see skills.
 - For site skills, restrict who can author by breaking permission inheritance on the Agent Assets library. Personal skills follow OneDrive retention, sensitivity, auditing and lifecycle policies; site skill files take SharePoint permissions, retention, sensitivity labels and auditing like other site content.
 - Cowork access is set by spending policy, not by these controls. In Cowork, tenant plugin settings can stop plugins from appearing to users.
 - Microsoft documents no admin control over personal skills in Copilot in SharePoint; they are governed as OneDrive files.
@@ -185,7 +195,6 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 - Block any skill package you do not want agents or users to reach.
 - Review Settings > Site skills on sites with many Edit members, and disable skills the site owner has not approved.
 - Check whether your tenant uses Information Barriers before planning Copilot Chat skills.
-- Confirm that OneDrive and SharePoint retention and sensitivity policies cover the folders and libraries where skills are stored.
 
 ## Open questions
 
@@ -194,12 +203,8 @@ Controls sit in two places. Packaged skills (standalone skill packages, and skil
 - Does the Agent and plugin access publisher setting apply to standalone skill packages as well as plugins?
 - Is there an admin control for skills that users upload to Copilot Chat or save in Cowork?
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls, second bullet / consistency: All Graph calls in the table are beta calls. | Found: The Graph calls in the table are in beta GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages | Fix: Replace the first sentence of the second Governance controls bullet with: 'The block and update calls use beta and require delegated CopilotPackages.ReadWrite.All. The list call uses v1.0 and accepts delegated or application CopilotPackages.Read.All, with CopilotPackages.ReadWrite.All as a higher-privileged permission.'
-- [contradicted, blocker] Governance controls, second bullet / command: Every Graph call in the table requires delegated CopilotPackages.ReadWrite.All. | Found: Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All Application | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All | Fix: Replace the first sentence of the second Governance controls bullet with: 'The block and update calls use beta and require delegated CopilotPackages.ReadWrite.All. The list call uses v1.0 and accepts delegated or application CopilotPackages.Read.All, with CopilotPackages.ReadWrite.All as a higher-privileged permission.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is, other senses of skills / behaviour: Business skills are natural-language business-process instructions for agents. | Found: Business skills are natural-language instructions that capture how your organization gets work done. They represent your business processes, policies, and domain knowledge in a format that agents can understand and follow. | Fix: Add https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview and https://learn.microsoft.com/copilot/manage/people-skills-overview to sources. These support the Business skills and People Skills distinctions; this is the consolidated uncited-source finding. | Source: https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview
-- [contradicted, minor] What to check, final bullet / consistency: The checklist asks readers to review OneDrive and SharePoint retention and sensitivity policies, but these controls have no table row. | Found: Confirm that OneDrive and SharePoint retention and sensitivity policies cover the folders and libraries where skills are stored. | Fix: Remove the final What to check bullet, which names retention and sensitivity controls absent from the table. Keep the existing explanatory governance notes; do not add control rows as part of this correction.
+- [supported, minor] What it is: Where skills live, Copilot Cowork skill / behaviour: Cowork skills live in the user's OneDrive /Documents/Cowork/skills/ folder. | Found: Create custom skills You can create custom skills in three ways: through the guided New skill page, by asking Cowork to build a skill for you in chat, or by adding a `SKILL.md` file in your OneDrive folder. | Fix: In the Where skills live table, change the Kind cell 'Copilot Cowork skill' to 'Copilot Cowork custom skill'. The cited page documents /Documents/Cowork/skills/ for custom skills, not every built-in or plugin skill. | Source: https://learn.microsoft.com/copilot/cowork/use-cowork
 -->

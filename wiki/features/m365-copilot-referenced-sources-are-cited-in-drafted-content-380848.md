@@ -62,7 +62,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Covers file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations."
+    note: "Covers file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations. The tenant must have an E5 licence to configure this condition."
   - governs: "Separate switch for citations in Copilot-drafted Word content"
     scope: "tenant"
     ui: null
@@ -70,7 +70,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-06"
+updated: "2026-12-10"
 roadmapModified: "2025-07-24T23:15:15"
 changes:
   - date: "2026-12-06"
@@ -83,19 +83,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Added the E5 tenant licence that Purview requires to configure the sensitivity-label DLP condition, in the At rollout step, the DLP control's note and Cost and licensing."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "c4ff98068242b7a54c4920e6ce9c98df"
+  contradicted: 0
+  attempts: 0
+  hash: "9e1c489aa40ea994ae2fd4e0938b2ec0"
 ---
 
 ## What's changing
@@ -134,6 +138,8 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 
 **Meter.** The overview notes that some Copilot features are subject to fair use limits. No meter is published for drafting with citations in Word at the time of writing (December 2026).
 
+**DLP control.** Purview's [DLP page](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing) states that your tenant must have an E5 licence to configure the **Content contains > Sensitivity labels** DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.
+
 **Indirect costs.** Admin time to brief users on checking citations, and help-desk time for questions about citation style.
 
 ## Scope
@@ -151,7 +157,7 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 - Decide which sensitivity labels, if any, should keep items out of Copilot processing, bearing in mind that excluded items still appear in citations.
 
 ### At rollout
-- Create the DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location in the Microsoft Purview portal if you decided to exclude labelled items.
+- Create the DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location in the Microsoft Purview portal if you decided to exclude labelled items. Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels DLP control.
 - Allow up to four hours for a DLP policy change to reach Copilot experiences before testing it in Word for the web.
 - Test in Word for the web how a citation to an excluded item appears in a drafted document.
 
@@ -166,7 +172,7 @@ The administrator's interest is in what a citation can reveal. A Purview DLP rul
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which sensitivity-labelled files and emails Copilot may process</strong><br><small>User</small><br><small class="controls__note">Covers file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity-labelled files and emails Copilot may process</strong><br><small>User</small><br><small class="controls__note">Covers file items and emails sent on or after January 1, 2025; not calendar invites or files uploaded into prompts. Excluded items still appear in citations. The tenant must have an E5 licence to configure this condition.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › rule › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for citations in Copilot-drafted Word content</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -186,10 +192,4 @@ The privacy control that removes Copilot features from Word when connected exper
 risk: Low. Citations point to sources the user chose to reference; Microsoft describes no new data access, and Purview DLP still decides which labelled items Copilot may use, though such items can still appear in citations.
 cost: Low. Microsoft publishes no separate licence or meter for citations; they come with Copilot in Word, and the known cost is user guidance and support time. Microsoft has not explicitly stated whether Microsoft 365 Copilot (Basic) includes them.
 impact: Medium. Word for the web users who draft with Copilot from referenced sources see citations in the generated text; other users see no change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: At rollout; controls[0].note; Cost and licensing / licensing: Administrators are told to create the sensitivity-label Copilot DLP policy if they choose to exclude labelled items, without stating its E5 tenant-licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Qualify the At rollout instruction with 'Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels DLP control.' Add that same prerequisite to controls[0].note and its rendered note, and to Cost and licensing. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Keep the citation feature's own included licensing model unchanged. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->
