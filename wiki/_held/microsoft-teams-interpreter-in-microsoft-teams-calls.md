@@ -88,18 +88,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 67
+  claims: 68
   confirmed: 66
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ef071bfe4a99cf795a3474f86e323f22"
 ---
 
@@ -200,12 +202,14 @@ cost: None. Microsoft Learn says Interpreter is available as part of the Microso
 impact: Medium. Users with a Microsoft Copilot licence notice it in 1:1 Teams VoIP calls; 1:1 PSTN calls are not supported.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: source disagreement paragraph / date: The current Set-CsTeamsCallingPolicy reference was updated in October 2026. | Found: updated_at: 2026-12-09T22:39:00.0000000Z | Fix: Remove '(updated October 2026)' from the source-disagreement paragraph. The reference's current update metadata is December 9, 2026; its unreleased-feature notes remain present. | Source: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamscallingpolicy?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope: Languages / availability: Learn lists Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese and Spanish. | Found: Interpreter supports the following languages for speaking and listening: Chinese (Mandarin), English, French, German, Italian, Japanese, Korean, Portuguese, Spanish. | Fix: After the language list in What's changing, add: 'The Teams admin release notes for May 20, 2026 also say Traditional Chinese is officially supported, which the Interpreter admin page does not separately list.' Cite https://learn.microsoft.com/officeupdates/teams-admin#may-20-2026. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] summary; Cost and licensing: Licence; Scope: Users; controls[2].governs / licensing: The Interpreter admin page requires a Microsoft Copilot licence for ordinary users in calls and meetings. | Found: A *Microsoft Copilot*license. | Fix: After the licence paragraph, add: 'Microsoft's meetings-and-events comparison table instead lists Interpreter agent in meetings as "Premium or Microsoft Copilot"; that table does not address calls.' Cite and add https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison to sources. Keep the call-specific Copilot requirement. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Risk assessment: Security & identity; Governance controls / command: The meeting-policy value VoiceSimulationDisabled hides the voice simulation option. | Found: **VoiceSimulationDisabled**: Hides the **Simulate my voice** option in **Interpreter settings** so users can't select voice simulation. | Fix: After the meeting-policy comparison, add: 'The Set-CsTeamsMeetingPolicy reference lists only Disabled and Enabled as possible values, whereas the Interpreter admin page also documents VoiceSimulationDisabled.' Cite and add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps to sources. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [supported, minor] Governance controls / default: The Interpreter admin page gives the meeting-policy VoiceSimulationInInterpreter parameter a default of Enabled. | Found: The org-wide **`-VoiceSimulationInInterpreter`** parameter controls whether users can select voice simulation and the default value for **Choose your voice when interpreted** in **Interpreter settings**. **By default, this parameter is set to enabled.** | Fix: After the meeting-policy default comparison, add: 'The Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default for VoiceSimulationInInterpreter.' Cite and add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps to sources. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to review and set the meeting Interpreter policy without a corresponding controls-table row. | Found: 'whether that decision matches the one taken for meetings through Set-CsTeamsMeetingPolicy -AIInterpreter'; 'so set both where Interpreter is unwanted.' The table contains only call Interpreter, call voice simulation and licence assignment. | Fix: Replace the first Before rollout bullet with 'Decide whether Interpreter in 1:1 calls is acceptable for your organisation.' In Governance controls remove ', so set both where Interpreter is unwanted'. Keep the factual explanation of separate meeting and calling policies; do not add a row.
+- [supported, minor] Risk assessment: Security & identity; Governance controls / command: In meetings, VoiceSimulationInInterpreter VoiceSimulationDisabled hides the voice simulation option. | Found: **VoiceSimulationDisabled**: Hides the **Simulate my voice** option in **Interpreter settings** so users can't select voice simulation. | Fix: After the meeting-policy comparison, add: 'The Set-CsTeamsMeetingPolicy reference lists only Disabled and Enabled as possible values, whereas the Interpreter admin page also documents VoiceSimulationDisabled.' Cite and add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] summary; Cost and licensing: Licence; Scope: Users; controls[2].governs / licensing: The Interpreter admin page requires a Microsoft Copilot licence for ordinary users in calls and meetings. | Found: A *Microsoft Copilot*license. | Fix: After the Licence paragraph add: 'Microsoft's meetings-and-events comparison table instead lists Interpreter agent in meetings as "Premium or Microsoft Copilot"; that table does not address calls.' Cite and add https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison to sources. Keep the call-specific Copilot requirement. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [supported, minor] Governance controls / default: The Interpreter admin page gives the meeting-policy VoiceSimulationInInterpreter parameter a default of Enabled. | Found: The org-wide **`-VoiceSimulationInInterpreter`** parameter controls whether users can select voice simulation and the default value for **Choose your voice when interpreted** in **Interpreter settings**. **By default, this parameter is set to enabled.** | Fix: After the meeting-policy default comparison, add: 'The Set-CsTeamsMeetingPolicy reference instead lists Disabled as the default for VoiceSimulationInInterpreter.' Cite and add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources. | Source: https://learn.microsoft.com/microsoftteams/interpreter-agent-teams
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist asks readers to review and set the meeting Interpreter policy without a corresponding controls-table row. | Found: 'whether that decision matches the one taken for meetings through Set-CsTeamsMeetingPolicy -AIInterpreter'; 'so set both where Interpreter is unwanted.' The controls table has only call Interpreter, call voice simulation and licence assignment. | Fix: Replace the first Before rollout bullet with 'Decide whether Interpreter in 1:1 calls is acceptable for your organisation.' In Governance controls remove ', so set both where Interpreter is unwanted'. Keep the factual explanation of separate meeting and calling policies; do not add a row.
 -->

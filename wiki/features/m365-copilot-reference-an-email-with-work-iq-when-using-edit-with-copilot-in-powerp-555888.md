@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans. The Microsoft Copilot overview lists grounding in emails through Work IQ under Microsoft 365 Copilot (Premium); no licence rule specific to this feature is published."
+  notes: "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible plans. The Microsoft Copilot overview lists grounding in emails through Work IQ under Microsoft 365 Copilot (Premium); no licence rule specific to this feature is published. The DLP sensitivity-label control for Copilot needs an E5 tenant licence."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["m365-copilot","powerpoint","work-iq","outlook","dlp","sensitivity-labels","licensing"]
 sources:
@@ -79,7 +79,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Add a rule with Content contains > Sensitivity labels. The policy is created first with New-DLPCompliancePolicy -EnforcementPlanes @(\"CopilotExperiences\"). Set the action to Prevent Copilot and Cowork from processing content."
+    note: "Tenant must have an E5 license. Policy created first with New-DLPCompliancePolicy -EnforcementPlanes @(\"CopilotExperiences\"). Set the action to Prevent Copilot and Cowork from processing content."
   - governs: "Tenant switch for referencing an email in Copilot in PowerPoint"
     scope: "tenant"
     ui: null
@@ -87,7 +87,7 @@ controls:
     note: "No setting specific to this capability is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-30"
-updated: "2026-12-05"
+updated: "2026-12-10"
 roadmapModified: "2026-08-21T22:00:23"
 changes:
   - date: "2026-11-30"
@@ -118,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-10"
+    note: "Added the E5 tenant licence requirement for the Purview DLP sensitivity-label control for Copilot, in the checklist, the DLP control note and the licensing text."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 65
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "9e370d031d0be820d6c7b8c6fe4afce0"
+  contradicted: 0
+  attempts: 0
+  hash: "afe7bc7c894a115c535a62117bbf3074"
 ---
 
 ## What's changing
@@ -167,7 +171,7 @@ Users choose to use it by referencing an email in a prompt, and Microsoft Learn 
 
 The [License options for Microsoft Copilot](https://learn.microsoft.com/copilot/plan/copilot-license-options) page says Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education subscription plans. The [Microsoft Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) lists grounding responses in organisational data, including emails, through Microsoft Graph and Work IQ under Microsoft 365 Copilot (Premium), the add-on licensed experience. The same page says Microsoft 365 Copilot (Basic) users, who don't have the add-on licence, can use Copilot in Word, Excel, PowerPoint, and OneNote; [Microsoft's service description](https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot) lists Edit with Copilot in PowerPoint as a Microsoft 365 Copilot (Premium) feature requiring a Microsoft 365 Copilot license.
 
-No meter or charge specific to this feature is published at the time of writing (November 2026). The overview describes the Work IQ API as a distinct usage-based billing offering for custom apps, agents and integrations, separate from Work IQ included with Microsoft 365 Copilot (Premium). Indirect cost is user guidance and any DLP policy work.
+No meter or charge specific to this feature is published at the time of writing (November 2026). The overview describes the Work IQ API as a distinct usage-based billing offering for custom apps, agents and integrations, separate from Work IQ included with Microsoft 365 Copilot (Premium). Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location ([Purview DLP page](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). Indirect cost is user guidance and any DLP policy work.
 
 ## Scope
 
@@ -182,6 +186,7 @@ No meter or charge specific to this feature is published at the time of writing 
 ### Before rollout
 - Check which users hold a Microsoft Copilot licence in the Microsoft 365 admin center, since the overview lists email grounding through Work IQ under Microsoft 365 Copilot (Premium).
 - Identify the sensitivity labels whose emails should never feed slides.
+- Confirm the tenant has an E5 licence: the Purview DLP page says your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.
 - Create a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location with a Content contains > Sensitivity labels rule for those labels.
 
 ### At rollout
@@ -200,7 +205,7 @@ No meter or charge specific to this feature is published at the time of writing 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft Copilot licence</strong><br><small>User</small><br><small class="controls__note">General licence assignment, not a switch for this feature.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which sensitivity-labelled emails and files Copilot may not process</strong><br><small>Tenant</small><br><small class="controls__note">Add a rule with Content contains &gt; Sensitivity labels. The policy is created first with New-DLPCompliancePolicy -EnforcementPlanes @(&quot;CopilotExperiences&quot;). Set the action to Prevent Copilot and Cowork from processing content.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which sensitivity-labelled emails and files Copilot may not process</strong><br><small>Tenant</small><br><small class="controls__note">Tenant must have an E5 license. Policy created first with New-DLPCompliancePolicy -EnforcementPlanes @(&quot;CopilotExperiences&quot;). Set the action to Prevent Copilot and Cowork from processing content.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant switch for referencing an email in Copilot in PowerPoint</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to this capability is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -216,10 +221,4 @@ Neither row is a switch for this capability. Licence assignment governs entitlem
 risk: Medium. Email content a user can already read can be turned into slides and shared more widely; Purview DLP can keep labelled emails out of Copilot, but no feature-specific tenant switch is documented.
 cost: Medium. Microsoft lists grounding in emails through Work IQ under Microsoft 365 Copilot (Premium), the add-on licensed experience; no charge specific to this feature is published.
 impact: Medium. Licensed users who build decks in PowerPoint on desktop notice it, and only when they reference an email in a prompt.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout; controls[1]; Cost and licensing / licensing: The instruction to configure the Copilot sensitivity-label DLP control omits the required E5 tenant licensing qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add before the instruction to create the DLP policy: "Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location." Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

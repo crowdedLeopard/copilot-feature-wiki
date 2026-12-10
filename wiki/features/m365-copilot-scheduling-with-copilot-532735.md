@@ -85,7 +85,7 @@ controls:
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     api:
       kind: "powershell"
-      call: "Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>"
+      call: "Set-CalendarProcessing -Identity <room mailbox> -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>"
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes"
     note: "Per room mailbox. Rooms that require approval are not considered as Copilot rebooking substitutes."
   - governs: "Organisation-wide switch for Copilot room rebooking of declined rooms"
@@ -95,7 +95,7 @@ controls:
     note: "Microsoft states admins can't enable or disable it at tenant or user level. Organisers can turn off Rebook declined rooms per meeting."
 confidence: "medium"
 created: "2026-11-29"
-updated: "2026-12-05"
+updated: "2026-12-10"
 roadmapModified: "2026-02-13T23:15:55"
 changes:
   - date: "2026-11-29"
@@ -112,19 +112,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected the Set-CalendarProcessing call for room delegate approval to add -AutomateProcessing AutoAccept and -ForwardRequestsToDelegates $true, as Microsoft's Delegate Approval scenario requires."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 65 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 68
+  claims: 65
+  confirmed: 65
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "96b33ad713cbe9ba9a83dcc4e76e8352"
+  contradicted: 0
+  attempts: 0
+  hash: "9b03c2bc2cac375301e47b1bf0bc9376"
 ---
 
 ## What's changing
@@ -196,7 +200,7 @@ No separate price or meter for scheduling is published, and the service descript
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or user switch for scheduling with Copilot on its own</strong><br><small>Tenant</small><br><small class="controls__note">Not listed among the Copilot actions settings in the Microsoft 365 admin center at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence</strong><br><small>User</small><br><small class="controls__note">Governs access to licensed Microsoft 365 Copilot capabilities, not scheduling alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a room's booking requests go to delegates for approval instead of being accepted automatically</strong><br><small class="controls__note">Per room mailbox. Rooms that require approval are not considered as Copilot rebooking substitutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Resources › room mailbox › Booking › Booking delegate settings › Manage delegate settings › Select delegates who can accept or decline booking requests <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;room mailbox&gt; -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates &lt;users&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a room's booking requests go to delegates for approval instead of being accepted automatically</strong><br><small class="controls__note">Per room mailbox. Rooms that require approval are not considered as Copilot rebooking substitutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Resources › room mailbox › Booking › Booking delegate settings › Manage delegate settings › Select delegates who can accept or decline booking requests <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CalendarProcessing -Identity &lt;room mailbox&gt; -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates &lt;users&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Organisation-wide switch for Copilot room rebooking of declined rooms</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft states admins can't enable or disable it at tenant or user level. Organisers can turn off Rebook declined rooms per meeting.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -216,10 +220,4 @@ The [rebooking page](https://learn.microsoft.com/microsoft-365-apps/outlook/cale
 risk: Medium. Copilot books rooms and sends invites from chat, and Microsoft documents no setting to exclude a room from Copilot room rebooking, so room booking policies are the control that matters.
 cost: Medium. The roadmap ties scheduling to the Microsoft 365 Copilot licence, which Microsoft describes as an add-on plan; extending access to users whose plans do not include Copilot can require buying the add-on. No separate meter is published.
 impact: Medium. Microsoft 365 Copilot licence holders get it, and their colleagues and room owners see the invites and bookings it produces.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / command: Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users> configures room requests to go to delegates for approval instead of automatic acceptance. | Found: **Delegate Approval**: Users can request meetings, but a delegate needs to approve the requests. - *AutomateProcessing*: `AutoAccept` - *ForwardRequestsToDelegates*: True | Fix: Replace the call in controls[2].api and its rendered table cell with `Set-CalendarProcessing -Identity <room mailbox> -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>`. The cited page's Delegate Approval scenario requires AutoAccept and ForwardRequestsToDelegates True as well as the three printed policy/delegate settings. Its older example omits those prerequisites; the cmdlet reference also states that forwarding requires AutoAccept and ForwardRequestsToDelegates True. These deciding settings cannot be assumed on an existing room, particularly one previously configured for Scoped Auto-Approval, which the same appendix sets to ForwardRequestsToDelegates False. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes
 -->

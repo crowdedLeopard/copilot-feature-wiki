@@ -117,18 +117,20 @@ changes:
     note: "Corrected after verification: action changed from prepare to review, since no source says existing behaviour changes; status text updated to Launched to match the roadmap record."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 58
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "58c6beadb77aa55d4d8222d4388daa05"
 ---
 
@@ -213,4 +215,10 @@ Restricted Content Discovery applies to SharePoint sites only. Microsoft's page 
 risk: Medium. Copilot works within existing OneDrive permissions, so the new create-and-share skills widen what users can do with overshared files; Microsoft documents no OneDrive-specific control for this feature.
 cost: Medium. Microsoft Learn lists Microsoft Copilot as available with Microsoft 365 E7 or as an add-on, and documents a Microsoft Copilot licence requirement for its OneDrive integration; separate terms for these improved skills are not yet published, and Advanced work in OneDrive is listed under usage-based billing without being tied to this feature.
 impact: Medium. Users who open Copilot in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say who gets it first.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Security & identity / applicability: A Microsoft Purview DLP policy for Copilot can keep Copilot from summarising labelled files and emails. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the DLP bullet with: "A Microsoft Purview DLP policy for Copilot can keep Copilot from summarising labelled files and emails; configuring this sensitivity-label control requires an E5 licence in the tenant." Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The current unqualified statement omits a prerequisite that changes which licence an administrator needs. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

@@ -87,19 +87,23 @@ changes:
     note: "New briefing: organisers can save Teams events as reusable templates in the Events app; no admin setting for templates is documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: no longer names registration or attendee options as saved template settings; states that events follow town hall or webinar policy settings by the Optimize for large audience option, and drops the open question on that."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 38
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "183a85fd6171677b61556b2c0d86ff01"
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dc7f3f935f79e56e33c06304fdd201f5"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ The roadmap item is marked **Launched**, with a target of June CY2026, for Gener
 
 ## Why it matters
 
-Teams that run recurring webinars or town halls can set up registration, attendee options and similar choices once and reuse them, which cuts set-up time and inconsistency between events. Because nothing changes until an organiser saves a template, there is no deadline for administrators.
+Teams that run recurring webinars or town halls can reuse event configurations, which could reduce set-up time and inconsistency between events. Because nothing changes until an organiser saves a template, there is no deadline for administrators.
 
 The governance question is what a template carries forward. Microsoft has not documented which settings a saved template stores or who else can see it, so if a template stores a choice such as who can register, that choice could be repeated in later events without anyone revisiting it. The events policies still decide who can create events and who can attend them, so those remain the place to set the organisation's limits.
 
@@ -171,13 +175,12 @@ The governance question is what a template carries forward. Microsoft has not do
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns saving event templates on or off, at the time of writing (December 2026). The events policy rows govern the events a template is used to create, not the template itself. The Set-CsTeamsEventsPolicy reference states that the policy is still in preview. Plan for Teams events says the prebuilt town hall template uses town hall policy settings unless **Optimize for large audience** is turned off, and the webinar template uses webinar settings unless it is turned on; whether organiser-saved templates behave the same way is not documented.
+Microsoft Learn documents no setting that turns saving event templates on or off, at the time of writing (December 2026). The events policy rows govern the events a template is used to create, not the template itself. The Set-CsTeamsEventsPolicy reference states that the policy is still in preview. Plan for Teams events says the prebuilt town hall template uses town hall policy settings unless **Optimize for large audience** is turned off, and the webinar template uses webinar settings unless it is turned on; events use town hall policy settings when Optimize for large audience is on and webinar policy settings when it is off.
 
 ## Open questions
 
 - Which settings does a saved event template store: registration form, attendee access, custom emails, presenters, co-organisers? Watch the Plan for Teams events page.
 - Who can see and use a saved template: only the organiser who saved it, or co-organisers and others?
-- When an organiser reuses a template, does the event follow that organiser's current events policy?
 - Will Microsoft add an events policy setting or PowerShell parameter for event templates? Watch Message center and the Set-CsTeamsEventsPolicy reference.
 - Is saving templates a foundational or an advanced event feature in the Teams events licensing overview?
 
@@ -185,12 +188,4 @@ Microsoft Learn documents no setting that turns saving event templates on or off
 risk: Low. Templates reuse an organiser's own event settings, and Microsoft says existing webinar and town hall policies continue to apply to events created in the Events app.
 cost: Low. Creating events comes with eligible Teams licences; Microsoft publishes no separate licence or meter for event templates, so the known cost is communication and testing time.
 impact: Low. Only event organisers who choose to save and reuse a template notice the change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Organisers can configure registration once and reuse that registration configuration through saved event templates. | Found: Searched: 'Teams Events app saved event templates registration settings sharing visibility'. Opened plan-events and events-licensing; neither identifies registration as a saved template field. The roadmap only says event configurations can be reused. | Fix: Replace the first sentence with: 'Teams that run recurring webinars or town halls can reuse event configurations, which could reduce set-up time and inconsistency between events.' Do not name registration as a saved setting.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Organisers can configure attendee options once and reuse those options through saved event templates. | Found: Searched: 'Teams Events app saved event templates registration settings sharing visibility'. Opened plan-events and events-licensing; neither identifies attendee options as saved template fields. The roadmap does not identify individual saved settings. | Fix: Replace the first sentence with: 'Teams that run recurring webinars or town halls can reuse event configurations, which could reduce set-up time and inconsistency between events.' Do not name attendee options as saved settings.
-- [contradicted, blocker] Governance controls: last clause; Open questions: current events policy / absence: Whether events created from organiser-saved templates follow the applicable events policy is undocumented. | Found: When **Optimize for large audience** is on, the event uses town hall policy settings. ... When **Optimize for large audience** is off, the event uses webinar policy settings and supports a more interactive experience. | Fix: Replace the final clause 'whether organiser-saved templates behave the same way is not documented' with 'events use town hall policy settings when Optimize for large audience is on and webinar policy settings when it is off'. Remove the Open questions bullet 'When an organiser reuses a template, does the event follow that organiser's current events policy?' The cited https://learn.microsoft.com/microsoftteams/plan-events states this reach for events generally; it does not exempt events created from saved templates. Keep the separate questions about which settings are saved and template visibility. | Source: https://learn.microsoft.com/microsoftteams/plan-events
 -->

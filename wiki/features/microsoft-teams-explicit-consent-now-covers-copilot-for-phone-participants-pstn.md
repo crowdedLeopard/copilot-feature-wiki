@@ -136,15 +136,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -251,8 +253,9 @@ cost: Low. Microsoft publishes no separate licence or charge for the consent pro
 impact: Low. Only phone participants in meetings and calls of users whose meeting or calling policy requires consent notice the prompt; in a tenant that has not turned consent on, nobody does.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Why it matters; Governance guidance: Before rollout / behaviour: The cited calling guide allows Copilot to work with or without transcription during calls. | Found: Call participants can use Copilot with or without transcription during calls. | Fix: After the first statement about calls without transcription, add: "Microsoft's general Copilot requirements page instead says that transcription or recording must be enabled for Copilot to use call content; validate your calling scenario." Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#microsoft-365-app-and-service-requirements, which states: "Transcription or recording must be enabled for Copilot to use call content." | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
+- [supported, minor] controls[2].api; Governance controls / command: Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled sets the organiser's default meeting Copilot option to Off, with organiser override allowed. | Found: To set the organizer's default Copilot option to **Off** and allow them to change it, use the following script: ```PowerShell Set-CsTeamsMeetingPolicy -Identity <policy name> -Copilot Disabled | Fix: Keep the command. Append to controls[2].note: "The meeting guide documents Disabled as setting the organiser's default to Off with override allowed; the Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript as possible values." Both pages are already cited: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy. | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-transcription
+- [supported, minor] controls[3].note; Why it matters; Governance guidance: Before rollout; Governance controls / behaviour: The cited calling guide allows Copilot to work with or without transcription in calls. | Found: Call participants can use Copilot with or without transcription during calls. | Fix: After the first statement about calls without transcription, add: "Microsoft's general Copilot requirements page instead says that transcription or recording must be enabled for Copilot to use call content; validate your calling scenario." Cite https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements#microsoft-365-app-and-service-requirements, which states: "Transcription or recording must be enabled for Copilot to use call content." | Source: https://learn.microsoft.com/microsoftteams/copilot-teams-calling-transcription
 -->

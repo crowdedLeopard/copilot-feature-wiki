@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "add-on"
-  notes: "The Insider blog names the Microsoft 365 Copilot licence, which Microsoft's Copilot overview describes as an add-on licence. The blog's availability section gives Windows and Mac versions; Microsoft has not published separate licensing for the web."
+  notes: "The Insider blog names the Microsoft 365 Copilot licence, which Microsoft's Copilot overview describes as an add-on licence. The blog's availability section gives Windows and Mac versions; Microsoft has not published separate licensing for the web. The DLP sensitivity-label exclusion needs an E5 licence on the tenant."
 audiences: ["m365-admin","compliance","change-adoption","end-user"]
 tags: ["powerpoint","m365-copilot","copilot","dlp","sensitivity-labels","licensing"]
 sources:
@@ -53,7 +53,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["m365-copilot-explain-slide-selection-during-powerpoint-live","sensitivity-labels","licensing","m365-copilot-access-copilot-chat-in-your-m365-apps"]
+related: ["m365-copilot-use-copilot-to-get-a-detailed-and-contextual-explanation-516565","m365-copilot-use-copilot-to-get-a-detailed-and-contextual-explanation"]
 controls:
   - governs: "Which users hold a Microsoft 365 Copilot licence, which the Insider blog names for Explain"
     scope: "user"
@@ -76,7 +76,7 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "Rule condition Content contains > Sensitivity labels, action Prevent Copilot and Cowork from processing content. Evaluated at file open."
+    note: "Path ends at location selection; add a rule with Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content. Tenant needs an E5 licence for this condition. Evaluated at file open."
   - governs: "Switch for the Explain option alone, separate from Copilot in PowerPoint"
     scope: "tenant"
     ui: null
@@ -84,7 +84,7 @@ controls:
     note: "The Copilot settings page in the Microsoft 365 admin center lists no PowerPoint or Explain setting (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-05"
+updated: "2026-12-10"
 roadmapModified: "2026-03-17T23:00:24"
 changes:
   - date: "2026-12-04"
@@ -97,19 +97,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected: added the tenant E5 licence prerequisite for the DLP sensitivity-label exclusion, and noted that the Purview path ends at location selection."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 56
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "7636bda8e4cf9a42f2d7b10573139632"
+  contradicted: 0
+  attempts: 0
+  hash: "b72528757be65c16b7daba7674577001"
 ---
 
 ## What's changing
@@ -124,7 +128,7 @@ The roadmap record gives the status as Launched, release phase General Availabil
 
 ## Why it matters
 
-Explain puts Copilot one right-click away from any object on a slide, so expect more Copilot use in PowerPoint for the web among licensed users, including on decks they receive from others. Microsoft Learn documents no setting that turns Explain off on its own at the time of writing (December 2026). The controls that apply are those for Copilot in PowerPoint generally: who holds the Microsoft 365 Copilot licence, and which sensitivity-labelled files a Purview DLP policy keeps Copilot from processing.
+Explain puts Copilot one right-click away from any object on a slide, so expect more Copilot use in PowerPoint for the web among licensed users, including on decks they receive from others. Microsoft Learn documents no setting that turns Explain off on its own at the time of writing (December 2026). The controls that apply are those for Copilot in PowerPoint generally: who holds the Microsoft 365 Copilot licence, and which sensitivity-labelled files a Purview DLP policy keeps Copilot from processing (a DLP condition that needs an E5 licence on the tenant).
 
 The explanations are AI-generated. Microsoft's Copilot privacy page says responses that generative AI produces aren't guaranteed to be 100% factual, which matters when users rely on Explain to interpret acronyms, figures or diagrams in a deck they did not write.
 
@@ -150,7 +154,7 @@ The explanations are AI-generated. Microsoft's Copilot privacy page says respons
 
 **Meter.** Microsoft publishes no meter or credit rate for Explain at the time of writing.
 
-**Indirect cost.** Admin time to brief users and the help desk, and to review DLP coverage of labelled presentations.
+**Indirect cost.** Admin time to brief users and the help desk, and to review DLP coverage of labelled presentations. Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location, according to Microsoft's DLP page.
 
 ## Scope
 
@@ -164,7 +168,7 @@ The explanations are AI-generated. Microsoft's Copilot privacy page says respons
 
 ### Before rollout
 - Confirm which users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center (Users > Active users), since the Insider blog names that licence for Explain.
-- Check whether a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels, so Copilot skills, Explain included, are disabled on presentations carrying them.
+- If your tenant has the required E5 licence, check whether a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels, so Copilot skills, Explain included, are disabled on presentations carrying them.
 - Tell users that Explain answers are AI-generated and should be checked before they quote them.
 
 ### At rollout
@@ -183,7 +187,7 @@ The explanations are AI-generated. Microsoft's Copilot privacy page says respons
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, which the Insider blog names for Explain</strong><br><small>User</small><br><small class="controls__note">Governs Copilot in PowerPoint as a whole, not Explain alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Users › Active users › user › Licenses and Apps › Licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot in PowerPoint processes files with chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Rule condition Content contains &gt; Sensitivity labels, action Prevent Copilot and Cowork from processing content. Evaluated at file open.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot in PowerPoint processes files with chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Path ends at location selection; add a rule with Content contains &gt; Sensitivity labels and Prevent Copilot and Cowork from processing content. Tenant needs an E5 licence for this condition. Evaluated at file open.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for the Explain option alone, separate from Copilot in PowerPoint</strong><br><small>Tenant</small><br><small class="controls__note">The Copilot settings page in the Microsoft 365 admin center lists no PowerPoint or Explain setting (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -205,12 +209,4 @@ The DLP policy is evaluated at file open, and updates can take up to four hours 
 risk: Low. Explain explains content the user already has open, and Microsoft's DLP page says labelled files covered by a Copilot DLP policy have Copilot skills in PowerPoint disabled.
 cost: Medium. The published Explain availability names the Microsoft 365 Copilot add-on licence; web-specific licensing is not yet published.
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in PowerPoint for the web see a new right-click option; other users and admins see no documented change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Cost and licensing; Governance guidance; controls[1].note / licensing: The briefing recommends configuring sensitivity-label DLP exclusions for Copilot without stating the tenant E5 licensing prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add to Cost and licensing and controls[1].note: 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location.' Qualify the Before rollout DLP checklist item with 'If your tenant has the required E5 licence'. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Purview Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork path reaches location selection. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify controls[1].note and the rendered note: 'The path ends at location selection. Add a rule with Content contains > Sensitivity labels, choose the labels to exclude, and set Prevent Copilot and Cowork from processing content.' Retain the file-open timing note and the E5 prerequisite. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

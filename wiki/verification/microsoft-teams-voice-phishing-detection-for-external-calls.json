@@ -2,27 +2,33 @@
   "slug": "microsoft-teams-voice-phishing-detection-for-external-calls",
   "roadmapId": 580443,
   "title": "Microsoft Teams: voice phishing detection for external calls",
-  "status": "verified-with-gaps",
-  "date": "2026-12-09",
+  "status": "held",
+  "date": "2026-12-10",
   "version": 6,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 18)"
+    ]
+  },
   "counts": {
-    "claims": 63,
-    "confirmed": 63,
+    "claims": 60,
+    "confirmed": 59,
     "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 0,
     "minor": 1
   },
-  "summary": "The opt-in default, rollout targets and PowerShell control are supported, and the briefing explicitly reports the conflicting default in the cmdlet reference. The separate call-reporting discussion should retain its source's Preview qualification.",
+  "summary": "The briefing incorrectly says the PowerShell reference defaults to BannerAndAudio and disagrees with Microsoft's opt-in notice. Both calling-policy references now list None, so the claimed disagreement and the question about a future default change are obsolete. The separate call-reporting discussion also omits its source's Preview qualification.",
   "claims": [
     {
       "n": 1,
@@ -48,9 +54,9 @@
     },
     {
       "n": 3,
-      "where": "summary; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "Teams plans to use AI to analyse conversations for signs of social engineering.",
+      "claim": "Teams uses AI to analyse conversations for signs of social engineering.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Using AI, Teams analyzes conversations for signs of social engineering",
@@ -61,7 +67,7 @@
       "n": 4,
       "where": "What's changing; rationale: impact",
       "type": "record",
-      "claim": "Teams alerts recipients when suspicious activity is detected.",
+      "claim": "Teams alerts the recipient when suspicious activity is detected.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "alerts recipients when suspicious activity is detected, helping them recognize potential threats and decide how to proceed.",
@@ -70,75 +76,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: status; What's changing; Scope: Rollout",
+      "where": "What's changing; Scope: Users",
       "type": "record",
-      "claim": "The roadmap status is In development.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: targetDate; What's changing; Cost and licensing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap target is February CY2027.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"February CY2027\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: previewDate; What's changing",
-      "type": "record",
-      "claim": "The roadmap preview target is December CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": \"December CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: releasePhase; What's changing",
-      "type": "record",
-      "claim": "The roadmap release phases are General Availability and Preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Mobile.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Mobile\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "summary; What's changing; Scope: Users; rationale: impact",
-      "type": "record",
-      "claim": "The notice specifies inbound one-to-one Teams VoIP calls from outside the organisation.",
+      "claim": "MC1584670 specifies inbound one-to-one Teams VoIP calls.",
       "status": "supported",
       "source": "Message Center post MC1584670",
       "quote": "Voice Phishing Detection can help users identify suspected social-engineering attempts by people outside their organization during inbound one-to-one Teams VoIP calls.",
@@ -146,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "n": 6,
+      "where": "What's changing; Risk assessment: Data exposure",
       "type": "record",
-      "claim": "When enabled, AI evaluates the call transcript from the beginning of the call.",
+      "claim": "When enabled, AI evaluates the transcript from the beginning of the call.",
       "status": "supported",
       "source": "Message Center post MC1584670",
       "quote": "When a user in your organization receives a one-to-one VoIP call from someone outside your organization, AI evaluates the transcript from the beginning of the call.",
@@ -157,10 +97,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout; rationale: impact",
+      "n": 7,
+      "where": "What's changing; Risk assessment: Change & support",
       "type": "record",
-      "claim": "A detection warning can be a visual banner, an audio alert or both, depending on admin configuration.",
+      "claim": "The warning can be a visual banner, an audio alert or both, depending on admin configuration.",
       "status": "supported",
       "source": "Message Center post MC1584670",
       "quote": "If a suspected attempt is detected, the recipient receives a warning: a visual banner, an audio alert, or both, depending on how the admin has configured the setting.",
@@ -168,73 +108,18 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "record",
-      "claim": "The warning is informational only.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "The warning is informational only.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The warning does not end the call.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "It does not end or restrict the call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 8,
       "where": "What's changing; Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "record",
-      "claim": "The warning does not restrict the call.",
+      "claim": "The warning is informational and does not end or restrict the call.",
       "status": "supported",
       "source": "Message Center post MC1584670",
-      "quote": "It does not end or restrict the call.",
+      "quote": "The warning is informational only. It does not end or restrict the call.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; controls[0].note; rationale: risk",
-      "type": "default",
-      "claim": "The feature is off by default and requires an administrator to enable it, supporting admin-opt-in.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "This feature is off by default. To enable it, configure the VoicePhishingDetection setting in the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Why it matters; rationale: risk",
-      "type": "record",
-      "claim": "If the setting remains off, inbound one-to-one VoIP calls are not evaluated for suspected social engineering.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "If the setting remains off, inbound one-to-one VoIP calls will not be evaluated for suspected social-engineering attempts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Governance controls",
-      "type": "record",
-      "claim": "The notice names VoicePhishingDetection as a setting configured in the Teams admin center.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "To enable it, configure the VoicePhishingDetection setting in the Teams admin center.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 9,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
       "claim": "The recipient decides whether to continue the conversation or end the call.",
@@ -245,76 +130,43 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The notice targets Worldwide Targeted Release from mid December 2026 to late December 2026.",
+      "n": 10,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is off by default and requires an administrator to enable it, supporting admin-opt-in.",
       "status": "supported",
       "source": "Message Center post MC1584670",
-      "quote": "Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026.",
+      "quote": "This feature is off by default. To enable it, configure the VoicePhishingDetection setting in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "What's changing; Scope: Rollout",
+      "n": 11,
+      "where": "What's changing; Governance controls",
       "type": "record",
-      "claim": "The notice targets Worldwide General Availability from early February 2027 to mid February 2027.",
+      "claim": "MC1584670 tells administrators to configure VoicePhishingDetection in the Teams admin center.",
       "status": "supported",
       "source": "Message Center post MC1584670",
-      "quote": "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027.",
+      "quote": "To enable it, configure the VoicePhishingDetection setting in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "record",
-      "claim": "The supplied notice sets no act-by date.",
+      "claim": "If the setting stays off, inbound one-to-one VoIP calls are not evaluated for suspected social engineering.",
       "status": "supported",
       "source": "Message Center post MC1584670",
-      "quote": "Act by: none",
+      "quote": "If the setting remains off, inbound one-to-one VoIP calls will not be evaluated for suspected social-engineering attempts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "The notice identifies November 9 through November 13, 2026 as the audit-record window for the preparatory setting change.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "Audit log note: Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Audit records may show VoicePhishingDetection changing from BannerAndAudio to None without an administrator having changed it.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None, even if no admin in your organization changed it.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
-      "type": "record",
-      "claim": "Microsoft says it made the expected change to prepare for the opt-in experience.",
-      "status": "supported",
-      "source": "Message Center post MC1584670",
-      "quote": "Microsoft made this change to prepare for the opt-in experience, and it is expected. No action is needed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 13,
       "where": "What's changing; Scope: Users",
       "type": "behaviour",
-      "claim": "The calling-policy reference describes VoicePhishingDetection as AI-based detection of vishing during live inbound Teams calls.",
+      "claim": "Learn describes VoicePhishingDetection as AI-based detection of vishing during live inbound Teams calls.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "The Voice Phishing Detection policy enables AI-based detection of voice phishing (vishing) attempts during live inbound Microsoft Teams calls.",
@@ -322,10 +174,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; controls[0].note; Risk assessment: Change & support; Governance guidance",
+      "n": 14,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "BannerAndAudio is an allowed value that provides both visual and voice alerts.",
+      "claim": "BannerAndAudio produces both visual and voice alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "BannerAndAudio: Both visual and voice alerts when a voice phishing attempt is detected.",
@@ -333,10 +185,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "What's changing; controls[0].note; Risk assessment: Change & support; Governance guidance",
+      "n": 15,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Banner is an allowed value that provides a visual alert only.",
+      "claim": "Banner produces a visual alert only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "Banner: Visual alert only.",
@@ -344,10 +196,10 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing; controls[0].note; Risk assessment: Change & support; Governance guidance",
+      "n": 16,
+      "where": "What's changing; controls[0].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Audio is an allowed value that provides a voice alert only.",
+      "claim": "Audio produces a voice alert only.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "Audio: Voice alert only.",
@@ -355,10 +207,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing; controls[0].note; Risk assessment: Change & support",
+      "n": 17,
+      "where": "What's changing; controls[0].note",
       "type": "behaviour",
-      "claim": "None is an allowed value that provides no alerts.",
+      "claim": "None produces no alerts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "None: No alerts.",
@@ -366,32 +218,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "What's changing; controls[0].note; Open questions",
+      "n": 18,
+      "where": "controls[0].note; What's changing; Governance controls table; Open questions",
       "type": "default",
-      "claim": "The cmdlet reference still lists BannerAndAudio as the parameter default, unlike the notice's off-by-default statement.",
-      "status": "supported",
+      "claim": "The calling-policy reference still lists BannerAndAudio as the default and therefore disagrees with MC1584670.",
+      "status": "contradicted",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Default value: | BannerAndAudio",
-      "severity": null,
-      "fix": null
+      "quote": "### -VoicePhishingDetection\n| Default value: | None |",
+      "severity": "blocker",
+      "fix": "In What's changing replace the listed-default sentence with 'The Set-CsTeamsCallingPolicy and New-CsTeamsCallingPolicy references now list None as the parameter default, consistent with the off-by-default statement in MC1584670.' Remove 'The notice and the reference therefore disagree on the default.' In controls[0].note and the rendered table replace 'Reference default BannerAndAudio; MC1584670 says off by default.' with 'Reference default None, consistent with MC1584670 saying off by default.' Remove the Open questions bullet asking whether the reference will change its default from BannerAndAudio. Both current references state None: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy and https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy. Retain the separately sourced historical BannerAndAudio-to-None audit change."
     },
     {
-      "n": 33,
-      "where": "What's changing; Scope: Rollout; Governance controls",
-      "type": "availability",
-      "claim": "The parameter reference says the feature has not been fully released yet.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "This feature has not been fully released yet, so the setting will have no effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
+      "n": 19,
       "where": "What's changing; controls[0].note; Scope: Rollout; Governance controls",
       "type": "behaviour",
-      "claim": "The reference says the setting currently has no effect because the feature has not been fully released.",
+      "claim": "Learn says the feature has not been fully released and the setting has no effect yet.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "This feature has not been fully released yet, so the setting will have no effect.",
@@ -399,32 +240,32 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -VoicePhishingDetection Banner configures the named calling policy's visual-only alert mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-      "quote": "Set-CsTeamsCallingPolicy\n    [-Identity] <string>\n    [-VoicePhishingDetection <String>]\nBanner: Visual alert only.\nThis cmdlet allows admins to set values in a given Calling Policy instance.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
+      "n": 20,
       "where": "controls[0].note; Scope: Policy",
       "type": "command",
-      "claim": "New-CsTeamsCallingPolicy also exposes the VoicePhishingDetection parameter.",
+      "claim": "New-CsTeamsCallingPolicy also exposes VoicePhishingDetection with the same four alert-mode values.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-      "quote": "New-CsTeamsCallingPolicy\n    [-Identity] <string>\n    [-VoicePhishingDetection <String>]",
+      "quote": "### -VoicePhishingDetection\nPossible values are:\n- BannerAndAudio: Both visual and voice alerts when a voice phishing attempt is detected.\n- Banner: Visual alert only.\n- Audio: Voice alert only.\n- None: No alerts.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0]: governs and scope; Scope: Policy; Governance guidance: At rollout",
+      "n": 21,
+      "where": "controls[0].api; Governance controls table; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "MicrosoftTeams PowerShell supports Set-CsTeamsCallingPolicy -Identity <policy name> -VoicePhishingDetection Banner to set the policy's alert mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "Use this cmdlet to update values in existing Teams Calling Policies.\nSet-CsTeamsCallingPolicy\n    [-Identity] <string>\n    [-VoicePhishingDetection <String>]\nBanner: Visual alert only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].scope; Scope: Policy; Governance controls",
       "type": "applicability",
-      "claim": "The alert-mode setting belongs to a calling policy and governs users to whom that policy applies.",
+      "claim": "VoicePhishingDetection is configured per calling policy governing the users to whom that policy applies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
       "quote": "The Teams Calling Policy controls which calling and call forwarding features are available to users in Microsoft Teams. This cmdlet allows admins to set values in a given Calling Policy instance.",
@@ -432,153 +273,164 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Scope: Policy",
-      "type": "behaviour",
-      "claim": "Teams calling policies control which calling and call-forwarding features are available to users.",
+      "n": 23,
+      "where": "front matter: status; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-      "quote": "In Microsoft Teams, calling policies control which calling and call forwarding features are available to users.",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0].ui; Governance controls table and prose; Open questions",
-      "type": "absence",
-      "claim": "Although the notice names the admin-center setting, Learn does not document its admin-center navigation path as of December 2026.",
+      "n": 24,
+      "where": "front matter: targetDate; summary; What's changing; Cost and licensing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is February CY2027.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams VoicePhishingDetection voice phishing detection Teams admin center calling policies setting. Opened teams-calling-policy, settings-policies-reference and Set/New-CsTeamsCallingPolicy; no feature-specific UI route found. MC1584670 names the setting but supplies no route.",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2027\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 25,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Preview\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview target is December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Mobile platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Mobile\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "MC1584670 targets Worldwide Targeted Release from mid December 2026 to late December 2026.",
+      "status": "supported",
+      "source": "Message Center post MC1584670",
+      "quote": "Targeted Release (Worldwide): We will begin rolling out on mid December 2026 and expect to complete by late December 2026.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "MC1584670 targets Worldwide General Availability from early February 2027 to mid February 2027.",
+      "status": "supported",
+      "source": "Message Center post MC1584670",
+      "quote": "General Availability (Worldwide): We will begin rolling out on early February 2027 and expect to complete by mid February 2027.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The supplied Message Center notice has no act-by date.",
+      "status": "supported",
+      "source": "Message Center post MC1584670",
+      "quote": "Act by: none",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "What's changing",
       "type": "absence",
-      "claim": "No dedicated Microsoft Learn feature page was found for Teams voice phishing detection.",
+      "claim": "Microsoft Learn has no dedicated feature-description page for voice phishing detection.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams VoicePhishingDetection voice phishing detection Teams admin center calling policies setting; Teams voice phishing detection Scam Suspected banner dedicated documentation. Opened calling-policy and settings references; relevant feature documentation was in the cmdlet references.",
+      "quote": "Searched: VoicePhishingDetection; \"VoicePhishingDetection\" \"Teams admin center\". Opened Set-CsTeamsCallingPolicy, New-CsTeamsCallingPolicy, Calling policies in Teams and Teams settings and policies reference; results describe the parameter, not a dedicated feature page.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 33,
       "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions; rationale: risk",
       "type": "absence",
-      "claim": "Microsoft has not published where the voice-phishing transcript analysis occurs.",
+      "claim": "Microsoft has not published where the feature analyses call transcripts.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams voice phishing detection transcript processing storage retention audit logs Defender automatic alerts; VoicePhishingDetection retention transcript storage. Read MC1584670 and Set/New-CsTeamsCallingPolicy; no analysis location stated for this feature.",
+      "quote": "Searched: \"voice phishing\" transcript retention processing audit Defender; \"VoicePhishingDetection\" \"processing\" \"transcript\". Opened both calling-policy references and read MC1584670; no feature-specific processing location was stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published what this feature stores or retains.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" transcript retention processing audit Defender; \"VoicePhishingDetection\" \"processing\" \"transcript\". Read MC1584670 and both calling-policy references; no feature-specific storage or retention terms were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published what the voice-phishing analysis stores.",
+      "claim": "Microsoft has not published whether detection results are logged or visible to administrators.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams voice phishing detection transcript processing storage retention audit logs Defender automatic alerts; VoicePhishingDetection retention transcript storage. Read MC1584670, calling-policy references and submissions-teams; reporting storage is not detection storage.",
+      "quote": "Searched: \"voice phishing\" transcript retention processing audit Defender. Read MC1584670, both calling-policy references and submissions-teams; configuration audit changes and user-submitted call metadata do not document detection-result logging.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Why it matters; Governance guidance: Before rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not published what voice-phishing transcript data is retained.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: VoicePhishingDetection retention transcript storage; Teams voice phishing detection transcript processing storage retention audit logs Defender automatic alerts. Read MC1584670 and Set/New-CsTeamsCallingPolicy; no detection-specific retention statement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether detection results are logged or automatically sent to administrators or Defender.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams voice phishing detection transcript processing storage retention audit logs Defender automatic alerts. Read MC1584670, Set-CsTeamsCallingPolicy, submissions-teams and end-user-reporting-teams-calling; no automatic detection log found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
       "type": "licensing",
-      "claim": "Users need a Microsoft Teams license to use Teams for this calling scenario.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included under the existing Teams product licence, with feature-specific requirements left open.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/user-access",
-      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "No additional licence requirement specific to voice phishing detection is published in the record, notice or relevant licensing and parameter documentation.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams voice phishing detection license pricing meter Teams Premium. Read roadmap, MC1584670, Set/New-CsTeamsCallingPolicy, user-access, Teams add-on licenses; searched Teams Premium licensing for phish/vishing/VoicePhishingDetection. No feature-specific licence requirement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "A price specific to voice phishing detection has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams voice phishing detection license pricing meter Teams Premium. Read MC1584670, Set-CsTeamsCallingPolicy, Manage Teams licenses and Teams add-on licenses; searched Teams Premium licensing for the feature. No feature-specific price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A meter specific to voice phishing detection has not been published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams voice phishing detection license pricing meter Teams Premium. Read MC1584670, Set-CsTeamsCallingPolicy, Manage Teams licenses and Teams add-on licenses; searched Teams Premium licensing for the feature. No detection meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Risk assessment: Security & identity, separate call-reporting paragraph",
-      "type": "licensing",
-      "claim": "The separate call-reporting page describes reporting for organisations with Defender for Office 365 Plan 2 or Defender XDR.",
+      "claim": "The Report suspicious Teams Calls page describes user reporting for organisations with Defender for Office 365 Plan 2 or Defender XDR.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
       "quote": "End user reporting for Teams Calling (Preview)\nIn organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams.",
       "severity": "minor",
-      "fix": "After 'Learn documents separate user reporting of calls', add: 'The Report suspicious Teams Calls page labels this separate reporting capability Preview.' Keep the existing statement that the other cited page also includes Plan 1."
+      "fix": "After 'Learn documents separate user reporting of calls', add: 'The Report suspicious Teams Calls page labels this separate reporting capability Preview.' Retain the statement that the other cited page also includes Plan 1."
     },
     {
-      "n": 51,
-      "where": "Risk assessment: Security & identity, Report call calling-policy setting",
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
       "type": "admin-path",
-      "claim": "The Report suspicious Teams Calls page documents enabling Report call in a Teams calling policy.",
+      "claim": "The call-reporting page describes enabling Report call in a Teams calling policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
       "quote": "In the left navigation of the Teams Admin Center, go to Voice > Calling policies.\nSelect a policy.\nTurn on the setting: Report call.",
@@ -586,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Risk assessment: Security & identity, Calling settings > General > Report a call",
+      "n": 38,
+      "where": "Risk assessment: Security & identity",
       "type": "admin-path",
-      "claim": "The User reported settings page instead directs admins to Calling settings > General > Report a call.",
+      "claim": "The User reported settings page instead places Report a call under Calling settings > General.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "In the Teams admin center, go to the Calling settings page at https://admin.teams.microsoft.com/one-policy/settings/calling.\nOn the Calling settings page, go to the General section, find the Report a call toggle",
@@ -597,8 +449,8 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Risk assessment: Security & identity, Plan 1 qualification",
+      "n": 39,
+      "where": "Risk assessment: Security & identity",
       "type": "licensing",
       "claim": "The User reported settings page includes Defender for Office 365 Plan 1 for call reporting.",
       "status": "supported",
@@ -608,10 +460,10 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Security & identity, Defender reporting qualification",
-      "type": "behaviour",
-      "claim": "When call reporting is enabled in Teams, it must also be enabled in Defender for user-reported calls to show up correctly.",
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "Reporting must also be enabled in Defender for reported calls to show up correctly.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
       "quote": "If user reporting of calls is turned on in the Teams admin center, it also needs to be turned on in the Defender portal for user reported calls to show up correctly.",
@@ -619,8 +471,8 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Security & identity, reporting client qualification",
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
       "type": "availability",
       "claim": "The User reported settings page documents call reporting on the Teams desktop client.",
       "status": "supported",
@@ -630,10 +482,10 @@
       "fix": null
     },
     {
-      "n": 56,
-      "where": "Risk assessment: Security & identity, reporting client qualification",
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
       "type": "availability",
-      "claim": "The User reported settings page documents call reporting in the Teams Web App.",
+      "claim": "The User reported settings page documents call reporting on the Teams Web App.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "The following clients support reporting:\n- The Microsoft Teams desktop client.\n- The Microsoft Teams Web App.",
@@ -641,10 +493,10 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Security & identity, reporting mailbox qualification",
-      "type": "behaviour",
-      "claim": "User reporting requires the user to have an online Teams mailbox.",
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "User reporting requires the reporting user to have an online Teams mailbox.",
       "status": "supported",
       "source": "https://learn.microsoft.com/defender-office-365/submissions-teams",
       "quote": "User reporting in Teams is supported only for users with an online Teams mailbox.",
@@ -652,10 +504,10 @@
       "fix": null
     },
     {
-      "n": 58,
+      "n": 44,
       "where": "Risk assessment: Security & identity; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "The call-reporting page lets users report calls incorrectly flagged as Scam Suspected as not a security concern.",
+      "claim": "Users can report a call incorrectly flagged as Scam Suspected as not a security concern.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
       "quote": "In the Teams call history, locate the call that incorrectly flagged as \"Scam Suspected\".\nHover over the call without selecting it.\nSelect ... > Report as not a security concern.",
@@ -663,70 +515,191 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Risk assessment: Security & identity, final sentence",
+      "n": 45,
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft has not stated that voice phishing detection produces the Scam Suspected flag described in the call-reporting page.",
+      "claim": "Microsoft does not state whether voice phishing detection produces the Scam Suspected flag.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams voice phishing detection Scam Suspected banner dedicated documentation; VoicePhishingDetection Scam Suspected Defender alerts. Read MC1584670, Set-CsTeamsCallingPolicy, end-user-reporting-teams-calling and submissions-teams; no explicit connection found.",
+      "quote": "Searched: \"voice phishing detection\" \"Scam Suspected\". Opened end-user-reporting-teams-calling and both calling-policy references; read MC1584670. None links that flag specifically to voice phishing detection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need a Microsoft Teams license to use Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product-level Teams licence requirement, with no published feature-specific additional requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "You manage access to Teams at the user level by assigning or removing a Microsoft Teams product license. Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published an additional licence requirement specific to voice phishing detection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" license pricing meter Teams. Opened Manage Teams licenses, Microsoft Teams add-on licenses and both calling-policy references; read the roadmap and MC1584670. No additional feature-specific licence requirement was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap, MC1584670 and VoicePhishingDetection parameter description name no licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" license pricing meter Teams. Read the entire supplied roadmap record and MC1584670, and the VoicePhishingDetection sections of Set-CsTeamsCallingPolicy and New-CsTeamsCallingPolicy; none states a licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a price or meter specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" license pricing meter Teams. Opened Manage Teams licenses, Microsoft Teams add-on licenses, Teams calling overview and both calling-policy references; read MC1584670. No feature-specific price or meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Policy",
+      "type": "applicability",
+      "claim": "Teams calling policies control which calling and call-forwarding features are available to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "In Microsoft Teams, calling policies control which calling and call forwarding features are available to users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Learn says calling policies can be applied at global, group and user levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
+      "quote": "Microsoft Teams Phone supports a wide array of features that you control by policy. For example, traditional calling features, like call hold music, call park, call recording, and more, are all administered through policy. Policies can be applied at a global, group, and user level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The parameter reference does not explain how group-level assignment interacts with VoicePhishingDetection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" detection tenant switch policy group assignment. Read both calling-policy reference descriptions and VoicePhishingDetection sections, Calling policies in Teams and Teams calling overview; the parameter's own reference gives no group-interaction explanation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft describes no separate tenant-wide voice phishing detection switch apart from the calling policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" detection tenant switch policy group assignment; VoicePhishingDetection. Opened both calling-policy references, Calling policies in Teams and Teams settings and policies reference; read MC1584670. No separate tenant-wide switch was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Learn has not published the admin-centre path to VoicePhishingDetection, although MC1584670 identifies the Teams admin center.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"VoicePhishingDetection\" \"Teams admin center\"; VoicePhishingDetection. Opened Calling policies in Teams, Teams settings and policies reference and both calling-policy references; read MC1584670. No route to the specific setting was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Whether a detection alert automatically sends anything to Defender remains undocumented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"voice phishing\" transcript retention processing audit Defender. Read MC1584670, both calling-policy references, submissions-teams and end-user-reporting-teams-calling; the reporting pages describe user submissions, not automatic detection-alert delivery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "MC1584670 identifies November 9 through November 13, 2026 as the window for the expected audit-record change.",
+      "status": "supported",
+      "source": "Message Center post MC1584670",
+      "quote": "Between November 9 and November 13, 2026, your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The historical audit change described in MC1584670 is VoicePhishingDetection changing from BannerAndAudio to None.",
+      "status": "supported",
+      "source": "Message Center post MC1584670",
+      "quote": "your audit records may show the VoicePhishingDetection setting changing from BannerAndAudio to None",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The described audit change may appear even when no administrator changed the setting.",
+      "status": "supported",
+      "source": "Message Center post MC1584670",
+      "quote": "even if no admin in your organization changed it.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The described detection response is a warning, not autonomous termination or restriction of the call.",
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "Microsoft says it made the historical setting change to prepare for opt-in and that the change is expected.",
       "status": "supported",
       "source": "Message Center post MC1584670",
-      "quote": "The warning is informational only. It does not end or restrict the call. It gives the recipient relevant security information so they can decide whether to continue the conversation or end the call.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 61,
-      "where": "Governance controls, final paragraph",
-      "type": "applicability",
-      "claim": "Learn says Teams calling policies can be applied at global, group and user levels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
-      "quote": "traditional calling features, like call hold music, call park, call recording, and more, are all administered through policy. Policies can be applied at a global, group, and user level.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 62,
-      "where": "Governance controls, final paragraph",
-      "type": "absence",
-      "claim": "The VoicePhishingDetection parameter's own reference does not explain its interaction with group-level assignments.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams VoicePhishingDetection tenant wide switch group policy assignment. Read the VoicePhishingDetection sections of Set/New-CsTeamsCallingPolicy and calling-policy assignment guidance; the parameter sections give modes, default and release caveat, not group-assignment interaction.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls, final paragraph",
-      "type": "absence",
-      "claim": "No separate tenant-wide voice-phishing switch beyond the calling-policy setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams VoicePhishingDetection tenant wide switch group policy assignment. Read MC1584670, Set/New-CsTeamsCallingPolicy, teams-calling-policy and settings-policies-reference; no separate switch found.",
+      "quote": "Microsoft made this change to prepare for the opt-in experience, and it is expected. No action is needed.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T02:12:50.038Z",
+    "at": "2026-12-10T14:14:48.999Z",
     "summary": {
       "links": 10,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -742,43 +715,43 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/defender-office-365/submissions-teams",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/user-access",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/cloud-voice-landing-page",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -787,9 +760,9 @@
         "side": "api",
         "governs": "Which alert mode users get for suspected voice phishing on calls",
         "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-CsTeamsCallingPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -835,6 +808,12 @@
       "date": "2026-12-04",
       "status": "verified-with-gaps",
       "version": 5,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 6,
       "model": "gpt-6.1-sol"
     }
   ]

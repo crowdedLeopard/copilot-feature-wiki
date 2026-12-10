@@ -1,0 +1,629 @@
+{
+  "slug": "outlook-multiselect-in-the-new-outlook-and-teams-calendars",
+  "roadmapId": 558857,
+  "title": "Outlook and Teams calendars: select several meetings and appointments at once in new Outlook for Windows and Teams",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "3 blocking findings (claims 27, 36, 37)"
+    ]
+  },
+  "counts": {
+    "claims": 46,
+    "confirmed": 42,
+    "unconfirmed": 4,
+    "contradicted": 0,
+    "blocker": 3,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "Hold: the recovery control's Learn link does not document the named setting, although another cited page does. The sources also do not substantiate the assurance that neither policy affects the Teams calendar. The roadmap details and both PowerShell calls are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Users can select multiple appointments and meetings in the new Outlook for Windows calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select multiple appointments and meetings in the new Outlook for Windows and Teams calendars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Users can select multiple appointments and meetings in the Teams calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select multiple appointments and meetings in the new Outlook for Windows and Teams calendars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Ctrl+click selects individual calendar items.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use Ctrl+click to select individual items",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Shift+click selects a range of calendar events.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "or Shift+click to quickly select a range events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can apply common actions across all selected items.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Once selected, you can take common actions across all selected items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Clicking anywhere outside the selection clears it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Click anywhere outside the selection to clear it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not enumerate which actions count as common actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Once selected, you can take common actions across all selected items. Click anywhere outside the selection to clear it. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: status; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap categorises the item under Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-19T22:15:36.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-19T22:15:36\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this calendar-event multiselect feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"calendar\" \"multiselect\" \"Outlook\"' and 'new Outlook Teams calendar select multiple meetings delete cancellation shared delegated calendars'; opened Outlook and Teams release notes. Results concerned VBA, calendar APIs or other features, not this UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes the new Teams calendar as one unified calendar across new Outlook for Windows, Outlook on the web, Microsoft Places and Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "New calendar in Teams: This feature is designed to be familiar and reliable, as it’s one unified calendar that works across new Outlook for Windows, Outlook on the web, Microsoft Places, and now Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The latest entry in the new Outlook release notes at the time of this check is December 4, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## December 4, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The new Outlook release notes do not list this calendar-event multiselect feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: fetched Release notes for Outlook for Windows (new) for 'multi.?select', 'select multiple', 'Ctrl' and 'Shift'. Matches concern Ctrl+drag copying and Shift+Arrow date selection, not selecting multiple events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; Scope",
+      "type": "default",
+      "claim": "Multiselect is a user-chosen capability with no documented administrator enablement step.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Teams calendar multiselect select multiple events Ctrl Shift click policy Set-OwaMailboxPolicy disable; '\"Teams\" \"calendar\" \"multi-select\" policy'. Read the roadmap's user gestures, policy UI lists and Set-OwaMailboxPolicy; no feature switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No per-feature multiselect switch is documented in the mailbox-policy UI, Exchange PowerShell or Teams policies as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Teams calendar multiselect policy disable; '\"Teams\" \"calendar\" \"multi-select\" policy'; '\"Set-MailboxCalendarConfiguration\" \"multiselect\"'. Opened create/modify mailbox-policy pages; searched Set-OwaMailboxPolicy for multiselect and event-selection terms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Using Outlook with a work or school mailbox requires the correct Microsoft 365 or Office 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The calendar option falls under Outlook's existing product licence, represented by the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence for calendar-event multiselect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Teams calendar multi-select licensing license meter price'; read the Outlook access/licensing prerequisite and licensing-options search excerpts. No result specified a licence for event multiselect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter specific to calendar-event multiselect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Teams calendar multi-select licensing license meter price'; read the Outlook access/licensing prerequisite and licensing-options search excerpts. Results named no event-multiselect meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price or charge for calendar-event multiselect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Teams calendar multi-select licensing license meter price'; read the Outlook access/licensing prerequisite and licensing-options search excerpts. Results gave product licensing, not a separate multiselect price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls: recovery row",
+      "type": "admin-path",
+      "claim": "The printed recovery-setting path is documented by the UI side's linked modify-policy page.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: opened configure-outlook-web-app-mailbox-policy-properties and create-outlook-web-app-mailbox-policy. The linked modify page stops at expandable sections; only the create page names Recover deleted items under Information management. The route itself is supported.",
+      "severity": "blocker",
+      "fix": "Keep the path, but change controls[1].ui.docs and the rendered recovery-row UI Learn link to https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy, which documents Information management > Recover deleted items. Both pages are already in sources."
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; Governance controls: recovery row",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -RecoverDeletedItemsEnabled $true enables the recovery control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "[-Identity] <MailboxPolicyIdParameter>\nThe RecoverDeletedItemsEnabled parameter specifies whether a user can use Outlook Web App to view, recover, or delete permanently items that have been deleted from the Deleted Items folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].governs; Risk assessment: Change & support; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The recovery setting controls viewing and recovering items deleted from Deleted Items in Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Recover deleted items: If set to Enabled, users can view items that have been deleted from the Deleted Items folder and choose whether to recover them to the Deleted Items folder or to delete them permanently using Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls: recovery row",
+      "type": "default",
+      "claim": "RecoverDeletedItemsEnabled is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$true: Users can view, recover, or permanently delete items in Outlook Web App. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting RecoverDeletedItemsEnabled to $false does not stop retention of items deleted from Deleted Items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$false: Users can't view, recover, or permanently delete items in Outlook Web App. Items deleted from the Deleted Items folder in Outlook Web App are still retained.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls: new Outlook access row",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI setting for the policy-level OneWinNativeOutlookEnabled control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"OneWinNativeOutlookEnabled\" \"admin center\"'; opened the enable/disable Outlook access page and create/modify mailbox-policy UI lists. They document PowerShell for this property, not an admin UI control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api; Governance controls: new Outlook access row",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access for mailboxes using that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To enable or disable access to mailboxes in Outlook for Windows in Outlook on the web mailbox policies, use the following syntax:\nSet-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "OneWinNativeOutlookEnabled blocks access to the mailbox in new Outlook as a whole rather than switching off just multiselect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Governance controls: new Outlook access row",
+      "type": "default",
+      "claim": "OneWinNativeOutlookEnabled defaults to blank ($null), equivalent to $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "The default value for the OneWinNativeOutlookEnabled parameter on both cmdlets is blank ($null), which is equivalent to the value $true (users aren't restricted from accessing their work or school mailboxes using Outlook for Windows).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "The Recover deleted items mailbox-policy setting does not affect the Teams calendar.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"RecoverDeletedItemsEnabled\" \"Teams\" calendar'; read the create/modify mailbox-policy pages and Set-OwaMailboxPolicy recovery parameter. They describe Outlook recovery; none states that Teams calendar behaviour is unaffected.",
+      "severity": "blocker",
+      "fix": "Remove 'Neither touches the Teams calendar.' from the paragraph after the controls table. Keep the documented Outlook scope of each control without asserting an unverified exclusion for Teams."
+    },
+    {
+      "n": 37,
+      "where": "controls[2].note; Governance controls: access row and paragraph after table",
+      "type": "applicability",
+      "claim": "OneWinNativeOutlookEnabled does not affect the Teams calendar.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"OneWinNativeOutlookEnabled\" \"Teams\" calendar'; read the Outlook access article and Set-OwaMailboxPolicy parameter. They document Outlook app access but do not state the claimed absence of effects on Teams.",
+      "severity": "blocker",
+      "fix": "In controls[2].note and the rendered row, replace 'Blocks the mailbox in the new Outlook for Windows as a whole, not this feature, and does not affect the Teams calendar.' with 'Blocks the mailbox in the new Outlook for Windows as a whole, not this feature.' Also remove 'Neither touches the Teams calendar.' from the paragraph after the table."
+    },
+    {
+      "n": 38,
+      "where": "Scope: Admin roles; Governance controls: paragraph after table",
+      "type": "role",
+      "claim": "Changing these mailbox policies requires the permissions referenced by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether this UI's bulk deletion of organised meetings sends cancellations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Teams calendar select multiple meetings delete cancellation shared delegated calendars'; opened Outlook release notes. Results describe individual cancellation, Graph or shared-calendar scenarios, not this multiselect UI's bulk-delete semantics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether one multiselection spans shared or delegated calendars displayed side by side.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook Teams calendar select multiple meetings delete cancellation shared delegated calendars'; read sharing/delegation search excerpts and searched the release notes for multiselect. No result described cross-calendar event selection in this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes selecting existing calendar appointments and meetings, without describing new data access.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now select multiple appointments and meetings in the new Outlook for Windows and Teams calendars.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity mechanism.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use Ctrl+click to select individual items, or Shift+click to quickly select a range events. Once selected, you can take common actions across all selected items. Click anywhere outside the selection to clear it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The described workflow consists of a user selecting items and taking an action, not an autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Use Ctrl+click to select individual items, or Shift+click to quickly select a range events. Once selected, you can take common actions across all selected items.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "What's changing: second paragraph; rationale: impact",
+      "type": "behaviour",
+      "claim": "A user who never Ctrl+clicks or Shift+clicks sees no difference.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"calendar\" \"select multiple\" \"single\"' and '\"calendar\" \"multiselect\" \"Outlook\"'; read the roadmap and searched both release notes. They describe selection gestures, not a guarantee of unchanged experience for everyone else.",
+      "severity": "major",
+      "fix": "Replace 'a user who never Ctrl+clicks or Shift+clicks sees no difference' with 'the roadmap does not describe any change to single-click behaviour'. In rationale: impact, replace 'Calendar users notice it only when they Ctrl+click or Shift+click events' with 'The roadmap describes Ctrl+click and Shift+click selection gestures'."
+    },
+    {
+      "n": 45,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The new Outlook release notes say it is currently unavailable in Azure Government, a discrepancy the briefing reports alongside the roadmap clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Outlook for Windows (new) is currently not available in Azure Government.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].scope; controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "Outlook on the web mailbox policies can apply settings to groups of users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Outlook on the web mailbox policies are useful for applying and standardizing settings, for example, attachment settings, for specific groups of users.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T14:14:47.718Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558857",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can view and recover items deleted from the Deleted Items folder in Outlook on the web and new Outlook",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Features",
+          "Manage features",
+          "Information management",
+          "Recover deleted items"
+        ],
+        "missing": [
+          "Recover deleted items"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can view and recover items deleted from the Deleted Items folder in Outlook on the web and new Outlook",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether mailboxes under an Outlook on the web mailbox policy can be opened in new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

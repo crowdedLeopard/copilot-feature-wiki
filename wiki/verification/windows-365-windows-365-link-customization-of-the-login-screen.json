@@ -1,0 +1,729 @@
+{
+  "slug": "windows-365-windows-365-link-customization-of-the-login-screen",
+  "roadmapId": 546245,
+  "title": "Windows 365 Link: company logo, name and wallpaper on the sign-in screen",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "3 blocking findings (claims 28, 39, 52)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 49,
+    "unconfirmed": 3,
+    "contradicted": 0,
+    "blocker": 3,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the settings catalog guidance does not establish how to configure the company logo and name, and its control link omits the Personalization settings. Microsoft documents the branding capability, but the reviewed sources do not explicitly establish the claimed unchanged-by-default behavior.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products, roadmapId; title",
+      "type": "record",
+      "claim": "Roadmap item 546245 concerns Windows 365 Link login-screen customization in Windows 365.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 546245, \"title\": \"Windows 365: Windows 365 Link - Customization of the login screen\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-17T23:15:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-17T23:15:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: opening paragraph",
+      "type": "behaviour",
+      "claim": "Windows 365 Link devices connect users to Windows 365 Cloud PCs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/requirements",
+      "quote": "Windows 365 Link devices can only be used to connect to Windows 365 Cloud PCs that have Entra ID single sign-on (SSO) enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Administrators can display an organization's company logo on the Windows 365 Link sign-in screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Using Personalization CSP in Microsoft Intune, organizations can now:\n- Display company logo across managed devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Administrators can display an organization's company name on the Windows 365 Link sign-in screen.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Using Personalization CSP in Microsoft Intune, organizations can now:\n- Display company logo across managed devices\n- Display company name across managed devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Windows 365 Link sign-in screens can display the organization's background wallpaper.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Windows 365 Link sign-in screens can now display your organization’s background wallpaper.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Devices; front matter: changes",
+      "type": "date",
+      "claim": "Logo and name support arrived in April 2026, build 26200.8246.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "support for your organization’s name and logo (available since April 2026, Build 26200.8246)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Devices; front matter: changes",
+      "type": "date",
+      "claim": "Wallpaper support arrived in August 2026, build 26200.9168.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "wallpaper (available starting August 2026, Build 26200.9168)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: August build; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The branding experience automatically scales across all screens and monitors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "The experience automatically scales across all screens and monitors for a consistent, full-screen experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "summary; What's changing; Cost and licensing: Licence",
+      "type": "applicability",
+      "claim": "Microsoft documents configuring Link company branding using the Personalization configuration service provider in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Using Personalization CSP in Microsoft Intune, organizations can now:\n- Display company logo across managed devices\n- Display company name across managed devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: CSP nodes; controls[0].note",
+      "type": "behaviour",
+      "claim": "The Personalization CSP defines CompanyLogoUrl, CompanyName, DesktopImageUrl and LockScreenImageUrl.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/personalization-csp",
+      "quote": "The following list shows the Personalization configuration service provider nodes:\n- ./Vendor/MSFT/Personalization\n    - CompanyLogoStatus\n    - CompanyLogoUrl\n    - CompanyName\n    - DesktopImageStatus\n    - DesktopImageUrl\n    - LockScreenImageStatus\n    - LockScreenImageUrl",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: CSP description",
+      "type": "applicability",
+      "claim": "The CSP reference limits its company branding on the sign-in screen to BootToCloud mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/personalization-csp",
+      "quote": "The Personalization CSP can set the lock screen, desktop background images and company branding on sign-in screen (BootToCloud mode only).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Link branding assets must be hosted on publicly accessible HTTP or HTTPS endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Branding assets must be hosted on publicly accessible endpoints (HTTP/HTTPS), local disk, or script‑based installation isn’t supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: image hosting",
+      "type": "behaviour",
+      "claim": "Local-disk installation of branding assets is not supported on Link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Branding assets must be hosted on publicly accessible endpoints (HTTP/HTTPS), local disk, or script‑based installation isn’t supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: image hosting",
+      "type": "behaviour",
+      "claim": "Script-based installation of branding assets is not supported on Link.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Branding assets must be hosted on publicly accessible endpoints (HTTP/HTTPS), local disk, or script‑based installation isn’t supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "Supported branding image formats include .jpg, .jpeg and .png.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Supported image formats include: .jpg, .jpeg, and .png.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "CompanyName has a maximum length of 30 characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/personalization-csp",
+      "quote": "This represents the name of the company. It can be at most 30 characters long.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: final CSP sentence",
+      "type": "behaviour",
+      "claim": "Setting the Personalization image policies prevents the user from changing the image.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/personalization-csp",
+      "quote": "Setting these policies also prevents the user from changing the image.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "CompanyLogoStatus, DesktopImageStatus and LockScreenImageStatus report download/copy failures and unsupported URL schemes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/client-management/mdm/personalization-csp",
+      "quote": "3 - Download/Copy failed. 4 - Unknown file type. 5 - Unsupported Url scheme. 6 - Max retry failed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "A DesktopImageUrl policy can change the desktop image on other targeted Windows PCs, not just Link devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/background/",
+      "quote": "Personalization | Desktop Image Url | An http or https URL to a jpg, jpeg, or png image file.\n\nAssign the policy to a group that contains as members the devices or users that you want to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "A LockScreenImageUrl policy can change the lock screen image on other targeted Windows PCs, not just Link devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/background/",
+      "quote": "Personalization | Lock Screen Image Url | An http or https URL to a jpg, jpeg, or png image file.\n\nAssign the policy to a group that contains as members the devices or users that you want to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The cited settings-catalog page documents the printed route through Add settings to the Personalization control.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Personalization in the cited settings-catalog page; opened that page and windows/configuration/background/. The former ends at choosing a category; the latter documents Personalization and its Desktop Image Url and Lock Screen Image Url settings.",
+      "severity": "blocker",
+      "fix": "Set controls[0].ui.docs and the corresponding rendered UI Learn link to https://learn.microsoft.com/windows/configuration/background/. That page documents the Personalization category and its image settings; the existing settings-catalog source supplies the earlier navigation. Do not treat this correction as evidence that the category contains the company logo or company name."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings creates a settings-catalog policy setting using settingInstance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+      "quote": "POST /deviceManagement/configurationPolicies/{deviceManagementConfigurationPolicyId}/settings\n\nsettingInstance | deviceManagementConfigurationSettingInstance | Setting Instance",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Scope; Governance guidance: At rollout; Governance controls",
+      "type": "role",
+      "claim": "The settings-catalog creation instructions require at least the Policy and Profile Manager built-in role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/mem/intune/configuration/settings-catalog",
+      "quote": "Sign in to the Microsoft Intune admin center with an account that has at least the Policy and Profile Manager built-in role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "The Link filter is created through Intune Tenant administration > Filters > Create > Managed devices, selecting Windows 10 and later and the Property field.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+      "quote": "Tenant administration > Filters > Create > Managed devices.\nFor Platform, select Windows 10 and later > Next.\nProperty: operatingSystemSKU (Operating System SKU).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; controls[1].note; Governance controls: second row",
+      "type": "command",
+      "claim": "POST /beta/deviceManagement/assignmentFilters creates an assignment filter whose rule property defines the filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/deviceManagement/assignmentFilters\n\nrule | String | Rule definition of the assignment filter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Link filter uses the operatingSystemSKU property.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+      "quote": "Property: operatingSystemSKU (Operating System SKU).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Link filter uses the Equals operator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+      "quote": "Operator: Equals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "The Link filter value is WCPC (Windows CPC (210)).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+      "quote": "Value: WCPC (Windows CPC (210)).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Applying the Link assignment filter to a branding policy's assignment can limit the policy to Link devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/mem/intune/fundamentals/filters-supported-workloads",
+      "quote": "| Custom | ![](../../media/icons/16/check.svg) |\n| Settings catalog | ![](../../media/icons/16/check.svg) |",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/mem/intune/fundamentals/filters-supported-workloads to sources: it explicitly confirms assignment-filter support for Windows settings-catalog and custom configuration profiles."
+    },
+    {
+      "n": 37,
+      "where": "controls[0].scope; Governance controls: first row",
+      "type": "applicability",
+      "claim": "The image policy can be scoped to a group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/background/",
+      "quote": "Assign the policy to a group that contains as members the devices or users that you want to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].scope; Governance controls: second row",
+      "type": "applicability",
+      "claim": "The assignment filter is a tenant administration object that can be used on policy assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+      "quote": "Tenant administration > Filters > Create > Managed devices.\nThis new filter can now be used on various policy assignments to include or exclude Windows 365 Link devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk, impact",
+      "type": "default",
+      "claim": "Branding is admin-opt-in and nothing changes on the sign-in screen until an administrator assigns the Personalization settings.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Windows 365 Link\" \"branding\" \"default\"; opened Link release notes, Personalization CSP and background configuration. They describe configuring branding and applying policies, but do not explicitly state the feature's arrival/default behavior.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace \"Nothing changes on the sign-in screen until an administrator assigns the Personalization settings\" with \"Microsoft has not explicitly stated what happens on arrival; no source reviewed says existing sign-in branding changes automatically.\" In the summary and risk/impact rationales, remove assertions that nothing changes or branding appears only after administrator action. Keep review and the low ratings as editorial judgements about this cosmetic capability."
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The branding capability sits within the existing licensing requirements for Windows 365 Link rather than a documented separate entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/requirements",
+      "quote": "Windows 365 Link works with Windows 365 Enterprise/Windows 365 Flex and Windows 365 Business (Note: Windows 365 Link requires Intune).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Link works with Windows 365 Enterprise/Windows 365 Flex and Windows 365 Business.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/requirements",
+      "quote": "Windows 365 Link works with Windows 365 Enterprise/Windows 365 Flex and Windows 365 Business",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Windows 365 Link already requires Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/requirements",
+      "quote": "Note: Windows 365 Link requires Intune",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The managed Link devices are enrolled in Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/requirements",
+      "quote": "Windows 365 Link devices enroll for management with Intune during the Out of Box Experience (OOBE).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a separate licence for Link sign-in branding at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows 365 Link\" \"branding\" \"license\"; Windows 365 Link sign in branding personalization company logo name wallpaper license price meter default. Read Link requirements, overview, release notes and Personalization CSP; no separate branding licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No feature-specific branding meter is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows 365 Link\" \"branding\" \"meter\" \"price\". Read Link requirements, overview, release notes, Personalization CSP and the returned Windows 365 billing excerpt; no sign-in branding meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate sign-in branding price is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows 365 Link\" \"branding\" \"meter\" \"price\". Read Link requirements, overview, release notes, Personalization CSP and returned Windows 365 service-description excerpts; no separate branding price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: prose after table",
+      "type": "admin-path",
+      "claim": "The settings catalog Personalization category contains Desktop Image Url.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/background/",
+      "quote": "To configure devices with Microsoft Intune, create a Settings catalog policy and use the following settings:\nPersonalization | Desktop Image Url",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: prose after table",
+      "type": "admin-path",
+      "claim": "The settings catalog Personalization category contains Lock Screen Image Url.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/configuration/background/",
+      "quote": "To configure devices with Microsoft Intune, create a Settings catalog policy and use the following settings:\nPersonalization | Lock Screen Image Url",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: prose after table",
+      "type": "admin-path",
+      "claim": "CompanyLogoUrl and CompanyName can be supplied as Personalization CSP OMA-URI settings in an Intune custom policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/device-configuration/templates/configure-custom-settings-windows",
+      "quote": "Windows client custom profiles use Open Mobile Alliance Uniform Resource Identifier (OMA-URI) settings to configure different features.\nTo work with Intune, the setting must support the Add, Replace, and Get operations.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/intune/device-configuration/templates/configure-custom-settings-windows to sources alongside the already cited Personalization CSP reference. The latter documents ./Vendor/MSFT/Personalization/CompanyLogoUrl and ./Vendor/MSFT/Personalization/CompanyName, both with Add, Delete, Get and Replace access."
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: final sentence; Open questions: wallpaper node",
+      "type": "absence",
+      "claim": "The Link release notes do not identify which Personalization node supplies the sign-in wallpaper.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Windows 365 Link\" \"wallpaper\" \"Personalization\"; searched the fetched Link release notes for branding, wallpaper and Personalization. Read August and April entries, CSP reference and Link CSP support; no wallpaper-node mapping found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters: hosting; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The required public branding image endpoints expose the images to people who have their addresses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/link/whats-new",
+      "quote": "Branding assets must be hosted on publicly accessible endpoints (HTTP/HTTPS)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].governs; Governance guidance: At rollout; Cost and licensing: Indirect costs; rationale: cost",
+      "type": "applicability",
+      "claim": "One settings catalog Personalization policy provides the logo, company name and image settings needed for the complete Link sign-in branding.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"CompanyLogoUrl\" \"settings catalog\"; Windows 365 Link CompanyLogoUrl CompanyName Intune settings catalog custom. Opened settings catalog, Windows background configuration, Personalization CSP and custom settings; no catalog mapping for CompanyLogoUrl or CompanyName found.",
+      "severity": "blocker",
+      "fix": "Narrow controls[0].governs and its rendered heading to \"Desktop and lock screen background images (Personalization settings)\". In that row's note, remove the CompanyLogoUrl and CompanyName sentence; retain their supported custom-policy explanation after the table. Replace the At rollout policy-building bullet with \"Configure the required Personalization CSP values in Intune.\" Replace \"one settings catalog policy\" in Indirect costs and the cost rationale with \"the required Intune policies\". Do not claim that the generic settings-catalog Graph operation establishes support for the company logo or company name."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T14:14:48.494Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=546245",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/link/whats-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/client-management/mdm/personalization-csp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/configuration/background/",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/link/requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/mem/intune/configuration/settings-catalog",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which logo, company name and images Windows 365 Link shows at sign-in (Personalization settings)",
+        "docs": "https://learn.microsoft.com/mem/intune/configuration/settings-catalog",
+        "reachable": true,
+        "segments": [
+          "Devices",
+          "Manage devices",
+          "Configuration",
+          "Create",
+          "New policy",
+          "Platform",
+          "Windows 10 and later",
+          "Profile type",
+          "Settings catalog",
+          "Create",
+          "Configuration settings",
+          "Add settings",
+          "Personalization"
+        ],
+        "missing": [
+          "Personalization"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which logo, company name and images Windows 365 Link shows at sign-in (Personalization settings)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-deviceconfigv2-devicemanagementconfigurationsetting-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/configurationPolicies",
+        "found": false
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Limiting the branding policy to Windows 365 Link devices (assignment filter)",
+        "docs": "https://learn.microsoft.com/windows-365/link/create-intune-filter",
+        "reachable": true,
+        "segments": [
+          "Tenant administration",
+          "Filters",
+          "Create",
+          "Managed devices",
+          "Platform",
+          "Windows 10 and later",
+          "Property"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Limiting the branding policy to Windows 365 Link devices (assignment filter)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-policyset-deviceandappmanagementassignmentfilter-create?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/deviceManagement/assignmentFilters",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

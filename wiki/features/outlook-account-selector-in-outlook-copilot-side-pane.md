@@ -17,7 +17,7 @@ impact: "low"
 defaultState: "on"
 action: "none"
 licensing:
-  model: "mixed"
+  model: "unknown"
   notes: "Copilot Chat in Outlook is part of Copilot Chat (Basic), included with eligible Microsoft 365 licences; Microsoft 365 Copilot (Premium) is the add-on licence. Microsoft publishes no licence specific to the selector and does not define a Copilot-enabled account."
 audiences: ["m365-admin","change-adoption"]
 tags: ["outlook","new-outlook","outlook-calendar","copilot-chat","m365-copilot","auditing"]
@@ -90,19 +90,23 @@ changes:
     note: "New briefing: account dropdown in the Calendar Copilot side pane in new Outlook, with the mailbox policy settings that decide which accounts users can add."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the licensing model to Not yet published and reworded the cost rationale: Microsoft does not say which licences make an account Copilot-enabled for the selector."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 47
-  unconfirmed: 1
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "151dd7e7a1088a2609963e398817410e"
+  attempts: 0
+  hash: "6951626f96ccde16b53afedb5d06d5db"
 ---
 
 ## What's changing
@@ -192,12 +196,12 @@ Copilot interactions are logged as part of Audit (Standard), with no extra confi
 
 <!-- rationale
 risk: Low. The dropdown chooses among Copilot-enabled accounts already added to new Outlook and describes no new data access; which accounts can be added is governed by existing mailbox policy settings.
-cost: Low. Microsoft publishes no licence or charge specific to the selector; it sits inside Copilot in Outlook, covered by Copilot Chat (Basic) or the Microsoft 365 Copilot add-on. The cost is help-desk and admin time.
+cost: Low. Microsoft publishes no licence or charge specific to the selector; the release notes do not identify which licences make an account Copilot-enabled for the dropdown. The known cost is help-desk and admin time.
 impact: Low. Only users who have more than one Copilot-enabled account added to new Outlook see the dropdown, and only in the Copilot side pane in Calendar.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: licensing.model; rationale: cost / licensing: The selector has mixed licensing coverage through Copilot Chat (Basic) or the Microsoft 365 Copilot add-on. | Found: Searched: Copilot-enabled Outlook license; Outlook Copilot Calendar pane license; 559991 licensing; Copilot Chat Outlook multiple accounts. Opened selector release notes, Copilot overview and license options; none identifies the qualifying licences for the selector. | Fix: Set licensing.model to 'unknown', retaining the general product licensing notes and their selector-eligibility caveat. Replace the cost rationale with: 'Low. Microsoft publishes no licence or charge specific to the selector; the release notes do not identify which licences make an account Copilot-enabled for the dropdown. The known cost is help-desk and admin time.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown because no selector-specific entitlement is published. | Found: Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. | Fix: Set licensing.model to included under the standard's product-level entitlement rule. Keep the existing licensing notes identifying Copilot Chat (Basic) and Microsoft 365 Copilot (Premium), including the qualification that Microsoft has not defined which accounts qualify for this selector. This does not establish that every Basic account qualifies. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 -->

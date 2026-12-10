@@ -1,0 +1,946 @@
+{
+  "slug": "vdi",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Virtual desktop infrastructure (VDI): how Teams media optimisation works in a virtual desktop, and who controls it",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "4 blocking findings (claims 11, 32, 37, 63)"
+    ]
+  },
+  "counts": {
+    "claims": 74,
+    "confirmed": 67,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 4,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: the networking explanation overlooks screen sharing that originates on the virtual machine and omits required endpoint connectivity. The Citrix prerequisite needs its documented version exception, and Microsoft now documents Teams VDI policy resources in Microsoft Graph Tenant Configuration Management.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What it is: definition",
+      "type": "behaviour",
+      "claim": "VDI hosts the user's desktop on a virtual machine on premises or in the cloud and provides remote access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+      "quote": "A VDI hosts desktop environments on a centralized server infrastructure and facilitates remote connections to them for end-users on request.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is: modes table",
+      "type": "behaviour",
+      "claim": "Teams optimisation can offload calls and meetings to a media engine on the user's device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "When activated, media optimization offloads Teams media traffic to the user's local client, reducing latency and improving reliability for Teams media workloads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is: modes table, WebRTC",
+      "type": "behaviour",
+      "claim": "WebRTC optimisation processes media on the user's device through the VDI vendor's stack.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/virtual-desktop/teams-on-avd",
+      "quote": "To redirect calling and meeting functionality to the local device, Azure Virtual Desktop uses an extra component. This component is either SlimCore or the WebRTC Redirector Service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is: modes table; Governance controls: WebRTC",
+      "type": "applicability",
+      "claim": "WebRTC optimisation is controlled through Citrix Studio, the VMware/Omnissa HTML5 ADMX template or the AVD/Windows 365 registry setting, rather than the SlimCore policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "where WebRTC optimization was disabled using the VDI Partner's policy engine",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is: modes table; Why it matters",
+      "type": "behaviour",
+      "claim": "When optimisation is unavailable, Teams falls back to server-side multimedia rendering on the virtual machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Users in this scenario will revert to server-side rendering, where all the multimedia is handled by the virtual machine with no offloading to the endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is: architecture",
+      "type": "behaviour",
+      "claim": "Microsoft describes the new VDI solution as a new architecture for optimising multimedia delivery in virtual desktops.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The new VDI solution for Teams is a new architecture for optimizing the delivery of multimedia workloads in virtual desktops.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is: architecture, bridge",
+      "type": "behaviour",
+      "claim": "The bridge is a server-side virtual channel module bundled with Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Teams vdiBridge | Server-side virtual channel module. | New version with every Teams version. | | Bundled with Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is: architecture, plugin",
+      "type": "behaviour",
+      "claim": "Windows App, Citrix Workspace app, Horizon Client and Amazon WorkSpaces load the client-side plugin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The RDP/HDX/Blast/DVC protocol transports the request to the VDI Client (Windows App, Citrix Workspace app, Horizon Client, or Amazon WorkSpaces) that previously loaded MsTeamsPlugin (client-side virtual channel component).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is: architecture, download",
+      "type": "behaviour",
+      "claim": "The client-side plugin downloads SlimCore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Client-side VC dll. Responsible also for SlimCore download and clean-up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is: architecture, SlimCore",
+      "type": "behaviour",
+      "claim": "SlimCore is a media engine delivered as an MSIX package hosted on Microsoft's public CDN.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Media engine (operating system specific, not VDI vendor specific). MSIX package hosted on Microsoft's public Content Delivery Network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is: MsTeamsVdi.exe; Why it matters: networking",
+      "type": "behaviour",
+      "claim": "MsTeamsVdi.exe makes all call and meeting network connections on the device, so media leaves the user's network rather than the data centre.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2#screen-sharing",
+      "quote": "For Omnissa, Amazon or for MAC (Citrix or AVD/W365), the sharing is done directly between the user's virtual machine -the presenter- and the other peer -viewer- or conference server",
+      "severity": "blocker",
+      "fix": "Replace the all-connections statement with 'MsTeamsVdi.exe handles offloaded call and meeting traffic on the device.' Qualify the networking paragraph with 'Outgoing screen sharing originates on the virtual machine for Omnissa, Amazon and Mac endpoints on Citrix or AVD/Windows 365; VM-side screen sharing is also in public preview for Windows endpoints on Citrix and AVD/Windows 365.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#screen-sharing."
+    },
+    {
+      "n": 12,
+      "where": "What it is: supported Windows devices",
+      "type": "availability",
+      "claim": "The new optimisation supports Windows endpoints on AVD/Windows 365, Citrix, Omnissa and Amazon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The new optimization supports Windows endpoints for AVD/W365, Citrix, Omnissa and Amazon.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is: supported Mac devices",
+      "type": "availability",
+      "claim": "Mac endpoints are supported on AVD/Windows 365 and Citrix.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Mac is only supported on AVD/W365 and Citrix.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is: roaming",
+      "type": "behaviour",
+      "claim": "When roaming between endpoints, Teams attempts SlimCore first, then WebRTC if the endpoint does not support SlimCore.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Teams tries to optimize the user with SlimCore if possible, and if the endpoint doesn't support it, WebRTC optimization is attempted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is: browsers",
+      "type": "availability",
+      "claim": "Web browsers do not support Teams optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+      "quote": "Web browsers don't support Microsoft Teams optimization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: Endpoint Privilege Management example",
+      "type": "applicability",
+      "claim": "Endpoint Privilege Management supports single-session Azure Virtual Desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management supports the following virtual platforms: Azure Virtual Desktop (AVD) single-session virtual machines (VMs)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Cost and licensing: indirect compute cost",
+      "type": "behaviour",
+      "claim": "Unoptimised event attendees impose high CPU, RAM and virtual-channel bandwidth consumption on the virtual desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "hence they default to server-side rendering, incurring in high resource consumption on the virtual desktop (mostly CPU, RAM, and virtual channel bandwidth)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters: 1080p",
+      "type": "availability",
+      "claim": "1080p video is listed as available with the new optimisation but not WebRTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "1080p | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters: QoS",
+      "type": "availability",
+      "claim": "Quality of Service is listed as available with the new optimisation but not WebRTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Quality of Service | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters: presenter mode",
+      "type": "availability",
+      "claim": "Presenter mode is listed as available with the new optimisation but not WebRTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Presenter mode | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters: media bypass",
+      "type": "availability",
+      "claim": "Media bypass is listed as available with the new optimisation but not WebRTC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Media bypass, Location-based routing, Operator Connect | Yes | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Why it matters: default",
+      "type": "default",
+      "claim": "VDI2Optimization defaults to Enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "VDI2Optimization: Enabled (default value)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: Global policy",
+      "type": "default",
+      "claim": "The policy is enabled by default at the Global organisation-wide level.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "it's enabled by default at a Global org-wide level",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Why it matters: vendor policies",
+      "type": "applicability",
+      "claim": "Microsoft describes the Teams VDI policy argument as the only configuration point for SlimCore eligibility, not the vendor's WebRTC policy engine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This policy now has an additional argument as the only configuration point to control whether or not a user can get the new optimization mode based on SlimCore.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: separate optimisation charge",
+      "type": "absence",
+      "claim": "Microsoft's Teams VDI pages do not state a separate licence or charge for the optimisation itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams SlimCore VDI optimization licensing additional license price cost; \"Teams VDI\" \"license\". Opened vdi-2, teams-client-vdi-requirements-deploy and user-access; found Teams licensing and Premium backgrounds, not a separate optimisation licence or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: organisational backgrounds",
+      "type": "licensing",
+      "claim": "Organisational custom backgrounds with the new optimisation require Teams Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Organizational custom backgrounds | Yes (Teams Premium license required) | No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risks and limits: Conditional Access; What to check",
+      "type": "applicability",
+      "claim": "Conditional Access with CAE and strict location enforcement can cause repeated sign-in prompts for SlimCore users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "In VDI environments where the new optimization is used alongside Conditional Access policies with Continuous Access Evaluation (CAE) and strict location enforcement, users may experience repeated Teams sign-in prompts or failed calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risks and limits: Conditional Access, calls",
+      "type": "behaviour",
+      "claim": "The same CAE strict-location configuration can cause failed calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "users may experience repeated Teams sign-in prompts or failed calls because authentication requests are evaluated against the endpoint (client) IP rather than the VM host IP",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risks and limits: Conditional Access, IP evaluation",
+      "type": "behaviour",
+      "claim": "Authentication in this scenario is evaluated against the endpoint IP rather than the VM host IP.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "authentication requests are evaluated against the endpoint (client) IP rather than the VM host IP, causing access to be blocked when connecting from untrusted networks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risks and limits: Conditional Access, by design",
+      "type": "behaviour",
+      "claim": "Microsoft calls this authentication behaviour by design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "This behavior is by design and reflects stricter enforcement compared to WebRTC-based optimization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risks and limits: MSIX; What to check",
+      "type": "applicability",
+      "claim": "Endpoint Group Policy must permit installation of the SlimCore MSIX packages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "GPOs must not block MSIX installations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risks and limits: network paths; What to check",
+      "type": "applicability",
+      "claim": "The connectivity requirements and checklist identify endpoint IDs 11, 12, 47 and 127 without the additional required endpoints.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2#networking-considerations",
+      "quote": "ID 184 is also required.",
+      "severity": "blocker",
+      "fix": "Replace the connectivity sentence and matching checklist item with 'Confirm endpoint connectivity to Microsoft 365 endpoint IDs 11, 12, 47, 69, 127 and 184 using the protocols and ports in Microsoft's current endpoint tables.' The cited VDI networking table marks 69 and 184 as required as well."
+    },
+    {
+      "n": 33,
+      "where": "Risks and limits: VPNs",
+      "type": "behaviour",
+      "claim": "Microsoft does not recommend VPNs for Teams media traffic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "VPN network. Not recommended for media traffic.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risks and limits: packet shapers",
+      "type": "behaviour",
+      "claim": "Packet inspection or shaping can significantly degrade Teams media quality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Any kind of packet sniffer, packet inspection, proxies, or packet shaper devices aren't recommended for Teams media traffic and might degrade quality significantly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits: QoS marking",
+      "type": "applicability",
+      "claim": "Endpoint-based QoS marking for offloaded media must target MsTeamsVdi.exe.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Any endpoint-based marking must be applied to MsTeamsVdi.exe, the process that handles all multimedia offloading on the user's device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits: QoS, wrong process consequence",
+      "type": "behaviour",
+      "claim": "A process-matching QoS rule aimed at the wrong executable does not prioritise the offloaded call traffic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/qos-in-teams-clients",
+      "quote": "This setting instructs the policy to prioritize only matching traffic from the Teams client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits: Citrix allow list; What to check",
+      "type": "applicability",
+      "claim": "Citrix administrators must configure the Virtual channels allow list as a prerequisite, without a version exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2#citrix-virtual-channel-allow-list",
+      "quote": "VDA 2603 or higher now allows the three virtual channels by default, without requiring the specific configuration of the Citrix Studio policy ('Allowed').",
+      "severity": "blocker",
+      "fix": "Qualify the Citrix prerequisite with 'VDA 2603 or higher allows the three Teams virtual channels by default and does not require this specific Citrix Studio policy configuration.' Change the checklist item to 'Verify that the Citrix Teams virtual channels are allowed; VDA 2603 or higher allows them by default.'"
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits: town halls; Open questions",
+      "type": "availability",
+      "claim": "Town hall attendee optimisation is in public preview for Windows endpoints.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Townhall optimization is now in public preview for Windows endpoints.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits: town halls, outside preview",
+      "type": "behaviour",
+      "claim": "Outside the attendee optimisation preview, large-event attendees render server-side and eCDN/P2P traffic runs on the VMs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Therefore, Microsoft eCDN and Peer-to-Peer (P2P) traffic are carried out on the virtual machines themselves, since there's no offloading possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits: outdated clients, alerts",
+      "type": "behaviour",
+      "claim": "Teams versions older than 60 days display in-app alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+      "quote": "if a Teams version is older than 60 days, in-app alerts will be displayed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits: outdated clients, blocking",
+      "type": "behaviour",
+      "claim": "Teams versions older than 90 days show blocking pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+      "quote": "for versions older than 90 days, users will see blocking pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits: misread reports, VdiMode",
+      "type": "behaviour",
+      "claim": "CQD's SlimCore VdiMode value includes optimised and unoptimised fallback sessions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "the dimension 'Second Client VDI Mode' VdiMode value (x2xx) represents both VDI SlimCore Optimized and VDI SlimCore Not Connected (Unoptimized Fallback).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits: misread reports, accurate dimension",
+      "type": "behaviour",
+      "claim": "Second Client VDI Is Optimized is the appropriate dimension for distinguishing actual optimisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "The dimension 'Second Client VDI Is Optimized' is the accurate way to display if the user was optimized or not",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -VDI2Optimization Disabled disallows SlimCore/VDI 2.0 optimisation for users governed by that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "PS C:\\> Set-CsTeamsVdiPolicy -Identity RestrictedUserPolicy -VDI2Optimization \"Disabled\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].ui; Governance controls: admin center absence",
+      "type": "absence",
+      "claim": "A Teams admin center switch for VDI2Optimization is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI policy VDI2Optimization DisableCallsAndMeetings DisableAudioVideoInCallsAndMeetings Teams admin center assign policy UI; \"Teams VDI policy\" \"admin center\". Opened vdi-2, Set-CsTeamsVdiPolicy and Teams settings and policies reference; no VDI2Optimization UI path found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy -Identity <user> -PolicyName <policy name> assigns a Teams VDI policy to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+      "quote": "PS C:\\> Grant-CsTeamsVdiPolicy -identity \"Ken Myer\" -PolicyName RestrictedUserPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].note: groups",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy accepts -Group and -Rank for group assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+      "quote": "GrantToGroup\nGrant-CsTeamsVdiPolicy\n    [[-PolicyName] <String>]\n    [-Group] <String>\n    -Rank <Int32>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note: tenant",
+      "type": "command",
+      "claim": "Grant-CsTeamsVdiPolicy accepts -Global for tenant-wide policy assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+      "quote": "When you use this cmdlet without specifying a user identity, the policy applies to all users in your tenant. To skip a warning when you do this operation, specify \"-Global\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "A Teams admin center route for assigning the Teams VDI policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI policy assign admin center VdiPolicy policy type group assignment. Opened Grant-CsTeamsVdiPolicy, vdi-2, Assign policies to users and groups, and Teams settings and policies reference; no VDI-policy-specific UI route found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].api; summary; What to check",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -DisableCallsAndMeetings $true prevents non-optimised users making calls, joining meetings and screen sharing from chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "Set this to TRUE to disallow a non-optimized user to make calls, join meetings, and screen share from chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "An admin UI for DisableCallsAndMeetings in the Teams VDI policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI policy VDI2Optimization DisableCallsAndMeetings DisableAudioVideoInCallsAndMeetings Teams admin center assign policy UI. Opened vdi-2, Set-CsTeamsVdiPolicy and Teams settings and policies reference; no VDI DisableCallsAndMeetings UI found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note; Governance controls: defaults",
+      "type": "default",
+      "claim": "DisableCallsAndMeetings defaults to False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "DisableCallsAndMeetings: False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api; summary; What to check",
+      "type": "command",
+      "claim": "Set-CsTeamsVdiPolicy -Identity <policy name> -DisableAudioVideoInCallsAndMeetings $true disallows person-to-person audio and video calls for non-optimised users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "Set this to TRUE to disallow a non-optimized user to hold person-to-person audio and video calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "An admin UI for DisableAudioVideoInCallsAndMeetings in the Teams VDI policy is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams VDI policy VDI2Optimization DisableCallsAndMeetings DisableAudioVideoInCallsAndMeetings Teams admin center assign policy UI. Opened vdi-2, Set-CsTeamsVdiPolicy and Teams settings and policies reference; no VDI DisableAudioVideoInCallsAndMeetings UI found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].note; Governance controls: defaults",
+      "type": "default",
+      "claim": "DisableAudioVideoInCallsAndMeetings defaults to False.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "DisableAudioVideoInCallsAndMeetings: False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].note: meeting attendance",
+      "type": "behaviour",
+      "claim": "DisableAudioVideoInCallsAndMeetings still allows the user to join a meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "A user can still join a meeting",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note: screen sharing",
+      "type": "behaviour",
+      "claim": "DisableAudioVideoInCallsAndMeetings still permits screen sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "A user can still join a meeting and share screen from chat and join a meeting and share a screen and move their audio to a phone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[3].note: telephone audio",
+      "type": "behaviour",
+      "claim": "The user can move meeting audio to a phone when DisableAudioVideoInCallsAndMeetings is set.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+      "quote": "join a meeting and share a screen and move their audio to a phone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].ui; What to check",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Best practice configurations > Optimize for virtual desktop environment shows locations and users on unoptimised VDI connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "In the left navigation of the Teams admin center, go to Meetings > Best practice configurations. To view unoptimized VDI streams, select Optimize for virtual desktop environment in the Best practice configurations table.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "An API for viewing or exporting this dashboard's unoptimised VDI locations and user list is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams best practice configurations unoptimized VDI user list export Microsoft Graph API; \"best practice\" \"VDI\" \"API\" \"export\". Opened best-practice-dashboard, Teams Graph API overview and teamsUserConfiguration; no corresponding dashboard export operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[4].note; Governance controls: export roles",
+      "type": "role",
+      "claim": "Supported export roles are Teams Administrator, Teams Communications Administrator, Teams Communications Support Engineer, Teams Telephony Administrator, Teams Reader, Global Administrator and Global Reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Teams Administrator\nTeams Communications Administrator\nTeams Communications Support Engineer\nTeams Telephony Administrator\nTeams Reader\nGlobal Administrator\nGlobal Reader",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "controls[4].note; Governance controls: administrative units",
+      "type": "role",
+      "claim": "Exporting the user list is not supported for administrative-unit-scoped administrators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+      "quote": "Downloading the user list isn't currently supported for administrators who are scoped to an administrative unit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: only PowerShell; Open questions: Graph equivalent",
+      "type": "absence",
+      "claim": "Microsoft documents the Teams VDI policy only through PowerShell and has not documented a Microsoft Graph equivalent.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/utcm-teams-resources#vdipolicy-resource-type",
+      "quote": "This resource implements Teams VDI Policies.\nDisableAudioVideoInCallsAndMeetings | Write | Boolean | Disables Audio and Video in Calls and Meeting.\nDisableCallsAndMeetings | Write | Boolean | Disables Calls and Meetings.",
+      "severity": "blocker",
+      "fix": "Remove 'only' from the PowerShell sentence, leaving 'Microsoft documents the Teams VDI policy through the MicrosoftTeams PowerShell module'. Narrow the Graph open question to 'Will Microsoft document a Microsoft Graph control for VDI2Optimization?' The TCM vdiPolicy resource already documents the two call-restriction properties, but does not list VDI2Optimization. Do not change the valid PowerShell calls."
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: policy cmdlets",
+      "type": "command",
+      "claim": "The Teams VDI policy has New-, Set-, Grant-, Get- and Remove-CsTeamsVdiPolicy cmdlets in the MicrosoftTeams module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "New-CsTeamsVdiPolicy\nGrant-CsTeamsVdiPolicy\nSet-CsTeamsVdiPolicy\nRemove-CsTeamsVdiPolicy\nGet-CsTeamsVdiPolicy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Governance controls: unassigned users",
+      "type": "behaviour",
+      "claim": "Users with no explicitly assigned VDI policy fall back to the organisation's default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Users with no explicitly assigned policy fall back to the default policy in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: monitoring JSON, status",
+      "type": "behaviour",
+      "claim": "vdi_connection_info.json on the VM records session optimisation status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "this file in the virtual machine contains information about the current and last session, such as optimization status, peripherals, and software versions of the different components.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: monitoring JSON, versions",
+      "type": "behaviour",
+      "claim": "vdi_connection_info.json records component software versions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "SlimCore Version on the endpoint - remoteSlimCoreVersion\nVdiBridge Version on the VM - bridgeVersion\nMS Teams Plugin Version on the endpoint - pluginVersion",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: user indicator",
+      "type": "behaviour",
+      "claim": "Teams displays an optimisation status indicator to the user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/vdi-2",
+      "quote": "Microsoft Teams displays information about the optimization status, helping the user understand if they're optimized or not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "What to check: Get-CsTeamsVdiPolicy",
+      "type": "command",
+      "claim": "Get-CsTeamsVdiPolicy can retrieve Global and custom policies and expose VDI2Optimization for review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy?view=teams-ps",
+      "quote": "Get-CsTeamsVdiPolicy | where-Object {$_.VDI2Optimization -eq \"Enabled\"}",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Open questions: existing Teams licence premise",
+      "type": "licensing",
+      "claim": "A Teams user ordinarily already requires a Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-access",
+      "quote": "Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "sources: supporting pages not cited",
+      "type": "behaviour",
+      "claim": "The WebRTC processing explanation, EPM applicability example, QoS process-matching consequence, Get-CsTeamsVdiPolicy usage and general Teams licensing premise have Microsoft support outside the cited pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/epm/deployment-planning",
+      "quote": "Endpoint Privilege Management supports the following virtual platforms: Azure Virtual Desktop (AVD) single-session virtual machines (VMs)",
+      "severity": "minor",
+      "fix": "Add these supporting URLs to sources: https://learn.microsoft.com/azure/virtual-desktop/teams-on-avd ; https://learn.microsoft.com/intune/epm/deployment-planning ; https://learn.microsoft.com/microsoftteams/qos-in-teams-clients ; https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy?view=teams-ps ; https://learn.microsoft.com/microsoftteams/user-access ."
+    },
+    {
+      "n": 72,
+      "where": "What to check: Conditional Access",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review Conditional Access policies, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check Conditional Access policies that use Continuous Access Evaluation with strict location enforcement against your VDI users' networks. The table contains VDI eligibility, policy assignment, two call restrictions and the dashboard only.",
+      "severity": "minor",
+      "fix": "Remove the Conditional Access checklist bullet; the Conditional Access risk explanation can remain. This resolves the unmatched checklist control without adding an unverified table row."
+    },
+    {
+      "n": 73,
+      "where": "What to check: MSIX installation",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check the MSIX installation control, but the table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm devices can install MSIX packages and reach endpoint IDs 11, 12, 47 and 127. The controls table has no MSIX installation policy row.",
+      "severity": "minor",
+      "fix": "Remove 'can install MSIX packages and' from this checklist item, retaining the connectivity check as corrected above; keep the MSIX requirement in Risks and limits."
+    },
+    {
+      "n": 74,
+      "where": "What to check: Citrix allow list",
+      "type": "consistency",
+      "claim": "The checklist asks readers to verify the Citrix Virtual channels allow list, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Verify the Citrix Virtual channels allow list if you run Citrix. The controls table has no Citrix virtual-channel policy row.",
+      "severity": "minor",
+      "fix": "Remove the Citrix allow-list checklist bullet rather than adding an unverified table row. Keep its prerequisite explanation in Risks and limits with the VDA 2603 exception specified above."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T14:14:35.042Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/vdi-2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/ecdn/technical-documentation/vdi",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can be optimised with the SlimCore-based (VDI 2.0) optimisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users, groups or tenant a Teams VDI policy applies to",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamsvdipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Grant-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether unoptimised users can make calls, join meetings and screen share from chat",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether unoptimised users can hold person-to-person audio and video calls",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsVdiPolicy",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Viewing and exporting locations and users on unoptimised VDI connections",
+        "docs": "https://learn.microsoft.com/microsoftteams/best-practice-dashboard",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Best practice configurations",
+          "Optimize for virtual desktop environment"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

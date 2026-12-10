@@ -54,19 +54,23 @@ changes:
     note: "New briefing: Teams restores a conversation's tab, side panel and layout on return; launched, on automatically, no admin setting documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 33 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the Autonomy & actions risk bullet: replaced the unsupported statement that the feature does not send, edit or move content with Microsoft's own description of what it restores."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 30
-  unconfirmed: 3
+  claims: 36
+  confirmed: 35
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "b14f3609793fb63943beecee30c02d1c"
+  attempts: 0
+  hash: "87a878bc519c6a3c341c9a7c6dfc7c81"
 ---
 
 ## What's changing
@@ -93,7 +97,7 @@ The behaviour is on without any admin action, according to both the roadmap item
 - No change expected: Microsoft describes the feature only as restoring the user's view of a conversation.
 
 **Autonomy & actions**
-- No change: the feature restores a view; it does not send, edit or move content.
+- Microsoft describes the feature as restoring the selected tab, open side panel and layout when a user returns to a conversation shortly after leaving it.
 
 **Change & support**
 - The behaviour is on for Teams desktop and Mac users with no admin action, and Microsoft Learn documents no Teams admin center setting or PowerShell parameter for it at the time of writing (December 2026), so administrators cannot point users to a policy to switch it off.
@@ -153,10 +157,10 @@ cost: Low. Microsoft publishes no licence or charge specific to this feature; it
 impact: High. It reaches every Teams desktop and Mac user automatically and changes what they see when they return to a conversation, although the change itself is small.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Context preservation does not send content. | Found: Searched: 'Teams context preservation send edit move content fixed starting view admin role user settings'; '"context preservation"'. Opened June 2026 Teams blog and roadmap record; both describe view restoration but neither states that no content is sent. | Fix: Replace the Autonomy & actions bullet with 'Microsoft describes the feature as restoring the selected tab, open side panel and layout when a user returns to a conversation shortly after leaving it.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Context preservation does not edit content. | Found: Searched: 'Teams context preservation send edit move content fixed starting view admin role user settings'; '"context preservation"'. Opened June 2026 Teams blog and roadmap record; neither states that restoration cannot edit content. | Fix: Replace the Autonomy & actions bullet with 'Microsoft describes the feature as restoring the selected tab, open side panel and layout when a user returns to a conversation shortly after leaving it.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Context preservation does not move content. | Found: Searched: 'Teams context preservation send edit move content fixed starting view admin role user settings'; '"context preservation"'. Opened June 2026 Teams blog and roadmap record; neither states that restoration cannot move content. | Fix: Replace the Autonomy & actions bullet with 'Microsoft describes the feature as restoring the selected tab, open side panel and layout when a user returns to a conversation shortly after leaving it.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Before this change, returning to a conversation used a fixed starting view. | Found: Searched: Teams context preservation restore tab side panel layout Quick View disable setting PowerShell duration license; Teams restores workspace settings. Read roadmap and June Teams blog; they describe restoration but do not establish a previous fixed starting view. | Fix: Remove 'rather than a fixed starting view' from the second sentence of Why it matters.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; Governance guidance: Before rollout / availability: Windows is a supported Teams desktop client platform. | Found: Teams client availability Teams is available on the following platforms: Windows | ✅ | 64-bit and 32-bit installers available. macOS | ✅ | Universal installer supports Intel and Apple silicon. | Fix: Add the source 'Microsoft Teams client', https://learn.microsoft.com/microsoftteams/get-clients, to support the Windows desktop terminology. | Source: https://learn.microsoft.com/microsoftteams/get-clients
 -->

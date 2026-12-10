@@ -105,26 +105,30 @@ changes:
     note: "New briefing for the GCC High and DoD roadmap item: Pro licensing, sending-room settings, and no documented switch for the receiving room."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: Microsoft says switching changes only the viewer's own view, so that open question is removed; noted that the release notes list multiple camera views in webinars and structured meetings."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 64
+  confirmed: 63
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "ca822b82e89c2d9bedc7ed9f6c9e111d"
+  attempts: 0
+  hash: "3c1edf6fd2b512dc6a4062090299f9ee"
 ---
 
 ## What's changing
 
 People in a Teams Rooms on Windows meeting can now change which camera feed they see from another Teams Rooms on Windows that sends several cameras. Microsoft's multiple camera view page says that when a remote participant joins from another Teams Rooms system, they can switch the other room's camera view using the participant panel on the console or directly on the video tile on touch boards. On the console, room users find the multi-camera room in the participant panel and select **Switch camera view** from its menu; each selection cycles to the next camera feed, looping through all configured cameras.
 
-The option only has something to switch when the other room has **Multiple camera view** turned on. That room needs a Teams Rooms Pro licence, Teams Rooms on Windows 5.2 or later and up to four Teams certified single-stream USB cameras; multi-stream intelligent cameras are not supported, and the view works only in scheduled and Meet Now Teams meetings, not peer-to-peer calls or Teams Events. Remote participants on Teams desktop (Windows and Mac) use arrow controls on the room's tile to cycle feeds, which Microsoft says changes their own view only.
+The option only has something to switch when the other room has **Multiple camera view** turned on. That room needs a Teams Rooms Pro licence, Teams Rooms on Windows 5.2 or later and up to four Teams certified single-stream USB cameras; multi-stream intelligent cameras are not supported. The multiple camera view setup page limits support to scheduled and Meet Now Teams meetings, excluding peer-to-peer calls and Teams Events. However, the [Teams Rooms release notes](https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note) say multiple camera views from Teams Rooms on Windows are now available in Teams webinar and structured meetings with "Manage what attendees see" enabled; the Microsoft pages disagree about event support. Remote participants on Teams desktop (Windows and Mac) use arrow controls on the room's tile to cycle feeds, which Microsoft says changes their own view only.
 
 The roadmap item lists the feature as Launched for GCC High and DoD, General Availability, with a target of June CY2026, on Desktop and Teams and Surface Devices. Microsoft's Teams Rooms release notes list **Multi-camera view switching** in Teams Rooms on Windows app version 5.5.129.0 (1/28/2026). Microsoft lists the same feature for Worldwide and GCC under roadmap item 503104 (Launched, January CY2026, Desktop); this page covers the GCC High and DoD item.
 
@@ -144,7 +148,7 @@ If nobody acts, rooms on Teams Rooms Pro that meet a multi-camera room get the *
 - Nothing new to report: the feature is a menu option on the room console inside a meeting the room has already joined.
 
 **Autonomy & actions**
-- A person in one room can change which feed their room displays from another room. Microsoft's page does not say whether this changes what other participants see, which is an open question below.
+- A person in one room can change which feed their room displays from another room. Microsoft says remote participants change their own view only, without affecting what others see.
 
 **Change & support**
 - Turning on Multiple camera view disables the IntelliFrame toggle, and local PTZ controls are not available while it is active, so rooms that rely on either lose them.
@@ -161,7 +165,7 @@ Indirect costs are Pro licences for any room still on Basic, extra certified cam
 - **Clouds:** GCC High and DoD, as the roadmap record lists them. Worldwide and GCC are covered by roadmap item 503104.
 - **Platforms:** Desktop and Teams and Surface Devices, as the record lists them; Microsoft's page describes the console participant panel and the video tile on touch boards.
 - **Rooms:** Teams Rooms on Windows on both ends; the sending room needs Teams Rooms Pro, version 5.2 or later and up to four certified single-stream USB cameras.
-- **Meetings:** scheduled and Meet Now Teams meetings only; not peer-to-peer calls or Teams Events.
+- **Meetings:** the multiple camera view setup page limits support to scheduled and Meet Now Teams meetings, excluding peer-to-peer calls and Teams Events. However, the Teams Rooms release notes say multiple camera views from Teams Rooms on Windows are now available in Teams webinar and structured meetings with "Manage what attendees see" enabled; the Microsoft pages disagree about event support.
 - **Configuration roles:** Pro Management portal settings need role-based access control permissions for Rooms Management.
 - **Not in these clouds:** Remote Access in the Pro Management portal, one of the two setup routes on the multiple camera view page, is not available in GCC, GCC-High or DoD tenants.
 
@@ -197,7 +201,6 @@ The controls sit on the sending room. Microsoft documents no setting that stops 
 
 ## Open questions
 
-- When a room user selects **Switch camera view**, does it change the feed for that room only, or for everyone watching the multi-camera room? Watch the multiple camera view page.
 - Will Microsoft add an admin setting to stop other rooms cycling a room's feeds, separate from turning off Multiple Camera views? Watch Message center and the Pro Management portal settings list.
 - Which Teams Rooms on Windows app version brings the feature to GCC High and DoD rooms? Watch the Government Channel release notes.
 - Does switching work when the multi-camera room is in another organisation or another Teams cloud? Watch the multiple camera view page.
@@ -208,10 +211,8 @@ cost: Low. The feature is marked as Teams Rooms Pro only, and multiple camera vi
 impact: Low. Only people in Teams Rooms on Windows that meet with another Windows room sending multiple camera feeds see the new Switch camera view option.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions; Open questions / absence: Microsoft does not say whether a room user's Switch camera view selection changes what other participants see. | Found: Remote participants also have the flexibility to switch between different camera angles for their view only – changing their own view does not affect what others see. Here’s how it works on different Teams clients: | Fix: Replace the Autonomy & actions bullet with 'A person in one room can change which feed their room displays from another room. Microsoft says remote participants change their own view only, without affecting what others see.' Remove the first Open questions bullet. The source states this before its separate Teams desktop and Teams Rooms on Windows instructions, not just for desktop. | Source: https://learn.microsoft.com/microsoftteams/rooms/multicamera-view
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / availability: Multiple camera view works only in scheduled and Meet Now meetings, not Teams Events. | Found: Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events; it's available in scheduled and Meet Now Teams meetings only. | Fix: Qualify both occurrences: 'The multiple camera view setup page limits support to scheduled and Meet Now Teams meetings, excluding peer-to-peer calls and Teams Events. However, the Teams Rooms 5.4.210.0 release notes document multiple camera views in webinars and structured meetings with "Manage what attendees see" enabled; the Microsoft pages disagree about event support.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note. | Source: https://learn.microsoft.com/microsoftteams/rooms/multicamera-view
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The monitoring control the governance checklist tells readers to check is represented in the controls table. | Found: After rollout: Check Settings Job History on each room's Activity tab in the portal for failed setting changes. The controls table lists sending-room configuration, camera order, Pro licensing and receiving-room switching, but no settings-job monitoring row. | Fix: The After rollout checklist step 'Check Settings Job History on each room's Activity tab in the portal for failed setting changes' has no corresponding controls-table row.
 -->

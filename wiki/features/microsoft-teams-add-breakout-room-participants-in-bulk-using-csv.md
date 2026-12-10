@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap item 559387"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=559387"
     kind: "roadmap"
+  - title: "Release notes for Microsoft Teams admin features"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin"
+    kind: "learn"
   - title: "Teams settings and policies reference"
     url: "https://learn.microsoft.com/microsoftteams/settings-policies-reference"
     kind: "learn"
@@ -68,39 +71,43 @@ changes:
     note: "New briefing: organisers on Teams desktop can assign breakout room participants from a CSV file; governed only by the PowerShell-only AllowBreakoutRooms setting."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 38 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: cites the June 17, 2026 Teams admin release notes entry for CSV assignment, and removes unsupported statements about unchanged access, where the CSV file is built and the attendee experience."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 34
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "a11a6fa9fc06111500e978a790311b8d"
+  claims: 39
+  confirmed: 39
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1632ec3c38efc3ab1f7fb83cea4f8617"
 ---
 
 ## What's changing
 
 Meeting organisers can assign participants to breakout rooms in bulk by uploading a CSV file, instead of placing each person in a room by hand. The roadmap item describes this as "support for bulk breakout room participant assignment using a CSV file, helping organizers save time when setting up breakout rooms".
 
-Microsoft Learn does not describe this feature yet, so what is known about its behaviour is the roadmap's description. Microsoft has not published the file format, which columns it expects, whether co-organisers or breakout room managers can use it, or how it handles names that do not match the meeting's participants. Microsoft has also not stated whether the option appears for every organiser on arrival.
+Microsoft Learn's [Teams admin release notes](https://learn.microsoft.com/officeupdates/teams-admin) for June 17, 2026 also announce bulk breakout room participant assignment using a CSV file, but give no file-format or upload instructions. Microsoft has not published the file format, which columns it expects, whether co-organisers or breakout room managers can use it, or how it handles names that do not match the meeting's participants. Microsoft has also not stated whether the option appears for every organiser on arrival.
 
 The roadmap item lists the feature as **Launched**, with a target of May CY2026, for Teams on **Desktop**, in the General Availability and Targeted Release phases, and in the Worldwide (Standard Multi-Tenant) cloud only.
 
 ## Why it matters
 
-For administrators this is a convenience for organisers rather than a new exposure. Breakout rooms already exist, and assigning people from a file changes how the rooms are filled, not who can attend or what they can reach. The practical effect is on trainers, educators and event teams who run large sessions: Microsoft's [comparison page](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) says breakout rooms work in meetings and events of up to 1,000 attendees, and assigning that many people by hand is where a file helps.
+For administrators this is a convenience for organisers rather than a new exposure. Breakout rooms already exist, and the roadmap describes a new way to assign participants to rooms. The practical effect is on trainers, educators and event teams who run large sessions: Microsoft's [comparison page](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) says breakout rooms work in meetings and events of up to 1,000 attendees, and assigning that many people by hand is where a file helps.
 
 Microsoft has not stated what happens on arrival. No source says existing breakout room behaviour changes, so the main task is to tell organisers the option exists and to expect support questions about the file format until Microsoft documents it.
 
 ## Risk assessment
 
 **Data exposure**
-- An organiser's CSV file is a list of meeting participants built outside Teams. Microsoft has not documented what the file contains or whether Teams keeps it after the upload. Treat it like any attendee list under existing data handling rules.
+- Microsoft has not documented what the file contains or whether Teams keeps it after the upload. Treat it like any attendee list under existing data handling rules.
 
 **Security & identity**
 - No change described: the roadmap item covers assigning people to rooms within a meeting, not who can join the meeting.
@@ -164,17 +171,13 @@ The [Teams settings and policies reference](https://learn.microsoft.com/microsof
 - Will Microsoft add an admin setting for the CSV option separate from `AllowBreakoutRooms`? Watch Message center.
 
 <!-- rationale
-risk: Low. The change speeds up assigning people to breakout rooms that organisers already run; it gives no new access, and breakout rooms as a whole can be switched off with the AllowBreakoutRooms meeting policy setting.
+risk: Low. The change speeds up assigning people to breakout rooms that organisers already run, and breakout rooms as a whole can be switched off with the AllowBreakoutRooms meeting policy setting.
 cost: Low. Breakout rooms are part of Teams meetings, which the Teams service description lists for Business, Enterprise and Education plans; the known cost is time to update organiser guidance. Nothing specific to the CSV option is published.
-impact: Low. Only organisers who choose to use breakout rooms and upload a CSV file notice; attendees see the same breakout room experience.
+impact: Low. The roadmap describes a convenience for organisers setting up breakout rooms using a CSV file.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: Microsoft Learn does not describe this feature yet / absence: Microsoft Learn does not describe the CSV assignment feature yet. | Found: Add breakout room participants in bulk using CSV: This feature enables support for bulk breakout room participant assignment using a CSV file, helping organizers save time when setting up breakout rooms. | Fix: Replace the first sentence of that paragraph with: 'Microsoft Learn's June 17, 2026 Teams admin release notes also announce bulk breakout room participant assignment using a CSV file, but give no file-format or upload instructions.' Cite https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026. | Source: https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026
-- [unsupported, major] Why it matters; rationale: risk / behaviour: CSV assignment does not change who can attend or what participants can reach and gives no new access. | Found: Searched: Teams breakout rooms CSV upload bulk assign participants format co-organizers default licensing charge policy. Read roadmap, Teams admin release notes and Manage breakout rooms; they describe assignment but do not establish unchanged access or admission semantics for CSV imports. | Fix: Replace 'assigning people from a file changes how the rooms are filled, not who can attend or what they can reach' with 'the roadmap describes a new way to assign participants to rooms'. Remove 'it gives no new access' from the risk rationale.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The organiser's assignment CSV is a participant list built outside Teams. | Found: Searched: "breakout rooms" "CSV" "format"; Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Read roadmap, Teams admin release notes and Manage breakout rooms; none specifies where the assignment file is created. | Fix: Remove 'An organiser's CSV file is a list of meeting participants built outside Teams.' Retain the following sentence identifying the undocumented file contents and retention.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only organisers using CSV notice the change and attendees see the same breakout room experience. | Found: Searched: "Teams" "breakout" "CSV"; Teams breakout rooms CSV upload bulk assign participants format co-organizers default licensing charge policy. Read roadmap, Teams admin release notes and Manage breakout rooms; none establishes unchanged attendee experience for CSV assignment. | Fix: Replace the impact rationale with: 'Low. The roadmap describes a convenience for organisers setting up breakout rooms using a CSV file.'
+- [supported, minor] What's changing: first paragraph / behaviour: CSV assignment offers an alternative to assigning participants manually. | Found: If you chose to manually or randomly assign participants to rooms, they'll join the open rooms right away unless you turn off the Automatically move people to rooms toggle in breakout room settings. | Fix: Add the Microsoft Support article 'Manage breakout rooms in Microsoft Teams' to sources: https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461. It supports the existing manual-assignment alternative. | Source: https://support.microsoft.com/office/use-breakout-rooms-in-microsoft-teams-meetings-7de1f48a-da07-466c-a5ab-4ebace28e461
 -->

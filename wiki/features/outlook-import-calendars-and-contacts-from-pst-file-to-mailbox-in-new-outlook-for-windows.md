@@ -37,6 +37,12 @@ sources:
   - title: "Licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
+  - title: "Release notes for Outlook for Windows (new)"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
+    kind: "learn"
+  - title: "Finding content in mailboxes in eDiscovery"
+    url: "https://learn.microsoft.com/purview/edisc-search-mailboxes"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap 486840"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=486840"
     kind: "roadmap"
@@ -71,32 +77,36 @@ changes:
     note: "New briefing: PST calendar and contact import in new Outlook for Windows (GCC), with the OutlookDataFile mailbox policy and the primary-account policy that makes it hold."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 57 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: cited the June 12, 2026 release notes for calendar and contact import, narrowed the users rule to a qualifying licence on any signed-in account, and removed an unsupported claim about sharing."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 54
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "ad93e94b2d61cc5854a7983d0ee0b67e"
+  claims: 61
+  confirmed: 61
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "7e32306cd757d3a8fa2819bfa756f1c6"
 ---
 
 ## What's changing
 
 Users of new Outlook for Windows can import calendars and contacts from a .pst file (Outlook Data File) into their mailbox. The roadmap item describes this as part of wider .pst support in new Outlook, and says future releases will expand what can be done with .pst files.
 
-Microsoft Learn states that Outlook Data File (.pst) support is enabled by default in new Outlook for Windows. The default value of the OutlookDataFile mailbox policy, `Allow`, lets users open .pst files, import from a .pst file to a mailbox, export to a .pst file and copy items to and from .pst files. Learn also notes that new Outlook currently relies on classic Outlook's MAPI components to work with .pst files. Microsoft Learn has no page describing the calendar and contact import itself, so what this page says about that step is the roadmap's description.
+Microsoft Learn states that Outlook Data File (.pst) support is enabled by default in new Outlook for Windows. The default value of the OutlookDataFile mailbox policy, `Allow`, lets users open .pst files, import from a .pst file to a mailbox, export to a .pst file and copy items to and from .pst files. Learn also notes that new Outlook currently relies on classic Outlook's MAPI components to work with .pst files. Microsoft's June 12, 2026 release notes also state that PST import supports all item types, including calendar events, contacts and tasks.
 
 This roadmap item (486840) covers GCC and is marked Launched, with a target of July CY2026, General Availability, on Desktop. Microsoft lists the same feature for Worldwide (Standard Multi-Tenant) under roadmap item 486839, also Launched, with a target of June CY2026.
 
 ## Why it matters
 
-Because PST support is on by default, GCC users who still keep calendars and contacts in .pst files can now bring them into their Exchange Online mailbox from new Outlook without help from IT. That makes moving off classic Outlook easier. It also means content that sat on a local disk can enter the mailbox, where it is kept, searched and shared like any other mailbox item.
+Because PST support is on by default, GCC users who still keep calendars and contacts in .pst files can now bring them into their Exchange Online mailbox from new Outlook without help from IT. That makes moving off classic Outlook easier. It also means content that sat on a local disk can enter the mailbox, where it is kept and searched like any other mailbox item.
 
 If nobody acts, the tenant's Outlook on the web mailbox policies stay at `Allow` unless someone has already changed them, and imports are permitted. Organisations that have long blocked .pst files in classic Outlook through registry policy should not assume that block carries over: Microsoft says the OutlookDataFile mailbox policy is the only supported way to control .pst files in new Outlook.
 
@@ -124,7 +134,7 @@ If nobody acts, the tenant's Outlook on the web mailbox policies stay at `Allow`
 
 ## Scope
 
-- **Users:** GCC users of new Outlook for Windows whose primary account has a licence for the desktop apps. Frontline-licensed users can't use new Outlook for Windows.
+- **Users:** GCC users of new Outlook for Windows with a qualifying desktop-app licence on at least one signed-in account. Frontline-licensed accounts cannot be added to new Outlook for Windows.
 - **Clouds:** GCC, as the roadmap record lists. The Worldwide release is roadmap item 486839.
 - **Platform:** Desktop (new Outlook for Windows).
 - **Policy scope:** the OutlookDataFile parameter is set per Outlook on the web mailbox policy and is available only in Exchange Online. Policy changes can take up to 60 minutes to take effect.
@@ -175,16 +185,4 @@ If nobody acts, the tenant's Outlook on the web mailbox policies stay at `Allow`
 risk: Low. Data moves from a user's own .pst file into that user's mailbox, and the OutlookDataFile mailbox policy can stop imports (Deny) for organisations that do not want them.
 cost: Low. The feature is part of new Outlook for Windows, which needs a plan that includes the desktop Microsoft 365 apps; the cost is admin time to review the mailbox policy and brief users.
 impact: Low. Only users who keep calendars or contacts in .pst files, typically people moving from classic Outlook, will use or notice it.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn has no page describing calendar and contact import itself, so the feature description rests only on the roadmap. | Found: June 12, 2026 ... PST import now supports all item types, including calendar events, contacts, and tasks. | Fix: Replace the final sentence of the second paragraph with: "Microsoft's June 12, 2026 release notes also state that PST import supports all item types, including calendar events, contacts and tasks." Add https://learn.microsoft.com/officeupdates/release-notes-outlook-new to sources. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-- [unsupported, major] Why it matters / behaviour: Imported calendar and contact content is shared like any other mailbox item. | Found: Searched: 'new Outlook imported contacts share search' and 'imported PST retention calendar contacts'; read the import procedure, PST import overview and Share calendar and contacts in Microsoft 365. None establishes equivalent sharing for this import. | Fix: Remove "and shared" from "where it is kept, searched and shared like any other mailbox item".
-- [contradicted, blocker] Scope: Users / licensing: The primary account must have a licence for desktop apps to use this feature. | Found: Beginning from July 2024, Outlook checks the license of all accounts added to the app. Therefore, if any account logged into the app has a license to use the desktop applications, you can add other types of accounts to the app. | Fix: Replace the Users bullet with: "**Users:** GCC users of new Outlook for Windows with a qualifying desktop-app licence on at least one signed-in account. Frontline-licensed accounts cannot be added to new Outlook for Windows." The existing licensing source states this rule. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Users can perform the mailbox import themselves without an IT-run migration. | Found: In new Outlook, select Settings, Data files, and then Import. ... Under Choose a destination folder, select the mailbox from the Account list. ... Select Import. | Fix: Add the user import procedure to sources: https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac. | Source: https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac
-- [supported, minor] Why it matters / behaviour: Calendar and contact content placed in the mailbox can be searched as mailbox content. | Found: One advantage of storing data in a mailbox is that you can use the search tools in eDiscovery to find, view, and export the data ... Outlook/Exchange Online | Email messages, calendar items, contacts (People), notes, and tasks are stored in a user's mailbox. | Fix: Add https://learn.microsoft.com/purview/edisc-search-mailboxes to sources for the statement about searching mailbox content. | Source: https://learn.microsoft.com/purview/edisc-search-mailboxes#content-stored-in-exchange-online-mailboxes-for-ediscovery
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: The import is initiated by the user rather than running autonomously. | Found: Under Folders to import from, select the folder that contains the items you want to import, then select Next. ... Select Import. | Fix: Add https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac to sources for the user-initiated import workflow. | Source: https://support.microsoft.com/en-us/office/import-email-contacts-and-calendar-from-an-outlook-pst-file-431a8e9a-f99f-4d5f-ae48-ded54b3440ac
 -->

@@ -75,15 +75,17 @@ changes:
     note: "Status moved from In development to Rolling out, in line with MC1540349's early-to-mid December 2026 window; controls and licensing re-checked against Microsoft Learn for December 2026."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

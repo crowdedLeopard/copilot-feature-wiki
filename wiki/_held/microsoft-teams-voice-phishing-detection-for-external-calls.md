@@ -96,18 +96,20 @@ changes:
     note: "Default is now admin opt-in (off by default, per MC1584670), target moved to February CY2027 and action to Review; call reporting statements now cite the page each comes from."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-10"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 63
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "277a2dcdbbdf5ec3fa54e43f4a78357a"
 ---
 
@@ -207,8 +209,10 @@ cost: Low. The only cost the sources show is admin time and user communication; 
 impact: Medium. Once an admin enables it, users who take inbound one-to-one calls from outside the organisation would see or hear warnings when Teams detects a suspected social-engineering attempt.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; What's changing; Governance controls table; Open questions / default: The calling-policy reference still lists BannerAndAudio as the default and therefore disagrees with MC1584670. | Found: ### -VoicePhishingDetection | Default value: | None | | Fix: In What's changing replace the listed-default sentence with 'The Set-CsTeamsCallingPolicy and New-CsTeamsCallingPolicy references now list None as the parameter default, consistent with the off-by-default statement in MC1584670.' Remove 'The notice and the reference therefore disagree on the default.' In controls[0].note and the rendered table replace 'Reference default BannerAndAudio; MC1584670 says off by default.' with 'Reference default None, consistent with MC1584670 saying off by default.' Remove the Open questions bullet asking whether the reference will change its default from BannerAndAudio. Both current references state None: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy and https://learn.microsoft.com/powershell/module/microsoftteams/new-csteamscallingpolicy. Retain the separately sourced historical BannerAndAudio-to-None audit change. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity, separate call-reporting paragraph / licensing: The separate call-reporting page describes reporting for organisations with Defender for Office 365 Plan 2 or Defender XDR. | Found: End user reporting for Teams Calling (Preview) In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams. | Fix: After 'Learn documents separate user reporting of calls', add: 'The Report suspicious Teams Calls page labels this separate reporting capability Preview.' Keep the existing statement that the other cited page also includes Plan 1. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
+- [supported, minor] Risk assessment: Security & identity / licensing: The Report suspicious Teams Calls page describes user reporting for organisations with Defender for Office 365 Plan 2 or Defender XDR. | Found: End user reporting for Teams Calling (Preview) In organizations with Microsoft Defender for Office 365 Plan 2 or Microsoft Defender XDR, admins can decide whether users can report malicious or suspicious calls in Microsoft Teams. | Fix: After 'Learn documents separate user reporting of calls', add: 'The Report suspicious Teams Calls page labels this separate reporting capability Preview.' Retain the statement that the other cited page also includes Plan 1. | Source: https://learn.microsoft.com/microsoftteams/end-user-reporting-teams-calling
 -->

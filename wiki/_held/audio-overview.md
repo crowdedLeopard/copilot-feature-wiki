@@ -70,17 +70,19 @@ changes:
     note: "Corrected: the watermark policy is no longer described as deciding who can generate an overview; saved-file risk narrowed; notebook licence conflict between two Microsoft pages noted; DLP and Cloud Policy paths completed; licence checklist item removed."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 62 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 58
+  confirmed: 56
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "61b7ab68aca72a471ad73fbb3a5f57a9"
 ---
 
@@ -152,11 +154,13 @@ The watermark row discloses AI generation; it does not restrict it. It is set in
 - Which Purview audit activity, if any, records that a user generated or saved an audio overview?
 - Will Microsoft add a setting that turns audio overview off without removing the rest of Copilot in the app?
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What it is: paragraph after surface table / behaviour: Viva Connections offers AI audio summaries of SharePoint news and pages. | Found: Searched: Viva Connections audio summaries SharePoint news pages; Viva Connections "audio overview"; SharePoint "audio summaries". Read Copilot release notes, the Viva Connections news-reader page and Copilot in Viva Connections support; found text summaries, not this audio feature. | Fix: Remove the sentence beginning 'AI audio summaries of SharePoint news and pages in Viva Connections'. The linked wiki briefing is not Microsoft evidence for that descriptive statement.
+- [unsupported, major] What it is: paragraph after surface table / behaviour: Viva Connections offers AI audio summaries of SharePoint news and pages. | Found: Searched: Viva Connections audio overview SharePoint news pages; Viva Connections audio pages. Read the Copilot release notes, Viva Connections news-reader documentation, and Copilot in Viva Connections support. Found news summaries, not the claimed audio summaries. | Fix: Remove the sentence beginning 'AI audio summaries of SharePoint news and pages in Viva Connections'. The linked wiki briefing is not Microsoft evidence for that assertion.
+- [contradicted, blocker] controls[0].note; Why it matters; Governance controls; Cost and licensing: Indirect costs / applicability: The page presents the sensitivity-label DLP exclusion as configurable without stating its tenant E5 licensing prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: - Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to the DLP control's note: 'Your tenant must have an E5 license to configure this sensitivity-label DLP control.' Replace the generic DLP licensing referral in Cost and licensing with: 'Your tenant must have an E5 license to configure the sensitivity-label DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' Retain the link to https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What it is: Where users meet it, Copilot Notebooks row / behaviour: Users start a notebook audio overview with Get audio overview at the top of the notebook. | Found: Simply select "Get audio overview" at the top of your notebook-available in English only, with more languages coming soon. | Fix: The cited 2025 release note supports this, but the November 2026 support article gives a different route. Replace 'Get audio overview at the top of a notebook' with 'Audio overview in the Content pane of the Microsoft Copilot app', citing https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9, which says: 'In the Microsoft Copilot app, in the Content pane on the right, select Audio overview.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
-- [supported, minor] Cost and licensing: Indirect costs / behaviour: Overviews saved to OneDrive are files in the user's storage. | Found: Ask the user to delete or move unnecessary files, and then empty the OneDrive recycle bin to reclaim storage. Deleted files might continue to count against storage until they're permanently removed from the recycle bin. | Fix: Add the uncited Microsoft pages relied on for notebook audio licensing and OneDrive file storage to sources: https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9 and https://learn.microsoft.com/troubleshoot/sharepoint/sites/site-storage-quota-exceeded. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sites/site-storage-quota-exceeded#resolution
+- [supported, minor] What it is: Where users meet it, Copilot Notebooks row / behaviour: Users start notebook audio overviews with Get audio overview at the top of the notebook. | Found: Simply select "Get audio overview" at the top of your notebook-available in English only, with more languages coming soon. | Fix: The cited release note supports this route, but the November 2026 support article gives a different one. Replace 'Get audio overview at the top of a notebook' with 'Audio overview in the Content pane of the Microsoft Copilot app', following https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9: 'In the Microsoft Copilot app, in the Content pane on the right, select Audio overview.' | Source: https://learn.microsoft.com/copilot/improve/previous-year-release-notes#july-22,-2025
+- [supported, minor] Cost and licensing: Licence; Open questions / absence: A license statement specific to OneDrive audio overview is not yet published. | Found: Searched: "audio overview" "license" "Word" "OneDrive"; "audio overview" "licensing". Read OneDrive release notes and Get started with Copilot in OneDrive. No separate audio license found, but the latter requires Microsoft 365 Copilot and lists audio overviews among its features. | Fix: Keep the narrow absence but add: 'Copilot in OneDrive requires a Microsoft 365 Copilot license.' In the first Open question, replace the OneDrive licensing uncertainty with 'Is there a separate licence statement for audio overview in OneDrive?' The product prerequisite is stated at https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d.
+- [supported, minor] Cost and licensing: Indirect costs / behaviour: Audio overviews saved to OneDrive are files in the user's storage. | Found: OneDrive enforces per-user storage quotas based on each user's license entitlements. | Fix: Add the uncited Microsoft pages relied on for existing statements to sources: https://learn.microsoft.com/troubleshoot/sharepoint/sites/site-storage-quota-exceeded; https://support.microsoft.com/topic/get-an-audio-overview-of-your-notebook-with-microsoft-365-copilot-notebooks-a22df989-b9cd-47fb-abac-e888d8f10cd9; https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. | Source: https://learn.microsoft.com/troubleshoot/sharepoint/sites/site-storage-quota-exceeded
 -->

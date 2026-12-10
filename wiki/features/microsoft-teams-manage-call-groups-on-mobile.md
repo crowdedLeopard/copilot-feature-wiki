@@ -104,15 +104,17 @@ changes:
     note: "Status moved from In development to Rolling out; added the calling policy's default for call groups and the InOrder five-member limit on the PowerShell row."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "verified-with-gaps"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -206,4 +208,11 @@ Learn also says that if **Use unanswered settings** or **Send to voicemail** is 
 risk: Low. Mobile edits the same call group settings as desktop and is governed by the existing calling policy, so the exposure is users changing call routing quickly from a phone.
 cost: Low. Microsoft's notice names a Teams Phone licence as the requirement and no other licence or meter; the remaining cost is checking calling policies and telling users.
 impact: Medium. Users with a Teams Phone licence who rely on call groups for backup cover will notice a new Manage call group screen in Calling settings on their phones.
+-->
+
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; Governance controls table / applicability: Calling policies can be assigned to users or groups. | Found: Assigns a specific Teams Calling Policy to a user, a group of users, or sets the Global policy instance. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps to sources to substantiate calling-policy group assignment; the cited calling-policy overview qualifies group assignment with 'if supported for the policy type'. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/grant-csteamscallingpolicy?view=teams-ps
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: After rollout / admin-path: Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group reaches the user's group-management screen. | Found: Ring user's devices and select Group call pickup from the Also allow dropdown. ... Select Manage call group and select Add people to add the appropriate users to the call group. ... From the dropdown, select the appropriate call group order. | Fix: For controls[1].ui and its rendered table row, extend the membership-editing route to 'Users > Manage users > user > Voice > Call answering rules > Ring user's devices > Also allow > Group call pickup > Manage call group > Add people'. Add to its existing note: 'In Manage call group, select the appropriate call group order from the dropdown.' The After rollout route can remain unchanged because that instruction only reviews the group. | Source: https://learn.microsoft.com/microsoftteams/call-sharing-and-group-call-pickup
 -->

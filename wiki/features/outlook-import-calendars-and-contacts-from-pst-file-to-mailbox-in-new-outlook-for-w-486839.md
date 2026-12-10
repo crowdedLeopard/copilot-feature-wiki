@@ -43,6 +43,9 @@ sources:
   - title: "Enable or disable user access to Outlook for Windows in Exchange Online"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook"
     kind: "learn"
+  - title: "Import email, contacts, and calendar from an Outlook .pst file"
+    url: "https://go.microsoft.com/fwlink/p/?LinkID=785075"
+    kind: "docs"
 videos: []
 related: ["outlook-import-support-for-data-files-in-outlook","outlook-export-support-for-data-files-in-mac-outlook"]
 controls:
@@ -58,7 +61,7 @@ controls:
     scope: "user"
     ui:
       surface: "Exchange admin center"
-      path: "Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy"
+      path: "Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy"
     api:
       kind: "powershell"
@@ -85,19 +88,23 @@ changes:
     note: "New briefing: .pst calendar and contact import in new Outlook for Windows (Worldwide), with the OutlookDataFile mailbox policy and primary-account enforcement."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: Microsoft Support documents a duplicate-handling choice during .pst import, so that open question is gone; gave the full Exchange admin center path to the mailbox policy; dropped the registry check from the rollout checklist."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 57
-  confirmed: 55
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "fbbf9f66b929163d0937b6928beba42e"
+  contradicted: 0
+  attempts: 0
+  hash: "0ebbbfe0f8cb827ad7633b2105dd6fc2"
 ---
 
 ## What's changing
@@ -127,7 +134,7 @@ If nobody acts, the import is available, because .pst support is on by default. 
 
 **Change & support**
 - New Outlook uses classic Outlook's MAPI components for .pst files, so classic Outlook registry keys can make .pst behaviour more restrictive than the mailbox policy intends. With `PSTDisableGrow` set to 1, Microsoft lists cases where users can't move items to a .pst, remove a .pst or check its content in new Outlook.
-- Microsoft does not describe how the import treats items already in the mailbox, so test it before advising users who have both a .pst and an existing mailbox calendar.
+- Microsoft Support [documents a duplicate-handling choice during import](https://go.microsoft.com/fwlink/p/?LinkID=785075). Test the available options with a pilot mailbox before advising users who already have some of the same calendar items and contacts.
 
 ## Cost and licensing
 
@@ -151,7 +158,6 @@ The indirect costs are admin time to choose an `OutlookDataFile` value and, wher
 - Configure **Require the Primary Account to match the Windows signed-in account** in the Microsoft Intune admin center so that the organisation's policy is the one new Outlook enforces.
 
 ### At rollout
-- Check managed devices for the classic Outlook `PSTDisableGrow` and `PSTDisableGrowAllowAuthenticodeOverrides` registry entries if you intend to allow .pst use in new Outlook.
 - Tell users moving from classic Outlook that calendars and contacts in .pst files can be imported, and that imported items go into their mailbox.
 - Allow up to 60 minutes for a mailbox policy change to take effect before testing it.
 - Test an import with a pilot user whose mailbox already holds some of the same calendar items and contacts, before advising other users.
@@ -167,7 +173,7 @@ The indirect costs are admin time to choose an `OutlookDataFile` value and, wher
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>What users can do with .pst files in new Outlook, including import to the mailbox</strong><br><small>User</small><br><small class="controls__note">Applies to mailboxes assigned the policy; Exchange Online only. Deny blocks open, import, export and copy. Enforced for the primary account in new Outlook only.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OutlookDataFile Deny</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which Outlook on the web mailbox policy, and so which .pst setting, a mailbox gets</strong><br><small>User</small><br><small class="controls__note">In Exchange Online the default mailbox policy is named OwaMailboxPolicy-Default.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Email apps &amp; mobile devices › Manage email apps settings › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which Outlook on the web mailbox policy, and so which .pst setting, a mailbox gets</strong><br><small>User</small><br><small class="controls__note">In Exchange Online the default mailbox policy is named OwaMailboxPolicy-Default.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › Manage mailboxes › mailbox › Details › Email apps &amp; mobile devices › Manage email apps settings › Manage settings for email apps › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether new Outlook's primary account must match the Windows signed-in account</strong><br><small>User</small><br><small class="controls__note">Requires OneAuth: Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Policies for Microsoft 365 apps › Require the Primary Account to match the Windows signed-in account <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry: outlookforwindowsprimaryaccountmustmatchdevicesigninaccount = 1 under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\outlook</code> <a href="https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -181,21 +187,10 @@ The indirect costs are admin time to choose an `OutlookDataFile` value and, wher
 
 - Will Microsoft add an `OutlookDataFile` value that blocks .pst import while allowing users to open .pst files? Watch the Set-OwaMailboxPolicy reference.
 - Does .pst import in new Outlook need classic Outlook's MAPI components on the device, given that Microsoft says new Outlook relies on them for .pst files? Watch the new Outlook policy management page.
-- How does the import treat calendar items and contacts already in the mailbox? Watch the new Outlook support articles.
 - Will the further .pst capabilities the roadmap item promises arrive under the existing `Allow` default, so that they reach users without admin action? Watch Message center and the roadmap.
 
 <!-- rationale
 risk: Low. Data moves from a local file into the user's own mailbox, and the OutlookDataFile mailbox policy can deny .pst import; the main gap is that new Outlook enforces only the primary account's policy.
 cost: Low. The feature comes with new Outlook, which needs the correct Microsoft 365 or Office 365 licence; the only cost shown is admin time to decide the .pst policy and tell users.
 impact: Medium. Users moving to new Outlook for Windows who keep calendars or contacts in .pst files will notice; others see no change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support; Open questions / absence: Microsoft does not describe how .pst import in new Outlook treats items already in the mailbox. | Found: Under How do you want to handle duplicate items? select one of the options, then select Next. | Fix: Replace the Risk assessment bullet with 'Microsoft Support documents a duplicate-handling choice during import. Test the available options with a pilot mailbox before advising users who already have some of the same calendar items and contacts.' Remove the Open questions bullet asking how existing items are treated, and cite https://go.microsoft.com/fwlink/p/?LinkID=785075. | Source: https://go.microsoft.com/fwlink/p/?LinkID=785075
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / behaviour: Import is a user-started operation, rather than an automatic action. | Found: Under Choose a destination folder, select the mailbox from the Account list. Select Import. | Fix: Add the Microsoft Support article 'Import email, contacts, and calendar from an Outlook .pst file' at https://go.microsoft.com/fwlink/p/?LinkID=785075 to sources; its new Outlook section documents the user-started import procedure. | Source: https://go.microsoft.com/fwlink/p/?LinkID=785075
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Exchange admin center path reaches the mailbox's Outlook web app mailbox policy selector. | Found: In the EAC, go to Recipients > Mailboxes. In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. In the Outlook web app mailbox policy box, start typing the name of the policy, and then select it from the results. | Fix: Include the omitted page and flyout headings: 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy'. No different navigation choice is required. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist asks administrators to check the classic Outlook PST registry controls, but the controls table has no corresponding row. | Found: Check managed devices for the classic Outlook PSTDisableGrow and PSTDisableGrowAllowAuthenticodeOverrides registry entries if you intend to allow .pst use in new Outlook. The table covers OutlookDataFile, mailbox-policy assignment and the primary-account policy only. | Fix: Remove the At rollout bullet beginning 'Check managed devices for the classic Outlook' from the checklist; the registry interaction is already explained in Risk assessment. Do not add a control row.
 -->

@@ -2,27 +2,33 @@
   "slug": "m365-copilot-preview-and-chat-with-word-excel-and-powerpoint-files-in-the-m365-copilot-app",
   "roadmapId": 518290,
   "title": "Microsoft Copilot app on Android: preview Word, Excel and PowerPoint files and ask Copilot Chat about them",
-  "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "status": "held",
+  "date": "2026-12-10",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 48)"
+    ]
+  },
   "counts": {
-    "claims": 52,
+    "claims": 53,
     "confirmed": 51,
     "unconfirmed": 1,
-    "contradicted": 0,
-    "blocker": 0,
+    "contradicted": 1,
+    "blocker": 1,
     "major": 1,
     "minor": 3
   },
-  "summary": "The roadmap facts, licensing statements and documented controls support publication; no actionable claim requires holding the briefing. Remove the unsupported comparison with how files previously opened, cite the additional mobile-management evidence, and clarify the remaining DLP configuration steps.",
+  "summary": "Hold: the briefing omits the E5 tenant licence required to configure its recommended sensitivity-label DLP control. Its description of the previous file-opening experience also remains unconfirmed.",
   "claims": [
     {
       "n": 1,
@@ -94,7 +100,7 @@
       "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without asserting exclusion of other clouds.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed, without asserting that other clouds are excluded.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -116,10 +122,10 @@
       "n": 9,
       "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "record",
-      "claim": "Opening a Word, Excel or PowerPoint file in the Copilot app on Android presents a preview with Copilot Chat.",
+      "claim": "Opening a Word, Excel or PowerPoint file in the Copilot app on Android shows a preview with Copilot Chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When opening a Microsoft Word, Excel, or PowerPoint file in the Microsoft 365 Copilot app on Android, users will see a preview experience where they can use M365 Copilot Chat",
+      "quote": "When opening a Microsoft Word, Excel, or PowerPoint file in the Microsoft 365 Copilot app on Android, users will see a preview experience where they can use M365 Copilot Chat",
       "severity": null,
       "fix": null
     },
@@ -127,29 +133,18 @@
       "n": 10,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Users can give Copilot Chat commands about the previewed file.",
+      "claim": "Users can give commands and ask questions about the previewed file through Copilot Chat.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "they can use M365 Copilot Chat to command and ask questions about the file.",
+      "quote": "they can use M365 Copilot Chat to command and ask questions about the file.",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "Users can ask Copilot Chat questions about the file they have opened in the preview.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When opening a Microsoft Word, Excel, or PowerPoint file in the Microsoft 365 Copilot app on Android, users will see a preview experience where they can use M365 Copilot Chat to command and ask questions about the file.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
       "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
       "type": "record",
-      "claim": "Editing transitions to the standalone Word, Excel or PowerPoint app.",
+      "claim": "Editing the file hands off to the standalone Word, Excel or PowerPoint app.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "If users wish to edit the document, they will transition to the standalone Word, Excel, or PowerPoint app.",
@@ -157,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope",
+      "n": 12,
+      "where": "What's changing; Scope: Users",
       "type": "record",
-      "claim": "PDF scenarios are not affected by this roadmap item.",
+      "claim": "PDF scenarios are not affected by this item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "PDF scenarios are not affected.",
@@ -168,10 +163,10 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 13,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description says the feature begins a phased rollout in December.",
+      "claim": "The roadmap describes a phased rollout beginning in December.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The feature will begin a phased rollout in December.",
@@ -179,8 +174,30 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters: If nobody acts",
+      "type": "default",
+      "claim": "The default state is on: opening a covered file brings up the preview without a separate administrator enablement step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When opening a Microsoft Word, Excel, or PowerPoint file in the Microsoft 365 Copilot app on Android, users will see a preview experience",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
-      "where": "What's changing",
+      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "type": "absence",
+      "claim": "No Microsoft Learn description of this specific Android preview-chat feature was found as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Android file preview Word Excel PowerPoint 518290; read app overview, mobile Intune configuration and searched 2025 release notes. Results described other file-chat features, not this specific preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: product naming",
       "type": "behaviour",
       "claim": "Microsoft's requirements page says Microsoft 365 Copilot is now named Microsoft Copilot.",
       "status": "supported",
@@ -190,8 +207,8 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: product naming",
       "type": "behaviour",
       "claim": "Microsoft's requirements page says Microsoft 365 Copilot Chat is now named Microsoft Copilot Chat.",
       "status": "supported",
@@ -201,128 +218,7 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "title; summary; What's changing",
-      "type": "behaviour",
-      "claim": "The Microsoft 365 Copilot app is now called Microsoft Copilot, while the roadmap description retains the older app name.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "The Microsoft 365 Copilot app is now called Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 18,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this particular Android file-preview-with-chat feature as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Copilot app Android preview Word Excel PowerPoint file opens edit standalone December 2025; read app overview, requirements, mobile configuration and searched 2025 release notes for 518290, standalone and file preview. No matching feature documentation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; Why it matters: If nobody acts",
-      "type": "default",
-      "claim": "The preview arrives for the Android users opening these files without a separate administrator opt-in.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When opening a Microsoft Word, Excel, or PowerPoint file in the Microsoft 365 Copilot app on Android, users will see a preview experience",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included, based on the existing Copilot Chat entitlement rather than a published separate preview licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#january-23,-2025",
-      "quote": "And it is included with your Microsoft 365 subscription. Get started with Copilot Chat with the updated Microsoft 365 Copilot app (formerly Microsoft 365 app).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "A Microsoft Copilot licence is not required for Copilot Chat for eligible users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "A Microsoft Copilot license isn't required for Copilot Chat. | Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Copilot Chat's work or school experience requires a Microsoft Entra ID account.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users must have a work or school account in Microsoft Entra ID.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Work or school features in the Copilot app depend on the user's assigned Microsoft 365 licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users with a Copilot licence get the full Microsoft Copilot app experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "Users with a Copilot license get the full Microsoft Copilot app experience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Open questions",
-      "type": "absence",
-      "claim": "Licence-dependent differences specific to the Android in-preview chat are not yet published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Android preview license pricing files; Copilot Chat file upload included eligible Microsoft 365 license Android mobile preview. Read requirements, app overview and Copilot overview; general in-app licence differences are documented, not this Android preview.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No credit rate or meter specific to this Android preview is published as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Copilot app Android preview Word Excel PowerPoint files chat 518290 disable setting license meter; Copilot Android preview license pricing files. Read requirements, app overview and Copilot overview; no preview-specific meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "The preview does not widen the user's permission boundary for content Copilot can read.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "Why it matters; rationale: risk",
       "type": "behaviour",
       "claim": "Copilot prompts run in the security context of the user who initiates them.",
@@ -333,10 +229,21 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 19,
+      "where": "Why it matters: It does not widen what Copilot can read; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot does not gain access beyond the user's existing content permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "for a user to see an item in a prompt response, they must first have the necessary permissions to access the content of the item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Data entered in the Copilot app's personal account experience does not flow into its work or school experience.",
+      "claim": "Data entered in the personal account experience does not flow into the work or school experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "Data entered in the Microsoft account (personal) experience does not flow into the Microsoft Entra ID (work or school) experience",
@@ -344,10 +251,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 21,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "Data entered in the Copilot app's work or school account experience does not flow into its personal experience.",
+      "claim": "Data entered in the work or school experience does not flow into the personal account experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
       "quote": "data entered in the Microsoft Entra ID (work or school) experience does not flow into the Microsoft account (personal) experience.",
@@ -355,65 +262,120 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "n": 22,
+      "where": "Risk assessment: Security & identity; Governance controls: Intune",
       "type": "applicability",
       "claim": "Microsoft Copilot for Android is an Intune protected app supporting core app protection policy settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/ref-protected-apps",
-      "quote": "These apps support the core App Protection Policy settings | Microsoft Copilot | Android |",
+      "quote": "These apps support the **core App Protection Policy settings** ... | Microsoft Copilot | [Android](https://play.google.com/store/apps/details?id=com.microsoft.office.officehubrow)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Change & support; rationale: impact",
+      "type": "behaviour",
+      "claim": "Before this change, covered files opened directly for editing rather than in a preview.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft Copilot Android opening Word Excel PowerPoint files previously editing preview experience. Read roadmap, mobile Intune configuration and searched 2025 release notes; none states the exact former file-opening experience.",
+      "severity": "major",
+      "fix": "Replace 'whose files now open in a preview rather than for editing' with 'who must move from the preview to a standalone Office app to edit'. Remove 'instead of the file opening directly' from the impact rationale."
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included for the underlying Copilot Chat experience, with preview-specific differences left open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Copilot Chat serves as a powerful new on-ramp for everyone in your organization to build an AI habit. And it is included with your Microsoft 365 subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Eligible Copilot Chat users do not require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "| Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A Microsoft Entra ID account is required for the organisational Copilot Chat experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "| Microsoft Entra ID account | Required | Required |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Work or school features available in the Copilot app depend on the user's assigned Microsoft 365 licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "The app features available for work or school experiences depend on the Microsoft 365 license(s) assigned to the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Users with a Copilot licence get the full Microsoft Copilot app experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
+      "quote": "Users with a Copilot license get the full Microsoft Copilot app experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Open questions",
+      "type": "absence",
+      "claim": "Licence-dependent differences specific to this Android preview chat have not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Android preview chat Word Excel PowerPoint files licensing meter cost. Read requirements and app overview; general licence differences are documented, but no differences specific to this Android preview were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No credit rate or meter specific to this Android file preview is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Copilot Android preview chat Word Excel PowerPoint files licensing meter cost. Read app overview, requirements and release-note search results; none identifies a preview-specific meter or credit rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Platform",
+      "type": "availability",
+      "claim": "Microsoft's requirements page lists Android 10 or later for the Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "The Microsoft Copilot app is supported on the following operating systems: ... Android 10 or later",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center blocking path is Settings > Integrated Apps > Available Apps > app > Block app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Select Settings, and then select Integrated Apps. Select the Available Apps list. Select an app from the Available Apps list to open the overview pane. Select Block app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "controls[0].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or PowerShell operation for this Integrated Apps Copilot blocking control is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Integrated Apps Copilot block app availability users PowerShell Microsoft Graph API; Microsoft 365 Integrated Apps block app PowerShell API availability automation. Read cross-application app controls and Manage Copilot Chat; found UI steps, not a matching operation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The availability path is Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "Select Settings, then select Integrated Apps. Select the Available Apps list. Next, select the app you want to edit. Scroll down and select Edit Users or select the Users tab in the overview pane. Specific users/group in the organization can install",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "controls[1].api; Governance controls table",
-      "type": "absence",
-      "claim": "No API or PowerShell operation for this Integrated Apps app-availability control is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Integrated Apps Copilot block app availability users PowerShell Microsoft Graph API; Integrated apps block Graph Copilot availability. Read cross-application app controls and Manage Copilot Chat; no operation setting Integrated Apps self-install availability found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
       "where": "controls[0].note; controls[1].note; Scope: Roles; Governance controls table",
       "type": "role",
-      "claim": "The listed Integrated Apps controls are available only to Global Admins.",
+      "claim": "The documented Integrated Apps controls are available only to Global Admins.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
@@ -421,32 +383,87 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].note; Governance controls table and prose",
-      "type": "applicability",
-      "claim": "The CoPilot app settings in Integrated Apps apply to both Microsoft Copilot and Copilot Chat.",
+      "n": 33,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Compliance Administrator is among the roles that can create a DLP policy for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... **Purview Compliance Administrator**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin is among the roles that can create or edit a DLP policy for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "**Purview Data Security AI Admin** - Role for editing Data Loss Prevention policies related to Copilot and viewing AI content in Data Security Posture Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app blocks the app for the whole organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
-      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "quote": "Select **Settings**, and then select **Integrated Apps**. ... Select the **Available Apps** list. ... Select **Block app**. ... When you choose to block an app, it is blocked for all users in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation equivalent for blocking the Copilot app through Integrated Apps is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Integrated Apps block app PowerShell Graph API Copilot. Read Integrated Apps management and Manage Copilot Chat; results did not document an operation setting this Integrated Apps block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install controls self-installation availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "select the **Users** tab in the overview pane. ... **Specific users/group in the organization can install** means that only the users selected by you are able to install the app on their own from the store and use it in the client.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].governs; summary; Governance controls",
-      "type": "applicability",
-      "claim": "Blocking the Copilot app through Integrated Apps is a tenant-wide control that also restricts Copilot Chat in the mobile Copilot app.",
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation equivalent for the Integrated Apps self-installation availability setting is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
-      "quote": "The Copilot app provides Copilot Chat in the Microsoft Copilot app and Outlook across web, desktop, and mobile ... If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources; it explicitly connects the Integrated Apps blocking control to Copilot Chat across web, desktop and mobile."
+      "source": null,
+      "quote": "Searched: Integrated Apps availability Specific users group organization install Graph API PowerShell. Read Integrated Apps management; results documented Teams installation APIs, not changing this self-installation availability setting.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 39,
-      "where": "controls[1].note; Governance controls table and prose",
+      "where": "controls[0].note; Governance controls: Integrated Apps",
       "type": "applicability",
-      "claim": "The app availability setting governs user self-installation and use, without affecting admin-deployed apps.",
+      "claim": "The Integrated Apps CoPilot app settings apply to both Microsoft Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the **CoPilot** app settings apply to both **Microsoft Copilot** and the **Copilot Chat** apps. Any changes made to this app from the integrated apps portal apply to both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls: Integrated Apps",
+      "type": "behaviour",
+      "claim": "Changing app availability does not affect admin-deployed apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
       "quote": "The availability setting of an app doesn't impact any admin deployed apps. The availability setting only allows you to control which end users can install and use these apps on their own.",
@@ -454,21 +471,32 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The DLP creation path reaches the Copilot location through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork.",
+      "n": 41,
+      "where": "controls[0].governs; controls[1].governs; summary; Governance controls",
+      "type": "applicability",
+      "claim": "Integrated Apps management controls Copilot Chat access in the mobile Copilot app.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on.",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "The Copilot app provides Copilot Chat in the Microsoft Copilot app and Outlook across web, desktop, and mobile, and on the web at m365.cloud.microsoft/chat. You manage the app through the Integrated Apps portal in the Microsoft 365 admin center.",
       "severity": "minor",
-      "fix": "The printed path correctly stops at the location, before configuring the blocking rule. Replace the first two sentences of controls[2].note with: 'After turning on this location, add a rule with Content contains > Sensitivity labels, choose the labels, set Prevent Copilot and Cowork from processing content, then save and turn on the policy.' Keep the citations sentence."
+      "fix": "Add https://learn.microsoft.com/copilot/manage/manage-copilot-chat to sources; it explicitly documents the mobile Copilot Chat applicability of Integrated Apps management."
     },
     {
-      "n": 41,
+      "n": 42,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Purview path Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. ... Select the **Custom** template, then **Custom policy**. ... On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on.",
+      "severity": "minor",
+      "fix": "The path stops at the location rather than the blocking rule. Replace the first sentence of controls[2].note and its rendered note with: 'After turning on this location, add a rule with Content contains > Sensitivity labels, choose the labels, set Prevent Copilot and Cowork from processing content, then save and turn on the policy.' Keep the citations sentence and add the E5 qualification identified separately."
+    },
+    {
+      "n": 43,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "The printed New-DLPComplianceRule call with -AdvancedRule and -RestrictAccess setting ExcludeContentProcessing to Block is documented for the Copilot sensitivity-label DLP rule.",
+      "claim": "New-DLPComplianceRule with -Policy, -AdvancedRule and -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"}) creates the sensitivity-label processing restriction.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
       "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
@@ -476,43 +504,43 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance; rationale: risk",
       "type": "applicability",
-      "claim": "A Copilot-location DLP rule using Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content excludes selected labelled content from responses.",
+      "claim": "The Copilot location's Content contains > Sensitivity labels condition with Prevent Copilot and Cowork from processing content excludes selected labelled content from responses.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Content contains > Sensitivity labels | Prevent Copilot and Cowork from processing content | Detects when a file or an email in Exchange has a chosen sensitivity label. Copilot and Cowork don't process the content of the item or use it in the response summary",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Risk assessment: Data exposure",
-      "type": "applicability",
-      "claim": "The sensitivity-label DLP rule applies to stored file items used by Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork ... File items, which are stored and items that are actively open.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Data exposure; summary; Why it matters",
-      "type": "applicability",
-      "claim": "The sensitivity-label DLP rule also covers actively open file items used by Copilot Chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork ... File items, which are stored and items that are actively open.",
+      "quote": "**Content contains** > **Sensitivity labels** | **Prevent Copilot and Cowork from processing content** | Detects when a file or an email in Exchange has a chosen sensitivity label. Copilot and Cowork don't process the content of the item or use it in the response summary",
       "severity": null,
       "fix": null
     },
     {
       "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Sensitivity-label DLP rules for the Copilot location cover actively open files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "A rule configured to protect items with sensitivity labels applies to Microsoft 365 Copilot, Copilot Chat, and Cowork and supports the following content: ... File items, which are stored and items that are actively open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Sensitivity-label DLP rules for the Copilot location cover stored files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "File items, which are stored and items that are actively open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
       "type": "behaviour",
-      "claim": "Items excluded from processing by a sensitivity-label rule can still appear in citations.",
+      "claim": "Items blocked from processing by the sensitivity-label rule can still appear in citations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
@@ -520,32 +548,21 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Purview Compliance Administrator can create or edit a DLP policy for the Copilot location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Compliance Administrator",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Scope: Roles",
-      "type": "role",
-      "claim": "Purview Data Security AI Admin can create or edit a DLP policy for the Copilot location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location: ... Purview Data Security AI Admin",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 48,
-      "where": "Governance controls",
+      "where": "controls[2].note; Risk assessment: Data exposure; Cost and licensing; Governance guidance: Before rollout",
+      "type": "licensing",
+      "claim": "The recommended sensitivity-label DLP control is presented as configurable without stating its E5 tenant-licence prerequisite.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: ... **Content contains** > **Sensitivity labels**",
+      "severity": "blocker",
+      "fix": "Add 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for this Copilot DLP location.' to controls[2].note, its rendered note, and Cost and licensing. This qualifies the DLP recommendation; do not describe the E5 prerequisite as a requirement for using the file preview itself."
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: DLP policy updates",
       "type": "behaviour",
-      "claim": "DLP policy updates can take up to four hours to reflect in Copilot experiences.",
+      "claim": "DLP policy updates can take up to four hours to reach Copilot experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
       "quote": "Updates to a DLP policy can take up to four hours to reflect in the Microsoft Copilot, Copilot Chat, and Copilot Cowork experiences.",
@@ -553,21 +570,21 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[3].ui and .api; summary; Risk assessment; Governance controls; Open questions",
+      "n": 50,
+      "where": "controls[3]; summary; Risk assessment: Change & support; Governance controls",
       "type": "absence",
-      "claim": "No separate UI or API switch specific to the Android file preview with Copilot Chat is documented as of December 2026.",
+      "claim": "No separate UI or API switch specific to this Android file preview with Copilot Chat is documented as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot file preview disable; Microsoft Copilot app Android file preview chat setting administrator. Read Configure Copilot settings, Manage Copilot Chat and Intune mobile configuration; no preview-only UI or API switch found.",
+      "quote": "Searched: Microsoft Copilot app file preview Android disable admin switch PowerShell Graph Integrated Apps Copilot block availability API. Read app overview, Copilot settings, Manage Copilot Chat and mobile Intune configuration; no preview-specific switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 51,
       "where": "Governance controls: choice between Copilot Chat in the app or none",
       "type": "applicability",
-      "claim": "The documented mobile access restriction blocks Copilot rather than independently disabling the preview chat.",
+      "claim": "The documented mobile restriction blocks Copilot rather than independently disabling its preview chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile",
       "quote": "Copilot is the core workflow and cannot be disabled independently on the mobile app. ... use the Integrated Apps settings to block it across web, desktop, and mobile.",
@@ -575,30 +592,30 @@
       "fix": "Add https://learn.microsoft.com/intune/app-management/configuration/configure-microsoft-365-mobile to sources and cite it on the sentence about choosing between Copilot Chat in the app or none."
     },
     {
-      "n": 51,
-      "where": "Governance controls: Tenant Restrictions",
+      "n": 52,
+      "where": "Governance controls: personal-account access",
       "type": "applicability",
       "claim": "Microsoft points administrators to Tenant Restrictions to limit personal-account access to the Copilot app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-app-overview",
-      "quote": "IT admins of work or school environments can limit their users from accessing the Copilot app with their Microsoft account (personal account) by using Tenant Restrictions.",
+      "quote": "IT admins of work or school environments can limit their users from accessing the Copilot app with their Microsoft account (personal account) by using [Tenant Restrictions]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 52,
-      "where": "rationale: impact; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Before this feature, opening the file directly presented editing rather than a preview.",
-      "status": "unsupported",
+      "n": 53,
+      "where": "What's changing: No Message Center post was supplied",
+      "type": "absence",
+      "claim": "No Message Center post was supplied with this verification task.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Copilot app Android opening Office files editing before preview December 2025. Read roadmap, 2025 release notes and Intune mobile configuration; they describe the new preview and editing hand-off, not the exact previous file-opening experience.",
-      "severity": "major",
-      "fix": "Remove 'instead of the file opening directly' from the impact rationale. In Risk assessment: Change & support, replace 'whose files now open in a preview rather than for editing' with 'who must move from the preview to a standalone Office app to edit'."
+      "quote": "Searched: Message Center, Message center and message_center_post in the supplied pre-check; no matches. Read the supplied pre-check and roadmap record; neither supplies a Message Center post.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T02:10:50.951Z",
+    "at": "2026-12-10T14:14:55.655Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -714,5 +731,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

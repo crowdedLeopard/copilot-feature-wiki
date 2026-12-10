@@ -18,7 +18,7 @@ defaultState: "on"
 action: "none"
 licensing:
   model: "included"
-  notes: "Included with new Outlook for Windows, which needs a plan that includes the desktop versions of the Microsoft 365 apps (for example Microsoft 365 E3 or Business Standard). No licence or charge specific to this feature is published."
+  notes: "Included with new Outlook for Windows, which needs a plan that includes the desktop versions of the Microsoft 365 apps (for example Microsoft 365 E3 or Business Standard) on at least one account added to the app. No licence or charge specific to this feature is published."
 audiences: ["m365-admin","security","change-adoption"]
 tags: ["outlook","new-outlook","outlook-offline","exchange","outlook-mailbox-policies","gcc"]
 sources:
@@ -74,19 +74,23 @@ changes:
     note: "New briefing: offline attachments in new Outlook for Windows, with the OfflineEnabledWin and AttachmentsOfflineEnabledWin mailbox policy controls."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the licensing statement: with several accounts in new Outlook, only one needs a desktop-app licence, and secondary accounts can use plans such as Business Basic or E1."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0b8616657ef0779edd2f1dbc266fe47f"
+  contradicted: 0
+  attempts: 0
+  hash: "24c09b5ad30c4bb24ba7e50a81dcc521"
 ---
 
 ## What's changing
@@ -121,13 +125,13 @@ If nobody acts, users whose mailbox policy allows offline use get the feature as
 
 ## Cost and licensing
 
-- **Licence:** using new Outlook for Windows with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps, according to [Understand licensing in new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options). The page lists, among others, Microsoft 365 Business Standard, Microsoft 365 Business Premium, Office 365 E3, Microsoft 365 E3 and Microsoft 365 E5 as subscriptions that include the desktop apps. Users with Frontline licences are required to use the web and mobile versions of Outlook, per the same page.
+- **Licence:** using new Outlook for Windows with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps, according to [Understand licensing in new Outlook for Windows](https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options). For multiple-account use, once an account with a qualifying desktop-app licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1. The page lists, among others, Microsoft 365 Business Standard, Microsoft 365 Business Premium, Office 365 E3, Microsoft 365 E3 and Microsoft 365 E5 as subscriptions that include the desktop apps. Users with Frontline licences are required to use the web and mobile versions of Outlook, per the same page.
 - **Meter:** Microsoft publishes no separate licence, meter or charge for adding attachments offline.
 - **Indirect cost:** admin time to review mailbox policies and update user guidance and service desk scripts.
 
 ## Scope
 
-- **Users:** people using new Outlook for Windows with an account licensed as above, whose Outlook on the web mailbox policy allows offline use.
+- **Users:** people using new Outlook for Windows with a qualifying desktop-app licence on at least one account, including eligible secondary accounts, whose Outlook on the web mailbox policy allows offline use.
 - **Clouds:** Worldwide (Standard Multi-Tenant) and GCC, as the roadmap record lists them.
 - **Platform:** Desktop (new Outlook for Windows).
 - **Rollout:** listed in the Targeted Release notes on November 14, 2025 and in the Standard Release notes on May 29, 2026.
@@ -177,10 +181,4 @@ The Exchange admin center page lists **Offline access** as a section of the **Ed
 risk: Low. The change works inside new Outlook's existing offline mode, which administrators can already turn off per mailbox policy with OfflineEnabledWin.
 cost: None. It is part of new Outlook for Windows, which needs a plan with the desktop Microsoft 365 apps; Microsoft publishes no separate licence or charge for it.
 impact: Medium. People who write mail in new Outlook without a connection, such as travelling staff, notice it; others see no difference.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence; Scope: Users / licensing: Using an organisational email account in new Outlook requires that account to have a plan including desktop Microsoft 365 apps. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: After the first Licence sentence, add: 'For multiple-account use, once an account with a qualifying desktop-app licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1.' In Scope, replace 'with an account licensed as above' with 'with a qualifying desktop-app licence on at least one account, including eligible secondary accounts'. Keep the Frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

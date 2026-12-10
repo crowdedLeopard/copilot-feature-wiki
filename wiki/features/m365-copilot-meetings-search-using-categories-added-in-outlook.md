@@ -43,16 +43,19 @@ sources:
   - title: "2025 Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes"
     kind: "learn"
+  - title: "Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/microsoft-365/copilot/release-notes"
+    kind: "learn"
   - title: "Manage Copilot Chat"
     url: "https://learn.microsoft.com/copilot/manage/manage-copilot-chat"
     kind: "learn"
   - title: "Get and set categories"
     url: "https://learn.microsoft.com/office/dev/add-ins/outlook/categories"
     kind: "learn"
-  - title: "Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding (Microsoft 365 admin center)"
+  - title: "Which users hold a Microsoft 365 Copilot licence (Premium entitlement) (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
-  - title: "Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding (PowerShell)"
+  - title: "Which users hold a Microsoft 365 Copilot licence (Premium entitlement) (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
@@ -63,7 +66,7 @@ controls:
     ui: null
     api: null
     note: "Microsoft Learn documents no setting specific to this search at the time of writing (December 2026)."
-  - governs: "Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding"
+  - governs: "Which users hold a Microsoft 365 Copilot licence (Premium entitlement)"
     scope: "user"
     ui:
       surface: "Microsoft 365 admin center"
@@ -73,10 +76,10 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
-    note: "Needs at least License Administrator or User Administrator. Governs all Premium Copilot grounding, not this search alone."
+    note: "Needs at least License Administrator or User Administrator. Governs Premium entitlement, not this search alone. When Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ, including meetings and calendars."
 confidence: "low"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-10"
 roadmapModified: "2026-03-06T00:00:43"
 changes:
   - date: "2026-12-05"
@@ -89,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected: licence assignment is now described as governing Premium entitlement, with meeting and calendar grounding also depending on Work IQ being on; added the current release notes as a source."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 37
-  confirmed: 36
+  confirmed: 37
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "b8f8419e2bcfeca6687d84f4ef1af425"
+  contradicted: 0
+  attempts: 0
+  hash: "e3f790d051cf24177db4a48ccf1f87b3"
 ---
 
 ## What's changing
@@ -114,7 +121,7 @@ The roadmap item is listed as **Launched**, with a target of November CY2025, fo
 
 ## Why it matters
 
-For most tenants this is a small search refinement, not a governance event. Meeting search runs over calendar data, and Microsoft's licence comparison places grounding in meetings and calendars through Microsoft Graph with the Microsoft 365 Copilot (Premium) licence; Copilot Chat (Basic) users do not have access to Microsoft Graph. So the people who can use it are, in practice, the users you have already licensed for Copilot, and what they can find is bounded by the permission rule that governs all Copilot grounding.
+For most tenants this is a small search refinement, not a governance event. Meeting search runs over calendar data, and Microsoft's licence comparison places grounding in meetings and calendars through Microsoft Graph with the Microsoft 365 Copilot (Premium) licence; Copilot Chat (Basic) users do not have access to Microsoft Graph. Microsoft states that when Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ, including meeting and calendar context. So the people who can use it are, in practice, the users you have already licensed for Copilot, where Work IQ is on, and what they can find is bounded by the permission rule that governs all Copilot grounding.
 
 Microsoft has not stated what happens on arrival, and no source says existing Copilot behaviour changes for users who do not search by category. The practical value depends on how consistently people use Outlook categories; where teams have agreed category names (projects, clients, meeting types), expect users to start relying on them as a retrieval key, which is worth a line in Copilot adoption material.
 
@@ -155,7 +162,7 @@ Microsoft has not stated what happens on arrival, and no source says existing Co
 ## Governance guidance
 
 ### Before rollout
-- Confirm which users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center (Billing > Licenses), since meeting and calendar grounding comes with that licence.
+- Confirm which users hold a Microsoft 365 Copilot licence in the Microsoft 365 admin center (Billing > Licenses), since meeting and calendar grounding comes with that licence and also depends on Work IQ being on.
 - Agree whether your Copilot adoption guidance should recommend shared Outlook category names for meeting types, clients or projects.
 
 ### At rollout
@@ -174,11 +181,11 @@ Microsoft has not stated what happens on arrival, and no source says existing Co
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant switch for finding meetings by Outlook category in Copilot</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting specific to this search at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence, which brings meeting and calendar grounding</strong><br><small>User</small><br><small class="controls__note">Needs at least License Administrator or User Administrator. Governs all Premium Copilot grounding, not this search alone.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users hold a Microsoft 365 Copilot licence (Premium entitlement)</strong><br><small>User</small><br><small class="controls__note">Needs at least License Administrator or User Administrator. Governs Premium entitlement, not this search alone. When Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ, including meetings and calendars.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft documents no setting specific to meeting search by category at the time of writing (December 2026): it is not among the Copilot settings in the Microsoft 365 admin center, and it is not among the settings the Microsoft Graph copilotPolicySetting API supports. The control that decides who can use Microsoft Graph grounding in Copilot is the Microsoft 365 Copilot licence; removing it removes all Premium Copilot features for that user, not this search alone. Assigning licences needs at least the License Administrator or User Administrator role. What Copilot can return is bounded by existing mailbox and calendar permissions.
+Microsoft documents no setting specific to meeting search by category at the time of writing (December 2026): it is not among the Copilot settings in the Microsoft 365 admin center, and it is not among the settings the Microsoft Graph copilotPolicySetting API supports. Microsoft 365 Copilot licence assignment governs Premium entitlement; grounding also depends on Work IQ being on. Removing the licence removes all Premium Copilot features for that user, not this search alone. Assigning licences needs at least the License Administrator or User Administrator role. What Copilot can return is bounded by existing mailbox and calendar permissions.
 
 ## Open questions
 
@@ -191,12 +198,4 @@ Microsoft documents no setting specific to meeting search by category at the tim
 risk: Low. The search adds a filter to meeting data Copilot can already reach, and Microsoft states Copilot only surfaces organisational data a user has at least view permission to.
 cost: Low. Microsoft publishes no separate charge for this search; meeting and calendar grounding comes with the Microsoft 365 Copilot (Premium) licence, so the known cost is telling users about it.
 impact: Low. Only Copilot-licensed users who already sort meetings with Outlook categories notice, and only when they ask Copilot for meetings by category.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls; controls[1].governs and note; Why it matters / applicability: The Microsoft 365 Copilot licence is the control that decides who can use Microsoft Graph grounding, bringing meeting and calendar grounding without a Work IQ qualification. | Found: When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context such as emails, files, meetings, calendars, teams, or organizational relationships. | Fix: Replace 'The control that decides who can use Microsoft Graph grounding in Copilot is the Microsoft 365 Copilot licence' with 'Microsoft 365 Copilot licence assignment governs Premium entitlement; grounding also depends on Work IQ being on.' Add to controls[1].note and the grounding explanation in Why it matters: 'Microsoft states that when Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ, including meeting and calendar context.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Keep the existing licence-assignment path and command; do not describe Work IQ as a category-search-specific switch. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: current release notes / absence: The current Microsoft 365 Copilot release notes do not list meeting-category search. | Found: Searched: categor|413720 in the fetched https://learn.microsoft.com/microsoft-365/copilot/release-notes. The 28 matches concern email actions, Glint topics or Employee Self-Service categories, not meeting-category search. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes to sources with the title 'Microsoft 365 Copilot release notes' to support the statement about the current release notes.
 -->

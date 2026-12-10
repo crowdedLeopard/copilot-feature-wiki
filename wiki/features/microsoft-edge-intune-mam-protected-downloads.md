@@ -4,7 +4,7 @@ slug: "microsoft-edge-intune-mam-protected-downloads"
 roadmapId: 561551
 topic: "modern-work"
 products: ["Microsoft Edge"]
-summary: "Where an Intune app protection policy for Edge on Windows sends org data only to OneDrive for Business, downloads in the Edge work profile go to Documents > Microsoft Edge > Downloads in the user's OneDrive. Nothing changes until an admin sets that policy."
+summary: "Where an Intune app protection policy for Edge on Windows sends org data only to OneDrive for Business, downloads in the Edge work profile go to Documents > Microsoft Edge > Downloads in the user's OneDrive. The redirect requires an app protection policy."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -15,7 +15,7 @@ risk: "low"
 cost: "low"
 impact: "low"
 defaultState: "admin-opt-in"
-action: "review"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Microsoft's Edge MAM page lists Microsoft Intune and Microsoft Entra ID P1 or P2 (for Conditional Access) as the licensing prerequisites. No separate licence or charge for protected downloads is published."
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: protected downloads save to a OneDrive folder, with the Intune and Conditional Access controls and the disputed Edge version requirement."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the claim that nothing changes if nobody acts (action now Prepare, as tenants already using the OneDrive destination see the new folder); noted the settings reference's No sources label; removed two checklist steps with no control row."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
-  unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "23b8a6049a432533048fb8e0dcf9e75b"
+  claims: 56
+  confirmed: 55
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "584c6ea68587f3da0f1d611bff3a577c"
 ---
 
 ## What's changing
@@ -115,13 +119,13 @@ The roadmap item is **Launched**, General Availability, with a target of July CY
 
 For organisations that let contractors, partners or staff on personal Windows devices reach Microsoft 365 through Edge, this gives a middle setting between allowing downloads to the local disk and blocking them: files arrive, but in the user's work OneDrive rather than on an unmanaged device. The settings reference says **No destinations** blocks file downloads in Edge, so the OneDrive option is the one to consider where blocking has been too disruptive.
 
-If nobody acts, nothing changes: protected downloads only take effect where an admin has configured the policy, and the setting's default is **All destinations**. Tenants that already use the OneDrive destination should expect users to look for downloads in that OneDrive folder and to raise support calls about where files went, and should check which Edge version their users run, given the version disagreement above.
+Without a configured redirection policy, downloads are not redirected: protected downloads only take effect where an admin has configured the policy, and the setting's default is **All destinations**. Tenants that already use the OneDrive destination should expect users to look for downloads in that OneDrive folder and to raise support calls about where files went, and should check which Edge version their users run, given the version disagreement above.
 
 ## Risk assessment
 
 **Data exposure**
 - Downloaded org files go to the OneDrive folder **My files > Documents > Microsoft Edge > Downloads**, which Microsoft says is managed by your tenant, instead of to local storage. Confirm which OneDrive sharing and retention settings apply to that folder.
-- Where **Receive data from** is set to **Selected apps** or **No destination or source**, Microsoft's Edge page says uploads are currently blocked; only **All sources** allows uploads. An Edge experience for uploads from OneDrive for Business under this policy is planned for early 2027; until then, restricting **Receive data from** blocks uploads outright.
+- Where **Receive data from** is set to **Selected apps** or **No destination or source**, Microsoft's Edge page says uploads are currently blocked; only **All sources** allows uploads. An Edge experience for uploads from OneDrive for Business under this policy is planned for early 2027; until then, restricting **Receive data from** blocks uploads outright. The Windows settings reference instead labels the blocking **Receive data from** option **No sources** ([App Protection Policy Settings for Windows](https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows)).
 
 **Security & identity**
 - The policy reaches the Edge work profile only after the user meets a Conditional Access policy that grants access with **Require App Protection policy** and enrols the profile in MAM. Microsoft's page lists "Require compliant device" as not supported, because users are blocked from MAM enrolment.
@@ -154,12 +158,10 @@ If nobody acts, nothing changes: protected downloads only take effect where an a
 ### Before rollout
 - Decide, with the security team, whether Edge work-profile downloads on unmanaged Windows devices should be allowed, redirected to OneDrive or blocked.
 - Check the Edge version your MAM users run against both published requirements (versions 149 and 150 in the release notes, 158 or later in the Intune settings reference).
-- Check devices for device-level Endpoint DLP at edge://edge-dlp-internals, and for overlapping Defender for Cloud Apps DLP policies, which take precedence from Edge 149.
 
 ### At rollout
 - Create the Conditional Access policy that grants access with **Require App Protection policy** for the Browser client app on Windows.
 - Create the Windows app protection policy for Microsoft Edge with **Send org data to** set to **Selected apps** and **Allowed data destinations** set to **OneDrive for Business**, assigned to the same user group.
-- Leave **Receive data from** at **All sources** if users must still upload files, because other values currently block uploads.
 
 ### After rollout
 - Tell users that work-profile downloads appear in OneDrive under **My files > Documents > Microsoft Edge > Downloads**.
@@ -194,11 +196,12 @@ cost: Low. Microsoft's Edge MAM page lists Microsoft Intune, and Microsoft Entra
 impact: Low. Only users in the groups an admin assigns a Windows app protection policy for Microsoft Edge notice it: their work-profile downloads appear in OneDrive rather than on the device.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; Why it matters / consistency: Nothing changes if nobody acts. | Found: now saves downloaded files to the Documents > Microsoft Edge > Downloads folder ... If nobody acts, nothing changes ... Tenants that already use the OneDrive destination should expect users to look for downloads in that OneDrive folder | Fix: Replace the summary's final sentence with 'The redirect requires an app protection policy.' Replace 'If nobody acts, nothing changes:' in Why it matters with 'Without a configured redirection policy, downloads are not redirected:'. Retain the warning for tenants already using the OneDrive destination: the roadmap and Edge release notes describe a change to the folder used by existing protected downloads, not just a newly optional policy.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only on downloads a user starts. | Found: Searched: protected downloads user initiated. Opened Configuring DLP Features in Microsoft Edge and Protect corporate data in Microsoft Edge using Intune App Protection (MAM); neither limits redirection to explicitly user-started downloads. | Fix: Replace 'No change: the feature acts only on downloads a user starts.' with 'With the policy configured, Edge redirects downloaded files to OneDrive for Business.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The Edge configuration page says Receive data from set to Selected apps or No destination or source currently blocks uploads. | Found: Setting Receive data from to Selected apps (including when OneDrive for Business is selected), or to No destination or source, currently blocks uploads. | Fix: Append: 'The Windows settings reference instead labels the blocking Receive data from option No sources: https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows.' That reference lists No destination or source under the clipboard setting, not Receive data from; the Edge configuration page uses a different label. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
-- [contradicted, minor] Governance guidance: Before rollout and At rollout; Governance controls table / consistency: The checklist tells readers to check Endpoint DLP and Defender for Cloud Apps policies and set Receive data from, but none has a controls-table row. | Found: Check devices for device-level Endpoint DLP ... and for overlapping Defender for Cloud Apps DLP policies ... Leave Receive data from at All sources ... Table rows cover only download redirection, outbound data transfer and Conditional Access. | Fix: The Before rollout step checking Endpoint DLP and Defender for Cloud Apps policies and the At rollout step setting Receive data from have no corresponding controls-table rows. Remove these checklist bullets; retain their verified explanations in Risk assessment. Do not add new control rows as part of this correction.
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope; Governance guidance; Open questions / availability: The release notes mention versions 149 and 150 whereas the settings reference specifies 158, presented as disputed version requirements. | Found: Intune MAM Protected Downloads. The protected downloads feature for Intune MAM will now save downloaded files to the Documents > Microsoft Edge > Downloads folder in OneDrive. | Fix: Across the version comparisons, replace the claim of competing minimum requirements with: 'The archived release notes describe the downloads-folder change in versions 149 and 150; the Windows settings reference specifies Edge 158 or later for selecting OneDrive for Business as the allowed destination.' The archive does not explicitly state a minimum supported version. Keep the existing links to the archive and https://learn.microsoft.com/intune/app-management/protection/ref-settings-windows. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] controls[0].ui / admin-path: The Intune creation route reaches Allowed data destinations through Apps > App protection policies > Create policy > Windows > Apps > Select apps > Microsoft Edge > Data protection. | Found: On Basics, enter a policy name and an optional description ... On Apps, select Select apps, choose Microsoft Edge ... On Data protection ... set Allowed data destinations to OneDrive for Business. | Fix: The printed labels are in order; the route omits the Basics wizard page, which only collects fields. For the full route, use 'Apps > App protection policies > Create policy > Windows > Basics > Apps > Select apps > Microsoft Edge > Data protection > Allowed data destinations'. Keep the existing docs URL. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
+- [supported, minor] controls[1].ui / admin-path: The Intune creation route reaches Send org data to through Apps > App protection policies > Create policy > Windows > Apps > Select apps > Microsoft Edge > Data protection. | Found: On Basics, enter a policy name and an optional description ... On Apps, select Select apps, choose Microsoft Edge ... On Data protection, set Send org data to to Selected apps | Fix: The printed labels are in order; the route omits the Basics wizard page, which only collects fields. For the full route, use 'Apps > App protection policies > Create policy > Windows > Basics > Apps > Select apps > Microsoft Edge > Data protection > Send org data to'. Keep the existing docs URL. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-enabling-dlp-features
 -->

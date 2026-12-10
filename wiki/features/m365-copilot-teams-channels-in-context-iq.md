@@ -59,7 +59,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["m365-copilot-lists-in-context-iq","oversharing","work-iq","licensing","microsoft-teams-channel-agent"]
+related: ["m365-copilot-lists-in-context-iq","oversharing","work-iq","licensing"]
 controls:
   - governs: "Which users hold the Microsoft Copilot licence that channel references come with"
     scope: "user"
@@ -79,7 +79,7 @@ controls:
     note: "Not documented in Copilot settings, the Microsoft Graph Copilot admin settings or the Teams AI policy at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-10"
 roadmapModified: "2026-02-12T00:15:53"
 changes:
   - date: "2026-12-05"
@@ -92,19 +92,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected: Why it matters no longer says channel selection makes long channel histories easier to summarise or read in bulk, and the cost rationale no longer calls help desk and adoption time the only new cost."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 38
-  confirmed: 36
-  unconfirmed: 2
+  claims: 43
+  confirmed: 43
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "00fae8c05cea75704c77ab766ded3d39"
+  attempts: 0
+  hash: "de929d82b9bf6072e6ba70d2ca2027c9"
 ---
 
 ## What's changing
@@ -117,7 +121,7 @@ The roadmap item lists the change as Launched, at general availability, for the 
 
 ## Why it matters
 
-This change narrows what Copilot reads rather than widening it. The release notes describe a choice between one channel and all Teams content, and Microsoft's privacy page says Copilot presents only data each individual can access. What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt. A channel that has gathered sensitive discussion and too broad a membership becomes easier to read in bulk, and the fix for that is the channel's membership, not a Copilot setting.
+This change narrows what Copilot reads rather than widening it. The release notes describe a choice between one channel and all Teams content, and Microsoft's privacy page says Copilot presents only data each individual can access. What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included. A channel that has gathered sensitive discussion and too broad a membership becomes easier to reference in a prompt, and the fix for that is the channel's membership, not a Copilot setting.
 
 Microsoft documents no admin setting for channel references, so licensed users on the web can use the **Channels** tab now without an administrator doing anything. The work for a service owner is communication: tell licensed users the option exists, and tell the help desk why Copilot Chat users without a Microsoft Copilot licence, and users who turn off **Work IQ**, see only files.
 
@@ -189,13 +193,6 @@ The licence gates access to channel references and governs the whole Microsoft C
 
 <!-- rationale
 risk: Low. Copilot presents only data each user can already access, and choosing a channel narrows grounding to that channel instead of all Teams content; channel membership stays the boundary.
-cost: Low. Comes with the Microsoft Copilot licence; Microsoft publishes no separate charge or meter for channel references. The only new cost is help desk and adoption time.
+cost: Low. Comes with the Microsoft Copilot licence; Microsoft publishes no separate charge or meter for channel references. Plan for help desk and adoption time.
 impact: Medium. Microsoft Copilot licence holders using Copilot Chat on the web notice a Channels tab; unlicensed Copilot Chat users see no change and can still reference only files.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Channel selection makes it easier to summarise a long channel history in a single prompt and read that history in bulk. | Found: Searched: Copilot Chat Context IQ Teams channel history summary limitations; "Copilot Chat" "channel" "entire history" "Context IQ" summarize. Opened the Context IQ support article and release notes; neither documents long-history summarisation in one prompt. | Fix: Replace 'What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt.' with 'What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included.' Replace 'becomes easier to read in bulk' with 'becomes easier to reference in a prompt'.
-- [unsupported, blocker] rationale: cost / cost: The only new cost is help desk and adoption time. | Found: Searched: Copilot Chat Teams channel references pricing billing; "Context IQ" "Teams channels" "charge" "meter". Read Context IQ support, licence options and pay-as-you-go overview/meters; no passage guarantees that staff time is the only incremental cost. | Fix: Replace 'The only new cost is help desk and adoption time.' with 'Plan for help desk and adoption time.' Retain the preceding, narrower statement that Microsoft publishes no separate charge or meter for channel references.
 -->
