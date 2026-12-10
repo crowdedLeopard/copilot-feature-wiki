@@ -1,0 +1,545 @@
+{
+  "slug": "outlook-font-search-in-outlook-for-android",
+  "roadmapId": 541834,
+  "title": "Outlook for Android: search for a font by name when composing email",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 41,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing passes: its roadmap facts, licensing requirements and documented font settings are supported. The Intune navigation needs a minor clarification because it stops before the configuration fields and Microsoft's two instructions use different navigation labels.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Outlook for Android users can search for a font by name while composing email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now search for the name of font they want to use when composing an email on Outlook for Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap lists the feature as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap record does not list iOS, Windows, Mac or the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe font search in Outlook for Android.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android font search administrator app configuration font search licensing; \"Outlook\" \"font search\". Opened Outlook app configuration, FAQ and mobile release notes; no feature description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[0]; summary; What's changing; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no administrator UI setting, app configuration key or automation switch governing font search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android \"font search\" app configuration disable Exchange PowerShell Microsoft Graph. Opened Outlook app configuration and Graph targetedManagedAppConfiguration create; no font-search switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing",
+      "type": "default",
+      "claim": "The feature is user-opt-in: users choose whether to search while composing, with no documented administrator enablement switch.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now search for the name of font they want to use when composing an email on Outlook for Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The Outlook mobile release notes do not mention font search at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android \"font search\" release build version; searched https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile for font/Font. The font entry concerns font-size controls, not searching by name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the app build that introduced font search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android \"font search\" release build version; \"Outlook\" \"font search\". Opened https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile; no introducing build found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; controls[1]; Governance controls",
+      "type": "behaviour",
+      "claim": "The existing Default Font configuration updates the reading pane's default font.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "When configured, this updates the default font for both the reading pane and for composing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; controls[1]; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The existing Default Font configuration sets the default font for composing messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "When configured, this updates the default font for both the reading pane and for composing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment; controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Users can change the font from the configured default while composing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Users can still change the font from the default while composing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[1].note; Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "com.microsoft.outlook.Settings.defaultFontName is the app configuration key that sets the default font name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Settings.defaultFontName | This key configures the default font name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "The font name configured through defaultFontName must be included in the list of fonts supported by Office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "The font name must be included in the list of fonts supported by Office.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Configuring defaultFontName prevents users from changing their default font name unless user configuration is allowed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Users will not be able to change their default font name if this key is configured. See below to allow for user configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Governance guidance: At rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "Setting com.microsoft.outlook.Settings.defaultFontName.UserChangeAllowed to true permits users to change their configured default font name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "This key allows a user to change their default font name when the Intune setting for com.microsoft.outlook.Settings.defaultFontName is configured.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The defaultFontName and defaultFontName.UserChangeAllowed keys are supported for both Managed Devices and Managed Apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Settings.defaultFontName ... | Managed Devices, Managed Apps |; com.microsoft.outlook.Settings.defaultFontName.UserChangeAllowed ... | Managed Devices, Managed Apps |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The app configuration policy is assigned to Microsoft Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Select the Microsoft Entra group to which you want to assign the app configuration policy, and then select Select.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft's instructions require a separate Managed devices app configuration policy for each platform.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "For Managed devices, you'll need to create a separate app configuration policy for each platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "For Managed devices, Microsoft's cited instructions say Outlook must be installed from the Company Portal for the configuration settings to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Also, Outlook will need to be installed from the Company Portal for the configuration settings to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Intune route to the existing font policy is Apps > App configuration policies > Add > Managed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Select Apps and then select App configuration policies. ... On the App Configuration policies blade, choose Add and select Managed apps.",
+      "severity": "minor",
+      "fix": "The cited Exchange page supports the printed route, but it stops at policy creation. The Intune instructions use different labels. Replace the path with 'Apps > Configuration > Create > Managed apps > Select public apps > Outlook > Settings > General configuration settings' and add https://learn.microsoft.com/intune/intune-service/apps/app-configuration-policies-managed-app to sources and as the UI docs link. State in the note: 'Under General configuration settings, enter com.microsoft.outlook.Settings.defaultFontName as Name and the chosen supported font name as Value.'"
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "POST /v1.0/deviceAppManagement/targetedManagedAppConfigurations creates a managed app configuration carrying the default font setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-create?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceAppManagement/targetedManagedAppConfigurations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Graph request body's customSettings property carries the app configuration key and value pairs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-create?view=graph-rest-1.0",
+      "quote": "customSettings | keyValuePair collection | A set of string key and string value pairs to be sent to apps for users to whom the configuration is scoped",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-create?view=graph-rest-1.0",
+      "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Font search is included under the existing Outlook mobile app licensing requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ generally requires commercial users to have a desktop-app subscription and lists Apps for Business, Business Standard, Apps for enterprise, Enterprise E3/E5 and corresponding Government or Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ permits E1, F1, A1, Business Basic and Exchange Online-only users to use Outlook mobile on integrated screens measuring 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence, meter or charge for font search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android \"font search\" \"license\"; Outlook Android font search administrator app configuration font search licensing. Opened Outlook mobile FAQ and app configuration documentation; no feature-specific licence, meter or charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because this app option falls under the product's existing licence requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Outlook mobile updates are available weekly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Updates are available from Microsoft on a weekly basis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Users obtain Outlook for Android updates through the app store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "You can check for updates by visiting the app store and searching for Microsoft Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft often rolls features out over time, so users may not all see a feature at once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "We often roll out features (and sometimes fixes) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no new data access or data transmission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now search for the name of font they want to use when composing an email on Outlook for Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, permission or account.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now search for the name of font they want to use when composing an email on Outlook for Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a search users perform while composing and no autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now search for the name of font they want to use when composing an email on Outlook for Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters",
+      "type": "record",
+      "claim": "The roadmap description names no new cost.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now search for the name of font they want to use when composing an email on Outlook for Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The documented font configuration keys set defaults and document no restriction on which font users select for an individual message.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android restrict font selection composing defaultFontName configuration. Opened Outlook app configuration documentation and searched font/Font: defaultFontName, defaultFontSize and UserChangeAllowed keys, with no per-message font restriction.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:38.191Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-create?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=541834",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Default font for reading and composing in Outlook for Android (existing control)",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "App configuration policies",
+          "Add",
+          "Managed apps"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Default font for reading and composing in Outlook for Android (existing control)",
+        "docs": "https://learn.microsoft.com/graph/api/intune-mam-targetedmanagedappconfiguration-create?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/deviceAppManagement/targetedManagedAppConfigurations",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

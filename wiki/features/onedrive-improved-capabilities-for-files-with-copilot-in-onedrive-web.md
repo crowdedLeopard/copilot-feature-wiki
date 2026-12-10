@@ -90,7 +90,7 @@ controls:
     note: "Microsoft's page says this applies to SharePoint sites only and is not supported for OneDrive sites, so it is an alternative for SharePoint content, not a control over OneDrive."
 confidence: "low"
 created: "2026-11-21"
-updated: "2026-12-08"
+updated: "2026-12-10"
 roadmapModified: "2026-12-08T00:18:46"
 changes:
   - date: "2026-11-21"
@@ -119,19 +119,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-10"
+    note: "Corrected after verification: the DLP bullet now says that configuring the sensitivity-label control for Copilot requires an E5 licence in the tenant, citing Microsoft's DLP page."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "58c6beadb77aa55d4d8222d4388daa05"
+  contradicted: 0
+  attempts: 0
+  hash: "f4a391568997244fa76ef70314865cc3"
 ---
 
 ## What's changing
@@ -157,7 +161,7 @@ Microsoft has not stated whether the improved skills arrive on by default, so do
 **Security & identity**
 - For encrypted files, the user needs both the VIEW and EXTRACT usage rights for Copilot to summarise or return the content; with VIEW but not EXTRACT, Copilot can return a link only.
 - When Copilot creates new content from labelled items, the highest-priority label is applied to the new content where label inheritance is supported. Check which of your labels support inheritance before users save results.
-- A Microsoft Purview DLP policy for Copilot can keep Copilot from summarising labelled files and emails.
+- A Microsoft Purview DLP policy for Copilot can keep Copilot from summarising labelled files and emails; configuring this sensitivity-label control requires an E5 licence in the tenant ([Learn about the Microsoft 365 Copilot policy location in Data Loss Prevention](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)).
 
 **Autonomy & actions**
 - The roadmap says Copilot helps users save or share results from OneDrive. Microsoft has not described whether sharing needs a confirmation step or which sharing settings apply to Copilot-created files; treat this as something to confirm.
@@ -215,10 +219,4 @@ Restricted Content Discovery applies to SharePoint sites only. Microsoft's page 
 risk: Medium. Copilot works within existing OneDrive permissions, so the new create-and-share skills widen what users can do with overshared files; Microsoft documents no OneDrive-specific control for this feature.
 cost: Medium. Microsoft Learn lists Microsoft Copilot as available with Microsoft 365 E7 or as an add-on, and documents a Microsoft Copilot licence requirement for its OneDrive integration; separate terms for these improved skills are not yet published, and Advanced work in OneDrive is listed under usage-based billing without being tied to this feature.
 impact: Medium. Users who open Copilot in OneDrive on the web would notice it; the roadmap lists Web as the only platform and does not say who gets it first.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity / applicability: A Microsoft Purview DLP policy for Copilot can keep Copilot from summarising labelled files and emails. | Found: Your tenant must have an E5 license to configure the following DLP controls ... Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the DLP bullet with: "A Microsoft Purview DLP policy for Copilot can keep Copilot from summarising labelled files and emails; configuring this sensitivity-label control requires an E5 licence in the tenant." Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The current unqualified statement omits a prerequisite that changes which licence an administrator needs. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

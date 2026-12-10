@@ -5,27 +5,467 @@
   "status": "held",
   "date": "2026-12-10",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 0,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 32: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-12-10",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "3 blocking findings (claims 14, 15, 31)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
+    "claims": 32,
+    "confirmed": 28,
+    "unconfirmed": 2,
+    "contradicted": 2,
+    "blocker": 3,
     "major": 0,
-    "minor": 0
+    "minor": 2
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Hold: Microsoft Support already documents the desktop transfer steps and identifies suggested contacts as people the user frequently calls, contrary to the briefing's claims that these details are unpublished. The licensing controls are supported, but the assertion that updating guidance is the only new cost goes beyond the published evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Microsoft Teams is reworking call transfer on desktop Windows and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams is improving the call transfer experience on desktop (Windows and Mac) with a streamlined workflow that makes transferring calls faster and more intuitive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The workflow reduces the number of steps needed to initiate a transfer.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These changes reduce the number of steps to initiate a transfer",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The change introduces transfer suggestions to help users find a transfer target more quickly.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "introduce transfer suggestions to help users find the right transfer target more quickly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap platform list is Desktop and Mac and does not list Teams on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-18T23:00:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-18T23:00:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Teams admin release notes list the improvement under July 01, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## July 01, 2026\n\n- **Teams Phone Call Transfer Improvements:** Microsoft Teams is improving the call transfer experience on desktop (Windows and Mac)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Teams admin release notes repeat the roadmap description word for word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "These changes reduce the number of steps to initiate a transfer and introduce transfer suggestions to help users find the right transfer target more quickly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific workflow beyond the release-note description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"transfer suggestions\"; \"Teams Phone Call Transfer Improvements\" \"default\". Opened Learn's teams-admin release notes, teams-calling-policy and Set-CsTeamsCallingPolicy. The detailed transfer instructions found are on Microsoft Support, not Learn.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not published the new desktop transfer steps.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0",
+      "quote": "When you're in a call, select **Transfer** in your call controls.\n2. Select a suggested contact that you frequently call or start typing the name of the person you want to reach and select them when they appear.",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft has not published the new steps' with 'Microsoft Support publishes the desktop transfer steps in Transfer a call in Microsoft Teams' and cite https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0."
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not said what transfer suggestions are based on.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0",
+      "quote": "Select a suggested contact that you frequently call or start typing the name of the person you want to reach and select them when they appear.",
+      "severity": "blocker",
+      "fix": "Replace assertions that the basis of suggestions is unpublished with 'Microsoft Support describes the suggestions as contacts the user frequently calls.' Cite https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0. Remove the corresponding question about whether suggestions come from contacts, recent calls or the directory; retain the narrower question about directory visibility."
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the workflow replaces the old workflow for everyone automatically, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams desktop \"transfer suggestions\" settings policy disable default workflow; \"Teams Phone Call Transfer Improvements\" \"default\". Read roadmap, teams-admin release notes, calling policies and Microsoft Support's Transfer a call in Microsoft Teams; none states the replacement default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0]; summary; Why it matters; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-user UI setting or automation for enabling the new workflow, disabling suggestions or restoring the earlier workflow is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams desktop \"transfer suggestions\" settings policy disable default workflow; Teams transfer suggestions PowerShell Set-CsTeamsCallingPolicy admin role source contacts directory. Read teams-calling-policy, Set-CsTeamsCallingPolicy, teams-admin and Microsoft's transfer support instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The calling policy settings and Set-CsTeamsCallingPolicy parameters contain no call-transfer setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"transfer\" \"suggestions\" \"policy\"; Teams transfer suggestions PowerShell Set-CsTeamsCallingPolicy admin role source contacts directory. Read the calling-policy settings list and searched the full Set-CsTeamsCallingPolicy reference for transfer and suggest; neither occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Configuration",
+      "type": "absence",
+      "claim": "Microsoft documents no admin role for configuring this particular workflow.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams transfer suggestions PowerShell Set-CsTeamsCallingPolicy admin role source contacts directory. Opened teams-admin, teams-calling-policy, Set-CsTeamsCallingPolicy and Transfer a call in Microsoft Teams; none names a workflow-specific administrator role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether suggestions can reveal people the user would not otherwise find.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"transfer suggestions\" \"based\"; Teams transfer suggestions PowerShell Set-CsTeamsCallingPolicy admin role source contacts directory. Read teams-admin and Transfer a call in Microsoft Teams; frequent contacts are described but directory visibility boundaries are not.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in, identity, permission or data-access change for this item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"transfer suggestions\"; Teams transfer suggestions PowerShell Set-CsTeamsCallingPolicy admin role source contacts directory. Read the roadmap, teams-admin and Microsoft's transfer instructions; none describes an identity, permission or new data-access change for this item.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes suggestions that help users choose a target, not transfers initiated without user choice.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "introduce transfer suggestions to help users find the right transfer target more quickly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Call transfer, including consultative transfer to another user, is included with Microsoft Teams Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "| [Transfer a call, including consultative transfer to another user]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; controls[1]; Risk assessment; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Users need a Teams Phone licence to transfer calls to PSTN numbers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "they *do* need a Teams Phone license if they require transferring to PSTN numbers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Receiving a transferred call from another user does not require a Teams Phone licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Users *do not* need a Teams Phone license to receive any transferred calls from another user",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Licensing specific to the new workflow or transfer suggestions is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"call transfer improvements\" licensing pricing meter suggestions; \"Teams Phone Call Transfer Improvements\" \"license\". Read Teams Calling features, Teams Phone licensing, teams-admin and Microsoft's transfer instructions; no separate workflow or suggestions entitlement is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft documents no meter for this workflow improvement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams \"call transfer improvements\" licensing pricing meter suggestions. Read Teams Calling features, Teams Phone licensing and teams-admin. No workflow-improvement meter was found; ordinary PSTN connectivity requirements are separate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Billing > Licenses > product > Assign licenses is the route to assign the relevant product licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the **Billing** > [Licenses] page.\n2. Select a product.\n3. On the product details page, select **Assign licenses**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a product licence to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\n\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance guidance: Before rollout, licence-check bullet",
+      "type": "admin-path",
+      "claim": "Billing > Licenses is where an administrator starts checking which staff hold the relevant licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "Select a product.\n\nDirect user assignments If a license is assigned directly to a user, the user appears individually in the list of assignments for that product.",
+      "severity": "minor",
+      "fix": "Extend the parenthetical route to 'Microsoft 365 admin center > Billing > Licenses > product' so the reader reaches the product's assignment list."
+    },
+    {
+      "n": 31,
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "Updating guidance is the only new cost.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams \"call transfer improvements\" licensing pricing meter suggestions; \"Teams Phone Call Transfer Improvements\" \"license\". Read Teams Calling features, Teams Phone licensing and teams-admin; none states that this improvement has no additional direct cost.",
+      "severity": "blocker",
+      "fix": "Replace 'the only new cost is updating guidance' with 'the known indirect cost is updating guidance'. Keep the existing statement that nothing specific to the new flow is published and retain cost low under the standard's known-cost rule."
+    },
+    {
+      "n": 32,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Other users are not affected.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams desktop \"transfer suggestions\" settings policy disable default workflow; \"Teams\" \"transfer suggestions\". Read the roadmap, teams-admin and Microsoft's desktop transfer instructions; they describe transfer users but do not establish that all other users are unaffected.",
+      "severity": "minor",
+      "fix": "Remove '; other users are not affected' from the impact rationale."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:27.299Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561028",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users hold a Teams Phone licence, which transfers to PSTN numbers require",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users hold a Teams Phone licence, which transfers to PSTN numbers require",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-10",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

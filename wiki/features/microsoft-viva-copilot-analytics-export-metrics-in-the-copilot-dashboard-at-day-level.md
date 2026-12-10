@@ -97,15 +97,17 @@ changes:
     note: "General availability target moved to January CY2027 on the roadmap and to end-January 2027 in MC1222978 (updated 7 December 2026); noted that VFAM settings also apply to Agent 365 Business Analytics where applicable."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 90 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 90
+  confirmed: 90
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,8 +211,8 @@ cost: Low. The only costs the sources show are admin time and a tenant prerequis
 impact: Medium. Leaders, delegates and analysts with company-level dashboard access see a new Export by day option; group managers with team-level views do not get it.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Open questions: third question / record: MC1222978 gives end-January 2027 as the Worldwide general availability window, described as certain in the open question. | Found: General availability (Worldwide): End-January 2027 (previously mid-December 2026) – End-January 2027 (previously late December 2026) | Fix: In the third Open questions bullet, replace 'When general availability arrives at end-January 2027 in the A365 business analytics app' with 'If general availability arrives at the end-January 2027 target in the A365 business analytics app'.
+- [supported, minor] What's changing; Open questions: third question / record: MC1222978 targets Worldwide general availability for end-January 2027, but the open question describes arrival then as certain. | Found: General availability (Worldwide): End-January 2027 (previously mid-December 2026) – End-January 2027 (previously late December 2026) | Fix: In the third Open questions bullet, replace 'When general availability arrives at end-January 2027 in the A365 business analytics app' with 'If general availability arrives at the end-January 2027 target in the A365 business analytics app'.
 -->

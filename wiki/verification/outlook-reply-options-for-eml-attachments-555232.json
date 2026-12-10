@@ -1,0 +1,442 @@
+{
+  "slug": "outlook-reply-options-for-eml-attachments-555232",
+  "roadmapId": 555232,
+  "title": "Outlook for Android: reply, reply all and forward from an opened .eml attachment",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 32: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page",
+    "the verifier wrote \"hold\" but listed no blocker and fewer than three majors; the claims decide, so the page is not held"
+  ],
+  "hold": null,
+  "counts": {
+    "claims": 34,
+    "confirmed": 31,
+    "unconfirmed": 3,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 2,
+    "minor": 2
+  },
+  "summary": "The roadmap details and app licensing are supported, and searches found no documented setting for hiding these options. However, the page makes three unsupported behavioural assurances: replies address the attached message's sender, every action remains user-initiated, and no existing functionality is removed. Keep these statements within the roadmap's narrower description of the new options.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; governance; rationale: risk",
+      "type": "record",
+      "claim": "Opening a .eml attachment exposes reply, reply all and forward options for that attachment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing: parenthetical definition of .eml",
+      "type": "behaviour",
+      "claim": "A .eml attachment is an email message saved as a file and attached to another email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/outlook-get-mime-message",
+      "quote": "Many email applications create messages in MIME format and save them in files with the .EML extension.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/outlook-get-mime-message to sources for the .eml definition; its example shows an email containing an attachment named 'Attachment email.eml'."
+    },
+    {
+      "n": 3,
+      "where": "front matter: products; title; Scope",
+      "type": "record",
+      "claim": "The feature belongs to Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 555232 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The Android item's target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; title; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The platform for this item is Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-09T23:15:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-09T23:15:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Separate roadmap item 555233 describes the same options on iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 555233; \"platforms\": [\"iOS\"]; \"description\": \"Now, when opening a .eml attachment, users will see reply, reply all and forward options.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: iOS comparison",
+      "type": "record",
+      "claim": "The separate iOS item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 555233; \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: iOS comparison",
+      "type": "record",
+      "claim": "The separate iOS item's target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 555233; \"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The options appear for the intended Android users without an administrator enabling them.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the named Outlook mobile app subscription requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The qualifying desktop-app plans named are Apps for Business, Business Standard, Apps for enterprise, Office 365 Enterprise E3 and E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Corresponding Government and Education versions of those plans qualify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope",
+      "type": "licensing",
+      "claim": "Office 365 Enterprise E1, Office 365 F1, Office 365 A1 and Microsoft 365 Business Basic permit app use on integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Licence; Scope",
+      "type": "licensing",
+      "claim": "An Exchange Online licence without Office also permits app use subject to the 10.1-inch screen condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft has not published licensing specific to these .eml reply options.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"EML\" \"licensing\"' and 'Outlook Android .eml attachments reply reply all forward options licensing meter prerequisites admin disable'; opened Outlook mobile FAQ and app configuration documentation; found app-level licensing only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No feature-specific meter is documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android \"eml\" \"meter\"' and 'Outlook Android .eml attachments reply reply all forward options licensing meter prerequisites admin disable'; opened the Outlook mobile FAQ; no meter for these options found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing: Microsoft Learn does not describe this feature",
+      "type": "absence",
+      "claim": "No Microsoft Learn description of the Android .eml reply-options feature was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"eml\" \"reply\" \"Android\"' and '\"555232\" \"reply\"'; opened Outlook mobile FAQ, app configuration, security and release notes. The EML release-note hit concerns an older iOS fix, not this Android feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0] (ui and api); summary; Why it matters; Governance controls; Risk assessment",
+      "type": "absence",
+      "claim": "No documented admin UI setting or automation hides reply, reply all and forward on opened .eml attachments.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android EML reply forward disable app configuration Set-MobileDeviceMailboxPolicy Set-OwaMailboxPolicy'; opened app configuration keys, Securing Outlook mobile and Set-MobileDeviceMailboxPolicy; no matching control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: roadmap does not say who a reply is addressed to",
+      "type": "record",
+      "claim": "The roadmap description does not specify reply recipients.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: roadmap does not say which account sends it",
+      "type": "record",
+      "claim": "The roadmap description does not specify the sending account.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing: roadmap does not say how the message is quoted",
+      "type": "record",
+      "claim": "The roadmap description does not specify how the attached message is quoted in a reply.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap item describes no new data read or stored by the app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The options concern an attached message the user has opened.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Users have a forward option directly on the opened attached message.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now, when opening a .eml attachment, users will see reply, reply all and forward options.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters: original sender; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The reply option addresses the sender of the attached message, including a reported phishing message.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android \"eml\" \"sender\" reply attachment'; opened Outlook mobile FAQ, security documentation and release notes. No passage specifies the reply recipients for this Android attachment workflow; the roadmap names options only.",
+      "severity": "major",
+      "fix": "Replace the final sentence of Why it matters with 'Staff who triage reported messages should test the new reply option before using it in their process.' Replace the Security & identity bullet with 'Confirm in testing who a reply is addressed to before telling security staff to triage reported mail on Android.'"
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "There is no autonomy change and every reply or forward is started by the user.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android EML attachments reply forward automatic user initiated existing behavior removed functionality'; opened Outlook mobile FAQ, app configuration and release notes. These do not state this feature's sending workflow or historical autonomy behaviour.",
+      "severity": "major",
+      "fix": "Replace 'No change: every reply or forward is started by the user.' with 'The roadmap describes reply, reply all and forward options shown when a user opens a .eml attachment; it does not describe autonomous sending.'"
+    },
+    {
+      "n": 32,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "No existing functionality is taken away.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android EML attachments reply forward automatic user initiated existing behavior removed functionality'; opened Outlook mobile release notes and FAQ. The roadmap announces options but makes no statement about preservation of all existing functionality.",
+      "severity": "minor",
+      "fix": "Remove ', and nothing is taken away' from the impact rationale."
+    },
+    {
+      "n": 33,
+      "where": "Scope: Prerequisites and rollout mechanics",
+      "type": "absence",
+      "claim": "Feature-specific prerequisites have not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android \"555232\" prerequisites rollout' and 'Outlook Android .eml attachments reply reply all forward options licensing meter prerequisites admin disable'; opened FAQ, security, app configuration and mobile release notes; no feature-specific prerequisites found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope: Prerequisites and rollout mechanics",
+      "type": "absence",
+      "claim": "Feature-specific rollout mechanics have not been published beyond the roadmap record.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Android \"555232\" prerequisites rollout' and '\"555232\" \"reply\"'; opened Outlook mobile release notes, FAQ and security documentation. General staged-update guidance exists, but no rollout mechanics specific to this feature were found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:40.643Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/secure-outlook-for-ios-and-android",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=555232",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

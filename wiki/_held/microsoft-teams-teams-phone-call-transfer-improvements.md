@@ -69,7 +69,21 @@ roadmapModified: "2026-06-18T23:00:06"
 changes:
   - date: "2026-12-10"
     note: "New briefing: shorter call transfer workflow with transfer suggestions in Teams on Windows and Mac, launched; no admin setting is documented."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 32 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-10"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 32
+  confirmed: 28
+  unconfirmed: 2
+  contradicted: 2
+  attempts: 1
+  hash: "57b6c37fabef84bb5596e29328d28831"
 ---
 
 ## What's changing
@@ -156,4 +170,15 @@ Microsoft Learn documents no setting for the new transfer workflow or for transf
 risk: Low. The change redesigns how users start a transfer they can already make; Microsoft describes no new data access or automatic action, though it has not said how transfer suggestions are chosen.
 cost: Low. Call transfer is listed with the Microsoft Teams Enterprise licence and transfers to PSTN numbers need Teams Phone; the only new cost is updating guidance. Nothing specific to the new flow is published.
 impact: Medium. People who transfer calls from Teams on Windows and Mac, such as reception and support staff, see a different workflow; other users are not affected.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing / absence: Microsoft has not published the new desktop transfer steps. | Found: When you're in a call, select **Transfer** in your call controls. 2. Select a suggested contact that you frequently call or start typing the name of the person you want to reach and select them when they appear. | Fix: Replace 'Microsoft has not published the new steps' with 'Microsoft Support publishes the desktop transfer steps in Transfer a call in Microsoft Teams' and cite https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0. | Source: https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0
+- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Microsoft has not said what transfer suggestions are based on. | Found: Select a suggested contact that you frequently call or start typing the name of the person you want to reach and select them when they appear. | Fix: Replace assertions that the basis of suggestions is unpublished with 'Microsoft Support describes the suggestions as contacts the user frequently calls.' Cite https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0. Remove the corresponding question about whether suggestions come from contacts, recent calls or the directory; retain the narrower question about directory visibility. | Source: https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0
+- [unsupported, blocker] rationale: cost / cost: Updating guidance is the only new cost. | Found: Searched: Teams "call transfer improvements" licensing pricing meter suggestions; "Teams Phone Call Transfer Improvements" "license". Read Teams Calling features, Teams Phone licensing and teams-admin; none states that this improvement has no additional direct cost. | Fix: Replace 'the only new cost is updating guidance' with 'the known indirect cost is updating guidance'. Keep the existing statement that nothing specific to the new flow is published and retain cost low under the standard's known-cost rule.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout, licence-check bullet / admin-path: Billing > Licenses is where an administrator starts checking which staff hold the relevant licence. | Found: Select a product. Direct user assignments If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: Extend the parenthetical route to 'Microsoft 365 admin center > Billing > Licenses > product' so the reader reaches the product's assignment list. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
+- [unsupported, minor] rationale: impact / behaviour: Other users are not affected. | Found: Searched: Teams desktop "transfer suggestions" settings policy disable default workflow; "Teams" "transfer suggestions". Read the roadmap, teams-admin and Microsoft's desktop transfer instructions; they describe transfer users but do not establish that all other users are unaffected. | Fix: Remove '; other users are not affected' from the impact rationale.
 -->

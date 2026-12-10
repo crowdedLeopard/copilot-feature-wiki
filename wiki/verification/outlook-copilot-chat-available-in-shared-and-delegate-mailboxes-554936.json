@@ -1,0 +1,773 @@
+{
+  "slug": "outlook-copilot-chat-available-in-shared-and-delegate-mailboxes-554936",
+  "roadmapId": 554936,
+  "title": "Outlook on the web: Copilot Chat in shared and delegate mailboxes in new Outlook (Worldwide)",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 49)"
+    ]
+  },
+  "counts": {
+    "claims": 52,
+    "confirmed": 51,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "Hold for a missing qualification in the mailbox auto-mapping guidance. Microsoft says auto-mapping works only for individual delegates, not security groups, whereas the briefing describes it as the default for Full Access grants generally.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope: Users; controls[2].governs",
+      "type": "record",
+      "claim": "Shared mailbox users and delegates with Full Access can access Copilot Chat directly from shared and delegate mailboxes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Shared mailbox users and delegates with Read and manage (full access), and/or mail folder-level permission will now be able to access Copilot Chat directly from their shared and delegate mailboxes in new Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Mail folder-level permission is also within the roadmap item's delegate scope.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Shared mailbox users and delegates with Read and manage (full access), and/or mail folder-level permission",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; title; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; title; What's changing; Scope: Client",
+      "type": "record",
+      "claim": "This item concerns new Outlook on the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]; directly from their shared and delegate mailboxes in new Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature reaches users with the stated permissions without an administrator enabling this change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Shared mailbox users and delegates with Read and manage (full access), and/or mail folder-level permission will now be able to access Copilot Chat directly from their shared and delegate mailboxes in new Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page for this web entry-point change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 554936 573698 Copilot shared delegate mailbox web. Opened Microsoft Copilot requirements, new Outlook for Windows release notes and 2025 Copilot release notes; these give general mailbox support or other entry-point coverage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot can use content the user is permitted to access in archive, shared and delegate mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Copilot can also use content that a user is permitted to access in archive, shared, and delegate mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment; Scope: Mailboxes; Governance guidance",
+      "type": "availability",
+      "claim": "Microsoft Copilot isn't available in group mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot isn't available in group mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: second paragraph",
+      "type": "date",
+      "claim": "New Outlook for Windows release notes list direct Copilot Chat access in shared and delegate mailboxes on June 18, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "June 18, 2026: Shared mailbox and delegate users can now use Copilot Chat directly from their shared and delegate mailboxes to ask questions and access Copilot chat capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The 2025 release notes document shared-mail grounding for users with shared mailbox permissions under roadmap 488797.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/previous-year-release-notes",
+      "quote": "**Roadmap ID:**[488797]; **What changed:** Users with shared mailbox permissions can ground Copilot responses in shared mail content, just like their own emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing: third paragraph; Scope: Client",
+      "type": "record",
+      "claim": "Roadmap item 573698 covers a desktop version of shared and delegate mailbox Copilot Chat.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "573698: \"platforms\": [\"Desktop\"]; \"will now be able to access Copilot Chat directly from their shared and delegate mailboxes in classic Outlook, when added as a resource.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: third paragraph",
+      "type": "record",
+      "claim": "Roadmap item 573698 also lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "573698: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot's mailbox reach respects the user's existing permissions rather than granting new access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Access scoped by user permissions (security and compliance enforced)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Manage Copilot Chat describes DLP preventing sensitivity-labelled items from being used in response summarisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "Use DLP to prevent items with specific sensitivity labels from being used in the response summarization to prompts in Microsoft Copilot and Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Assigning Full Access to a mail-enabled security group gives its members that access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "This example assigns members of the Helpdesk mail-enabled security group the Full Access permission to the shared mailbox named Helpdesk Tickets.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Full Access does not permit the delegate to send messages from the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Doesn't allow the delegate to send messages from the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Send as and Send on behalf are separate permissions from Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "assign permissions to a mailbox or group so that other users can access the mailbox (the Full Access permission), or send email messages that appear to come from the mailbox or group (the Send as or Send on behalf permissions).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Eligible Copilot Chat users do not require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities | Not required for eligible users",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Licensed Microsoft Copilot capabilities require a Microsoft Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+      "quote": "Microsoft Copilot license | Required for licensed Microsoft Copilot capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Basic Copilot Chat users cannot use organisational data through Microsoft Graph in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) can't use organizational data via Microsoft Graph when interacting with Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing: Licence",
+      "type": "behaviour",
+      "claim": "Basic users can supply content, work with open Outlook content, or use a pay-as-you-go agent for organisational content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You must upload the content with your prompt, work with open content (Teams and Outlook), or use a pay-as-you-go agent that has access to organizational data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot Premium supports web and organisational data through Microsoft Graph.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Microsoft 365 Copilot (Premium) uses both web and organizational data via Microsoft Graph and pulls information automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, distinguishing the eligible Basic experience from the add-on Premium experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses.; Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Licence",
+      "type": "record",
+      "claim": "The roadmap record gives no separate licensing rule.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Shared mailbox users and delegates with Read and manage (full access), and/or mail folder-level permission will now be able to access Copilot Chat directly from their shared and delegate mailboxes in new Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The roadmap record and requirements page describe no meter specific to this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot shared meter Outlook license. Read the complete roadmap record and Microsoft Copilot requirements, including its licensing and mailbox requirements; neither states a feature-specific meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The tenant app block is at Microsoft 365 admin center > Settings > Integrated Apps > Available Apps > app > Block app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, and then select Integrated Apps.\n3. Select the Available Apps list.\n4. Select an app from the Available Apps list to open the overview pane.\n5. Select Block app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "An API for blocking the Copilot app itself through Integrated Apps is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot app Integrated Apps availability block Microsoft Graph PowerShell API copilotPackage; Copilot app PowerShell block. Opened Manage Copilot Chat, Integrated Apps guidance and copilotPackage: block; the package reference does not identify the Copilot app as a package.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; controls[1].note; Scope: Admin roles",
+      "type": "role",
+      "claim": "The cited Integrated Apps controls are available only to Global Admins.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The following controls on the integrated apps portal in the Microsoft 365 Admin Center are only available to Global Admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls: second bullet",
+      "type": "applicability",
+      "claim": "Blocking the Copilot app blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including licensed users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+      "quote": "If you block the Copilot app using the Integrated app control, you block the Copilot app tenant-wide across the Microsoft Copilot app, Outlook, and the web, including for users assigned a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Specific-user self-install availability is at Settings > Integrated Apps > Available Apps > app > Users > Specific users/group in the organization can install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "Select Settings, then select Integrated Apps.; Select the Available Apps list.; select the app you want to edit.; select the Users tab in the overview pane.; Specific users/group in the organization can install",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "An API for setting the Copilot app's Integrated Apps self-install availability is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot app Integrated Apps availability block Microsoft Graph PowerShell API copilotPackage; Copilot Integrated availability API. Read Integrated Apps availability steps and package API results; no operation was identified as setting availability for the Copilot app itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].note; Governance controls: second bullet",
+      "type": "behaviour",
+      "claim": "The availability setting does not affect existing admin deployments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "The availability setting of an app doesn't impact any admin deployed apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Full Access is assigned at Exchange admin center > Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "In the EAC, click Recipients; Mailboxes: User or linked mailboxes.; select the mailbox; Click Mailbox Delegation; Read and manage (Full Access); click Edit under the appropriate permission, and then click Add members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Add-MailboxPermission with Identity, User, AccessRights FullAccess and InheritanceType All grants Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Add-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All [-AutoMapping $false]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "Remove-MailboxPermission uses the same displayed grant parameters to remove Full Access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Remove-MailboxPermission -Identity <MailboxIdentity> -User <DelegateIdentity> -AccessRights FullAccess -InheritanceType All",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Copilot audit search is available at Microsoft Purview portal > Solutions > Audit > Search > Workloads > Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Select Solutions > Audit.; In Search > Workloads, select AIApp and Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog -StartDate <ExDateTime> -EndDate <ExDateTime> -Operations CopilotInteraction searches Copilot interaction events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+      "quote": "Search-UnifiedAuditLog\n    -EndDate <ExDateTime>\n    -StartDate <ExDateTime>; [-Operations <String[]>]; The Operations parameter filters the log entries by operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[3].note; Scope: Admin roles",
+      "type": "role",
+      "claim": "Audit Reader is a role that can search audit logs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+      "quote": "Sign in to the Microsoft Purview portal with a role that can search audit logs, like Audit Reader.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].note; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "AccessedResources can identify an Outlook email accessed by Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "References to all resources (files, documents, emails, etc.) which Copilot accessed in response to the user's request.; This could be a fileId on OneDrive, or a messageId in Teams, or email ID in Outlook, etc.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[4]; Governance controls: first bullet",
+      "type": "absence",
+      "claim": "No switch specific to Copilot Chat in shared and delegate mailboxes alone is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat shared delegate mailboxes disable per mailbox Set-OwaMailboxPolicy Copilot control; Copilot Chat shared mailboxes disable. Read Manage Copilot Chat and searched Set-OwaMailboxPolicy for Copilot/shared/delegate; no feature-specific switch is documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: second bullet",
+      "type": "applicability",
+      "claim": "Integrated Apps Copilot settings apply to both Microsoft Copilot and Copilot Chat apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+      "quote": "On the Integrated Apps page, the CoPilot app settings apply to both Microsoft Copilot and the Copilot Chat apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: third bullet",
+      "type": "command",
+      "claim": "Microsoft Graph has a beta copilotPackage: block operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.; POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: third bullet",
+      "type": "licensing",
+      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: third bullet",
+      "type": "absence",
+      "claim": "The copilotPackage: block reference does not identify the Copilot app as a package it controls.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot app Integrated Apps availability block Microsoft Graph PowerShell API copilotPackage. Read copilotPackage: block in full; it describes a Copilot package and its identifier but does not name the Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls: fourth bullet",
+      "type": "default",
+      "claim": "Full Access granted through Add-MailboxPermission auto-maps the mailbox into the delegate's Outlook profile by default.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Auto-mapping will only work for individual users granted the proper permissions and will not work for any kind of group.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: 'For individual users, Full Access granted through Add-MailboxPermission auto-maps the mailbox into the delegate's Outlook profile by default; -AutoMapping $false stops that. Auto-mapping does not work for group grants.' Keep the existing Exchange permissions reference."
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: fourth bullet",
+      "type": "command",
+      "claim": "Add-MailboxPermission -AutoMapping $false prevents automatic mailbox opening in the delegate's Outlook profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+      "quote": "Use the Add-MailboxPermission cmdlet in Exchange Online PowerShell to assign the Full Access permission with the -AutoMapping $false setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[3].api; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "CopilotInteraction is the operation name for Copilot interaction audit records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/office-365-management-api/copilot-schema",
+      "quote": "Operation: CopilotInteraction",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap description specifies access to Copilot Chat rather than describing actions it takes.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Shared mailbox users and delegates with Read and manage (full access), and/or mail folder-level permission will now be able to access Copilot Chat directly from their shared and delegate mailboxes in new Outlook.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:37.594Z",
+    "summary": {
+      "links": 14,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=554936",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=573698",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/previous-year-release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/manage-copilot-chat",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/office-365-management-api/copilot-schema",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Block app"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users can self-install and use the Copilot app in Outlook and the Microsoft Copilot app",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Integrated Apps",
+          "Available Apps",
+          "Users",
+          "Specific users/group in the organization can install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which delegates hold Full Access on a mailbox, and so can use Copilot Chat on its content",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox Delegation",
+          "Read and manage",
+          "Edit",
+          "Add members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which delegates hold Full Access on a mailbox, and so can use Copilot Chat on its content",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients",
+        "reachable": true,
+        "token": "Add-MailboxPermission",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/copilot/manage/copilot-admin-reports",
+        "reachable": true,
+        "segments": [
+          "Solutions",
+          "Audit",
+          "Search",
+          "Workloads",
+          "Copilot"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Audit search for Copilot interactions, Outlook included",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

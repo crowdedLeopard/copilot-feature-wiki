@@ -56,7 +56,7 @@ controls:
     ui:
       surface: "Exchange admin center"
       path: "Roles > Outlook web app policies > policy > Features > Manage features > Information management > Recover deleted items"
-      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
+      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     api:
       kind: "powershell"
       call: "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -RecoverDeletedItemsEnabled $true"
@@ -69,7 +69,7 @@ controls:
       kind: "powershell"
       call: "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook"
-    note: "Blocks the mailbox in the new Outlook for Windows as a whole, not this feature, and does not affect the Teams calendar. The default is blank ($null), equivalent to $true."
+    note: "Blocks the mailbox in the new Outlook for Windows as a whole, not this feature. The default is blank ($null), equivalent to $true."
 confidence: "low"
 created: "2026-12-10"
 updated: "2026-12-10"
@@ -79,26 +79,30 @@ changes:
     note: "New briefing: Ctrl+click and Shift+click multi-select of meetings and appointments in new Outlook for Windows and Teams calendars, rolling out; no per-feature admin switch documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the Recover deleted items path now links to the page that documents it; removed unsupported statements that the mailbox policy controls do not affect the Teams calendar and that users who never Ctrl+click or Shift+click see no difference."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 44 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
+  claims: 44
   confirmed: 42
-  unconfirmed: 4
+  unconfirmed: 2
   contradicted: 0
-  attempts: 1
-  hash: "94f9f169680a96824779e83a9f03b61b"
+  attempts: 0
+  hash: "c24527c05126820b7b082b7cd1eec553"
 ---
 
 ## What's changing
 
 Users can select more than one appointment or meeting in the calendar of the new Outlook for Windows and in the Teams calendar, then act on all of them at once. The roadmap item states that Ctrl+click selects individual items, Shift+click selects a range of events, "common actions" then apply across everything selected, and clicking anywhere outside the selection clears it. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap does not list which actions count as common actions.
 
-The feature reaches both apps because they share one calendar: Microsoft's Teams admin release notes describe the new calendar in Teams as "one unified calendar that works across new Outlook for Windows, Outlook on the web, Microsoft Places, and now Microsoft Teams". Nothing has to be switched on; a user who never Ctrl+clicks or Shift+clicks sees no difference.
+The feature reaches both apps because they share one calendar: Microsoft's Teams admin release notes describe the new calendar in Teams as "one unified calendar that works across new Outlook for Windows, Outlook on the web, Microsoft Places, and now Microsoft Teams". Nothing has to be switched on; the roadmap does not describe any change to single-click behaviour.
 
 The roadmap status is Rolling out, with a target of April CY2026 and a release phase of General Availability. The record lists the Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD clouds and the Web platform. The release notes for Outlook for Windows (new), whose latest entry at the time of writing is dated December 4, 2026, do not list this feature.
 
@@ -156,12 +160,12 @@ The page [Enable or disable user access to Outlook for Windows in Exchange Onlin
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Per-feature switch for selecting several calendar events at once</strong><br><small>Tenant</small><br><small class="controls__note">No mailbox policy setting, Set-OwaMailboxPolicy parameter or Teams policy for this behaviour is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether users can view and recover items deleted from the Deleted Items folder in Outlook on the web and new Outlook</strong><br><small>Group</small><br><small class="controls__note">Existing control, not specific to this feature. Enabled by default; with $false, items deleted from Deleted Items are still retained.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Recover deleted items <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;MailboxPolicyIdParameter&gt; -RecoverDeletedItemsEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether mailboxes under an Outlook on the web mailbox policy can be opened in new Outlook for Windows</strong><br><small>Group</small><br><small class="controls__note">Blocks the mailbox in the new Outlook for Windows as a whole, not this feature, and does not affect the Teams calendar. The default is blank ($null), equivalent to $true.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OneWinNativeOutlookEnabled $false</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can view and recover items deleted from the Deleted Items folder in Outlook on the web and new Outlook</strong><br><small>Group</small><br><small class="controls__note">Existing control, not specific to this feature. Enabled by default; with $false, items deleted from Deleted Items are still retained.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Recover deleted items <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;MailboxPolicyIdParameter&gt; -RecoverDeletedItemsEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether mailboxes under an Outlook on the web mailbox policy can be opened in new Outlook for Windows</strong><br><small>Group</small><br><small class="controls__note">Blocks the mailbox in the new Outlook for Windows as a whole, not this feature. The default is blank ($null), equivalent to $true.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OneWinNativeOutlookEnabled $false</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft documents no setting that turns multi-select on or off at the time of writing (December 2026); it is part of the calendar in both apps. The two Outlook on the web mailbox policy controls in the table are existing controls and are not specific to this feature: **Recover deleted items** governs self-service recovery after a mistaken bulk delete, and *OneWinNativeOutlookEnabled* blocks mailboxes from the new Outlook for Windows as a whole. Neither touches the Teams calendar. Changing either needs the permissions in the "Outlook on the web mailbox policies" entry of Feature permissions in Exchange Online.
+Microsoft documents no setting that turns multi-select on or off at the time of writing (December 2026); it is part of the calendar in both apps. The two Outlook on the web mailbox policy controls in the table are existing controls and are not specific to this feature: **Recover deleted items** governs self-service recovery after a mistaken bulk delete, and *OneWinNativeOutlookEnabled* blocks mailboxes from the new Outlook for Windows as a whole. Changing either needs the permissions in the "Outlook on the web mailbox policies" entry of Feature permissions in Exchange Online.
 
 ## Open questions
 
@@ -173,14 +177,14 @@ Microsoft documents no setting that turns multi-select on or off at the time of 
 <!-- rationale
 risk: Low. Users act only on calendar items they can already open, and each bulk action is one they choose; the main exposure is deleting or changing several meetings by mistake.
 cost: Low. It comes with the Microsoft 365 or Office 365 licence Outlook already needs; the only known cost is briefing the help desk and users. No separate price or meter is published.
-impact: Low. Calendar users notice it only when they Ctrl+click or Shift+click events; single-click behaviour is not described as changing.
+impact: Low. The roadmap describes Ctrl+click and Shift+click selection gestures; single-click behaviour is not described as changing.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].ui; Governance controls: recovery row / admin-path: The printed recovery-setting path is documented by the UI side's linked modify-policy page. | Found: Searched: opened configure-outlook-web-app-mailbox-policy-properties and create-outlook-web-app-mailbox-policy. The linked modify page stops at expandable sections; only the create page names Recover deleted items under Information management. The route itself is supported. | Fix: Keep the path, but change controls[1].ui.docs and the rendered recovery-row UI Learn link to https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy, which documents Information management > Recover deleted items. Both pages are already in sources.
-- [unsupported, blocker] Governance controls: paragraph after table / applicability: The Recover deleted items mailbox-policy setting does not affect the Teams calendar. | Found: Searched: '"RecoverDeletedItemsEnabled" "Teams" calendar'; read the create/modify mailbox-policy pages and Set-OwaMailboxPolicy recovery parameter. They describe Outlook recovery; none states that Teams calendar behaviour is unaffected. | Fix: Remove 'Neither touches the Teams calendar.' from the paragraph after the controls table. Keep the documented Outlook scope of each control without asserting an unverified exclusion for Teams.
-- [unsupported, blocker] controls[2].note; Governance controls: access row and paragraph after table / applicability: OneWinNativeOutlookEnabled does not affect the Teams calendar. | Found: Searched: '"OneWinNativeOutlookEnabled" "Teams" calendar'; read the Outlook access article and Set-OwaMailboxPolicy parameter. They document Outlook app access but do not state the claimed absence of effects on Teams. | Fix: In controls[2].note and the rendered row, replace 'Blocks the mailbox in the new Outlook for Windows as a whole, not this feature, and does not affect the Teams calendar.' with 'Blocks the mailbox in the new Outlook for Windows as a whole, not this feature.' Also remove 'Neither touches the Teams calendar.' from the paragraph after the table.
-- [unsupported, major] What's changing: second paragraph; rationale: impact / behaviour: A user who never Ctrl+clicks or Shift+clicks sees no difference. | Found: Searched: '"new Outlook" "calendar" "select multiple" "single"' and '"calendar" "multiselect" "Outlook"'; read the roadmap and searched both release notes. They describe selection gestures, not a guarantee of unchanged experience for everyone else. | Fix: Replace 'a user who never Ctrl+clicks or Shift+clicks sees no difference' with 'the roadmap does not describe any change to single-click behaviour'. In rationale: impact, replace 'Calendar users notice it only when they Ctrl+click or Shift+click events' with 'The roadmap describes Ctrl+click and Shift+click selection gestures'.
+- [unsupported, major] Why it matters; Cost and licensing; Governance guidance; Governance controls / behaviour: Deleting several meetings in one step is an available action of this feature. | Found: Searched: "new Outlook" "calendar" "bulk" "delete"; new Outlook Teams calendar select multiple events bulk delete edit cancellations shared delegated calendar. Read cited release notes and Learn create/manage-events training. Roadmap names only common actions. | Fix: Replace 'A user who deletes or edits several meetings in one step can affect more events, and more attendees, than intended.' with 'A bulk action can affect more selected events than intended; the available actions are not documented.' Make the rollout test conditional: 'If bulk deletion is offered, test it on meetings with attendees in a test mailbox, from both Outlook and Teams, and record whether cancellations are sent.' Replace 'Recover deleted items governs self-service recovery after a mistaken bulk delete' with 'Recover deleted items governs self-service recovery of items removed from Deleted Items'.
+- [unsupported, major] Why it matters; Cost and licensing; Governance guidance: After rollout / behaviour: Editing several meetings in one step is an available action of this feature. | Found: Searched: "new Outlook" "calendar" "multiple" "edit"; new Outlook Teams calendar select multiple events bulk delete edit cancellations shared delegated calendar. Read cited release notes and Learn create/manage-events training; no multiselection editing operation stated. | Fix: Use 'supported bulk actions' instead of 'bulk delete and bulk edit' in Cost and licensing. Replace 'Watch help desk tickets for meetings deleted or changed in bulk by mistake.' with 'Watch help desk tickets for unintended results of bulk actions.' Use the replacement support-risk sentence supplied for the bulk-deletion finding rather than asserting either operation is available.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: Recover deleted items is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Information management > Recover deleted items. | Found: Recover deleted items: If set to Enabled, users can view items that have been deleted from the Deleted Items folder and choose whether to recover them to the Deleted Items folder or to delete them permanently using Outlook on the web and the new Outlook for Windows. | Fix: The cited configure-outlook-web-app-mailbox-policy-properties page supplies Manage features; the cited create page supplies the final setting, so the pre-check is not a wrong-path finding. Include the intermediate flyout headings: Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Information management > Recover deleted items. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
 -->

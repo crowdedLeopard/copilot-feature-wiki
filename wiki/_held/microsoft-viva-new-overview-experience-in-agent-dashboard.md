@@ -86,18 +86,20 @@ changes:
     note: "Corrected: both views share one licence requirement (model now included), added the January 15, 2027 end of the Copilot Agent Dashboard view and export deadline, completed the web app policy path and noted the Global admin role listing."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 87 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 87
-  confirmed: 86
+  claims: 86
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "bb92885062229101cf1dfb8c63c45166"
 ---
 
@@ -198,8 +200,10 @@ cost: Low. The Agent Dashboard page names licence prerequisites (at least 50 Mic
 impact: Low. Automatic access goes to senior leaders in qualifying tenants (top three levels, with a significant portion of the organisation in their reporting line), enabled managers, global-partition Viva Insights Analysts and delegates; Global Administrators in PIM tenants might not have it.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost / licensing: Both dashboard views have the same licensing requirements, without a regional exception. | Found: For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify the same-requirements statements in licensing.notes, Cost and licensing, Scope, Governance guidance and the cost rationale with: 'For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, seeing data in the Agent 365 Dashboard additionally requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard#licensing-requirements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: Impact is low despite automatic access for leaders, enabled managers, analysts and delegates. | Found: impact: "low" impact: Low. Automatic access goes to senior leaders in qualifying tenants (top three levels, with a significant portion of the organisation in their reporting line), enabled managers, global-partition Viva Insights Analysts and delegates | Fix: Set impact to medium and replace the rationale's opening 'Low.' with 'Medium.': the standard defines medium as specific roles such as analysts, whereas low is admins only or a small opt-in group.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: Low impact fits automatic availability to qualifying senior leaders, enabled managers, analysts and delegates. | Found: impact: "low" Automatic access goes to senior leaders in qualifying tenants (top three levels, with a significant portion of the organisation in their reporting line), enabled managers, global-partition Viva Insights Analysts and delegates | Fix: Set impact to medium and change the impact rationale's opening 'Low.' to 'Medium.': the assessment scale defines medium as specific roles such as analysts, while low means admins only or a small opt-in group.
 -->

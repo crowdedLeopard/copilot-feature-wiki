@@ -110,15 +110,17 @@ changes:
     note: "Corrected: cost rated medium for the device purchase; Government and Reserve support restated from Microsoft's pages; enrolment works without a Windows 365 licence; beta API and import details added to control notes; removed the device enrolment manager checklist step."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 78
+  confirmed: 78
   unconfirmed: 0
   contradicted: 0
   attempts: 0

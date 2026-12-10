@@ -3,7 +3,7 @@
   "roadmapId": 489232,
   "title": "Microsoft Edge: view sensitivity labels on MIP protected PDFs in the new PDF viewer",
   "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "date": "2026-12-10",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,73 +14,84 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 41,
+    "claims": 40,
+    "confirmed": 40,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, protected-PDF requirements and policy details are supported. The reader-policy caveat can be narrowed, and Microsoft publishes conflicting legacy-reader retirement timing that should be acknowledged.",
+  "summary": "The briefing accurately distinguishes the roadmap target from the documented controlled rollout, and its policy path and registry reference are correct. Two minor qualifications need updating: the reader-selection policy's reach is documented, and Microsoft's published retirement timelines disagree.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "Microsoft plans sensitivity-label viewing for MIP protected PDFs in Edge's new PDF viewer.",
+      "claim": "This roadmap change concerns Microsoft Edge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF ... This change will be available in the new PDF viewer on Microsoft Edge.",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "What's changing; Why it matters; Risk assessment; Scope",
+      "where": "summary; What's changing; Why it matters; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes informing enterprise customers of data classification to help them handle sensitive documents.",
+      "claim": "Microsoft plans to let enterprise customers view the sensitivity label applied to a MIP protected PDF.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents.",
+      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "front matter: status; What's changing",
+      "where": "What's changing; Scope; controls[0].note",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap places this change in the new PDF viewer in Microsoft Edge.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "This change will be available in the new PDF viewer on Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "front matter: targetDate; What's changing",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap target is December CY2026, not a committed rollout date.",
+      "claim": "The roadmap says label visibility is intended to inform enterprise customers of data classification so they can handle sensitive documents appropriately.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"targetDate\": \"December CY2026\"",
+      "quote": "to be well informed of the data classification to enable them to handle such sensitive documents.",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "front matter: previewDate",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap status is In development.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"status\": \"In development\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2026, presented as a target rather than a commitment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -102,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -113,120 +124,98 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "Scope",
+      "n": 10,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "US Government clouds are not listed in this roadmap record.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Microsoft has not stated the default state of sensitivity-label display itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF sensitivity label display default macOS label viewing 138 489232; read Edge PDF reader, Stable archive and NewPDFReaderEnabled. The archive states the viewer's Windows default, not a separate label-display default.",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The label-viewing option sits within licensed MIP functionality rather than a separately documented feature entitlement.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-04T23:11:33.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "A license is required for MIP. For more information, see this Microsoft 365 licensing guidance.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-04T23:11:33\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Edge PDF reader documentation says a licence is required for MIP.",
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The Stable channel release notes document sensitivity-label viewing in the new built-in PDF reader under version 138.0.3351.55.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "A license is required for MIP.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Adding support for viewing Sensitivity labels applied to a Microsoft Information Protection (MIP) Protected PDF",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Purview service description requires administrators and end users to have appropriate licences for the Information Protection functionality they use.",
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The version 138.0.3351.55 release notes are dated June 26, 2025.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-      "quote": "the administrator creating and managing Information Protection features must have the appropriate licenses ... Similarly, end users also need the appropriate licenses to use the functionality in their respective client applications.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "Version 138.0.3351.55: June 26, 2025",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence or licence level specific to this label-display feature.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The release notes describe sensitivity-label viewing as a controlled feature rollout.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"sensitivity\" \"PDF\" \"license\" viewing labels price meter; read Edge PDF reader, Purview service description's sensitivity-labeling section, Microsoft 365 Security and Get started with sensitivity labels. No separate display entitlement was stated.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "This change is available in the new Microsoft Edge built-in PDF reader. **Note:** This is a controlled feature rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has not published a price specific to sensitivity-label display in Edge PDFs.",
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "availability",
+      "claim": "The documented controlled rollout means that the feature might not yet be visible on every device.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Edge\" \"sensitivity\" \"PDF\" \"license\" viewing labels price meter; read Edge PDF reader, Purview licensing sections and Edge/Adobe FAQ. The FAQ describes free built-in reader capabilities, not a price specific to label display.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel",
+      "quote": "If you don't see this feature, check back as we continue our rollout.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter specific to this label-display feature is documented.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Edge can view MIP protected files saved locally or in the cloud.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge sensitivity label viewing new PDF reader licensing price meter macOS GCC government; read Edge PDF reader, Purview service description and Get started with sensitivity labels. Data Map billing concerns another service, not PDF label viewing.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "With Microsoft Edge, users can view MIP protected files saved locally, or in the cloud.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "controls[0].ui",
-      "type": "admin-path",
-      "claim": "Group Policy exposes the reader policy at Administrative Templates > Microsoft Edge > Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated).",
+      "where": "What's changing; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "A protected file opens in Edge if the signed-in profile has at least view permissions to the file.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "Group Policy (ADMX) info ... GP name: Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated) ... GP path (Mandatory): Administrative Templates/Microsoft Edge",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "If the profile that the user is logged into Microsoft Edge with has at least view permissions to the file, the file will open in Microsoft Edge.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "controls[0].api",
-      "type": "command",
-      "claim": "The mandatory registry setting is NewPDFReaderEnabled, type REG_DWORD, at SOFTWARE\\Policies\\Microsoft\\Edge.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge ... Value name: NewPDFReaderEnabled ... Value type: REG_DWORD",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "controls[0].governs; What's changing; Governance controls",
+      "where": "What's changing; Governance controls",
       "type": "behaviour",
-      "claim": "NewPDFReaderEnabled selects the built-in PDF reader powered by Adobe Acrobat's rendering engine.",
+      "claim": "NewPDFReaderEnabled selects a built-in PDF reader powered by Adobe Acrobat's rendering engine.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "The policy lets Microsoft Edge launch the new version of the built-in PDF reader that's powered by Adobe Acrobat's PDF rendering engine.",
@@ -234,7 +223,73 @@
       "fix": null
     },
     {
+      "n": 19,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "Microsoft's protected-PDF instructions list work or school credentials as the supported sign-in for Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/information-protection/rms-client/protected-pdf-readers",
+      "quote": "Supported sign-in credentials | Sign in to Edge with **Work or school credentials**.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 20,
+      "where": "Risk assessment: Security & identity; Scope",
+      "type": "behaviour",
+      "claim": "The Edge PDF reader documentation says viewing MIP protected files using consumer identities is currently unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "Viewing files using consumer identities currently is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Rights restrictions on label-encrypted content come from the label's encryption settings in Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/encryption-sensitivity-labels",
+      "quote": "Can be decrypted only by users authorized by the label's encryption settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes displaying an existing label, not new data access or sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "No autonomous action is described in the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes label visibility rather than a change to protection or who can open the PDF.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
       "claim": "NewPDFReaderEnabled is deprecated starting in Edge version 156.",
@@ -245,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 26,
       "where": "controls[0].note; Risk assessment: Change & support; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "The policy reference plans NewPDFReaderEnabled obsolescence starting in Edge version 162.",
@@ -253,13 +308,13 @@
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162.",
       "severity": "minor",
-      "fix": "Keep the reference's version 162 target. Add: 'Microsoft's Edge/Adobe FAQ instead schedules legacy-engine removal for Edge 156; the published retirement timing differs.' Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, which says 'the legacy engine in the Microsoft Edge PDF solution is scheduled to be removed in Edge version 156'."
+      "fix": "Keep the policy reference's version 162 target. Add: 'Microsoft's Edge/Adobe FAQ instead schedules legacy-engine removal for Edge version 156; the published retirement timing differs.' Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, which says 'the legacy engine in the Microsoft Edge PDF solution is scheduled to be removed in Edge version 156'."
     },
     {
-      "n": 22,
+      "n": 27,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Once obsolete, the policy cannot be used to opt out of the new PDF reader.",
+      "claim": "Once NewPDFReaderEnabled becomes obsolete, organizations can no longer use it to opt out of the new PDF reader.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
       "quote": "Once obsolete, organizations will no longer be able to use this policy to opt out of the new PDF reader.",
@@ -267,189 +322,134 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].note; What's changing; Governance controls; Open questions",
-      "type": "applicability",
-      "claim": "The documented reader-selection policy is presented with a caveat that Microsoft has not explicitly confirmed it governs label display.",
+      "n": 28,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The Group Policy setting is Administrative Templates > Microsoft Edge > Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated).",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-      "quote": "If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files.",
-      "severity": "minor",
-      "fix": "Replace the row's applicability caveat with 'Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting.' In What's changing and Governance controls, replace the repeated uncertainty with 'The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader.' Remove the reader-identity part of the final Open question, retaining the question about obsolescence."
-    },
-    {
-      "n": 24,
-      "where": "controls[1]; summary; Why it matters; Governance controls",
-      "type": "absence",
-      "claim": "No separate UI or automation setting to show or hide sensitivity labels in the PDF viewer is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge sensitivity label display PDF show hide policy default NewPDFReaderEnabled management service; read Edge policy index, NewPDFReaderEnabled, EdgeMipPdfEnabled and PDF reader. No label-display toggle; EdgeMipPdfEnabled controls opening protected PDFs on iOS.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Scope",
-      "type": "behaviour",
-      "claim": "Stable channel version 138.0.3351.55 release notes document sensitivity-label viewing in the new built-in PDF reader as available.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1380335155-june-26,-2025",
-      "quote": "Adding support for viewing Sensitivity labels applied to a Microsoft Information Protection (MIP) Protected PDF ... This change is available in the new Microsoft Edge built-in PDF reader.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The cited version 138.0.3351.55 release notes are dated June 26, 2025.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1380335155-june-26,-2025",
-      "quote": "Version 138.0.3351.55: June 26, 2025",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Microsoft describes label viewing as a controlled feature rollout.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1380335155-june-26,-2025",
-      "quote": "Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "availability",
-      "claim": "Label viewing might not yet be visible on every device.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1380335155-june-26,-2025",
-      "quote": "If you don't see this feature, check back as we continue our rollout.",
+      "quote": "GP name: Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled (deprecated)\n- GP path (Mandatory): Administrative Templates/Microsoft Edge",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edge can view MIP protected files saved locally.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "The corresponding mandatory registry setting is SOFTWARE\\Policies\\Microsoft\\Edge, value NewPDFReaderEnabled, type REG_DWORD.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "With Microsoft Edge, users can view MIP protected files saved locally, or in the cloud. If saved locally, the file can be opened directly in the browser.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\n- Path (Recommended): SOFTWARE\\Policies\\Microsoft\\Edge\\Recommended\n- Value name: NewPDFReaderEnabled\n- Value type: REG\\_DWORD",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Edge can view MIP protected files saved in the cloud.",
+      "where": "controls[0].governs; Governance controls",
+      "type": "applicability",
+      "claim": "NewPDFReaderEnabled controls whether Edge uses the new Adobe Acrobat powered PDF reader.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "With Microsoft Edge, users can view MIP protected files saved locally, or in the cloud. ... If the file is opened from a cloud service as SharePoint, the user may need to use the \"Open in browser\" option.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "What's changing; Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "A protected PDF opens in Edge if the signed-in profile has at least view permissions to the file.",
+      "where": "controls[0].note; What's changing; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The reader-selection control is qualified as not explicitly confirmed to govern this feature's label display.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "If the profile that the user is logged into Microsoft Edge with has at least view permissions to the file, the file will open in Microsoft Edge.",
-      "severity": null,
-      "fix": null
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
+      "quote": "If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files.",
+      "severity": "minor",
+      "fix": "Replace the row's applicability caveat with 'Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting.' In What's changing and Governance controls, replace the repeated viewer-identity uncertainty with 'The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader.' Remove the reader-identity part of the final Open question, retaining the question about obsolescence."
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
-      "claim": "The protected-PDF requirements list work or school credentials as the supported Edge sign-in.",
+      "where": "controls[1].ui and controls[1].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no separate setting to show or hide the sensitivity label in the PDF viewer.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/azure/information-protection/rms-client/protected-pdf-readers",
-      "quote": "Supported sign-in credentials | Sign in to Edge with Work or school credentials.",
+      "source": null,
+      "quote": "Searched: Edge sensitivity labels PDF policy disable default. Read Edge Policies (PDF and MIP entries), NewPDFReaderEnabled, EdgeMipPdfEnabled, Edge PDF reader and search excerpts. No separate display toggle found; EdgeMipPdfEnabled controls opening protected PDFs on iOS.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity; Scope",
-      "type": "behaviour",
-      "claim": "Viewing MIP protected files using consumer identities is currently unsupported.",
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not stated the label-display feature's default state, so defaultState is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "Viewing files using consumer identities currently is not supported.",
+      "source": null,
+      "quote": "Searched: Edge sensitivity labels PDF policy disable default. Read roadmap, Stable 138.0.3351.55 notes, Edge PDF reader and reader policies. Controlled rollout is stated, but no label-display default or required opt-in is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Rights restrictions on encrypted labelled documents come from the sensitivity label's encryption settings.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Edge PDF reader page says a license is required for MIP.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/purview/encryption-sensitivity-labels",
-      "quote": "When a document, email, or meeting invite is encrypted, access to the content is restricted ... Can be decrypted only by users authorized by the label's encryption settings.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "A license is required for MIP. For more information, see this Microsoft 365 licensing guidance.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new data access beyond displaying the label on a protected PDF.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The Purview service description requires appropriate licenses for administrators and end users of Information Protection functionality.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents. This change will be available in the new PDF viewer on Microsoft Edge.",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
+      "quote": "the administrator creating and managing Information Protection features must have the appropriate licenses for the following subscription plans to configure the functionality. Similarly, end users also need the appropriate licenses to use the functionality in their respective client applications.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "rationale: risk",
-      "type": "record",
-      "claim": "The roadmap does not describe new sharing behaviour.",
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model refers to the existing licensed MIP functionality rather than a separately licensed label-display product.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents. This change will be available in the new PDF viewer on Microsoft Edge.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "A license is required for MIP.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes label viewing, not autonomous actions.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No license or license level specific to this label-display feature is published.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents. This change will be available in the new PDF viewer on Microsoft Edge.",
+      "source": null,
+      "quote": "Searched: Edge sensitivity labels PDF license pricing meter. Read Edge PDF reader, Purview service description's sensitivity-labeling section, Microsoft 365 Security, Stable release notes and licensing search excerpts. Found general MIP requirements, not a display-specific license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "rationale: impact; Why it matters",
-      "type": "record",
-      "claim": "The roadmap does not describe changing who can open protected PDFs.",
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and Learn publish no separate price or meter for label display; the low cost assessment is based on administration and communications.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents. This change will be available in the new PDF viewer on Microsoft Edge.",
+      "source": null,
+      "quote": "Searched: Edge sensitivity labels PDF license pricing meter. Read roadmap, Edge PDF reader, Stable release notes, Microsoft 365 Security and Purview licensing material. No separate label-display price or meter found; low indirect cost is editorial analysis.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The label-display feature is described as informing users rather than enforcing a restriction.",
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "Coverage of sensitivity-label display on macOS is not yet published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1380335155-june-26,-2025",
-      "quote": "Enterprise customers can view sensitivity labels applied to MIP protected PDF to be well informed of the data classification to enable them to handle such sensitive documents.",
+      "source": null,
+      "quote": "Searched: Edge sensitivity labels PDF macOS GCC government. Read protected PDF requirements, Edge PDF reader, NewPDFReaderEnabled, Stable notes and Edge/Adobe FAQ. Mac protected-file viewing is documented, but Mac label-display availability is not specified.",
       "severity": null,
       "fix": null
     },
@@ -457,32 +457,21 @@
       "n": 40,
       "where": "Scope",
       "type": "absence",
-      "claim": "Microsoft has not stated US Government availability specifically for this new PDF label-display feature.",
+      "claim": "US Government clouds are not listed in this roadmap record, and specific availability of this display feature in those clouds is unstated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge sensitivity label viewing new PDF reader licensing price meter macOS GCC government; read Stable archive, PDF reader and GCC/GCC High search excerpts. General Purview label support is documented, but no specific Edge PDF-display government rollout was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "macOS coverage specifically for sensitivity-label display in the new viewer is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF sensitivity label display default macOS label viewing 138 489232; read PDF reader, protected-PDF requirements, Stable archive and Edge/Adobe FAQ. Protected-PDF reading on Mac is documented; this new display's Mac availability is not.",
+      "quote": "Searched: Edge sensitivity labels PDF macOS GCC government. Roadmap lists only Worldwide (Standard Multi-Tenant); read Stable notes and government-related search excerpts. General government sensitivity-label support is documented, not this Edge display feature's cloud rollout.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-05T02:09:47.583Z",
+    "at": "2026-12-10T20:16:48.708Z",
     "summary": {
       "links": 9,
-      "unreachable": 8,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
       "apiCallsNotOnPage": 1,
       "roadmapDrift": 0
@@ -495,43 +484,43 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel#version-1380335155-june-26,-2025",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/azure/information-protection/rms-client/protected-pdf-readers",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-365-security-compliance-licensing-guidance",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/purview/encryption-sensitivity-labels",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -540,24 +529,20 @@
         "side": "ui",
         "governs": "Whether Edge uses the new Adobe Acrobat powered PDF reader (deprecated policy)",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Microsoft Edge built-in PDF reader powered by Adobe Acrobat enabled"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether Edge uses the new Adobe Acrobat powered PDF reader (deprecated policy)",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry: SOFTWARE\\Policies\\Microsoft\\Edge,",
         "found": false
       }
@@ -587,6 +572,12 @@
       "date": "2026-12-03",
       "status": "verified-with-gaps",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

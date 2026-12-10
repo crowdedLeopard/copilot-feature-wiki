@@ -104,15 +104,17 @@ changes:
     note: "Correction: both admin paths now start at the Settings menu (Settings > Viva); the status line now matches the roadmap record (Rolling out)."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 89 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 89
-  confirmed: 89
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0

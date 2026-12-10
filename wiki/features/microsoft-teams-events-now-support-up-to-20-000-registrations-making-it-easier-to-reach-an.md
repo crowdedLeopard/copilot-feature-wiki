@@ -20,7 +20,7 @@ licensing:
   model: "mixed"
   notes: "Teams Enterprise organisers can allow up to 3,000 registrations; up to 20,000 needs an Attendee Capacity Pack, an add-on for Teams Enterprise (MC1557760; Learn pack page). A price for packs is not yet published on those pages."
 audiences: ["m365-admin","service-owner","finops","change-adoption"]
-tags: ["teams","teams-events","attendee-capacity-pack","licensing"]
+tags: ["teams","teams-events","attendee-capacity-pack","events-policy","licensing"]
 sources:
   - title: "Microsoft 365 Roadmap 574110"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=574110"
@@ -43,20 +43,14 @@ sources:
   - title: "Manage who can schedule and attend events in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/set-up-events"
     kind: "learn"
-  - title: "Overview of meetings and events in Microsoft Teams"
-    url: "https://learn.microsoft.com/microsoftteams/overview-meetings-events"
-    kind: "learn"
   - title: "Plan for Teams events"
     url: "https://learn.microsoft.com/microsoftteams/plan-events"
-    kind: "learn"
-  - title: "Set-CsTeamsEventsPolicy"
-    url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps"
     kind: "learn"
   - title: "user: assignLicense"
     url: "https://learn.microsoft.com/graph/api/user-assignlicense?view=graph-rest-1.0"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-invite-attendees-to-register","microsoft-teams-ability-to-separate-out-the-townhall-attendee-invites","microsoft-teams-raise-your-hand-to-speak-up-at-large-events-with-up-to-100-000-attendees"]
+related: ["attendee-capacity-pack","microsoft-teams-invite-attendees-to-register","microsoft-teams-raise-your-hand-to-speak-up-at-large-events-with-up-to-100-000-attendees","licensing"]
 controls:
   - governs: "Attendee Capacity Pack assignment to organisers"
     scope: "user"
@@ -115,7 +109,7 @@ controls:
     note: "Existing control; defaults to Everyone."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-01"
+updated: "2026-12-10"
 roadmapModified: "2026-11-30T23:56:15"
 changes:
   - date: "2026-11-22"
@@ -142,34 +136,38 @@ changes:
     note: "Roadmap preview date now January CY2027, matching MC1557760; added the Learn licensing overview's registration limits by licence, the webinar attendee-access control, and the rule that a larger pack doesn't update scheduled events."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
-version: 6
+  - date: "2026-12-10"
+    note: "MC1557760's 10 December update moved General Availability to early to mid-February 2027 (previously January); the roadmap's January CY2027 target is now earlier than the notice. Policy-settings note now cites Plan for Teams events."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
+version: 7
 verification:
   status: "verified"
-  date: "2026-12-01"
-  version: 6
+  date: "2026-12-10"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "0760cc00b7e792092ec6cb44bb6bf9ac"
+  hash: "a9fbe7885ac9c8e02be607ae8eeee69a"
 ---
 
 ## What's changing
 
-Registration capacity for Microsoft Teams town halls and webinars is planned to scale with the event's attendee capacity, up to 20,000 registrations per event. Microsoft's notice MC1557760 (published 2026-11-17, updated 2026-11-30) says organisers with Teams Enterprise can allow up to 3,000 registrations and organisers with Attendee Capacity Packs can allow up to 20,000. It states that no action is required and that existing Teams events policies and admin controls don't change.
+Registration capacity for Microsoft Teams town halls and webinars is planned to scale with the event's attendee capacity, up to 20,000 registrations per event. Microsoft's notice MC1557760 (published 2026-11-17, last updated 2026-12-10) says organisers with Teams Enterprise can allow up to 3,000 registrations and organisers with Attendee Capacity Packs can allow up to 20,000. It states that no action is required, that existing Teams events policies and admin controls don't change, and that Microsoft plans to support more registrations per event in future releases.
 
-The notice gives a Public Preview rollout beginning in early January 2027 (previously mid-December 2026) and expected to complete by early January 2027 (previously late December 2026), and a Worldwide General Availability rollout beginning in early January 2027 and expected to complete by late January 2027. It adds that large webinars with registration don't support broadcast-style streaming, which is available with town halls, and that Microsoft plans to support more registrations per event in future releases.
+The notice's 10 December update moved both rollout windows later. Public Preview is to begin rolling out in early January 2027 (previously mid-December 2026) and complete by early January 2027 (previously late December 2026). Worldwide General Availability is to begin in early February 2027 (previously early January) and complete by mid-February 2027 (previously late January). The notice adds that large webinars with registration don't support broadcast-style streaming, which is available with town halls.
 
-The roadmap record (item 574110) lists the item as In development, with a target date of January CY2027 and a preview date of January CY2027, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. The roadmap's dates and the notice's windows now both point to January 2027. They are Microsoft's targets, not commitments.
+The roadmap record (item 574110) lists the item as In development, with a target date of January CY2027 and a preview date of January CY2027, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. The preview date matches the notice, but the roadmap's January CY2027 target is now earlier than the notice's February 2027 General Availability window. Both are Microsoft's targets, not commitments.
 
 Microsoft Learn has not caught up at the time of writing (December 2026). The "Event features at scale" table in [Meetings and events feature and capacity comparison](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) lists registration as up to 1,000 attendees, while [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) gives 1,000 attendees for events with registration and engagement capabilities under Foundational event features licences and 3,000 under Advanced event features licences. The notice and the roadmap are the later statements of the 20,000 limit.
 
 ## Why it matters
 
-Registration limits decide which events an organiser can plan with sign-up. The notice describes the higher limit arriving without an admin step, so the practical decision is licensing: organisers who need more than 3,000 registrations need an Attendee Capacity Pack of the right size, and Microsoft Learn says each organiser can be assigned only one pack at a time. Decide which organisers need which size before January 2027, so that large registration events are not planned beyond what the licence allows.
+Registration limits decide which events an organiser can plan with sign-up. The notice describes the higher limit arriving without an admin step, so the practical decision is licensing: organisers who need more than 3,000 registrations need an Attendee Capacity Pack of the right size, and Microsoft Learn says each organiser can be assigned only one pack at a time. Decide which organisers need which size before the Public Preview in early January 2027, so that large registration events are not planned beyond what the licence allows.
 
 Expect the 20,000 figure to travel faster than the conditions attached to it. Internal training that quotes a 1,000-registration limit goes out of date as the rollout reaches the tenant (the notice suggests updating it), and organisers on licences outside Teams Enterprise may read the headline and assume it applies to them.
 
@@ -204,20 +202,20 @@ Expect the 20,000 figure to travel faster than the conditions attached to it. In
 
 **Who is affected.** Organisers of Teams town halls and webinars that use registration, and admins who manage Teams events policies and Attendee Capacity Pack licences (MC1557760).
 
-**Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform, with General Availability and Preview phases. The notice gives Public Preview from early January 2027 and a Worldwide General Availability rollout from early January 2027 to late January 2027.
+**Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform, with General Availability and Preview phases. The notice gives Public Preview from early January 2027 and a Worldwide General Availability rollout from early February 2027 to mid-February 2027.
 
 **Prerequisites.** Organisers still need the right events policy; the notice says no new policy access is needed, only the right Attendee Capacity Pack where applicable. Learn says the Global Administrator role is needed to manage pack assignments in the Teams admin center, and Teams Administrators have read-only access.
 
 ## Governance guidance
 
 ### Before rollout
-- Identify organisers who plan events needing more than 3,000 registrations and decide which pack size each needs, remembering that one pack is assigned per organiser (first row of the controls table).
+- Identify organisers who plan events needing more than 3,000 registrations and decide which pack size each needs, remembering that one pack is assigned per organiser (first row of the controls table; see /concepts/attendee-capacity-pack/).
 - Check the current stock of packs and who holds them on the Teams Events page of the Teams admin center (Add-on Licenses > Teams Events).
 - Review the Events policies rows in the controls table to confirm who can schedule webinars and town halls and who can attend them.
 - Update internal training and documentation that quote a 1,000-registration limit, as the notice recommends.
 
 ### At rollout
-- Tell organisers the new limits: up to 3,000 registrations with Teams Enterprise and up to 20,000 with a pack, rolling out from early January 2027 per MC1557760.
+- Tell organisers the new limits: up to 3,000 registrations with Teams Enterprise and up to 20,000 with a pack, with Public Preview from early January 2027 and General Availability from early February 2027 per MC1557760.
 - Assign packs on the Licenses tab of the Teams Events page to organisers who need them; a Global Administrator does this.
 - Explain to organisers that large webinars with registration don't support broadcast-style streaming, which town halls do.
 
@@ -243,9 +241,9 @@ Expect the 20,000 figure to travel faster than the conditions attached to it. In
 
 Pack assignment in the Teams admin center needs the Global Administrator role; Teams Administrators have read-only access to the License Management section. The Microsoft Graph call is the general licence-assignment operation, which adds or removes licences the organisation holds; it is not specific to packs.
 
-The [Set-CsTeamsEventsPolicy](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy?view=teams-ps) reference still says the policy is in preview, although the management guide presents these settings without that label. Learn says that if a scheduling toggle is changed to Off after a user schedules an event, they can't run or start the event.
+Learn says that if a scheduling toggle is changed to Off after a user schedules an event, they can't run or start the event.
 
-The events policy settings are labelled by attendee count. Per [Overview of meetings and events](https://learn.microsoft.com/microsoftteams/overview-meetings-events), interactive events up to 1,000 attendees use webinar policy settings and events optimised for large audiences use town hall policy settings, and the set-up page says **Optimize for large audience** is on and can't be turned off for events with more than 1,000 attendees when both toggles are on. The notice speaks of large webinars with registration without saying which of these settings governs them, so confirm the behaviour in a pilot.
+The events policy settings are labelled by attendee count. Per [Plan for Teams events](https://learn.microsoft.com/microsoftteams/plan-events), an event uses town hall policy settings when **Optimize for large audience** is on and webinar policy settings when it is off, and the set-up page says **Optimize for large audience** is on and can't be turned off for events with more than 1,000 attendees when both scheduling toggles are on. The notice speaks of large webinars with registration without saying which of these settings governs them, so confirm the behaviour in a pilot.
 
 The Usage reports tab of the Teams Events page shows how packs are used across the organisation.
 

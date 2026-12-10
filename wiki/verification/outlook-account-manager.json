@@ -1,0 +1,697 @@
+{
+  "slug": "outlook-account-manager",
+  "roadmapId": 497546,
+  "title": "Outlook: Account Manager for viewing the profile and adding accounts",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "4 blocking findings (claims 14, 16, 52, 53)"
+    ]
+  },
+  "counts": {
+    "claims": 53,
+    "confirmed": 49,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 4,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "Hold: the sources do not establish that the Account Manager appears automatically or that the Windows account restrictions govern its web version. The licensing wording also incorrectly implies that Exchange Online includes the Outlook desktop application; the documented PowerShell controls themselves are valid.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The Account Manager lets users learn more about their Microsoft account.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can use the new Account Manager feature to learn more about their Microsoft account",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The Account Manager displays the user's profile picture.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "display their profile picture",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "Users can add accounts through the Account Manager if their organisation permits it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "add new accounts (if permitted by their organization).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; front matter: products; What's changing",
+      "type": "record",
+      "claim": "The Account Manager is an Outlook feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Account Manager\", \"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "Web is the only platform listed in this roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap also lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; Open questions",
+      "type": "date",
+      "claim": "The new Outlook for Windows release notes list the Account Manager under June 18, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## June 18, 2026\nThe Account Manager now provides a streamlined way to view your profile, manage accounts, and add new accounts when your organization's policies allow it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The release notes say Outlook for Windows (new) is currently unavailable in Azure Government.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Outlook for Windows (new) is currently not available in Azure Government.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The Account Manager is on by default and users see it without administrator action.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Account Manager\" \"Outlook\" \"default\"' and '\"Outlook\" \"Account Manager\" \"automatically\"'; opened the cited release notes and checked the roadmap. Neither states automatic rollout, availability to all users, or the feature's default state.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace the automatic-arrival sentence in Why it matters with \"Microsoft has not stated what the Account Manager does on arrival if administrators take no action.\" In the impact rationale, replace \"Outlook users see a new account screen\" with \"The roadmap describes a profile and account screen for Outlook users\"."
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included for this option within Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": "minor",
+      "fix": "Keep licensing.model as \"included\" and cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description for Outlook on the web entitlement. Keep the notes explicitly scoped to Outlook on the web, rather than all Outlook applications."
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Outlook comes with Exchange Online, without distinguishing the web application from the Windows desktop application.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": "blocker",
+      "fix": "Set licensing.notes to \"Part of Outlook on the web, which is available with Exchange Online plans. No licence or charge specific to the Account Manager is published.\" Replace the Licence bullet's first sentence with \"For the web platform listed on the roadmap, Outlook on the web is available with Exchange Online plans.\" Replace the cost rationale with \"Low. Microsoft publishes no separate licence or meter for the Account Manager; the visible cost is admin time to review mailbox policies and answer user questions.\" Cite https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description."
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Exchange Online overview says Exchange is included with Microsoft 365 Business and Microsoft 365 for enterprise subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/exchange-online",
+      "quote": "Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Licence",
+      "type": "behaviour",
+      "claim": "Users connect to Exchange Online with applications such as Outlook and Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/exchange-online",
+      "quote": "Users connect to Exchange Online using apps like Outlook, Outlook on the web, or Outlook mobile app to access email and collaboration functionality",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to the Account Manager is published at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Account Manager\" Outlook license pricing profile picture change'; opened Exchange Online, its service description, Understand licensing in new Outlook for Windows, and the release notes. None names a licence specific to the Account Manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or separate charge for the Account Manager at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook Account Manager default automatically disable hide license meter policy' and '\"Account Manager\" Outlook license pricing profile picture change'; opened Exchange Online, its service description, the Outlook licensing page and release notes; no feature-specific meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].api; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity \"<Policy Name>\" -PersonalAccountsEnabled $false blocks personal account additions in the documented Outlook Windows client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "[-PersonalAccountsEnabled <System.Boolean>]\n$false: Users can't add their personal accounts in Outlook.\nThe Identity parameter specifies the Outlook on the web mailbox policy that you want to modify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "PersonalAccountsEnabled defaults to $true, allowing users to add personal accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$true: Users can add their personal accounts in Outlook. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; What's changing; Why it matters; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "The PersonalAccountsEnabled reference describes personal accounts such as Outlook.com, Gmail and Yahoo! in Outlook formerly called new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The PersonalAccountsEnabled parameter specifies whether to allow users to add their personal accounts (for example, Outlook.com, Gmail, or Yahoo!) in Outlook (formerly known as the new Outlook for Windows).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[2].api; What's changing; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity \"<Policy Name>\" -AllowedOrganizationAccountDomains \"fabrikam.com\",\"contoso.com\" restricts account additions to those organisation domains.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Set-OwaMailboxPolicy -Identity \"Default-OwaMailboxPolicy\" -AllowedOrganizationAccountDomains \"fabrikam.com\",\"contoso.com\"\nThis example sets the allowed organizational accounts to allow @fabrikam.com and @contoso.com accounts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[2].note; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "AllowedOrganizationAccountDomains is blank by default, allowing work or school accounts from any domain.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The default value is blank ($null), which allows work or school accounts from any domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "An empty AllowedOrganizationAccountDomains list prevents any work or school accounts from being added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Setting this parameter to an empty list ([]) prevents any work or school accounts from being added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "applicability",
+      "claim": "AllowedOrganizationAccountDomains is documented for Outlook formerly called new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The AllowedOrganizationAccountDomains parameter specifies domains where users can add work or school email accounts in Outlook (formerly known as the new Outlook for Windows).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[3].api; Risk assessment: Data exposure; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity \"<Policy Name>\" -ItemsToOtherAccountsEnabled $false blocks moving or copying messages to and from external accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "[-ItemsToOtherAccountsEnabled <System.Boolean>]\n$false: Users can't move or copy messages to and from external accounts. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[3].note; Why it matters; Risk assessment: Data exposure",
+      "type": "default",
+      "claim": "ItemsToOtherAccountsEnabled defaults to $false on the organisation mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$false: Users can't move or copy messages to and from external accounts. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note",
+      "type": "applicability",
+      "claim": "The policy does not affect moving or copying messages between Microsoft 365 Groups and shared mailboxes within the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "This policy doesn't affect moving or copying messages between Microsoft 365 Groups and shared mailboxes within the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "In new Outlook, ItemsToOtherAccountsEnabled must be $true for both source and destination for enterprise-to-enterprise or enterprise-to-personal moves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+      "quote": "To enable the functionality, administrators must use the Set-OwaMailboxPolicy command to set the ItemsToOtherAccountsEnabled parameter in OwaMailboxPolicy to $true in both the source and destination accounts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "SetPhotoEnabled controls whether users can add, change or remove their photo in Outlook on the web and Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The SetPhotoEnabled parameter specifies whether users can add, change, and remove their sender photo in apps like Outlook on the web and Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "SetPhotoEnabled does not control photo updates at myaccount.microsoft.com.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "This parameter controls photo management in Outlook and doesn't control whether users can update photos at myaccount.microsoft.com.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Whether this Account Manager lets users change their profile picture is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Account Manager\" Outlook license pricing profile picture change' and '\"Outlook\" \"Account Manager\" \"profile\"'; read the roadmap, release notes, SetPhotoEnabled and photo-management search excerpts. No passage identifies photo editing in this new Account Manager.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Previously added personal accounts are disabled when the policy blocking them is detected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "If the user already added their personal accounts before this policy was enabled, the personal accounts are disabled when this policy is detected.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "availability",
+      "claim": "On-premises Exchange accounts are not supported in new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+      "quote": "On-premises Exchange accounts aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Accounts users can add; Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "New Outlook for Windows supports Microsoft 365 Exchange Online work and school accounts, Outlook.com/Hotmail, Gmail, Yahoo, iCloud, and IMAP/POP accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+      "quote": "The new Outlook for Windows supports the following account types:\nMicrosoft 365 work and school accounts (Exchange Online)\nOutlook.com / Hotmail\nGmail\nYahoo\niCloud\nOther accounts connecting via IMAP and POP",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Accounts that can be added",
+      "type": "licensing",
+      "claim": "The Supported accounts page says accounts without Outlook client-app licensing are unsupported and directs those users to the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+      "quote": "Accounts associated with SKUs that don't carry licenses for Outlook client apps are also not supported.",
+      "severity": "minor",
+      "fix": "Replace this bullet with: \"The Supported accounts page says accounts without Outlook client-app rights are unsupported. However, Microsoft's Understand licensing in new Outlook for Windows page says that once any signed-in account has desktop-app rights, secondary accounts such as Business Basic or E1 can be added.\" Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options alongside the existing source."
+    },
+    {
+      "n": 39,
+      "where": "Scope: Roles; Governance controls: final bullet",
+      "type": "role",
+      "claim": "The policy procedure requires the permissions referenced by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "The account settings are mailbox-policy settings affecting the mailbox accounts covered by those policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most policies configure the features that are available for the mailbox accounts in their organization and help protect company data and customize the user experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: first bullet",
+      "type": "applicability",
+      "claim": "Microsoft says most mailbox policies apply to both Outlook on the web and new Outlook for Windows and cannot be independently enabled per client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: Intune recommendation",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Require the Primary Account to match the Windows signed-in account and describes using it with PersonalAccountsEnabled $false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+      "quote": "We recommend that administrators configure the policy Require the Primary Account to match the Windows signed-in account\nAdministrators can use this setting with the PersonalAccountsEnabled parameter value set to $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: Intune path",
+      "type": "admin-path",
+      "claim": "The Intune policy is reached through Microsoft Intune admin center > Apps > Policies for Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Select Apps > Policies for Microsoft 365 apps.\nSelect the Require the Primary Account to match the Windows signed-in account policy and configure it.",
+      "severity": "minor",
+      "fix": "Complete the printed path as \"Microsoft Intune admin center > Apps > Policies for Microsoft 365 apps > Require the Primary Account to match the Windows signed-in account\"."
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-OwaMailboxPolicy -Identity \"<Policy Name>\" can verify policy settings after modification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In Exchange Online PowerShell, replace <Policy Name> with the name of the policy, and run the following command to verify the settings:\nGet-OwaMailboxPolicy -Identity \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no dedicated UI or PowerShell control to hide or disable the Account Manager itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Account Manager\" Outlook hide disable policy PowerShell'; opened Policy Management and searched the Set-OwaMailboxPolicy reference for Account Manager and AccountManager. No dedicated feature switch was documented; client-access restrictions are different controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].ui; Governance controls: PowerShell-only statement",
+      "type": "absence",
+      "claim": "No admin UI setting for PersonalAccountsEnabled is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"PersonalAccountsEnabled\" \"admin center\"'; opened the EAC policy-properties procedure, Policy Management, Supported accounts and Set-OwaMailboxPolicy. These document PowerShell for this parameter, not an EAC setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls: PowerShell-only statement",
+      "type": "absence",
+      "claim": "No admin UI setting for AllowedOrganizationAccountDomains is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"AllowedOrganizationAccountDomains\" \"admin center\"'; opened the EAC policy-properties procedure, Policy Management and Set-OwaMailboxPolicy. No admin UI route for this parameter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].ui; Governance controls: PowerShell-only statement",
+      "type": "absence",
+      "claim": "No admin UI setting for ItemsToOtherAccountsEnabled on the Exchange mailbox policy is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"ItemsToOtherAccountsEnabled\" \"admin center\"'; opened the EAC policy-properties procedure, Supported accounts and Set-OwaMailboxPolicy. No Exchange admin UI setting was documented; the Mac preference result concerns a different client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What's changing: documentation limitation",
+      "type": "absence",
+      "claim": "Learn has no dedicated page about this Account Manager beyond the release-note mention at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"Account Manager\" \"profile\"', '\"Account Manager\" Outlook hide disable policy PowerShell' and '\"Account Manager\" \"Outlook\" \"default\"'; opened the release notes and policy pages. Other results concerned classic Outlook APIs, not this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the two Windows account-addition restrictions govern this Account Manager in Outlook on the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook on the web Account Manager PersonalAccountsEnabled AllowedOrganizationAccountDomains'; read Policy Management, Supported accounts and both parameter descriptions. The specific controls name Windows; the statement about most policies does not identify these web controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes user-operated account/profile actions rather than autonomous actions by this Account Manager.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Account Manager\" Outlook autonomous actions'; checked the roadmap and release notes. Both describe users viewing profiles or adding/managing accounts; no autonomous action is described. Search results about Outlook automation concern other mechanisms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "summary; What's changing: policy introduction; rationale: risk",
+      "type": "applicability",
+      "claim": "The existing mailbox account-addition settings decide which accounts can be added through the web Account Manager.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook on the web Account Manager PersonalAccountsEnabled AllowedOrganizationAccountDomains'; read the roadmap, release notes, Policy Management and parameter reference. None connects the web Account Manager to these Windows-specific restrictions.",
+      "severity": "blocker",
+      "fix": "Replace the summary with \"Outlook's Account Manager displays profiles and adds accounts where permitted. Existing mailbox policies restrict account additions in new Outlook for Windows; their effect on the web Account Manager is not documented.\" Replace \"The policies that decide which accounts can be added are existing settings on Outlook on the web mailbox policies\" with \"Existing Outlook on the web mailbox policies contain account-addition restrictions documented for new Outlook for Windows.\" Replace the risk rationale with \"Low. Microsoft says accounts can be added only where organisation policies allow. The documented Windows account-addition restrictions are permissive by default; their applicability to the web Account Manager is not stated.\""
+    },
+    {
+      "n": 53,
+      "where": "summary: No new switch",
+      "type": "absence",
+      "claim": "There is no new switch for the Account Manager.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"Account Manager\" Outlook hide disable policy PowerShell'; read Policy Management and searched Set-OwaMailboxPolicy. No passage states that no switch exists; the search establishes only that no dedicated switch is documented.",
+      "severity": "blocker",
+      "fix": "Remove \"No new switch\" from the summary, as in the replacement summary above. If retained elsewhere, use \"No dedicated Account Manager switch is documented at the time of writing (December 2026)\" rather than asserting that none exists."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:37.189Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=497546",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/supported-account-types",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/exchange-online",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can add personal accounts such as Outlook.com, Gmail or Yahoo! in Outlook",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which domains' work or school accounts users can add in Outlook",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users can move or copy messages between accounts",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

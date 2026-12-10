@@ -2,36 +2,96 @@
   "slug": "outlook-ics-preview-experience",
   "roadmapId": 560534,
   "title": "Outlook: preview calendar events from .ics files before importing them",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-10",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-10",
-    "reasons": [
-      "1 blocking finding (claim 38)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 43,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 1,
-    "minor": 2
+    "claims": 44,
+    "confirmed": 44,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the proposed PowerShell command uses CalendarEnabled, whose cited reference says it is functional only in on-premises Exchange, not Exchange Online. The roadmap facts and mailbox-policy assignment instructions are supported, but the calendar command needs correction and conflicting Microsoft guidance must be acknowledged.",
+  "summary": "The briefing passes: its roadmap facts, import restrictions, licensing background and administrative routes are supported. It distinguishes the documented drag-and-drop preview from the other planned cases and explicitly reports Microsoft's conflicting CalendarEnabled documentation.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "This roadmap change belongs to Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes previewing events from ICS files before importing them into the calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now seamlessly import calendar events from ICS files & preview them before importing",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The roadmap includes dragging an ICS file directly onto the calendar surface.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "when dragging ICS files directly into the calendar surface",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "type": "record",
+      "claim": "The roadmap includes uploading an ICS file through the Add calendar flow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "uploading an ICS file ('Add calendar' flow)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap includes an ICS file received by email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "preview them before importing in three cases: when dragging ICS files directly into the calendar surface, uploading an ICS file ('Add calendar' flow) ICS file via email",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope: Users",
+      "type": "record",
+      "claim": "The roadmap description tags this change for new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "#newoutlookforwindows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -42,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 2,
+      "n": 8,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is May CY2026.",
@@ -53,18 +113,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
+      "n": 9,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -75,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 10,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -86,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 11,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap lists the Web platform.",
+      "claim": "The roadmap platform is Web, notwithstanding the Windows tag in its description.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Web\"]",
@@ -97,230 +146,98 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap identifies Outlook as the product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap description tags this change for new Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "#newoutlookforwindows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
-      "type": "record",
-      "claim": "The change lets users preview calendar events from ICS files before importing them.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now seamlessly import calendar events from ICS files & preview them before importing",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "summary; What's changing; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes preview when an ICS file is dragged onto the calendar.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "when dragging ICS files directly into the calendar surface",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "summary; What's changing; Governance guidance",
-      "type": "record",
-      "claim": "The roadmap describes preview for an ICS file uploaded through Add calendar.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "uploading an ICS file ('Add calendar' flow)",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 12,
-      "where": "summary; What's changing; Governance guidance",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap describes preview for an ICS file received by email.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "ICS file via email",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "ICS is the iCalendar file format used to exchange calendar information.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-19T22:15:36.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office/vba/api/outlook.calendarsharing",
-      "quote": "Use the SaveAsICal method to save calendar information in an iCalendar (.ics) file for sharing a calendar as a URL, or use the ForwardAsICal method to create a MailItem for sharing a calendar as a payload.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/office/vba/api/outlook.calendarsharing to sources for the explanation of the iCalendar (.ics) format."
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-19T22:15:36\"",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing: second paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn has no guide dedicated to this preview feature at the time of writing.",
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "An .ics file is an iCalendar file used to exchange calendar information.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"ICS\" \"preview\"' and 'Outlook \"ICS Preview experience\" administration policy licensing'; opened Outlook release notes, ICS file import fails, licensing-options and mailbox-policy documentation. No dedicated feature guide found.",
+      "source": "https://learn.microsoft.com/office/vba/api/outlook.calendarsharing",
+      "quote": "Use the SaveAsICal method to save calendar information in an iCalendar (.ics) file for sharing a calendar as a URL, or use the ForwardAsICal method to create a MailItem for sharing a calendar as a payload.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Scope; Governance guidance; front matter: changes",
+      "where": "What's changing: second paragraph; Scope: Users; front matter: changes",
       "type": "date",
-      "claim": "The July 17, 2026 release-note entry documents drag-and-drop ICS preview.",
+      "claim": "The 17 July 2026 release-note entry documents previewing .ics invitations dragged onto the calendar.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "July 17, 2026 ... You can now preview .ics invitations when you drag and drop them onto the calendar.",
+      "quote": "July 17, 2026\nYou can now preview .ics invitations when you drag and drop them onto the calendar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Governance guidance; Open questions",
+      "where": "What's changing: second paragraph; Governance guidance; Open questions",
       "type": "absence",
-      "claim": "The release notes through December 4, 2026 do not document the Add calendar upload preview case.",
+      "claim": "The release notes through 4 December 2026 do not list the ICS upload preview case.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook release notes from December 4, 2026 through July 17, 2026 and earlier 2026 entries for ICS, preview, upload and Add calendar. The ICS preview entry describes drag and drop, not upload.",
+      "quote": "Searched: fetched learn.microsoft.com/officeupdates/release-notes-outlook-new for ics, upload and preview; read the July 17 through December 4 entries. Only the drag-and-drop ICS preview is listed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Governance guidance; Open questions",
+      "where": "What's changing: second paragraph; Governance guidance; Open questions",
       "type": "absence",
-      "claim": "The release notes through December 4, 2026 do not document the emailed-file preview case.",
+      "claim": "The release notes through 4 December 2026 do not list the emailed-file ICS preview case.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook release notes from December 4, 2026 through July 17, 2026 and earlier 2026 entries for ICS, invitations, email and preview. The ICS preview entry describes drag and drop, not ICS files received by email.",
+      "quote": "Searched: fetched learn.microsoft.com/officeupdates/release-notes-outlook-new for ics, email and preview; read the July 17 through December 4 entries. Only the drag-and-drop ICS preview is listed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
       "where": "What's changing: second paragraph",
-      "type": "date",
-      "claim": "The latest release-note entry read is December 4, 2026.",
+      "type": "absence",
+      "claim": "No Microsoft Learn guide to this particular preview experience was found as of December 2026.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "December 4, 2026 ... November 20, 2026 ... November 13, 2026",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"ICS Preview experience\"' and '\"ICS\" \"preview\" \"Outlook\"'; read release notes, ICS import troubleshooting and search excerpts. Results described the release, surrounding functionality or community questions, not a feature guide.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Risk assessment; rationale: risk",
-      "type": "behaviour",
-      "claim": "Microsoft already documents ICS file import in Outlook on the web.",
+      "where": "controls[0]; summary; What's changing; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No dedicated admin UI setting or Exchange Online PowerShell parameter for ICS import or preview is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "This article helps you troubleshoot issues that you experience when you try to import an ICS file by using Outlook on the web, or a subscription that reports an oversized feed.",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"ics\" \"import\" \"policy\" \"disable\"' and Outlook ICS preview admin policy disable; opened policy creation/properties and Set-OwaMailboxPolicy, searching its full text for .ics, iCalendar, import and preview. No dedicated control found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The troubleshooting article limits calendar files for import and subscription to 10 MB and says larger files fail.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "the service limits calendar files for import and subscription to 10 MB. A file over this limit fails to import.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The troubleshooting article says users cannot import ICS files into a shared mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "you can't import into either a shared mailbox, or a shared or delegated calendar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The troubleshooting article says ICS import into a shared calendar is unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "Importing an ICS file into a shared or delegated calendar isn't a supported scenario.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "behaviour",
-      "claim": "The troubleshooting article says ICS import into a delegated calendar is unsupported.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "Importing an ICS file into a shared or delegated calendar isn't a supported scenario.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing: third paragraph",
-      "type": "behaviour",
-      "claim": "A one-time calendar import does not create ongoing synchronization with its source.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "A one-time import doesn't create ongoing synchronization with the source.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "The troubleshooting article checks file size, file validity and the destination before escalation.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
-      "quote": "The article describes how to check the file size, the file contents, and the destination calendar to resolve the issue. ... Confirm that the exported file is a valid ICS file and not a sign-in page or an error page.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0]; summary; What's changing; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No dedicated admin UI setting or Exchange Online PowerShell parameter is documented for ICS import or preview.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \"ICS\" \"preview\" \"disable\"'; 'Set-OwaMailboxPolicy CalendarEnabled InterestingCalendarsEnabled PersonalAccountCalendarsEnabled ICS import'. Opened create/configure mailbox-policy pages, Set-OwaMailboxPolicy and Set-MailboxCalendarConfiguration; no dedicated ICS control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
       "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
       "type": "default",
-      "claim": "The capability is user-opt-in in the standard's sense: users choose a file-import action to use it.",
+      "claim": "The preview is a user-opt-in capability encountered when users choose to import a file, with no separate admin switch found.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now seamlessly import calendar events from ICS files & preview them before importing in three cases: when dragging ICS files directly into the calendar surface, uploading an ICS file ('Add calendar' flow) ICS file via email",
@@ -328,21 +245,76 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "Included is the applicable licensing model for a new option inside Outlook under its product-level licensing.",
+      "n": 21,
+      "where": "What's changing: third paragraph; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft already documents ICS import in Outlook on the web.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
+      "quote": "This article helps you troubleshoot issues that you experience when you try to import an ICS file by using Outlook on the web, or a subscription that reports an oversized feed.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The troubleshooting article gives a 10 MB limit for calendar-file imports and subscriptions, with oversized imports failing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
+      "quote": "File-size errors or the SubscriptionOverSizeLimit_NoInnerException_1 error occur when the service limits calendar files for import and subscription to 10 MB. A file over this limit fails to import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The troubleshooting article says ICS files cannot be imported into a shared mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
+      "quote": "Also, you can't import into either a shared mailbox, or a shared or delegated calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The troubleshooting article says importing into shared or delegated calendars is unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
+      "quote": "Importing an ICS file into a shared or delegated calendar isn't a supported scenario.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "A one-time import does not establish ongoing synchronization with its source.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
+      "quote": "A one-time import doesn't create ongoing synchronization with the source.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's troubleshooting checks cover file size, file validity and destination support before escalation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/exchange/calendars/sharing/calendar-import-fails",
+      "quote": "The article describes how to check the file size, the file contents, and the destination calendar to resolve the issue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Using Outlook for Windows with an organizational address requires a plan that licenses the desktop Microsoft 365 apps.",
+      "claim": "Using Outlook desktop with a Microsoft 365 organizational address requires a plan that includes the desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -350,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Business Basic provides web and mobile Outlook access.",
+      "claim": "Business Basic provides access through the web and mobile versions of Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365.",
@@ -361,8 +333,8 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Cost and licensing",
+      "n": 29,
+      "where": "Cost and licensing: first paragraph",
       "type": "licensing",
       "claim": "The licensing page requires users with frontline licenses to use web and mobile Outlook.",
       "status": "supported",
@@ -372,87 +344,76 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 30,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The preview is classified as included under the surrounding Outlook product entitlement, with no feature-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has published no separate license requirement specific to ICS preview.",
+      "claim": "No separate license specific to the ICS preview was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \".ics\" \"license\" \"price\"' and 'Outlook \"ICS Preview experience\" administration policy licensing'; opened licensing-options and Outlook release notes. Product-level licenses are described, but no separate ICS preview license was found.",
+      "quote": "Searched: '\"Outlook\" \"ics\" \"license\" \"preview\"' and Outlook ICS preview licensing price; opened new Outlook licensing and release notes. The licensing page gives product entitlements, not an ICS-preview license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter for the ICS preview was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook ICS preview licensing price and '\"Outlook\" \"ics\" \"license\" \"preview\"'; opened new Outlook licensing and release notes. Neither identifies a preview-specific meter, and the searches found none.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Cost and licensing; rationale: cost",
+      "where": "Cost and licensing: second paragraph",
       "type": "absence",
-      "claim": "Microsoft has published no separate meter for ICS preview.",
+      "claim": "No separate published charge for the ICS preview was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook ICS preview import feature license pricing meter admin disable Set-MailboxCalendarConfiguration' and '\"Outlook\" \".ics\" \"license\" \"price\"'; opened licensing-options and release notes. No ICS preview meter found.",
+      "quote": "Searched: Outlook ICS preview licensing price and '\"Outlook\" \"ics\" \"license\" \"preview\"'; opened new Outlook licensing and release notes. Neither lists a separate charge for this preview.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft has published no separate charge for ICS preview.",
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Calendar is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Outlook\" \".ics\" \"license\" \"price\"' and 'Outlook ICS preview import feature license pricing meter admin disable Set-MailboxCalendarConfiguration'; opened licensing-options and release notes. No separate price or charge found.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "go to Roles > Outlook web app policies. ... Features: Select Manage features. ... Time management",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Scope: Clouds",
-      "type": "availability",
-      "claim": "The Outlook release notes say new Outlook for Windows is not currently available in Azure Government.",
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "No unambiguously applicable Exchange Online automation is supplied for the Calendar feature because Microsoft's documents conflict.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "Outlook for Windows (new) is currently not available in Azure Government. Please check the roadmap for any future announcements.",
-      "severity": "minor",
-      "fix": "Remove the sentence about Azure Government. Although the release notes say this, https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install#how-to-enable-new-outlook-for-windows-public-preview-in-dod-and-gcc-high documents a Public Preview for GCC High and DoD; the sources disagree on the product's availability."
+      "source": null,
+      "quote": "Searched: '\"Exchange Online\" \"disable calendar\" \"CalendarEnabled\"'; read policy properties and Set-OwaMailboxPolicy. The former gives a cloud example; the parameter reference says functional only on-premises. No alternative cloud operation found.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 36,
-      "where": "Scope: Roles",
-      "type": "absence",
-      "claim": "Microsoft documents no administrator role specific to ICS preview.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Outlook ICS preview experience 560534 admin setting policy role license price import CalendarEnabled' and 'Outlook \"ICS Preview experience\" administration policy licensing'; opened release notes and mailbox-policy documentation. No preview-specific admin role found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Calendar control is reached through Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "go to Roles > Outlook web app policies ... select the policy ... Features: Select Manage features ... Time management",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <Policy Name> -CalendarEnabled $false disables Calendar for Exchange Online users of Outlook on the web and new Outlook.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps#-calendarenabled",
-      "quote": "This parameter is functional only in on-premises Exchange.",
-      "severity": "blocker",
-      "fix": "Set controls[1].api to null and remove its rendered command. Append to the row note: 'Microsoft documentation conflicts: the Exchange Online policy-properties article shows CalendarEnabled, but the Set-OwaMailboxPolicy reference says this parameter is functional only in on-premises Exchange. Do not rely on it to disable Calendar in Exchange Online.' Keep both existing source links."
-    },
-    {
-      "n": 39,
-      "where": "controls[1].note; Governance guidance; Governance controls",
+      "where": "controls[1].governs and note; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "The documented mailbox-policy Calendar feature controls Calendar as a whole in Outlook on the web and new Outlook for Windows, rather than ICS import alone.",
+      "claim": "The mailbox policy's Calendar feature controls use of the whole Calendar in Outlook on the web and new Outlook for Windows rather than ICS import specifically.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
       "quote": "Time management: Calendar: If set to Enabled, users can use the Calendar in Outlook on the web and the new Outlook for Windows.",
@@ -460,32 +421,54 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].ui; Governance controls table",
+      "n": 37,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "The Exchange Online policy-properties article shows CalendarEnabled as its calendar-access example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "This example enables calendar access in the default mailbox policy.\nSet-OwaMailboxPolicy -Identity Default -CalendarEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note",
+      "type": "applicability",
+      "claim": "The Set-OwaMailboxPolicy reference says CalendarEnabled is functional only in on-premises Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "-CalendarEnabled\nThis parameter is functional only in on-premises Exchange.\nThe CalendarEnabled parameter specifies whether to enable or disable the calendar in Outlook Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].ui",
       "type": "admin-path",
-      "claim": "Mailbox-policy assignment is under Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy.",
+      "claim": "A mailbox's Outlook web app policy is reached through Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
-      "quote": "go to Recipients > Mailboxes ... select Manage email apps settings under Email apps & mobile devices ... In the Outlook web app mailbox policy box, start typing the name of the policy, and then select it from the results.",
+      "quote": "In the EAC, go to Recipients > Mailboxes and select the mailbox. In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices, and verify the name of the policy in the Outlook web app mailbox policy box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns an Outlook web app mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Use Exchange Online PowerShell to apply an Outlook on the web mailbox policy to a mailbox\nIndividual mailboxes: Use the following syntax:\nSet-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 41,
-      "where": "controls[2].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns a mailbox policy to a mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
-      "quote": "Individual mailboxes: Use the following syntax: Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].note; controls[2].governs; Governance controls",
+      "where": "controls[2].governs; Governance controls: final paragraph",
       "type": "applicability",
-      "claim": "Mailbox-policy settings reach users through the policy assigned to their mailbox.",
+      "claim": "The policy assigned to a mailbox determines the user's Outlook on the web and new Outlook experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
       "quote": "The Outlook on the web mailbox policy (formerly known as an Outlook Web App mailbox policy) that's assigned to a mailbox controls the Outlook on the web and new Outlook for Windows experience for the user.",
@@ -493,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 42,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "The mailbox-policy documentation directs readers to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online for permissions.",
+      "claim": "The mailbox-policy documentation directs readers to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
       "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
@@ -504,36 +487,36 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Why it matters: first paragraph",
-      "type": "behaviour",
-      "claim": "The preview specifically displays the dates of the events in the file.",
-      "status": "unsupported",
+      "n": 43,
+      "where": "Scope: Roles",
+      "type": "absence",
+      "claim": "No feature-specific administrative role is documented for the ICS preview.",
+      "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Outlook\" \"ICS\" \"preview\"' and 'Outlook \"ICS Preview experience\" administration policy licensing'; read the roadmap description and July 17 release-note entry. They describe previewing events but do not identify the fields displayed.",
-      "severity": "major",
-      "fix": "Replace 'which events a file holds, and their dates' with 'which events a file holds'."
+      "quote": "Searched: '\"Outlook\" \"ICS\" \"preview\" admin role rollout configuration'; read release notes and mailbox-policy prerequisites. Searches found no feature-specific administrative role; the policy pages instead refer to general Exchange permissions.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 45,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on June 19, 2026 at 22:15:36.",
+      "n": 44,
+      "where": "controls[0].note; Governance controls: first paragraph",
+      "type": "absence",
+      "claim": "The policy-feature list and the CalendarEnabled, InterestingCalendarsEnabled and PersonalAccountCalendarsEnabled descriptions do not describe an ICS-import setting.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-06-19T22:15:36\"",
+      "source": null,
+      "quote": "Searched: fetched Set-OwaMailboxPolicy for .ics, iCalendar, import, preview and the three named calendar parameters; read those descriptions and the create-mailbox-policy feature list. None describes an ICS-import or ICS-preview setting.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T14:14:46.291Z",
+    "at": "2026-12-10T20:16:38.952Z",
     "summary": {
-      "links": 8,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 2,
+      "apiCalls": 1,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
@@ -574,6 +557,11 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/office/vba/api/outlook.calendarsharing",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
         "ok": true,
         "status": 200
@@ -595,15 +583,6 @@
           "Calendar"
         ],
         "missing": []
-      },
-      {
-        "index": 1,
-        "side": "api",
-        "governs": "Whether users can use the Calendar in Outlook on the web and new Outlook for Windows (existing control)",
-        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-        "reachable": true,
-        "token": "Set-OwaMailboxPolicy",
-        "found": true
       },
       {
         "index": 2,
@@ -633,5 +612,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-10",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

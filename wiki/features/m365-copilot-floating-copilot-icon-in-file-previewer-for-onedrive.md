@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "For work or school accounts, Copilot in OneDrive requires a Copilot licence and is bundled as part of Microsoft Copilot. Microsoft's Copilot in OneDrive FAQ says it is always on for licensed users."
+  notes: "For work or school accounts, Copilot in OneDrive requires a Copilot licence and is bundled as part of Microsoft Copilot. Microsoft's Copilot in OneDrive FAQ says it is always on for licensed users. The Copilot-location sensitivity-label DLP control requires an E5 tenant licence."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["onedrive","sharepoint","copilot-chat","m365-copilot","dlp","sensitivity-labels","user-experience"]
 sources:
@@ -44,7 +44,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["onedrive-m365-copilot-in-onedrive","onedrive-improved-capabilities-for-files-with-copilot-in-onedrive-web","sensitivity-labels"]
+related: ["onedrive-m365-copilot-in-onedrive","sensitivity-labels"]
 controls:
   - governs: "Separate switch for the floating button, independent of Copilot in OneDrive access"
     scope: "tenant"
@@ -61,10 +61,10 @@ controls:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "This path reaches the policy location. Enable it, then configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action. For Microsoft 365 Copilot, Copilot Chat and Cowork."
+    note: "Path reaches the policy location; enable it, then add a rule with Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content. The tenant must have an E5 licence for this condition."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
+updated: "2026-12-10"
 roadmapModified: "2026-03-05T00:15:18"
 changes:
   - date: "2026-12-05"
@@ -81,19 +81,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 49 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-10"
+    note: "Corrected: stated that the Copilot-location sensitivity-label DLP control requires an E5 tenant licence, in the cost rationale, licensing, risk, checklist and the control's note."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 47 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 47
+  confirmed: 47
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e4e6909550ba162e25ae6256461341f3"
+  contradicted: 0
+  attempts: 0
+  hash: "79793725857808605df7f9c728588407"
 ---
 
 ## What's changing
@@ -116,7 +120,7 @@ For the service owner, the decision is less about the button than about what Cop
 
 **Data exposure**
 - The button offers prompts tailored to the file type and Copilot chat about the previewed file. Microsoft states that Copilot prompts run in the security context of the user who starts them, and that a user must have permission to an item's content to see it in a response, so files the user can already open are the exposure; overshared files remain the main risk.
-- A Purview DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location can stop Copilot processing files with chosen sensitivity labels. The policy applies to Microsoft 365 Copilot, Copilot Chat and Cowork and supports stored and actively open file items (see the controls table).
+- A Purview DLP policy on the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location can stop Copilot processing files with chosen sensitivity labels. The policy applies to Microsoft 365 Copilot, Copilot Chat and Cowork and supports stored and actively open file items (see the controls table). Your tenant must have an E5 licence to configure the **Content contains** > **Sensitivity labels** condition for this location ([DLP for Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)).
 
 **Security & identity**
 - No change described: Microsoft describes no new identity, connection or consent for the button.
@@ -130,6 +134,8 @@ For the service owner, the decision is less about the button than about what Cop
 ## Cost and licensing
 
 **Licence.** For work or school accounts, Copilot in OneDrive requires a Copilot licence and is bundled as part of Microsoft Copilot ([Frequently asked questions about Copilot in OneDrive](https://support.microsoft.com/en-us/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947)).
+
+**DLP control.** Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location ([Learn about using Microsoft Purview Data Loss Prevention to protect interactions with Microsoft 365 Copilot, Copilot Chat, and Cowork](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)).
 
 **Indirect costs.** Admin time to check that Copilot DLP rules hold in the previewer, and a note to users and the help desk about the moved button.
 
@@ -145,7 +151,7 @@ For the service owner, the decision is less about the button than about what Cop
 
 ### Before rollout
 - Tell users and the help desk that the Copilot button in the OneDrive and SharePoint web previewer now sits at the bottom-right corner and offers prompts for the file type.
-- Check whether a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels from Copilot processing.
+- Check whether a Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes your most sensitive labels from Copilot processing; configuring the sensitivity-label condition requires an E5 licence on the tenant.
 
 ### At rollout
 - Preview a file carrying a label that your DLP rule covers in OneDrive on the web, open Copilot from the floating button, and record whether the response uses the file's content.
@@ -163,7 +169,7 @@ For the service owner, the decision is less about the button than about what Cop
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Separate switch for the floating button, independent of Copilot in OneDrive access</strong><br><small>Tenant</small><br><small class="controls__note">No separate previewer-button switch is documented. Microsoft documents disabling Copilot in OneDrive and SharePoint through the Microsoft Copilot for SharePoint service plan.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot processes files that carry chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">This path reaches the policy location. Enable it, then configure a rule with Content contains &gt; Sensitivity labels and the Prevent Copilot and Cowork from processing content action. For Microsoft 365 Copilot, Copilot Chat and Cowork.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot processes files that carry chosen sensitivity labels</strong><br><small>Tenant</small><br><small class="controls__note">Path reaches the policy location; enable it, then add a rule with Content contains &gt; Sensitivity labels and Prevent Copilot and Cowork from processing content. The tenant must have an E5 licence for this condition.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -180,14 +186,6 @@ The DLP rule acts on content, not on the button: Microsoft says excluded items c
 
 <!-- rationale
 risk: Low. The button is a new way into Copilot chat about a file the user is already previewing, and Microsoft states that Copilot prompts run in the security context of the user who starts them.
-cost: Low. The only cost the sources show is admin time and user communication; Copilot in OneDrive is bundled as part of Microsoft Copilot.
+cost: Low. This button-placement change is within Copilot in OneDrive, which is bundled with Microsoft Copilot; allow for admin time and user communication. The recommended sensitivity-label DLP control requires an E5 tenant licence.
 impact: Medium. People who preview files in OneDrive or SharePoint on the web see the Copilot entry point move from the command bar to a floating button.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; controls[1].note; Cost and licensing; Governance guidance; rationale: cost / licensing: The briefing recommends configuring the Copilot-location sensitivity-label DLP control without stating its E5 tenant-licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: - Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to controls[1].note and Cost and licensing: 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Qualify the DLP recommendation with this prerequisite. Replace the cost rationale with: 'Low. This button-placement change is within Copilot in OneDrive, which is bundled with Microsoft Copilot; allow for admin time and user communication. The recommended sensitivity-label DLP control requires an E5 tenant licence.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Microsoft Purview route reaches the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Complete the route beyond the policy location with the documented rule condition and action: 'Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Retain the instruction to enable the location. The cited page documents the condition and action under Supported conditions and actions. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

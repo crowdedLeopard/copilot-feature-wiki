@@ -133,18 +133,20 @@ changes:
     note: "Corrected after the independent check: Connected platforms can use secretless workload identity federation rather than always needing a key, the connection path now reads Agents > All agents > Manage connected platforms > + Add connection, and noted platforms are in public preview."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-10"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 86
+  confirmed: 85
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a6beaa3d738c0552b3b8862e31512ec8"
 ---
 
@@ -244,4 +246,12 @@ Connections to third-party platforms are managed separately in the Microsoft 365
 risk: Low. This is reporting inside an existing dashboard, but it widens whose agent activity is counted, and no source states what the expansion does on arrival.
 cost: Low. The known cost of this expansion is admin time to review access and explain changed figures; no price or licence specific to the expansion is yet published.
 impact: Medium. Leaders, analysts and admins with Agent Dashboard access would see third-party agent figures.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; summary; Cost and licensing; Governance guidance: Before rollout / licensing: The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. | Found: your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify this requirement in licensing.notes and Cost and licensing with: 'For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, seeing data also requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use.' Replace the summary's 'the view needs 50 Copilot licences and agent activity' with 'regional Agent 365 prerequisites also apply'. In Governance guidance's first bullet, add 'and, in those ten countries, confirm the Agent 365 trial or valid licence and acceptance of its Terms of Use'. Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard#licensing-requirements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model / licensing: The current dashboard is an included capability under its prerequisite licensing rather than a separately priced dashboard subscription. | Found: 50 or more | N/A | All features included: ... Agent-related insights including Agent Dashboard | Fix: Add https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses to sources for the explicit inclusion statement. State the documentation difference: 'The Copilot Dashboard comparison table also lists at least 50 assigned Viva Insights licences as including Agent Dashboard, whereas the Agent Dashboard page specifies at least 50 assigned Microsoft Copilot licences and agent activity.' Retain the Agent Dashboard page's regional qualification. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses
 -->

@@ -111,15 +111,17 @@ changes:
     note: "Roadmap status is now Rolling out; corrected the VFAM timing note to say a policy set today may not stop exports immediately, since Microsoft allows up to 24 hours."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 97
-  confirmed: 97
+  claims: 93
+  confirmed: 93
   unconfirmed: 0
   contradicted: 0
   attempts: 0

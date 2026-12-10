@@ -3,7 +3,7 @@
   "roadmapId": 577542,
   "title": "Microsoft Edge: Notes pane lists PDF highlights, notes, ink and comments in the built-in PDF viewer",
   "status": "verified",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,13 @@
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the planned Notes pane and the documented PDF-viewer policy, including its default-reader exception. All cited Learn pages opened successfully; the December 8 Beta release notes add no Notes pane announcement, and targeted searches found no published pane-specific control, default, licence or meter.",
+  "summary": "The briefing accurately separates the planned Notes pane from the existing PDF reader and its controls. The documented policy path, registry value and default-reader exception are correct; searches found no published Notes pane policy, default or licensing requirement.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing; Scope: Prerequisites",
       "type": "record",
-      "claim": "Microsoft plans a Notes pane in the built-in Microsoft Edge PDF viewer.",
+      "claim": "Microsoft plans a Notes pane inside the built-in Microsoft Edge PDF viewer.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The built-in PDF viewer in Microsoft Edge will include a Notes pane",
@@ -37,56 +37,56 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
       "claim": "The planned pane lists PDF highlights.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "lists highlights, text notes, ink notes and comments",
+      "quote": "a Notes pane that lists highlights, text notes, ink notes and comments",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The planned pane lists text notes.",
+      "claim": "The planned pane lists PDF text notes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "lists highlights, text notes, ink notes and comments",
+      "quote": "a Notes pane that lists highlights, text notes, ink notes and comments",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The planned pane lists ink notes.",
+      "claim": "The planned pane lists PDF ink notes.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "lists highlights, text notes, ink notes and comments",
+      "quote": "a Notes pane that lists highlights, text notes, ink notes and comments",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "summary; What's changing; title",
+      "where": "title; summary; What's changing",
       "type": "record",
-      "claim": "The planned pane lists comments.",
+      "claim": "The planned pane lists PDF comments.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "lists highlights, text notes, ink notes and comments",
+      "quote": "a Notes pane that lists highlights, text notes, ink notes and comments",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "summary; What's changing",
+      "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The pane lists annotations in page order.",
+      "claim": "The planned annotation list is in page order, allowing users to revisit annotations without finding them page by page.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "lists highlights, text notes, ink notes and comments in page order",
+      "quote": "in page order allowing users to quickly revisit them without finding them page by page",
       "severity": null,
       "fix": null
     },
@@ -94,10 +94,10 @@
       "n": 7,
       "where": "What's changing",
       "type": "record",
-      "claim": "The pane lets users revisit annotations without finding them page by page.",
+      "claim": "Users will be able to search their annotations from the pane.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "allowing users to quickly revisit them without finding them page by page",
+      "quote": "Users can search and filter their annotations",
       "severity": null,
       "fix": null
     },
@@ -105,7 +105,7 @@
       "n": 8,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can search their annotations from the pane.",
+      "claim": "Users will be able to filter their annotations from the pane.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can search and filter their annotations",
@@ -116,18 +116,7 @@
       "n": 9,
       "where": "What's changing",
       "type": "record",
-      "claim": "Users can filter their annotations from the pane.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can search and filter their annotations",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "Users can jump from the pane to an annotation in the document.",
+      "claim": "Users will be able to jump from the pane to an annotation in the document.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "jump to each one in the document",
@@ -135,10 +124,21 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Users will be able to edit comments from the pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "edit, delete or add comments from the pane",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Users can edit comments from the pane.",
+      "claim": "Users will be able to delete comments from the pane.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "edit, delete or add comments from the pane",
@@ -149,7 +149,7 @@
       "n": 12,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "Users can delete comments from the pane.",
+      "claim": "Users will be able to add comments from the pane.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "edit, delete or add comments from the pane",
@@ -158,39 +158,6 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "Users can add comments from the pane.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "edit, delete or add comments from the pane",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Scope: Users; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap description includes Windows devices.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Available for Windows and macOS devices",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Scope: Users; rationale: impact",
-      "type": "record",
-      "claim": "The roadmap description includes macOS devices.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Available for Windows and macOS devices",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -201,8 +168,8 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "n": 14,
+      "where": "front matter: targetDate; What's changing; Why it matters; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is January CY2027, not a committed release date.",
       "status": "supported",
@@ -212,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 15,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -223,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "front matter: clouds; What's changing; Scope: Cloud",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -234,7 +201,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "front matter: platforms; What's changing; Scope: Users",
       "type": "record",
       "claim": "The roadmap platform field lists Web.",
@@ -245,7 +212,29 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 18,
+      "where": "What's changing; Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap description names Windows devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available for Windows and macOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope: Users; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap description names macOS devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available for Windows and macOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "Scope: Cloud",
       "type": "record",
       "claim": "No US Government cloud is listed on the roadmap item.",
@@ -256,76 +245,32 @@
       "fix": null
     },
     {
+      "n": 21,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft Edge already includes a built-in PDF reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "Microsoft Edge comes with a built-in PDF reader that lets you open your local pdf files, online pdf files, or pdf files embedded in web pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 22,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap provides no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified at 2026-10-22T22:58:40.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-10-22T22:58:40\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "Microsoft Edge includes a built-in PDF reader.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "Microsoft Edge comes with a built-in PDF reader",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The PDF reader is deployed with the browser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "The PDF reader gets deployed and updated with the rest of the Microsoft Edge browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "behaviour",
-      "claim": "The PDF reader is updated with the browser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "The PDF reader gets deployed and updated with the rest of the Microsoft Edge browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "behaviour",
       "claim": "The existing PDF reader supports inking.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-      "quote": "Inking on PDF files comes in handy to take quick notes for easy reference, sign, or fill out PDF forms. This capability is now available in Microsoft Edge.",
+      "quote": "In addition to inking PDF files as needed, you can use color and stroke width to bring attention to different parts of the PDF file.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Governance guidance: Before rollout",
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The existing PDF reader supports highlighting through the right-click menu.",
+      "claim": "The existing PDF reader supports highlighting, including a right-click highlight menu.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
       "quote": "To create a highlight, the user simply needs to select the text, right-click on it, select highlights in the menu and choose the desired color.",
@@ -333,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 24,
       "where": "What's changing; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "Users add existing text notes by selecting text and choosing Add Comment from the right-click menu.",
+      "claim": "Users can add text notes by selecting text and choosing Add Comment from the right-click context menu.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
       "quote": "Users can add a note by selecting the piece of text they wish to add a note for and invoking the right-click context menu. Selecting the Add Comment option in the menu will open a text box where users can add their comments.",
@@ -344,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 25,
       "where": "Why it matters; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "The existing reader shows in-page comment icons.",
+      "claim": "The existing PDF reader displays in-page comment icons.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
       "quote": "After a note is added, the selected text will be highlighted, and a comment icon will appear to indicate the comment.",
@@ -355,10 +300,131 @@
       "fix": null
     },
     {
+      "n": 26,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Notes pane itself; its described behaviour rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"PDF\" \"Notes pane\". Opened Microsoft Learn's PDF reader, Edge policy reference and Beta release notes; searched Stable release notes. No Notes pane description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the Notes pane appears by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Notes pane default rollout version other authors annotations. Read the roadmap and PDF reader page; searched Edge policies and Stable/Beta release notes for Notes pane. No default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "Whether the Notes pane uses a controlled feature rollout has not been published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Notes pane default rollout version other authors annotations. Read the roadmap and PDF reader page; searched Stable and Beta release notes for Notes pane and controlled feature rollout. No pane rollout mechanism found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Rollout; Open questions",
+      "type": "absence",
+      "claim": "The Edge version that will ship the Notes pane is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Notes pane default rollout version other authors annotations. Read roadmap and PDF reader feature table; searched Stable and Beta release notes for Notes pane. No shipping version found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the pane lists other authors' annotations in a received PDF.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Notes pane default rollout version other authors annotations. Read roadmap and PDF reader page; searched Stable and Beta release notes for Notes pane. No statement identifying whose annotations the pane includes found.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new data source beyond the PDF's annotations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The built-in PDF viewer in Microsoft Edge will include a Notes pane that lists highlights, text notes, ink notes and comments in page order",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new service for the Notes pane.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The built-in PDF viewer in Microsoft Edge will include a Notes pane that lists highlights, text notes, ink notes and comments in page order",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "For protected PDFs, users' permitted actions are determined by their assigned permissions.",
+      "type": "record",
+      "claim": "The roadmap names no sign-in change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can search and filter their annotations, jump to each one in the document, and edit, delete or add comments from the pane. Available for Windows and macOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no account change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can search and filter their annotations, jump to each one in the document, and edit, delete or add comments from the pane. Available for Windows and macOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no permission change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can search and filter their annotations, jump to each one in the document, and edit, delete or add comments from the pane. Available for Windows and macOS devices",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes user actions rather than an automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can search and filter their annotations, jump to each one in the document, and edit, delete or add comments from the pane.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The actions users can take on protected PDFs are determined by their assigned permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
       "quote": "After a file is protected, the actions users can take on it are determined by the permissions assigned to them.",
@@ -366,10 +432,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].ui; Governance controls: first row",
+      "n": 38,
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The Group Policy path is Administrative Templates > Microsoft Edge > Always open PDF files externally.",
+      "claim": "The Windows Group Policy path is Administrative Templates > Microsoft Edge > Always open PDF files externally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "GP name: Always open PDF files externally\nGP path (Mandatory): Administrative Templates/Microsoft Edge",
@@ -377,21 +443,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].api; Governance controls: first row",
+      "n": 39,
+      "where": "controls[0].api; Governance controls",
       "type": "command",
-      "claim": "The registry setting is AlwaysOpenPdfExternally, a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "claim": "The policy is configured through the REG_DWORD value AlwaysOpenPdfExternally under SOFTWARE\\Policies\\Microsoft\\Edge.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AlwaysOpenPdfExternally\nValue type: REG\\_DWORD",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: AlwaysOpenPdfExternally\nValue type: REG_DWORD",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].note; Scope: Prerequisites; Governance controls",
+      "n": 40,
+      "where": "controls[0].note; Risk assessment: Change & support; Scope; Governance controls",
       "type": "applicability",
-      "claim": "AlwaysOpenPdfExternally disables the whole internal PDF viewer rather than only the Notes pane, subject to the stated default-reader exception.",
+      "claim": "AlwaysOpenPdfExternally disables the whole internal PDF viewer rather than just the Notes pane, subject to the stated default-reader exception.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "Disables the internal PDF viewer in Microsoft Edge.\nIf Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge.",
@@ -399,7 +465,7 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
       "claim": "Enabling AlwaysOpenPdfExternally treats PDFs as downloads for opening with the default application.",
@@ -410,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[0].note; Risk assessment; Scope: Prerequisites; Governance controls",
+      "n": 42,
+      "where": "controls[0].note; Risk assessment: Change & support; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "If Edge is the default PDF reader, PDF files continue to open in Edge instead of being downloaded.",
+      "claim": "If Edge is the default PDF reader, PDFs are not downloaded and continue to open in Edge despite AlwaysOpenPdfExternally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "If Microsoft Edge is the default PDF reader, PDF files aren't downloaded and continue to open in Microsoft Edge.",
@@ -421,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 43,
       "where": "controls[0].note; Governance controls",
       "type": "command",
-      "claim": "The macOS preference key is AlwaysOpenPdfExternally.",
+      "claim": "The macOS preference key for the policy is AlwaysOpenPdfExternally.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
       "quote": "Mac information and settings\nPreference Key name: AlwaysOpenPdfExternally",
@@ -432,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls: closing paragraph",
+      "n": 44,
+      "where": "Governance controls",
       "type": "applicability",
       "claim": "AlwaysOpenPdfExternally does not apply to a profile signed in with a Microsoft account.",
       "status": "supported",
@@ -443,169 +509,103 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[1]; summary; Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "No Edge policy specifically turning off the Notes pane or PDF annotations is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/deployedge PDF annotations disable policy Notes pane; Microsoft Edge PDF \"Notes pane\" policy enabled default. Opened Edge Policies, AlwaysOpenPdfExternally and Beta release notes; searched policy text for PDF, annotation and Notes pane; no such control found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The Notes pane's default state is not stated.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF \"Notes pane\" policy enabled default; \"Microsoft Edge\" \"Notes pane\" \"controlled feature rollout\". Read roadmap description and PDF reader page; searched Beta and Stable release notes for Notes pane. No default or enablement requirement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Microsoft has not published the licence entitlement for the Notes pane, so the licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF Notes pane license pricing meter annotations; Microsoft Edge browser licensing prerequisites free license enterprise PDF. Read PDF reader prerequisites and licensing search results; none identifies a licence covering this pane or the ordinary reader's annotations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No Notes pane-specific meter or charge is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge PDF Notes pane license pricing meter annotations; Microsoft Edge browser licensing prerequisites free license enterprise PDF. Opened PDF reader, Edge Policies and Beta release notes; no Notes pane meter or price found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The PDF reader page names no licence for ordinary reading or annotation features.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser licensing prerequisites free license enterprise PDF. Read the entire PDF reader page, including prerequisites, Inking, Highlight, Text notes and Protected PDFs. Its licence statement concerns MIP, not ordinary reading or annotations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the Notes pane itself.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: site:learn.microsoft.com/deployedge Notes pane PDF annotations December 2026 Beta; Microsoft Edge PDF \"Notes pane\" policy enabled default. Read PDF reader; searched Edge Policies and Beta and Stable release notes for Notes pane. No feature description found.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 45,
-      "where": "What's changing; Scope: Rollout; Open questions",
+      "where": "controls[1]; summary; Risk assessment: Change & support; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published whether the Notes pane is a controlled feature rollout.",
+      "claim": "No Edge policy specifically disabling the Notes pane or PDF annotations is documented as of this check.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Microsoft Edge\" \"Notes pane\" \"controlled feature rollout\". Read roadmap description and December 8 Beta feature updates; searched full Beta and Stable release notes for Notes pane. No pane-specific controlled-rollout statement found.",
+      "quote": "Searched: Microsoft Edge disable PDF annotations Notes pane group policy registry; \"Edge\" \"PDF\" \"annotations\" \"policy\". Searched the full Edge policy reference for PDF, annotation and Notes pane; read PDFSecureMode and AlwaysOpenPdfExternally. No such policy found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "Scope: Rollout; Open questions",
-      "type": "absence",
-      "claim": "The Stable-channel Edge version that will ship the pane is not yet published.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The PDF reader is deployed with the rest of the Edge browser.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Edge\" \"Notes pane\" \"Stable\"; site:learn.microsoft.com/deployedge Notes pane PDF annotations December 2026 Beta. Opened Beta and Stable release notes and searched both for Notes pane and 577542; no shipping version found.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "The PDF reader gets deployed and updated with the rest of the Microsoft Edge browser.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not specified whether the pane includes annotations made by other authors in received PDFs.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The PDF reader is updated with the rest of the Edge browser.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft Edge\" \"Notes pane\" \"authors\". Read roadmap description and PDF reader page; searched Beta and Stable release notes for Notes pane. No statement distinguishing current-user annotations from other authors' annotations found.",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
+      "quote": "The PDF reader gets deployed and updated with the rest of the Microsoft Edge browser.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a list of annotations in the PDF and names no new data source or service.",
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model for the Notes pane has not yet been published.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The built-in PDF viewer in Microsoft Edge will include a Notes pane that lists highlights, text notes, ink notes and comments in page order allowing users to quickly revisit them without finding them page by page.",
+      "source": null,
+      "quote": "Searched: \"Edge\" \"Notes pane\" \"license\"; Microsoft Edge PDF reader licensing pricing annotation features. Read the PDF reader's prerequisites and features and searched Edge policies and release notes. No Notes pane entitlement requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 49,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap names no sign-in, account or permission change.",
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter for the Notes pane.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can search and filter their annotations, jump to each one in the document, and edit, delete or add comments from the pane. Available for Windows and macOS devices",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/deployedge Notes pane PDF annotations policy licensing default Edge; Microsoft Edge PDF reader licensing pricing annotation features. Read PDF reader prerequisites and features; searched Edge policy reference. No Notes pane meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes user-initiated annotation actions and no automated action.",
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft documents no charge for the Notes pane, rather than stating that it is free.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can search and filter their annotations, jump to each one in the document, and edit, delete or add comments from the pane.",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF reader licensing pricing annotation features; \"Edge\" \"Notes pane\" \"license\". Read PDF reader prerequisites and features and searched Stable/Beta release notes for Notes pane. No Notes pane price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
-      "where": "Why it matters",
+      "where": "Cost and licensing",
       "type": "absence",
-      "claim": "No source found states that the Notes pane changes existing PDF behaviour on arrival.",
+      "claim": "The PDF reader page names no licence for ordinary PDF reading or annotation features.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge PDF \"Notes pane\" policy enabled default; \"Microsoft Edge\" \"Notes pane\" \"controlled feature rollout\". Read roadmap and PDF reader page; searched Beta and Stable release notes for Notes pane. No replacement or change to existing PDF behaviour specified.",
+      "quote": "Searched: Microsoft Edge PDF reader licensing pricing annotation features. Read the full PDF reader page, including prerequisites, Inking, Highlight, Text notes and Protected PDFs. Its licence statement is for MIP, not ordinary reading or annotations.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "Scope: Prerequisites; controls[0].governs",
-      "type": "applicability",
-      "claim": "Using the Notes pane requires opening the PDF in Edge's built-in viewer.",
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source states that the Notes pane changes existing PDF behaviour on arrival.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "The built-in PDF viewer in Microsoft Edge will include a Notes pane",
+      "source": null,
+      "quote": "Searched: Microsoft Edge PDF Notes pane default rollout version other authors annotations; \"Edge\" \"PDF\" \"Notes pane\". Read roadmap and PDF reader documentation; searched Stable/Beta release notes for Notes pane. No change to existing behaviour on arrival stated.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T02:12:52.444Z",
+    "at": "2026-12-10T20:16:49.672Z",
     "summary": {
       "links": 5,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -616,23 +616,23 @@
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-pdf",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -641,26 +641,22 @@
         "side": "ui",
         "governs": "Whether PDFs open in the Edge built-in viewer, and so whether users reach the Notes pane",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Administrative Templates",
           "Microsoft Edge",
           "Always open PDF files externally"
         ],
-        "missing": [
-          "Administrative Templates",
-          "Microsoft Edge",
-          "Always open PDF files externally"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether PDFs open in the Edge built-in viewer, and so whether users reach the Notes pane",
         "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/alwaysopenpdfexternally",
-        "reachable": false,
+        "reachable": true,
         "token": "Registry value",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -680,6 +676,12 @@
     },
     {
       "date": "2026-12-08",
+      "status": "verified",
+      "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
       "status": "verified",
       "version": 2,
       "model": "gpt-6.1-sol"

@@ -25,6 +25,9 @@ sources:
   - title: "Configure Multi-line in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/multi-line"
     kind: "learn"
+  - title: "Release notes for Microsoft Teams admin features"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026"
+    kind: "learn"
   - title: "Set-CsPhoneNumberAssignment"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csphonenumberassignment"
     kind: "learn"
@@ -80,7 +83,7 @@ controls:
     note: "Per-user alternate-line assignment is today's control."
 confidence: "medium"
 created: "2026-12-08"
-updated: "2026-12-08"
+updated: "2026-12-10"
 roadmapModified: "2026-09-02T22:56:59"
 changes:
   - date: "2026-12-08"
@@ -89,26 +92,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 75 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: replaced the claim that the mobile experience is known only from the roadmap with the August 12, 2026 Teams admin release notes; removed an emergency-location checklist step that had no control row."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 75
-  confirmed: 73
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "91e536b76acc53faf67c8a376d6168c6"
+  contradicted: 0
+  attempts: 0
+  hash: "31d2cd7f5ec332b035cec59bfb474bce"
 ---
 
 ## What's changing
 
 The roadmap item describes Teams Phone users who hold several phone numbers making and receiving calls on any of them from the Teams app on iOS and Android, choosing the line for each call, with one call history across all lines. This extends multi-line (alternate lines), which an administrator sets up by assigning extra numbers to a user; Microsoft Learn documents one primary line and up to nine alternate lines per user, with numbers that can come from different countries and connection types.
 
-The Learn page for multi-line still lists Teams mobile as "Coming soon" at the time of writing (December 2026): on iOS and Android, alternate lines receive inbound calls but cannot be selected for outbound calls, and no multi-line options are shown. On desktop and web, users pick a line from the **Call As** drop-down or a line-specific tab. Call history is unified, with identifiers showing which number was used, and all lines share one voicemail box whose notifications do not show which number the caller dialled. What the mobile experience looks like is known only from the roadmap description.
+The Learn page for multi-line still lists Teams mobile as "Coming soon" at the time of writing (December 2026): on iOS and Android, alternate lines receive inbound calls but cannot be selected for outbound calls, and no multi-line options are shown. On desktop and web, users pick a line from the **Call As** drop-down or a line-specific tab. Call history is unified, with identifiers showing which number was used, and all lines share one voicemail box whose notifications do not show which number the caller dialled. The [Teams admin release notes for August 12, 2026](https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026) repeat the roadmap's high-level mobile description, while the multi-line configuration page still marks mobile support as coming soon.
 
 The roadmap item lists the change as Launched, General Availability, targeted for July CY2026, for Worldwide (Standard Multi-Tenant) on Android and iOS. The roadmap and Learn therefore disagree on whether outbound calling on alternate lines works on mobile today; check a test user's app before telling users.
 
@@ -158,7 +165,6 @@ Nobody gets the capability until an administrator assigns alternate lines. For u
 - List the users who already have alternate lines (Teams admin center > Voice > Phone Numbers, **Assigned as** column) so you know who will see the mobile line picker.
 - Assign a Calling Line Identity policy and, where needed, an OnlineDialOutPolicy to each alternate number with `Set-CsPhoneNumberPolicyAssignment`, since these do not fall back to the user's policies.
 - Check that every Direct Routing alternate number has an Online Voice Routing Policy and an Emergency Call Routing Policy at number level.
-- Confirm each alternate number's emergency location matches its country.
 
 ### At rollout
 - Test outbound calling on each alternate line from a pilot user's iOS and Android app, and confirm whether the line picker is present, since Learn still lists mobile as coming soon.
@@ -198,13 +204,4 @@ Configuration needs the Teams Administrator, Teams Communications Administrator 
 risk: Medium. Mobile users gain outbound calls on alternate lines, and those lines follow their own number-level policies (caller ID, dial-out restriction, voice routing), which do not fall back to the user's policies.
 cost: Low. Alternate lines carry the same Teams Phone licensing as the user's primary number and no mobile-specific charge is published. Expect admin time to review per-number policies.
 impact: Low. Only users an administrator has given alternate phone numbers notice the change, in the Teams iOS and Android apps.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: What the mobile experience looks like / absence: What the mobile experience looks like is known only from the roadmap description. | Found: Multi-line Calling on Teams Mobile: This feature enables you to make and receive calls using multiple assigned phone numbers directly from your mobile device - choose the right line for every call, with unified call history and seamless switching across all your lines. | Fix: Replace the sentence with: "The Teams admin release notes for August 12, 2026 repeat the roadmap's high-level mobile description, while the multi-line configuration page still marks mobile support as coming soon." Cite https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026. | Source: https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance; Open questions; front matter: changes / availability: The multi-line configuration page still lists Teams mobile support as Coming soon, unlike the roadmap. | Found: Teams mobile (iOS/Android) | Coming soon. Mobile app support for alternate lines is planned for a future update. | Fix: After describing the conflict, add: "The Teams admin release notes for August 12, 2026 also announce mobile multi-line calling, while the configuration page still says coming soon." Add https://learn.microsoft.com/officeupdates/teams-admin#august-12,-2026 to sources. | Source: https://learn.microsoft.com/microsoftteams/multi-line
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check has a corresponding controls-table row. | Found: Checklist: "Confirm each alternate number's emergency location matches its country." The table covers line assignment, number-level policies, inventory and the absent mobile switch, not emergency-location configuration. | Fix: Remove the Before rollout bullet "Confirm each alternate number's emergency location matches its country." Keep the supported emergency-location requirement in Risk assessment; do not add a control row.
 -->

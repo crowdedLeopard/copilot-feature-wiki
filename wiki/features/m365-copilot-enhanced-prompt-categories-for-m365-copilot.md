@@ -88,15 +88,17 @@ changes:
     note: "Corrected: licensing notes now say tenants with at least one Microsoft 365 Copilot licence get Copilot Chat insights; replaced an unsupported 'takes no action' line; linked the privacy settings page; trimmed the impact rationale."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 67 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 67
+  confirmed: 67
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,8 +195,8 @@ cost: Low. The Copilot Dashboard comes with Microsoft 365 or Office 365 business
 impact: Low. Only people with access to the Copilot Dashboard (leaders, analysts, AI and Viva Insights administrators) see the new categories.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, access-review bullet / admin-path: The shortened access-review path reaches the page on which dashboard access can be reviewed and removed. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... To remove access for individual users, at the top, select Users. ... Select the users or groups from the list ... Select Remove selected users or Remove selected groups. | Fix: Extend the parenthesized path to 'Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Remove selected users', and state that the users to remove are selected from the list before choosing Remove selected users. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] Governance guidance: Before rollout, access-review bullet / admin-path: The shortened access-review path reaches the settings page from which dashboard users can be reviewed and removed. | Found: To remove access for individual users, at the top, select Users. ... Select the users or groups from the list for whom you'd like to remove access. ... Select Remove selected users or Remove selected groups. | Fix: Extend the parenthesized path to 'Microsoft 365 admin center > Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Remove selected users', and state that the users to remove are selected from the list before choosing Remove selected users. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

@@ -89,15 +89,17 @@ changes:
     note: "Removed two governance checklist steps (content inventory, label name review) that had no matching control, shortened the label feedback step, and updated the roadmap target to December CY2026."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 40 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 41
+  claims: 40
+  confirmed: 40
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -191,9 +193,9 @@ cost: Low. Microsoft Learn says a licence is required for MIP and names no separ
 impact: Low. The roadmap describes a read-only display of the label for people who open MIP protected PDFs in Edge; it does not describe any change to who can open them.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: The policy reference plans NewPDFReaderEnabled obsolescence starting in Edge version 162. | Found: The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162. | Fix: Keep the reference's version 162 target. Add: 'Microsoft's Edge/Adobe FAQ instead schedules legacy-engine removal for Edge 156; the published retirement timing differs.' Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, which says 'the legacy engine in the Microsoft Edge PDF solution is scheduled to be removed in Edge version 156'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
-- [supported, minor] controls[0].note; What's changing; Governance controls; Open questions / applicability: The documented reader-selection policy is presented with a caveat that Microsoft has not explicitly confirmed it governs label display. | Found: If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files. | Fix: Replace the row's applicability caveat with 'Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting.' In What's changing and Governance controls, replace the repeated uncertainty with 'The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader.' Remove the reader-identity part of the final Open question, retaining the question about obsolescence. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
+- [supported, minor] controls[0].note; Risk assessment: Change & support; Governance guidance: Before rollout / behaviour: The policy reference plans NewPDFReaderEnabled obsolescence starting in Edge version 162. | Found: The policy will remain supported for a minimum of 6 major releases and is planned to become obsolete starting in Microsoft Edge version 162. | Fix: Keep the policy reference's version 162 target. Add: 'Microsoft's Edge/Adobe FAQ instead schedules legacy-engine removal for Edge version 156; the published retirement timing differs.' Cite https://techcommunity.microsoft.com/blog/microsoftedgeinsider/microsoft-edge-and-adobe-partner-to-improve-the-pdf-experience/3733481, which says 'the legacy engine in the Microsoft Edge PDF solution is scheduled to be removed in Edge version 156'. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
+- [supported, minor] controls[0].note; What's changing; Governance controls; Open questions / applicability: The reader-selection control is qualified as not explicitly confirmed to govern this feature's label display. | Found: If you enable this policy, Microsoft Edge will use the new Adobe Acrobat powered built-in PDF reader to open all PDF files. | Fix: Replace the row's applicability caveat with 'Selects the Adobe Acrobat powered built-in PDF reader for all PDF files; it is not a separate label-display setting.' In What's changing and Governance controls, replace the repeated viewer-identity uncertainty with 'The policy selects the new built-in PDF reader; the Stable release notes document label viewing in the new built-in PDF reader.' Remove the reader-identity part of the final Open question, retaining the question about obsolescence. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/newpdfreaderenabled
 -->

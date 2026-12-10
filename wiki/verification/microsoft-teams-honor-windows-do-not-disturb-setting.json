@@ -1,0 +1,614 @@
+{
+  "slug": "microsoft-teams-honor-windows-do-not-disturb-setting",
+  "roadmapId": 557974,
+  "title": "Microsoft Teams on Windows: notifications pause while Windows Do not disturb is on",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 49,
+    "confirmed": 47,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Pass: the roadmap facts and licensing context are supported, and searches found no documented tenant switch. Remove the unsupported assertion that the feature takes no other action, and preserve the priority-contact exceptions when describing Teams presence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "Teams notifications on Windows pause when Windows Do not disturb is turned on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams integrates with the Do not disturb setting in Windows to help reduce interruptions. Teams notifications are paused when Do not disturb is turned on, and resume after it is turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "Teams notifications resume after Windows Do not disturb is turned off.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams notifications are paused when Do not disturb is turned on, and resume after it is turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "Scope: Clouds",
+      "type": "record",
+      "claim": "GCC, GCC High and DoD are not listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-15T23:00:45.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-15T23:00:45\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Windows setting versus Teams presence",
+      "type": "behaviour",
+      "claim": "Windows Do not disturb is an operating-system setting rather than the Teams presence status.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Do not disturb in Windows is designed to help you stay focused by silencing notifications during critical times.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[0].note; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "A user can turn Windows Do not disturb on in the notification centre using the bell icon with zZ.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "To manually turn on do not disturb, open the notification center and select the bell icon with zZ on it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Windows Do not disturb can turn on automatically at configured times of day.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Expand Turn on do not disturb automatically and configure the conditions, which include: During certain time of the day",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Duplicating the display is an available automatic activation condition for Windows Do not disturb.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Expand Turn on do not disturb automatically and configure the conditions, which include: ... When duplicating the display",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Playing a game is an available automatic activation condition for Windows Do not disturb.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "When playing a game",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Using a full-screen app is an available automatic activation condition for Windows Do not disturb.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "When using an app in full-screen mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Windows can activate Do not disturb for the first hour after a Windows feature update.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "For the first hour after a Windows feature update",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Windows notification behaviour",
+      "type": "behaviour",
+      "claim": "With Windows Do not disturb on, banners are restricted to alarms, reminders and chosen apps.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "With do not disturb on, you will only receive banners for alarms, reminders, and apps of your choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: Windows notification behaviour",
+      "type": "behaviour",
+      "claim": "Other Windows notifications go directly to the notification centre while Do not disturb is on.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Other notifications are sent directly to the notification center until you turn it off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the Windows integration is on for every Teams user on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" default calls notifications exceptions. Read the roadmap, Manage notifications in Microsoft Teams, User presence in Teams and Set-CsTeamsNotificationAndFeedsPolicy; none states this integration's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented a user setting that disables Teams honouring Windows Do not disturb.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows Do not disturb\" \"turn off\". Opened Manage notifications in Microsoft Teams and Notifications and Do Not Disturb in Windows; neither documents a Teams-specific opt-out from the integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which Teams notification categories or priority-contact notifications this Windows integration pauses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" default calls notifications exceptions; \"Teams\" \"Windows Do not disturb\" \"priority\". Read Manage notifications in Microsoft Teams: its explicit OS exceptions concern macOS, not Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0] (both null sides); summary; Risk assessment; Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center switch or Teams PowerShell setting is documented for Teams honouring Windows Do not disturb.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" admin policy; \"Teams\" \"Do not disturb\" \"Set-CsTeamsNotificationAndFeedsPolicy\". Read the cmdlet and presence pages and the Teams settings and policies reference search excerpt; no integration switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: documentation caveat; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this Windows integration beyond the roadmap evidence used here.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"honor Windows\" \"Teams\". Read User presence in Teams, Set-CsTeamsNotificationAndFeedsPolicy and Manage notifications in Microsoft Teams; none describes the Windows integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a notification change, not a change to data access, storage or sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams integrates with the Do not disturb setting in Windows to help reduce interruptions. Teams notifications are paused when Do not disturb is turned on, and resume after it is turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no sign-in change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams integrates with the Do not disturb setting in Windows to help reduce interruptions. Teams notifications are paused when Do not disturb is turned on, and resume after it is turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap mentions no permissions change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Teams integrates with the Do not disturb setting in Windows to help reduce interruptions. Teams notifications are paused when Do not disturb is turned on, and resume after it is turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no other action for the user besides pausing and resuming notifications.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/microsoftteams \"Windows\" \"Do not disturb\" notifications automatic actions. Read the roadmap, User presence in Teams and Manage notifications in Microsoft Teams; none states that pausing and resuming are the feature's only actions.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with: 'No other action described: the roadmap says the feature pauses and resumes notifications.'"
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users in the Teams Do not disturb presence state still receive chat messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "If a user is in a Do not disturb state, they still receive chat messages, but banner notifications aren't displayed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Banner notifications are not displayed in the Teams Do not disturb presence state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "If a user is in a Do not disturb state, they still receive chat messages, but banner notifications aren't displayed. ... Users can add people to a priority access list ... messages from these people display banner notifications as normal for that user.",
+      "severity": "minor",
+      "fix": "Qualify 'banner notifications aren't displayed' with 'except for messages from people on the user's priority access list', as documented at https://learn.microsoft.com/microsoftteams/presence-admins."
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Incoming calls go to voicemail in the Teams Do not disturb presence state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Users receive calls in all presence states except for Do not disturb, in which case incoming calls go to voicemail. ... Even if the user is in a Do not disturb state, the user still receives calls from these people.",
+      "severity": "minor",
+      "fix": "Qualify 'incoming calls go to voicemail' with 'except for calls from people on the user's priority access list', as documented at https://learn.microsoft.com/microsoftteams/presence-admins."
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included with access to the existing Teams desktop client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "All supported Teams subscription plans provide access to the web, desktop and mobile clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No licence specific to the Windows Do not disturb integration is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" license pricing. Opened Microsoft Teams service description and Manage notifications in Microsoft Teams; neither names a feature-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter specific to this integration is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" license pricing. Read Microsoft Teams service description and Manage notifications in Microsoft Teams; neither documents a meter for this notification integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No charge specific to this integration is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" license pricing. Read Microsoft Teams service description and Manage notifications in Microsoft Teams; neither publishes a feature-specific charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Scope: Prerequisite",
+      "type": "availability",
+      "claim": "The Windows support page describes Do not disturb for Windows 11.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "# [Windows 11](#tab/windows-11) ... Do not disturb in Windows is designed to help you stay focused by silencing notifications during critical times.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Automatic activation conditions are at Start > Settings > System > Notifications > Turn on do not disturb automatically.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Select Start > Settings > System > Notifications. Expand Turn on do not disturb automatically and configure the conditions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "Windows Settings > System > Notifications locates the setting controlling automatic Do not disturb activation.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Select Start > Settings > System > Notifications. Expand Turn on do not disturb automatically and configure the conditions",
+      "severity": "minor",
+      "fix": "In the Change & support bullet, extend the route to 'Start > Settings > System > Notifications > Turn on do not disturb automatically'. The current route reaches the correct page but stops before the control."
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: Windows allowed apps",
+      "type": "admin-path",
+      "claim": "Users can choose apps allowed during Windows Do not disturb in Windows Settings > System > Notifications.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+      "quote": "Select Start > Settings > System > Notifications. ... Under Apps, select which apps are allowed to send notifications while do not disturb is on by selecting the button Add apps.",
+      "severity": "minor",
+      "fix": "Extend the allowed-apps route to 'Start > Settings > System > Notifications > Apps > Add apps', as documented at https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466."
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether Windows Do not disturb changes the Teams presence visible to colleagues.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows\" \"Do not disturb\" presence status. Read User presence in Teams, the Windows notification support page and Manage notifications in Microsoft Teams; none documents this integration changing Teams presence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether allowing Teams in Windows Do not disturb permits this integration's notifications through.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"Windows Do not disturb\" \"priority\". Read Windows priority-notification instructions and Manage notifications in Microsoft Teams; the Teams article documents Allowed Apps for macOS Focus, not for this Windows integration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: notifications and feeds policy",
+      "type": "command",
+      "claim": "Set-CsTeamsNotificationAndFeedsPolicy documents suggested and trending feeds parameters, not a Windows Do not disturb parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
+      "quote": "Set-CsTeamsNotificationAndFeedsPolicy [-Description <String>] [[-Identity] <String>] [-SuggestedFeedsEnabledType <String>] [-TrendingFeedsEnabledType <String>] [-MsftInternalProcessingMode <String>] [-WhatIf] [-Confirm] [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls: Teams presence",
+      "type": "behaviour",
+      "claim": "Teams client Do Not Disturb is always enabled for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Client Do Not Disturb and Breakthrough features are always enabled for users in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Governance controls: Teams presence",
+      "type": "behaviour",
+      "claim": "Teams client Breakthrough is always enabled for users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Client Do Not Disturb and Breakthrough features are always enabled for users in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls: Teams presence",
+      "type": "applicability",
+      "claim": "Teams administrators cannot currently customise the client Do Not Disturb and Breakthrough settings described on the presence page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/presence-admins",
+      "quote": "Client Do Not Disturb and Breakthrough features are always enabled for users in Teams. ... The ability of a Teams admin to customize these settings isn't currently supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "The governance checklist names Windows controls that the controls table does not represent.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'turn on Windows Do not disturb' and 'Start > Settings > System > Notifications > Turn on do not disturb automatically'. The table's only row is 'Whether Teams pauses notifications while Windows Do not disturb is on (admin switch)'.",
+      "severity": "minor",
+      "fix": "The checklist's Windows Do not disturb activation and automatic-conditions checks have no corresponding controls-table row; the existing row describes only the undocumented tenant switch."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:35.405Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557974",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/presence-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/manage-notifications-in-microsoft-teams-1cc31834-5fe5-412b-8edb-43fecc78413d",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

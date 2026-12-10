@@ -85,7 +85,7 @@ controls:
       kind: "powershell"
       call: "Update-M365TeamsApp -Id <app id> -AppAssignmentType Everyone"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
-    note: "Changes take up to 24 hours to take effect."
+    note: "Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to reflect in the client."
   - governs: "Which connectors flows in the default environment may use and combine (data policy groups)"
     scope: "environment"
     ui:
@@ -111,19 +111,23 @@ changes:
     note: "New briefing: creating Teams workflows with slash commands, with the Workflows app and default-environment data policy controls that govern them."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the cost rationale on premium-connector licensing, reworded the risk rationale to leave the Workflows app dependency open, added the rare six-day delay for app availability changes, and removed the co-owner checklist step."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 53
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "fa8e8c08ca6fec48b4ab10948531eefb"
+  claims: 51
+  confirmed: 51
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "86fabd5e59e2b0a2c6b2ef4d628472f2"
 ---
 
 ## What's changing
@@ -180,7 +184,7 @@ No price, meter or licence specific to creating workflows with slash commands is
 
 ### After rollout
 - Confirm, in a test chat, which environment a workflow created by slash command lands in, and adjust the data policy scope if it is not the default environment.
-- Review flows in the default environment for owners who have left, and assign co-owners where a business process depends on them.
+- Review flows in the default environment for owners who have left.
 
 ## Governance controls
 
@@ -190,7 +194,7 @@ No price, meter or licence specific to creating workflows with slash commands is
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Teams Administrator role. Learn says the Workflows app must be enabled for creating flows in Teams; its effect on the slash command is not documented.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Changes take up to 24 hours to take effect.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>App</small><br><small class="controls__note">Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to reflect in the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which connectors flows in the default environment may use and combine (data policy groups)</strong><br><small>Environment</small><br><small class="controls__note">Applies to Power Apps and Power Automate resources in the environments in the policy's scope. Workflows app flows are created in the default environment.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorToBusinessDataGroup -PolicyName &lt;policy name&gt; -ConnectorName &lt;connector name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant or policy switch for creating workflows with slash commands</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to the workflow slash command is documented; use the Workflows app rows above.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
@@ -198,7 +202,7 @@ No price, meter or licence specific to creating workflows with slash commands is
 
 Microsoft Learn documents no setting that turns the slash-command entry point on or off by itself at the time of writing (December 2026); the Teams messaging policy has no parameter for it. The rows below are the existing controls over the Workflows app and the connectors flows can use. That the slash command depends on the Workflows app, and creates its workflows in the default environment, is the wiki's reading and not yet documented: confirm both before relying on these rows.
 
-The Teams admin center rows need the Teams Administrator role. Availability changes take up to 24 hours to take effect. Guests can't use an app set to specific users or groups.
+The Teams admin center rows need the Teams Administrator role. Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to reflect in the client. Guests can't use an app set to specific users or groups.
 
 ## Open questions
 
@@ -208,18 +212,14 @@ The Teams admin center rows need the Teams Administrator role. Availability chan
 - Will the slash command reach Teams on the web and mobile, which the roadmap record does not list?
 
 <!-- rationale
-risk: Low. It is a quicker way into workflow creation, which users already have through the Workflows app; the Workflows app's availability and Power Platform data policies remain the controls.
-cost: Low. Microsoft Learn states there are no additional licensing requirements to use Power Automate with Teams; the cost is admin time, plus a Power Automate licence for anyone whose workflow needs a premium connector.
+risk: Low. This is a quicker entry point into workflow creation. Confirm its dependency on the Workflows app and the environment it uses before relying on existing controls.
+cost: Low. Microsoft Learn states there are no additional licensing requirements to use Power Automate with Teams; the cost is admin time, with appropriate Power Automate licensing required for premium connectors beyond Microsoft 365 standard-connector entitlements.
 impact: Medium. Noticed by Teams users on desktop and Mac who build workflows, and by the Power Platform admins who look after the flows they create.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: cost / licensing: The cost includes a Power Automate licence for anyone whose workflow needs a premium connector. | Found: Allocated to a cloud flow, a Power Automate Process license entitles it to use standard, premium, and custom connectors while being accessed by unlimited users within the organization (regardless of their user license). | Fix: In the cost rationale, replace 'plus a Power Automate licence for anyone whose workflow needs a premium connector' with 'with appropriate Power Automate licensing required for premium connectors beyond Microsoft 365 standard-connector entitlements'. Do not imply that this must be an individual licence for every user. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/deep-dive-on-specific-license
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy is the route given for connector-group configuration. | Found: Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. | Fix: The path correctly reaches the policy list but stops before connector configuration. Extend it to 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business', using the edit-policy and connector-classification steps at https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] controls[1].note; Governance controls / behaviour: App availability changes take up to 24 hours to take effect. | Found: It takes up to 24 hours for the availability changes to take effect. In rare cases, it might take up to six days for the changes to reflect in the client. | Fix: In controls[1].note, the rendered table and Governance controls prose, replace the timing sentence with 'Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to reflect in the client.' | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
-- [unsupported, minor] rationale: risk / applicability: The Workflows app's availability remains an established control over the workflow-creation slash-command feature. | Found: Searched: Teams workflow slash command default environment Workflows app dependency. Opened teams-app-create, install-teams-app, manage-apps, prevent-data-loss and agent-slash-commands on Learn; none identifies this entry point's app dependency or destination environment. | Fix: Replace the risk rationale with 'Low. This is a quicker entry point into workflow creation. Confirm its dependency on the Workflows app and the environment it uses before relying on existing controls.' This preserves the judgement without asserting the dependency that the body correctly leaves open.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist instructs administrators to assign co-owners, but no controls-table row covers ownership management. | Found: Checklist: 'assign co-owners where a business process depends on them.' Controls table: app allow/block, app availability, connector data policy groups and the undocumented slash-command switch. | Fix: Remove 'and assign co-owners where a business process depends on them' from the After rollout checklist bullet. The ownership-management instruction has no controls-table row; retain the independently supported ownership explanation in Risk assessment.
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Governance guidance; rationale: cost / licensing: Premium connectors require Power Automate licensing beyond Microsoft 365 standard-connector entitlements. | Found: You need a Power Automate license to access all Power Automate connectors, including the premium connectors. Users with a Microsoft 365 license can use all standard connectors. | Fix: Keep the cited requirement, but append in Cost and licensing: 'Microsoft's Power Automate licensing FAQ separately lists premium connectors under Office 365 as included only in Dataverse for Teams environments; that exception does not establish which environment the slash command uses.' Cite https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs#office-365-license-questions, whose table says 'Premium connectors | Only in Dataverse for Teams environments'. | Source: https://learn.microsoft.com/power-automate/teams/create-flows-power-apps-app
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Power Platform admin center > Security > Settings > Data and privacy > Data policy is the route to connector data-policy controls. | Found: Select Security in the navigation pane. ... under Settings, select Data and privacy. ... select the Data policy section. ... From the list of data policies, select a policy, and then select Edit Policy. | Fix: The path correctly reaches the policy list but stops before the connector control. Replace it with 'Security > Settings > Data and privacy > Data policy > policy > Edit Policy > Prebuilt connectors > connector > Move to Business', following https://learn.microsoft.com/power-platform/admin/prevent-data-loss. This matches the Business-group operation already shown in the API column. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

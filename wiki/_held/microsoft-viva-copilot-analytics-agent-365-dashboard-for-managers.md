@@ -105,18 +105,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 85
-  confirmed: 85
+  confirmed: 84
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "97ddb27906ee5a4a92f822c7a7f8cbd2"
 ---
 
@@ -227,9 +229,12 @@ cost: Low. The current Learn page gives the Agent 365 Dashboard the same require
 impact: Medium. Managers and senior leaders notice it; Learn describes managers with team-level Copilot Analytics access and some senior leaders as the audience, not all users.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost / licensing: The Agent 365 Dashboard has the same requirements as the Copilot Agent Dashboard, without a regional Agent 365 licensing qualification. | Found: For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify the requirements wherever repeated, including licensing.notes, Cost and licensing, Scope, the before/after-rollout licence checks and the cost rationale: 'Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, the organisation must also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use to see Agent 365 Dashboard data.' Remove the claim that current Learn requirements name only Copilot licences and agent activity. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: The listed web app access route reaches Users > Add to add individual users. | Found: Under Microsoft Copilot Dashboard, select Manage access settings for Microsoft Copilot Dashboard. ... At the top, select Users. Search for the people you'd like to add, and select them from the list. ... At the bottom, select Add. | Fix: Use 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Add' in controls[1].ui.path and the corresponding table cell. The omitted step selects the users the control applies to. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[1].note; Scope: Roles; Governance controls / role: The settings page assigns management of the Viva Insights web app control to the AI Administrator. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Retain the AI Administrator role documented on the settings page, but append: 'The general VFAM feature table instead lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose Viva Insights web app row lists 'Global admin' in 'Who can manage access'. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] front matter: cost; rationale: cost / cost: The low cost rating represents administrator time for tenants meeting the product licensing prerequisites. | Found: **Agent 365 Dashboard**: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: Retain the low rating for a tenant already meeting the prerequisites, but replace 'the cost shown is admin time' in the rationale with 'For tenants already meeting the applicable licensing prerequisites, the cost shown is admin time; tenants in the ten countries listed above may also need to obtain an Agent 365 trial or licence and accept its terms.' Include the regional requirement in the rationale as specified in the licensing correction. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: The web app access route is Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add. | Found: At the top, select **Users**. Search for the people you'd like to add, and select them from the list. 2. At the bottom, select **Add**. | Fix: Use 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Add' in controls[1].ui.path and the corresponding table cell. The omitted selection chooses whom access applies to. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
+- [supported, minor] controls[1].note; Scope: Roles; Governance controls / role: The AI Administrator manages the Viva Insights web app control. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Retain the role stated by the settings page, but append: 'The general VFAM feature table instead lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose web app row lists Global admin. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

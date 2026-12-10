@@ -83,18 +83,20 @@ changes:
     note: "Correction: Learn now lists the same licensing requirements for both Agent Dashboard views, without an additional Agent 365 licence; default state set to on; Copilot Agent Dashboard preview end date added."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 78 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "616db724619888b403cd3db88decdfac"
 ---
 
@@ -185,4 +187,10 @@ Learn also documents a Viva feature access management control (FeatureId Agent36
 risk: Medium. The Agent Dashboard is on by default as part of the Viva Insights web app, with automatic access for eligible users under the documented access rules; plan who should see its agent and creator reporting.
 cost: Low. The roadmap says no Agent 365 licence is needed for the view, and Learn now lists the same requirements for both views: at least 50 assigned Microsoft Copilot licences and agent activity. No price for the view is published, so the cost is admin time.
 impact: Medium. Leaders, delegates and analysts who have Agent Dashboard access notice it; Learn limits automatic access to a defined set of senior leaders, administrators and delegates rather than all users.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; summary; What's changing; Why it matters; Cost and licensing; rationale: cost / licensing: Learn lists the same requirements for both views, with no additional Agent 365 licence listed. | Found: For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify the licensing notes and repeated no-additional-licence explanation with: 'For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, Microsoft still requires an Agent 365 trial or a valid Agent 365 licence and acceptance of the Agent 365 Terms of Use to see Agent 365 Dashboard data.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. Replace the summary's second sentence with 'Regional exceptions still require an Agent 365 trial or licence and acceptance of its terms.' Qualify the cost rationale's conclusion as admin time for tenants meeting the published licensing requirements, rather than a universal licensing-free view. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 -->

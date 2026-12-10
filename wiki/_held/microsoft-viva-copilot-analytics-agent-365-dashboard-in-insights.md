@@ -101,18 +101,20 @@ changes:
     note: "Corrected licensing: Learn lists the same prerequisites for the Agent 365 view as for the Copilot view (50 Copilot licences and agent activity), not a separate Agent 365 licence; cost is now low; added the January 15, 2027 end of the Copilot view preview."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 4
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 88
+  claims: 82
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "eafdf3897ae2af00cd9b411e3a3a7898"
 ---
 
@@ -208,8 +210,10 @@ cost: Low. The documented prerequisites are the same as the Copilot Agent Dashbo
 impact: Medium. Senior leaders, analysts and their delegates see it; Learn says the analysed population includes every employee who has had agent activity.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] summary; licensing.notes; Why it matters; Cost and licensing; Scope; Before rollout; rationale: cost / licensing: Both dashboard views have the same prerequisites, without any regional qualification to the stated 50 Copilot licences and agent activity. | Found: For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify the same-prerequisites statements, including licensing.notes, the summary, the prerequisite checklist and cost rationale: 'Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, seeing data in the Agent 365 Dashboard additionally requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use.' Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard#licensing-requirements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: historical-export advice / behaviour: Learn advises exporting historical data before January 15, 2027 to keep it. | Found: To keep historical data, export it before January 15, 2027. | Fix: Replace the export-advice sentence with: 'The dashboard overview advises exporting historical data before January 15, 2027. However, the export guide currently permits exports only from the Agent 365 Dashboard view and requires at least 50 Microsoft Copilot licences, at least one Agent 365 licence, at least one active agent, global dashboard access and exportable data; check export eligibility before relying on this advice.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/export-agent-data, which says 'You can only export data from within the Agent 365 Dashboard view' and lists these prerequisites. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [supported, minor] What's changing: historical-export advice / behaviour: Learn advises exporting historical data before January 15, 2027 to keep it. | Found: To keep historical data, export it before January 15, 2027. | Fix: Replace the export-advice sentence with: 'The dashboard overview advises exporting historical data before January 15, 2027. However, the export guide permits exports only from the Agent 365 Dashboard view and requires at least 50 Microsoft Copilot licences, at least one Agent 365 licence, at least one active agent, global dashboard access and exportable data; check export eligibility before relying on this advice.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/export-agent-data, which states 'You can only export data from within the Agent 365 Dashboard view' and lists those prerequisites. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 -->

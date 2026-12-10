@@ -1,0 +1,675 @@
+{
+  "slug": "outlook-new-and-improved-people-hub-on-web",
+  "roadmapId": 537282,
+  "title": "Outlook on the web: redesigned People Hub with multi-column contacts, duplicate linking and profile enrichment",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 44: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 43)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 46,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the briefing treats the May roadmap target as the date since which the feature has been launched, but the record does not establish that launch date. The risk rationale also assumes users already have access to the enriched information without supporting documentation. The control paths and qualified commands are documented, including the conflicting guidance about Contacts in Exchange Online.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Users",
+      "type": "record",
+      "claim": "Outlook on the web has a new, redesigned People Hub for managing contacts.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "In Outlook Web, the new and updated People Hub delivers a modern, multi-column contacts experience, with fast search and a streamlined interface.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; What's changing",
+      "type": "record",
+      "claim": "The People Hub has a multi-column contacts layout.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the new and updated People Hub delivers a modern, multi-column contacts experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The People Hub provides fast search.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with fast search and a streamlined interface",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The People Hub provides a streamlined interface.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with fast search and a streamlined interface",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The People Hub gives a unified view of each person.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It provides a unified view of each person",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The People Hub automatically links duplicate contact entries.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "automatically links duplicate entries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The People Hub enriches contacts with organisational profile information where available.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "enriches contacts with organizational profile information where available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap currently lists the item as Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Web\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Why it matters; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "No preview date is supplied in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-06-16T23:00:10.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-16T23:00:10\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the redesigned People Hub specifically for Outlook on the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'People hub Outlook on the web'; opened Manage your contacts in People hub and Outlook on the web in Exchange Online. The People Hub training covers Windows, not this web redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: Windows training",
+      "type": "behaviour",
+      "claim": "Microsoft Learn describes automatic duplicate merging in the People Hub in new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/manage-people-new-outlook-windows/4-manage-contacts-people-hub",
+      "quote": "The People Hub in new Outlook for Windows offers a modern, unified experience for managing your contacts. It automatically merges duplicate entries, enriches profiles with organizational data",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: Windows training",
+      "type": "behaviour",
+      "claim": "Microsoft Learn describes organisational profile enrichment in the People Hub in new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/manage-people-new-outlook-windows/4-manage-contacts-people-hub",
+      "quote": "It automatically merges duplicate entries, enriches profiles with organizational data, and provides tools to organize, filter, and export contacts",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: Windows training",
+      "type": "behaviour",
+      "claim": "Microsoft Learn says duplicate contacts are auto-hidden in the Windows People Hub.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/manage-people-new-outlook-windows/4-manage-contacts-people-hub",
+      "quote": "Your contacts appear in a unified view, with profile-enriched details and autohidden duplicates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing: Windows training",
+      "type": "behaviour",
+      "claim": "The Windows People Hub also displays contacts from PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/training/modules/manage-people-new-outlook-windows/4-manage-contacts-people-hub",
+      "quote": "The People Hub also displays contacts from PST files, so you can access your existing contact archives alongside your other contact sources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the redesigned web People Hub's arrival default or whether it replaces the existing People page for everyone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'People Hub Outlook default disable new design'; read the roadmap description, Windows People Hub training and Outlook on the web overview. None states this redesign's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; controls[0].api; summary; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide admin UI setting or automation specifically switches the redesigned web People Hub on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-OwaMailboxPolicy People Hub duplicate linking profile enrichment disable Outlook web'; opened create/modify OWA policy pages and searched Set-OwaMailboxPolicy for People, duplicate and enrich. No redesign-specific switch was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no setting specifically disabling automatic duplicate linking in the redesigned web People Hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-OwaMailboxPolicy People Hub duplicate linking profile enrichment disable Outlook web'; read OWA policy feature lists and searched Set-OwaMailboxPolicy for duplicate and People. No duplicate-linking switch for this redesign was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no setting turning off profile enrichment specifically in the redesigned web People Hub.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Set-OwaMailboxPolicy People Hub duplicate linking profile enrichment disable Outlook web'; opened OWA policy pages and Enriching and customizing your organization's profile cards. Neither states a People Hub enrichment-off setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether web People Hub users can return to the previous People view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'People Hub Outlook default disable new design'; opened Windows People Hub training and OWA policy pages. Windows classic/new Outlook switching results do not establish a web People Hub rollback.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The People Hub is an option inside Outlook on the web under the product's existing Exchange Online entitlement, so the licensing model is included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/exchange-online",
+      "quote": "Users connect to Exchange Online using apps like Outlook, Outlook on the web, or Outlook mobile app",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Exchange is included with Microsoft 365 Business subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/exchange-online",
+      "quote": "Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Exchange is included with Microsoft 365 for enterprise subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/exchange-online",
+      "quote": "Exchange is included when you sign up for Microsoft 365 Business or Microsoft 365 for enterprise subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no licensing requirement specific to this People Hub redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook web People Hub license pricing meter Exchange Online service description'; opened Exchange Online, its service description and Windows People Hub training. These state product-level entitlements but no redesign-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The roadmap and Microsoft Learn describe no feature-specific meter or charge for the People Hub redesign.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook web People Hub license pricing meter Exchange Online service description'; read roadmap record, Exchange Online service description, Exchange Online overview and Windows People Hub training. None names a meter or separate charge for the redesigned People Hub.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Contacts is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Communication management > Contacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout ... Features: Select Manage features. ... Edit features ... Communication management",
+      "severity": "minor",
+      "fix": "Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Communication management > Contacts' in controls[1].ui.path and the rendered table. The modify-policy source supplies the route; the existing create-policy docs link supplies its Contacts setting."
+    },
+    {
+      "n": 32,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <MailboxPolicyIdParameter> -ContactsEnabled $false disables Contacts, qualified by the row's explicit on-premises-only warning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "This parameter is functional only in on-premises Exchange. The ContactsEnabled parameter specifies whether to enable or disable Contacts in Outlook Web App. ... $false: Contacts aren't available in Outlook Web App.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "The existing Contacts control governs Contacts availability as a whole rather than selecting the old or new People Hub design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Features - Use the checkboxes to enable or disable the features. ... Contacts: if set to Enabled, users can use Contacts in Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].note; Risk assessment; Governance controls; Open questions",
+      "type": "applicability",
+      "claim": "The Set-OwaMailboxPolicy reference says ContactsEnabled is functional only in on-premises Exchange.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "### -ContactsEnabled ... This parameter is functional only in on-premises Exchange.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "applicability",
+      "claim": "The Exchange Online EAC policy documentation says the Contacts option controls Contacts availability in Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+      "quote": "Contacts: if set to Enabled, users can use Contacts in Outlook on the web and the new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The mailbox policy assignment is reached through Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy in Exchange admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "In the EAC, go to Recipients > Mailboxes. ... In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. ... In the Outlook web app mailbox policy box, start typing the name of the policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns a policy to a mailbox through Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Use Exchange Online PowerShell to apply an Outlook on the web mailbox policy to a mailbox ... Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].note; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "A mailbox can have only one Outlook on the web mailbox policy applied.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].note; Scope: Policy reach",
+      "type": "behaviour",
+      "claim": "Every Exchange Online organisation has a default policy named OwaMailboxPolicy-Default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "Every Exchange Online organization has a default Outlook on the web mailbox policy named OwaMailboxPolicy-Default",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].note; Scope: Policy reach",
+      "type": "behaviour",
+      "claim": "OwaMailboxPolicy-Default is applied to user mailboxes unless a different policy is assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "Every Exchange Online organization has a default Outlook on the web mailbox policy named OwaMailboxPolicy-Default that's applied to all user mailboxes. You can use this policy or create additional policies as necessary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Policy reach; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft states that all mailbox policies set for Outlook on the web also affect new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "All mailbox policies set for Outlook on the web will also affect new Outlook for Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The documented procedures refer administrators to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online for the required permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters: second paragraph",
+      "type": "date",
+      "claim": "The item has been listed as Launched since its May CY2026 target.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: roadmap status, targetDate and modified fields; 'People hub Outlook on the web'. The record gives current status Launched and target May CY2026, not a launch date or status-change date. Windows release notes do not establish the web feature's launch date.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with: 'The roadmap currently lists the item as Launched, with a target of May CY2026, so users in the Worldwide cloud may already have it.'"
+    },
+    {
+      "n": 44,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The enriched organisational profile details are information users already reach in Outlook.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'People Hub Outlook web contact duplicate stored items profile fields'; opened Windows People Hub training and Enriching and customizing your organization's profile cards. Neither states this web redesign's enrichment data was already accessible to its users.",
+      "severity": "minor",
+      "fix": "Replace the risk rationale with: 'Low. The roadmap describes a redesign of the existing contacts page, and no source describes new data access.'"
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which fields enrich contacts in this redesigned web People Hub or the sources of those enrichment fields.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'People Hub Outlook web contact duplicate stored items profile fields'; opened Windows People Hub training and Enriching and customizing your organization's profile cards. General profile-card fields do not identify this web People Hub's exact enrichment mapping.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether this web People Hub's duplicate linking changes stored contact items or only their presentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'People hub contacts duplicate linking stored contact items'; read Windows People Hub training and the EWS Personas search excerpt. General contact aggregation does not identify this web redesign's storage behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, permission or sharing behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the new and updated People Hub delivers a modern, multi-column contacts experience, with fast search and a streamlined interface. It provides a unified view of each person, automatically links duplicate entries, and enriches contacts with organizational profile information where available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The change described by this roadmap item concerns People and contacts, rather than mail or calendar.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "the new and updated People Hub delivers a modern, multi-column contacts experience, with fast search and a streamlined interface. It provides a unified view of each person, automatically links duplicate entries, and enriches contacts with organizational profile information where available.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T20:16:40.091Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=537282",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/training/modules/manage-people-new-outlook-windows/4-manage-contacts-people-hub",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/exchange-online",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Contacts is available in Outlook on the web (existing control, not specific to the People Hub)",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Features",
+          "Manage features",
+          "Communication management",
+          "Contacts"
+        ],
+        "missing": [
+          "Manage features"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Contacts is available in Outlook on the web (existing control, not specific to the People Hub)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Outlook on the web mailbox policy a mailbox gets",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Details",
+          "Email apps & mobile devices",
+          "Manage email apps settings",
+          "Outlook web app mailbox policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which Outlook on the web mailbox policy a mailbox gets",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "token": "Set-CasMailbox",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
