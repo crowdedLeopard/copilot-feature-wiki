@@ -129,15 +129,17 @@ changes:
     note: "Corrected the Designer Image Generation control: its path now cites the watermarks page, and its API side gives the preview Graph Copilot policy setting call. Removed the watermark rollout step and qualified the connected-experiences prerequisite."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -239,10 +241,10 @@ cost: Low. Copilot in PowerPoint comes with both the Microsoft 365 Copilot (Basi
 impact: Medium. People who build slides in PowerPoint desktop and have Copilot in PowerPoint see a new image editing option; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 551187 describes the matching image editor for PowerPoint for the web. | Found: 551187: "platforms": ["Web"]; "description": "Edit your images directly in PowerPoint with Copilot, no need to switch apps or interrupt your flow." | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=551187 to sources as the roadmap reference for the web item's platform, status and target.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Cloud Policy exposes Control access to Designer Image Generation through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings. | Found: Select Customization from the left pane. Select Policy Management. Create a new policy configuration or edit an existing one. From the Choose the scope dropdown list ... In Configure Settings | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources for the existing-policy route through Choose the scope and Configure Settings. Keep controls[2].ui.docs pointing to the watermarks page, which documents the final policy. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide#settings-management-in-cloud-policy
-- [supported, minor] controls[3].note; Governance controls: Sensitivity label exclusion / applicability: The sensitivity-label setting also blocks other connected experiences that analyze labelled content. | Found: On newer Windows clients and on all supported MacOS and mobile client versions, the setting affects all connected experiences that analyze content ... On older Windows versions ... the following subset of connected experiences are impacted | Fix: Add to controls[3].note: 'Client support varies: newer Windows and supported macOS/mobile versions block all content-analyzing connected experiences; older supported Windows versions block a documented subset.' Keep the existing source https://learn.microsoft.com/purview/sensitivity-labels-office-apps. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
+- [supported, minor] What's changing; Scope: Platform / record: Roadmap item 551187 describes the matching image editor for PowerPoint for the web. | Found: 551187: "platforms": ["Web"]; "description": "Edit your images directly in PowerPoint with Copilot, no need to switch apps or interrupt your flow. | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=551187 to sources for the web item's platform, status and target.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: Cloud Policy exposes Control access to Designer Image Generation through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings. | Found: Select **Customization** from the left pane. Select **Policy Management**. Create a new policy configuration or edit an existing one. From the **Choose the scope** dropdown list In **Configure Settings** | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources for the existing-policy navigation route. Keep controls[2].ui.docs pointing to the watermarks page, which documents the final setting. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide
+- [supported, minor] controls[3].note; Governance controls table / applicability: The sensitivity-label exclusion also stops other content-analyzing connected experiences for labeled files. | Found: On newer Windows clients and on all supported MacOS and mobile client versions, the setting affects all [connected experiences](/en-us/deployoffice/privacy/connected-experiences) that analyze content in Word, Excel, and PowerPoint. | Fix: Append to controls[3].note: 'Client support varies: newer Windows and supported macOS/mobile versions block all content-analyzing connected experiences; older supported Windows versions block a documented subset.' Retain https://learn.microsoft.com/purview/sensitivity-labels-office-apps as the source. | Source: https://learn.microsoft.com/purview/sensitivity-labels-office-apps
 -->

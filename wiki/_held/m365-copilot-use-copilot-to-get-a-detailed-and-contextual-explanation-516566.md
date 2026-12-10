@@ -95,18 +95,20 @@ changes:
     note: "Corrected: cost rating raised to medium for the Microsoft 365 Copilot add-on licence; removed the claim that tenants without a Copilot DLP policy have no label-based exclusion."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7636bda8e4cf9a42f2d7b10573139632"
 ---
 
@@ -205,8 +207,10 @@ cost: Medium. The published Explain availability names the Microsoft 365 Copilot
 impact: Medium. Users with a Microsoft 365 Copilot licence who work in PowerPoint for the web see a new right-click option; other users and admins see no documented change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Why it matters; Cost and licensing; Governance guidance; controls[1].note / licensing: The briefing recommends configuring sensitivity-label DLP exclusions for Copilot without stating the tenant E5 licensing prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add to Cost and licensing and controls[1].note: 'Your tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location.' Qualify the Before rollout DLP checklist item with 'If your tenant has the required E5 licence'. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Purview path Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the location used for labelled-file exclusions. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the documented path and clarify its endpoint in controls[1].note: 'The path ends at location selection. Add a rule with Content contains > Sensitivity labels and choose the labels to exclude; set Prevent Copilot and Cowork from processing content.' The cited DLP page documents these condition and action labels. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Purview Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork path reaches location selection. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Clarify controls[1].note and the rendered note: 'The path ends at location selection. Add a rule with Content contains > Sensitivity labels, choose the labels to exclude, and set Prevent Copilot and Cowork from processing content.' Retain the file-open timing note and the E5 prerequisite. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

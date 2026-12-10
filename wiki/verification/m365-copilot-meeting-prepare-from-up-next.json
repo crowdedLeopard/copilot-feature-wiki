@@ -3,7 +3,7 @@
   "roadmapId": 529850,
   "title": "Outlook mobile: Prepare option on the Up Next card for Copilot meeting preparation",
   "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "date": "2026-12-10",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -22,13 +22,24 @@
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: its roadmap facts, licence requirement and mobile privacy controls are supported. Two supporting Microsoft pages should be added to its sources; no administrator-facing correction is required.",
+  "summary": "The briefing passes: the roadmap facts, licence requirement and documented controls are supported. Add citations for the meeting-preparation access statement and the Outlook app-configuration reference; neither omission changes the administrator guidance.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationale: impact",
+      "where": "front matter: title, products; What's changing",
       "type": "record",
-      "claim": "Outlook mobile gains a Prepare option on the Up Next card.",
+      "claim": "This roadmap change concerns Outlook and Microsoft Copilot (Microsoft 365).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Copilot (Microsoft 365): Meeting Prepare from Up Next\"; \"products\": [\"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; rationale: risk, impact",
+      "type": "record",
+      "claim": "Outlook mobile's Up Next card gains a Prepare option.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Up Next card now offers a Prepare option so you can get ready with one tap.",
@@ -36,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing; Why it matters; rationale: risk",
+      "n": 3,
+      "where": "What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes timely reminders to prepare for meetings with Copilot.",
+      "claim": "Users receive timely reminders in Outlook mobile to prepare for meetings with Copilot.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Get timely reminders in Outlook mobile to prepare for your meetings with Copilot.",
@@ -47,10 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions",
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "Users can start preparing with one tap on Prepare.",
+      "claim": "The roadmap describes a user starting preparation with one tap on Prepare.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The Up Next card now offers a Prepare option so you can get ready with one tap.",
@@ -58,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -69,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -80,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -91,40 +102,7 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; summary; What's changing; Scope: Platforms",
-      "type": "record",
-      "claim": "The roadmap lists Android and iOS.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap products are Outlook and Microsoft Copilot (Microsoft 365).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -135,21 +113,98 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe the Up Next Prepare option itself.",
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap lists Android and iOS.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Up Next\" \"Prepare\" Outlook Copilot meeting preparation license default; Outlook mobile Up Next Prepare meeting preparation 529850 default license admin switch reminders app configuration. Read Copilot and Outlook mobile release notes; neither contains Up Next or 529850.",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on September 2, 2026 at 22:56:59.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-09-02T22:56:59\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the Up Next Prepare option itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"Up Next\" \"Prepare\" \"Copilot\"; site:learn.microsoft.com \"529850\". Read and searched Copilot release notes and Outlook mobile release notes for Up Next, Prepare and 529850; no matching description of this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Copilot meeting preparation in Outlook summarises relevant context, tasks, documents and other resources.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Copilot quickly prepares you for meetings within minutes by bringing real-time insights and summarizing relevant context, tasks, documents, and other resources.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The release notes describe Copilot meeting preparation as bringing real-time insights within minutes.",
+      "claim": "The Copilot release notes describe meeting preparation as bringing real-time insights.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot quickly prepares you for meetings within minutes by bringing real-time insights",
@@ -157,43 +212,21 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Why it matters",
+      "n": 18,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Copilot meeting preparation summarizes relevant context.",
+      "claim": "The Copilot release notes say meeting preparation prepares users within minutes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "summarizing relevant context, tasks, documents, and other resources.",
+      "quote": "Copilot quickly prepares you for meetings within minutes",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot meeting preparation summarizes tasks.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "summarizing relevant context, tasks, documents, and other resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "Copilot meeting preparation summarizes relevant documents and other resources.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "summarizing relevant context, tasks, documents, and other resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
+      "n": 19,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "Users can chat with Copilot to prepare more deeply.",
+      "claim": "Users can chat directly with Copilot to prepare more deeply for a meeting.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "You can also chat directly with Copilot to prepare more deeply, to ensure you're ready to go.",
@@ -201,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; front matter: licensing.notes; Cost and licensing",
+      "n": 20,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
       "type": "availability",
-      "claim": "The release notes say meeting preparation is already available in Outlook on Mobile.",
+      "claim": "The Copilot release notes list meeting preparation as already available in Outlook on Mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "This feature is already available in the new Outlook for Windows, Web, Mac, and Mobile and is now being adding to classic Outlook for Windows.",
@@ -212,98 +245,65 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not state whether the Up Next Prepare option opens the same documented meeting-preparation experience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Up Next\" \"Prepare\" Outlook Copilot meeting preparation license default. Read Copilot release notes, Outlook mobile release notes and Prepare for your meeting with Copilot; the latter says experiences can vary by app and does not name Up Next.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "default",
-      "claim": "The default state is unknown: Microsoft has not stated whether the option appears without administrator action.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile Up Next Prepare meeting preparation 529850 default license admin switch reminders app configuration. Read roadmap record, Copilot release notes, Outlook mobile release notes and Copilot settings; no option-specific automatic rollout or enablement statement found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; Governance guidance",
-      "type": "licensing",
-      "claim": "Documented Copilot meeting preparation in Outlook requires a Microsoft 365 Copilot licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "It is only available for users with a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 21,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The option is classified as included in the named Microsoft 365 Copilot entitlement, with option-specific licensing left open.",
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "Outlook meeting preparation is available on other platforms as well as Mobile.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "This feature is already available in the new Outlook for Windows, Web, Mac, and Mobile and is now being adding to classic Outlook for Windows. It is only available for users with a Microsoft 365 Copilot license.",
+      "quote": "This feature is already available in the new Outlook for Windows, Web, Mac, and Mobile",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "where": "What's changing; Open questions",
       "type": "absence",
-      "claim": "Licensing specific to the Up Next Prepare option is not published.",
+      "claim": "Microsoft has not explicitly stated whether the Up Next Prepare option opens the same Outlook meeting-preparation experience.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Up Next\" \"Prepare\" Outlook Copilot meeting preparation license default; Copilot Outlook meeting prepare Up Next separate price meter licensing. Read Copilot release notes and licence-options search excerpts; no option-specific entitlement found.",
+      "quote": "Searched: \"Outlook\" \"Up Next\" \"Prepare\" \"Copilot\". Read Copilot release notes, Outlook mobile release notes and Prepare for your meeting with Copilot; none explicitly connects the Up Next option to the documented meeting event form experience.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Cost and licensing: Meter",
+      "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "absence",
-      "claim": "The release notes publish no meter or per-use charge for Copilot meeting preparation.",
+      "claim": "The default state of the Up Next Prepare option is not stated, so defaultState is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Outlook meeting prepare Up Next separate price meter licensing. Read all matching meeting-preparation passages and their surrounding text in Microsoft 365 Copilot release notes; they name a licence but no meter or per-use charge.",
+      "quote": "Searched: Outlook mobile \"Prepare\" \"Copilot\" \"license\" \"default\"; \"Up Next\" \"Prepare\" policy permissions default. Read the roadmap, Copilot settings and both release-note pages; no automatic enablement or admin-enablement requirement for this option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "rationale: cost",
-      "type": "absence",
-      "claim": "No separate charge for the Prepare option is published.",
+      "where": "Why it matters; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a reminder and entry point, not changes to data access.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Outlook meeting prepare Up Next separate price meter licensing; \"Up Next\" \"Prepare\" Outlook Copilot meeting preparation license default. Read Copilot release notes and Outlook mobile release notes; no separate option charge found.",
+      "source": "roadmap record",
+      "quote": "Get timely reminders in Outlook mobile to prepare for your meetings with Copilot. The Up Next card now offers a Prepare option so you can get ready with one tap.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot presents only data the individual user can access.",
+      "claim": "Microsoft says Copilot can ground responses in organisational documents, emails, calendar, chats, meetings and contacts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
+      "quote": "It can generate responses anchored in your organizational data, such as user documents, emails, calendar, chats, meetings, and contacts.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Why it matters",
-      "type": "applicability",
-      "claim": "Copilot uses the same underlying data-access controls as other Microsoft 365 services.",
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft Copilot presents only data each individual can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
@@ -312,31 +312,20 @@
     },
     {
       "n": 27,
-      "where": "Risk assessment: Data exposure",
+      "where": "Why it matters; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot can ground responses in organizational documents, emails, calendar, chats, meetings and contacts.",
+      "claim": "Copilot uses the same underlying data-access controls as other Microsoft 365 services.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "It can generate responses anchored in your organizational data, such as user documents, emails, calendar, chats, meetings, and contacts.",
+      "quote": "using the same underlying controls for data access used in other Microsoft 365 services. Semantic Index honors the user identity-based access boundary",
       "severity": null,
       "fix": null
     },
     {
       "n": 28,
-      "where": "Risk assessment: Data exposure",
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Meeting preparation draws on organizational meeting-related content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot quickly prepares you for meetings within minutes by bringing real-time insights and summarizing relevant context, tasks, documents, and other resources.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Accessible, overshared meeting-related documents can surface in a meeting-preparation summary.",
+      "claim": "Meeting-preparation summaries respect the user's access, so accessible, overshared meeting files can surface in them.",
       "status": "supported",
       "source": "https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89",
       "quote": "Copilot will only summarize related meeting content that you have access to. The summary provided to you is unique and other participants may see a different summary based on their access and permissions.",
@@ -344,109 +333,153 @@
       "fix": "Add https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89 to sources for the meeting-preparation-specific access and summary statement."
     },
     {
-      "n": 30,
-      "where": "Why it matters",
-      "type": "record",
-      "claim": "The roadmap describes an entry point and reminders, not changes to data access.",
+      "n": 29,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft documents no new sign-in requirement for the Up Next Prepare option.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Get timely reminders in Outlook mobile to prepare for your meetings with Copilot. The Up Next card now offers a Prepare option so you can get ready with one tap.",
+      "source": null,
+      "quote": "Searched: Outlook mobile Up Next Prepare Copilot sign-in permissions connection sending booking editing. Read the roadmap, Copilot settings, Outlook mobile release notes and Prepare for your meeting with Copilot; no new sign-in requirement for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft documents no new permission for the Up Next Prepare option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile Up Next Prepare Copilot sign-in permissions connection sending booking editing. Read the roadmap, Copilot settings and Outlook mobile release notes; no new permission for this option is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Why it matters; Open questions",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "No source states how the option changes behavior for users without a Microsoft 365 Copilot licence.",
+      "claim": "Microsoft documents no new connection for the Up Next Prepare option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Up Next\" \"Prepare\" Outlook Copilot meeting preparation license default; Outlook mobile Up Next Prepare meeting preparation 529850 default license admin switch reminders app configuration. Read roadmap and both release-notes pages; unlicensed option behavior is not described.",
+      "quote": "Searched: Outlook mobile Up Next Prepare Copilot sign-in permissions connection sending booking editing. Read the roadmap, Copilot settings and Outlook mobile release notes; no new connection for this option is described.",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft documents no new sign-in for the Prepare option.",
+      "claim": "The release notes do not describe meeting preparation sending anything on the user's behalf.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read roadmap, Copilot release notes, Outlook mobile release notes and Outlook app configuration; no new option-specific sign-in found.",
+      "quote": "Searched: Outlook mobile Up Next Prepare Copilot sign-in permissions connection sending booking editing. Read the Copilot release notes' meeting-preparation entry and the Support preparation article; they describe summaries and chat, not sending.",
       "severity": null,
       "fix": null
     },
     {
       "n": 33,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft documents no new permission for the Prepare option.",
+      "claim": "The release notes do not describe meeting preparation booking anything on the user's behalf.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read roadmap, Copilot release notes, Outlook mobile release notes and Outlook app configuration; no new option-specific permission found.",
+      "quote": "Searched: Outlook mobile Up Next Prepare Copilot sign-in permissions connection sending booking editing. Read the Copilot release notes' meeting-preparation entry and the Support preparation article; they describe summaries and chat, not booking.",
       "severity": null,
       "fix": null
     },
     {
       "n": 34,
-      "where": "Risk assessment: Security & identity",
+      "where": "Risk assessment: Autonomy & actions",
       "type": "absence",
-      "claim": "Microsoft documents no new connection for the Prepare option.",
+      "claim": "The release notes do not describe meeting preparation editing anything on the user's behalf.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read roadmap, Copilot release notes, Outlook mobile release notes and Outlook app configuration; no new option-specific connection found.",
+      "quote": "Searched: Outlook mobile Up Next Prepare Copilot sign-in permissions connection sending booking editing. Read the Copilot release notes' meeting-preparation entry and the Support preparation article; they describe summaries and chat, not editing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "Why it matters; Open questions",
       "type": "absence",
-      "claim": "The release notes' meeting-preparation description documents no sending on the user's behalf.",
+      "claim": "No source states how the Up Next Prepare option changes behaviour for users without a Microsoft 365 Copilot licence.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read the release notes' meeting-preparation description and surrounding steps; it describes summaries and chat, not sending.",
+      "quote": "Searched: Outlook mobile \"Prepare\" \"Copilot\" \"license\" \"default\"; \"Outlook\" \"Up Next\" \"Prepare\" \"Copilot\". Read the roadmap and both release-note pages; none describes this option's visibility or tap behaviour for unlicensed users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The release notes' meeting-preparation description documents no booking on the user's behalf.",
+      "where": "licensing.notes; Cost and licensing; Scope: Users; Governance guidance; rationale: cost",
+      "type": "licensing",
+      "claim": "The Copilot release notes require a Microsoft 365 Copilot licence for Outlook meeting preparation.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read the release notes' meeting-preparation description and surrounding steps; separate scheduling features are not attributed to meeting preparation.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "It is only available for users with a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The release notes' meeting-preparation description documents no editing on the user's behalf.",
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model refers to meeting preparation within the named Microsoft 365 Copilot licence, not inclusion in an ordinary Outlook licence.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read the release notes' meeting-preparation description and surrounding steps; email editing belongs to a separate feature, not this description.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This feature was already available in new Outlook for Windows, Web, Mac, and Mobile and now extends to classic Outlook. It requires a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "User licence assignment is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions",
+      "type": "absence",
+      "claim": "Licensing specific to the Up Next Prepare option has not been published.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... In the right pane, select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "source": null,
+      "quote": "Searched: Outlook mobile \"Prepare\" \"Copilot\" \"license\" \"default\"; \"Outlook\" \"Up Next\" \"Prepare\" \"Copilot\". Read the roadmap, Copilot release notes and Outlook mobile release notes; no option-specific entitlement is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].api; Governance controls table",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The release notes publish no meter or per-use charge for Copilot meeting preparation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com \"Copilot\" \"meeting preparation\" \"meter\". Read the Copilot release notes' meeting-preparation entry and searched the full notes for meeting-preparation charges and meters; no such charge or meter is given.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge for the Up Next Prepare option is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Up Next Prepare Copilot pricing per-use charge. Read the roadmap and both release-note pages; search results and these pages state no separate price or meter for the Up Next option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].ui; Governance controls: licence row",
+      "type": "admin-path",
+      "claim": "Assigning a user's licence is under Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the **Users** > [Active users] ... Select the row of the user ... select **Licenses and Apps**. ... Expand the **Licenses** section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].api; Governance controls: licence row",
       "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the specified licence.",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses array assigns the selected licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
       "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
@@ -454,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 43,
       "where": "controls[0].note; Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Licence assignment requires at least License Administrator or User Administrator.",
+      "claim": "Assigning licences requires at least License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -465,46 +498,13 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[0].governs; controls[0].note; Governance controls; Risk assessment: Change & support",
+      "n": 44,
+      "where": "controls[0].governs, scope, note; Governance controls; Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "Licence assignment governs the documented Copilot meeting-preparation entitlement, rather than being a switch for the option alone.",
+      "claim": "User-level Copilot licence assignment governs entitlement to meeting preparation as a whole rather than being an option-only control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "This feature is already available in the new Outlook for Windows, Web, Mac, and Mobile ... It is only available for users with a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The connected-experiences policy is reached through Customization > Policy Management > policy configuration > Choose the scope > Configure Settings in the Microsoft 365 Apps admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-      "quote": "Select Customization from the left pane. ... Select Policy Management. ... Create a new policy configuration or edit an existing one. ... From the Choose the scope dropdown list ... In Configure Settings",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[1].ui: last step and docs",
-      "type": "admin-path",
-      "claim": "Allow the use of connected experiences in Office that analyze content is the documented Android privacy-policy setting configured using Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
-      "quote": "Allow the use of connected experiences in Office that analyze content ... To apply any of these four policy settings for Office on Android devices, you need to use Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No documented automation call sets this Cloud Policy privacy setting for Outlook on iOS and Android.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Cloud Policy Microsoft 365 Apps API Graph PowerShell configure Allow use connected experiences analyze content Android Outlook; \"Cloud Policy\" \"API\" \"policy configurations\" Microsoft Graph. Read Cloud Policy overview and Android/iOS privacy pages; no setting-write call found.",
+      "quote": "It is only available for users with a Microsoft 365 Copilot license.",
       "severity": null,
       "fix": null
     },
@@ -512,7 +512,7 @@
       "n": 45,
       "where": "controls[1].governs; Scope: Prerequisite; Governance guidance; Governance controls",
       "type": "applicability",
-      "claim": "Turning off connected experiences that analyze content makes Copilot features unavailable in Outlook on iOS and Android.",
+      "claim": "Turning off connected experiences that analyze content makes Copilot unavailable in Outlook on current iOS and Android apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "If you turn off connected experiences that analyze your content ... Microsoft Copilot features won't be available ... Outlook ... This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
@@ -523,29 +523,18 @@
       "n": 46,
       "where": "controls[1].note; Governance controls; Risk assessment: Change & support",
       "type": "applicability",
-      "claim": "The same policy also makes Copilot unavailable in Excel, OneNote, PowerPoint and Word.",
+      "claim": "That policy also disables Copilot in Excel, OneNote, PowerPoint and Word on current Windows, Mac, iOS and Android apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
+      "quote": "Microsoft Copilot features won't be available to your users in the following apps: ... Excel ... OneNote ... Outlook ... PowerPoint ... Word ... the most current version of these apps on Windows, Mac, iOS, or Android devices.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Governance controls",
+      "where": "controls[1].scope, note; Governance controls",
       "type": "applicability",
-      "claim": "Microsoft qualifies this policy effect as applying to the most current app versions on Windows, Mac, iOS and Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[1].note; Governance controls",
-      "type": "applicability",
-      "claim": "The policy governs other connected experiences that analyze content, not just Copilot.",
+      "claim": "The analyze-content policy also controls other connected experiences that analyze content for the users it targets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
@@ -553,24 +542,35 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Cloud Policy configurations apply to users in their configured scope.",
+      "n": 48,
+      "where": "controls[1].ui; Governance controls: connected-experiences row",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 Apps admin center route through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings reaches the analyze-content policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Policies only apply to user objects. ... On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "quote": "Under **Customization**, select **Policy Management**. ... Open the configuration details ... **Choose the scope** ... On the **Configure Settings** page, select the policies that you want to include in the policy configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Office Apps Administrator is Microsoft's recommended role for managing Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Office Apps Administrator (**Recommended**) | This role can manage Office apps cloud services, including policy and settings management",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "Android Office privacy settings require Cloud Policy.",
+      "where": "controls[1].ui.docs; Governance controls",
+      "type": "admin-path",
+      "claim": "The cited Android privacy page documents Allow the use of connected experiences in Office that analyze content and requires Cloud Policy to configure it on Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
-      "quote": "To apply any of these four policy settings for Office on Android devices, you need to use Cloud Policy.",
+      "quote": "Allow the use of connected experiences in Office that analyze content ... To apply any of these four policy settings for Office on Android devices, you need to use Cloud Policy.",
       "severity": null,
       "fix": null
     },
@@ -578,7 +578,7 @@
       "n": 51,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Outlook for iOS privacy settings can only be configured using Cloud Policy.",
+      "claim": "Outlook for iOS privacy settings can only be configured through Cloud Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
       "quote": "Privacy settings for Outlook for iOS and OneDrive for iOS can only be configured by using Cloud Policy.",
@@ -587,12 +587,12 @@
     },
     {
       "n": 52,
-      "where": "controls[1].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Office Apps Administrator is the recommended Cloud Policy role.",
+      "where": "controls[1].api; Governance controls: connected-experiences row",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for setting this Cloud Policy privacy control for Outlook mobile.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended) ... This role can manage Office apps cloud services, including policy and settings management",
+      "source": null,
+      "quote": "Searched: \"Cloud Policy\" \"analyze content\" \"API\" PowerShell; \"Cloud Policy\" \"API\" \"policy configurations\". Read Cloud Policy overview, Android privacy controls and iOS privacy preferences; no operation for setting this mobile policy is documented.",
       "severity": null,
       "fix": null
     },
@@ -603,7 +603,7 @@
       "claim": "No tenant or user switch, including an Outlook app configuration key, is documented for the Up Next Prepare option alone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read Copilot settings and Outlook iOS/Android Intune app configuration; searched the full latter page for Up Next, Prepare, 529850 and Copilot, with no matches.",
+      "quote": "Searched: \"Outlook\" \"Prepare\" \"Copilot\" \"disable\" \"reminders\"; \"Outlook\" \"Up Next\" \"Prepare\" \"Copilot\". Read Copilot settings and Outlook iOS/Android Intune app configuration; the latter has no Up Next, Prepare, 529850 or Copilot match.",
       "severity": "minor",
       "fix": "Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune to sources for the app-configuration reference explicitly mentioned in controls[2].note."
     },
@@ -611,7 +611,7 @@
       "n": 54,
       "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "Microsoft's release notes describe Copilot features as rolling out gradually to a subset of tenant users before expanding across the organization.",
+      "claim": "Microsoft's Copilot release notes describe gradual rollout to a subset of tenant users before expansion across the organisation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Copilot features are introduced using a safe deployment model, gradually rolling out to a subset of users within a tenant before expanding across the organization.",
@@ -620,10 +620,10 @@
     }
   ],
   "precheck": {
-    "at": "2026-12-05T14:08:34.903Z",
+    "at": "2026-12-10T07:53:43.212Z",
     "summary": {
       "links": 13,
-      "unreachable": 0,
+      "unreachable": 8,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 1,
       "apiCalls": 1,
@@ -643,18 +643,18 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
@@ -663,23 +663,23 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/ios-privacy-preferences",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -693,8 +693,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       }
     ],
     "controlChecks": [
@@ -726,7 +726,7 @@
         "side": "ui",
         "governs": "Whether Copilot features are available in Outlook on iOS and Android (connected experiences that analyze content)",
         "docs": "https://learn.microsoft.com/microsoft-365-apps/privacy/android-privacy-controls",
-        "reachable": true,
+        "reachable": false,
         "segments": [
           "Customization",
           "Policy Management",
@@ -740,7 +740,8 @@
           "Policy Management",
           "policy configuration",
           "Choose the scope",
-          "Configure Settings"
+          "Configure Settings",
+          "Allow the use of connected experiences in Office that analyze content"
         ]
       }
     ],
@@ -763,6 +764,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

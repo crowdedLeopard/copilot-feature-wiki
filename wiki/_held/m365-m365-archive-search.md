@@ -52,6 +52,9 @@ sources:
   - title: "Reactivation of an archived site that users found in search (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate"
     kind: "learn"
+  - title: "Microsoft 365 Archive overview"
+    url: "https://learn.microsoft.com/microsoft-365/archive/archive-overview"
+    kind: "learn"
 videos: []
 related: ["m365-archive","sharepoint-m365-archive-in-gcc-l"]
 controls:
@@ -62,7 +65,7 @@ controls:
       path: "Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status"
       docs: "https://learn.microsoft.com/microsoft-365/archive/archive-setup"
     api: null
-    note: "Billing-node flow for new configurations after October 2026. SharePoint Administrator or Global Administrator. Archived content, and so this search, exists only once Archive is on."
+    note: "Billing-node flow for new configurations after October 2026. SharePoint Administrator or Global Administrator."
   - governs: "Whether archived content appears in end-user SharePoint and OneDrive search"
     scope: "tenant"
     ui: null
@@ -104,19 +107,23 @@ changes:
     note: "New briefing: end-user search of archived SharePoint and OneDrive content, the reactivation request URL and site reactivation controls."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the Archive prerequisite (existing archived content stays archived if Archive is turned off), reworded the identity and search-visibility statements, and qualified the includeHiddenContent and Graph unarchive role notes."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 53
-  unconfirmed: 2
+  claims: 61
+  confirmed: 60
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "101ec7ce14f94b6f91c1ddcd1f8441b2"
+  attempts: 2
+  hash: "0b783737253f9f236d92a9aff84fb7d0"
 ---
 
 ## What's changing
@@ -129,7 +136,7 @@ The roadmap item is **Launched**, General Availability, with a target of July CY
 
 ## Why it matters
 
-Archiving no longer hides content from the people who had access to it. Users who have lost track of an archived site can find its documents by name and content, and then need a route to ask for it back. Expect a rise in site reactivation requests to SharePoint administrators once users learn the filter exists, and plan who decides them, because reactivated content returns to active storage.
+Archived content is discoverable in permission-trimmed SharePoint and OneDrive search results. Users who have lost track of an archived site can find its documents by name and content, and then need a route to ask for it back. Expect a rise in site reactivation requests to SharePoint administrators once users learn the filter exists, and plan who decides them, because reactivated content returns to active storage.
 
 Archived content stays out of Microsoft Copilot: the Archive FAQ says archived content isn't used by Microsoft Copilot. Users who look for an old project will therefore find it in SharePoint or OneDrive search and not in Copilot answers, which is worth saying in user guidance. Microsoft Learn documents no admin setting to turn the archived results off, so the filter is available to users without an administrator acting.
 
@@ -140,7 +147,7 @@ Archived content stays out of Microsoft Copilot: the Archive FAQ says archived c
 - Search covers file contents, so archived documents can match on what they contain, while the archived site itself stays closed until reactivated.
 
 **Security & identity**
-- No change: the feature uses the user's existing permissions and adds no new identity or app access.
+- Archived search results follow permission trimming, as for active content.
 
 **Autonomy & actions**
 - A user with access can reactivate a file archived at file level; a whole archived site needs a SharePoint administrator. Microsoft 365 Archive reactivation of a file can take up to 24 hours.
@@ -162,7 +169,7 @@ The pricing page describes storage as what Archive charges for and publishes no 
 - **Roles:** SharePoint Administrator or Global Administrator sets up Archive and reactivates sites; any user with read access can reactivate an archived file.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Web.
-- **Prerequisite:** Microsoft 365 Archive turned on with pay-as-you-go billing; without it there is no archived content to find.
+- **Prerequisite:** New archive actions require Microsoft 365 Archive to be enabled and billing healthy; existing archived content stays archived if Archive is turned off.
 
 ## Governance guidance
 
@@ -187,7 +194,7 @@ The pricing page describes storage as what Archive charges for and publishes no 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is turned on for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Billing-node flow for new configurations after October 2026. SharePoint Administrator or Global Administrator. Archived content, and so this search, exists only once Archive is on.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Archive › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Microsoft 365 Archive is turned on for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Billing-node flow for new configurations after October 2026. SharePoint Administrator or Global Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Pay-as-you-go › Services › Microsoft 365 Archive › Connect a policy › Connection status <a href="https://learn.microsoft.com/microsoft-365/archive/archive-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether archived content appears in end-user SharePoint and OneDrive search</strong><br><small>Tenant</small><br><small class="controls__note">Users choose the Archived filter themselves; results are permission-trimmed.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can archive files manually across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Overrides the site-level -AllowFileArchive. Admin-defined policies can still archive eligible files automatically.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -AllowFileArchive $false</code> <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Reactivation of an archived site that users found in search</strong><br><small>Site</small><br><small class="controls__note">Cmdlet needs a SharePoint Online administrator who is also a site collection administrator.</small></td><td data-label="Admin UI"><strong>SharePoint admin center</strong><br>Active sites › site › Archive › Reactivate <a href="https://learn.microsoft.com/microsoft-365/archive/archive-manage" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOSiteArchiveState -Identity &lt;site-url&gt; -ArchiveState Active</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -195,7 +202,7 @@ The pricing page describes storage as what Archive charges for and publishes no 
 </tbody>
 </table>
 
-Microsoft Learn documents no admin setting that removes archived content from end-user search at the time of writing (December 2026); the Microsoft Search API's `includeHiddenContent` property is a per-query option for apps, set to false by default, not a tenant control. Sites can also be reactivated with the Microsoft Graph beta call `POST /beta/sites/{site-id}/unarchive`, for which SharePoint Administrator is the least privileged role. `Set-SPOSiteArchiveState` needs a SharePoint Online administrator who is also a site collection administrator. `-AllowFileArchive` on `Set-SPOTenant` overrides the site-level property of the same name, and admin-defined policies can still archive files when it is off.
+Microsoft Learn documents no admin setting that removes archived content from end-user search at the time of writing (December 2026); the Microsoft Search API's `includeHiddenContent` property is a per-query option for apps using delegated permissions; it is automatically false with application permissions, set to false by default, not a tenant control. Sites can also be reactivated with the Microsoft Graph beta call `POST /beta/sites/{site-id}/unarchive`, for which SharePoint Administrator is the least privileged role in delegated work or school account scenarios. `Set-SPOSiteArchiveState` needs a SharePoint Online administrator who is also a site collection administrator. `-AllowFileArchive` on `Set-SPOTenant` overrides the site-level property of the same name, and admin-defined policies can still archive files when it is off.
 
 ## Open questions
 
@@ -213,12 +220,5 @@ impact: Medium. SharePoint and OneDrive web users in tenants that archive conten
 <!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Scope: Prerequisite; rendered controls table / behaviour: Archived content exists only once Archive is on, and without Archive enabled there is no archived content to find. | Found: If Microsoft 365 Archive is turned off, or if the associated archive billing subscription is unhealthy or turned off, archived content stays archived. Archived content can still be reactivated. | Fix: Remove 'Archived content, and so this search, exists only once Archive is on' from controls[0].note and the rendered note. Replace Scope's Prerequisite bullet with: 'New archive actions require Microsoft 365 Archive to be enabled and billing healthy; existing archived content stays archived if Archive is turned off.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-pricing. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-pricing
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The feature adds no new identity or app access. | Found: Searched: "Microsoft 365 Archive" "search" "permissions" "identity". Opened search overview and archive overview; read compliance search excerpt. These establish permission trimming and retained permissions, not the broader identity/app-access assertion. | Fix: Replace 'No change: the feature uses the user's existing permissions and adds no new identity or app access' with 'Archived search results follow permission trimming, as for active content.'
-- [unsupported, major] Why it matters / behaviour: Archiving previously hid content from people who had access to it. | Found: Searched: Microsoft 365 Archive end user search disable Archived filter tenant setting Set-SPOTenant includeHiddenContent. Opened search overview, FAQ and archive overview and read roadmap description; these describe search capability, not the claimed prior behaviour. | Fix: Replace 'Archiving no longer hides content from the people who had access to it' with 'Archived content is discoverable in permission-trimmed SharePoint and OneDrive search results.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing / cost: The Archive FAQ gives archive storage pricing as $0.05/GB/month. | Found: Storage for archived sites is metered and charged at a $0.05/GB/month rate vs. the normal standard storage rate of $0.20/GB/month. | Fix: Retain the attributed FAQ rate but add: 'The pricing table separately lists eligible education archive storage at $0.02/GB/month against pooled storage.' Cite https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services#storage-services. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-faq
-- [supported, minor] Governance controls / behaviour: Microsoft Search API includeHiddenContent is a per-query app option rather than a tenant control. | Found: The includeHiddenContent property only works in scenarios with delegated permissions. It isn't applicable for application permissions, where the includeHiddenContent property is automatically set to false. | Fix: Replace 'a per-query option for apps' with 'a per-query option for apps using delegated permissions; it is automatically false with application permissions'. Keep the existing default and tenant-control distinction. Source: https://learn.microsoft.com/graph/search-concept-files. | Source: https://learn.microsoft.com/graph/search-concept-files
-- [supported, minor] Governance controls / role: SharePoint Administrator is the least privileged role for Graph site unarchive. | Found: In delegated scenarios with work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role with a supported role permission. SharePoint Administrator is the least privileged role for this operation. | Fix: Change 'for which SharePoint Administrator is the least privileged role' to 'for which SharePoint Administrator is the least privileged role in delegated work or school account scenarios'. Source: https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta. | Source: https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta
-- [supported, minor] Scope: Roles / role: SharePoint Administrators and Global Administrators can manage Archive, including site reactivation. | Found: Microsoft 365 Archive is managed in the SharePoint admin center by SharePoint Administrators or Global Administrators. | Fix: Add https://learn.microsoft.com/microsoft-365/archive/archive-overview to sources for the general Archive management roles stated in Scope. | Source: https://learn.microsoft.com/microsoft-365/archive/archive-overview
+- [contradicted, blocker] Why it matters; Governance controls prose; Open questions: discovery controls / absence: Microsoft Learn documents no admin setting that removes archived content from end-user search. | Found: Restricted Content Discovery is a site-level setting. When you turn on the setting, Microsoft 365 search systems propagate it so that content from the site doesn't appear in organization-wide discovery experiences. | Fix: Replace the blanket absence in Why it matters and Governance controls with: 'No dedicated tenant-wide Archived-filter switch is documented as of December 2026. Restricted Content Discovery limits discovery of content from selected SharePoint sites in organization-wide search; it does not affect site-context searches or OneDrive sites.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery. Replace the Open questions bullet questioning whether any such discovery control governs archived content with that same documented reach, without claiming an archive-specific switch or universal exclusion. Archived files in non-archived SharePoint sites are inside the documented SharePoint-site content scope. | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

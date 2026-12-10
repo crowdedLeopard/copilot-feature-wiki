@@ -93,7 +93,7 @@ controls:
     note: "Prerequisite, not agent-specific. Needs the Audit Logs role in Exchange Online; run in Exchange Online PowerShell."
 confidence: "medium"
 created: "2026-11-26"
-updated: "2026-12-06"
+updated: "2026-12-10"
 roadmapModified: "2026-07-13T23:07:14"
 changes:
   - date: "2026-11-26"
@@ -116,19 +116,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 75 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 70 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-10"
+    note: "Removed the unsupported statement that agent registry risk details let IRM Analyst or IRM Investigator role holders open Insider Risk Management alerts."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 69
-  unconfirmed: 1
+  claims: 73
+  confirmed: 73
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "6a3a04c5a4f1ceede57c0745430f24b6"
+  attempts: 0
+  hash: "57bd9d5ce0c176cfeb86358b5f806000"
 ---
 
 ## What's changing
@@ -154,7 +158,7 @@ Visibility has a gap that catches scoped teams: Learn says administrative units 
 - For guest users interacting with agents, Learn says the full prompt and response content isn't available for investigation; indicators of sensitive information detected in them are shown instead.
 
 **Security & identity**
-- Agent risk is shared with Data Security Posture Management for AI and the Microsoft 365 admin center. In the agent registry, the Learn page says opening Insider Risk Management alerts from the risk details needs IRM Analyst or IRM Investigator, and that Global Administrator alone is insufficient.
+- Agent risk is shared with Data Security Posture Management for AI and the Microsoft 365 admin center.
 
 **Autonomy & actions**
 - The policy detects and raises alerts. Learn's agent monitoring page describes investigating alerts and does not describe blocking or changing an agent, so agree containment responsibilities with the agent owner and administrators.
@@ -224,10 +228,4 @@ Role groups decide who configures the policy and who sees agent alerts. Members 
 risk: Medium. Learn says the Risky Agents policy is automatically present and ready to generate alerts, so agent prompts, responses and file access become alert material that Insider Risk Management role groups can review.
 cost: Low. The cost Microsoft's pages show is the Insider Risk Management subscription and analyst time; some Insider Risk Management indicators bill pay-as-you-go, and a meter or rate specific to agent monitoring is not yet published.
 impact: Low. Insider risk analysts, compliance administrators and the owners of monitored agents notice it; the sources describe no change for people who use the agents.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity / admin-path: The agent registry risk details provide a way to open Insider Risk Management alerts with IRM Analyst or IRM Investigator permissions. | Found: Searched: agent registry IRM Investigator; Insider Risk Management agent risk alerts IRM Analyst Global Administrator. Opened registry overview, agent details and IRM permissions. Current registry guidance links Purview DSPM permissions, not this IRM-alert action. | Fix: Remove the sentence beginning 'In the agent registry, the Learn page says opening Insider Risk Management alerts'. The current registry page does not document that action. Keep the separately documented alert-investigation role guidance in Scope and the controls table.
 -->

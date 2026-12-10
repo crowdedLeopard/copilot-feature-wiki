@@ -1,0 +1,494 @@
+{
+  "slug": "microsoft-teams-restart-your-town-hall-event",
+  "roadmapId": 523214,
+  "title": "Microsoft Teams: town hall producers can restart a live event",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 36,
+    "confirmed": 36,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing passes: its roadmap facts, town hall policy path and PowerShell command are supported. Searches confirmed the narrowly stated documentation gaps; the command's reference carries a preview qualification that should be mentioned.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Teams town hall producers can restart an event while it is live.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams town hall producers can now restart a live event while the event is active",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Restart is intended to address technical, network or other problems quickly for attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Whether technical, network, or other issue, this feature enables those managing the event to quickly resolve problems for attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Restart provides a recovery route intended to avoid scheduling an entirely new event.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature is designed to prevent the need for scheduling entirely new events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Teams admin release notes list restart under February 11, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "## February 11, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release-note entry describes the same producer-initiated live-event recovery capability as the roadmap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "Restart your town hall event: This feature enables Teams town hall producers to restart a live event while the event is active to address technical issues that might arise during the execution of an instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the detailed restart behaviour beyond the roadmap-like release note.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"restart your town hall\"' and 'Teams town hall restart live event producer admin policy licensing recording attendees restart'; opened Teams admin release notes and Plan for Teams events. Only the release-note description documented restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what attendees see during and after a restart or whether they must rejoin.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" attendees recording transcript chat Q&A attendance link roles organizer co-organizer'; opened Teams admin release notes and Plan for Teams events. No restart-specific attendee or rejoin instructions found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether a restarted town hall keeps its join link.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" attendees recording transcript chat Q&A attendance link roles organizer co-organizer'; opened Teams admin release notes and Plan for Teams events. No passage described join-link persistence across restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what restart does to the recording, including whether it splits or replaces it.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"restart\" \"town hall\" \"attendees\" \"recording\" site:support.microsoft.com'; opened Teams admin release notes and Plan for Teams events. No restart-specific recording behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what restart does to the transcript.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" attendees recording transcript chat Q&A attendance link roles organizer co-organizer'; opened Teams admin release notes and Plan for Teams events. No restart-specific transcript behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what restart does to chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" attendees recording transcript chat Q&A attendance link roles organizer co-organizer'; opened Teams admin release notes and Plan for Teams events. General chat controls do not describe chat persistence across restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what restart does to Q&A.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" attendees recording transcript chat Q&A attendance link roles organizer co-organizer'; opened Teams admin release notes and Plan for Teams events. General Q&A controls do not describe persistence across restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented what restart does to the attendance report.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" attendees recording transcript chat Q&A attendance link roles organizer co-organizer'; opened Teams admin release notes and Plan for Teams events. No restart-specific attendance-report behaviour found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity; Scope; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified which organiser, co-organiser or presenter roles can perform restart.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"restart\" \"town hall\" \"roles\" \"organizer\"'; opened Teams admin release notes and Plan for Teams events; read virtualEventTownhall role-table search excerpt. Sources name producers or other operations, not the roles authorised to restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No restart-specific tenant UI setting or automation control is documented, including in Teams events policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" policy PowerShell Set-CsTeamsEventsPolicy admin enable disable'; opened Plan for Teams events, set-up-events and Set-CsTeamsEventsPolicy; searched the reference for restart. Also searched restart with Graph and policy. No restart control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Restart is user-opt-in: a producer chooses to restart rather than the feature restarting events automatically.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams town hall producers can now restart a live event while the event is active. Searched: '\"town hall\" \"restart\" policy PowerShell Set-CsTeamsEventsPolicy admin enable disable'; opened Plan for Teams events and Set-CsTeamsEventsPolicy; no restart switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a producer action and does not describe automatic restart.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams town hall producers can now restart a live event while the event is active in order to address technical issues that might arise during the execution of an instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes restarting an existing event and names no new data access or sharing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Teams town hall producers can now restart a live event while the event is active in order to address technical issues that might arise during the execution of an instance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.model and licensing.notes",
+      "type": "licensing",
+      "claim": "Restart is an included capability within the licensed Teams events product, with restart-specific entitlement details unpublished.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams events licensing tables do not list restart as an individual capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" licensing price meter Premium production controls'; opened and read Teams events licensing overview, including both feature tables. Neither table names restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "All eligible Teams licences include the foundational capabilities needed to create and run events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft places production controls in the Advanced event features category.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "They include the foundational capabilities plus advanced features such as event workflows, customization, production controls, monitoring, insights, and higher engagement event capacity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The Advanced event features category includes Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published whether restart is a production control in the advanced licensing category or given a restart-specific licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" licensing price meter Premium production controls'; opened Teams events licensing overview and Plan for Teams events. Neither identifies restart's feature category or a restart-specific entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No restart-specific meter is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" licensing price meter Premium production controls'; opened Teams events licensing overview and Plan for Teams events; read eCDN FAQ pricing excerpt. No restart-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No restart-specific add-on is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"town hall\" \"restart\" licensing price meter Premium production controls'; opened Teams events licensing overview and Plan for Teams events. Published attendee-capacity add-ons do not identify restart as an add-on capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The town hall scheduling control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy creating town halls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": "minor",
+      "fix": "Append to controls[0].note: 'The Set-CsTeamsEventsPolicy reference labels this policy as preview.' The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy states: 'Note that this policy is currently still in preview.' Keep the documented command unchanged."
+    },
+    {
+      "n": 35,
+      "where": "Scope: Events and Prerequisite; controls[0].governs; Governance controls",
+      "type": "applicability",
+      "claim": "Town halls are events optimised for large audiences, and the organiser's AllowTownhalls policy governs creating those events as a whole rather than restart alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Events optimized for a large audience ... -AllowTownhalls ... Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Turning the scheduling setting off after a user schedules an event prevents that user running or starting the event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T07:53:38.313Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=523214",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/teams-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls), and so reach restart",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls), and so reach restart",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

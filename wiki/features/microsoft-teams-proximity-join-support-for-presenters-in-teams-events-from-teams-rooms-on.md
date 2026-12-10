@@ -40,6 +40,12 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
     kind: "learn"
+  - title: "Microsoft Teams Rooms (Windows)"
+    url: "https://support.microsoft.com/office/microsoft-teams-rooms-windows-e667f40e-5aab-40c1-bd68-611fe0002ba2"
+    kind: "docs"
+  - title: "Host or attend an event from a Microsoft Teams Room (MTR)"
+    url: "https://support.microsoft.com/office/host-or-attend-an-event-from-a-microsoft-teams-room-mtr-d7ff15e0-6516-4ebc-ae03-a2bdf58a4478"
+    kind: "docs"
   - title: "Bluetooth beaconing on a Teams Rooms on Windows device, which proximity join uses to find the room (Teams Rooms Pro Management portal)"
     url: "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available?tabs=WindowsSettings"
     kind: "learn"
@@ -88,26 +94,30 @@ changes:
     note: "First briefing: presenter proximity join in Teams events has launched; covers the Teams Rooms Pro support statement for events and the per-device Bluetooth and ultrasound settings."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: replaced the open question on the room's role with Microsoft Support's statement that the room joins with the role of the user adding it, narrowed the default caveat, cited the Support pages, and removed the Settings Job History step."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 66
-  confirmed: 64
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "7c4047fae8480fc7884297c0fb434af8"
+  contradicted: 0
+  attempts: 0
+  hash: "95893a3797f4fe04193a03ec915ea0eb"
 ---
 
 ## What's changing
 
 Presenters in Teams events can now use proximity join to bring a nearby Microsoft Teams Rooms device on Windows or Android into the event. The roadmap item names town halls, webinars and structured meetings, and describes the aim as a faster connection to nearby room systems for live presentations.
 
-Microsoft Learn does not describe this feature for events yet, so what follows about its behaviour in events is the roadmap's description. The general [Proximity Join page](https://learn.microsoft.com/microsoftteams/rooms/proximity-join) describes the existing feature for Teams meetings: a user in the Teams app on a desktop or mobile device invites or nudges a Teams Room into a meeting, the room does not need to be invited, and discovery uses Bluetooth and, on Teams Rooms on Windows with compatible consoles, ultrasound. Microsoft has not stated what happens on arrival for presenters in events, or whether every detail on that page applies unchanged to events.
+The general [Proximity Join page](https://learn.microsoft.com/microsoftteams/rooms/proximity-join) describes the existing feature for Teams meetings: a user in the Teams app on a desktop or mobile device invites or nudges a Teams Room into a meeting, the room does not need to be invited, and discovery uses Bluetooth and, on Teams Rooms on Windows with compatible consoles, ultrasound. [Microsoft Support](https://support.microsoft.com/office/microsoft-teams-rooms-windows-e667f40e-5aab-40c1-bd68-611fe0002ba2) says that when joining a town hall, webinar or structured meeting this way, the room is added with the role of the user adding it. Microsoft has not stated a feature-specific default for presenter proximity join in events or whether every detail of the general Proximity Join page applies unchanged to events.
 
 The roadmap status is Launched, in General Availability, with a target of June CY2026, for Worldwide (Standard Multi-Tenant), GCC and GCC High. No Message center post was supplied for this item.
 
@@ -168,7 +178,6 @@ The roadmap record and the Proximity Join page name no separate licence, meter o
 
 ### After rollout
 
-- Review the Settings Job History under the room's Activity tab after changing proximity settings, to confirm the change applied.
 - Watch the Proximity Join page and the Teams Rooms release notes for event-specific guidance, including Android support.
 
 ## Governance controls
@@ -191,7 +200,6 @@ The settings reference documents these toggles on its Teams Rooms on Windows tab
 ## Open questions
 
 - Is presenter proximity join on by default in events, and is there an events or meeting policy setting that governs it? Watch Message center and the Proximity Join page.
-- How does a room joined by proximity get the presenter role in a town hall or webinar, and does the organiser have to add it?
 - Is Teams Rooms on Android officially supported as a presenter in events, given the comparison footnote names only Teams Rooms on Windows with a Pro licence?
 - Do the same-tenant, trusted-organisation and lobby rules for proximity nudges apply to external presenters in events?
 
@@ -199,14 +207,4 @@ The settings reference documents these toggles on its Teams Rooms on Windows tab
 risk: Low. It extends existing proximity join, which Learn says runs through Microsoft Teams with no direct network connection to the room, and whose Bluetooth and ultrasound beaconing can be switched per device.
 cost: Low. Learn lists proximity join under both Teams Rooms Basic and Pro, but says only Teams Rooms on Windows with a Pro licence are officially supported to join events as a presenter. No meter is published for this feature.
 impact: Low. Noticed by event presenters who sit in a Teams Rooms space, and by the room and helpdesk staff who support them.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: presenter role / absence: How a room joined by proximity receives the presenter role, including whether the organizer must add it, remains undocumented. | Found: If you're joining a scheduled town hall, webinar, or structured meeting as a presenter or attendee, join the event from the Teams room following the instructions above. The room will be added to the meeting with the role of the user adding the room. | Fix: Remove the open question about how proximity join assigns the presenter role. Replace it with: 'Microsoft Support says that when joining a town hall, webinar or structured meeting this way, the room is added with the role of the user adding it.' Cite https://support.microsoft.com/office/microsoft-teams-rooms-windows-e667f40e-5aab-40c1-bd68-611fe0002ba2 and add it to sources. Narrow the What's changing caveat to: 'Microsoft has not stated a feature-specific default for presenter proximity join in events or whether every detail of the general Proximity Join page applies unchanged to events.' | Source: https://support.microsoft.com/office/microsoft-teams-rooms-windows-e667f40e-5aab-40c1-bd68-611fe0002ba2
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: A room brought into an event can display that event to people in the room. | Found: In attendee view (default), the front-of-room display will show the live event feed, the event chat, and meeting controls. | Fix: Add https://support.microsoft.com/office/host-or-attend-an-event-from-a-microsoft-teams-room-mtr-d7ff15e0-6516-4ebc-ae03-a2bdf58a4478 to sources for the room-display consequence described in Data exposure. | Source: https://support.microsoft.com/office/host-or-attend-an-event-from-a-microsoft-teams-room-mtr-d7ff15e0-6516-4ebc-ae03-a2bdf58a4478
-- [supported, minor] Risk assessment: Autonomy & actions; Governance guidance: At rollout / behaviour: Bringing a room into the event is initiated by the presenter from the Teams app. | Found: Join the meeting or event on your personal device. When you're choosing your audio and video settings, you'll have the option to add a room and use that room's audio and video equipment. | Fix: Cite https://support.microsoft.com/office/microsoft-teams-rooms-windows-e667f40e-5aab-40c1-bd68-611fe0002ba2 for the event-specific personal-device join instructions and add it to sources. | Source: https://support.microsoft.com/office/microsoft-teams-rooms-windows-e667f40e-5aab-40c1-bd68-611fe0002ba2
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to check Settings Job History, but the controls table has no corresponding monitoring row. | Found: Review the Settings Job History under the room's Activity tab after changing proximity settings, to confirm the change applied. The controls table lists only Bluetooth beaconing, automatic invitation acceptance and Ultrasound beaconing. | Fix: Remove the Settings Job History bullet from After rollout so the checklist no longer directs readers to a control absent from the table; do not add a control row.
 -->

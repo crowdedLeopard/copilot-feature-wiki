@@ -1,0 +1,594 @@
+{
+  "slug": "microsoft-teams-save-your-event-as-template-to-reuse-event-configurations",
+  "roadmapId": 561915,
+  "title": "Microsoft Teams: save an event as a template in the Events app to reuse its configuration",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 39)"
+    ]
+  },
+  "counts": {
+    "claims": 41,
+    "confirmed": 38,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing treats policy enforcement on events created from saved templates as undocumented, although Microsoft places event settings within admin policy boundaries. It also says templates preserve registration and attendee options without documentation identifying the settings saved.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Organisers can save their Teams event configurations as templates in the Events app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers can save these configurations as a template in the Events app to use again for future Teams events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Saved configurations can be reused for future Teams events.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers for Teams events instances will now be able to reuse their event configurations in the Events app in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Targeted Release\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Desktop is the roadmap's listed platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "Saving and reusing a template is user-opt-in rather than a change to existing events.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers can save these configurations as a template in the Events app to use again for future Teams events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0]; summary; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI control or automation for allowing saving event templates is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"event templates\" \"policy\" \"PowerShell\"'; 'Microsoft Graph virtualEvent saved event templates create template API'. Opened set-up-events, plan-events, Set-CsTeamsEventsPolicy and Graph virtualEvent beta; no saved-template control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under eligible Teams licensing, with no template-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "All eligible Teams licences include foundational event creation and hosting capabilities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The licensing overview's foundational and advanced feature tables do not list saved event templates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"save\" \"event\" \"template\" licensing policy'. Opened events-licensing and read both complete feature tables; neither lists saving event configurations as templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "Which event licensing tier specifically covers saving templates is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"save\" \"event\" \"template\" licensing policy'. Opened events-licensing and plan-events; found no saved-event-template tier requirement, only general event licensing and unrelated meeting-template licensing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter, charge or licence for saving event templates as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"saved\" \"templates\" \"price\"'; '\"Teams\" \"save\" \"event\" \"template\" licensing policy'. Opened events-licensing and plan-events; found no separate saved-event-template charge, meter or licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Events app was formerly called the Meet app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Organisers use the Events app to create and manage events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The Events app is preinstalled for all Teams users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The app is preinstalled for all Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The planning documentation already describes prebuilt webinar and town hall templates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "When allowed by policy, organizers can create events from scratch and configure options for their scenario or use prebuilt webinar or town hall templates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment; Scope; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing events policies continue to govern event creation and attendance in the Events app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Existing Teams webinar and town hall policies continue to apply, so admins can control who can create events and which capabilities organizers can use without adopting a new policy model.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the organiser-saved template feature's stored settings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app saved event templates registration settings sharing visibility'; '\"Teams\" \"save\" \"event\" \"template\" licensing policy'. Opened plan-events; only prebuilt webinar/town hall templates are described, not the fields saved by organisers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "Who else can see or use an organiser-saved event template is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app saved event templates registration settings sharing visibility'. Opened plan-events and reviewed search excerpts; found no visibility or sharing rules for organiser-saved event configurations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Organisers can configure registration once and reuse that registration configuration through saved event templates.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app saved event templates registration settings sharing visibility'. Opened plan-events and events-licensing; neither identifies registration as a saved template field. The roadmap only says event configurations can be reused.",
+      "severity": "major",
+      "fix": "Replace the first sentence with: 'Teams that run recurring webinars or town halls can reuse event configurations, which could reduce set-up time and inconsistency between events.' Do not name registration as a saved setting."
+    },
+    {
+      "n": 25,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Organisers can configure attendee options once and reuse those options through saved event templates.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams Events app saved event templates registration settings sharing visibility'. Opened plan-events and events-licensing; neither identifies attendee options as saved template fields. The roadmap does not identify individual saved settings.",
+      "severity": "major",
+      "fix": "Replace the first sentence with: 'Teams that run recurring webinars or town halls can reuse event configurations, which could reduce set-up time and inconsistency between events.' Do not name attendee options as saved settings."
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees controls creating those events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to **Meetings** &gt; **Events policies**.\n2. Select an existing policy or create a new one.\n3. Complete the following steps:\n    - For events with up to 1,000 attendees, such as webinars, turn the **Events up to 1k attendees** toggle **On** or **Off**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents assigned organisers creating events up to 1,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command:\n\n```powershell\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience controls creating large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "For events [optimized for large audiences](plan-events), such as town halls, turn the **Events optimized for a large audience** toggle **On** or **Off**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents assigned organisers creating large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\n\n```powershell\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Events policies > policy > Who can attend events up to 1k attendees controls attendance for assigned organisers' events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "For events with up to 1,000 attendees, such as webinars, in the **Who can attend events up to 1k attendees**dropdown list, select one of the following:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests restricts attendance to in-tenant users excluding guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To only allow users in your organization to attend events with up to 1,000 attendees created by organizers with this policy, run the following command:\n\n```powershell\nSet-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "Who can attend events up to 1k attendees defaults to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to **Everyone**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[3].note; Risk assessment",
+      "type": "default",
+      "claim": "Town halls have a separate Who can attend events optimized for a large audience setting, also defaulting to Everyone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "**Who can attend events optimized for a large audience**(Everyone,Everyone in my organization excluding guests,Everyone in my organization including guests)\n\nBy default, both settings are set to **Everyone**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The default attendance policy permits public events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to **Everyone**. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Turning the event-type policy value Off after scheduling prevents the user running or starting that event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to **Off** after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Set-CsTeamsEventsPolicy reference describes the policy as still in preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+      "quote": "This cmdlet allows you to configure options for customizing Teams events experiences. Note that this policy is currently still in preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The prebuilt town hall template uses town hall policy settings unless Optimize for large audience is turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Keep in mind that the town hall template uses town hall policy settings unless **Optimize for large audience** is turned off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The prebuilt webinar template uses webinar policy settings unless Optimize for large audience is turned on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "the webinar template uses webinar policy settings, unless **Optimize for large audience** is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: last clause; Open questions: current events policy",
+      "type": "absence",
+      "claim": "Whether events created from organiser-saved templates follow the applicable events policy is undocumented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "When **Optimize for large audience** is on, the event uses town hall policy settings. ... When **Optimize for large audience** is off, the event uses webinar policy settings and supports a more interactive experience.",
+      "severity": "blocker",
+      "fix": "Replace the final clause 'whether organiser-saved templates behave the same way is not documented' with 'events use town hall policy settings when Optimize for large audience is on and webinar policy settings when it is off'. Remove the Open questions bullet 'When an organiser reuses a template, does the event follow that organiser's current events policy?' The cited https://learn.microsoft.com/microsoftteams/plan-events states this reach for events generally; it does not exempt events created from saved templates. Keep the separate questions about which settings are saved and template visibility."
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description mentions no new sign-in, permission or sharing model.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers for Teams events instances will now be able to reuse their event configurations in the Events app in Teams. Organizers can save these configurations as a template in the Events app to use again for future Teams events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes organiser-initiated saving and reuse, not autonomous action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers can save these configurations as a template in the Events app to use again for future Teams events.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T07:53:38.455Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=561915",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/events-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether organisers can create events with up to 1,000 attendees (webinars)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events up to 1k attendees"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether organisers can create events with up to 1,000 attendees (webinars)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Events optimized for a large audience"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether organisers can create events optimised for a large audience (town halls)",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Who can attend events with up to 1,000 attendees created under a policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Events policies",
+          "Who can attend events up to 1k attendees"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Who can attend events with up to 1,000 attendees created under a policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/set-up-events",
+        "reachable": true,
+        "token": "Set-CsTeamsEventsPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

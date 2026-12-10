@@ -110,18 +110,20 @@ changes:
     note: "Corrected the cost rationale and licensing model (Microsoft Copilot is also available with Microsoft 365 E7), the agenda check advice, the licence control's label and note, and the Set-CalendarProcessing delegate placeholder."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "96b33ad713cbe9ba9a83dcc4e76e8352"
 ---
 
@@ -214,4 +216,10 @@ The [rebooking page](https://learn.microsoft.com/microsoft-365-apps/outlook/cale
 risk: Medium. Copilot books rooms and sends invites from chat, and Microsoft documents no setting to exclude a room from Copilot room rebooking, so room booking policies are the control that matters.
 cost: Medium. The roadmap ties scheduling to the Microsoft 365 Copilot licence, which Microsoft describes as an add-on plan; extending access to users whose plans do not include Copilot can require buying the add-on. No separate meter is published.
 impact: Medium. Microsoft 365 Copilot licence holders get it, and their colleagues and room owners see the invites and bookings it produces.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].api; Governance controls table / command: Set-CalendarProcessing -Identity <room mailbox> -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users> configures room requests to go to delegates for approval instead of automatic acceptance. | Found: **Delegate Approval**: Users can request meetings, but a delegate needs to approve the requests. - *AutomateProcessing*: `AutoAccept` - *ForwardRequestsToDelegates*: True | Fix: Replace the call in controls[2].api and its rendered table cell with `Set-CalendarProcessing -Identity <room mailbox> -AutomateProcessing AutoAccept -ForwardRequestsToDelegates $true -AllBookInPolicy $false -AllRequestInPolicy $true -ResourceDelegates <users>`. The cited page's Delegate Approval scenario requires AutoAccept and ForwardRequestsToDelegates True as well as the three printed policy/delegate settings. Its older example omits those prerequisites; the cmdlet reference also states that forwarding requires AutoAccept and ForwardRequestsToDelegates True. These deciding settings cannot be assumed on an existing room, particularly one previously configured for Scoped Auto-Approval, which the same appendix sets to ForwardRequestsToDelegates False. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-resource-mailboxes
 -->

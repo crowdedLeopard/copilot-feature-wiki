@@ -87,18 +87,20 @@ changes:
     note: "Corrected the summary: it no longer calls licence assignment the only lever, since Integrated Apps can also block Copilot; added sources for Copilot Chat blocking and Outlook categories."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 36 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
+  claims: 37
   confirmed: 36
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "b8f8419e2bcfeca6687d84f4ef1af425"
 ---
 
@@ -191,8 +193,10 @@ cost: Low. Microsoft publishes no separate charge for this search; meeting and c
 impact: Low. Only Copilot-licensed users who already sort meetings with Outlook categories notice, and only when they ask Copilot for meetings by category.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls; controls[1].governs and note; Why it matters / applicability: The Microsoft 365 Copilot licence is the control that decides who can use Microsoft Graph grounding, bringing meeting and calendar grounding without a Work IQ qualification. | Found: When Work IQ is off, Copilot responses aren't grounded in Microsoft Graph and Work IQ. Users can still receive responses, but those responses aren't enriched with work-specific context such as emails, files, meetings, calendars, teams, or organizational relationships. | Fix: Replace 'The control that decides who can use Microsoft Graph grounding in Copilot is the Microsoft 365 Copilot licence' with 'Microsoft 365 Copilot licence assignment governs Premium entitlement; grounding also depends on Work IQ being on.' Add to controls[1].note and the grounding explanation in Why it matters: 'Microsoft states that when Work IQ is off, Copilot responses are not grounded in Microsoft Graph or Work IQ, including meeting and calendar context.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. Keep the existing licence-assignment path and command; do not describe Work IQ as a category-search-specific switch. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / absence: The current Microsoft 365 Copilot release notes do not list meeting search by Outlook category. | Found: Searched: 'categor' and '413720' across the fetched https://learn.microsoft.com/microsoft-365/copilot/release-notes. Matches describe email categorization and unrelated features, not meeting-category search. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes to sources, titled 'Microsoft 365 Copilot release notes', because the statement also relies on the current release notes.
+- [supported, minor] What's changing: current release notes / absence: The current Microsoft 365 Copilot release notes do not list meeting-category search. | Found: Searched: categor|413720 in the fetched https://learn.microsoft.com/microsoft-365/copilot/release-notes. The 28 matches concern email actions, Glint topics or Employee Self-Service categories, not meeting-category search. | Fix: Add https://learn.microsoft.com/microsoft-365/copilot/release-notes to sources with the title 'Microsoft 365 Copilot release notes' to support the statement about the current release notes.
 -->

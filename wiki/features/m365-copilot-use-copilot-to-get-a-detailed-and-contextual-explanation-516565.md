@@ -96,15 +96,17 @@ changes:
     note: "Corrected the data-exposure statement to what the release notes say, the closing licence-removal sentence to reflect Microsoft 365 Copilot (Basic), and added the Start with the basics step to the Cloud Policy path."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -199,8 +201,8 @@ cost: None. Microsoft's announcement says Explain is available to PowerPoint use
 impact: Medium. Users with a Microsoft 365 Copilot licence on PowerPoint for Mac see a new Explain option when they right-click content.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to recheck Cloud Policy configuration priority, but the controls table has no row for that control. | Found: Recheck the Cloud Policy configuration priority if a group that should not have Copilot features still sees Explain. The table covers connected-experiences availability, licence assignment and the absent Explain-only setting, not configuration priority. | Fix: Remove the After rollout checklist bullet 'Recheck the Cloud Policy configuration priority if a group that should not have Copilot features still sees Explain.' Do not add a control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks administrators to check Cloud Policy configuration priority, but the controls table has no corresponding control row. | Found: Recheck the Cloud Policy configuration priority if a group that should not have Copilot features still sees Explain. The table covers Copilot availability, licence assignment and the absent Explain-only setting, not configuration priority. | Fix: Remove the After rollout bullet 'Recheck the Cloud Policy configuration priority if a group that should not have Copilot features still sees Explain.' Do not add a control row.
 -->

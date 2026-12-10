@@ -1,0 +1,573 @@
+{
+  "slug": "outlook-read-only-access-to-contacts-within-a-pst-file-in-new-outlook-for-windows",
+  "roadmapId": 485756,
+  "title": "Outlook: read-only access to contacts in PST files in new Outlook for Windows (GCC)",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 41,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Pass: the roadmap details, licensing and documented controls are supported, including the registry setting flagged by the pre-check. Clarify the Government Cloud build question to acknowledge the published People Hub entry, and cite the supporting source for local PST storage.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "New Outlook for Windows lets users browse and read contacts stored in a .pst file.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "users will be able to browse and read contacts within a .pst file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The contact access introduced by this roadmap item is read-only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Outlook: Read-only access to contacts within a PST file in new Outlook for Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says future releases will expand PST capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Future releases of new Outlook will expand the support for .pst file capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "title; summary; front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "This roadmap item covers GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "Roadmap item 485755 covers the same read-only PST contact feature for Worldwide.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "485755: \"title\": \"Outlook: Read-only access to contacts within a PST file in new Outlook for Windows\"; \"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The Worldwide item has an August CY2025 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "485755: \"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters",
+      "type": "default",
+      "claim": "PST support is enabled by default without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Outlook Data File (.pst) support is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model and notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is an included option in new Outlook, whose organisational desktop use requires a plan including desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has published no licence requirement specific to reading PST contacts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook PST contacts license price'. Opened licensing-options, policy-management, control-pst-use and the release notes; these give the product licence requirement, not a separate PST-contact licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for reading PST contacts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook PST contacts separate license pricing meter OutlookDataFile Exchange admin center contacts policy'. Opened licensing-options, policy-management and control-pst-use; no separate PST-contact meter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for reading PST contacts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook PST contacts license price' and 'new Outlook PST contacts separate license pricing meter'. Opened licensing-options and the cited PST policy and release-note pages; no separate charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing page requires Frontline-licensed users to use web and mobile Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The January 2025 release notes described first-phase PST support as read-only access to mail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new#january-28-2025",
+      "quote": "The first-phase PST (also known as Outlook Data File) support in the new Outlook for Windows provides read-only access to Mail items within .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That January 2025 preview did not allow access to contacts saved in PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new#january-28-2025",
+      "quote": "All Calendar, Contacts, and Tasks data saved in the .pst files are still there, but they can't be accessed in this preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The August 22, 2025 Targeted Release notes list read-only PST contacts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "August 22, 2025\nVersion: 20250815005.12\nPST: Contacts (read only): Access existing contacts in a PST file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The Government Cloud release notes list PST people details on profile cards for GCC and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "[GCC, DoD] Profile cards in the new Outlook for Windows display people details stored in PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "PST files provide a local data store outside the server mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan",
+      "quote": "The Microsoft Exchange Server 4.0 team created .pst files to let users maintain a copy of their messages on their local computers.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan to sources for the local-storage premise."
+    },
+    {
+      "n": 23,
+      "where": "summary; Why it matters; Risk assessment; Governance guidance; controls[0].governs",
+      "type": "applicability",
+      "claim": "The OutlookDataFile mailbox policy can disable or limit PST support in new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Admins can disable or limit Outlook Data File (.pst) support in the new Outlook for Windows. It can be done with the OutlookDataFile mailbox policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Risk assessment: Security & identity; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "New Outlook enforces the OutlookDataFile policy of the primary account only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "The new Outlook for Windows only enforces the OutlookDataFile mailbox policy of the primary account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The documented GPO and OCT PST registry controls are intended for classic Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "The Group Policy (GPO) and the Office Customization Tool (OCT) registry keys that are described in this article are intended to control PST behavior in classic Outlook for Windows only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "New Outlook relies on classic Outlook's MAPI components to interact with PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "This is because new Outlook for Windows currently relies on classic Outlook's MAPI components to interact with PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "PSTDisableGrow set to 1 can override the Exchange Online policy for PST actions in some situations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "However, if the PSTDisableGrow registry entry is set to 1, it might override the Exchange Online policy for PST file actions in new Outlook clients, in some situations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "An Exchange admin center setting for OutlookDataFile is not documented at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'OutlookDataFile Exchange admin center'. Opened policy-management, control-pst-use and configure-outlook-web-app-mailbox-policy-properties; the documented PST control is PowerShell, with no EAC PST setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -OutlookDataFile Deny restricts the identified policy's PST operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... Deny: Users can't open new .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, or copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Why it matters",
+      "type": "default",
+      "claim": "Allow is the default OutlookDataFile value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value. Users can open .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, and copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "The documented restriction values are NoExport, NoExportNoGrow, NoExportNoOpen, NoExportNoOpenNoGrow and Deny.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Valid values are: ... NoExport: ... NoExportNoGrow: ... NoExportNoOpen: ... NoExportNoOpenNoGrow: ... Deny:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note",
+      "type": "availability",
+      "claim": "OutlookDataFile is an Exchange Online-only parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Applicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].ui; Governance guidance",
+      "type": "admin-path",
+      "claim": "The primary-account policy is at Microsoft Intune admin center > Apps > Policies for Microsoft 365 apps > Require the Primary Account to match the Windows signed-in account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Navigate to the Microsoft Intune admin center. Select Apps > Policies for Microsoft 365 apps. Select the Require the Primary Account to match the Windows signed-in account policy and configure it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Setting outlookforwindowsprimaryaccountmustmatchdevicesigninaccount to 1 under HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\outlook configures the primary-account requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Navigate to HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\outlook. Set the value of the outlookforwindowsprimaryaccountmustmatchdevicesigninaccount parameter to 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Risk assessment: Security & identity; Governance guidance",
+      "type": "applicability",
+      "claim": "Microsoft says to require the primary account to match Windows sign-in so the organisation's mailbox policy is respected on managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "To ensure that your organization’s OwaMailboxPolicy is being respected in new Outlook on managed devices, administrators must set the policy to require that new Outlook’s primary account matches the account used to sign in to Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].ui and api; controls[2].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no separate UI or automation switch specific to contacts within PST files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook PST contacts policy OutlookDataFile' and 'Set-OwaMailboxPolicy OutlookDataFile Allow Deny NoExport primary account'. Opened the cmdlet reference and PST policy pages; the supported control and its values govern PST files, not individual item types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-OwaMailboxPolicy in Exchange Online PowerShell can retrieve the policies for inspection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "To view an Outlook on the web mailbox policy, use the following syntax: Get-OwaMailboxPolicy [-Identity \"<Policy Name>\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Configuration permissions",
+      "type": "role",
+      "claim": "The policy procedure directs administrators to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Changes to Outlook on the web mailbox policies can take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft names OutlookDataFile as the only supported way to control or restrict PST access in new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "The only supported way to control or restrict access to PST files in new Outlook is to set the OwaMailboxPolicy OutlookDataFile parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Open questions: GCC first-delivery build",
+      "type": "absence",
+      "claim": "The Government Cloud release notes do not identify which build first delivered read-only PST contact access.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'release-notes-outlook-new-gc contacts PST'. Opened and searched Government Cloud release notes: December 5, 2025, version 20251128003.09 lists 'Contacts from PST files now appear in the People Hub', without identifying the first read-only access build.",
+      "severity": "minor",
+      "fix": "Replace the final sentence of this open question with: 'The Government Cloud release notes list PST contacts in the People Hub on December 5, 2025 (version 20251128003.09), but do not identify the first build for read-only contact access.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T07:53:40.571Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=485756",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "What users can do with .pst files in new Outlook: open, import, export and copy",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether new Outlook's primary account must match the Windows signed-in account",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Policies for Microsoft 365 apps",
+          "Require the Primary Account to match the Windows signed-in account"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether new Outlook's primary account must match the Windows signed-in account",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "token": "Registry: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\outlook,",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

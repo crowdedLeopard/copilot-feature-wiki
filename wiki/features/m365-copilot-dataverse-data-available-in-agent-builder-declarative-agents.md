@@ -126,15 +126,17 @@ changes:
     note: "Added the Dataverse Web API SaveSettingValue action for the app-level setting; qualified the licensed-user charging paragraph by harness; removed a checklist step with no matching control row."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 86
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0

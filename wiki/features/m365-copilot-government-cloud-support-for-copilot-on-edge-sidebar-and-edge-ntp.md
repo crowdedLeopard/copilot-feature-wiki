@@ -101,15 +101,17 @@ changes:
     note: "Corrected the page-content scope (Office documents and embedded Office documents in SharePoint are not supported) and the arrival behaviour in government tenants; noted the new tab page FAQ; removed two checklist steps without table rows."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 74 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 76
+  claims: 74
+  confirmed: 74
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -205,8 +207,9 @@ cost: Low. Copilot Chat (Basic) is included with eligible Microsoft 365 licences
 impact: High. Where the toolbar policy is left unconfigured, Edge shows Copilot in the toolbar for Entra ID profiles, so most Edge users in a government tenant could see the side pane once support arrives.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Meter / absence: Microsoft documents no meter for Copilot Chat in Edge or the Copilot new tab page at the time of writing. | Found: Searched: Copilot Chat Edge new tab page meter billing credits basic chat free government rollout 582706; read Copilot overview, pay-as-you-go meters, usage-based billing excerpts and new tab guide; no entry-point-specific meter found, but agents and Cowork have billing rules. | Fix: Replace the Meter bullet with 'Microsoft documents no separate meter specific to these Edge entry points at the time of writing (December 2026).' This keeps the verified absence narrow and does not imply that services reached through the side rail are unmetered.
+- [supported, minor] Why it matters: government-cloud processing; Open questions / behaviour: The government overview says Copilot prompts, responses and generated content stay in the government cloud. | Found: Prompts, responses, and generated content stay in the government cloud. | Fix: Keep the attribution, but append: 'Microsoft separately documents an exception: enabling Anthropic models for non-federal GCC customers processes Customer Data outside the FedRAMP-authorized U.S. Government cloud.' Cite https://learn.microsoft.com/copilot/implement/anthropic-non-federal-gcc, which says 'When enabled, these Anthropic AI models process Customer Data outside Microsoft’s FedRAMP-authorized U.S. Government cloud.' Keep the advice to confirm the Edge surfaces' processing boundaries; do not imply those models are documented for Edge. | Source: https://learn.microsoft.com/copilot/plan/gov-overview
+- [supported, minor] Cost and licensing: Meter / absence: Microsoft documents no meter for Copilot Chat in Edge or the Copilot new tab page at the time of writing. | Found: Searched: Copilot Chat Edge Copilot new tab page government licensing pricing meter Copilot Credits billing; read overview, new tab guide and pay-as-you-go meters; no separate Edge-entry-point meter found, but agents and Cowork have billing rules. | Fix: Replace the Meter bullet with: 'Microsoft documents no separate meter specific to these Edge entry points at the time of writing (December 2026).' This avoids implying that agents or Cowork reached through the side rail are unmetered.
 -->

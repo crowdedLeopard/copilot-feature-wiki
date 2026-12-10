@@ -1,0 +1,521 @@
+{
+  "slug": "microsoft-teams-add-breakout-room-participants-in-bulk-using-csv",
+  "roadmapId": 559387,
+  "title": "Microsoft Teams: assign breakout room participants in bulk from a CSV file",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 37: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 10)"
+    ]
+  },
+  "counts": {
+    "claims": 38,
+    "confirmed": 34,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 2,
+    "minor": 1
+  },
+  "summary": "Microsoft Learn already announces CSV assignment, contrary to the statement that Learn does not describe it. The claims that the file is built outside Teams and that access and the attendee experience remain unchanged also exceed the published evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The feature supports bulk breakout room participant assignment using a CSV file.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Support for bulk breakout room participant assignment using a CSV file, helping organizers save time when setting up breakout rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope: Who",
+      "type": "record",
+      "claim": "The roadmap describes the capability as helping meeting organisers set up breakout rooms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "helping organizers save time when setting up breakout rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: platforms; summary; What's changing; Scope; Risk assessment",
+      "type": "record",
+      "claim": "Desktop is the only platform listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope: Release",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud the roadmap lists.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-01T23:03:18.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-01T23:03:18\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the CSV assignment feature yet.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026",
+      "quote": "Add breakout room participants in bulk using CSV: This feature enables support for bulk breakout room participant assignment using a CSV file, helping organizers save time when setting up breakout rooms.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of that paragraph with: 'Microsoft Learn's June 17, 2026 Teams admin release notes also announce bulk breakout room participant assignment using a CSV file, but give no file-format or upload instructions.' Cite https://learn.microsoft.com/officeupdates/teams-admin#june-17,-2026."
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the expected CSV layout or a template.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"breakout rooms\" \"CSV\" \"format\"; Teams breakout CSV file retention unmatched names columns co-organizers upload default. Opened Teams admin release notes and Manage breakout rooms in Microsoft Teams; neither supplies an assignment CSV layout or template.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not documented which columns or participant identifiers the assignment CSV contains.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Opened Teams admin release notes and Manage breakout rooms in Microsoft Teams; no assignment CSV columns or identifiers were specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Whether co-organisers can upload the assignment CSV is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Opened Teams admin release notes and Manage breakout rooms in Microsoft Teams; neither describes co-organiser CSV-upload permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Scope: Who; Open questions",
+      "type": "absence",
+      "claim": "Whether breakout room managers can upload the assignment CSV is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Opened Manage breakout rooms in Microsoft Teams: managers can assign participants, but CSV upload is not described; Teams admin release notes give no manager-specific CSV permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how CSV rows that do not match meeting participants are handled.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout CSV file retention unmatched names columns co-organizers upload default; Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Opened Teams admin release notes and Manage breakout rooms; neither describes CSV mismatch handling.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default availability of the CSV option on arrival is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"breakout rooms\" \"CSV\" \"default\"; Teams breakout rooms CSV upload bulk assign participants format co-organizers default licensing charge policy. Read roadmap, Teams admin release notes, settings reference and Manage breakout rooms; none states the CSV option's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether Teams retains the assignment CSV after upload.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Opened Teams admin release notes and Manage breakout rooms in Microsoft Teams; neither states retention of the uploaded assignment file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description concerns assigning participants to rooms, not changes to meeting admission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Support for bulk breakout room participant assignment using a CSV file, helping organizers save time when setting up breakout rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes CSV-based assignment and does not describe automatic actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Support for bulk breakout room participant assignment using a CSV file, helping organizers save time when setting up breakout rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Organisers already have breakout room creation and management functionality.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
+      "quote": "Breakout rooms | No control | Can create and manage breakout rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "CSV assignment does not change who can attend or what participants can reach and gives no new access.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV upload bulk assign participants format co-organizers default licensing charge policy. Read roadmap, Teams admin release notes and Manage breakout rooms; they describe assignment but do not establish unchanged access or admission semantics for CSV imports.",
+      "severity": "major",
+      "fix": "Replace 'assigning people from a file changes how the rooms are filled, not who can attend or what they can reach' with 'the roadmap describes a new way to assign participants to rooms'. Remove 'it gives no new access' from the risk rationale."
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The organiser's assignment CSV is a participant list built outside Teams.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"breakout rooms\" \"CSV\" \"format\"; Teams breakout rooms CSV file upload retained retention co-organizer manager columns mismatch. Read roadmap, Teams admin release notes and Manage breakout rooms; none specifies where the assignment file is created.",
+      "severity": "major",
+      "fix": "Remove 'An organiser's CSV file is a list of meeting participants built outside Teams.' Retain the following sentence identifying the undocumented file contents and retention."
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Scope: Limits",
+      "type": "behaviour",
+      "claim": "Breakout rooms are supported in meetings and events with up to 1,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+      "quote": "Users can use breakout rooms in meetings and events with up to 1,000 attendees. If the number of attendees increases to above 1,000, breakout rooms aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in the existing Teams meeting entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. | Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists Meetings for Teams Business and Enterprise plans, GCC, GCC High, DoD and Education.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The feature comparison lists breakout rooms as available in meetings without a Teams Premium marker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+      "quote": "| Breakout rooms | Image of a checkmark for yes.^4^ | Image of a checkmark for yes.^4^ | Image of a x for no. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to CSV assignment is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"breakout rooms\" \"CSV\" \"license\"; Teams breakout rooms CSV assignment price meter charge licensing. Read Teams service description, meetings/events comparison and Teams admin release notes; no CSV-specific entitlement was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or charge specific to CSV assignment.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV assignment price meter charge licensing; Teams breakout rooms CSV upload bulk assign participants format co-organizers default licensing charge policy. Read Teams service description, feature comparison and admin release notes; no CSV meter or charge was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].ui; summary; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center toggle is documented for AllowBreakoutRooms; the settings reference labels it PowerShell-only.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"AllowBreakoutRooms\" \"admin center\". Opened settings-policies-reference: 'PowerShell-only audio & video meeting policies' includes 'AllowBreakoutRooms | True'. Also opened plan-meetings, which lists Breakout rooms as 'No control' for admins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowBreakoutRooms $false disables breakout rooms for the specified meeting policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set-CsTeamsMeetingPolicy\n[[-Identity] <XdsIdentity>]\n[-AllowBreakoutRooms <Boolean>]\nSet to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.\n-Identity: Specify the name of the policy being created.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Scope: Policy; Governance controls",
+      "type": "default",
+      "claim": "AllowBreakoutRooms defaults to True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -AllowBreakoutRooms\nSet to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.\n| Default value: | True |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].governs and scope; Scope: Policy; Governance controls",
+      "type": "applicability",
+      "claim": "AllowBreakoutRooms controls breakout room availability for meetings created by users assigned the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-teams-resources",
+      "quote": "| AllowBreakoutRooms | Write | Boolean | Determines whether or not meetings created by users with this policy are able to utilize the Breakout Rooms feature. | - |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; summary; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "AllowBreakoutRooms enables or disables breakout rooms as a whole rather than only CSV assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "Set to true to enable Breakout Rooms, set to false to disable the Breakout Rooms functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: final sentence",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy belongs to the MicrosoftTeams PowerShell module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "# Set-CsTeamsMeetingPolicy\n- Module:\n    - MicrosoftTeams PowerShell module",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].ui and api; summary; Governance controls; front matter: changes",
+      "type": "absence",
+      "claim": "No separate admin UI or automation setting for CSV assignment is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams breakout rooms CSV assignment upload separate admin setting Set-CsTeamsMeetingPolicy Microsoft Graph. Read settings-policies-reference, Set-CsTeamsMeetingPolicy, utcm-teams-resources and Teams admin release notes; found AllowBreakoutRooms but no separate CSV assignment setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: Plan for Teams meetings comparison",
+      "type": "behaviour",
+      "claim": "Plan for Teams meetings lists breakout rooms as No control for admins, unlike the policy and cmdlet references.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-meetings",
+      "quote": "| Breakout rooms | No control | Can create and manage breakout rooms. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Only organisers using CSV notice the change and attendees see the same breakout room experience.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"breakout\" \"CSV\"; Teams breakout rooms CSV upload bulk assign participants format co-organizers default licensing charge policy. Read roadmap, Teams admin release notes and Manage breakout rooms; none establishes unchanged attendee experience for CSV assignment.",
+      "severity": "minor",
+      "fix": "Replace the impact rationale with: 'Low. The roadmap describes a convenience for organisers setting up breakout rooms using a CSV file.'"
+    },
+    {
+      "n": 38,
+      "where": "Why it matters: No source says existing breakout room behaviour changes",
+      "type": "absence",
+      "claim": "The sources do not announce a replacement or change to existing breakout room behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"breakout\" \"CSV\"; \"breakout rooms\" \"CSV\" \"default\". Read roadmap, Teams admin release notes, Plan for Teams meetings and Manage breakout rooms; found the added CSV capability but no announcement replacing existing breakout room behaviour.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T07:53:31.242Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559387",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/plan-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-teams-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-teams-resources#meetingpolicy-resource-type",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether meetings created by users with the policy can use breakout rooms",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

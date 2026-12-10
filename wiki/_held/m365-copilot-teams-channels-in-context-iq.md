@@ -90,18 +90,20 @@ changes:
     note: "Corrected: the owner reminder now covers only members with a Microsoft Copilot licence and Work IQ turned on and no longer promises whole-channel summaries; the licence is no longer called the only lever."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 38 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
-  unconfirmed: 1
+  claims: 38
+  confirmed: 36
+  unconfirmed: 2
   contradicted: 0
-  attempts: 0
+  attempts: 1
   hash: "00fae8c05cea75704c77ab766ded3d39"
 ---
 
@@ -191,8 +193,9 @@ cost: Low. Comes with the Microsoft Copilot licence; Microsoft publishes no sepa
 impact: Medium. Microsoft Copilot licence holders using Copilot Chat on the web notice a Channels tab; unlicensed Copilot Chat users see no change and can still reference only files.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: Channel selection makes it easier to summarise a long channel history in a single prompt, including private and shared channels. | Found: Searched: "Copilot Chat" "channel" "entire history" summarize Context IQ; "Microsoft 365 Copilot" "Context IQ" "channel" "summarize". Read Context IQ support and March 10 release notes; they document channel-grounded questions, not long-history summarisation in one prompt. | Fix: Replace 'What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt.' with 'What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included.'
+- [unsupported, major] Why it matters / behaviour: Channel selection makes it easier to summarise a long channel history in a single prompt and read that history in bulk. | Found: Searched: Copilot Chat Context IQ Teams channel history summary limitations; "Copilot Chat" "channel" "entire history" "Context IQ" summarize. Opened the Context IQ support article and release notes; neither documents long-history summarisation in one prompt. | Fix: Replace 'What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt.' with 'What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included.' Replace 'becomes easier to read in bulk' with 'becomes easier to reference in a prompt'.
+- [unsupported, blocker] rationale: cost / cost: The only new cost is help desk and adoption time. | Found: Searched: Copilot Chat Teams channel references pricing billing; "Context IQ" "Teams channels" "charge" "meter". Read Context IQ support, licence options and pay-as-you-go overview/meters; no passage guarantees that staff time is the only incremental cost. | Fix: Replace 'The only new cost is help desk and adoption time.' with 'Plan for help desk and adoption time.' Retain the preceding, narrower statement that Microsoft publishes no separate charge or meter for channel references.
 -->

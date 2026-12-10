@@ -1,0 +1,584 @@
+{
+  "slug": "outlook-add-attachments-while-offline-in-the-new-outlook-for-windows",
+  "roadmapId": 496371,
+  "title": "Outlook: add attachments to emails while offline in new Outlook for Windows",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The release history and documented mailbox-policy commands check out. The licensing explanation omits Microsoft's multiple-account exception and could lead administrators to buy desktop-app licences for secondary accounts that do not need them.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "New Outlook for Windows supports adding attachments while drafting email without an internet connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will now be able to add attachments while drafting your email without an internet connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\", \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: products",
+      "type": "record",
+      "claim": "The feature belongs to Outlook and concerns new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: add attachments while offline in the new Outlook for Windows\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on July 13, 2026 at 23:07:14.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-13T23:07:14\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The November 14, 2025 Targeted Release notes list adding attachments when composing offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "## November 14, 2025\n\n*Version: 20251031008.24*\n\n- **Offline:** add attachments when composing emails offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "That Targeted Release entry has version 20251031008.24.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "## November 14, 2025\n\n*Version: 20251031008.24*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The May 29, 2026 Standard Release notes list attachments and inline images while composing offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## May 29, 2026\n\n- You can now add attachments and inline images while composing email offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The June 20, 2025 Targeted Release notes previously added opening and saving received attachments offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "## June 20, 2025\n\n*Version: 20250613016.10*\n\n- **Open attachments while offline:** We're adding more functionality to offline mode in new Outlook for Windows. You're now able to open and save attachments from your email without an internet connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; Why it matters",
+      "type": "availability",
+      "claim": "The feature arrives automatically with the app rather than requiring a separate administrator deployment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Features in these notes roll out to all versions automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: defaultState; controls[0].note; What's changing",
+      "type": "default",
+      "claim": "Offline capabilities are on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "By default, offline capabilities are turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Users can turn permitted offline capabilities on or off at Settings > General > Offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "When offline capabilities are available, users can turn offline capabilities on or off themselves in the Outlook at Settings > General > Offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Offline capabilities include saving items to the local device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "including saving items to the local device (view items without an internet connection)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "With OfflineEnabledWin set to $false, no items are saved to the user's device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$false: Users can't manage offline capabilities in Outlook. No items are saved to the user's device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Setting OfflineEnabledWin to $false deletes previously saved items.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Previously save items are deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "The EAC route to the documented Offline access section is Roles > Outlook web app policies > policy > Details > Access > Manage access > Edit access > Offline access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... Access: Select Manage access. In the Edit access flyout that opens, the available settings are visible in the following sections: ... Offline access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].api; Governance guidance",
+      "type": "command",
+      "claim": "Exchange PowerShell supports Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OfflineEnabledWin $false.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The OfflineEnabledWin parameter specifies whether offline capabilities are available in Outlook (formerly known as the new Outlook for Windows) ... $false: Users can't manage offline capabilities in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Exchange PowerShell supports Set-OwaMailboxPolicy -Identity <PolicyIdentity> -AttachmentsOfflineEnabledWin $false to disable offline access to file attachments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The AttachmentsOfflineEnabledWin parameter specifies whether file attachments are available for offline use in Outlook (formerly known as the new Outlook for Windows). ... $false: Users can't access file attachments while working offline in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note",
+      "type": "availability",
+      "claim": "AttachmentsOfflineEnabledWin is available only in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "### -AttachmentsOfflineEnabledWin\n\n> \n> Applicable: Exchange Online\n\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note",
+      "type": "default",
+      "claim": "AttachmentsOfflineEnabledWin defaults to $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "$true: Users can access file attachments while working offline in Outlook. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "AttachmentsOfflineEnabledWin applies only when offline capabilities are enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "This parameter only applies when offline capabilities are enabled in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "OfflineEnabledWin $false disables offline file attachments even if AttachmentsOfflineEnabledWin is $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "If the OfflineEnabledWin parameter is set to $false, offline file attachments are disabled even if AttachmentsOfflineEnabledWin is set to $true.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The reference does not explicitly say whether AttachmentsOfflineEnabledWin also governs adding attachments to drafts offline.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'AttachmentsOfflineEnabledWin composing adding attachments draft offline'; read both offline parameter sections in Set-OwaMailboxPolicy and Policy Management in new Outlook for Windows. They describe availability and access, not adding attachments to drafts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "No admin-centre option specifically for offline attachments is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook offline attachments Exchange admin center Offline access AttachmentsOfflineEnabledWin UI' and 'site:learn.microsoft.com \"AttachmentsOfflineEnabledWin\" \"admin center\"'; read EAC policy properties and Outlook policy management; neither names such a UI setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Mailbox-policy changes can take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "The default Exchange Online Outlook on the web mailbox policy is named OwaMailboxPolicy-Default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "In Exchange Online, the default Outlook on the web mailbox policy is named OwaMailboxPolicy-Default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Who configures it",
+      "type": "role",
+      "claim": "Microsoft directs administrators to the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online for required permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-OwaMailboxPolicy retrieves mailbox-policy settings for inspection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "To view an Outlook on the web mailbox policy, use the following syntax:\n\nGet-OwaMailboxPolicy [-Identity \"<Policy Name>\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model; licensing.notes",
+      "type": "licensing",
+      "claim": "The feature is included within new Outlook's existing desktop-app licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Using an organisational email account in new Outlook requires that account to have a plan including desktop Microsoft 365 apps.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
+      "severity": "blocker",
+      "fix": "After the first Licence sentence, add: 'For multiple-account use, once an account with a qualifying desktop-app licence is added, secondary accounts can use plans without desktop apps, such as Business Basic or E1.' In Scope, replace 'with an account licensed as above' with 'with a qualifying desktop-app licence on at least one account, including eligible secondary accounts'. Keep the Frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options."
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "Business Standard, Business Premium, Office 365 E3, Microsoft 365 E3 and Microsoft 365 E5 include desktop apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "These Microsoft 365 and Office 365 subscriptions include the desktop apps. ... Microsoft 365 Business StandardMicrosoft 365 Business Premium ... Office 365 E3Office 365 E5Microsoft 365 E3Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Frontline licence users are required to use web and mobile Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter; licensing.notes; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence, meter or charge for attaching files offline.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook add attachments composing offline license price meter charge'; read Understand licensing in new Outlook for Windows and the Targeted and Standard Release notes. These document app licensing and the feature, not a feature-specific licence, meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because this is an option within the already licensed desktop app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Learn does not specify the storage location for an offline draft and its newly added attachments pending reconnection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'new Outlook offline drafts attachments stored local device connection returns' and 'site:learn.microsoft.com/microsoft-365-apps/outlook \"offline\" \"draft\" \"stored\"'; read offline policy references and release notes; no specific draft/attachment storage location found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The release-note entries for this feature describe no new account, permission or sign-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now add attachments and inline images while composing email offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature is described as users adding attachments while composing, not as autonomous activity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "**Offline:** add attachments when composing emails offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].governs; Scope; Risk assessment: Change & support; rationale: risk",
+      "type": "applicability",
+      "claim": "OfflineEnabledWin is an existing mailbox-policy control that can block new Outlook for Windows from being used offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "The OfflineEnabledWin parameter on the Set-OwaMailboxPolicy cmdlet allows or blocks the new Outlook for Windows from being used offline.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T07:53:39.847Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496371",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether new Outlook for Windows can be used offline at all (existing control)",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Details",
+          "Access",
+          "Manage access",
+          "Edit access",
+          "Offline access"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether new Outlook for Windows can be used offline at all (existing control)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether file attachments are available offline in new Outlook for Windows",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

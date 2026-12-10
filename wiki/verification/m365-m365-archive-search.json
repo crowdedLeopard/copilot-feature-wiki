@@ -4,10 +4,10 @@
   "title": "Microsoft 365 Archive: find archived SharePoint and OneDrive content in end-user search",
   "status": "held",
   "date": "2026-12-10",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 2,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "hold",
@@ -16,47 +16,36 @@
     "reason": "failed",
     "since": "2026-12-10",
     "reasons": [
-      "1 blocking finding (claim 37)"
+      "1 blocking finding (claim 28)"
     ]
   },
   "counts": {
-    "claims": 56,
-    "confirmed": 53,
-    "unconfirmed": 2,
+    "claims": 61,
+    "confirmed": 60,
+    "unconfirmed": 0,
     "contradicted": 1,
     "blocker": 1,
-    "major": 2,
-    "minor": 4
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: the briefing incorrectly says archived content exists only while Archive is enabled. Microsoft says existing content stays archived and can still be reactivated after Archive or its billing is turned off. The search filters and listed control paths and commands are otherwise supported.",
+  "summary": "Hold: the blanket statement that administrators have no setting to remove archived content from end-user search is too broad. Microsoft documents Restricted Content Discovery for SharePoint-site content in organization-wide search, a class that includes file-level archived content; the absence should be narrowed to a dedicated archive-search tenant switch.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products, roadmapId",
+      "where": "front matter: status; What's changing",
       "type": "record",
-      "claim": "This briefing covers Microsoft 365 Archive Search, roadmap item 494999, for Microsoft 365.",
+      "claim": "The roadmap item is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"id\": 494999, \"title\": \"Microsoft 365: M365 Archive Search\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing",
-      "type": "record",
-      "claim": "The roadmap status is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -64,7 +53,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is July CY2025.",
@@ -75,10 +64,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -86,7 +75,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -97,7 +86,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -108,30 +97,52 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "The roadmap describes end-user search as helping users identify which site needs reactivation.",
+      "claim": "The roadmap describes end-user search as a way to identify which archived site needs reactivation.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "making archived data searchable by end users so they can identify which site needs to be reactivated.",
+      "quote": "This feature aims to improve productivity by making archived data searchable by end users so they can identify which site needs to be reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft 365.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft 365 Archive is a cold storage tier for inactive SharePoint files and sites.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-07-28T22:43:45.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
-      "quote": "SharePoint stores archived files and sites in its cold storage tier.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-07-28T22:43:45\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Archive is a cold storage tier for inactive SharePoint files and sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Microsoft 365 Archive allows you to retain inactive data by moving it into a cold storage tier within SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
       "type": "behaviour",
       "claim": "End users can find site-level and file-level archived content through SharePoint and OneDrive search.",
       "status": "supported",
@@ -141,21 +152,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "summary; What's changing; Risk assessment; Scope; controls[1].note; rationale: risk",
       "type": "behaviour",
-      "claim": "Archived search results are permission-trimmed as for active content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
-      "quote": "The results follow permission trimming and will still search the contents of files, exactly as search works for active content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters; Risk assessment",
-      "type": "behaviour",
-      "claim": "Search examines the contents of archived files, as it does active files.",
+      "claim": "Archived search results are permission-trimmed as active-content search results are.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
       "quote": "The results follow permission trimming and will still search the contents of files, exactly as search works for active content.",
@@ -164,20 +164,20 @@
     },
     {
       "n": 13,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "OneDrive web search provides an Archived pill for archived results.",
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Archived documents can match searches on their contents.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
-      "quote": "In OneDrive web search, users can select the \"Archived\" pill to return archived results.",
+      "quote": "The results follow permission trimming and will still search the contents of files, exactly as search works for active content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Governance guidance: At rollout",
-      "type": "admin-path",
-      "claim": "SharePoint web search includes archived content through File type > Archived.",
+      "where": "front matter: defaultState; What's changing; controls[1].note",
+      "type": "default",
+      "claim": "Archived search is user-opt-in: users choose the Archived filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
       "quote": "In SharePoint web search, users can choose to include archived content by selecting the \"Archived\" option under the File type dropdown.",
@@ -186,53 +186,20 @@
     },
     {
       "n": 15,
-      "where": "What's changing; Risk assessment; Scope",
-      "type": "role",
-      "claim": "A user with read access can reactivate an individually archived file.",
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "OneDrive web search offers an Archived pill to return archived results.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
-      "quote": "If a file is archived, any user with read access can reactivate the file to regain full access.",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
+      "quote": "In OneDrive web search, users can select the \"Archived\" pill to return archived results.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing; Risk assessment; Scope; Governance guidance; rationale: risk",
-      "type": "role",
-      "claim": "Archived site content requires an administrator to reactivate the site before users can access it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
-      "quote": "Content that is part of an archived site requires a SharePoint administrator to reactivate before it can be accessed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "What's changing; Governance guidance: At rollout",
       "type": "behaviour",
-      "claim": "Individual file reactivation can take up to 24 hours.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
-      "quote": "Reactivation can take up to 24 hours to complete.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Why it matters; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Archived content is not used by Microsoft Copilot.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
-      "quote": "Does archived content get returned in Microsoft Copilot queries? No, archived content isn't used by Microsoft Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: defaultState; What's changing; Why it matters; controls[1].note",
-      "type": "default",
-      "claim": "Archived results are user-opt-in through a user-selected search filter.",
+      "claim": "SharePoint web search offers Archived under the File type dropdown.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
       "quote": "In SharePoint web search, users can choose to include archived content by selecting the \"Archived\" option under the File type dropdown.",
@@ -240,139 +207,51 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[1].ui and api; summary; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant admin UI or automation switch is documented for suppressing archived results in end-user search.",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Autonomy & actions; Scope: Roles",
+      "type": "role",
+      "claim": "A user with read access can reactivate a file archived at file level.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Archive end user search disable Archived filter tenant setting Set-SPOTenant includeHiddenContent. Opened Archive search overview, FAQ, manage and Graph search-concept-files; found user filters and a per-query API option, not a tenant search switch.",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "Any user with read access to an archived file is able to reactivate it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment; Governance guidance: At rollout; rationale: risk",
+      "type": "role",
+      "claim": "Content in an archived site needs a SharePoint administrator to reactivate the site before users can access it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/search/m365-archive-search-overview",
+      "quote": "Content that is part of an archived site requires a SharePoint administrator to reactivate before it can be accessed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Reactivating an archived file can take up to 24 hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "If a file is archived, any user with read access can reactivate the file to regain full access. Reactivation can take up to 24 hours to complete.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Archived content is not used by Microsoft Copilot or returned in its queries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "Does archived content get returned in Microsoft Copilot queries? No, archived content isn't used by Microsoft Copilot.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Archive uses consumption-based pay-as-you-go billing linked to an Azure subscription.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
-      "quote": "Before you can use Microsoft 365 Archive, you must first link your Azure subscription in pay-as-you-go billing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "cost",
-      "claim": "Archive storage is billed by the gigabyte archived.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
-      "quote": "Microsoft 365 Archive is billed based on the number of gigabytes (GB) archived.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "cost",
-      "claim": "The SharePoint archive monthly storage meter applies only above the tenant's combined active and archived storage quota threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
-      "quote": "This meter is charged only when archived storage plus active storage in SharePoint exceeds the included or licensed allocated SharePoint storage capacity limit of the tenant.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The Archive FAQ gives archive storage pricing as $0.05/GB/month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
-      "quote": "Storage for archived sites is metered and charged at a $0.05/GB/month rate vs. the normal standard storage rate of $0.20/GB/month.",
-      "severity": "minor",
-      "fix": "Retain the attributed FAQ rate but add: 'The pricing table separately lists eligible education archive storage at $0.02/GB/month against pooled storage.' Cite https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services#storage-services."
-    },
-    {
-      "n": 25,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "The FAQ compares archive pricing with standard storage at $0.20/GB/month.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
-      "quote": "Storage for archived sites is metered and charged at a $0.05/GB/month rate vs. the normal standard storage rate of $0.20/GB/month.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate archived-content search charge is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 Archive\" \"search\" \"price\" charge. Opened archive-pricing, archive-faq and search overview; read the storage-services pricing table search excerpt. These price storage and reactivation, not search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing",
-      "type": "cost",
-      "claim": "A pay-as-you-go billing policy can have a budget and alerts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
-      "quote": "On the Budget page, optionally set a budget and alerts, and then select Next.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Risk assessment; Cost and licensing; Open questions",
-      "type": "date",
-      "claim": "The pricing page says SharePoint archived-content reactivation fees were eliminated on March 31, 2025.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
-      "quote": "The reactivation fee for archived content in SharePoint was eliminated on March 31, 2025.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Cost and licensing",
-      "type": "behaviour",
-      "claim": "The pricing page restricts re-archiving newly reactivated SharePoint content for four months.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
-      "quote": "After that date, reactivating archived content became free of charge, but re-archiving any newly reactivated content is restricted for a four-month period.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment; Open questions",
-      "type": "cost",
-      "claim": "The cmdlet reference disagrees with pricing and says site reactivation after seven days is charged.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
-      "quote": "If a site is reactivated after seven days, any reactivations will be charged and will take time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support",
-      "type": "cost",
-      "claim": "The manage page describes an estimated reactivation price on the confirmation pop-up.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
-      "quote": "If you're trying to reactivate a site from \"Archived\" state, you see a confirmation pop-up that shows an estimated price for reactivation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
       "where": "Why it matters; Cost and licensing; Governance guidance: After rollout; rationale: cost",
       "type": "cost",
       "claim": "Reactivated sites consume active storage quota again.",
@@ -383,10 +262,21 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "controls[0].ui; Governance guidance: Before rollout; rendered controls table",
+      "n": 22,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Archiving does not remedy oversharing in permission-trimmed search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
+      "quote": "Data archived with Microsoft 365 Archive automatically retains the same searchability, security, and compliance standards at a reduced cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Archive can be enabled in Microsoft 365 admin center > Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status.",
+      "claim": "Archive can be enabled in Microsoft 365 admin center at Billing > Pay-as-you-go > Services > Microsoft 365 Archive > Connect a policy > Connection status.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
       "quote": "go to the Services tab and find Microsoft 365 Archive. Select Connect a policy, turn on the Connection status toggle for the billing policy, and then select Save.",
@@ -394,21 +284,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[0].note; rendered controls table",
-      "type": "date",
-      "claim": "The Billing-node flow is documented for new configurations after October 2026.",
+      "n": 24,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No automation operation is documented for turning on the tenant's Microsoft 365 Archive billing connection.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
-      "quote": "For new configurations after October 2026, connect Microsoft 365 Archive to a pay-as-you-go billing policy in Billing > Pay-as-you-go.",
+      "source": null,
+      "quote": "Searched: Microsoft 365 Archive enable disable billing service PowerShell Microsoft Graph API tenant archive billing policy. Opened Archive setup and manage; results documented UI setup and unrelated Backup APIs, not Archive enablement automation.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "controls[0].note; Scope: Roles; rendered controls table",
+      "n": 25,
+      "where": "controls[0].note; Scope: Roles",
       "type": "role",
-      "claim": "SharePoint Administrator or Global Administrator can set up Archive.",
+      "claim": "A SharePoint Administrator or Global Administrator can set up Microsoft 365 Archive.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
       "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up Microsoft 365 Archive.",
@@ -416,43 +306,65 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[0].api; rendered controls table",
+      "n": 26,
+      "where": "controls[0].note",
+      "type": "date",
+      "claim": "The Billing-node connection flow is the documented flow for new configurations after October 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "For new configurations after October 2026, connect Microsoft 365 Archive to a pay-as-you-go billing policy in Billing > Pay-as-you-go. Connecting the policy turns on Archive in this flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; controls[1].api; summary",
       "type": "absence",
-      "claim": "No automation operation is documented for enabling Archive at tenant level.",
+      "claim": "No dedicated tenant-wide UI or automation switch for the Archived end-user search filter is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft 365 Archive enable tenant billing programmatically Graph PowerShell API. Opened archive-setup and archive-manage; search returned site archive operations and unrelated Backup enablement, not an Archive tenant-enablement operation.",
+      "quote": "Searched: Microsoft 365 Archive search disable setting tenant archived results; Archive archived Restricted Content Discovery. Opened Archive search overview, setup, manage, Graph search-concept-files and Restricted Content Discovery; none documents a dedicated tenant Archived-filter switch.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[0].note; Scope: Prerequisite; rendered controls table",
-      "type": "behaviour",
-      "claim": "Archived content exists only once Archive is on, and without Archive enabled there is no archived content to find.",
+      "n": 28,
+      "where": "Why it matters; Governance controls prose; Open questions: discovery controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no admin setting that removes archived content from end-user search.",
       "status": "contradicted",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
-      "quote": "If Microsoft 365 Archive is turned off, or if the associated archive billing subscription is unhealthy or turned off, archived content stays archived. Archived content can still be reactivated.",
+      "source": "https://learn.microsoft.com/sharepoint/restricted-content-discovery",
+      "quote": "Restricted Content Discovery is a site-level setting. When you turn on the setting, Microsoft 365 search systems propagate it so that content from the site doesn't appear in organization-wide discovery experiences.",
       "severity": "blocker",
-      "fix": "Remove 'Archived content, and so this search, exists only once Archive is on' from controls[0].note and the rendered note. Replace Scope's Prerequisite bullet with: 'New archive actions require Microsoft 365 Archive to be enabled and billing healthy; existing archived content stays archived if Archive is turned off.' Cite https://learn.microsoft.com/microsoft-365/archive/archive-pricing."
+      "fix": "Replace the blanket absence in Why it matters and Governance controls with: 'No dedicated tenant-wide Archived-filter switch is documented as of December 2026. Restricted Content Discovery limits discovery of content from selected SharePoint sites in organization-wide search; it does not affect site-context searches or OneDrive sites.' Cite https://learn.microsoft.com/sharepoint/restricted-content-discovery. Replace the Open questions bullet questioning whether any such discovery control governs archived content with that same documented reach, without claiming an archive-specific switch or universal exclusion. Archived files in non-archived SharePoint sites are inside the documented SharePoint-site content scope."
     },
     {
-      "n": 38,
-      "where": "controls[2].api; Governance guidance: At rollout; rendered controls table",
+      "n": 29,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-center UI for the tenant-wide manual file-archive setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: AllowFileArchive admin center tenant manual. Opened Archive manage, setup and FAQ; reviewed Set-SPOTenant search reference excerpt. These document PowerShell for tenant manual file archiving, not an admin-center equivalent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].api; Governance guidance: At rollout; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOTenant -AllowFileArchive $false blocks tenant-wide manual file archiving.",
+      "claim": "Set-SPOTenant -AllowFileArchive $false blocks manual file archiving across the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
-      "quote": "This tenant setting overrides the site-level property with the same name and blocks manual file archiving across the tenant.",
+      "quote": "set the -AllowFileArchive property of the Set-SPOTenant cmdlet to False. This tenant setting overrides the site-level property with the same name and blocks manual file archiving across the tenant.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[2].note; Governance controls; rendered controls table",
+      "n": 31,
+      "where": "controls[2].note; Governance controls prose",
       "type": "behaviour",
-      "claim": "Tenant AllowFileArchive overrides the site-level property of the same name.",
+      "claim": "The tenant AllowFileArchive setting overrides the site-level property of the same name.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
       "quote": "This tenant setting overrides the site-level property with the same name and blocks manual file archiving across the tenant.",
@@ -460,32 +372,21 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[2].note; Governance controls; rendered controls table",
+      "n": 32,
+      "where": "controls[2].note; Governance controls prose",
       "type": "behaviour",
       "claim": "Admin-defined policies can still archive eligible files automatically when manual file archiving is disabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
-      "quote": "Admin-defined policies can still archive eligible files automatically.",
+      "quote": "Admin-defined policies can still archive eligible files automatically. Site-level archive remains available, and existing archived files can still be reactivated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "controls[2].ui; rendered controls table",
-      "type": "absence",
-      "claim": "No admin UI is documented for the tenant-wide manual file archive switch.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"AllowFileArchive\" \"admin center\" tenant manual archive UI. Opened archive-manage and archive-faq; read Set-SPOTenant reference search excerpt. Documentation gives PowerShell settings, not a tenant admin UI.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "controls[3].ui; Governance guidance: After rollout; rendered controls table",
+      "n": 33,
+      "where": "controls[3].ui; Governance guidance: After rollout; Governance controls table",
       "type": "admin-path",
-      "claim": "Site reactivation is documented at SharePoint admin center > Active sites > site > Archive > Reactivate.",
+      "claim": "Site reactivation is at SharePoint admin center > Active sites > site > Archive > Reactivate.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
       "quote": "In the left column, select a site that needs to be reactivated. On the command bar, select Archive. On the Archive pane, select Reactivate.",
@@ -493,10 +394,10 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "controls[3].api; Governance guidance: After rollout; rendered controls table",
+      "n": 34,
+      "where": "controls[3].api; Governance guidance: After rollout; Governance controls table",
       "type": "command",
-      "claim": "Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active reactivates a site.",
+      "claim": "Set-SPOSiteArchiveState -Identity <site-url> -ArchiveState Active reactivates the specified site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
       "quote": "Set-SPOSiteArchiveState https://contoso.sharepoint.com/sites/Marketing -ArchiveState Active\nThis example triggers the reactivation of a site.",
@@ -504,10 +405,10 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[3].note; Governance controls; rendered controls table",
+      "n": 35,
+      "where": "controls[3].note; Governance controls prose",
       "type": "role",
-      "claim": "The site archive state cmdlet requires a SharePoint Online administrator who is also a site collection administrator.",
+      "claim": "Set-SPOSiteArchiveState requires a SharePoint Online administrator who is also a site collection administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
       "quote": "You must be at least a SharePoint Online administrator and be a site collection administrator to run the cmdlet.",
@@ -515,21 +416,32 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "controls[4].api; Governance guidance: Before rollout; rendered controls table",
-      "type": "command",
-      "claim": "Set-SPOTenant -ArchiveRedirectUrl <url> sets the reactivation request destination.",
+      "n": 36,
+      "where": "controls[4].ui; Open questions: request URL; Governance controls table",
+      "type": "absence",
+      "claim": "No SharePoint admin-center UI for configuring the reactivation request URL is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
-      "quote": "This custom URL can be set via a flag (-ArchiveRedirectUrl) in the Set-SPOTenant PowerShell cmdlet starting in version 16.0.23408.12000.",
+      "source": null,
+      "quote": "Searched: ArchiveRedirectUrl admin center. Opened Archive end-user, setup and manage; search results and these pages document Set-SPOTenant -ArchiveRedirectUrl, not an admin-center setting for this URL.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 46,
-      "where": "controls[4].note; rendered controls table",
+      "n": 37,
+      "where": "controls[4].api; summary; Governance guidance: Before rollout; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -ArchiveRedirectUrl <url> sets the tenant's custom reactivation request destination.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "This custom URL can be set via a flag (-ArchiveRedirectUrl) in the Set-SPOTenant PowerShell cmdlet starting in version 16.0.23408.12000.\nSet-SPOTenant -ArchiveRedirectUrl <url>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[4].note; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Configuring the URL displays a Request to reactivate button that can point to a form or ticket system.",
+      "claim": "The configured URL can lead to a form or ticketing system through a Request to reactivate button.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
       "quote": "This can take users to any URL you choose, such as a form, a ticketing system, or other location accessible via a URL. Once configured, users will see a Request to reactivate button when they encounter archived content.",
@@ -537,21 +449,10 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "controls[4].note; Governance guidance: Before rollout; rendered controls table",
+      "n": 39,
+      "where": "controls[4].note; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Multi-geo tenants must configure the request URL for each geo location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
-      "quote": "For a multi-geo tenant, the URL needs to be set for each geo location.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "controls[4].note; Risk assessment; rendered controls table",
-      "type": "default",
-      "claim": "The Request to reactivate button is absent when no redirect URL is configured.",
+      "claim": "The Request to reactivate button is absent when no redirect URL is set.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
       "quote": "The Request to reactivate button won't be visible if a redirect URL is not set.",
@@ -559,30 +460,206 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[4].ui; Open questions; rendered controls table",
+      "n": 40,
+      "where": "controls[4].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Multi-geo tenants must configure the reactivation request URL for each geo location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-end-user",
+      "quote": "For a multi-geo tenant, the URL needs to be set for each geo location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Archive product containing archived search uses a consumption-based pay-as-you-go model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Microsoft 365 Archive follows a pay-as-you-go model, and is configured through the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Archive requires an Azure subscription linked through pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "Before you can use Microsoft 365 Archive, you must first link your Azure subscription in pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "Archive storage is billed by archived gigabytes at a monthly rate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "Microsoft 365 Archive charges you for storage. Storage consumption is charged at a per-GB monthly rate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "cost",
+      "claim": "The SharePoint Archive storage meter is charged only when combined active and archived SharePoint storage exceeds the tenant's allocated storage capacity.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "This meter is charged only when archived storage plus active storage in SharePoint exceeds the included or licensed allocated SharePoint storage capacity limit of the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No SharePoint admin center setting is documented for the reactivation request URL.",
+      "claim": "Microsoft publishes no separate search charge for archived content.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"ArchiveRedirectUrl\" \"admin center\". Opened archive-end-user and archive-manage. The redirect setting is documented through Set-SPOTenant, with no admin UI route found.",
+      "quote": "Searched: Microsoft 365 Archive search price meter. Opened Archive pricing, FAQ, setup and search overview; read Pay-as-you-go services and pricing storage-services search excerpt. These document storage and reactivation charges, not a separate archived-search meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Archive FAQ gives the archived-site storage rate as $0.05/GB/month.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "Storage for archived sites is metered and charged at a $0.05/GB/month rate vs. the normal standard storage rate of $0.20/GB/month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The Archive FAQ compares that rate with $0.20/GB/month for normal standard storage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-faq",
+      "quote": "Storage for archived sites is metered and charged at a $0.05/GB/month rate vs. the normal standard storage rate of $0.20/GB/month.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Budgets and alerts can be configured on the pay-as-you-go billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-setup",
+      "quote": "On the Budget page, optionally set a budget and alerts, and then select Next.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Change & support; Cost and licensing; Open questions: reactivation price",
+      "type": "cost",
+      "claim": "The pricing page says SharePoint archived-content reactivation fees were eliminated on March 31, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "The reactivation fee for archived content in SharePoint was eliminated on March 31, 2025. After that date, reactivating archived content became free of charge",
       "severity": null,
       "fix": null
     },
     {
       "n": 50,
-      "where": "Governance controls",
+      "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "Microsoft Search API includeHiddenContent is a per-query app option rather than a tenant control.",
+      "claim": "The pricing page restricts re-archiving newly reactivated SharePoint content for four months.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/search-concept-files",
-      "quote": "The includeHiddenContent property only works in scenarios with delegated permissions. It isn't applicable for application permissions, where the includeHiddenContent property is automatically set to false.",
-      "severity": "minor",
-      "fix": "Replace 'a per-query option for apps' with 'a per-query option for apps using delegated permissions; it is automatically false with application permissions'. Keep the existing default and tenant-control distinction. Source: https://learn.microsoft.com/graph/search-concept-files."
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "reactivating archived content became free of charge, but re-archiving any newly reactivated content is restricted for a four-month period. This change doesn't apply to OneDrive accounts.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 51,
-      "where": "Governance controls",
+      "where": "Risk assessment: Change & support; Open questions: reactivation price",
+      "type": "cost",
+      "claim": "Contrary to the pricing page, the Set-SPOSiteArchiveState reference says site reactivation after seven days is charged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+      "quote": "If a site is reactivated after seven days, any reactivations will be charged and will take time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "cost",
+      "claim": "The manage page still describes an estimated reactivation price in a confirmation dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-manage",
+      "quote": "If you're trying to reactivate a site from \"Archived\" state, you see a confirmation pop-up that shows an estimated price for reactivation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "New archive actions require Microsoft 365 Archive to be enabled and billing healthy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "New archive actions are blocked until Microsoft 365 Archive is turned on and billing is healthy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Prerequisite",
+      "type": "behaviour",
+      "claim": "Previously archived content stays archived if Microsoft 365 Archive is turned off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/archive/archive-pricing",
+      "quote": "If Microsoft 365 Archive is turned off, or if the associated archive billing subscription is unhealthy or turned off, archived content stays archived. Archived content can still be reactivated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Microsoft Search API includeHiddenContent is a per-query option for including archived content, not a tenant control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/search-concept-files",
+      "quote": "Use the includeHiddenContent property to include hidden content, such as archived content and SharePoint Embedded, in search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "includeHiddenContent works only in delegated-permission scenarios.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/search-concept-files",
+      "quote": "The includeHiddenContent property only works in scenarios with delegated permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "includeHiddenContent is automatically false with application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/search-concept-files",
+      "quote": "It isn't applicable for application permissions, where the includeHiddenContent property is automatically set to false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls prose",
       "type": "default",
       "claim": "includeHiddenContent defaults to false.",
       "status": "supported",
@@ -592,10 +669,10 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "Governance controls",
+      "n": 59,
+      "where": "Governance controls prose",
       "type": "command",
-      "claim": "The Graph beta POST /beta/sites/{site-id}/unarchive operation reactivates an archived site.",
+      "claim": "POST /beta/sites/{site-id}/unarchive reactivates an archived SharePoint site.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta",
       "quote": "Unarchive an archived SharePoint site.\nPOST https://graph.microsoft.com/beta/sites/contoso.sharepoint.com,da60e844-ba1d-49bc-b4d4-d5e36bae9019,712a596e-90a1-49e3-9b48-bfa80bee8740/unarchive",
@@ -603,54 +680,32 @@
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls",
+      "n": 60,
+      "where": "Governance controls prose",
       "type": "role",
-      "claim": "SharePoint Administrator is the least privileged role for Graph site unarchive.",
+      "claim": "SharePoint Administrator is the least privileged role for Graph site unarchive in delegated work or school scenarios.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta",
       "quote": "In delegated scenarios with work or school accounts, the signed-in user must be assigned a supported Microsoft Entra role or a custom role with a supported role permission. SharePoint Administrator is the least privileged role for this operation.",
-      "severity": "minor",
-      "fix": "Change 'for which SharePoint Administrator is the least privileged role' to 'for which SharePoint Administrator is the least privileged role in delegated work or school account scenarios'. Source: https://learn.microsoft.com/graph/api/site-unarchive?view=graph-rest-beta."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 54,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The feature adds no new identity or app access.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: \"Microsoft 365 Archive\" \"search\" \"permissions\" \"identity\". Opened search overview and archive overview; read compliance search excerpt. These establish permission trimming and retained permissions, not the broader identity/app-access assertion.",
-      "severity": "major",
-      "fix": "Replace 'No change: the feature uses the user's existing permissions and adds no new identity or app access' with 'Archived search results follow permission trimming, as for active content.'"
-    },
-    {
-      "n": 55,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Archiving previously hid content from people who had access to it.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Microsoft 365 Archive end user search disable Archived filter tenant setting Set-SPOTenant includeHiddenContent. Opened search overview, FAQ and archive overview and read roadmap description; these describe search capability, not the claimed prior behaviour.",
-      "severity": "major",
-      "fix": "Replace 'Archiving no longer hides content from the people who had access to it' with 'Archived content is discoverable in permission-trimmed SharePoint and OneDrive search results.'"
-    },
-    {
-      "n": 56,
+      "n": 61,
       "where": "Scope: Roles",
       "type": "role",
-      "claim": "SharePoint Administrators and Global Administrators can manage Archive, including site reactivation.",
+      "claim": "SharePoint Administrators and Global Administrators manage Archive, including site reactivation in the SharePoint admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
       "quote": "Microsoft 365 Archive is managed in the SharePoint admin center by SharePoint Administrators or Global Administrators.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoft-365/archive/archive-overview to sources for the general Archive management roles stated in Scope."
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T05:57:18.663Z",
+    "at": "2026-12-10T07:53:26.848Z",
     "summary": {
-      "links": 10,
+      "links": 11,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -706,6 +761,11 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spositearchivestate",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/archive/archive-overview",
         "ok": true,
         "status": 200
       }
@@ -770,5 +830,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-10",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -2,39 +2,33 @@
   "slug": "microsoft-teams-events-in-meet-app-in-teams",
   "roadmapId": 547834,
   "title": "Microsoft Teams: Meet app becomes the Events app for discovering and creating events",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-10",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-10",
-    "reasons": [
-      "4 blocking findings (claims 44, 48, 49, 50)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 57,
-    "confirmed": 53,
+    "claims": 62,
+    "confirmed": 62,
     "unconfirmed": 0,
-    "contradicted": 4,
-    "blocker": 4,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
-    "minor": 1
+    "minor": 0
   },
-  "summary": "The briefing treats event discovery controls and audience rules as undocumented even though Microsoft publishes them. It also omits the grandfathered Teams Premium entitlement, which could lead administrators to buy unnecessary attendee packs.",
+  "summary": "The briefing passes: its roadmap facts, policy paths and PowerShell calls are supported by the sources checked. Microsoft documentation also supports the licensing exception and the qualified description of event discovery.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Governance guidance",
       "type": "behaviour",
-      "claim": "The Teams Meet app is now called the Events app.",
+      "claim": "The Meet app has become the Events app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
@@ -43,9 +37,9 @@
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Why it matters; Risk assessment",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users can discover events across their organisation through the app.",
+      "claim": "The roadmap says users can discover events across their organisation.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now use the Teams Meet app to discover events across their organization",
@@ -56,7 +50,7 @@
       "n": 3,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users can track important upcoming events through the app.",
+      "claim": "The roadmap says users can track important upcoming events.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "track what important events are upcoming",
@@ -67,7 +61,7 @@
       "n": 4,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users can plan and organise their own professional events through the app.",
+      "claim": "The roadmap says users can plan and organise their own professional events.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "plan and organize their own professional events.",
@@ -76,20 +70,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: defaultState; summary; Scope; rationale: risk and impact",
-      "type": "default",
-      "claim": "The default state is on because the Events app is preinstalled for all Teams users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "The app is preinstalled for all Teams users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The Events app is a centralised place to manage digital and hybrid events.",
+      "claim": "The Events app centralises creation, discovery and management of digital and hybrid events.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "The Events app (formerly the Meet app) in Teams provides a centralized way for users in your organization to create, discover, and manage digital and hybrid events.",
@@ -97,10 +80,21 @@
       "fix": null
     },
     {
+      "n": 6,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: risk and impact",
+      "type": "availability",
+      "claim": "The Events app is preinstalled for all Teams users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The app is preinstalled for all Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 7,
       "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
       "type": "behaviour",
-      "claim": "Organisers use a unified flow to choose registration and attendee interaction settings according to capacity and scenario.",
+      "claim": "Organisers use a unified creation flow that includes registration and attendee interaction settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "Organizers use a unified creation flow to configure event settings—such as registration and attendee interaction—based on event capacity and scenario, rather than selecting a fixed event type.",
@@ -109,9 +103,20 @@
     },
     {
       "n": 8,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Organisers choose event settings according to capacity and scenario rather than a fixed event type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Organizers use a unified creation flow to configure event settings—such as registration and attendee interaction—based on event capacity and scenario, rather than selecting a fixed event type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft says the unified flow replaces preset configurations tied to specific event types.",
+      "claim": "The unified creation flow replaces preset configurations tied to specific event types.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "This approach replaces preset configurations tied to specific event types and provides a consistent, flexible experience that enables organizers to tailor events to their audience and goals.",
@@ -119,19 +124,19 @@
       "fix": null
     },
     {
-      "n": 9,
-      "where": "What's changing; Governance controls",
+      "n": 10,
+      "where": "What's changing; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Existing webinar and town hall policies apply to the Events app without a new policy model.",
+      "claim": "Existing webinar and town hall policies continue to govern Events app creation and capabilities without a new policy model.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Existing Teams webinar and town hall policies continue to apply, so admins can control who can create events and which capabilities organizers can use without adopting a new policy model.",
+      "source": "https://learn.microsoft.com/microsoftteams/overview-meetings-events",
+      "quote": "Your existing Teams webinar and town hall policies continue to apply, so admins can control who can create events and which capabilities organizers can use without adopting a new policy model.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 10,
-      "where": "controls[0].note; What's changing; Governance controls",
+      "n": 11,
+      "where": "What's changing; controls[0].note; Governance controls",
       "type": "applicability",
       "claim": "Interactive events with up to 1,000 attendees use webinar policy settings.",
       "status": "supported",
@@ -141,8 +146,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "controls[1].note; What's changing; Governance controls",
+      "n": 12,
+      "where": "What's changing; controls[1].note; Governance controls",
       "type": "applicability",
       "claim": "Events optimised for large audiences use town hall policy settings.",
       "status": "supported",
@@ -152,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 13,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -163,7 +168,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 14,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists General Availability and Targeted Release.",
@@ -174,7 +179,7 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 15,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -185,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 16,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platforms are Desktop, Mac and Web.",
@@ -196,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap record lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -207,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 18,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -218,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 19,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-08-04T22:45:42.",
+      "claim": "The roadmap modification timestamp is 2026-08-04T22:45:42.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-08-04T22:45:42\"",
@@ -229,186 +234,21 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "controls[0].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees controls creation of events up to 1,000 attendees.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to **Meetings** > **Events policies**.\n2. Select an existing policy or create a new one.\n3. Complete the following steps:\n    - For events with up to 1,000 attendees, such as webinars, turn the **Events up to 1k attendees** toggle **On** or **Off**.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 20,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers under the policy creating events up to 1,000 attendees.",
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The change's default state is on.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "The app is preinstalled for all Teams users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "controls[0].note; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Events up to 1k attendees defaults to On, equivalent to AllowWebinars Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "| **On**/`Enabled`(Default) | **On**/`Enabled`(Default) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[1].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience controls creation of large-audience events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to **Meetings** > **Events policies**.\n2. Select an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, turn the **Events optimized for a large audience** toggle **On** or **Off**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "controls[1].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers under the policy creating large-audience events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].note; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "Events optimized for a large audience defaults to On, equivalent to AllowTownhalls Enabled.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "| **On**/`Enabled`(Default) | **On**/`Enabled`(Default) |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[2].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Who can attend events up to 1k attendees controls the audience for those events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to **Meetings** > **Events policies**.\n2. Select an existing policy or create a new one.\nFor events with up to 1,000 attendees, such as webinars, in the **Who can attend events up to 1k attendees**dropdown list, select one of the following:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[2].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests restricts attendance to users in the organisation excluding guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To only allow users in your organization to attend events with up to 1,000 attendees created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[2].note; Why it matters; Risk assessment; rationale: risk",
-      "type": "default",
-      "claim": "The attendance setting for events up to 1,000 attendees defaults to Everyone, permitting any user to attend.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "By default, both settings are set to **Everyone**. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[3].ui; Governance controls; Governance guidance",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience controls the audience for those events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "go to **Meetings** > **Events policies**.\n2. Select an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, in the **Who can attend events optimized for a large audience**dropdown list, select one of the following:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "controls[3].api; Governance controls",
-      "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts large-audience events to the organisation and guests.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "controls[3].note; Why it matters; Risk assessment; rationale: risk",
-      "type": "default",
-      "claim": "The large-audience attendance setting defaults to Everyone, permitting any user to attend.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "By default, both settings are set to **Everyone**. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[0..3].scope; summary; Scope",
-      "type": "applicability",
-      "claim": "These events policy settings apply to the users assigned the policy and the events they organise.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.\nControls who can attend events optimized for large audiences (such as town halls) created by organizers with this policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "The two attendance settings are independent controls for different event categories.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "For events with up to 1,000 attendees, such as webinars, use the **`-EventAccessType`** parameter.\nFor events optimized for large audiences, such as town halls, use the **`-TownhallEventAttendeeAccess`** parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Organiser settings define the event experience within admin policy boundaries.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Organizer settings further define the experience for events within the boundaries set by admin policies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Turning an event-creation toggle Off after scheduling prevents the organiser running or starting the event.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "If you change the value to **Off** after a user schedules an event, they can't run or start the event.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Foundational event capabilities are included in eligible Teams licences, supporting the included licensing model for this app change.",
+      "claim": "Foundational event capabilities are included in eligible Teams licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "All eligible Teams licenses include the foundational capabilities needed to create and run events, engage attendees, review attendance reports, and publish event recordings.",
@@ -416,10 +256,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "n": 22,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing; Scope: Capacity",
       "type": "licensing",
-      "claim": "Event capabilities and attendee capacity vary with the organiser's licence.",
+      "claim": "Event capabilities and attendee capacity depend on the organiser's licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Event capabilities and attendee capacity vary based on the organizer's license.",
@@ -427,32 +278,21 @@
       "fix": null
     },
     {
-      "n": 37,
+      "n": 24,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 Business Basic, Business Standard and Business Premium are foundational event licences.",
+      "claim": "Microsoft 365 Business Basic, Business Standard, Business Premium, F1 and F3 are foundational event licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "| SMB | Microsoft 365 Business Basic, Business Standard, Business Premium | Not applicable |",
+      "quote": "| SMB | Microsoft 365 Business Basic, Business Standard, Business Premium | Not applicable |\n| Frontline (FLW) | Microsoft 365 F1, F3Office 365 F3 | Not applicable |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 25,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 F1 and F3 are foundational event licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "| Frontline (FLW) | Microsoft 365 F1, F3Office 365 F3 | Not applicable |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Foundational event licences allow events with up to 1,000 attendees.",
+      "claim": "Foundational licences allow events with up to 1,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Organizers can create and host events with up to 1,000 attendees using the following foundational event capabilities.",
@@ -460,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 26,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Foundational event licences allow view-only events with Q&A for up to 10,000 attendees.",
+      "claim": "Foundational licences allow view-only events with Q&A for up to 10,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "They can also host events for up to 10,000 attendees in a view-only experience (with Q&A).",
@@ -471,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 27,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Office 365 E1, E3 and E5 are advanced event licences.",
+      "claim": "Office 365 E1, E3 and E5 and Microsoft 365 E3, E5 and E7 are advanced event licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
@@ -482,21 +322,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 28,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 E3, E5 and E7 are advanced event licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "| Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7 |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The named advanced licences support events with engagement capabilities for up to 3,000 attendees.",
+      "claim": "Advanced event licences support engagement capabilities for up to 3,000 attendees.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Organizers can host events with capabilities to engage with audiences (like reactions, raise hand, polls, and Q&A) for up to 3,000 attendees",
@@ -504,21 +333,32 @@
       "fix": null
     },
     {
-      "n": 44,
-      "where": "Cost and licensing: Add-on; front matter: licensing.notes",
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Add-on",
       "type": "licensing",
-      "claim": "Hosting events with more than 3,000 attendees with engagement capabilities always requires buying Attendee Capacity Pack add-on licences.",
-      "status": "contradicted",
+      "claim": "Active Teams Premium licences bought before April 1, 2026 allow events up to 100,000 attendees until the current term ends.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends.",
-      "severity": "blocker",
-      "fix": "Qualify the pack requirement in Cost and licensing and the licensing notes: 'Organisers with an active Teams Premium licence purchased before April 1, 2026 can continue hosting events for up to 100,000 attendees until their current term ends. Otherwise, events with more than 3,000 attendees with engagement capabilities require an Attendee Capacity Pack assigned to the organiser.' Cite https://learn.microsoft.com/microsoftteams/events-licensing."
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 45,
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing: Add-on; rationale: cost",
+      "type": "licensing",
+      "claim": "Outside the legacy Teams Premium exception, events over 3,000 attendees with engagement capabilities require purchased Attendee Capacity Pack add-ons.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "To host events with more than 3,000 attendees with engagement capabilities (chat, reactions, raise hand, polls, Q&A), organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
       "where": "Cost and licensing: Add-on",
       "type": "licensing",
-      "claim": "Attendee Capacity Pack add-on licences are assigned to organisers.",
+      "claim": "Attendee Capacity Pack licences must be assigned to organisers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers.",
@@ -526,62 +366,260 @@
       "fix": null
     },
     {
-      "n": 46,
-      "where": "Cost and licensing: Add-on; Scope",
+      "n": 32,
+      "where": "Cost and licensing: Add-on; Scope: Capacity",
       "type": "licensing",
-      "claim": "Attendee Capacity Packs enable events with up to 100,000 attendees.",
+      "claim": "Attendee Capacity Packs can increase event capacity up to 100,000 attendees.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Attendee packs enable events with up to 100,000 attendees.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/attendee-capacity-pack",
+      "quote": "Teams Attendee Capacity Packs are add-on licenses for Teams Enterprise that let event organizers host events for up to 100,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: final sentence",
+      "type": "absence",
+      "claim": "The events licensing overview publishes no separate charge for the Events app itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Events app separate charge price licence Events app. Read https://learn.microsoft.com/microsoftteams/events-licensing in full and the Events app and licensing sections of https://learn.microsoft.com/microsoftteams/plan-events; no separate app charge is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The creation control for events up to 1,000 attendees is at Teams admin center > Meetings > Events policies > policy > Events up to 1k attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies.\n2. Select an existing policy or create a new one.\n3. Complete the following steps:\n- For events with up to 1,000 attendees, such as webinars, turn the Events up to 1k attendees toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled prevents organisers under the policy from creating events up to 1,000 attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events with up to 1,000 attendees, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowWebinars Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The large-audience creation control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies.\n2. Select an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, turn the Events optimized for a large audience toggle On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers under the policy from creating large-audience events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The attendance control for events up to 1,000 attendees is at Teams admin center > Meetings > Events policies > policy > Who can attend events up to 1k attendees.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies.\n2. Select an existing policy or create a new one.\nFor events with up to 1,000 attendees, such as webinars, in the Who can attend events up to 1k attendees dropdown list, select one of the following",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[2].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests restricts these events to users in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To only allow users in your organization to attend events with up to 1,000 attendees created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -EventAccessType EveryoneInCompanyExcludingGuests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "The large-audience attendance control is at Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "go to Meetings > Events policies.\n2. Select an existing policy or create a new one.\nFor events optimized for large audiences, such as town halls, in the Who can attend events optimized for a large audience dropdown list, select one of the following",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].api; Governance controls table; Governance guidance",
+      "type": "command",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts these events to the organisation and guests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command:\nSet-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Why it matters; Governance controls table",
+      "type": "default",
+      "claim": "Events up to 1k attendees defaults to On (Enabled), allowing organisers to create those events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "| **On**/`Enabled`(Default) | **On**/`Enabled`(Default) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Why it matters; Governance controls table",
+      "type": "default",
+      "claim": "Events optimized for a large audience defaults to On (Enabled), allowing organisers to create those events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "| **On**/`Enabled`(Default) | **On**/`Enabled`(Default) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "Who can attend events up to 1k attendees defaults to Everyone, permitting any user to attend events created under the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[3].note; Why it matters; Risk assessment; rationale: risk",
+      "type": "default",
+      "claim": "Who can attend events optimized for a large audience defaults to Everyone, permitting any user to attend events created under the policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Discover tab lets users browse events they are invited to.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/meetings-events/events-app-discover-events",
+      "quote": "Using the Discover tab, browse events you’re invited to, find new ones that are open for registration, and stay connected to events you care about, all from within Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 47,
-      "where": "Cost and licensing: final paragraph",
-      "type": "absence",
-      "claim": "The events licensing overview publishes no separate charge for the Events app itself.",
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The Discover tab lets users find new events open for registration.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams Events app licensing separate charge price preinstalled'. Read https://learn.microsoft.com/microsoftteams/events-licensing in full and the Events app section of https://learn.microsoft.com/microsoftteams/plan-events; neither names a separate app charge.",
+      "source": "https://support.microsoft.com/teams/meetings-events/events-app-discover-events",
+      "quote": "Using the Discover tab, browse events you’re invited to, find new ones that are open for registration, and stay connected to events you care about, all from within Teams.",
       "severity": null,
       "fix": null
     },
     {
       "n": 48,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Which events appear in the discovery view is undocumented.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/teams/meetings-events/events-app-discover-events",
-      "quote": "Using the **Discover** tab, browse events you’re invited to, find new ones that are open for registration, and stay connected to events you care about, all from within Teams.",
-      "severity": "blocker",
-      "fix": "Replace the claim that event listings are undocumented with: 'Microsoft Support says Discover includes events users are invited to, events open for registration, and events they have registered for.' Cite https://support.microsoft.com/teams/meetings-events/events-app-discover-events. Remove the answered 'Which events appear' question and the advice to wait for documentation of that basic listing behaviour."
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Organisers can surface public and in-org events in Discover using Allow attendees to discover the event.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app",
+      "quote": "For public and in-org events, people can find your event there, view its details, and register or add it to their calendars if registration isn’t required.\nTurn on the Allow attendees to discover the event toggle.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 49,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Who can see events in the discovery view is undocumented.",
-      "status": "contradicted",
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "The discoverability toggle is available when publishing or at Events > Manage > Published > event > Share.",
+      "status": "supported",
       "source": "https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app",
-      "quote": "For events accessible to specific people or groups only, only invited people will see the event in their Discover feeds, regardless of whether the **Allow attendees to discover the event** toggle is turned on.",
-      "severity": "blocker",
-      "fix": "Replace the claim that discovery audiences are undocumented with: 'Public and in-org events can be made discoverable. For events restricted to specific people or groups, only invited people see them in Discover, regardless of the discoverability toggle.' Cite https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app and remove the answered general audience question; the narrower question about guest users can remain."
+      "quote": "Select Events ... on the left side of Teams.\nSelect Manage.\nUnder Published, select the event ...\nSelect Share ...\nTurn on the Allow attendees to discover the event toggle.\nYou can also turn on the Allow attendees to discover the event toggle when you publish the event.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 50,
-      "where": "Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Whether an organiser can keep an event out of discovery is undocumented.",
-      "status": "contradicted",
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "For events accessible only to specific people or groups, only invited people see the event in Discover regardless of the toggle.",
+      "status": "supported",
       "source": "https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app",
-      "quote": "Organizers, co-organizers, presenters, and invited attendees will always see the event details in their Discover feeds, regardless of whether the **Allow attendees to discover the event** toggle is turned on.",
-      "severity": "blocker",
-      "fix": "Replace this absence and its open question with: 'Organisers can control promotion into Discover using Allow attendees to discover the event, available when publishing or under Events > Manage > Published > event > Share. Organisers, co-organisers, presenters and invited attendees always see the event details regardless of that toggle.' Cite https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app. Do not describe the toggle as hiding an event from its invited audience."
+      "quote": "For events accessible to specific people or groups only, only invited people will see the event in their Discover feeds, regardless of whether the Allow attendees to discover the event toggle is turned on.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Organisers, co-organisers, presenters and invited attendees always see the event details in Discover.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app",
+      "quote": "Organizers, co-organizers, presenters, and invited attendees will always see the event details in their Discover feeds, regardless of whether the Allow attendees to discover the event toggle is turned on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Organisers configure their events within the boundaries set by admin policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Organizer settings further define the experience for events within the boundaries set by admin policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Turning an event-creation toggle Off after scheduling prevents the organiser from running or starting that event.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "behaviour",
+      "claim": "The two attendance settings are independent, each covering one kind of event, so changing one does not change the other.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "For events with up to 1,000 attendees, such as webinars, use the -EventAccessType parameter.\nFor events optimized for large audiences, such as town halls, use the -TownhallEventAttendeeAccess parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
       "where": "Governance controls: closing paragraph",
       "type": "applicability",
       "claim": "Meeting policies control core capabilities across meetings and events.",
@@ -592,7 +630,7 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 56,
       "where": "Governance controls: closing paragraph",
       "type": "applicability",
       "claim": "Events policies control event-specific capabilities.",
@@ -603,21 +641,32 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 57,
       "where": "Governance controls: closing paragraph",
       "type": "behaviour",
-      "claim": "The two creation toggles jointly determine how Optimize for large audience behaves in the scheduling form.",
+      "claim": "The two creation toggles together determine how Optimize for large audience behaves in the scheduling form.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "The combination of these policy settings determines how the **Optimize for large audience** option is applied in the scheduling form.",
+      "quote": "The combination of these policy settings determines how the Optimize for large audience option is applied in the scheduling form.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 54,
+      "n": 58,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Administrators can review and edit the Global and custom events policies under Teams admin center > Meetings > Events policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
+      "quote": "You can edit the global policy and any custom policies that you create.\nIn the left navigation of the Microsoft Teams admin center, go to Meetings > Meeting policies or Events policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "With both event-creation toggles Off, the policy permits neither category of event creation.",
+      "type": "applicability",
+      "claim": "A user whose events policy has both creation toggles Off cannot create an event from the Events app.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.\nControls whether users with this policy can create events optimized for large audiences, such as town halls.",
@@ -625,7 +674,7 @@
       "fix": null
     },
     {
-      "n": 55,
+      "n": 60,
       "where": "Scope: Clouds",
       "type": "record",
       "claim": "A separate roadmap item covers the Events app change in GCC.",
@@ -636,7 +685,7 @@
       "fix": null
     },
     {
-      "n": 56,
+      "n": 61,
       "where": "Scope: Clouds",
       "type": "record",
       "claim": "A separate roadmap item covers the Events app change in GCC High and DoD.",
@@ -647,21 +696,21 @@
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Governance guidance: Before rollout",
-      "type": "behaviour",
-      "claim": "Administrators can review and edit the Global events policy and custom events policies.",
+      "n": 62,
+      "where": "controls[0..3].scope; summary; Scope: Users",
+      "type": "applicability",
+      "claim": "The events policy assigned to each organiser governs their event creation and the attendance of events they create.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
-      "quote": "You can edit the global policy and any custom policies that you create.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources for the statement about the global and custom events policies."
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events with up to 1,000 attendees, such as webinars.\nControls who can attend events with up to 1,000 attendees (such as webinars) created by organizers with this policy.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-10T05:57:22.455Z",
+    "at": "2026-12-10T07:53:37.718Z",
     "summary": {
-      "links": 6,
+      "links": 9,
       "unreachable": 0,
       "uiPaths": 4,
       "uiPathsWithMissingWords": 0,
@@ -687,6 +736,21 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/overview-meetings-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/teams/meetings-events/events-app-discover-events",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/teams/meetings-events/publicize-events-teams-app",
         "ok": true,
         "status": 200
       },
@@ -793,5 +857,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-10",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

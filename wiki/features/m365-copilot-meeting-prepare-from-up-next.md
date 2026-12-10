@@ -105,10 +105,12 @@ changes:
     note: "Corrected: Outlook on iOS and Android privacy settings are configured only through Cloud Policy; narrowed statements on data access and meeting-preparation content; removed two sharing-review checklist items."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 54 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -206,9 +208,9 @@ cost: Low. Microsoft's release notes say Copilot meeting preparation in Outlook 
 impact: Medium. Outlook mobile users who hold a Microsoft 365 Copilot licence notice a new option on a card they see for upcoming meetings.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure / behaviour: Accessible, overshared meeting-related documents can surface in a meeting-preparation summary. | Found: Copilot will only summarize related meeting content that you have access to. The summary provided to you is unique and other participants may see a different summary based on their access and permissions. | Fix: Add https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89 to sources for the meeting-preparation-specific access and summary statement. | Source: https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89
-- [supported, minor] controls[2].ui; controls[2].api; controls[2].note; summary; Governance controls / absence: No tenant or user switch, including an Outlook app configuration key, is documented for the Up Next Prepare option alone. | Found: Searched: Outlook mobile Prepare Up Next Copilot reminders disable app configuration permission sign in send booking edit. Read Copilot settings and Outlook iOS/Android Intune app configuration; searched the full latter page for Up Next, Prepare, 529850 and Copilot, with no matches. | Fix: Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune to sources for the app-configuration reference explicitly mentioned in controls[2].note.
+- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Meeting-preparation summaries respect the user's access, so accessible, overshared meeting files can surface in them. | Found: Copilot will only summarize related meeting content that you have access to. The summary provided to you is unique and other participants may see a different summary based on their access and permissions. | Fix: Add https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89 to sources for the meeting-preparation-specific access and summary statement. | Source: https://support.microsoft.com/topic/prepare-for-your-meeting-with-copilot-f23326fc-7721-45f1-875e-23e77aaf3d89
+- [supported, minor] controls[2].ui; controls[2].api; controls[2].note; summary; Governance controls / absence: No tenant or user switch, including an Outlook app configuration key, is documented for the Up Next Prepare option alone. | Found: Searched: "Outlook" "Prepare" "Copilot" "disable" "reminders"; "Outlook" "Up Next" "Prepare" "Copilot". Read Copilot settings and Outlook iOS/Android Intune app configuration; the latter has no Up Next, Prepare, 529850 or Copilot match. | Fix: Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune to sources for the app-configuration reference explicitly mentioned in controls[2].note.
 -->

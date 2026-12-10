@@ -2,33 +2,39 @@
   "slug": "m365-copilot-teams-channels-in-context-iq",
   "roadmapId": 429645,
   "title": "Microsoft Copilot Chat: select Teams channels in the Context IQ menu to ground prompts",
-  "status": "verified-with-gaps",
-  "date": "2026-12-05",
+  "status": "held",
+  "date": "2026-12-10",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "1 blocking finding (claim 38)"
+    ]
+  },
   "counts": {
-    "claims": 39,
-    "confirmed": 38,
-    "unconfirmed": 1,
+    "claims": 38,
+    "confirmed": 36,
+    "unconfirmed": 2,
     "contradicted": 0,
-    "blocker": 0,
+    "blocker": 1,
     "major": 1,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, licence gating, user controls and licence-assignment instructions are supported, and searches found no channel-specific admin switch or separate meter. One descriptive claim needs narrowing: Microsoft documents channel-grounded answers, but not summarising a long channel history in a single prompt.",
+  "summary": "Held because the cost rationale says support and adoption time are the only new costs, going beyond the narrower finding that Microsoft publishes no separate channel-reference charge. The statement about summarising a long channel history in one prompt also lacks support. The permission boundary, licensing and licence-management controls are supported.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Scope",
       "type": "record",
-      "claim": "Roadmap item 429645 describes searching for and selecting Teams channels in the Context IQ menu to ground Copilot Chat prompts.",
+      "claim": "The roadmap describes searching for and selecting Teams channels in the Context IQ menu to ground Copilot Chat prompts.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users will be able to search for and select Teams Channels in the Context IQ menu to help ground their prompts when using Copilot Chat.",
@@ -48,28 +54,6 @@
     },
     {
       "n": 3,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap target date is December CY2025.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"December CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -80,7 +64,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 4,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -91,8 +75,8 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: platforms; summary; What's changing; Scope; Open questions",
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "Web is the only platform listed in the roadmap record.",
       "status": "supported",
@@ -102,19 +86,96 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: roadmapModified",
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap record was modified at 2026-02-12T00:15:53.",
+      "claim": "The roadmap target date is December CY2025.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-02-12T00:15:53\"",
+      "quote": "\"targetDate\": \"December CY2025\", \"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The channel-scoping entry in Microsoft's release notes is dated March 10, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## March 10, 2026\nUpdates released between February 24, 2026, March 10, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "The channel-scoping release note is tagged Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Scope Copilot Chat prompts to Teams channels with Context IQ [Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "summary; licensing.notes; controls[0].note; What's changing; Cost and licensing; Scope; Governance",
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "A user can start a prompt, select a Teams channel in Context IQ and ask a question grounded in that channel's conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Open Copilot Chat and start a new prompt.\nUse the Context IQ menu to search for and select a Teams channel.\nAsk a question to get responses grounded in that channel's conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Selecting a channel narrows grounding to that channel instead of across all Teams content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Context IQ now allows you to search for and select Microsoft Teams channels when creating prompts in Copilot Chat, so responses are grounded in a specific channel instead of across all Teams content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Typing / in Copilot Chat opens the references menu for selecting content.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "To reference a specific piece of information, type / and begin typing the people, file, meeting, or email you wish to link.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "The Channels tab displays the user's recently used Teams channels.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "Copilot also displays your recently used Teams channels under the Channels tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "All channel types are supported, including private, shared and general channels.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "All channel types are supported, including private, shared, and general channels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "licensing.notes; What's changing; Cost and licensing; Scope; controls[0].note; rationale: impact",
       "type": "licensing",
       "claim": "Users without a Microsoft Copilot licence can reference only files in the references menu.",
       "status": "supported",
@@ -124,8 +185,8 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance; Governance controls",
+      "n": 15,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Scope; Governance guidance",
       "type": "behaviour",
       "claim": "Licensed users who turn off Work IQ in chat can reference only files in the references menu.",
       "status": "supported",
@@ -135,18 +196,29 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: licensing.model; licensing.notes; summary; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Channel references are included in the Microsoft Copilot licensed experience, with Work IQ turned on.",
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Channel grounding is user-opt-in: eligible users select a channel themselves, with no documented feature-specific admin enablement.",
       "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "Only files are available to reference for users without a Microsoft Copilot license.\nOnly files are available to reference when you've turned off Work IQ in chat.\nCopilot also displays your recently used Teams channels under the Channels tab.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "You can now search for and select Microsoft Teams channels in Context IQ to ground Copilot Chat prompts in the conversations and content that matter most.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
+      "n": 17,
+      "where": "front matter: licensing.model; summary; Cost and licensing; controls[0].note; rationale: cost",
+      "type": "licensing",
+      "claim": "Channel references are included with the Microsoft Copilot licence rather than licensed as a separate channel-reference product.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "Users with a Microsoft Copilot license (Microsoft Copilot users)\nWork IQ turned on\nOnly files are available to reference for users without a Microsoft Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
       "where": "licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
@@ -157,10 +229,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 19,
       "where": "licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans.",
+      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
       "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
@@ -168,29 +240,29 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "Cost and licensing",
+      "n": 20,
+      "where": "Cost and licensing; Scope: Prerequisites",
       "type": "licensing",
-      "claim": "The requirements page says users need a Microsoft Copilot licence for Microsoft Copilot.",
+      "claim": "The Microsoft Copilot requirements page says users need a Microsoft Copilot licence for licensed Copilot capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "Users need a Microsoft Copilot license.",
+      "quote": "Microsoft Copilot | Users need a Microsoft Copilot license.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 21,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "A Microsoft Copilot licence is not required for Copilot Chat itself.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-      "quote": "A Microsoft Copilot license isn't required for Copilot Chat.",
+      "quote": "Microsoft Copilot Chat | A Microsoft Copilot license isn't required for Copilot Chat.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
+      "n": 22,
       "where": "What's changing; Cost and licensing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot has been renamed Microsoft Copilot.",
@@ -201,7 +273,7 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 23,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Microsoft 365 Copilot Chat has been renamed Microsoft Copilot Chat.",
@@ -212,87 +284,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The channel-reference release-notes entry is dated March 10, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-10,-2026",
-      "quote": "March 10, 2026\nScope Copilot Chat prompts to Teams channels with Context IQ",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing; Scope; Open questions",
-      "type": "availability",
-      "claim": "The release-notes entry lists Web, not additional platforms.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-10,-2026",
-      "quote": "Scope Copilot Chat prompts to Teams channels with Context IQ [Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing; Why it matters; Risk assessment; Governance; rationale: risk",
-      "type": "behaviour",
-      "claim": "Selecting a Teams channel grounds responses in that channel's conversations instead of across all Teams content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-10,-2026",
-      "quote": "Context IQ now allows you to search for and select Microsoft Teams channels when creating prompts in Copilot Chat, so responses are grounded in a specific channel instead of across all Teams content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Microsoft's instructions are to start a new prompt, search for and select a Teams channel in Context IQ, then ask a question.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#march-10,-2026",
-      "quote": "Open Copilot Chat and start a new prompt.\nUse the Context IQ menu to search for and select a Teams channel.\nAsk a question to get responses grounded in that channel's conversations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "What's changing; Governance: At rollout",
-      "type": "behaviour",
-      "claim": "The support article calls the feature the references menu, accessed by typing / in Copilot Chat.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "accessible from the references menu in Copilot Chat. For any Connectors you have enabled in Copilot, you can access them from the All and Other tabs, in the menu that appears after typing /.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "What's changing; Scope; Governance; rationale: impact",
-      "type": "behaviour",
-      "claim": "The Channels tab displays the user's recently used Teams channels.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "Copilot also displays your recently used Teams channels under the Channels tab.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 24,
-      "where": "summary; What's changing; Risk assessment; Scope; Governance",
-      "type": "behaviour",
-      "claim": "All channel types are supported, including private, shared and general channels.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "All channel types are supported, including private, shared, and general channels.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "applicability",
-      "claim": "Copilot presents only organisational data the individual user can access.",
+      "claim": "Copilot presents only organisational data that the individual user can access.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot only surfaces organizational data to which individual users have at least view permissions.",
@@ -300,10 +295,21 @@
       "fix": null
     },
     {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The grounding process only accesses content the current user is authorised to access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Semantic Index honors the user identity-based access boundary so that the grounding process only accesses content that the current user is authorized to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 26,
-      "where": "Risk assessment: Security & identity; Governance controls",
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
       "type": "applicability",
-      "claim": "Copilot uses the same underlying data-access controls as other Microsoft 365 services.",
+      "claim": "Existing Teams channel access and membership boundaries continue to govern which channel conversations a user can reference.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
@@ -312,97 +318,42 @@
     },
     {
       "n": 27,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
-      "type": "applicability",
-      "claim": "Channel membership determines access to channel conversations, including standard, private and shared channels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
-      "quote": "Channels can be open to all team members (standard channels), selected team members (private channels), or selected people both inside and outside the team (shared channels).",
-      "severity": null,
-      "fix": null
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Channel selection makes it easier to summarise a long channel history in a single prompt and read that history in bulk.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Context IQ Teams channel history summary limitations; \"Copilot Chat\" \"channel\" \"entire history\" \"Context IQ\" summarize. Opened the Context IQ support article and release notes; neither documents long-history summarisation in one prompt.",
+      "severity": "major",
+      "fix": "Replace 'What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt.' with 'What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included.' Replace 'becomes easier to read in bulk' with 'becomes easier to reference in a prompt'."
     },
     {
       "n": 28,
-      "where": "front matter: defaultState; Why it matters; Governance",
-      "type": "default",
-      "claim": "The feature is user-opt-in: eligible users choose a channel when prompting, with no documented channel-specific admin enablement.",
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature documentation describes no new identity or permission requirement.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Teams channels\" \"Context IQ\" admin policy PowerShell disable. Read March 10 release notes, Context IQ support, Configure Copilot settings, copilotAdminSetting, Set-CsTeamsAIPolicy and Set-CsTeamsChannelsPolicy; user-selected grounding, no feature switch found.",
+      "quote": "Searched: \"Context IQ\" \"Teams channels\" permissions posting actions. Opened the roadmap record, Context IQ support article, release notes and Copilot privacy page; these describe user-selected grounding and existing access permissions, not a new identity or permission.",
       "severity": null,
       "fix": null
     },
     {
       "n": 29,
-      "where": "controls[0].ui; Governance: Before rollout; Scope; Governance controls table",
-      "type": "admin-path",
-      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses manages the user's product licence.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The release notes and support article describe grounding a prompt, not posting to or changing the selected channel.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section, select the boxes for the licenses that you want to assign",
+      "source": null,
+      "quote": "Searched: \"Context IQ\" \"Teams channels\" permissions posting actions. Opened the Context IQ support article and March 10 release notes; their channel-reference instructions describe selecting content and receiving an answer, not posting or modifying channel content.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "controls[0].api; controls[0].note; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the product licence, not channel references alone.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "controls[1].ui; controls[1].api; summary; Why it matters; Risk assessment; Governance controls",
-      "type": "absence",
-      "claim": "No tenant-wide setting specifically disabling Teams channel references while leaving other references enabled is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"Teams channels\" \"disable\" \"Context IQ\"; \"Copilot\" \"channel references\" \"admin\" \"Graph\". Read Configure Copilot settings, copilotAdminSetting, Set-CsTeamsAIPolicy and Set-CsTeamsChannelsPolicy; none documents a channel-reference switch.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing; Scope; Governance; Governance controls",
-      "type": "behaviour",
-      "claim": "Work IQ is a control users turn on or off themselves in chat.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
-      "quote": "At the top right of the chat page, turn off the Work IQ button.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate charge or meter specifically for referencing Teams channels as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"Teams channels\" \"price\" \"meter\". Read Context IQ support, Microsoft Copilot licence options and requirements, and Meters for Microsoft Copilot pay-as-you-go services; no separate channel-reference charge or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "The cited Context IQ support article publishes no channel-history or channel-item limit.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"channel\" \"entire history\" summarize Context IQ; \"Microsoft 365 Copilot\" \"Context IQ\" \"channel\" \"summarize\". Read Context IQ support in full and channel-reference release notes; the support article gives no channel-history or channel-item limit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
       "where": "Risk assessment: Change & support; Open questions",
       "type": "behaviour",
-      "claim": "The support article gives reference limits for SharePoint sites and lists.",
+      "claim": "The support article publishes item limits for referencing SharePoint sites and lists.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
       "quote": "Up to ten files or pages can be referenced within the selected SharePoint site.\nCopilot supports referencing up to 20,000 list items at a time.",
@@ -410,55 +361,99 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 31,
+      "where": "Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "The feature's release notes and support article describe grounding prompts, not posting to or changing the selected channel.",
+      "claim": "The support article publishes no corresponding channel-history or channel-item limit.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"Teams channels\" \"disable\" \"Context IQ\"; \"Copilot\" \"channel references\" \"admin\" \"Graph\". Read March 10 release notes and Context IQ support; neither describes posting to or changing channels through channel references.",
+      "quote": "Searched: Copilot Chat Context IQ Teams channel history summary limitations. Read the full Context IQ support article, including Referencing Teams content and SharePoint limits, and the channel release note; no channel-history limit is stated there.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge or meter specifically for referencing Teams channels as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat Teams channel references pricing billing; \"Context IQ\" \"Teams channels\" \"charge\" \"meter\". Opened Context IQ support, licence options, pay-as-you-go overview and meters; no channel-reference-specific charge or meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui; Governance controls table; Governance guidance; Scope",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses is the route to a user's licence assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Users > Active users page.\nSelect the row of the user that you want to assign a license to.\nIn the right pane, select Licenses and Apps.\nExpand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns the selected product licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1]; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide UI or API switch specifically disabling Teams channel references is documented in Copilot settings, Graph Copilot admin settings or Teams AI policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Context IQ Teams channels tenant administrator disable references; \"Copilot\" \"channel references\" admin disable Graph PowerShell. Opened configure-copilot-admin-center, copilotAdminSetting and Set-CsTeamsAIPolicy; none documents a channel-reference switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: After rollout; Governance controls; Open questions",
+      "type": "admin-path",
+      "claim": "Copilot > Settings is the Microsoft 365 admin center page for reviewing Copilot settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
+      "quote": "In the left navigation, expand Copilot, and then select Settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "The documented grounding access boundary is the current user's authorisation rather than a new identity or permission boundary.",
+      "where": "Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "Work IQ is a button users can turn on or off themselves at the top right of the chat page.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "Semantic Index honors the user identity-based access boundary so that the grounding process only accesses content that the current user is authorized to access.",
+      "source": "https://support.microsoft.com/en-us/topic/using-context-iq-to-refer-to-specific-files-people-and-more-in-microsoft-365-copilot-and-copilot-chat-272ac2c1-c5f7-49c9-8a42-2a8a87846fa0",
+      "quote": "At the top right of the chat page, make sure the Work IQ button is turned on.\nAt the top right of the chat page, turn off the Work IQ button.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Channel selection makes it easier to summarise a long channel history in a single prompt, including private and shared channels.",
+      "where": "rationale: cost",
+      "type": "cost",
+      "claim": "The only new cost is help desk and adoption time.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: \"Copilot Chat\" \"channel\" \"entire history\" summarize Context IQ; \"Microsoft 365 Copilot\" \"Context IQ\" \"channel\" \"summarize\". Read Context IQ support and March 10 release notes; they document channel-grounded questions, not long-history summarisation in one prompt.",
-      "severity": "major",
-      "fix": "Replace 'What does change is how easy it becomes to summarise a long channel history, private and shared channels included, in a single prompt.' with 'What does change is how easy it becomes to ask questions grounded in a selected channel, private and shared channels included.'"
-    },
-    {
-      "n": 39,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap record lists Microsoft Copilot (Microsoft 365) as the product.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
+      "quote": "Searched: Copilot Chat Teams channel references pricing billing; \"Context IQ\" \"Teams channels\" \"charge\" \"meter\". Read Context IQ support, licence options and pay-as-you-go overview/meters; no passage guarantees that staff time is the only incremental cost.",
+      "severity": "blocker",
+      "fix": "Replace 'The only new cost is help desk and adoption time.' with 'Plan for help desk and adoption time.' Retain the preceding, narrower statement that Microsoft publishes no separate charge or meter for channel references."
     }
   ],
   "precheck": {
-    "at": "2026-12-05T21:51:53.119Z",
+    "at": "2026-12-10T07:53:44.279Z",
     "summary": {
       "links": 12,
-      "unreachable": 0,
+      "unreachable": 5,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
@@ -483,8 +478,8 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/copilot-license-options",
@@ -493,13 +488,13 @@
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoftteams/teams-channels-overview",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
@@ -508,13 +503,13 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy",
-        "ok": true,
-        "status": 200
+        "ok": false,
+        "status": 429
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
@@ -559,6 +554,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-05",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]
