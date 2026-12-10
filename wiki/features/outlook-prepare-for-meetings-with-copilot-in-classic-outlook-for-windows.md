@@ -109,10 +109,12 @@ changes:
     note: "Corrected the licence row's note to say meeting preparation requires a Microsoft 365 Copilot licence, and removed the after-rollout sharing review step that had no control row."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"

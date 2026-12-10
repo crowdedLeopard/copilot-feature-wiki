@@ -88,18 +88,20 @@ changes:
     note: "New briefing: moderation approval requests as Actionable Messages in Outlook for Mac, iOS and Android, with the moderation controls."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-08"
+  status: "held"
+  date: "2026-12-10"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "7a0896c2ae497164aabd9b05af0864c2"
 ---
 
@@ -187,4 +189,12 @@ These controls set who moderates and what is moderated; none is specific to the 
 risk: Low. The change is to how existing approval requests are presented; who moderates and which messages need approval stay as set on each recipient.
 cost: Low. Microsoft documents Actionable Messages as available to all Exchange Online mailboxes with a supported client; the only cost shown is admin and helpdesk time.
 impact: Medium. Only people set as moderators on groups, mailboxes or other recipients notice, but for them the approval request looks and works differently.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Security & identity; rationale: impact / role: The Group moderators or -ModeratedBy list decides who may approve, and only people explicitly set as moderators notice the change. | Found: For distribution groups, if you set the ModerationEnabled parameter to the value $true, but you don't use this parameter to specify any moderators, the group owners that are specified by the ManagedBy parameter are responsible for approving messages sent to the group. | Fix: Replace the moderator-list assertion with 'The Group moderators list (-ModeratedBy) specifies moderators; for distribution groups with moderation enabled and no specified moderators, owners listed in -ManagedBy approve instead.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-distributiongroup. In the impact rationale, replace 'Only people set as moderators on groups, mailboxes or other recipients notice' with 'People responsible for moderating groups, mailboxes or other recipients notice, including distribution-group owners acting as fallback moderators'. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-distributiongroup
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters: first paragraph / behaviour: An expiration message is sent to the sender when an unanswered moderation request expires. | Found: Ignore or delete the approval message An expiration message is sent to the sender. | Fix: Qualify 'on expiry the sender gets an expiration message' as 'on expiry an expiration message is normally sent to the sender; during heavy usage, some senders may not receive it', as stated at https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits#moderation-limits. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/moderated-recipients-exo/moderated-recipients-exo
 -->

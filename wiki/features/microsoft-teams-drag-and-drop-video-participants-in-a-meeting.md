@@ -51,19 +51,23 @@ changes:
     note: "New briefing for roadmap item 582831: drag and drop video tiles to reorder the Teams meeting stage, targeted for March CY2027."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 31 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected two statements: the page now says Microsoft Learn documents no setting, and no admin role, specifically for tile reordering, rather than that none exists."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 29
-  unconfirmed: 2
+  claims: 34
+  confirmed: 34
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "c7db064d1864383fed63aa4b5f053566"
+  attempts: 0
+  hash: "75861629643411b9efb71c1261e76f0a"
 ---
 
 ## What's changing
@@ -94,7 +98,7 @@ If nobody acts, the roadmap item describes participants being able to rearrange 
 **Change & support**
 - Presenters may assume attendees see the order they set. The roadmap item says they do not, so meeting guidance should say so.
 - Microsoft has not said whether a custom order persists after a participant leaves and rejoins, or across meetings, which shapes the answers the helpdesk gives.
-- No admin setting governs the feature at the time of writing (December 2026); see the controls table.
+- Microsoft Learn documents no setting specifically for tile reordering at the time of writing (December 2026); see the controls table.
 
 ## Cost and licensing
 
@@ -107,7 +111,7 @@ The cost the sources point to is indirect: time to update meeting guidance and b
 - **Users:** meeting participants, per the roadmap item. Organisational users need a Teams licence, as above.
 - **Platforms:** Desktop and Mac, as the roadmap record lists them. Teams on the web, mobile and Teams Rooms are not listed on the record.
 - **Clouds:** Worldwide (Standard Multi-Tenant) and GCC, as the roadmap record lists them. GCC High and DoD are not listed.
-- **Roles:** no admin role is involved, because Microsoft Learn documents no setting for the feature at the time of writing (December 2026).
+- **Roles:** Microsoft Learn has not documented an admin role for configuring tile reordering at the time of writing (December 2026).
 - **Rollout:** In development, General Availability targeted for March CY2027.
 
 ## Governance guidance
@@ -149,11 +153,4 @@ Microsoft Learn documents no admin control for rearranging video tiles at the ti
 risk: Low. The roadmap item says the new order applies only to the participant's own view and does not change what other attendees see.
 cost: Low. The feature sits inside Teams meetings, which need a Teams licence; no charge specific to it is published, so the cost is the time to brief users and the helpdesk.
 impact: Low. Only a participant who chooses to drag tiles sees a different layout, and the roadmap item says other attendees' views do not change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support / applicability: No admin setting governs the feature at the time of writing. | Found: Searched: Teams reorder video tiles meeting policy admin control. Read meeting-policies-audio-and-video and searched Set-CsTeamsMeetingPolicy. No tile-reordering setting was found, but neither source states that no admin setting governs the feature. | Fix: Replace 'No admin setting governs the feature at the time of writing (December 2026); see the controls table.' with 'Microsoft Learn documents no setting specifically for tile reordering at the time of writing (December 2026); see the controls table.'
-- [unsupported, blocker] Scope: Roles / role: No admin role is involved in this feature. | Found: Searched: Teams reorder video tiles meeting policy admin control. Read the roadmap, meeting-policies-audio-and-video and Set-CsTeamsMeetingPolicy. None states that no admin role is involved; the absence of a documented feature setting does not establish that claim. | Fix: Replace the Roles bullet with '**Roles:** Microsoft Learn has not documented an admin role for configuring tile reordering at the time of writing (December 2026).'
 -->

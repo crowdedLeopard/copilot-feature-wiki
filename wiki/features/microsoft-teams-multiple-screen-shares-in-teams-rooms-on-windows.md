@@ -104,19 +104,23 @@ changes:
     note: "Target moved from January to February CY2027; added how Teams Rooms updates now arrive (app updates only through the Pro Management portal) and linked the Android version of this feature."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-10"
+    note: "Removed the unsupported claim that a phased rollout by room cannot yet be planned; the page now says only that Microsoft Learn documents no room-level or tenant-level setting for this feature."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
-  unconfirmed: 1
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "da91cc43deb1e772f1faea5bdeccf668"
+  attempts: 0
+  hash: "4895635b466aa8116f9afa2cfd52acb5"
 ---
 
 ## What's changing
@@ -146,7 +150,7 @@ Microsoft has not stated what happens on arrival. Plan as though Pro rooms may s
 
 **Change & support**
 - Room users meet new layouts and a view switch without training, and Pro and Basic rooms may behave differently when two people share. Expect service desk questions about why one room shows both shares and another does not.
-- Microsoft Learn documents no room-level or tenant-level setting for this feature at the time of writing (December 2026) (row 1), so a phased rollout by room cannot yet be planned.
+- Microsoft Learn documents no room-level or tenant-level setting for this feature at the time of writing (December 2026) (row 1).
 
 ## Cost and licensing
 
@@ -211,12 +215,4 @@ Microsoft has not stated what happens on arrival. Plan as though Pro rooms may s
 risk: Low. The room shows content that presenters already chose to share in the meeting; Microsoft describes no new data access, and who may share stays under the meeting policy's Screen sharing mode setting.
 cost: Low. The roadmap item says the feature is available with Teams Rooms Pro, so rooms already on Pro need no new licence; the cost is support and user communication, plus Pro licences for any Basic rooms that should get it.
 impact: Medium. People meeting in Teams Rooms on Windows rooms with a Pro licence notice the new layouts, along with the room support team; people in other rooms do not.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support / absence: The absence of a feature-specific switch means a phased rollout by room cannot yet be planned. | Found: Searched: 'Teams Rooms Pro Management phased rollout rooms app updates rings web client updates'. Opened update-management: room-based rings can stage app updates. Read release notes and roadmap; neither identifies this feature's route or rules out phased planning. | Fix: Remove ', so a phased rollout by room cannot yet be planned'. Retain the narrower statement that Microsoft Learn documents no room-level or tenant-level setting for this feature. Microsoft documents room-based app-update rings at https://learn.microsoft.com/microsoftteams/rooms/update-management; their applicability to this feature is not established.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Rollout / behaviour: The release notes say version 5.7.112.0 introduces app-update distribution exclusively through the Pro Management portal. | Found: ### 5.7.112.0 (9/28/2026) ... Teams Rooms app updates will be distributed exclusively through Pro Management Portal (PMP) and will no longer be available through the Microsoft Store. | Fix: After the existing release-notes statement, add: 'Microsoft documentation differs: the manual-update article still describes Microsoft Store delivery.' Cite https://learn.microsoft.com/troubleshoot/microsoftteams/teams-rooms-and-devices/update-device-manually, whose Summary says the app 'is distributed through the Microsoft Store, and it updates automatically through Windows Update.' | Source: https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note
 -->

@@ -56,7 +56,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose who can access Anthropic models for Copilot and generative AI experiences"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > Specific users and groups"
       docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     api: null
     note: "AI Administrator or Global Administrator role. Assignment is per provider, not per model, up to 999 combined user and group assignments."
@@ -64,13 +64,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Settings > User access > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Disable Anthropic as a Microsoft subprocessor"
+      path: "Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users"
       docs: "https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor"
     api: null
     note: "For regions where Anthropic is on by default. Users then have no option to use Claude models. Copilot Studio and Power Platform have further settings in the Power Platform admin center."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-12-08"
+updated: "2026-12-10"
 roadmapModified: "2026-04-27T23:15:13"
 changes:
   - date: "2026-11-24"
@@ -93,19 +93,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-10"
+    note: "Corrected after the independent check: both admin paths now end under Choose which users can access Anthropic models, the December 9, 2026 EU/EFTA/UK changes are stated as taken effect, and EU Data Boundary coverage of Claude Opus 5.5 and Sonnet 5.5 is added."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+version: 5
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 60
+  claims: 66
+  confirmed: 66
   unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "e47dc47c085246e46bb375db0f1c9f75"
+  contradicted: 0
+  attempts: 0
+  hash: "870a4f2354e2fa6ee428a9cf055991c9"
 ---
 
 ## What's changing
@@ -118,15 +122,15 @@ The roadmap item describes admin controls for Anthropic as a model provider for 
 
 ## Why it matters
 
-Claude models are a different processor from the OpenAI models. Learn says Microsoft enables Claude models on by default for most customers in commercial cloud (excluding EU/EFTA and UK), and that Claude models in Microsoft offerings are currently excluded from the EU Data Boundary. If nobody acts in those regions, Claude models are therefore already available to users, and the user and group control is how a service owner narrows that to an approved population. Microsoft documents these regional defaults for Claude model availability, but does not state the new assignment control's default enforcement state.
+Claude models are a different processor from the OpenAI models. Learn says Microsoft enables Claude models on by default for most customers in commercial cloud. As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models are not yet covered. To keep all processing within that boundary, Microsoft says to select Models hosted within the EU and disable flex routing. Where Claude models are on by default and nobody acts, they are therefore already available to users, and the user and group control is how a service owner narrows that to an approved population. Microsoft documents these defaults for Claude model availability, but does not state the new assignment control's default enforcement state.
 
-In the EU, EFTA and UK, Learn's general default is the reverse: Claude models are disabled by default. The separate apps-only article says its setting is enabled by default for EU/EFTA/UK tenants created after March 25, 2026, so check the tenant's actual selection. For EU/EFTA/UK tenants, All users for Microsoft 365 apps only is removed on December 9, 2026; that selection and no previous selection change to All users. Other selections, including No users, don't change. A tenant that has never chosen an option should check it now rather than discover the new value later.
+The All users for Microsoft 365 apps only option was removed on December 9, 2026. For EU/EFTA/UK tenants, the December 9, 2026 changes have taken effect: a previous All users for Microsoft 365 apps only selection, or no previous selection, is now All users; other selections, including No users, are unchanged. Check the tenant's actual selection.
 
 ## Risk assessment
 
 **Data exposure**
 - Where Anthropic operates as a Microsoft subprocessor, Learn says the Microsoft Product Terms and Data Protection Addendum apply. Models labelled "Anthropic models with Data Retention" are different: Learn says Anthropic stores most inputs and outputs for up to 30 days, under Anthropic's own terms. If Anthropic's trust and safety classifiers identify potential Usage Policy violations, content may be retained for up to two years and trust and safety classification scores for up to seven years. Those models are off for everyone until the tenant admin opts in and chooses which users or groups can access them.
-- Learn says Claude models in Microsoft offerings are currently excluded from the EU Data Boundary. It also says Claude models are coming into the EU Data Boundary starting in December 2026. Check which statement applies to your tenant at the time you decide.
+- As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models are not yet covered. To keep all processing within that boundary, Microsoft says to select Models hosted within the EU and disable flex routing.
 
 **Security & identity**
 - Access is tied to Microsoft Entra ID users and security groups. Whoever manages those groups therefore also decides who can use Claude, so review who can edit membership of any group you assign.
@@ -149,7 +153,7 @@ The indirect cost is admin time: choosing or building security groups, setting t
 
 The assignment covers individual users, Microsoft Entra ID security groups and nested security groups, up to 999 combined assignments per AI provider. It is enforced across the Microsoft 365 admin center, the Power Platform admin center and Copilot Studio, per Learn.
 
-The roadmap lists Worldwide (Standard Multi-Tenant) only, with platform Web. Learn's default differs by region: on for most commercial customers outside the EU, EFTA and UK, and disabled by default in those regions. The separate apps-only article says its setting is enabled by default for EU/EFTA/UK tenants created after March 25, 2026, so check the tenant's actual selection. Changing the setting requires the AI Administrator or Global Administrator role.
+The roadmap lists Worldwide (Standard Multi-Tenant) only, with platform Web. Learn says Microsoft enables Claude models on by default for most customers in commercial cloud. For EU/EFTA/UK tenants, the December 9, 2026 changes have taken effect: a previous All users for Microsoft 365 apps only selection, or no previous selection, is now All users; other selections, including No users, are unchanged. Check the tenant's actual selection. Changing the setting requires the AI Administrator or Global Administrator role.
 
 ## Governance guidance
 
@@ -160,12 +164,12 @@ The roadmap lists Worldwide (Standard Multi-Tenant) only, with platform Web. Lea
 - Confirm that the person making the change holds the AI Administrator or Global Administrator role.
 
 ### At rollout
-- Select the approved users or groups under **Choose who can access Anthropic models for Copilot and generative AI experiences** and save.
+- Select **Specific users and groups** under **Choose which users can access Anthropic models**, choose the approved users or groups and save.
 - Tell unassigned users that Copilot features depending on Anthropic might be unavailable to them.
 - Test an agent that uses Claude with an assigned and an unassigned account.
 
 ### After rollout
-- Re-check the setting before December 9, 2026, when Learn says the All users for Microsoft 365 apps only option is removed for EU/EFTA/UK tenants.
+- Check the tenant's current selection after the December 9, 2026 removal of All users for Microsoft 365 apps only.
 - Watch Message center for Anthropic changes, including any move of Claude models into the EU Data Boundary.
 
 ## Governance controls
@@ -175,8 +179,8 @@ The roadmap lists Worldwide (Standard Multi-Tenant) only, with platform Web. Lea
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Which users and security groups can use Anthropic models in Copilot and Copilot Studio</strong><br><small>Group</small><br><small class="controls__note">AI Administrator or Global Administrator role. Assignment is per provider, not per model, up to 999 combined user and group assignments.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose who can access Anthropic models for Copilot and generative AI experiences <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Anthropic is available as a Microsoft subprocessor at all</strong><br><small>Tenant</small><br><small class="controls__note">For regions where Anthropic is on by default. Users then have no option to use Claude models. Copilot Studio and Power Platform have further settings in the Power Platform admin center.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › User access › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Disable Anthropic as a Microsoft subprocessor <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users and security groups can use Anthropic models in Copilot and Copilot Studio</strong><br><small>Group</small><br><small class="controls__note">AI Administrator or Global Administrator role. Assignment is per provider, not per model, up to 999 combined user and group assignments.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models › Specific users and groups <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Anthropic is available as a Microsoft subprocessor at all</strong><br><small>Tenant</small><br><small class="controls__note">For regions where Anthropic is on by default. Users then have no option to use Claude models. Copilot Studio and Power Platform have further settings in the Power Platform admin center.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Settings › View all › AI providers operating as Microsoft subprocessors › Available subprocessors for your organization › Anthropic › Choose which users can access Anthropic models › No users <a href="https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -195,18 +199,14 @@ Anthropic models with Data Retention have their own opt-in in the Microsoft 365 
 - What do unassigned users see across other Copilot experiences? The known-issues page documents an "Agent Blocked" error for Copilot Studio agents added to Microsoft 365 Copilot or Teams.
 
 <!-- rationale
-risk: Medium. Learn says Claude models are on by default for most commercial customers and sit outside the EU Data Boundary; Learn does not state the default for the new user and group assignment control.
+risk: Medium. Learn says Claude models are on by default for most commercial customers, and as of December 9, 2026 only Claude Opus 5.5 and Sonnet 5.5 are covered by EU Data Boundary processing for eligible customers; Learn does not state the default for the new user and group assignment control.
 cost: Low. The Learn pages read name no separate licence, price or meter for Anthropic models; the known cost is admin time and the Copilot licence users already need.
 impact: Medium. Only users left out of an assignment notice, because Copilot features that depend on Anthropic may be unavailable to them or behave differently; admins make the change.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui / admin-path: User and group assignment is under the printed path ending in Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under **Choose which users can access Anthropic models**, select **All users**, or specify users and groups, and then select **Save**. | Fix: Replace the path in controls[0].ui and the rendered table with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > Specific users and groups'. Replace the old setting label in Governance guidance > At rollout with 'Choose which users can access Anthropic models', selecting Specific users and groups. The current steps are at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor and the option name is confirmed at https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. Search excerpts still expose the previous label, but the freshly fetched source gives the replacement. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] controls[1].ui / admin-path: Tenant-wide disabling uses Copilot > Settings > User access and ends at Disable Anthropic as a Microsoft subprocessor. | Found: Go to the Microsoft 365 admin center and select **Copilot** > **Settings** > **View all**. Under **Choose which users can access Anthropic models**, select **No users**, and then select **Save**. | Fix: Replace controls[1].ui.path and the corresponding rendered path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models > No users', as documented at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. The freshly fetched source replaces the older User access/Disable Anthropic route still visible in search excerpts. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
-- [contradicted, blocker] Why it matters; Scope / default: Learn's current general default for the EU, EFTA and UK is that Claude models are disabled. | Found: On December 9, 2026, the following setting changes took effect: If you hadn't previously made any selection, the option is now set to **All users**. | Fix: Replace the general EU/EFTA/UK off-by-default statements in Why it matters and Scope with: 'For EU/EFTA/UK tenants, the December 9, 2026 changes have taken effect: a previous All users for Microsoft 365 apps only selection, or no previous selection, is now All users; other selections, including No users, are unchanged. Check the tenant's actual selection.' Use https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps. Older indexed text and the known-issues page still describe an EU off default, but the current dated transition must not be presented as a future exception to today's general default. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
-- [contradicted, blocker] Why it matters; Risk assessment > Data exposure; rationale: risk / availability: Claude models in Microsoft offerings are currently excluded from the EU Data Boundary without a model-specific exception. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket exclusion and the ambiguous future-only discussion in Why it matters, Data exposure and the risk rationale with: 'As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 with processing within the EU Data Boundary. Other Claude models are not yet covered. To keep all processing within that boundary, Microsoft says to select Models hosted within the EU and disable flex routing.' Cite https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. Do not retain the rationale's unqualified statement that Claude models sit outside the EU Data Boundary. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance guidance > After rollout / date: The All users for Microsoft 365 apps only option is removed on December 9, 2026 for EU/EFTA/UK tenants. | Found: The **All users for Microsoft 365 apps only** option is no longer available as of December 9, 2026. | Fix: As the run date is December 10, change the removal wording to 'was removed on December 9, 2026'. Replace the After rollout bullet 'Re-check the setting before December 9, 2026...' with 'Check the tenant's current selection after the December 9, 2026 removal of All users for Microsoft 365 apps only.' | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
+- [supported, minor] Why it matters; Risk assessment: Data exposure; rationale: risk / availability: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within the boundary. | Found: As of December 9, 2026, eligible [EU Data Boundary](/en-us/privacy/eudb/eu-data-boundary-learn) customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. | Fix: After the EU Data Boundary statement, add: 'The Power Platform guidance still says Anthropic models in Copilot Studio are excluded from EU Data Boundary commitments; confirm the applicable processing commitment before using Claude in Copilot Studio.' Cite https://learn.microsoft.com/power-platform/admin/allow-llm-generative-responses, whose Review limitations and exclusions section states that exclusion. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [supported, minor] Why it matters; Scope / default: For EU/EFTA/UK tenants with no previous selection, the December 9, 2026 change set the option to All users. | Found: If you hadn't previously made any selection, the option is now set to **All users**. | Fix: After the migration paragraph, add: 'The extensibility known-issues page still says Anthropic access is off by default in the EU, unlike the dated December 9 guidance for tenants with no previous selection; verify the tenant's current setting.' Cite https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues, which says 'In the EU, access is off by default.' Keep the dated migration facts. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 -->

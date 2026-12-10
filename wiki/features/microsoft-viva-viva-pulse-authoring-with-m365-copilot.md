@@ -84,7 +84,7 @@ controls:
     note: "Copilot in Viva Pulse is also enabled for users with a Microsoft Copilot licence, so this row does not cover them."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2026-02-18T00:00:38"
 changes:
   - date: "2026-12-09"
@@ -95,19 +95,23 @@ changes:
     note: "Corrected Data exposure: Microsoft Learn mentions future question recommendation based on your Pulse series; removed the Viva Glint comparison and the Purview change-log checklist step."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected Security & identity: removed the unsupported statement that the change leaves who can send surveys unchanged, and stated the valid-licence rule and Microsoft Copilot licence access as Learn gives them."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
-  unconfirmed: 1
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "3ab549a9f20ed0e08b41b9840cee8110"
+  attempts: 0
+  hash: "ce1a66bc320a0d8fd429b8ae7ff359f4"
 ---
 
 ## What's changing
@@ -130,7 +134,7 @@ The main governance gap is which switch governs authoring. The one Copilot featu
 - Microsoft Learn mentions future question recommendation based on your Pulse series. The Learn page also says that Copilot gives users access to large language model technology with Microsoft Responsible AI protections. No privacy page specific to Copilot in Viva Pulse is published.
 
 **Security & identity**
-- No change to who can send surveys. Microsoft Learn says only users with a valid Viva Pulse licence can create and send Pulse requests, and Copilot capabilities follow the premium Pulse or Microsoft Copilot licence.
+- *Viva Pulse licensing requirements* says only users with a valid licence can create and send Pulse requests; *Granular access controls for Viva Pulse* also says Microsoft Copilot licence holders have access to the full functionality of Viva Pulse.
 
 **Autonomy & actions**
 - The roadmap describes Copilot recommending questions while the author builds the survey. Nothing in the record says Copilot sends a survey itself. Confirm in the preview that the author must review and send.
@@ -170,7 +174,7 @@ The main governance gap is which switch governs authoring. The one Copilot featu
 - Allow up to 24 hours after any policy change before testing again.
 
 ### After rollout
-- Review who holds a Viva Pulse licence in Active users, since only licensed users can send Pulse requests.
+- Review who holds a Viva Pulse licence in Active users, since only users with a valid licence can create and send Pulse requests.
 
 ## Governance controls
 
@@ -199,12 +203,4 @@ Copilot in Viva Pulse is managed by the Viva Pulse admin, and the feature table 
 risk: Low. Copilot suggests questions that the author still chooses to send, and Copilot in Viva Pulse is managed through Viva feature access policies at tenant, group and user level.
 cost: Low. Microsoft Learn says Copilot in Viva Pulse comes with a premium Viva Pulse licence or a Microsoft Copilot licence; the cost the sources show is admin time and author communication.
 impact: Medium. Pulse survey authors, usually managers and leaders, see the new Copilot options; survey recipients see the questions Copilot helped write.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Security & identity / role: The Copilot authoring change does not change who can send surveys. | Found: Searched: "Viva Pulse" "Copilot" authoring who can send surveys permissions unchanged. Opened configure-copilot-in-pulse, granular-access-controls, licensing-requirements and roles-viva-pulse; checked roadmap description. No unchanged-eligibility assurance found. | Fix: Remove 'No change to who can send surveys.' The sources describe current eligibility but do not state whether the planned Copilot authoring feature changes it.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Security & identity; Cost and licensing; Governance guidance: After rollout / licensing: Learn says only users with a valid Viva Pulse licence can create and send Pulse requests. | Found: Only users with a valid license can create and send Pulse requests. | Fix: Replace the Security & identity licensing sentence with: 'Viva Pulse licensing requirements says only users with a valid licence can create and send Pulse requests; Granular access controls also says Microsoft Copilot licence holders have access to the full functionality of Viva Pulse.' Use 'valid licence' rather than 'Viva Pulse licence' in the repeated eligibility statements, and cite https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls for the Copilot entitlement. | Source: https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements
 -->

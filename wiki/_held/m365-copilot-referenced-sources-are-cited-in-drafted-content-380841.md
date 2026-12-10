@@ -101,18 +101,20 @@ changes:
     note: "Corrected the Cloud Policy path for the connected-experiences control and its docs link, completed the Purview DLP path to its action, and removed the claim that citations reached Windows and the web before Mac."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "9c2c3e9de21f476bb2d7bd101891d478"
 ---
 
@@ -205,9 +207,11 @@ cost: Low. Citations come with Copilot in Word, and Microsoft documents no separ
 impact: Medium. Word for Mac users who draft with Copilot from referenced sources see citations in the generated text; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout; controls[0].note; Cost and licensing / licensing: The page instructs administrators to create the sensitivity-label DLP policy if they decide to exclude labelled items, without qualifying that instruction by the required E5 license. | Found: Your tenant must have an E5 license to configure the following DLP controls ... **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Qualify the At rollout instruction as: "If your tenant has an E5 license, create the DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location in the Microsoft Purview portal if you decided to exclude labelled items." Add to controls[0].note and its rendered note: "Your tenant must have an E5 license to configure this sensitivity-label DLP control." The existing cited DLP page states this prerequisite. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: Copilot automatically adds citations when drafting using referenced content. | Found: When you draft using referenced content, Copilot automatically adds citations that indicate which sources informed the text. | Fix: After the training-unit description, add: "Microsoft's current 'Draft and add content with Copilot in Word' guidance instead describes asking Copilot to generate content with citations to referenced sources." Cite https://support.microsoft.com/office/draft-and-add-content-with-copilot-in-word-069c91f0-9e42-4c9a-bbce-fddf5d581541, whose 'Add citations' bullet says this. | Source: https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot
-- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Microsoft 365 Apps admin center Cloud Policy route reaches Allow the use of connected experiences in Office that analyze content. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. ... On the Choose the scope page ... On the Configure Settings page, select the policies | Fix: In controls[1].ui.path and the rendered row, insert the omitted page heading: 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The existing Mac privacy docs link names the final policy and links to the already-cited Cloud Policy overview, which supplies the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] front matter: defaultState; What's changing; Why it matters; Governance guidance / default: Citations are added automatically when drafting from referenced content, without a citation-specific administrator action. | Found: When you draft using referenced content, Copilot automatically adds citations that indicate which sources informed the text. | Fix: After the training-unit description, add: "Microsoft's 'Draft and add content with Copilot in Word' guidance describes asking Copilot to generate content with citations to referenced sources." Cite https://support.microsoft.com/office/draft-and-add-content-with-copilot-in-word-069c91f0-9e42-4c9a-bbce-fddf5d581541, whose Add citations bullet gives that wording. | Source: https://learn.microsoft.com/training/modules/draft-impactful-documents-using-ai/2-get-started-word-copilot
+- [supported, minor] controls[1].ui; rendered controls table / admin-path: The Microsoft 365 Apps admin center Cloud Policy route reaches Allow the use of connected experiences in Office that analyze content. | Found: Under **Customization**, select **Policy Management**. ... On the **Policy configurations** page, select **Create**. ... On the **Choose the scope** page ... On the **Configure Settings** page, select the policies | Fix: In controls[1].ui.path and the rendered row, use: "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". The existing Mac privacy docs URL documents the final policy and links to the already-cited Cloud Policy overview that supplies the navigation. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

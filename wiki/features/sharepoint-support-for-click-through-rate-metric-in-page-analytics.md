@@ -4,7 +4,7 @@ slug: "sharepoint-support-for-click-through-rate-metric-in-page-analytics"
 roadmapId: 496374
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "Microsoft plans a page analytics card showing the percentage of unique viewers of a SharePoint news post who clicked a link in it. Expect no admin set-up, but tell news authors and check privacy notices."
+summary: "Microsoft plans a page analytics card showing the percentage of unique viewers of a SharePoint news post who clicked a link in it. Microsoft has not stated what happens on arrival; tell news authors and check privacy notices."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -52,19 +52,23 @@ changes:
     note: "Corrected licensing (Viva suite or Viva Communications and Communities licence required to view the metric), who can open analytics, how the rate is calculated, and noted that Microsoft Support already documents the card."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 33 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected the summary to say Microsoft has not stated what happens on arrival, and noted that guest users cannot open page analytics."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 38 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-10"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 31
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "93465fa6afe6430968cd22abd35e1fed"
+  claims: 38
+  confirmed: 36
+  unconfirmed: 2
+  contradicted: 0
+  attempts: 0
+  hash: "bbeaa3ced028e035269aae1bde77203f"
 ---
 
 ## What's changing
@@ -84,7 +88,7 @@ For the service owner the change is mainly one of expectations and privacy wordi
 ## Risk assessment
 
 **Data exposure**
-- The roadmap item describes a percentage of unique viewers who clicked a link, not a list of who clicked. Microsoft Support says page owners and site members can open page or news analytics through Analytics at the top of the page, and site visitors through Views at the bottom. Viewing the Unique viewers who clicked a link metric requires a Microsoft Viva suite or Viva Communications and Communities licence. Confirm who can see the card in your tenant before telling authors it is safe to share screenshots.
+- The roadmap item describes a percentage of unique viewers who clicked a link, not a list of who clicked. Microsoft Support says page owners and site members can open page or news analytics through Analytics at the top of the page, and site visitors, except guest users, through Views at the bottom. Viewing the Unique viewers who clicked a link metric requires a Microsoft Viva suite or Viva Communications and Communities licence. Confirm who can see the card in your tenant before telling authors it is safe to share screenshots.
 
 **Security & identity**
 - No change described: the roadmap item adds a reporting card and describes no new permission, sign-in or identity.
@@ -106,7 +110,7 @@ For the service owner the change is mainly one of expectations and privacy wordi
 
 ## Scope
 
-- **Who sees it:** the roadmap item places the card in SharePoint page analytics for news posts. Microsoft Support says page owners and site members can open page or news analytics through Analytics at the top of the page, and site visitors through Views at the bottom. Viewing the Unique viewers who clicked a link metric requires a Microsoft Viva suite or Viva Communications and Communities licence.
+- **Who sees it:** the roadmap item places the card in SharePoint page analytics for news posts. Microsoft Support says page owners and site members can open page or news analytics through Analytics at the top of the page, and site visitors, except guest users, through Views at the bottom. Viewing the Unique viewers who clicked a link metric requires a Microsoft Viva suite or Viva Communications and Communities licence.
 - **Cloud:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it. The record lists no US Government clouds.
 - **Platform:** Web.
 - **Release phase:** General Availability, targeted for July CY2025; status In development.
@@ -153,9 +157,9 @@ cost: Medium. Viewing this metric requires a Microsoft Viva suite or Viva Commun
 impact: Medium. The people who notice are those who read page analytics for news posts, typically communications teams and news authors, not most users.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / default: Administrators should expect no admin setup for the card. | Found: Searched: SharePoint "Unique viewers who clicked a link" default automatic enable links; SharePoint "click through rate" analytics "no action" default. Read the roadmap record and View usage data for SharePoint pages and news; neither states that no admin setup is required. | Fix: Replace 'Expect no admin set-up, but tell news authors and check privacy notices.' with 'Microsoft has not stated what happens on arrival; tell news authors and check privacy notices.'
-- [contradicted, blocker] Risk assessment: Data exposure; Scope / role: Site visitors can open analytics through Views at the bottom of the page, without an exception for guests. | Found: Visitors of the site can view analytics by selecting Views at the bottom of the page. Guest users will not have access to page analytics. | Fix: In Risk assessment and Scope, qualify the visitor-access statement as 'Site visitors, except guest users, can open analytics through Views at the bottom of the page.' The cited Microsoft Support article states that guest users will not have access to page analytics. | Source: https://support.microsoft.com/en-us/office/view-usage-data-for-sharepoint-pages-and-news-e3186199-ccc8-4445-9162-bb1bcec8b7ee
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The card takes no action on content or users. | Found: Searched: SharePoint news page analytics click through rate card actions content users automation. Read the roadmap description and Support usage article: they describe reporting engagement but do not state this absolute assurance. | Fix: Replace the Autonomy & actions bullet with 'The card reports engagement.'
+- [unsupported, major] Governance guidance: Before rollout; Why it matters / behaviour: The CTR card reports numbers and percentages, not the names of people who clicked. | Found: Searched: SharePoint page analytics names. Read the full Support usage article, especially Unique viewers who clicked a link: it states number and percentage but does not explicitly exclude a named-clicker view. | Fix: Remove ', not names' from the first Before rollout bullet. Replace 'even when it is shown only as a percentage' in Why it matters with 'even when discussing aggregate figures'. Retain the narrower statement that the roadmap describes a percentage rather than a list.
 -->

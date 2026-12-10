@@ -93,15 +93,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 48 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 49 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 53 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 48
+  claims: 53
+  confirmed: 52
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -196,11 +198,11 @@ cost: None. Copilot Chat in Edge is included with eligible Microsoft 365 licence
 impact: Medium. Users who read PDFs in Edge with Copilot Chat available see two new options in the reader; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first paragraph / behaviour: Before these actions, users had to open the side pane and ask to obtain PDF summaries or explanations. | Found: Searched: Microsoft Edge PDF Ask Copilot before Summarize Explain open sidebar type prompt existing integration. Read release notes, page-content guidance and search excerpts; they establish existing Ask Copilot, not a mandatory previous workflow. | Fix: Replace the first sentence with: 'The actions put Copilot one click away inside the PDFs users read in Edge, so more PDF content is likely to reach Microsoft 365 Copilot Chat.'
+- [unsupported, major] Why it matters: first paragraph / behaviour: Before these actions, users had to open the side pane and ask to obtain PDF summaries or explanations. | Found: Searched: Microsoft Edge PDF Ask Copilot before Summarize Explain open sidebar type prompt. Read Copilot release notes, page-content guidance and search excerpts; they establish existing Ask Copilot, not a mandatory previous workflow. | Fix: Replace the first sentence with: 'The actions put Copilot one click away inside the PDFs users read in Edge, so more PDF content is likely to reach Microsoft 365 Copilot Chat.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout / admin-path: Access to browser context is at Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Access to browser context. | Found: In the Microsoft Edge management service, select the Copilot tab, then use each dropdown to select Enabled or Disabled and assign the changes to either a new or existing configuration policy. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-management-service to sources: it states 'In the main left navigation bar, go to Settings > Microsoft Edge.' Keep the existing control docs URL, which supplies Copilot > Access to browser context. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features
+- [supported, minor] controls[0].ui; Governance controls: row 1; Governance guidance: Before rollout / admin-path: Access to browser context is at Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Access to browser context. | Found: In the Microsoft Edge management service, select the Copilot tab ... Access to browser context: Allows Microsoft 365 Copilot Chat to use a user’s browser context, such as page content, to provide contextual responses. | Fix: Add https://learn.microsoft.com/deployedge/microsoft-edge-management-service to sources; its Access the experience section states 'In the main left navigation bar, go to Settings > Microsoft Edge.' Keep the existing path and docs URL. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-copilot-features
 - [supported, minor] Governance guidance: After rollout / admin-path: Administrators can inspect active browser policies at edge://policy. | Found: To view all active policies, open Microsoft Edge, and go to `edge://policy`. | Fix: Add https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/copilot-icon-missing-sidebar to sources to support the edge://policy check. | Source: https://learn.microsoft.com/troubleshoot/microsoft-edge/experience/copilot-icon-missing-sidebar
 -->

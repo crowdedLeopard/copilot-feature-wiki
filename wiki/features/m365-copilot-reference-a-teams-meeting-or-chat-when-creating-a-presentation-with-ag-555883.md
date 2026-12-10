@@ -88,15 +88,17 @@ changes:
     note: "Corrected after the independent check: licensing now notes that users also need app and service licences, and the Copilot Chat licensing question is replaced by the service description's Microsoft 365 Copilot licence requirement for Edit with Copilot in PowerPoint."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 59 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 63 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 59
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -1,0 +1,570 @@
+{
+  "slug": "microsoft-stream-video-reactions",
+  "roadmapId": 375287,
+  "title": "Microsoft Stream: reactions at points in recorded videos",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "3 blocking findings (claims 34, 37, 39)"
+    ]
+  },
+  "counts": {
+    "claims": 44,
+    "confirmed": 39,
+    "unconfirmed": 3,
+    "contradicted": 2,
+    "blocker": 3,
+    "major": 1,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft Support already documents where editors can turn video reactions off, contrary to the briefing's claim that the switch is undocumented. The briefing also recommends the tenant parameter as a confirmed Stream control and predicts reactions on every video without establishing either point.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "Microsoft plans to let viewers add or remove reactions at specific points in recorded videos.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will allow users to add or remove reactions to specific points of a recorded video via Stream Web App and Embed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The planned reactions are available through the Stream web app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "via Stream Web App and Embed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap includes reactions in embedded videos.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will allow users to add or remove reactions to specific points of a recorded video via Stream Web App and Embed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "Reactions will appear on the video timeline.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These reactions will be present in the timeline to highlight the most important parts of the video",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "According to the roadmap, the timeline highlights the most-reacted parts.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Stream\" \"reactions\" \"timeline\"; read the roadmap description and Current features and upcoming roadmap for Clipchamp in Microsoft 365. The record says 'most important parts', not 'most-reacted parts'; no ranking mechanism was established.",
+      "severity": "major",
+      "fix": "Replace 'to highlight the most-reacted parts' with 'to highlight the most important parts', matching the roadmap description."
+    },
+    {
+      "n": 6,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Timeline reactions can be used to navigate the video.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These reactions will be present in the timeline to highlight the most important parts of the video and can be used for navigation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "Viewers will be able to see how colleagues feel about a video.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Viewers will be able to see how their colleagues feel about a video and show their support towards the video owner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Video owners will get analytics about when viewers react.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "owners of the video can see detailed analytics about when viewers are reacting to videos",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "The roadmap says video owners can disable the feature for their video.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Also, owners of the video can see detailed analytics about when viewers are reacting to videos and have ability to disable the feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: status; What's changing; Risk assessment; Open questions",
+      "type": "record",
+      "claim": "The roadmap record's status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: targetDate; What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "The general availability target is January CY2025, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The preview target is June CY2024, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"June CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The supplied roadmap record was last modified on 29 October 2024.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2024-10-29T00:00:51\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Microsoft says the item was incorrectly changed to rolling out upon preview availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature was incorrectly updated to a status of rolling out upon preview availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "Web is the platform listed in the record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The record lists General Availability, Preview and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The default state of video reactions on arrival is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Stream video reactions EnableMediaReactions default admin center disable video owner reactions analytics licensing; \"Clipchamp\" \"reactions\" \"default\". Read roadmap, Set-SPOTenant, Clipchamp features and the player's video/audio settings article; none states a reactions default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under Microsoft 365 plans with SharePoint and OneDrive available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-stream",
+      "quote": "Microsoft Stream (on SharePoint) is available for all Microsoft 365 customers through plans that have SharePoint and OneDrive available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Stream feature availability may vary across plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-stream",
+      "quote": "Feature availability may vary across plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to video reactions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Stream\" \"reactions\" \"licensing\"; \"video reactions\" \"Stream\" price meter license. Read Stream service description, Clipchamp features, player settings and player/recorder/homepage support index; found product entitlement, not a reactions-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to video reactions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"video reactions\" \"Stream\" price meter license. Read Microsoft Stream service description, Current features and upcoming roadmap for Clipchamp in Microsoft 365, and Where to find the Clipchamp player's video and audio settings; no reactions meter was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to video reactions is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"video reactions\" \"Stream\" price meter license; \"Stream\" \"reactions\" \"licensing\". Read Stream service description, Clipchamp features and player settings; no reactions-specific price was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Stream service description's feature availability table does not list reactions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Stream\" \"reactions\" \"licensing\". Opened Microsoft Stream service description and read its complete feature table: upload/view, file management, start page, recordings, transcripts and transcript search; no reactions entry.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; sources",
+      "type": "behaviour",
+      "claim": "The cited current-features page is now titled for Clipchamp in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/stream/streamnew/features-new-version-stream",
+      "quote": "Current features and upcoming roadmap for Clipchamp in Microsoft 365",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The current-features page lists comments on a video's player page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/stream/streamnew/features-new-version-stream",
+      "quote": "Comments on a video's player page",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The current-features page does not itself list reactions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Clipchamp\" \"reactions\" \"settings\". Opened and read Current features and upcoming roadmap for Clipchamp in Microsoft 365 in full; reactions are not listed in its text, although its linked player-settings support page does list them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the Stream video reactions feature yet.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Stream\" \"reactions\" \"timeline\"; \"Clipchamp\" \"reactions\" \"settings\". Read Clipchamp features and Set-SPOTenant. No Learn feature description found, but the features page links to Microsoft Support documentation explicitly listing a reactions toggle.",
+      "severity": "minor",
+      "fix": "Replace the documentation-gap sentence with 'The roadmap describes the planned timeline behaviour. Microsoft Support now lists reactions among the features editors can toggle in Video settings, although the supplied roadmap record remains In development.' Cite https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5."
+    },
+    {
+      "n": 29,
+      "where": "controls[0].api; What's changing; Governance controls; rationale: risk",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableMediaReactions $false is a documented command for disabling media reactions at organisation scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Sets properties on the SharePoint Online organization. -EnableMediaReactions Controls whether media reactions are enabled. PARAMVALUE: True | False",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "absence",
+      "claim": "No admin-centre UI for the tenant-wide media reactions setting is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"EnableMediaReactions\" \"admin\"; \"media reactions\" \"SharePoint\" admin center default. Read Set-SPOTenant, Clipchamp features and player video/audio settings; found the tenant command and per-video editor UI, not a tenant admin-centre path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The reference requires a SharePoint Online administrator to run Set-SPOTenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The EnableMediaReactions reference does not state the feature's default state.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: EnableMediaReactions on the fetched Set-SPOTenant reference; read the complete parameter entry. It says 'Controls whether media reactions are enabled', 'PARAMVALUE: True | False' and 'Default value: None', without specifying the service's default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "The EnableMediaReactions reference does not explicitly name Stream video reactions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Stream and reaction throughout fetched Set-SPOTenant; read EnableMediaReactions. Its entire description is 'Controls whether media reactions are enabled.' Stream references elsewhere concern application identifiers and StreamLaunchConfig, not this parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: Before rollout and After rollout",
+      "type": "applicability",
+      "claim": "Administrators can rely on EnableMediaReactions to turn this Stream video reactions feature off across the tenant.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"EnableMediaReactions\" \"Stream\"; \"EnableMediaReactions\" \"video settings\". Read Set-SPOTenant, roadmap and Clipchamp player settings. The parameter is described generically; no passage establishes its effect on this feature or its embedded-player behaviour.",
+      "severity": "blocker",
+      "fix": "Replace the definite instruction to disable this feature with 'Set-SPOTenant documents a tenant media reactions parameter; confirm its effect on this feature in a test video before relying on it.' In Why it matters, Risk assessment and the Before/After rollout checklist, remove statements treating it as a confirmed Stream reactions switch. Keep the existing generic control row and its qualification."
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The described reactions are actions viewers manually add or remove, not autonomous actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will allow users to add or remove reactions to specific points of a recorded video",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new sharing, permissions, sign-in or data-access mechanism.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature will allow users to add or remove reactions to specific points of a recorded video via Stream Web App and Embed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The change adds a new element to the timeline of every video in the web player and embeds.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Stream video reactions EnableMediaReactions default admin center disable video owner reactions analytics licensing; \"Clipchamp\" \"reactions\" \"default\". Read roadmap, Clipchamp features and player settings; none states universal automatic enablement for every video.",
+      "severity": "blocker",
+      "fix": "Replace 'A new element on the timeline of every video in the web player and embeds may prompt questions' with 'Timeline reactions in the web player and embeds may prompt questions'."
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether reactions or reactions analytics identify individual people who reacted.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Stream video reactions\" \"who reacted\" analytics names. Read roadmap, Analytics for videos in Microsoft 365 and player video/audio settings; they describe reaction timing, generic video metrics and toggles, not identification of individual reactors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls; Open questions: owner's per-video switch",
+      "type": "absence",
+      "claim": "Microsoft has not documented where the per-video reactions switch is.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/where-to-find-the-clipchamp-player-s-video-and-audio-settings-3f599f11-e929-41ea-936d-7426ec9c0ef5",
+      "quote": "select Video settings or Audio settings to the right side of the player window. In the Video settings or Audio settings panel, toggle a feature on and off. Available options include ... analytics and reactions.",
+      "severity": "blocker",
+      "fix": "Replace the switch-location absence and corresponding open question with 'Open the video on its Clipchamp player page > Video settings > reactions. Only users with edit access can see settings and turn features on or off.' Cite this Microsoft Support article. Retain the supplied roadmap's In development status while acknowledging this documented control; do not infer a rollout date."
+    },
+    {
+      "n": 40,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The interaction between the per-video switch and the tenant media reactions parameter is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"EnableMediaReactions\" \"video settings\"; \"EnableMediaReactions\" \"Stream\". Read Set-SPOTenant and Where to find the Clipchamp player's video and audio settings; neither explains precedence or interaction between tenant and video settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Open questions: video analytics access",
+      "type": "role",
+      "claim": "Existing video analytics can be viewed by the owner, members of the SharePoint site holding the video, or people with edit access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/video-analytics-viewership-retention",
+      "quote": "If you're a video owner or member of the SharePoint site where the video is stored or have edit access on the video, you can view the analytics for your video",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Existing video analytics include views and viewership retention.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/video-analytics-viewership-retention",
+      "quote": "Analytics per video include: Views; Viewers; Viewership retention",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Open questions: player's video settings",
+      "type": "behaviour",
+      "claim": "Microsoft's features page says video settings can enable or disable specific attributes of the video.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/stream/streamnew/features-new-version-stream",
+      "quote": "Video settings to set a custom thumbnail (custom image or pick a frame from video) and enable or disable specific attributes of the video",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance guidance: At rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check and explain the per-video reactions switch, but the controls table includes only the tenant parameter.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "At rollout: 'where the owner's switch sits' and 'how to turn them off for a video'. Controls: 'Whether media reactions are enabled across the SharePoint Online organisation' is the only row.",
+      "severity": "minor",
+      "fix": "The At rollout steps for checking the owner's switch and explaining per-video disablement have no corresponding control row. Remove 'and where the owner's switch sits' and 'and how to turn them off for a video' from those checklist bullets; retain the corrected per-video control explanation in Governance controls."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T04:07:31.524Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-stream",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/stream/streamnew/features-new-version-stream",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/clipchamp/video-analytics-viewership-retention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=375287",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether media reactions are enabled across the SharePoint Online organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

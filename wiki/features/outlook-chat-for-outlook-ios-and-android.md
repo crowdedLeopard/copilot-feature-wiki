@@ -95,10 +95,12 @@ changes:
     note: "Corrected the held page: the overlay's description now credits the roadmap and the iOS release notes, the Purview DLP question is replaced with Microsoft's documented coverage, and audience wording no longer promises who will see the overlay."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-07"
+  status: "verified-with-gaps"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -207,4 +209,10 @@ Microsoft Learn documents no setting for the overlay itself at the time of writi
 risk: Low. Copilot Chat already runs in Outlook mobile under the Copilot app; the overlay changes how it opens and lets it use what the user is viewing, and the same Integrated Apps controls decide who gets it.
 cost: Low. Microsoft's Copilot requirements page says a Microsoft Copilot licence isn't required for Copilot Chat; the cost is telling mobile users and the helpdesk about the new overlay.
 impact: Medium. Mobile Copilot Chat users are the audience for a different way into it, and it can now draw on the message, event or contact they have open.
+-->
+
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; licensing.notes; Why it matters; Risk assessment; Cost and licensing; Scope / record: The roadmap says Microsoft 365 Copilot licensees also receive responses drawing on Microsoft 365 Graph. | Found: Users with M365 Copilot licenses will also benefit from Copilot’s ability to  draw on Microsoft 365 Graph to provide richer, more personalized responses. | Fix: Keep the roadmap attribution, but qualify the generalised 'licensed users get answers' wording in Why it matters and Risk assessment with: 'The roadmap describes Graph grounding for Microsoft 365 Copilot licensees; Microsoft's current overview says responses aren't grounded in Microsoft Graph and Work IQ when Work IQ is off.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview.
 -->

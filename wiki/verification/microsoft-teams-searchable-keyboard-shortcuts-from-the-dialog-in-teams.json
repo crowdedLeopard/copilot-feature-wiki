@@ -1,0 +1,389 @@
+{
+  "slug": "microsoft-teams-searchable-keyboard-shortcuts-from-the-dialog-in-teams",
+  "roadmapId": 562413,
+  "title": "Microsoft Teams: search the keyboard shortcuts dialog by name or key combination",
+  "status": "verified",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 29,
+    "confirmed": 29,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing matches the launched roadmap item and Microsoft's documentation for opening and customising the shortcuts dialog. Independent searches confirmed the stated documentation gaps for the search default, feature-specific licensing and administrator controls.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft Teams gains a searchable experience inside its keyboard shortcuts dialog.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Easily find keyboard shortcuts with a new searchable experience in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Users can search by shortcut name.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Search by shortcut name or enter part of a key combination directly in the dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "title; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Users can enter part of a key combination directly in the dialog to find a shortcut.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Search by shortcut name or enter part of a key combination directly in the dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop, Mac and Web, without listing iOS or Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-08-05T22:47:32.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-08-05T22:47:32\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The shortcuts dialog already exists and can be accessed from inside the Teams desktop and web apps.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "You can access the keyboard shortcuts directly from within the app in several ways. The methods below apply to both the Desktop and Web apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Ctrl+Period (.) opens keyboard shortcuts in the Windows desktop and web apps.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "| Show keyboard shortcuts. | Ctrl+Period (.) or Alt+/ | Ctrl+Period (.) or Alt+/ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Alt+/ also opens keyboard shortcuts in the Windows desktop and web apps.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "| Show keyboard shortcuts. | Ctrl+Period (.) or Alt+/ | Ctrl+Period (.) or Alt+/ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Command+Period (.) opens keyboard shortcuts on Mac and in the web app on Mac.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "| To do this | Mac | Web |\n| --- | --- | --- |\n| Show keyboard shortcuts. | Command+Period (.) | Command+Period (.) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "On Mac, users can open the dialog through Settings and more > Keyboard shortcuts.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "Select the **Settings and more** button in the upper-right corner of Microsoft Teams on Mac, and then select **Keyboard shortcuts**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Windows instructions let a Teams desktop user edit a shortcut in the Keyboard shortcuts window and change its key combination.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "In the Teams desktop app, press **Ctrl+Period(.)** to open the Keyboard shortcuts window. ... From here, you can change any current shortcut to a different key combination.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft's shortcut list refers to the US keyboard layout and warns that keys on other layouts might not correspond exactly.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "The shortcuts in this topic refer to the US keyboard layout. Keys for other layouts might not correspond exactly to the keys on a US keyboard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft describes keyboard shortcuts as an essential alternative to a mouse for people with mobility or vision disabilities.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+      "quote": "For those who have mobility or vision disabilities, keyboard shortcuts can be easier than a touchscreen and are an essential alternative to a mouse.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The search default is unknown: Microsoft has not stated what users see on arrival or whether enabling is required.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams searchable keyboard shortcuts dialog search default enabled admin setting PowerShell keyboard shortcuts licensing. Read the roadmap, Keyboard shortcuts for Microsoft Teams and Teams settings and policies reference; none states the search default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "All supported Teams subscription plans are eligible for the Teams web client, desktop clients and mobile apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included under the existing Teams product licence, with no feature-specific entitlement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licensing requirement specific to the new keyboard shortcuts search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"keyboard shortcuts\" \"license\" search' and the combined licensing query. Opened Microsoft Teams service description and Keyboard shortcuts for Microsoft Teams; neither names a licence or meter for the dialog search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].ui; controls[0].api; summary; Why it matters; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No Teams admin center switch or MicrosoftTeams PowerShell cmdlet is documented for the shortcuts dialog or its search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"keyboard shortcuts\" \"policy\" \"PowerShell\"'. Read the Teams admin accessibility guide; searched Teams settings and policies reference and MicrosoftTeams module for keyboard/shortcut. No dialog or search switch documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the searchable shortcuts dialog itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"keyboard shortcuts\" \"search\" \"dialog\"'. Read Keyboard shortcuts for Microsoft Teams, the Teams admin accessibility guide and Teams settings and policies reference; no Learn description of the dialog search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes searching keyboard shortcuts in the dialog, rather than messages, files or people.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Easily find keyboard shortcuts with a new searchable experience in Microsoft Teams. Search by shortcut name or enter part of a key combination directly in the dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Easily find keyboard shortcuts with a new searchable experience in Microsoft Teams. Search by shortcut name or enter part of a key combination directly in the dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes finding shortcuts and no automated action taken on a user's behalf.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Easily find keyboard shortcuts with a new searchable experience in Microsoft Teams. Search by shortcut name or enter part of a key combination directly in the dialog.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Teams administrator accessibility guide covers captions, transcription, lobby access, video effects and messaging policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+      "quote": "Turn on captions and transcription for meetings and calls; Who can bypass the lobby; Participants can use video effects; Use messaging policies for increased flexibility and control",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T04:07:32.960Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=562413",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/office/2e8e2a70-e8d8-4a19-949b-4c36dd5292d2",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/accessibility-guide-admin",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

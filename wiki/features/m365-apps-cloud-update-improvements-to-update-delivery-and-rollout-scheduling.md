@@ -106,19 +106,23 @@ changes:
     note: "New briefing: planned cloud update scheduling changes compared with today's documented throttling, UTC exclusion windows and pause behaviour."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 72 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the audit-log statement now says records are generated when Microsoft 365 auditing is enabled; replaced an unsupported claim that schedule changes must be made before the start date; removed the audit-search checklist step."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-10"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 69
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "7877257beaeb1f56dca8e76bd7fb32fd"
+  claims: 74
+  confirmed: 74
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "0ecd909198f650f0134e5d4e5888700a"
 ---
 
 ## What's changing
@@ -150,7 +154,7 @@ Adjustable throttling moves a pacing decision from Microsoft to the administrato
 - Faster rollout helps security updates reach devices sooner if throttling is reduced. Who can change the throttle will follow cloud update's roles: the requirements page lists Office Apps Administrator (recommended), Security Administrator and Global Administrator, and says Global Reader does not support cloud update.
 
 **Autonomy & actions**
-- Devices act on a schedule delivered in advance rather than waiting for check-in, so a schedule change needs to be made before the start date to take effect. Pause remains the emergency control; the roadmap says it will stop updates mid-download, where today an in-progress installation continues.
+- Devices act on a schedule delivered in advance rather than waiting for check-in, so confirm how later schedule changes propagate to devices. Pause remains the emergency control; the roadmap says it will stop updates mid-download, where today an in-progress installation continues.
 
 **Change & support**
 - Exclusion windows set in UTC may shift by several hours for devices in other time zones once they follow local time; recheck windows set for month-end or trading blackouts.
@@ -189,7 +193,6 @@ Adjustable throttling moves a pacing decision from Microsoft to the administrato
 
 ### After rollout
 - Watch the first monthly release on the Monthly Enterprise profile's wave chart and Devices tab against the new eligibility view.
-- Search the Microsoft Purview audit log for cloud update activities to see who changed waves, deadlines or exclusions.
 - Test pause on the next release with a pilot wave before relying on it during an incident.
 
 ## Governance controls
@@ -212,7 +215,7 @@ All controls are in the Microsoft 365 Apps admin center and need Office Apps Adm
 
 Waves, the update deadline, exclusion windows and pause apply to the Monthly Enterprise profile. The rollout wave schedule keeps running while a profile is paused or an exclusion window is active, so waves that became eligible during a pause start immediately on resume. Exclude groups take devices out of cloud update management entirely, which is the fallback for devices that must not be paced by cloud update.
 
-Cloud update admin actions, including rollout wave and deadline changes and excluded-device configuration, are recorded in the Microsoft 365 audit log and can be found in the Microsoft Purview portal by searching for cloud update in the activity list ([Audit cloud update activity with Microsoft Purview](https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview)).
+When auditing is enabled for Microsoft 365, cloud update admin actions, including rollout wave and deadline changes and excluded-device configuration, are recorded in the Microsoft 365 audit log and can be found in the Microsoft Purview portal by searching for cloud update in the activity list ([Audit cloud update activity with Microsoft Purview](https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview)).
 
 ## Open questions
 
@@ -226,13 +229,4 @@ Cloud update admin actions, including rollout wave and deadline changes and excl
 risk: Medium. Existing rollout waves, exclusion windows and pause will start behaving differently: windows move from UTC to each device's local time and throttling becomes adjustable, so schedules set today may land at different times. Microsoft has not stated the throttling default.
 cost: Low. Cloud update is licensed through the subscription plans on its requirements page, such as Microsoft 365 E3 and E5; no separate licence or price for these changes is published. The cost is admin time to recheck schedules.
 impact: Low. The people who notice are Microsoft 365 Apps administrators who run cloud update. Users may see updates arrive at different times of day where exclusion windows or throttling change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final paragraph; Governance guidance: After rollout / applicability: Cloud update admin actions are recorded in the Microsoft 365 audit log without a stated prerequisite. | Found: When auditing is enabled for Microsoft 365, cloud update audit records are generated for profile configuration changes, tenant-wide setting changes, and device actions that admins trigger. | Fix: Replace the final Governance controls paragraph's first sentence with: 'When auditing is enabled for Microsoft 365, cloud update admin actions, including rollout wave and deadline changes and excluded-device configuration, are recorded in the Microsoft 365 audit log and can be found in the Microsoft Purview portal by searching for cloud update in the activity list.' Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview
-- [unsupported, blocker] Risk assessment: Autonomy & actions / date: A schedule change needs to be made before the start date to take effect. | Found: Searched: 'cloud update schedule change before start date eligibility advance throttling Current profile'; 'Microsoft 365 Apps cloud update schedule changes take effect after start date'. Read roadmap record, cloud-update-waves-deadline and cloud-update-enhancements. No change cutoff was stated. | Fix: Replace 'so a schedule change needs to be made before the start date to take effect' with 'so confirm how later schedule changes propagate to devices'. Advance schedule delivery does not establish a deadline after which changes cannot take effect.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells readers to search audit activities, but the controls table has no corresponding audit-search row. | Found: Search the Microsoft Purview audit log for cloud update activities to see who changed waves, deadlines or exclusions. | Table rows: throttling, rollout waves, update deadline, pause, exclusion windows, exclude groups. | Fix: The After rollout audit-search checklist step has no corresponding control row. Remove that checklist bullet; retain the corrected audit explanation and citation in Governance controls. Do not add a control row as part of this correction.
 -->

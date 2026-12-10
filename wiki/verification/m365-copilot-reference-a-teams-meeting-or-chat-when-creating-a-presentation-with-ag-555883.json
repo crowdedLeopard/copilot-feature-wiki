@@ -3,7 +3,7 @@
   "roadmapId": 555883,
   "title": "PowerPoint on the web: reference a Teams meeting or chat when creating a presentation with Copilot Agent Mode",
   "status": "verified",
-  "date": "2026-12-06",
+  "date": "2026-12-10",
   "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,30 +14,63 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 59,
-    "confirmed": 59,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, licence requirements, licence-assignment path and PowerShell call are supported. It accurately describes the sensitivity-label limitation for Teams chat and distinguishes the roadmap target from the release-notes date.",
+  "summary": "The briefing is supported by the roadmap records and current Microsoft documentation. The updated privacy page still supports the permission boundary described, and the briefing accurately states the Teams sensitivity-label limitation, licensing requirements and licence-assignment controls.",
   "claims": [
     {
       "n": 1,
-      "where": "title; What's changing; Scope",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "Roadmap item 555883 describes referencing a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint.",
+      "claim": "The roadmap lists PowerPoint and Microsoft Copilot (Microsoft 365) as the products.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint.",
+      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "front matter: platforms; summary; What's changing; Scope",
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The Web roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The Web item's release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The Web item lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "title; front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "This roadmap item covers the Web platform.",
       "status": "supported",
@@ -47,21 +80,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: status; summary; What's changing; Scope",
-      "type": "record",
-      "claim": "Roadmap item 555883 is Launched.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
+      "n": 6,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "Roadmap item 555883 has a March CY2026 target.",
+      "claim": "The Web item's roadmap target is March CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"March CY2026\"",
@@ -69,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 7,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
+      "claim": "The roadmap does not supply a preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -80,54 +102,10 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: releasePhase; What's changing; Scope",
-      "type": "record",
-      "claim": "Roadmap item 555883 lists General Availability as its release phase.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "Roadmap item 555883 lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "PowerPoint is a product listed for the roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "Microsoft Copilot (Microsoft 365) is a product listed for the roadmap item.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"PowerPoint\", \"Microsoft Copilot (Microsoft 365)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-06-02T23:00:40.",
+      "claim": "The roadmap record's modification timestamp is 2026-06-02T23:00:40.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-06-02T23:00:40\"",
@@ -135,21 +113,21 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope",
+      "n": 9,
+      "where": "What's changing; Scope; changes: first briefing",
       "type": "record",
-      "claim": "Roadmap item 555884 describes the same Teams-reference capability for Desktop.",
+      "claim": "Roadmap item 555884 is the Desktop entry for the same Teams-reference feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "555884: \"description\": \"You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint.\"; \"platforms\": [\"Desktop\"]",
+      "quote": "555884: \"You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint.\" \"platforms\": [\"Desktop\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing",
+      "n": 10,
+      "where": "What's changing: All three are Launched",
       "type": "record",
-      "claim": "The Desktop roadmap item 555884 is Launched.",
+      "claim": "The Desktop item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555884: \"status\": \"Launched\"",
@@ -157,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing",
+      "n": 11,
+      "where": "What's changing: March CY2026 target",
       "type": "record",
-      "claim": "The Desktop roadmap item 555884 has a March CY2026 target.",
+      "claim": "The Desktop item's target is March CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555884: \"targetDate\": \"March CY2026\"",
@@ -168,10 +146,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
+      "n": 12,
+      "where": "What's changing: General Availability",
       "type": "record",
-      "claim": "The Desktop roadmap item 555884 lists General Availability.",
+      "claim": "The Desktop item's release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555884: \"releasePhase\": [\"General Availability\"]",
@@ -179,10 +157,10 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing",
+      "n": 13,
+      "where": "What's changing: Worldwide cloud",
       "type": "record",
-      "claim": "The Desktop roadmap item 555884 lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The Desktop item lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555884: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -190,21 +168,21 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope",
+      "n": 14,
+      "where": "What's changing; Scope; changes: first briefing",
       "type": "record",
-      "claim": "Roadmap item 555885 describes the same Teams-reference capability for Mac.",
+      "claim": "Roadmap item 555885 is the Mac entry for the same Teams-reference feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "555885: \"description\": \"You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint.\"; \"platforms\": [\"Mac\"]",
+      "quote": "555885: \"You can now reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint.\" \"platforms\": [\"Mac\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
+      "n": 15,
+      "where": "What's changing: All three are Launched",
       "type": "record",
-      "claim": "The Mac roadmap item 555885 is Launched.",
+      "claim": "The Mac item is Launched.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555885: \"status\": \"Launched\"",
@@ -212,10 +190,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing",
+      "n": 16,
+      "where": "What's changing: March CY2026 target",
       "type": "record",
-      "claim": "The Mac roadmap item 555885 has a March CY2026 target.",
+      "claim": "The Mac item's target is March CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555885: \"targetDate\": \"March CY2026\"",
@@ -223,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "What's changing",
+      "n": 17,
+      "where": "What's changing: General Availability",
       "type": "record",
-      "claim": "The Mac roadmap item 555885 lists General Availability.",
+      "claim": "The Mac item's release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555885: \"releasePhase\": [\"General Availability\"]",
@@ -234,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "What's changing",
+      "n": 18,
+      "where": "What's changing: Worldwide cloud",
       "type": "record",
-      "claim": "The Mac roadmap item 555885 lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The Mac item lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "555885: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -245,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "summary; What's changing; Why it matters; Scope; Governance guidance; rationale: impact",
+      "n": 19,
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationale",
       "type": "behaviour",
-      "claim": "Users can mention a relevant Teams meeting or chat in a Copilot prompt in PowerPoint.",
+      "claim": "Copilot in PowerPoint can generate a presentation from a Teams meeting mentioned in a user's prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Users can enter a prompt that mentions the relevant Teams meeting or chat, and Copilot will generate a deck based on that content.",
@@ -256,73 +234,51 @@
       "fix": null
     },
     {
-      "n": 22,
-      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "n": 20,
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationale",
       "type": "behaviour",
-      "claim": "Copilot generates a presentation using the referenced Teams meeting or chat content.",
+      "claim": "Copilot in PowerPoint can generate a presentation from a Teams chat mentioned in a user's prompt.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Copilot in PowerPoint can now use a referenced Teams meeting or chat as context when creating a presentation.",
+      "quote": "Users can enter a prompt that mentions the relevant Teams meeting or chat, and Copilot will generate a deck based on that content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The release notes describe creation after the user enters the reference prompt and presses Enter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Enter a prompt that references the Teams meeting or chat you want to use in your presentation.\n- Press Enter. Copilot will create a presentation using the referenced Teams content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The capability lets users turn Teams discussions into slides without manually transferring the content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "This makes it easier to turn Teams conversations, meeting outcomes, and chat discussions into presentation-ready content without manually summarizing or transferring notes.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The release notes describe creating the presentation after the user enters a referencing prompt and presses Enter.",
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "Microsoft's release notes list the feature under July 01, 2026, distinct from the roadmap target.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Enter a prompt that references the Teams meeting or chat you want to use in your presentation. Press Enter. Copilot will create a presentation using the referenced Teams content.",
+      "quote": "## July 01, 2026\nReference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "Microsoft's release notes list this feature under July 01, 2026, distinct from the March CY2026 roadmap target.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "July 01, 2026 ... Reference a Teams meeting or chat when creating a presentation with Agent Mode in PowerPoint [Windows, Web, Mac]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated description of this feature beyond the release-notes entry.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Agent Mode reference Teams meeting chat; Copilot PowerPoint reference meetings chats requirements transcript. Opened release notes, service description and Get started editing with Copilot in Office; no additional feature-specific Learn page found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "summary; Why it matters; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No feature-specific administrative on/off switch is documented for referencing Teams content in PowerPoint.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint Agent Mode manage admin settings Graph policy; PowerPoint Copilot Teams meeting reference feature PowerShell Microsoft Graph API switch. Opened release notes and Configure Microsoft Copilot settings; no Teams-reference switch found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The capability is user-opt-in: users choose it by entering a prompt referencing a Teams meeting or chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Enter a prompt that references the Teams meeting or chat you want to use in your presentation. Press Enter. Copilot will create a presentation using the referenced Teams content.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
       "where": "summary; Why it matters; Risk assessment; Scope; Governance controls; rationale: risk",
       "type": "applicability",
       "claim": "Copilot only surfaces organisational data to which the individual user has at least view permissions.",
@@ -333,21 +289,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance controls",
-      "type": "applicability",
-      "claim": "Copilot uses the existing Microsoft 365 services' data-access controls rather than granting new access to Teams and file content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
+      "n": 25,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "Copilot honours a user's usage rights on data encrypted by Microsoft Purview Information Protection.",
+      "type": "applicability",
+      "claim": "Copilot honours the user's usage rights on data encrypted by Microsoft Purview Information Protection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "When you have data that's encrypted by Microsoft Purview Information Protection, Microsoft Copilot honors the usage rights granted to the user.",
@@ -355,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 26,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "That encryption can be applied through sensitivity labels or restricted permissions using Information Rights Management.",
+      "claim": "Sensitivity labels can apply that encryption.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
       "quote": "This encryption can be applied by sensitivity labels or by restricted permissions in apps in Microsoft 365 by using Information Rights Management (IRM).",
@@ -366,10 +311,21 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 27,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Copilot does not currently recognise sensitivity labels protecting Teams meetings and chat.",
+      "claim": "Restricted permissions using Information Rights Management can also apply that encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "This encryption can be applied by sensitivity labels or by restricted permissions in apps in Microsoft 365 by using Information Rights Management (IRM).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Copilot does not currently recognise sensitivity labels that protect Teams meetings and chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "Sensitivity labels that protect Teams meetings and chat aren't currently recognized by Copilot and agents.",
@@ -377,7 +333,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Returned meeting or channel chat data does not display its associated sensitivity label.",
@@ -388,10 +344,10 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Teams meeting/chat sensitivity label cannot prevent copying returned chat data to a destination item.",
+      "type": "applicability",
+      "claim": "Those Teams sensitivity labels cannot prevent copying the returned chat data into a destination item.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "copying chat data can't be prevented for a destination item",
@@ -399,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "The sensitivity label from the Teams meeting or chat cannot be inherited.",
+      "claim": "The Teams meeting or chat sensitivity label cannot be inherited by the destination.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "the sensitivity label can't be inherited",
@@ -410,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 32,
       "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The Teams meeting/chat label limitation does not apply to labelled meeting invites, responses or calendar events.",
+      "type": "applicability",
+      "claim": "The stated Teams label limitation does not apply to labelled meeting invites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
       "quote": "This limitation doesn't apply to meeting invites, responses, and calendar events that are protected by sensitivity labels.",
@@ -421,40 +377,106 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Risk assessment: Security & identity",
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The stated Teams label limitation does not apply to labelled meeting responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+      "quote": "This limitation doesn't apply to meeting invites, responses, and calendar events that are protected by sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The stated Teams label limitation does not apply to labelled calendar events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-m365-copilot-considerations",
+      "quote": "This limitation doesn't apply to meeting invites, responses, and calendar events that are protected by sensitivity labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "summary; Why it matters; Governance guidance; Open questions",
       "type": "absence",
-      "claim": "Microsoft's description of this feature introduces no new identity or permission model.",
+      "claim": "No feature-specific tenant or group admin switch for referencing Teams content in PowerPoint is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Teams meeting chat reference Agent Mode admin disable Graph PowerShell; Copilot PowerPoint Agent Mode manage admin settings Graph policy. Opened release notes and privacy page; feature description is user-prompted and privacy text uses the current user's access boundary.",
+      "quote": "Searched: 555883 PowerPoint reference Teams meeting chat admin switch tenant Microsoft Graph PowerShell. Opened release notes, privacy, Get started editing with Copilot in Office and Edit with Copilot in PowerPoint; no feature-specific switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The capability is user-opt-in: users choose it by referencing a meeting or chat in a prompt.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Users can enter a prompt that mentions the relevant Teams meeting or chat, and Copilot will generate a deck based on that content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "summary",
+      "type": "absence",
+      "claim": "Microsoft names no feature-specific administrator action for this capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 555883 PowerPoint reference Teams meeting chat admin switch tenant Microsoft Graph PowerShell. Opened the roadmap record and the feature's release-notes entry; they describe user prompting, not an administrator deployment action.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Risk assessment: Autonomy & actions",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The pages describing this Teams-reference feature do not describe actions outside the presentation.",
+      "claim": "No dedicated Microsoft Learn feature page beyond the release-notes entry was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: PowerPoint Agent Mode reference Teams meeting chat; Copilot PowerPoint Teams reference matching meeting chat prompt algorithm. Opened release notes and Get started editing with Copilot in Office; the feature entry describes presentation creation, not external actions.",
+      "quote": "Searched: PowerPoint Edit with Copilot formerly Agent Mode Teams meeting chat reference admin setting transcript recap matching; 555883 PowerPoint Teams meeting chat transcript recap prompt matching. Opened release notes; matching feature results point to that entry, not a dedicated Learn article.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Risk assessment: Change & support",
+      "where": "Risk assessment: Security & identity",
       "type": "absence",
-      "claim": "Microsoft has not published how the referenced meeting or chat is matched to the prompt.",
+      "claim": "The documentation describes no new identity or permission model for this referencing option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot PowerPoint Teams reference matching meeting chat prompt algorithm; PowerPoint Agent Mode reference Teams meeting chat matching prompt. Opened release notes and Get started editing with Copilot in Office; no matching rules found.",
+      "quote": "Searched: PowerPoint Agent Mode reference Teams meeting chat administrator control Microsoft Graph PowerShell licensing prerequisites. Opened release notes and privacy; the entry describes a user prompt, while privacy specifies the existing user identity-based access boundary.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The pages read describe no actions outside the presentation by this Teams-reference capability.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: PowerPoint Edit with Copilot formerly Agent Mode Teams meeting chat reference admin setting transcript recap matching. Opened the feature's release-notes entry, Get started editing with Copilot in Office and Edit with Copilot in PowerPoint; this option creates presentation content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft has not published how this option matches a meeting or chat to the prompt.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"Teams\" \"prompt\" \"match\"; 555883 PowerPoint Teams meeting chat transcript recap prompt matching. Opened release notes and Edit with Copilot in PowerPoint; neither states the meeting/chat matching algorithm or disambiguation rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft Copilot is available with Microsoft 365 E7.",
@@ -465,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 43,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education subscription plans.",
+      "claim": "Microsoft Copilot is available as an add-on for eligible commercial, US Government and education Microsoft 365 subscription plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
       "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
@@ -476,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 44,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.",
+      "claim": "Users also need licences for the Microsoft 365 apps and services where they intend to use Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
       "quote": "Make sure users have licenses for the Microsoft 365 apps and services where they plan to use Copilot.",
@@ -487,10 +509,10 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The Copilot experiences available to each user depend on their Microsoft 365 apps and services licence.",
+      "claim": "The available Copilot experiences depend on each user's apps and services licence.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
       "quote": "The Copilot experiences available to each user depend on the Microsoft 365 apps and services license.",
@@ -498,7 +520,7 @@
       "fix": null
     },
     {
-      "n": 44,
+      "n": 46,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The licensing page permits purchasing Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.",
@@ -509,10 +531,10 @@
       "fix": null
     },
     {
-      "n": 45,
+      "n": 47,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "The service description describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.",
+      "claim": "The service description still describes Microsoft 365 Copilot as an add-on plan with specific licensing prerequisites.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "Microsoft 365 Copilot is an add-on plan with specific licensing prerequisites.",
@@ -520,18 +542,18 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 48,
       "where": "front matter: licensing.notes; Open questions",
       "type": "licensing",
       "claim": "The service description requires a Microsoft 365 Copilot licence for Edit with Copilot in PowerPoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
-      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote^2^ ... ^2^Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
+      "quote": "Edit with Copilot in Word, Excel, PowerPoint, and OneNote: footnote 2. Microsoft 365 Copilot (Premium) features: A Microsoft 365 Copilot license is required to access this feature.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 49,
       "where": "Open questions",
       "type": "behaviour",
       "claim": "Editing with Copilot was formerly marketed as Agent Mode.",
@@ -542,43 +564,87 @@
       "fix": null
     },
     {
-      "n": 48,
+      "n": 50,
       "where": "front matter: licensing.notes; Cost and licensing; Open questions",
       "type": "absence",
-      "claim": "No separate licence rule specific to the Teams-reference option is published.",
+      "claim": "No separate licensing rule specific to the Teams-reference option is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Copilot license E7 Edit with Copilot PowerPoint licenses apps services; Copilot PowerPoint Teams reference separate license charge. Opened licensing page, service description and release notes; entitlement is product/experience-level, not a separate Teams-reference rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No separate meter or charge for this Teams-reference feature is published on the licensing page or in its release-notes entry.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint Teams reference separate license charge; PowerPoint Teams reference licensing meter. Opened licensing page, service description and feature release-notes entry; none names a separate meter or charge for Teams referencing.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "The release-notes entry states no feature-specific prerequisites.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot PowerPoint reference meetings chats requirements transcript. Opened the complete Teams-reference entry in the release notes; it gives the referencing prompt and Enter steps but states no feature-specific prerequisite.",
+      "quote": "Searched: \"PowerPoint\" \"Teams\" \"reference\" \"license\"; 555883 PowerPoint reference Teams meeting chat license price meter prerequisites. Opened Copilot licensing, service description and release notes; they give the product/experience entitlement, not an additional rule for this option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 51,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter for this referencing feature is published in the licensing page or release-notes entry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 555883 PowerPoint reference Teams meeting chat license price meter prerequisites. Opened Copilot licensing, service description and the release-notes entry; none states a separate meter for referencing Teams content in PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate charge for this referencing feature is published in the licensing page or release-notes entry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 555883 PowerPoint reference Teams meeting chat license price meter prerequisites. Opened Copilot licensing, service description and the release-notes entry; none publishes a separate price for this option. This is not a finding that use is free.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "The feature's release-notes entry does not state feature-specific prerequisites.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 555883 PowerPoint reference Teams meeting chat license price meter prerequisites. Read the complete feature entry in release notes: it describes referencing a meeting/chat and pressing Enter but names no additional prerequisite.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified whether referencing a meeting requires a transcript or recap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PowerPoint\" \"meeting\" \"reference\" \"transcript\"; 555883 PowerPoint Teams meeting chat transcript recap prompt matching. Opened release notes and Edit with Copilot in PowerPoint; neither specifies a transcript or recap prerequisite for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[0].ui; Governance controls",
+      "type": "admin-path",
+      "claim": "User licences can be assigned at Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section, select the boxes for the licenses that you want to assign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence using Microsoft Graph PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[0].note; Cost and licensing; Governance guidance; Governance controls",
       "type": "role",
-      "claim": "Assigning licences in the Microsoft 365 admin center requires at least a License Administrator or User Administrator.",
+      "claim": "Assigning licences in the Microsoft 365 admin center requires at least License Administrator or User Administrator.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
       "quote": "You must be at least a License or User Administrator to assign licenses.",
@@ -586,96 +652,74 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Microsoft 365 admin center licence-assignment path is Users > Active users > user > Licenses and Apps > Licenses.",
+      "n": 58,
+      "where": "controls[0].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The licence-assignment control operates at user scope.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
-      "quote": "go to the Users > Active users page. ... Select the row of the user ... select Licenses and Apps. ... Expand the Licenses section, select the boxes for the licenses that you want to assign",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @() assigns a licence using Microsoft Graph PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
-      "quote": "To assign a license to a user, use the following command in PowerShell. Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "controls[0].governs; controls[0].scope; controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The control row governs individual users' general Copilot licence assignment, not a feature-specific Teams-reference switch.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
-      "quote": "Use the following resources to assign licenses and prepare your environment: Assign or unassign licenses for users in the Microsoft 365 admin center",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 55,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is mixed, reflecting inclusion with Microsoft 365 E7 and add-on entitlement for eligible other plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
-      "where": "front matter: cost; rationale: cost",
-      "type": "cost",
-      "claim": "The medium cost rating reflects that users without Copilot entitlement may need an add-on licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
-      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether a meeting needs a transcript or recap to be referenced by this PowerPoint option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Teams meeting reference transcript; Copilot PowerPoint reference meetings chats requirements transcript. Opened release-notes entry and Get started editing with Copilot in Office; neither states a transcript or recap requirement for this option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "summary",
-      "type": "absence",
-      "claim": "Microsoft names no administrative action required specifically for this Teams-reference feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: PowerPoint Agent Mode reference Teams meeting chat admin setting; Copilot PowerPoint Agent Mode manage admin settings Graph policy. Opened roadmap record, feature release-notes entry and Configure Microsoft Copilot settings; no feature-specific required admin action found.",
+      "quote": "Assign licenses to one user\nSelect the row of the user that you want to assign a license to.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls",
+      "where": "controls[0].governs; controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "The documented row governs general Microsoft Copilot licence assignment, rather than a separate Teams-reference setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
+      "quote": "Set up Microsoft Copilot\nUse the following resources to assign licenses and prepare your environment:\n- Assign or unassign licenses for users in the Microsoft 365 admin center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: The table lists the only control",
       "type": "absence",
-      "claim": "Among the briefing's cited pages, general licence assignment is the only control expressly tied to this Web feature's availability.",
+      "claim": "The pages read tie no other documented availability control specifically to this Teams-reference option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot PowerPoint Agent Mode manage admin settings Graph policy. Opened all cited pages: licensing and service description tie entitlement to licences; release notes give no switch; privacy's content-analysis control lists desktop/mobile devices, not Web.",
+      "quote": "Searched: \"PowerPoint\" \"Teams\" \"reference\" \"admin\"; 555883 PowerPoint reference Teams meeting chat admin switch tenant Microsoft Graph PowerShell. Opened release notes, privacy, licensing and editing documentation; found no other availability control specific to this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The data boundary follows existing Microsoft 365 service permissions, including Teams and SharePoint, rather than a new PowerPoint permission model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services. Semantic Index honors the user identity-based access boundary",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The mixed licensing model reflects availability with Microsoft 365 E7 or through an add-on entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The medium cost rating reflects that users without the entitlement may need an add-on licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-licensing",
+      "quote": "Microsoft Copilot is available with Microsoft 365 E7 or as an add-on for eligible commercial, US Government, and education Microsoft 365 subscription plans.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T03:51:19.320Z",
+    "at": "2026-12-10T04:07:44.857Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -788,6 +832,12 @@
       "date": "2026-12-06",
       "status": "held",
       "version": 3,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "verified",
+      "version": 4,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -1,0 +1,534 @@
+{
+  "slug": "planner-smart-backgrounds-for-basic-plans",
+  "roadmapId": 475059,
+  "title": "Planner: smart backgrounds for basic plans in the new Planner",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "2 blocking findings (claims 33, 38)"
+    ]
+  },
+  "counts": {
+    "claims": 39,
+    "confirmed": 37,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The roadmap details, licensing and displayed control paths are supported. The briefing overstates the PowerShell control as disabling all of Planner, although Microsoft gives it a narrower scope, and states that no admin action is needed without documentation establishing that.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "What's changing; title; summary; Scope",
+      "type": "record",
+      "claim": "Microsoft plans to enable smart backgrounds for basic plans in the new Planner.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "we’re now enabling it for basic plans in the new Planner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; summary; Why it matters",
+      "type": "record",
+      "claim": "Smart backgrounds were part of the legacy Planner experience.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature was part of our legacy Planner experience",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes smart backgrounds as plan customisation that helps people identify plans quickly.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Get ready to customize your plans like never before! With smart backgrounds, you’ll be able to quickly spot the right plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap record says In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is February CY2025, a date already past at the December 2026 run.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The listed release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; summary",
+      "type": "record",
+      "claim": "The roadmap lists Web and Teams and Surface Devices as platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-01-17T23:15:23.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-01-17T23:15:23\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; summary; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "The service description classifies Smart backgrounds as Customization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; summary; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included: Smart backgrounds are included with Microsoft Planner in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description marks Smart backgrounds Yes for Planner Plan 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description marks Smart backgrounds Yes for Planner and Project Plan 3.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description marks Smart backgrounds Yes for Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "type": "availability",
+      "claim": "The Smart backgrounds row is footnoted as currently available only in unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |\n^3^Currently available only in unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "behaviour",
+      "claim": "Basic plans are now unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Basic plans are now unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3 or Microsoft 365 Copilot can use unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3, or Microsoft 365 Copilot can use unified plans. The features available to each user in a unified plan depend on their license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft 365 Business Basic includes Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:\n- Microsoft 365 Business Basic",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E1 includes Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:\n- Office 365 E1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E3 includes Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:\n- Office 365 E3",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Office 365 E5 includes Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:\n- Office 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The service description lists no meter for smart backgrounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds licensing price meter permissions security data sharing. Read the full Planner service description: Smart backgrounds is an entitlement row; its metering footnote concerns some Planner APIs, not backgrounds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: defaultState; Why it matters; Risk assessment; Open questions",
+      "type": "default",
+      "claim": "The default state is unknown: the checked sources do not state whether existing plans receive backgrounds automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds basic plans automatic default choose background plan name content; \"Planner\" \"smart backgrounds\" \"default\". Read roadmap, Planner service description and Planner for admins; none states automatic application to existing plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No dedicated Microsoft Learn feature page for smart backgrounds was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds basic plans automatic default choose background plan name content. Results supplied product, licensing and API pages; opened Planner for admins and the service description, which lists the feature without a dedicated feature article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "The checked Microsoft documentation does not explain how a smart background is chosen or applied.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds basic plans automatic default choose background plan name content. Read Planner for admins and the service description; neither gives background selection or application mechanics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The checked documentation does not describe smart backgrounds reading or sharing plan content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds licensing price meter permissions security data sharing. Read service description, Planner for admins and Planner security search excerpts; none describes background data processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity; Scope: Configuration",
+      "type": "absence",
+      "claim": "No new permission, role or sign-in requirement is described specifically for smart backgrounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds licensing price meter permissions security data sharing. Read service description and Planner for admins, plus Planner security search excerpts; no background-specific permission, sign-in or role requirement was returned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "absence",
+      "claim": "No autonomous action on tasks or plans is documented for smart backgrounds.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds basic plans automatic default choose background plan name content. Read roadmap, service description and Planner for admins; no autonomous task actions are described for backgrounds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The checked sources do not say smart backgrounds change plan content, membership or permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds licensing price meter permissions security data sharing. Read roadmap, service description, admin page and Planner security search excerpts; no background-specific change to content, membership or permissions is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block blocks the Planner app for the organisation in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented PowerShell call for turning off Planner within the cited article's scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].note; Governance controls; Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "The PowerShell coarse control turns off all of Planner, without a plan-type qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "This article applies to:\n- Basic plans in the Planner app in Teams and Web\n- All plans in other Planner endpoints (including Planner mobile, and Planner connectors). For\n- premium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": "blocker",
+      "fix": "Replace the PowerShell scope description in controls[0].note and the matching table/prose with: 'The PowerShell article covers basic plans in Planner in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it refers readers elsewhere for premium plans. This is not a backgrounds-specific switch.' Replace 'turns off all of Planner' and 'turn off Planner as a whole' with 'disables broader Planner access within each control's documented scope'. Keep the existing command and docs URL."
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: final sentence",
+      "type": "role",
+      "claim": "The Turn off Planner article addresses global admins using PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1]; Risk assessment; Governance guidance; Governance controls; changes",
+      "type": "absence",
+      "claim": "No tenant-wide admin UI or automation switch specifically for smart backgrounds was found in Microsoft Learn.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds disable tenant admin setting Set-PlannerConfiguration background Microsoft Graph. Read manage-planner-app, disable-planner and beta plannerPlan/plannerPlanDetails references; no backgrounds-specific tenant switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Microsoft Graph plannerPlan resource has no documented background property.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Planner\" \"smart backgrounds\" \"Graph\" \"PowerShell\". Read all properties of https://learn.microsoft.com/graph/api/resources/plannerplan?view=graph-rest-beta and its plannerPlanDetails reference; neither lists a background property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing; Governance guidance; Open questions",
+      "type": "availability",
+      "claim": "Learn already lists Smart backgrounds as available in unified plans, while the supplied roadmap still says In development.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |\n^3^Currently available only in unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "summary",
+      "type": "default",
+      "claim": "Smart backgrounds need no admin action beyond telling users.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Planner smart backgrounds basic plans automatic default choose background plan name content. Read roadmap, service description and Planner for admins; none states no admin action is required.",
+      "severity": "blocker",
+      "fix": "Replace 'needs no admin action beyond telling users' in the summary with 'has no documented feature-specific admin setting; Microsoft has not stated whether existing plans change automatically'."
+    },
+    {
+      "n": 39,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating none is supported by Smart backgrounds being included in the existing Microsoft 365 Planner entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n| Customization | Smart backgrounds^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T04:07:34.523Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=475059",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/plannerplan?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether Planner is available at all (coarse alternative; not specific to smart backgrounds)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether Planner is available at all (coarse alternative; not specific to smart backgrounds)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

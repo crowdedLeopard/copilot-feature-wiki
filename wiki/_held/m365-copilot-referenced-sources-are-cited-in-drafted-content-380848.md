@@ -81,18 +81,20 @@ changes:
     note: "Corrected licensing: the full Copilot in Word experience is included with Microsoft 365 Copilot (Premium), and whether Basic users get citations is unstated; action set to prepare, DLP path completed and external-email condition marked preview."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "held"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "c4ff98068242b7a54c4920e6ce9c98df"
 ---
 
@@ -184,4 +186,10 @@ The privacy control that removes Copilot features from Word when connected exper
 risk: Low. Citations point to sources the user chose to reference; Microsoft describes no new data access, and Purview DLP still decides which labelled items Copilot may use, though such items can still appear in citations.
 cost: Low. Microsoft publishes no separate licence or meter for citations; they come with Copilot in Word, and the known cost is user guidance and support time. Microsoft has not explicitly stated whether Microsoft 365 Copilot (Basic) includes them.
 impact: Medium. Word for the web users who draft with Copilot from referenced sources see citations in the generated text; other users see no change.
+-->
+
+<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout; controls[0].note; Cost and licensing / licensing: Administrators are told to create the sensitivity-label Copilot DLP policy if they choose to exclude labelled items, without stating its E5 tenant-licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Qualify the At rollout instruction with 'Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels DLP control.' Add that same prerequisite to controls[0].note and its rendered note, and to Cost and licensing. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Keep the citation feature's own included licensing model unchanged. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

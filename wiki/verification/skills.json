@@ -1,0 +1,931 @@
+{
+  "slug": "skills",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Agent skills: which reusable instructions can Copilot load, and who controls them?",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "2 blocking findings (claims 58, 59)"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 62,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The documented control paths and API operations check out, including the user-availability options flagged by the pre-check. However, the governance notes incorrectly describe every Graph call as beta and requiring delegated read-write permission: package inventory also supports v1.0, read-only permission and application access.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Skills provide reusable task instructions for Copilot or agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Skills provide reusable instructions or workflows that help agents perform tasks consistently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A skill is a directory containing a required SKILL.md instruction file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+      "quote": "A skill is a file directory that contains a required `SKILL.md` file, plus optional resource files and scripts. The `SKILL.md` file holds the instructions that direct the model to complete the task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "A skill can include optional resource files and scripts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+      "quote": "A skill is a file directory that contains a required `SKILL.md` file, plus optional resource files and scripts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Copilot loads skills that match a request.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+      "quote": "Skills use progressive disclosure: the model loads a skill's instructions and contents into context only when the task requires them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What it is, invocation",
+      "type": "behaviour",
+      "claim": "A user can invoke a skill explicitly by name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "If needed, invoke the skill explicitly by name. For example, \"Run *skill name* on the selected documents.\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What it is, invocation",
+      "type": "behaviour",
+      "claim": "Copilot Chat users can select an installed skill or let Copilot select a relevant skill automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "Users can select an installed skill explicitly or let Copilot select it automatically when it's relevant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What it is, invocation and Chat governance",
+      "type": "behaviour",
+      "claim": "Users control automatic invocation for each Copilot Chat skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "Users control automatic invocation for each skill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What it is, Where skills live, SharePoint personal row",
+      "type": "behaviour",
+      "claim": "Personal Copilot in SharePoint skills are stored in their owner's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Personal skills are stored in the skill owner's OneDrive and are available to the owner across supported Copilot in SharePoint experiences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What it is, Where skills live, SharePoint personal row",
+      "type": "role",
+      "claim": "Users own their personal SharePoint skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Users own personal skills, which are stored in their OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What it is, Where skills live, SharePoint site row",
+      "type": "behaviour",
+      "claim": "Site skills are stored at /Agent Assets/Skills/<skill-name>/SKILL.md in the site's Agent Assets library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Site skills are Markdown (.md) files stored in the site's **Agent Assets** library under `/Agent Assets/Skills/<skill-name>/SKILL.md`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What it is, Where skills live, SharePoint site row; controls[4].note",
+      "type": "role",
+      "claim": "The site admin owns and manages site skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "The site admin owns and manages these skills. Authorized site members can create or use them based on their SharePoint permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is, Where skills live, Chat row",
+      "type": "behaviour",
+      "claim": "Uploaded Chat skill files are stored in tenant-scoped SharePoint Embedded containers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "Uploaded Chat skill files are stored in tenant-scoped SharePoint Embedded containers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is, Where skills live, Chat row",
+      "type": "applicability",
+      "claim": "Sensitivity labels and label policies are honoured on uploaded Chat skill files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "Sensitivity labels are retained and label policies are honored.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is, Where skills live, Cowork row",
+      "type": "behaviour",
+      "claim": "Cowork saves user-created skills in the user's OneDrive /Documents/Cowork/skills/ folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/use-cowork",
+      "quote": "Cowork saves the skill to your OneDrive `/Documents/Cowork/skills/` folder, where it becomes available in your next session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What it is, Where skills live, Cowork row",
+      "type": "role",
+      "claim": "Users manage their own Cowork skill files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/use-cowork",
+      "quote": "In your OneDrive, go to the `/Documents/Cowork/skills/` folder. Create it if it doesn't exist.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is, Where skills live, declarative agent row",
+      "type": "behaviour",
+      "claim": "Declarative agent authors attach skills to the agent as separate components.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+      "quote": "Skills replace that approach: instead of writing task detail directly in the instructions, you package it as a separate component that the agent references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is, Where skills live, declarative agent row",
+      "type": "applicability",
+      "claim": "Administrative governance is available for skills attached to declarative agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+      "quote": "Scripts run in a secure sandbox, sensitivity labels on skill files are retained and honored, and admin governance is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is, built-in skills",
+      "type": "behaviour",
+      "claim": "Microsoft creates and maintains built-in Copilot in SharePoint skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Microsoft creates and maintains built-in skills as part of Copilot in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is, built-in skills",
+      "type": "behaviour",
+      "claim": "Users cannot directly edit the built-in SharePoint skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Users can't edit them directly, but they can extend their functionality by creating their own skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is, other senses of skills",
+      "type": "behaviour",
+      "claim": "Business skills are natural-language business-process instructions for agents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
+      "quote": "Business skills are natural-language instructions that capture how your organization gets work done. They represent your business processes, policies, and domain knowledge in a format that agents can understand and follow.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview and https://learn.microsoft.com/copilot/manage/people-skills-overview to sources. These support the Business skills and People Skills distinctions; this is the consolidated uncited-source finding."
+    },
+    {
+      "n": 21,
+      "where": "What it is, other senses of skills",
+      "type": "behaviour",
+      "claim": "Business skills are stored in Dataverse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-apps/maker/data-platform/data-platform-business-skill-overview",
+      "quote": "Business skills are stored in Dataverse and follow Dataverse security patterns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is, other senses of skills",
+      "type": "behaviour",
+      "claim": "People Skills is a separate profile-skills feature that appears on Microsoft 365 profile cards.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/manage/people-skills-overview",
+      "quote": "Users can view and manage their skills with others directly from the profile card in Microsoft 365 to share their skills and learn more about others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters, permissions",
+      "type": "behaviour",
+      "claim": "Neither personal nor site SharePoint skills expand the running user's permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Neither personal nor site skills expand user permissions. A skill can act only on sites and content that the person running it already has permission to access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risks and limits, Edit means author",
+      "type": "role",
+      "claim": "By default, any user with Edit permission on a site can create a site skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "By default, any user with **Edit** permissions on the site can create a site skill, and any user with **View** permissions can use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risks and limits, Edit means author",
+      "type": "role",
+      "claim": "By default, any user with View permission on a site can use a site skill.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "By default, any user with **Edit** permissions on the site can create a site skill, and any user with **View** permissions can use it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Governance controls, package-level actions; summary",
+      "type": "applicability",
+      "claim": "Standalone skill packages and plugins containing skills are governed through package-level admin actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Managing a skill uses the same actions and steps as managing a plugin, so this section applies to both plugins and skills.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters; Risks and limits, No tenant switch; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Copilot in SharePoint has no separate administrator switch to turn its skills capability on or off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Skills are a native capability within Copilot in SharePoint. There are no separate admin controls to turn skills on or off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is, personal governance; Why it matters; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "Personal SharePoint skills follow applicable OneDrive retention, sensitivity, auditing and lifecycle policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Users own personal skills, which are stored in their OneDrive. They are subject to applicable OneDrive retention, sensitivity, auditing, and lifecycle policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is, site governance; Why it matters; Governance controls; What to check",
+      "type": "applicability",
+      "claim": "SharePoint file permissions, retention, sensitivity labels and auditing apply to site skill files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "you can apply standard SharePoint file governance to site skill files, such as permissions, retention, sensitivity labels, and auditing, the same way you would for other content stored in SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing, separate licence or meter",
+      "type": "absence",
+      "claim": "A separate general licence or meter for the skill mechanism itself is not documented, distinct from host licensing and consumption.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot \"skills\" \"license\" \"meter\"; \"Copilot\" \"skills\" \"separate\" \"license\". Opened Chat, declarative-agent and SharePoint skills, Cowork governance and Copilot Credits overview; found host charges, not a separate general skill SKU or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing; Governance controls, Cowork access",
+      "type": "applicability",
+      "claim": "Cowork access is granted through a spending policy selecting Cowork rather than skill-package controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+      "quote": "Access is granted only through a spending policy that selects Cowork.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; controls[0].note",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a [Microsoft Agent 365](https://www.microsoft.com/microsoft-agent-365) license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risks and limits, single-skill blocking; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "A single skill bundled in a plugin cannot be blocked independently of the package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/manage",
+      "quote": "You can't block a single skill inside a plugin package today. Apply the package-level control when the skill is bundled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risks and limits, connected-service permissions",
+      "type": "behaviour",
+      "claim": "Package blocking does not revoke connected-service permissions or credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Don't treat package approval or blocking as granting or revoking connected-service permissions or credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risks and limits, Delete",
+      "type": "behaviour",
+      "claim": "Delete applies only to plugins and skills uploaded to the tenant.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Delete applies only to plugins and skills that you uploaded to your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits, Delete",
+      "type": "behaviour",
+      "claim": "Deleting skills from the Microsoft 365 Store is not available.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Deleting isn't available for plugins or skills that come from the Microsoft 365 Store.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits, Information Barriers; What to check",
+      "type": "availability",
+      "claim": "Skills are unsupported in Copilot Chat in tenants using Microsoft Purview Information Barriers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "In tenants that use [Microsoft Purview Information Barriers (IB)](/en-us/purview/information-barriers), skills aren't supported in Copilot Chat. This restriction applies to personal skills and skills distributed as part of a plugin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits, Information Barriers",
+      "type": "availability",
+      "claim": "End users in Information Barriers tenants cannot add skills to declarative agents they create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+      "quote": "admins can deploy declarative agents with skills, but end users can't add skills to declarative agents they create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits, Scripts",
+      "type": "behaviour",
+      "claim": "Copilot Chat skill scripts cannot install packages at runtime.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "Can't install packages at runtime.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits, Scripts",
+      "type": "behaviour",
+      "claim": "Copilot Chat skill scripts cannot make authenticated network calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "Can't make authenticated network calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits, Scripts",
+      "type": "behaviour",
+      "claim": "Copilot in SharePoint skills cannot connect to external systems.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Skills can't connect to external systems or execute custom code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits, Scripts",
+      "type": "behaviour",
+      "claim": "Copilot in SharePoint skills cannot execute custom code.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "Skills can't connect to external systems or execute custom code.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits, Chat file protection",
+      "type": "applicability",
+      "claim": "Uploaded Chat skill files do not support user-defined permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "User-defined permissions and Double Key Encryption aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits, Chat file protection",
+      "type": "applicability",
+      "claim": "Uploaded Chat skill files do not support Double Key Encryption.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+      "quote": "User-defined permissions and Double Key Encryption aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].note; Risks and limits, Edit means author",
+      "type": "default",
+      "claim": "New and uploaded site skills are enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "New and uploaded skills are enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "A package can be blocked tenant-wide in Microsoft 365 admin center at Agents > Tools > Plugins > plugin or skill > Block > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select **Agents** &gt; **Tools** &gt; **Plugins**.\n3. From the list, select the plugin or skill that you want to block.\n4. Select **Block**, and then select **Block** again to confirm.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block blocks a Copilot package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Package user availability is configured at Agents > Tools > Plugins > plugin or skill > Users > All users / No users / Specific users and groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Open **Users**, and then choose one of the following availability options:\n    - **All users**: Make the plugin available to everyone in the organization.\n    - **No users**: Make the plugin unavailable to all users.\n    - **Specific users and groups**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} sets package availability using availableTo and allowedUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}\n`allowedUsersAndGroups` | [packageAccessEntity](resources/packageaccessentity) collection | Users/groups for whom the package is available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Admins install a package at Agents > Tools > plugin or skill > Install > All users or Specific users or groups > Next > Install.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "From the list, select the plugin or skill that you want to install, and then select **Install**.\nChoose who can use the plugin or skill by selecting **All users** or **Specific users or groups**.\nSelect **Next**, review the installation details, and then select **Install**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} configures deployment through deployedTo and acquireUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "`acquireUsersAndGroups` | [packageAccessEntity](resources/packageaccessentity) collection | Users/groups for whom the package is deployed.\nEnum value indicating the deployment scope of the package. Required if updating `acquireUsersAndGroups`.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Skill packages can be inventoried in Microsoft 365 admin center under Agents > Tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select **Agents** &gt; **Tools**.\n3. From the list, select the plugin or skill that you want to install, and then select **Install**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "GET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages lists tenant packages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Retrieves a list of the packages available in the tenant.\nGET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "A site owner enables or disables site skills at Settings > Site skills > skill > Enable or Disable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "To manage the skills associated with a site, select **Settings** &gt; **Site skills**.\nTo manage one or more skills from the list, select the skills, and then select **Enable** or **Disable**, **Copy to sites**, or **Delete**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4].api",
+      "type": "absence",
+      "claim": "An API or automation operation for enabling or disabling individual SharePoint site skills is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"site skills\" enable disable API PowerShell; \"site skills\" \"API\". Opened SharePoint skill governance and management guidance and reviewed search excerpts for Set-SPOSite; no skill-enable/disable operation appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[0].note",
+      "type": "command",
+      "claim": "The block operation requires delegated CopilotPackages.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.\nApplication | Not available. | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls, permissions for update calls",
+      "type": "command",
+      "claim": "The update operation requires delegated CopilotPackages.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "Delegated (work or school account) | CopilotPackages.ReadWrite.All | Not available.\nApplication | Not available. | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls, second bullet",
+      "type": "consistency",
+      "claim": "All Graph calls in the table are beta calls.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "The Graph calls in the table are in beta\nGET https://graph.microsoft.com/v1.0/copilot/admin/catalog/packages",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of the second Governance controls bullet with: 'The block and update calls use beta and require delegated CopilotPackages.ReadWrite.All. The list call uses v1.0 and accepts delegated or application CopilotPackages.Read.All, with CopilotPackages.ReadWrite.All as a higher-privileged permission.'"
+    },
+    {
+      "n": 59,
+      "where": "Governance controls, second bullet",
+      "type": "command",
+      "claim": "Every Graph call in the table requires delegated CopilotPackages.ReadWrite.All.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "Delegated (work or school account) | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All\nApplication | CopilotPackages.Read.All | CopilotPackages.ReadWrite.All",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of the second Governance controls bullet with: 'The block and update calls use beta and require delegated CopilotPackages.ReadWrite.All. The list call uses v1.0 and accepts delegated or application CopilotPackages.Read.All, with CopilotPackages.ReadWrite.All as a higher-privileged permission.'"
+    },
+    {
+      "n": 60,
+      "where": "controls[3].note; Governance controls, second bullet",
+      "type": "behaviour",
+      "claim": "An unfiltered package-list request returns only titles containing an agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "By default, the response contains only titles that contain an agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note; Governance controls, second bullet; What to check",
+      "type": "command",
+      "claim": "Filtering elementTypes on AgentSkills includes packages containing skills in the inventory.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+      "quote": "`AgentSkills` | Titles that contain skills.\nIf the filter includes a tool element type, the response contains the titles that contain that tool element type, whether or not they contain an agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls, site authoring",
+      "type": "applicability",
+      "claim": "Breaking permission inheritance on the Agent Assets library can restrict who authors site skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+      "quote": "If you need a different model, you can break permission inheritance on the **Agent Assets** library and apply more restrictive permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls, Cowork plugins",
+      "type": "applicability",
+      "claim": "Tenant plugin settings can prevent plugins appearing to Cowork users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "In Cowork experiences, admins can use tenant plugin settings to prevent plugins from appearing to end users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "What to check, final bullet",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review OneDrive and SharePoint retention and sensitivity policies, but these controls have no table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm that OneDrive and SharePoint retention and sensitivity policies cover the folders and libraries where skills are stored.",
+      "severity": "minor",
+      "fix": "Remove the final What to check bullet, which names retention and sensitivity controls absent from the table. Keep the existing explanatory governance notes; do not add control rows as part of this correction."
+    },
+    {
+      "n": 65,
+      "where": "controls[2].note",
+      "type": "admin-path",
+      "claim": "The same Agents > Tools package page also provides Uninstall.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+      "quote": "Select **Agents** &gt; **Tools**.\n3. From the list, select the plugin or skill that you want to uninstall, and then select **Uninstall**.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T04:07:28.933Z",
+    "summary": {
+      "links": 10,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/plugins/build-copilot-chat-skills",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/plugins/declarative-agent-skills",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/plugins/manage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/cowork/use-cowork",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/cowork/cowork-admin-governance",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Blocking a standalone skill package, or a plugin that bundles skills, for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "Plugins",
+          "plugin or skill",
+          "Block",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Blocking a standalone skill package, or a plugin that bundles skills, for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which users and groups can use a skill package",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "Plugins",
+          "plugin or skill",
+          "Users",
+          "All users / No users / Specific users and groups"
+        ],
+        "missing": [
+          "All users / No users / Specific users and groups"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which users and groups can use a skill package",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Installing a skill package for users without them adding it themselves",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools",
+          "plugin or skill",
+          "Install",
+          "All users or Specific users or groups",
+          "Next",
+          "Install"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Installing a skill package for users without them adding it themselves",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Inventory of skill packages in the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/manage-plugins-skills-mcp-servers",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "Tools"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Inventory of skill packages in the tenant",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackages-list",
+        "reachable": true,
+        "token": "/v1.0/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which site skills are enabled on a SharePoint site",
+        "docs": "https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Site skills",
+          "skill",
+          "Enable or Disable"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
