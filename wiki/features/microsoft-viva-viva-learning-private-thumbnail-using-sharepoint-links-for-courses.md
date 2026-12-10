@@ -52,6 +52,9 @@ sources:
   - title: "Who holds Knowledge Administrator and can manage Viva Learning providers (Microsoft Graph)"
     url: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
     kind: "learn"
+  - title: "IT Admins - Overview of external collaboration options in Microsoft 365"
+    url: "https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide#unauthenticated-file-and-folder-access"
+    kind: "learn"
 videos: []
 related: ["microsoft-viva-viva-learning-custom-user-mapping-for-successfactors-integration","microsoft-viva-viva-learning-notification-settings"]
 controls:
@@ -73,7 +76,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/roleManagement/directory/roleAssignments"
       docs: "https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal"
-    note: "Assigning the role requires a Microsoft 365 global administrator."
+    note: "The Microsoft 365 admin center instructions specify a global administrator; the Microsoft Entra role-assignment guidance specifies at least Privileged Role Administrator."
   - governs: "Tenant-wide switch for private SharePoint thumbnails on SuccessFactors courses"
     scope: "tenant"
     ui: null
@@ -81,26 +84,30 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2025-05-27T23:15:03"
 changes:
   - date: "2026-12-09"
     note: "New briefing: planned private SharePoint-hosted thumbnails for SuccessFactors courses, against Learn's current public-URL guidance."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: the public image URL is now described as Microsoft's recommendation, not a requirement; the private-thumbnail setup is stated as not yet documented; role-assignment prerequisites narrowed; two checklist items without controls removed."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-10"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 34
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "fcf507dccc656f9a18d175ce856cdcc2"
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "6b6085c0ebee41d9f174c1c885aec034"
 ---
 
 ## What's changing
@@ -113,7 +120,7 @@ The roadmap record lists the item as **In development**, with preview and genera
 
 ## Why it matters
 
-For tenants that integrate SuccessFactors with Viva Learning, course images currently have to sit on a publicly accessible URL to appear in Viva Learning. That is a small but real exposure: anything put on a public URL can be fetched by anyone who has the link. Being able to keep images in SharePoint behind organisational permissions removes the need for public hosting, but it also means that someone has to decide which SharePoint site holds the images and who can read them.
+For tenants that integrate SuccessFactors with Viva Learning, Microsoft currently recommends a publicly accessible URL in the course image property. That is a small but real exposure: anything put on a public URL can be fetched by anyone who has the link. Being able to keep images in SharePoint behind organisational permissions removes the need for public hosting, but it also means that someone has to decide which SharePoint site holds the images and who can read them.
 
 Microsoft has not stated what happens on arrival. No source says existing behaviour changes, so there is nothing documented to configure today. Treat it as an option to evaluate with the SuccessFactors learning administrators once Microsoft documents it.
 
@@ -129,7 +136,7 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 - No change: the feature displays an image and takes no action.
 
 **Change & support**
-- The image URL is a property of the course in SuccessFactors, so switching to SharePoint-hosted images is work in SuccessFactors and SharePoint rather than in a Microsoft 365 admin centre. Expect support tickets about missing thumbnails if images are moved to SharePoint before the feature reaches the tenant, since Learn still documents public URLs as the working approach.
+- The current course image URL is a property in SuccessFactors; Microsoft has not yet documented the setup procedure for private SharePoint thumbnails. Expect support tickets about missing thumbnails if images are moved to SharePoint before the feature reaches the tenant, since Learn still documents public URLs as the working approach.
 
 ## Cost and licensing
 
@@ -156,10 +163,8 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 
 ### At rollout
 - Test one course with an image in a SharePoint library that learners can read, and one they cannot, before moving the catalogue.
-- Agree with the SharePoint site owner which site or library holds course images and who can edit them.
 
 ### After rollout
-- Review the SuccessFactors provider's sync status and logs under Manage Providers for failures after image links change.
 - Retire the public copies of course images once the SharePoint-hosted versions display correctly.
 
 ## Governance controls
@@ -170,12 +175,12 @@ Microsoft has not stated what happens on arrival. No source says existing behavi
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether SAP SuccessFactors courses are ingested into Viva Learning</strong><br><small>Tenant</small><br><small class="controls__note">Global Admin or Knowledge Admin role; Viva Suite or Viva Learning licence. Governs the integration, not thumbnails. The Graph employee learning API is documented for providers that push content, not this integration.</small></td><td data-label="Admin UI"><strong>Viva Learning app (Admin tab)</strong><br>Admin › Manage Providers › Add Provider › SAP SuccessFactors <a href="https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who holds Knowledge Administrator and can manage Viva Learning providers</strong><br><small>Tenant</small><br><small class="controls__note">Assigning the role requires a Microsoft 365 global administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Roles › Role assignments › Microsoft Entra ID › Knowledge Administrator › Assigned admins › Add <a href="https://learn.microsoft.com/viva/learning/content-sources-365-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who holds Knowledge Administrator and can manage Viva Learning providers</strong><br><small>Tenant</small><br><small class="controls__note">The Microsoft 365 admin center instructions specify a global administrator; the Microsoft Entra role-assignment guidance specifies at least Privileged Role Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Roles › Role assignments › Microsoft Entra ID › Knowledge Administrator › Assigned admins › Add <a href="https://learn.microsoft.com/viva/learning/content-sources-365-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/roleManagement/directory/roleAssignments</code> <a href="https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for private SharePoint thumbnails on SuccessFactors courses</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No setting for private thumbnails is documented at the time of writing (December 2026): Microsoft Learn describes the SuccessFactors course image as an "Image URL:" property set in SuccessFactors. Microsoft Learn documents the Microsoft Graph employee learning API for apps that register a provider and push content into Viva Learning, and does not describe it as configuring the out-of-the-box SuccessFactors integration, which Viva Learning pulls from the LMS. Assigning Knowledge Administrator requires a Microsoft 365 global administrator.
+No setting for private thumbnails is documented at the time of writing (December 2026): Microsoft Learn describes the SuccessFactors course image as an "Image URL:" property set in SuccessFactors. Microsoft Learn documents the Microsoft Graph employee learning API for apps that register a provider and push content into Viva Learning, and does not describe it as configuring the out-of-the-box SuccessFactors integration, which Viva Learning pulls from the LMS. The [Microsoft 365 admin center instructions](https://learn.microsoft.com/viva/learning/content-sources-365-admin-center) specify a global administrator; the [Microsoft Entra role-assignment guidance](https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal) specifies at least Privileged Role Administrator.
 
 ## Open questions
 
@@ -190,14 +195,9 @@ cost: Low. The SuccessFactors integration already needs a Viva Learning or Viva 
 impact: Low. Only tenants that run the SAP SuccessFactors integration are affected, and learners notice a course image rather than a change in behaviour.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: first sentence / behaviour: SuccessFactors course images currently have to sit on a publicly accessible URL to appear in Viva Learning. | Found: Searched: '"Viva Learning" "SuccessFactors" "thumbnail" "SharePoint"'; opened sfsf-introduction and SuccessFactors onboarding. The overview calls a public Image URL best practice, not a universal requirement. | Fix: Replace the first sentence with: 'For tenants that integrate SuccessFactors with Viva Learning, Microsoft currently recommends a publicly accessible URL in the course image property.'
-- [unsupported, blocker] Risk assessment: Change & support / admin-path: Switching to private SharePoint-hosted thumbnails is configured in SuccessFactors and SharePoint rather than in a Microsoft 365 admin centre. | Found: Searched: '"Viva Learning" "SuccessFactors" "thumbnail" "SharePoint"' and 'Viva Learning private SharePoint thumbnails SuccessFactors admin enable switch default'; opened overview and onboarding. Existing Image URL guidance does not establish the planned feature's configuration surfaces. | Fix: Replace the first sentence under Change & support with: 'The current course image URL is a property in SuccessFactors; Microsoft has not yet documented the setup procedure for private SharePoint thumbnails.' Do not infer that the planned feature requires no Microsoft 365 admin-centre configuration.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters: public URL exposure / behaviour: A publicly accessible image link can be used by anyone who has the link. | Found: Anyone links give access to the shared item to anyone who has the link. Anyone links can be shared with others, giving those people access to the file or folder. | Fix: Cite https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide#unauthenticated-file-and-folder-access for the public-link exposure explanation. | Source: https://learn.microsoft.com/microsoft-365/enterprise/external-guest-access?view=o365-worldwide#unauthenticated-file-and-folder-access
-- [supported, minor] controls[1].api; Governance controls: second table row / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" | Fix: Keep the call unchanged and append to controls[1].note: 'The Graph request body sets roleDefinitionId to the Knowledge Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
-- [supported, minor] controls[1].note; Governance controls: final sentence / role: Assigning Knowledge Administrator requires a Microsoft 365 global administrator. | Found: Assign the knowledge admin role (Optional) You must be a Microsoft 365 global administrator to perform these tasks. | Fix: Replace the role-assignment requirement in the note, rendered table and final sentence with: 'The Microsoft 365 admin center instructions specify a global administrator; the Microsoft Entra role-assignment guidance specifies at least Privileged Role Administrator.' Cite https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal, whose prerequisites list Privileged Role Administrator. | Source: https://learn.microsoft.com/viva/learning/content-sources-365-admin-center
-- [contradicted, minor] Governance guidance: At rollout and After rollout; controls / consistency: The checklist asks readers to agree SharePoint image edit permissions and review sync logs, but those controls have no corresponding table rows. | Found: Checklist: 'Agree with the SharePoint site owner ... who can edit them'; 'Review the SuccessFactors provider's sync status and logs'. Table rows cover provider ingestion, Knowledge Administrator assignment and an undocumented thumbnail switch. | Fix: The At rollout bullet about who can edit the SharePoint images and the After rollout bullet about sync status and logs have no corresponding control rows. Remove these checklist bullets to resolve the mismatch without adding unverified controls.
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: Viva Learning Admin > Manage Providers > Add Provider > SAP SuccessFactors leads to the integration setup. | Found: Go to the Admin tab in Viva Learning and select Manage Providers. Select Add Provider. Select SAP SuccessFactors from the Provider list and select Next. | Fix: The route correctly starts onboarding but stops before its configuration pages. Extend controls[0].ui.path and the rendered row to 'Admin > Manage Providers > Add Provider > SAP SuccessFactors > SuccessFactors API Configuration > Create PGP Keys > Configure SuccessFactors', the successive stages documented at https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source. | Source: https://learn.microsoft.com/viva/learning/successfactors-integration-add-as-content-source
+- [supported, minor] controls[1].api; Governance controls: second table row / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra directory role. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call unchanged. Append to controls[1].note and the rendered note: 'The request body sets principalId to the assignee object ID, roleDefinitionId to the Knowledge Administrator role definition ID, and directoryScopeId to "/" for tenant scope.' These properties are documented at https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
 -->

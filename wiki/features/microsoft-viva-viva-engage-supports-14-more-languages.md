@@ -78,26 +78,30 @@ controls:
     note: "Off by default. Existing setting, not specific to the new languages; the network admin must accept Microsoft's translation terms."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2025-06-24T23:15:51"
 changes:
   - date: "2026-12-09"
     note: "New briefing: the 14 added Engage languages, where users set them, and the tenant language and message translation settings."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 49 statements contradicted, 8 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Removed unsupported statements that the change reads no new data, is not tied to sign-in, roles or licence assignment, and that nothing acts on a user's behalf; narrowed the risk rationale."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-10"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 49
-  confirmed: 41
-  unconfirmed: 8
+  claims: 39
+  confirmed: 39
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "f668705f3e51232e77f74b856d32573b"
+  attempts: 0
+  hash: "0821cc7c79a0a1ab5e4a3ddc81a5b944"
 ---
 
 ## What's changing
@@ -119,13 +123,13 @@ The roadmap describes the new languages as a choice each user makes in their set
 ## Risk assessment
 
 **Data exposure**
-- No change: the feature changes the language of the Engage interface and reads no new data.
+- The feature changes the language of the Engage interface.
 
 **Security & identity**
-- No change: language is a per-user preference in Engage settings and is not tied to sign-in, roles or licence assignment.
+- Language is a per-user preference in Engage settings.
 
 **Autonomy & actions**
-- No change: nothing acts on a user's behalf. **Message translation**, which lets users translate posts into the network's default language, is a separate network setting and is off by default.
+- **Message translation**, which lets users translate posts into the network's default language, is a separate network setting and is off by default.
 
 **Change & support**
 - Microsoft's pages give three different rules for the starting language (account settings at creation, Microsoft 365 language at activation, Teams language). Expect helpdesk calls from users whose Engage language does not match their other apps; the user steps the support article gives are in Engage **Preferences**, and on mobile Engage follows the device language.
@@ -184,23 +188,14 @@ Microsoft documents the display language as each user's own choice; the tenant *
 - Will the languages reach tenants outside Worldwide (Standard Multi-Tenant)? Watch the roadmap item.
 
 <!-- rationale
-risk: Low. The change adds options to each user's own language setting; it reads or moves no organisational data and changes no access or compliance setting.
+risk: Low. The change adds options to each user's own language setting.
 cost: Low. Engage comes with the Viva Engage Core service plan in Microsoft 365 plans; Microsoft publishes nothing separate for the new languages. The only cost is communication and helpdesk time.
 impact: Medium. Staff who work in one of the 14 languages notice, usually whole offices in particular countries; everyone else sees only a longer language list.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The feature reads no new organisational data. | Found: Searched: Viva Engage new display languages data access permissions automatic actions security changes. Read roadmap, Support languages, tenant configuration and security FAQ excerpts: none states the update's data-reading behavior. | Fix: Remove 'and reads no new data' from Data exposure and remove 'it reads or moves no organisational data' from the risk rationale. Retain the documented premise that the change adds display-language options.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The language preference is not tied to sign-in. | Found: Searched: Viva Engage display language data access sign in roles license assignment language preference. Read Support languages and user lifecycle: they describe preference selection and initial language inheritance, not independence from sign-in. | Fix: Remove 'and is not tied to sign-in, roles or licence assignment'; retain 'language is a per-user preference in Engage settings.'
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The language preference is not tied to roles. | Found: Searched: Viva Engage display language data access sign in roles license assignment language preference. Read Support languages, lifecycle and tenant configuration: none states that the language preference is independent of roles. | Fix: Remove 'and is not tied to sign-in, roles or licence assignment'; retain the documented per-user preference statement.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The language preference is not tied to license assignment. | Found: Searched: Viva Engage display language data access sign in roles license assignment language preference. Read Support languages, setup and Core licensing: none establishes a relationship, or independence, between the preference and license assignment. | Fix: Remove 'and is not tied to sign-in, roles or licence assignment'; retain the documented per-user preference statement.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing acts on a user's behalf as part of this update. | Found: Searched: Viva Engage new display languages data access permissions automatic actions security changes. Read roadmap, Support languages and conversation settings: they describe selection and translation, not a guarantee about all actions performed. | Fix: Remove the sentence beginning 'No change: nothing acts'. Retain the supported sentence about the separate Message translation setting.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: In the Engage Teams app, the language route is Settings > Preferences > Language. | Found: Select the three dots next to your profile, and then select Settings in the dropdown menu to open the Account settings tab. On the Preferences tab, to the right of Language, select the live link to switch to your desired language. | Fix: Give the complete user instruction in both places: 'In the Engage app in Teams, select the three dots next to your profile > Settings > Preferences, then select the link beside Language.' The omitted three-dot menu is documented at https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540. | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
-- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: On Engage web, users reach their language preference through Settings > Edit Settings > Preferences. | Found: Select the Settings button in the left navigation and select Edit Settings. On the Preferences tab, select your preferred language, and then select Edit Settings. | Fix: Finish the user instruction in both places: 'On Engage web, select Settings > Edit Settings > Preferences, then select your preferred language.' The existing route stops on the correct tab; https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540 gives the final selection. | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
-- [unsupported, minor] rationale: risk / behaviour: The feature moves no organisational data. | Found: Searched: Viva Engage new display languages data access permissions automatic actions security changes. Read roadmap, Support languages and security FAQ excerpts: no passage establishes data-transfer behavior for the language update. | Fix: Remove 'it reads or moves no organisational data' from the risk rationale; the sources describe language availability, not data-transfer guarantees.
-- [unsupported, minor] rationale: risk / behaviour: The language update changes no access setting. | Found: Searched: Viva Engage new display languages data access permissions automatic actions security changes. Read roadmap, Support languages, tenant configuration and security FAQ excerpts: none explicitly establishes that no access setting changes. | Fix: Remove 'and changes no access or compliance setting' from the risk rationale. Keep 'Low. The change adds options to each user's own language setting.'
-- [unsupported, minor] rationale: risk / behaviour: The language update changes no compliance setting. | Found: Searched: Viva Engage new display languages data access permissions automatic actions security changes. Read roadmap, Support languages, tenant configuration and security FAQ excerpts: none explicitly establishes that no compliance setting changes. | Fix: Remove 'and changes no access or compliance setting' from the risk rationale. Keep the documented language-choice premise.
+- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: In the Engage Teams app the user changes language through Settings > Preferences > Language. | Found: Select the three dots next to your profile, and then select Settings in the dropdown menu to open the Account settings tab. On the Preferences tab, to the right of Language, select the live link to switch to your desired language. | Fix: Expand the Teams instructions in What's changing and Before rollout to: 'In the Viva Engage Teams app, select the three dots next to your profile > Settings > Preferences, then select the live link to the right of Language.' | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
+- [supported, minor] What's changing; Governance guidance: Before rollout / admin-path: On Engage web the language-setting route is Settings > Edit Settings > Preferences. | Found: Select the Settings button in the left navigation and select Edit Settings. On the Preferences tab, select your preferred language, and then select Edit Settings. | Fix: Complete the web instructions in What's changing and Before rollout to: 'On Viva Engage web, select Settings > Edit Settings > Preferences, then select your preferred language.' | Source: https://support.microsoft.com/office/14dd5886-d48d-4d6d-a583-4273a2538540
 -->

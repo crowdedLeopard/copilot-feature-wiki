@@ -102,10 +102,12 @@ changes:
     note: "Corrected after the independent check: cost rating raised to medium, as the Microsoft 365 Copilot licence that Edit with Copilot in OneNote requires is an add-on plan."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 78 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-10"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"

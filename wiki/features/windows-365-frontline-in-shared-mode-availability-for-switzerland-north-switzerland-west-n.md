@@ -79,7 +79,7 @@ controls:
     note: "Body sets assignments; target.groupId names the group. Beta: subject to change, not supported in production. Removing the group from a shared-mode policy deprovisions its Cloud PCs without a grace period."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2026-03-13T22:00:48"
 changes:
   - date: "2026-12-09"
@@ -90,19 +90,23 @@ changes:
     note: "Corrected: shared-mode data deletion now notes User Experience Sync; existing policies can be edited and reprovisioned; licensing model is included; both admin paths fixed; assignment now triggers provisioning."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected: removed the open question suggesting UAE North might not apply to Flex Shared mode; the Requirements page lists UAE North for Windows 365 Flex."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 2
+  status: "verified-with-gaps"
+  date: "2026-12-10"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "8d318c95a07ad7a524a71be51323e5d3"
+  contradicted: 0
+  attempts: 0
+  hash: "95ebce9224fbf4d9887c1747279bff91"
 ---
 
 ## What's changing
@@ -185,7 +189,6 @@ Both controls are set in the Microsoft Intune admin center; Requirements for Win
 ## Open questions
 
 - Does this roadmap item still cover Switzerland West, Norway West and UAE Central, which the Requirements page does not list as provisioning regions at the time of writing? Watch the Windows 365 What's new page.
-- Is UAE North selectable for Flex in Shared mode now, or does the Requirements table list it only for Enterprise and Dedicated mode?
 - In which region is User Experience Sync data stored for shared Cloud PCs provisioned in these regions?
 - Will the roadmap item move to Launched, given that Learn already lists Switzerland North and Norway East as available?
 
@@ -195,10 +198,8 @@ cost: Low. Shared Cloud PCs need Windows 365 Flex licences in any region; the co
 impact: Low. Only Intune administrators planning shared Cloud PCs for users in Switzerland, Norway or the UAE notice; users see a change only if a policy is moved.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: UAE North / absence: Whether the published UAE North provisioning region applies to Flex Shared mode remains unconfirmed. | Found: Windows 365 Flex in Shared mode requires selection of one specific Azure region. You can provision Windows 365 Enterprise and Windows 365 Flex Cloud PCs in the following Azure regions (categorized by geography): | UAE | UAE North | | Fix: Remove the UAE North open question. The requirements page explicitly describes Shared-mode selection and then lists the provisioning regions for Windows 365 Flex without excluding Shared mode from UAE North; do not suggest that the table is limited to Dedicated mode. | Source: https://learn.microsoft.com/windows-365/enterprise/requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: Requirements for Windows 365 names Windows E3 as a prerequisite for Flex users. | Found: Windows 365 Flex: Users must - Have licenses for Windows E3, Intune, Microsoft Entra ID P1. | Fix: Keep the attribution to Requirements, but add: 'The Flex licensing page instead names Windows 11 Enterprise or Windows 10 Enterprise, Microsoft Intune and Microsoft Entra ID P1.' Cite https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license, which also lists Microsoft 365 F3 and Business Premium among qualifying suites. | Source: https://learn.microsoft.com/windows-365/enterprise/requirements
+- [supported, minor] Risk assessment: Change & support; Governance guidance: After rollout / behaviour: Learn lists cross region disaster recovery among features not yet supported for Windows 365 Flex. | Found: The following features aren't yet supported for Windows 365 Flex. - Resize a Cloud PC remote action - Cross region disaster recovery | Fix: After this sentence, add: 'Microsoft's Windows 365 operations guide separately documents cross region disaster recovery for Dedicated mode.' Cite https://learn.microsoft.com/windows-365/enterprise/windows-365-operations-guide#windows-365-flex-operations, which says 'Cross region disaster recovery is available for Cloud PCs in Dedicated mode.' The Shared-mode guidance can remain unchanged. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
 -->

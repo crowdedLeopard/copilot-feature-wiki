@@ -2,30 +2,1039 @@
   "slug": "sharepoint-new-file-format-support-for-document-translation",
   "roadmapId": 492984,
   "title": "SharePoint: document translation adds XLIFF, Markdown, MHTML, TSV and OpenDocument Text files",
-  "status": "held",
-  "date": "2026-12-09",
+  "status": "verified-with-gaps",
+  "date": "2026-12-10",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
   "attempts": 0,
-  "hold": {
-    "reason": "unverified",
-    "since": "2026-12-09",
-    "reasons": [
-      "Written but not yet checked against Microsoft Learn."
-    ]
-  },
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
-    "contradicted": 0,
+    "claims": 77,
+    "confirmed": 75,
+    "unconfirmed": 1,
+    "contradicted": 1,
     "blocker": 0,
-    "major": 0,
-    "minor": 0
+    "major": 1,
+    "minor": 7
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Pass: the roadmap facts, translation meter, licensing and governance controls are supported. Remove the unsupported assertion that XLIFF files previously required conversion, complete the abbreviated navigation paths and cite the general SharePoint permissions guidance.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans to add 13 extensions: xlf, tsv, tab, mdown, mdtext, mdtxt, mdwn, mht, mhtml, mkd, mkdn, odt and rmd.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Newly added extensions include: xlf, tsv, tab, mdown, mdtext, mdtxt, mdwn, mht, mhtml, mkd, mkdn, odt, rmd.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes alignment with Azure Document Translation and XLIFF scenarios for eLearning and localisation exports.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This update brings us in alignment with Azure Document Translation capabilities and unlocks new scenarios, such as .xlf support, which enables seamless translation of eLearning and localization content exported from many industry tools.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap target is July CY2025, which has passed by the run date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists the Web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Web\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "General Availability is the roadmap release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-05-07T23:15:15.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-05-07T23:15:15\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default state and required admin action for the new-format change are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation new file formats 492984 default admin action rollout. Read the roadmap, translation-overview, translation-setup and translation; none specifies how this format expansion arrives. The general service's enabled state is documented separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: licensing.model; Cost and licensing",
+      "type": "licensing",
+      "claim": "Consumption is the licensing model for document translation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "Document translation is a pay-as-you-go service that is set up in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Governance guidance",
+      "type": "licensing",
+      "claim": "Using document translation requires an Azure subscription linked to pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "Before you can use document translation, you must first link an Azure subscription in pay-as-you-go.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Any user in the tenant can use pay-as-you-go services provided they have a Microsoft 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-licensing",
+      "quote": "Organization-wide access: Any user in your tenant can use the services, provided they have a Microsoft 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The published document translation rate is USD $15.00 per 1M characters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "| Document translation | The number of characters processed. Character count includes letters, Unicode code points, punctuation, and white spaces. | $15.00/1M characters |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The meter counts processed characters, including letters, Unicode code points, punctuation and white space.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "The number of characters processed. Character count includes letters, Unicode code points, punctuation, and white spaces.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate rate for the new formats.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation new formats pricing. Opened syntex-pay-as-you-go-services, syntex-licensing and translation-setup; the rate is for document translation as a service, without a separate rate for these extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The variable cost rating corresponds to the documented pay-as-you-go character meter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "| Document translation | The number of characters processed. Character count includes letters, Unicode code points, punctuation, and white spaces. | $15.00/1M characters |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].ui; Governance controls: row 1",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center path printed for translation site scope reaches the SharePoint scope settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "On the Where can document translation be used? panel:\n\n    a. Under SharePoint, change the setting from All sites to Selected sites (up to 100) or No sites.",
+      "severity": "minor",
+      "fix": "Use the full path in the front matter and rendered row: Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > Document translation > Where document translation can be used when it's turned on > Edit > Where can document translation be used? > SharePoint > Selected sites (up to 100). The existing path stops at the correct section, before the scope option."
+    },
+    {
+      "n": 19,
+      "where": "controls[0].api; Governance controls: row 1",
+      "type": "command",
+      "claim": "Set-SPOTenant -DocumentTranslationScope SelectedSites limits translation to the selected SharePoint sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "### -DocumentTranslationScope\n\nThis parameter allows administrators to limit which SharePoint sites the document translation premium feature is available on.\n\nSelectedSites: Document translation is available only on sites within the feature's selected sites list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Scope: Configuration roles",
+      "type": "role",
+      "claim": "A SharePoint Administrator or Global Administrator can set up document translation in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "You must be a SharePoint Administrator or Global Administrator to be able to access the Microsoft 365 admin center and set up document translation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Governance controls: row 1; Governance guidance",
+      "type": "command",
+      "claim": "DocumentTranslationScope accepts NoSites, AllSites and SelectedSites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "NoSites: Document translation is not available on any sites.\n- AllSites: Document translation is available on all sites.\n- SelectedSites: Document translation is available only on sites within the feature's selected sites list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls: closing paragraph",
+      "type": "licensing",
+      "claim": "The Set-SPOTenant translation parameters require pay-as-you-go billing to be set up.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Use of this parameter requires that the tenant has pay-as-you-go billing set up.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance controls: row 2",
+      "type": "admin-path",
+      "claim": "The printed admin-center path reaches Selected sites (up to 100).",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "On the Where can document translation be used? panel:\n\n    a. Under SharePoint, change the setting from All sites to Selected sites (up to 100) or No sites.",
+      "severity": "minor",
+      "fix": "Include the omitted panel heading in the front matter and rendered row: Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > Document translation > Where document translation can be used when it's turned on > Edit > Where can document translation be used? > SharePoint > Selected sites (up to 100)."
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls: row 2; Governance guidance",
+      "type": "command",
+      "claim": "Set-SPOTenant -DocumentTranslationSelectedSitesList <site URLs> -DocumentTranslationSelectedSitesListOperation Append appends site URLs to the selected list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Append: Append the input list of sites to the existing selected sites list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "The selected sites list parameter can be used only when translation scope is SelectedSites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "This parameter can only be called if document translation's scope is set to SelectedSites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Governance controls: closing paragraph",
+      "type": "behaviour",
+      "claim": "The selected-sites control supports up to 100 sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "Under SharePoint, change the setting from All sites to Selected sites (up to 100) or No sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "Overwrite is the default selected-sites list operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Overwrite: Overwrite the existing selected sites list. This is the default operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "command",
+      "claim": "Append and Remove are also supported selected-sites list operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Append: Append the input list of sites to the existing selected sites list.\n- Remove: Remove the input list of sites from the existing selected sites list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls: row 2",
+      "type": "behaviour",
+      "claim": "The admin center accepts a CSV listing selected sites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "For selected sites, follow the instructions to select the sites or upload a CSV listing of the sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].ui; Governance controls: row 3",
+      "type": "admin-path",
+      "claim": "The printed admin-center path reaches OneDrive's Available in OneDrive checkbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "Under OneDrive, to turn off document translation in OneDrive, clear the Available in OneDrive checkbox.",
+      "severity": "minor",
+      "fix": "Include the omitted panel heading in the front matter and rendered row: Settings > Org settings > Pay-as-you-go services > Settings > Document & image services > Document translation > Where document translation can be used when it's turned on > Edit > Where can document translation be used? > OneDrive > Available in OneDrive."
+    },
+    {
+      "n": 31,
+      "where": "controls[2].api; controls[2].note; Governance controls: row 3",
+      "type": "absence",
+      "claim": "No documented PowerShell parameter or equivalent API controls the Available in OneDrive checkbox.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive document translation Available in OneDrive PowerShell Set-SPOTenant parameter. Opened translation-setup; searched the full Set-SPOTenant reference for DocumentTranslation and OneDrive/Translation combinations. No OneDrive checkbox parameter was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].ui; Governance controls: row 4",
+      "type": "admin-path",
+      "claim": "The printed Microsoft 365 admin center path reaches Disconnect Azure subscription for document processing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "On the Manage billing panel, under Azure subscription, select Edit billing information.\n4. Under Manage billing, select Disconnect Azure subscription.",
+      "severity": "minor",
+      "fix": "Include the omitted headings in the front matter and rendered row: Settings > Org settings > Services > Pay-as-you-go services > Billing > Document processing services > Manage billing > Azure subscription > Edit billing information > Manage billing > Disconnect Azure subscription."
+    },
+    {
+      "n": 33,
+      "where": "controls[3].api; Governance controls: row 4",
+      "type": "absence",
+      "claim": "No documented API or PowerShell operation is given for disconnecting document processing's linked Azure subscription.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: document processing pay as you go disconnect Azure subscription PowerShell API. Opened syntex-azure-billing, commerce/services/pay-as-you-go-setup and pay-as-you-go-setup-billing-node; no document-processing disconnect operation was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].note; Cost and licensing; Governance controls",
+      "type": "applicability",
+      "claim": "Disconnecting the document processing Azure subscription concerns document processing services collectively, rather than translation alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "On the Pay-as-you-go services page, on the Billing tab, select Document processing services.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Scope: Configuration roles",
+      "type": "role",
+      "claim": "Setting up billing needs owner or contributor rights on the Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "You must have owner or contributor rights to the Azure subscription that you want to use for pay-as-you-go billing.",
+      "severity": "minor",
+      "fix": "The cited page supports this requirement, but https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup also specifies the resource group. Cite that page and replace the billing-rights sentence in the row note and Scope with: 'Setting up billing needs Owner or Contributor rights to the Azure subscription and resource group.'"
+    },
+    {
+      "n": 36,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Document translation creates translated copies of selected files in a SharePoint document library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "Document translation lets you easily create a translated copy of a selected file or a set of files in a SharePoint document library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A translation request supports up to 10 languages at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+      "quote": "You can choose up to 10 languages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Translation can be initiated manually on demand or automatically through rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+      "quote": "Document translation lets you create a translated copy of a file manually on demand or automatically by using rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "XLIFF is a file format used to exchange text for localisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/ai-services/translator/document-translation/overview",
+      "quote": "An XML-based format designed to standardize how data is passed during the localization process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The SharePoint translation overview points to Azure Translator's supported document formats instead of enumerating extensions itself.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "Supported file types This service supports the following file types: see supported document formats.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "The linked Azure batch list already includes all 13 roadmap extensions, creating the reported tension with the In development roadmap status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/ai-services/translator/document-translation/overview",
+      "quote": "OpenDocument Text | odt\nMarkdown | markdown, mdown, mkdn, md, mkd, mdwn, mdtxt, mdtext, rmd\nMHTML | mhtml, mht\nTab separated values/TAB | tsv/tab\nXLIFF | xlf",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What's changing",
+      "type": "default",
+      "claim": "The existing document translation service turns on for all SharePoint sites and OneDrive after an Azure subscription is linked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+      "quote": "After an Azure subscription is linked to pay-as-you-go, document translation is automatically set up and turned on for all SharePoint sites and for OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters; Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "A rule can translate a file automatically when it is created.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+      "quote": "You can set a rule to create a translated copy automatically when a document is created, or when data in a column is modified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
+      "type": "behaviour",
+      "claim": "A rule can translate a file automatically when data in a column changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+      "quote": "You can create a rule to automatically translate a document when a new file is added or when data in a column changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not expressly described whether existing translation rules automatically pick up this new-format expansion.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation rules file type filter existing rules new formats. Opened translation, translation-overview and content-processing-translate; they describe triggers but do not discuss migration or reconfiguration of rules for this roadmap expansion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The translation documentation does not state whether translation rules filter by file type.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation rules file type filter existing rules new formats. Read content-processing-translate, translation and the content-processing-overview search excerpt; no translation-rule file-type filter is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "The translated copy is saved in the source document library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+      "quote": "When the process is completed, the translated file will appear in the document library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The translated copy's file name is appended with the language's ISO code.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+      "quote": "When a file is translated, the file name of the translated copy is appended to show the ISO code for the language.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Translated files in the library are within its existing permissions framework.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/understanding-permission-levels",
+      "quote": "List items and library files inherit permissions from their parent list or library. If you have control of a list or library, you can stop permissions inheritance and change permissions settings directly on a specific item.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/sharepoint/understanding-permission-levels and narrow the permissions clause to: 'Library files inherit permissions from their parent list or library by default; inheritance can be broken for individual items.' Keep the separately supported statement that translated copies appear in the source library."
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The translation pages do not describe sensitivity labelling of translated copies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: document translation sensitivity SharePoint copy. Read translation-overview, translation, translation-setup and content-processing-translate. None describes translation-specific label inheritance; generic Purview labelling results do not describe that behaviour.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Encrypted files are not translated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "Encrypted files aren't translated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Password-protected files are not translated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "Password-protected files aren't translated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity; Scope: Users",
+      "type": "role",
+      "claim": "Creating translated copies requires site membership and Manage Lists permission on the document library.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "To create translated file copies, a user must be a site member and have the Manage Lists permission on the document library.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item does not describe a change to who can translate.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We're expanding file format support for Content AI Document Translation in SharePoint Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Azure Translator's batch translation returns .odt sources in .docx format.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/azure/ai-services/translator/document-translation/overview",
+      "quote": "Source file types are preserved during the document translation with the following exceptions:\n\n| Source file extension | Translated file extension |\n| --- | --- |\n| .doc, .odt, .rtf, | .docx |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "The SharePoint translation pages do not specifically state the output extension for .odt.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation odt docx output file format. Opened translation-overview and translation and read the OneDrive translation excerpt. Azure's batch table names .odt to .docx; SharePoint's own text does not explicitly name its .odt output.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Licence",
+      "type": "availability",
+      "claim": "Pay-as-you-go services are not yet available to GCC organisations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-licensing",
+      "quote": "For Government Community Cloud (GCC) organizations, pay-as-you-go licensing-and the services that require pay-as-you-go licensing-aren't yet available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "cost",
+      "claim": "Charges appear on service meters in the Azure subscription linked for billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "When you use pay-as-you-go services, you're billed using service meters in the Azure subscription that you specified when you set up pay-as-you-go billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Document processing pay-as-you-go charges do not apply to a Microsoft Azure Consumption Commitment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+      "quote": "While these services leverage an Azure subscription for billing purposes, they do not apply to the Microsoft Azure Consumption Commitment (MACC) that your organization might have.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Limits and monitoring; Governance controls",
+      "type": "absence",
+      "claim": "The document processing billing pages do not document a spending cap for document translation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation spending limit cap; SharePoint document translation spending limit. Opened syntex-azure-billing, syntex-pay-as-you-go-services and commerce billing setup pages; none documents a translation spending cap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Cost and licensing: Limits and monitoring; Governance guidance",
+      "type": "behaviour",
+      "claim": "Pay-as-you-go translation usage can be monitored in Microsoft Cost Management for Azure.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "You can monitor your pay-as-you-go usage in Microsoft Cost Management for Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Cost and licensing: Limits and monitoring",
+      "type": "behaviour",
+      "claim": "Cost Management supports filtering these charges by product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "Select Add filter, choose Product from the list, and then choose the product that you want to filter on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Cost and licensing: Limits and monitoring; Governance guidance",
+      "type": "behaviour",
+      "claim": "The available usage tag is Site, allowing cost filtering by site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "The following tags are available:\n\n- Site",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Cost and licensing: Limits and monitoring",
+      "type": "behaviour",
+      "claim": "Usage information may take up to 24 hours to appear in Cost Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "Note that usage information might take up to 24 hours to appear in Cost Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Users",
+      "type": "behaviour",
+      "claim": "The maximum file size for document translation is 40 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "The maximum file size for documents to be translated is limited to 40 MB.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Scope: Sites",
+      "type": "availability",
+      "claim": "Supported SharePoint sites include hub sites, hub-associated sites and a site collection's primary site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "This service is available only for SharePoint sites - including hub sites, sites associated to a hub site, and the primary site of a site collection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Scope: Sites",
+      "type": "availability",
+      "claim": "Subsites are not supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "Subsites aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Scope: Sites; controls[2]",
+      "type": "availability",
+      "claim": "Document translation is also available for files in OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "Document translation is also available for files in OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Scope: Multi-Geo",
+      "type": "availability",
+      "claim": "In a Multi-Geo environment, the service can be configured only in the central location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "When setting up this service in a Microsoft 365 Multi-Geo environment, you can only configure it to use the service in the central location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Scope: Multi-Geo",
+      "type": "availability",
+      "claim": "Using the service in a satellite location requires contacting Microsoft support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+      "quote": "If you want to use this service in a satellite location, contact Microsoft support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Scope: Prerequisite",
+      "type": "licensing",
+      "claim": "The billing Azure subscription must be in the same tenant as the service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "An Azure subscription in the same tenant as the service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope: Prerequisite",
+      "type": "licensing",
+      "claim": "Billing setup requires an Azure resource group in the linked subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+      "quote": "An Azure resource group in that subscription",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: closing paragraph",
+      "type": "absence",
+      "claim": "The site-scope and OneDrive availability controls do not document a per-site character cap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation spending limit cap. Read translation-setup and the DocumentTranslationScope and selected-sites sections of Set-SPOTenant; they govern availability by location and do not document character allowances.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: closing paragraph; Open questions",
+      "type": "absence",
+      "claim": "No format-specific control for modern SharePoint document translation is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint document translation file types restrict. Read translation-setup, translation-overview, content-processing-translate and Set-SPOTenant translation parameters. File-extension controls found were for SharePoint Server or OneDrive sync, not this translation service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Why it matters: localisation and eLearning paragraph",
+      "type": "behaviour",
+      "claim": "The change removes a conversion step that was previously required before translating .xlf files.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: SharePoint XLIFF document translation convert. Read translation-overview, translation, Azure Translator overview and XLIFF search results. The roadmap promises .xlf support but no source states a previous conversion requirement.",
+      "severity": "major",
+      "fix": "Replace 'For localisation and eLearning teams the change removes a step: .xlf files can be translated where they are stored instead of being converted first.' with 'The roadmap describes planned .xlf support for eLearning and localisation content exported from other tools.'"
+    },
+    {
+      "n": 76,
+      "where": "Governance guidance; Governance controls",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks readers to review or monitor appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "List libraries with rules that translate new or changed files; Compare the document translation charges in Microsoft Cost Management for Azure. The table covers site scope, the selected sites list, OneDrive availability and Azure subscription disconnection.",
+      "severity": "minor",
+      "fix": "The checklist's translation-rule inventory and Cost Management monitoring steps have no corresponding controls-table rows. Do not add rows in this correction; remove those checklist bullets, retaining the already supported explanations of rules and monitoring in the body."
+    },
+    {
+      "n": 77,
+      "where": "Governance controls: closing paragraph",
+      "type": "role",
+      "claim": "Running Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T02:09:02.081Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=492984",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-pay-as-you-go-services",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/azure/ai-services/translator/document-translation/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which SharePoint sites can use document translation (all, selected or none)",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Document & image services",
+          "Document translation",
+          "Where document translation can be used when it's turned on",
+          "Edit",
+          "SharePoint"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which SharePoint sites can use document translation (all, selected or none)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which sites are on document translation's selected sites list",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Document & image services",
+          "Document translation",
+          "Where document translation can be used when it's turned on",
+          "Edit",
+          "SharePoint",
+          "Selected sites"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which sites are on document translation's selected sites list",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether document translation is available in OneDrive",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/translation-setup",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Pay-as-you-go services",
+          "Settings",
+          "Document & image services",
+          "Document translation",
+          "Where document translation can be used when it's turned on",
+          "Edit",
+          "OneDrive",
+          "Available in OneDrive"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which Azure subscription, if any, pay-as-you-go document processing services bill to",
+        "docs": "https://learn.microsoft.com/microsoft-365/documentprocessing/syntex-azure-billing",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Org settings",
+          "Services",
+          "Pay-as-you-go services",
+          "Billing",
+          "Document processing services",
+          "Edit billing information",
+          "Disconnect Azure subscription"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-09",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

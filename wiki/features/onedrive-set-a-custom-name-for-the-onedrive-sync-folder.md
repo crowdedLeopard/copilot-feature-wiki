@@ -31,6 +31,9 @@ sources:
   - title: "OneDrive service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/onedrive-for-business-service-description"
     kind: "learn"
+  - title: "What's new in Microsoft Intune"
+    url: "https://learn.microsoft.com/intune/whats-new/#week-of-july-27,-2026-service-release-2607"
+    kind: "learn"
   - title: "OneDrive: Set a custom name for the OneDrive sync folder"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=557562"
     kind: "roadmap"
@@ -72,7 +75,7 @@ controls:
     note: "Existing policy; hides the Change location link in OneDrive Setup. It governs the folder's location, not its name."
 confidence: "high"
 created: "2026-12-07"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2026-03-18T23:15:26"
 changes:
   - date: "2026-12-07"
@@ -85,19 +88,23 @@ changes:
     note: "Corrected the backup steps to start at OneDrive settings, pointed the rollout briefing to them, removed the security filtering step, and added the local policy store as a template location."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 53 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Replaced the Intune open question: Microsoft's Intune release notes for the week of July 27, 2026 list this setting in the Windows settings catalog."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 2
+  status: "verified"
+  date: "2026-12-10"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 52
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "15601b416518e3e7fbf2a7c3cd9277bd"
+  contradicted: 0
+  attempts: 0
+  hash: "f0c2058594191b854cee91f81d911ee9"
 ---
 
 ## What's changing
@@ -182,7 +189,7 @@ The custom name policy takes effect only when OneDrive creates the sync root fol
 
 ## Open questions
 
-- Will Microsoft add **Set a custom name for the OneDrive folder** to the Intune delivery options, given the page marks it "Applies to: Group Policy" while most neighbouring policies list Intune as well? Watch the policy page.
+- The OneDrive policy reference marks this setting 'Applies to: Group Policy', but Microsoft's Intune release notes for the week of July 27, 2026 list 'Set a custom name for the OneDrive folder' in the Windows settings catalog.
 - Will a macOS equivalent follow? The roadmap item and the policy page describe Windows only.
 - What is the earliest sync app build that honours the policy on every ring? The release notes list it as gradually rolling out.
 - Will Microsoft provide a way to rename the folder for existing users without an unlink and relink? Watch Message center and the release notes.
@@ -191,10 +198,4 @@ The custom name policy takes effect only when OneDrive creates the sync root fol
 risk: Low. The policy changes only the local folder name and does nothing until an administrator enables it; the main hazard is duplicated files if existing users relink without following Microsoft's steps.
 cost: Low. Sync and IT admin features are listed for every OneDrive plan in the OneDrive service description; the cost is admin time and supporting users through an unlink and relink.
 impact: Low. Only tenants that enable the policy see a change; new users get the custom name at setup, and existing users notice it only after they unlink and relink.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: Intune delivery / absence: Adding Set a custom name for the OneDrive folder to Intune delivery options is still a future possibility rather than a documented capability. | Found: There are new OneDrive settings in the Windows settings catalog: - **Set a custom name for the OneDrive folder** – sets a custom name for the synced OneDrive folder on the user's device. | Fix: Replace the Intune open question with: "The OneDrive policy reference marks this setting 'Applies to: Group Policy', but Microsoft's Intune release notes for the week of July 27, 2026 list 'Set a custom name for the OneDrive folder' in the Windows settings catalog." Add https://learn.microsoft.com/intune/whats-new/#week-of-july-27,-2026-service-release-2607 to sources. The applicability label does not state that Intune is excluded; do not treat it as evidence that Intune delivery is absent. | Source: https://learn.microsoft.com/intune/whats-new/#week-of-july-27,-2026-service-release-2607
 -->

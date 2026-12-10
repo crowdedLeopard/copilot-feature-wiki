@@ -3,7 +3,7 @@
   "roadmapId": 582257,
   "title": "Microsoft Edge: verified organisation identity in Page Info for sites with qualified certificates",
   "status": "verified-with-gaps",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,25 +12,36 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 29: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 27: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 29,
-    "confirmed": 28,
+    "claims": 27,
+    "confirmed": 26,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap facts and the revised Beta release-note citation are supported. The impact rationale overstates that users can notice the feature only by opening Page Info: Microsoft identifies that surface but does not state that it is exclusive.",
+  "summary": "Pass: the roadmap facts match, and the documentation searches confirm the stated gaps in default, licensing and display controls. The impact rationale goes beyond the evidence by claiming users notice the feature only when opening Page Info.",
   "claims": [
     {
       "n": 1,
+      "where": "front matter: title, products; What's changing",
+      "type": "record",
+      "claim": "This roadmap change concerns Microsoft Edge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Edge\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
       "where": "summary; What's changing",
       "type": "record",
-      "claim": "Microsoft plans for Edge to support Qualified Website Authentication Certificates (QWACs).",
+      "claim": "Microsoft plans support for Qualified Website Authentication Certificates, abbreviated QWACs.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Microsoft Edge will support Qualified Website Authentication Certificates (QWACs)",
@@ -38,8 +49,8 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "title; summary; What's changing; Why it matters; Scope; Governance guidance",
+      "n": 3,
+      "where": "title; summary; What's changing; Why it matters; Scope: Users",
       "type": "record",
       "claim": "The planned feature lets users view verified organisation identity information in Page Info.",
       "status": "supported",
@@ -49,10 +60,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Scope; rationale: impact",
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Security & identity; Scope: Users",
       "type": "record",
-      "claim": "The roadmap conditions the identity information on the website successfully completing qualified certificate verification.",
+      "claim": "The described identity information is for websites that successfully complete qualified certificate verification.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "for websites that successfully complete qualified certificate verification",
@@ -60,7 +71,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "What's changing; Why it matters; Risk assessment: Security & identity; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes the identity information as additional to existing HTTPS connection security.",
@@ -71,40 +82,7 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "What's changing: second paragraph",
-      "type": "behaviour",
-      "claim": "Microsoft Learn describes qualified website identity information in the Edge Beta Channel release notes.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Qualified website identity information. Microsoft Edge will support Qualified Website Authentication Certificates (QWACs), allowing users to view verified organization identity information in Page Info for websites that successfully complete qualified certificate verification.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 6,
-      "where": "What's changing: second paragraph; changes: correction entry",
-      "type": "availability",
-      "claim": "The qualified website identity entry appears under Beta version 160.0.4443.8.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 160.0.4443.8: December 8, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing: second paragraph; changes: correction entry",
-      "type": "date",
-      "claim": "The Beta release-note heading containing this feature is dated December 8, 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
-      "quote": "Version 160.0.4443.8: December 8, 2026",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -115,7 +93,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap target is January CY2027.",
@@ -126,7 +104,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -137,7 +115,7 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -148,7 +126,7 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 10,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
       "claim": "The roadmap platform is Web.",
@@ -159,7 +137,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 11,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -170,40 +148,29 @@
       "fix": null
     },
     {
-      "n": 14,
+      "n": 12,
       "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
       "type": "default",
-      "claim": "Microsoft has not stated whether the qualified identity information appears by default.",
+      "claim": "Microsoft has not stated whether the identity information appears by default, so the default state is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge qualified website identity information QWAC policy default enabled licensing prerequisites platforms controlled rollout; opened Beta release notes and searched the Edge policy reference. Neither states this feature's default.",
+      "quote": "Searched: Microsoft Edge QWAC qualified website identity information policy enabled default; \"qualified website\" \"default\". Read the roadmap, Beta release notes and Edge policy reference; none states this feature's default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0]: ui and api; summary; Why it matters; Risk assessment; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No admin UI control or automation policy for turning qualified website identity display on or off is documented.",
+      "n": 13,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing for this feature is not published, so the licensing model is unknown.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge QWAC qualified website identity Page Info policy Group Policy registry enable disable default; opened Beta release notes and searched the full Edge policy reference for QWAC, qualified, identity and Page Info. No display control found.",
+      "quote": "Searched: Microsoft Edge qualified website authentication certificates QWAC licensing price prerequisites Windows macOS rollout; Microsoft Edge for Business licensing free requirements. Read Beta notes, Edge for Business and enterprise FAQ; no covering licence requirement found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "summary",
-      "type": "absence",
-      "claim": "Microsoft has documented no required administrator action for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge qualified website identity information QWAC policy default enabled licensing prerequisites platforms controlled rollout; opened Beta release notes and the Edge policy reference. The feature entry prescribes no administrator action.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "record",
       "claim": "The roadmap item names no licence.",
@@ -214,21 +181,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Licensing for this feature is not published, so the licensing model is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser licensing free download qualified website authentication certificates license prerequisites; Microsoft Edge for Business browser free no cost licensing FAQ. Opened Beta release notes and Edge FAQ; read Edge for Business search excerpts. No covering licence found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
+      "n": 15,
       "where": "Cost and licensing: Meter",
       "type": "record",
-      "claim": "The roadmap item describes no meter.",
+      "claim": "The roadmap item describes no billing meter.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This provides additional website identity information alongside existing HTTPS connection security.",
@@ -236,54 +192,65 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Scope: Platforms; Open questions",
+      "n": 16,
+      "where": "controls[0] (ui and api null); Governance controls; Risk assessment: Change & support; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not published the desktop and mobile operating-system coverage of this feature.",
+      "claim": "No admin UI or automation policy for switching this Page Info display on or off is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Microsoft Edge qualified website identity QWAC Windows macOS Android iOS prerequisites controlled rollout; opened Beta release notes and Platform support for Microsoft Edge features. Neither specifies QWAC platform coverage.",
+      "quote": "Searched: Microsoft Edge QWAC qualified website identity control Group Policy registry API; Microsoft Edge \"PKI Metadata\" policy QWAC. Read Beta notes and searched the full Edge policy reference for QWAC, qualified, identity and Page Info; no display control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary",
+      "type": "absence",
+      "claim": "Microsoft has not documented administrator action required for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge qualified website identity PKI Metadata prerequisite enabled rollout platforms; Microsoft Edge QWAC qualified website identity control Group Policy registry API. Read Beta notes and policy reference; no required admin action found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Learn describes this feature in the Edge Beta Channel release notes for version 160.0.4443.8.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "## Version 160.0.4443.8: December 8, 2026\n\n### Feature updates\n\n- **Qualified website identity information.** Microsoft Edge will support Qualified Website Authentication Certificates (QWACs)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "That Beta release-note version is dated December 8, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 160.0.4443.8: December 8, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The sources do not describe changes to existing browsing behaviour or explain whether qualified verification changes connection trust.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge qualified website authentication certificates QWAC licensing price prerequisites Windows macOS rollout. Read roadmap, Beta notes and Changes to Microsoft Edge browser TLS server certificate verification; no QWAC connection/trust behaviour specified.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "Scope: Rollout",
-      "type": "absence",
-      "claim": "A controlled feature rollout for qualified website identity information is not published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge qualified website identity QWAC Windows macOS Android iOS prerequisites controlled rollout; opened Beta release notes. The qualified website identity entry has no controlled-rollout statement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "Scope: Prerequisites",
-      "type": "absence",
-      "claim": "Microsoft has not published additional deployment prerequisites for this feature beyond the described qualified certificate verification condition.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge browser licensing free download qualified website authentication certificates license prerequisites; Microsoft Edge qualified website identity QWAC Windows macOS Android iOS prerequisites controlled rollout. Opened Beta release notes and Edge FAQ; no prerequisite list found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Why it matters: second paragraph",
-      "type": "absence",
-      "claim": "No source states that this feature changes existing browsing behaviour beyond the additional identity information described.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Microsoft Edge qualified website identity Page Info organization name site safe trustworthy only; Microsoft Edge QWAC qualified website identity Page Info policy Group Policy registry enable disable default. Opened Beta release notes and policy reference; no other browsing change stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a display of information rather than describing new data collection or transmission.",
+      "claim": "The roadmap describes displayed information, not new data collection, transmission or organisational data access.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "allowing users to view verified organization identity information in Page Info for websites that successfully complete qualified certificate verification. This provides additional website identity information alongside existing HTTPS connection security.",
@@ -291,63 +258,74 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 22,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes no action taken on the user's behalf.",
+      "claim": "The roadmap describes no action taken on behalf of the user.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Microsoft Edge will support Qualified Website Authentication Certificates (QWACs), allowing users to view verified organization identity information in Page Info for websites that successfully complete qualified certificate verification.",
+      "quote": "This provides additional website identity information alongside existing HTTPS connection security.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Scope: Platforms; Open questions",
+      "type": "absence",
+      "claim": "The specific Edge desktop and mobile platforms receiving this feature are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge qualified website authentication certificates QWAC licensing price prerequisites Windows macOS rollout. Read roadmap and Beta notes; reviewed Platform support for Microsoft Edge features search excerpts; no QWAC operating-system list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Rollout",
+      "type": "absence",
+      "claim": "A controlled feature rollout for this particular feature is not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge qualified website identity PKI Metadata prerequisite enabled rollout platforms. Read Beta release notes: controlled-rollout notes apply to other named features, not the qualified website identity entry; roadmap gives no controlled-rollout details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Prerequisites",
+      "type": "absence",
+      "claim": "Additional administrator or client prerequisites for this feature are not published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge qualified website identity PKI Metadata prerequisite enabled rollout platforms. Read Beta notes and certificate-verification documentation; Beta notes offer a manual PKI Metadata update check but specify no additional prerequisite.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls: paragraph after table",
       "type": "behaviour",
-      "claim": "The policy reference's Certificate management settings section includes controls for trusting TLS server certificates.",
+      "claim": "The policy reference's Certificate management settings section includes TLS server-certificate trust and distrust controls, rather than a Page Info identity-display control.",
       "status": "supported",
       "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-      "quote": "CACertificates | TLS server certificates that should be trusted by Microsoft Edge",
+      "quote": "CACertificates | TLS server certificates that should be trusted by Microsoft Edge\nCADistrustedCertificates | TLS certificates that should be distrusted by Microsoft Edge for server authentication",
       "severity": null,
       "fix": null
     },
     {
       "n": 27,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "The policy reference's Certificate management settings section includes controls for distrusting TLS certificates for server authentication.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-      "quote": "CADistrustedCertificates | TLS certificates that should be distrusted by Microsoft Edge for server authentication",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance controls: closing paragraph",
-      "type": "applicability",
-      "claim": "The cited certificate trust controls govern server authentication rather than a switch for the additional Page Info identity display.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies",
-      "quote": "CACertificatesWithConstraints | TLS certificates that should be trusted by Microsoft Edge for server authentication with constraints",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
       "where": "rationale: impact",
       "type": "behaviour",
-      "claim": "Users notice this feature only when they open Page Info on a website that completes qualified certificate verification.",
+      "claim": "Users notice the feature only when opening Page Info on a website that completes qualified certificate verification.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: Microsoft Edge qualified website identity Page Info organization name site safe trustworthy only; opened Beta release notes. Microsoft locates the identity information in Page Info but does not state that opening it is the only way users can notice the feature.",
+      "quote": "Searched: Microsoft Edge Page Info verified organization identity does not mean website safe. Read roadmap and Beta notes; they locate the information in Page Info but do not state that opening Page Info is the only way users can notice the feature.",
       "severity": "minor",
       "fix": "Replace the impact rationale with: 'Low. The roadmap locates the additional identity information in Page Info for websites that successfully complete qualified certificate verification.'"
     }
   ],
   "precheck": {
-    "at": "2026-12-09T04:14:43.490Z",
+    "at": "2026-12-10T02:09:20.997Z",
     "summary": {
       "links": 3,
       "unreachable": 0,
@@ -400,6 +378,12 @@
       "date": "2026-12-09",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-09",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

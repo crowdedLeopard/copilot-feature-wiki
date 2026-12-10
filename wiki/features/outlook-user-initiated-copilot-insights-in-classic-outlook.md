@@ -93,15 +93,17 @@ changes:
     note: "Status moved to Launched; re-checked the Integrated Apps, licence and Copilot tier pages, with no per-feature switch documented yet."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 52 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 54 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-08"
+  date: "2026-12-10"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 54
+  confirmed: 53
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -197,8 +199,8 @@ cost: Low. The only cost the sources show is helpdesk briefing and user communic
 impact: Medium. Every eligible classic Outlook for Windows user sees a new Explain This button when they highlight email text, and helpdesks will get questions about it.
 -->
 
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: Copilot processes only the email text a user selects. | Found: Searched: 'Copilot classic Outlook Explain This selected email content processing only'. Read MC1311978, the roadmap and Copilot overview; the notice confirms processing selected content but neither record nor documentation says it is the only context processed. | Fix: Replace the risk rationale with: 'Low. Users invoke Copilot on selected email text, and Microsoft’s notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.'
+- [unsupported, minor] rationale: risk / behaviour: Copilot processes only the email text a user selects. | Found: Searched: Explain This Outlook only content; classic Outlook Explain This Copilot policy disable license selected text. Read MC1311978, the roadmap and Copilot overview. Selected-content processing is stated; exclusive processing of that content is not. | Fix: Replace the risk rationale with: 'Low. Users invoke Copilot on selected email text, and Microsoft's notice says existing Microsoft 365 security, compliance and data protection policies continue to apply.'
 -->

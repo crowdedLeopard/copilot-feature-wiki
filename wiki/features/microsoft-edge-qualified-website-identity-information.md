@@ -58,15 +58,17 @@ changes:
     note: "Corrected: the feature now appears in the Edge Beta Channel release notes for version 160.0.4443.8 (December 8, 2026); removed unsupported statements about Page Info use and feature actions."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 29 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 27 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 29
-  confirmed: 28
+  claims: 27
+  confirmed: 26
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -155,8 +157,8 @@ cost: Low. The only cost the sources show is admin and service desk time; licens
 impact: Low. Users notice it only when they open Page Info on a website that completes qualified certificate verification.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Users notice this feature only when they open Page Info on a website that completes qualified certificate verification. | Found: Searched: Microsoft Edge qualified website identity Page Info organization name site safe trustworthy only; opened Beta release notes. Microsoft locates the identity information in Page Info but does not state that opening it is the only way users can notice the feature. | Fix: Replace the impact rationale with: 'Low. The roadmap locates the additional identity information in Page Info for websites that successfully complete qualified certificate verification.'
+- [unsupported, minor] rationale: impact / behaviour: Users notice the feature only when opening Page Info on a website that completes qualified certificate verification. | Found: Searched: Microsoft Edge Page Info verified organization identity does not mean website safe. Read roadmap and Beta notes; they locate the information in Page Info but do not state that opening Page Info is the only way users can notice the feature. | Fix: Replace the impact rationale with: 'Low. The roadmap locates the additional identity information in Page Info for websites that successfully complete qualified certificate verification.'
 -->

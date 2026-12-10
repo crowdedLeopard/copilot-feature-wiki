@@ -3,7 +3,7 @@
   "roadmapId": 569023,
   "title": "Outlook: choose the language of Copilot email summaries in classic Outlook for Windows",
   "status": "verified",
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 53,
-    "confirmed": 53,
+    "claims": 54,
+    "confirmed": 54,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing accurately reports the planned user-selected summary language change and the roadmap's overdue targets without claiming it has launched. The documented controls and licensing statements are supported, and the unanswered questions are appropriately limited to the new classic Outlook option.",
+  "summary": "The briefing accurately distinguishes the planned language choice from existing Summarize functionality and reports the overdue roadmap targets as targets. The cited Microsoft documentation supports the licensing statements and governance controls; searches found no documented administrator switch specifically for the language option.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "where": "title; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans a user selection of a different Copilot summary language in classic Outlook when content and Outlook languages differ.",
+      "claim": "Microsoft plans a user-selected language for Copilot Summarize responses in classic Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Outlook: Language support for Summarize in Classic Outlook. When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
@@ -37,9 +37,20 @@
     },
     {
       "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes selecting a different summary language when content and Outlook languages differ.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: status; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -47,21 +58,10 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: targetDate; What's changing; Scope",
-      "type": "record",
-      "claim": "The general availability target is October CY2026.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
       "where": "front matter: previewDate; What's changing; Scope",
       "type": "record",
-      "claim": "The preview target is September CY2026.",
+      "claim": "Preview is targeted for September CY2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": \"September CY2026\"",
@@ -70,9 +70,31 @@
     },
     {
       "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for October CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; Scope",
+      "type": "record",
+      "claim": "The record lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -80,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap platform is Desktop.",
@@ -91,32 +113,10 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; Scope",
-      "type": "record",
-      "claim": "The roadmap lists General Availability and Preview release phases.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on August 7, 2026 at 21:45:15.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2026-08-07T21:45:15\"",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 9,
       "where": "Scope: Cloud",
       "type": "record",
-      "claim": "The roadmap record does not list a US Government cloud.",
+      "claim": "The record lists no US Government cloud.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -126,8 +126,8 @@
     {
       "n": 10,
       "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "Both roadmap target months have passed as of December 9, 2026 while the record remains In development.",
+      "type": "record",
+      "claim": "Both roadmap target months have passed as of December 10, 2026 while the item remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"targetDate\": \"October CY2026\", \"previewDate\": \"September CY2026\"",
@@ -136,42 +136,9 @@
     },
     {
       "n": 11,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes a display-language choice, not a new data source.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new sign-in, permission or identity requirement.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no action taken on the user's behalf beyond viewing the summary in a selected language.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "What's changing; Why it matters; Scope: Users; rationale: risk",
+      "where": "What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Summarize is already an existing feature in classic Outlook for Windows.",
+      "claim": "Summarize already exists in classic Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes-archive",
       "quote": "Summarize email threads in Classic Outlook for Windows",
@@ -179,7 +146,7 @@
       "fix": null
     },
     {
-      "n": 15,
+      "n": 12,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "In classic Outlook, users initiate a summary by selecting Summary by Copilot or Summarize at the top of an email thread.",
@@ -190,7 +157,7 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 13,
       "where": "What's changing; Open questions",
       "type": "default",
       "claim": "On Mac, summaries default to the language of the email.",
@@ -201,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 14,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "On Mac, the summary language can be changed to match Outlook's menus and buttons.",
+      "claim": "On Mac, users can switch summaries to the language of Outlook's menus and buttons.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/summarize-an-email-thread-with-copilot-in-outlook-a79873f2-396b-46dc-b852-7fe5947ab640",
       "quote": "You can choose to change the summarization language to match the language of Outlook's menus and buttons, but that change doesn't persist.",
@@ -212,10 +179,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout; Open questions",
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "On Mac, the summary language choice does not persist after Outlook restarts.",
+      "claim": "The Mac summary language choice does not persist after Outlook restarts.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/summarize-an-email-thread-with-copilot-in-outlook-a79873f2-396b-46dc-b852-7fe5947ab640",
       "quote": "After you restart Outlook summarize will go back to summarizing in the language of the email message.",
@@ -223,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 16,
       "where": "What's changing; Open questions",
       "type": "default",
       "claim": "On iOS and Android, summaries default to the language of the email.",
@@ -234,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 17,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "On iOS and Android, the summary language can be changed to match Outlook's menus and buttons.",
+      "claim": "On iOS and Android, users can switch summaries to the language of Outlook's menus and buttons.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/summarize-an-email-thread-with-copilot-in-outlook-a79873f2-396b-46dc-b852-7fe5947ab640",
       "quote": "You can choose to change the summarization language to match the language of Outlook's menus and buttons, but that change doesn't persist.",
@@ -245,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: Before rollout; Open questions",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
       "type": "behaviour",
-      "claim": "On iOS and Android, the summary language choice does not persist after Outlook restarts.",
+      "claim": "The iOS and Android summary language choice does not persist after Outlook restarts.",
       "status": "supported",
       "source": "https://support.microsoft.com/en-us/office/summarize-an-email-thread-with-copilot-in-outlook-a79873f2-396b-46dc-b852-7fe5947ab640",
       "quote": "After you restart Outlook summarize will go back to summarizing in the language of the email message.",
@@ -256,76 +223,76 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 19,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The cited support article's Outlook for Windows instructions contain no summary-language note.",
+      "claim": "The Windows support steps do not describe the planned language option, and no Learn description of that classic Outlook option was found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize language persistence default Windows'; opened Summarize an email thread with Copilot in Outlook and read every tab. Windows gives summary steps; language notes occur only under Mac and mobile.",
+      "quote": "Searched: classic Outlook summarize language selection admin policy PowerShell language persist default roadmap 569023; opened the Summarize support article and archived release notes. The Windows steps have no language note.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the new summary-language option for classic Outlook.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize response language admin control', '569023', 'Copilot Outlook summarize language persistence default Windows'; read returned release-note excerpts and the Summarize support article. No classic Outlook language-selector instructions found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
+      "n": 20,
       "where": "What's changing; Governance guidance: At rollout; Open questions",
       "type": "absence",
       "claim": "Microsoft has not stated which languages the new classic Outlook selector will offer.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Outlook summarize choose response language classic Windows supported languages'; opened the Summarize support article and Supported languages for Microsoft Copilot. The general language list does not specify the new selector's choices and cautions that new features may vary.",
+      "quote": "Searched: \"classic Outlook\" \"summarize\" language default persist supported languages; opened the Summarize support article. Results about Sales agent and Azure summarization do not document this selector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the classic Outlook summary language choice will persist after restart.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classic Outlook\" \"summarize\" language default persist supported languages; opened the Summarize support article. Restart behavior is described for Mac and mobile, not Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated which language the new classic Outlook option will show by default.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"classic Outlook\" \"summarize\" language default persist supported languages; opened the Summarize support article and read the roadmap. Neither gives a default language for the Windows option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[3].ui; controls[3].api; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI or automation switch specifically for the classic Outlook summary language option is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot\" \"summarize\" \"language\" \"classic Outlook\" admin setting; \"Copilot\" \"summary language\" Outlook PowerShell policy. Opened Summarize support and privacy policy docs; no switch for this option found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The language option is user-opt-in and requires no separately documented administrator action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you will be able to select a different language to view summarize Copilot responses. Searched: \"Copilot\" \"summarize\" \"language\" \"classic Outlook\" admin setting; read support and policy docs, finding no feature-specific admin switch.",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether the classic Outlook language choice will persist after a restart.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize language persistence default Windows'; read the Summarize support article and returned release-note excerpts. Persistence is described for Mac and mobile, not classic Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Why it matters; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the default summary language for the new classic Outlook option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize language persistence default Windows'; opened the Summarize support article and read the roadmap. Neither gives the default summary language for the classic Outlook option.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[3].ui; controls[3].api; Why it matters; Governance controls; summary",
-      "type": "absence",
-      "claim": "No separate admin UI or API switch is documented for the classic Outlook summary-language option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize response language admin control'; opened Configure Microsoft Copilot settings in the Microsoft 365 admin center, the Summarize support article, privacy controls and Copilot overview. No language-option admin switch or API found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "front matter: defaultState; summary; Why it matters",
-      "type": "default",
-      "claim": "The change is user-opt-in: the user selects a different language rather than an administrator enabling a separate option.",
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a display-language choice for an existing summary rather than a new data source.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
@@ -333,10 +300,43 @@
       "fix": null
     },
     {
+      "n": 26,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or identity.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no action taken on the user's behalf beyond the language selection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When the content language and the Outlook language do not match, you will be able to select a different language to view summarize Copilot responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft's privacy page says generative AI responses are not guaranteed to be 100% factual.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The overview defines Microsoft 365 Copilot (Basic) as users without the Copilot add-on who have in-app Copilot capabilities.",
+      "claim": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on who have access to in-app capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
@@ -345,31 +345,42 @@
     },
     {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost; Open questions",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
-      "claim": "The overview lists summarizing Outlook threads among Basic's in-app features.",
+      "claim": "The overview lists summarizing Outlook threads among Microsoft 365 Copilot (Basic) in-app features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "In-app features you can use: ... Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
+      "quote": "Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) is the add-on experience and includes everything in Basic.",
+      "claim": "Microsoft 365 Copilot (Premium) is an add-on licensed experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience (some features are subject to fair use limits), which includes everything in Microsoft 365 Copilot (Basic)",
+      "quote": "Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
       "severity": null,
       "fix": null
     },
     {
       "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) includes everything in Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "which includes everything in Microsoft 365 Copilot (Basic) and:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
       "where": "Cost and licensing: Licence; Open questions",
       "type": "licensing",
-      "claim": "The overview's Basic access list names Word, Excel, PowerPoint and OneNote rather than Outlook.",
+      "claim": "The overview's Basic access list names Word, Excel, PowerPoint and OneNote, despite listing Outlook in its features.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You can access Microsoft 365 Copilot (Basic) through: ... Microsoft 365 apps (Word, Excel, PowerPoint, and OneNote)",
@@ -377,21 +388,10 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing: Meter",
-      "type": "licensing",
-      "claim": "The overview says some Copilot features are subject to fair use limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Some features are subject to fair use limits.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 34,
-      "where": "front matter: licensing.model",
+      "where": "front matter: licensing.model; Scope: Users; rationale: cost",
       "type": "licensing",
-      "claim": "The language choice is classified as included within the entitlement for the existing Copilot summary feature.",
+      "claim": "The included licensing model describes an option within Summarize for existing entitled users, with Basic coverage attributed to the overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps ... Outlook: Draft emails, summarize threads, and use the coaching tips to improve clarity, sentiment and tone",
@@ -400,23 +400,23 @@
     },
     {
       "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft has not published a separate licence requirement for the new language option.",
+      "where": "Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "The overview says some Copilot features are subject to fair use limits.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize language option licensing pricing'; read Copilot overview, licensing search excerpts and the Summarize support article. Product-level requirements are published, but no separate entitlement for the language option was found.",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to fair use limits.",
       "severity": null,
       "fix": null
     },
     {
       "n": 36,
-      "where": "Cost and licensing: Meter",
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a meter specific to selecting the summary language.",
+      "claim": "No separate license specific to the summary language option is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize language option licensing pricing'; read Copilot overview and licensing search excerpts, and opened the Summarize support article. No language-selection meter found.",
+      "quote": "Searched: \"classic Outlook\" \"summarize\" \"language\" license price. Opened Copilot overview and Summarize support; no license specific to the language selector found.",
       "severity": null,
       "fix": null
     },
@@ -424,29 +424,29 @@
       "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft has not published a price specific to selecting the summary language.",
+      "claim": "Microsoft has not published a price specific to the language option.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Outlook summarize language option licensing pricing'; read Copilot overview and licensing search excerpts, and opened the Summarize support article. No separate language-option price found.",
+      "quote": "Searched: \"classic Outlook\" \"summarize\" \"language\" license price; \"Outlook\" \"Summarize\" \"language\" licensing price meter. Opened Copilot overview and Summarize support; no selector-specific price found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Microsoft's privacy page says generative AI responses are not guaranteed to be completely factual.",
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "Microsoft has not published a meter specific to the language option.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual.",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"Summarize\" \"language\" licensing price meter. Opened Copilot overview and Summarize support; no selector-specific meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "controls[0].ui; Governance controls table",
+      "where": "controls[0].ui; Governance controls",
       "type": "admin-path",
-      "claim": "The analyze-content policy is under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center in Group Policy Management.",
+      "claim": "Group Policy Management exposes the analyze-content policy under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
@@ -455,20 +455,9 @@
     },
     {
       "n": 40,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
-      "type": "admin-path",
-      "claim": "The setting is named Allow the use of connected experiences in Office that analyze content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "controls[0].api; Governance guidance: Before rollout; Governance controls table",
+      "where": "controls[0].api; Governance guidance: Before rollout; Governance controls",
       "type": "command",
-      "claim": "Setting usercontentdisabled to 2 under HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the analyze-content policy.",
+      "claim": "The usercontentdisabled registry value set to 2 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the analyze-content policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
@@ -476,29 +465,7 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[0].note; Risk assessment: Data exposure; Scope: Prerequisite; Governance guidance: Before rollout",
-      "type": "applicability",
-      "claim": "Turning off connected experiences that analyze content makes Copilot features, including Summarize, unavailable in Outlook and the other named Office apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel; OneNote; Outlook; PowerPoint; Word",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].note; Governance controls table",
-      "type": "default",
-      "claim": "The analyze-content connected experiences are available when the policy is not configured.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you don't configure this policy setting, these connected experiences will be available to your users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
+      "n": 41,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
       "claim": "The connected-experiences policies can be implemented with Group Policy or Cloud Policy.",
@@ -509,29 +476,51 @@
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Governance controls",
+      "n": 42,
+      "where": "controls[0].scope; Governance controls",
       "type": "applicability",
-      "claim": "Disabling the broader Allow the use of connected experiences in Office policy also makes Copilot features unavailable in certain apps.",
+      "claim": "The connected-experiences control is user-scoped.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you disable the Allow the use of connected experiences in Office policy setting, Microsoft Copilot features won't be available to your users in certain apps.",
+      "quote": "User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center ... configure privacy settings for the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Governance controls",
+      "type": "default",
+      "claim": "The analyze-content connected experiences are available when that policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don't configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].note; Risk assessment: Data exposure; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Disabling connected experiences that analyze content makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, including Outlook Summarize.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel OneNote Outlook PowerPoint Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Governance controls: closing paragraph",
+      "type": "applicability",
+      "claim": "Disabling the broader Allow the use of connected experiences in Office policy also makes Copilot features unavailable in the documented apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "There's also a privacy control that turns off all connected experiences, including connected experiences that analyze your content. If you use that privacy control, Microsoft Copilot features won't be available in the apps and on the devices described above.",
       "severity": null,
       "fix": null
     },
     {
       "n": 46,
-      "where": "controls[1].ui; Governance controls",
-      "type": "absence",
-      "claim": "The BlockContentAnalysisServices label setting has no Microsoft Purview portal control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
-      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
       "where": "controls[1].api; controls[1].note; Governance controls",
       "type": "command",
       "claim": "Security & Compliance PowerShell supports Set-Label -Identity <label GUID> -AdvancedSettings @{BlockContentAnalysisServices=\"True\"}.",
@@ -542,10 +531,21 @@
       "fix": null
     },
     {
+      "n": 47,
+      "where": "controls[1].ui; Governance controls",
+      "type": "absence",
+      "claim": "The sensitivity-label BlockContentAnalysisServices configuration is not available in the Microsoft Purview portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
+      "quote": "This configuration isn't available in the Microsoft Purview portal. You must use the PowerShell advanced setting BlockContentAnalysisServices",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 48,
-      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance: After rollout",
+      "where": "controls[1].governs; Risk assessment: Data exposure; Governance guidance",
       "type": "applicability",
-      "claim": "BlockContentAnalysisServices excludes labelled email content from Microsoft 365 Copilot in Outlook.",
+      "claim": "The configured sensitivity label excludes labeled email from Microsoft 365 Copilot in Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
       "quote": "Although content with the configured sensitivity label will be excluded from Microsoft 365 Copilot in the named Office apps ... Microsoft 365 Copilot | Word, PowerPoint, Excel, Outlook",
@@ -556,7 +556,7 @@
       "n": 49,
       "where": "controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Content with that label remains available to Copilot in other scenarios, including Teams and Microsoft 365 Copilot Chat.",
+      "claim": "Content with that label remains available to Microsoft 365 Copilot in other scenarios such as Teams and Copilot Chat.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/sensitivity-labels-office-apps",
       "quote": "the content remains available to Microsoft 365 Copilot for other scenarios. For example, in Teams, and in Microsoft 365 Copilot Chat.",
@@ -565,9 +565,9 @@
     },
     {
       "n": 50,
-      "where": "controls[2].ui; Governance guidance: After rollout; Governance controls table",
+      "where": "controls[2].ui; Governance guidance: After rollout; Governance controls",
       "type": "admin-path",
-      "claim": "Copilot audit searches are reached through Microsoft Purview portal > Audit, using Activities – operation names.",
+      "claim": "Copilot audit logs can be searched in the Microsoft Purview portal under Audit using Activities – operation names.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Access Copilot audit logs by using the Microsoft Purview portal and selecting Audit. To search for specific Copilot or AI application scenarios, use the Activities – operation names field",
@@ -576,20 +576,20 @@
     },
     {
       "n": 51,
-      "where": "controls[2].api; Governance guidance: After rollout; Governance controls table",
+      "where": "controls[2].api; Governance controls",
       "type": "command",
-      "claim": "Search-UnifiedAuditLog can search CopilotInteraction events using StartDate, EndDate and Operations.",
+      "claim": "Search-UnifiedAuditLog accepts StartDate and EndDate as ExDateTime values and Operations as the operation filter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps",
-      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>]",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> ... [-Operations <String[]>] ... The Operations parameter filters the log entries by operation.",
       "severity": null,
       "fix": null
     },
     {
       "n": 52,
-      "where": "controls[2].note; Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "CopilotInteraction audit records can identify Copilot use in Outlook, including summarizing threads, with AppHost Outlook.",
+      "where": "controls[2].note; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The Outlook AppHost value covers Copilot interactions in desktop, web and mobile Outlook, including summarizing email threads.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "Outlook | Copilot in Microsoft Outlook. The user in engaging Copilot while using Outlook (desktop, web, or mobile). ... For example, drafting an email reply, summarizing a long email thread, or organizing an inbox.",
@@ -599,17 +599,28 @@
     {
       "n": 53,
       "where": "controls[2].note; Governance controls",
-      "type": "behaviour",
-      "claim": "Copilot interactions are logged automatically as part of Audit (Standard) where the organisation has enabled auditing.",
+      "type": "applicability",
+      "claim": "Copilot activities are logged automatically as part of Audit (Standard) when the organization enables auditing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/purview/audit-copilot",
       "quote": "The system automatically logs these activities as part of Audit (Standard). If your organization enables auditing, you don't need to take extra steps to configure auditing support for Copilot and AI applications.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[2].api; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "CopilotInteraction is the operation name to search for Copilot user interactions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-copilot",
+      "quote": "For user interactions with Copilot or Cowork, this property contains CopilotInteraction.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-09T04:14:51.288Z",
+    "at": "2026-12-10T02:09:21.515Z",
     "summary": {
       "links": 9,
       "unreachable": 0,
@@ -726,5 +737,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-09",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -140,14 +140,16 @@ changes:
     note: "Corrected: web search is restricted by the optional setting only when Allow web search in Copilot is unconfigured; Copilot statements qualified by app version and platform; label setting scoped to supported clients; control links now point to each setting's own section."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 101 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 96 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 96
+  confirmed: 96
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -229,9 +231,9 @@ Office Apps Administrator is Microsoft's recommended role for Cloud Policy; Secu
 - Is there a report that shows which privacy setting a user's Office actually applied, now that the Cloud Policy health status feature has been retired?
 - Will Microsoft offer an API for Cloud Policy configurations, so these settings can be scripted without Group Policy or registry edits?
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[4].ui / admin-path: The four policies are under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center in Group Policy Management. | Found: If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\Policies\Administrative Templates\Microsoft Office 2016\Privacy\Trust Center. | Fix: Extend controls[4].ui.path to 'User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center > policy'. Append to its note: 'Select one of the four connected-experience policy settings listed above.' The current path reaches the folder containing the policies rather than an individual policy. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls
-- [supported, minor] Governance controls: notes, Intune navigation / admin-path: Cloud Policy pages are also reachable in Microsoft Intune admin center under Apps > Policy > Policies for Office apps. | Found: Cloud Policy overview: 'under Apps > Policy > Policies for Office apps.' Intune's Policies for Microsoft 365 Apps article: 'Select Apps > Policies for Microsoft 365 > Create.' | Fix: Keep the existing route and append: 'Microsoft's Intune article instead gives Apps > Policies for Microsoft 365 > Create.' Add https://learn.microsoft.com/intune/app-management/configuration/microsoft-365-policies to sources. The two Microsoft articles give different routes. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[4].ui / admin-path: Group Policy Management exposes the privacy policies under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center. | Found: If you’re using the Group Policy Management tool, all these policy settings are located under User Configuration\Policies\Administrative Templates\Microsoft Office 2016\Privacy\Trust Center. | Fix: Extend controls[4].ui.path to 'User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center > policy'. Append to its note: 'Select one of the four connected-experience policy settings listed above.' Apply the same clarification to the rendered table. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls
+- [supported, minor] Governance controls: notes, Intune navigation / admin-path: Cloud Policy is also reachable in Microsoft Intune admin center under Apps > Policy > Policies for Office apps. | Found: Cloud Policy overview: 'under Apps > Policy > Policies for Office apps.' Intune's Policies for Microsoft 365 Apps article: 'Select Apps > Policies for Microsoft 365 > Create.' | Fix: Keep the existing route and append: 'Microsoft's Intune article instead gives Apps > Policies for Microsoft 365 > Create.' Add https://learn.microsoft.com/intune/app-management/configuration/microsoft-365-policies to sources. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

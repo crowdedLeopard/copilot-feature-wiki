@@ -172,15 +172,17 @@ changes:
     note: "Correction after verification: removed the calculator change-log checklist item, added the Add-VivaModuleFeaturePolicy reference to sources, and aligned cloud mentions with the roadmap's Worldwide-only listing."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 106 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 118 statements confirmed"
 version: 10
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 10
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 106
-  confirmed: 106
+  claims: 118
+  confirmed: 118
   unconfirmed: 0
   contradicted: 0
   attempts: 0

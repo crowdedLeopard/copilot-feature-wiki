@@ -4,8 +4,8 @@ slug: "powerpoint-skills-in-brand-kit"
 roadmapId: 569018
 topic: "m365-copilot"
 products: ["PowerPoint","Microsoft Copilot (Microsoft 365)"]
-summary: "Microsoft plans to let users upload a skill (.md file) into a Brand Kit and use it in Copilot in PowerPoint on desktop. Admins should review who can edit and publish brand kits before the skill files become part of them."
-status: "in-development"
+summary: "Microsoft has launched uploading a skill (.md file) into a Brand Kit for use in Copilot in PowerPoint on desktop. Admins should review who can edit and publish brand kits before the skill files become part of them."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop"]
@@ -53,7 +53,7 @@ sources:
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=569018"
     kind: "roadmap"
 videos: []
-related: ["cloud-policy","m365-copilot-reference-an-attached-powerpoint-deck-s-style-when-creating-a-new-presentatio","m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations"]
+related: ["brand-kits","cloud-policy","m365-copilot-copilot-chat-apply-your-brand-kit-and-style-to-visual-creations"]
 controls:
   - governs: "Who can publish, edit and manage official brand kits for the organisation"
     scope: "tenant"
@@ -62,7 +62,7 @@ controls:
       path: "Customization > Policy Management > policy > Policies > Elevated role for Brand Managers"
       docs: "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets"
     api: null
-    note: "Set to Enabled with the brand manager group's email address, in a tenant-scoped policy at priority 0. The page does not say it covers skills."
+    note: "Set to Enabled with the brand manager group's email address, in a tenant-scoped policy at priority 0. This policy controls who can publish, edit and manage official brand kits."
   - governs: "Who can create and edit personal brand kits"
     scope: "tenant"
     ui:
@@ -70,7 +70,7 @@ controls:
       path: "Customization > Policy Management > policy > Start with the basics > Choose the scope > Configure Settings > Restrict brand kit creation"
       docs: "https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets"
     api: null
-    note: "Set Configuration setting to Enabled and give the security group email address. The page does not say it covers skills."
+    note: "Set Configuration setting to Enabled and give the security group email address. This policy controls who can create and edit personal brand kits."
   - governs: "Tenant-wide switch for skills in Brand Kit"
     scope: "tenant"
     ui: null
@@ -78,8 +78,8 @@ controls:
     note: "No setting specific to skills in Brand Kit is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-27"
-updated: "2026-11-27"
-roadmapModified: "2026-09-23T22:59:12"
+updated: "2026-12-10"
+roadmapModified: "2026-12-10T00:09:47"
 changes:
   - date: "2026-11-27"
     note: "New briefing: skills uploaded to a Brand Kit for Copilot in PowerPoint on desktop, with the two brand kit Cloud Policy settings."
@@ -93,28 +93,32 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
-version: 2
+  - date: "2026-12-10"
+    note: "Status updated to Launched from the roadmap record; the two brand kit policy notes now state what each policy controls; removed two checklist steps that named controls absent from the table."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
-  version: 2
+  status: "verified"
+  date: "2026-12-10"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 66
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 2
+  contradicted: 0
   attempts: 0
-  hash: "62bcc02402a8c972a50e8a5761cb9e02"
+  hash: "f8c090c734eb891d674e5fa6150a3f13"
 ---
 
 ## What's changing
 
-Microsoft plans to let users upload a skill, a Markdown (.md) file, into a Brand Kit and then use that skill within Copilot in PowerPoint. The roadmap item's whole description is: "Upload skill (.md file) in Brand Kit and use within PPT Copilot". Microsoft Support now documents uploading and using Brand Kit skills, although the roadmap record still says In development. Microsoft documents a user-selected capability: add a skill to a Brand Kit, select that kit in Copilot in PowerPoint, and choose the skill. Access depends on Brand Kit permissions.
+Users can upload a skill, a Markdown (.md) file, into a Brand Kit and then use that skill within Copilot in PowerPoint. The roadmap item's whole description is: "Upload skill (.md file) in Brand Kit and use within PPT Copilot". Microsoft Support documents uploading and using Brand Kit skills, and the roadmap record now lists the item as Launched. Microsoft documents a user-selected capability: add a skill to a Brand Kit, select that kit in Copilot in PowerPoint, and choose the skill. Access depends on Brand Kit permissions.
 
 Brand kits themselves are documented. Microsoft's brand kit governance page says they can include logos, colour palettes, fonts, images and templates, and that two Cloud Policy settings decide who can create personal brand kits and who can publish or manage official brand kits for the organisation. The page does not mention skills. Separately, the Microsoft 365 Copilot release notes for 6 October 2026 list user-defined custom skills in Copilot in PowerPoint on Windows. Microsoft documents Brand Kit skills as shared skills for Copilot in PowerPoint and links to the same custom-skill format guidance.
 
-The roadmap record lists the item as **In development**, targeted for **October CY2026**, General Availability, on Desktop, in the Worldwide (Standard Multi-Tenant) cloud. That target month has passed while the status still reads In development.
+The roadmap record lists the item as **Launched**, with a target of **October CY2026**, General Availability, on Desktop, in the Worldwide (Standard Multi-Tenant) cloud.
 
 ## Why it matters
 
@@ -148,7 +152,7 @@ Microsoft documents skills in Brand Kit as something a user chooses: a skill is 
 
 - **Platforms:** Desktop, as the roadmap record lists it.
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
-- **Release phase:** General Availability, targeted for October CY2026; status In development.
+- **Release phase:** General Availability, target October CY2026; status Launched.
 - **Prerequisites for brand kits:** the governance page lists an organisation assets library, an administrator with privileges to manage groups and policy configurations, and two mail-enabled security groups (brand managers, and users who can create personal brand kits).
 - **Roles:** the Cloud Policy overview recommends the Office Apps Administrator role for managing Cloud Policy; Security Administrator and Global Administrator are also supported.
 - Feature-specific rollout mechanics are not published. Adding a skill requires a Brand Kit you own or have shared editing access to; Microsoft supports .md and .zip uploads and links to its custom-skill format guidance.
@@ -162,12 +166,10 @@ Microsoft documents skills in Brand Kit as something a user chooses: a skill is 
 
 ### At rollout
 - Confirm on the Microsoft 365 roadmap and in Message center whether a separate setting governs skills in Brand Kit.
-- Check which people and groups have **Can edit** access to each shared brand kit, since they can add skills to it.
 - Allow for policy changes taking up to 24 hours to take effect when timing any change to the groups.
 
 ### After rollout
 - Review official brand kits for the skills they contain whenever the brand manager group changes.
-- Search the Microsoft Purview audit log for Cloud Policy changes to the brand kit policies.
 
 ## Governance controls
 
@@ -176,8 +178,8 @@ Microsoft documents skills in Brand Kit as something a user chooses: a skill is 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Who can publish, edit and manage official brand kits for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Set to Enabled with the brand manager group's email address, in a tenant-scoped policy at priority 0. The page does not say it covers skills.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Policies › Elevated role for Brand Managers <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set Configuration setting to Enabled and give the security group email address. The page does not say it covers skills.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can publish, edit and manage official brand kits for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Set to Enabled with the brand manager group's email address, in a tenant-scoped policy at priority 0. This policy controls who can publish, edit and manage official brand kits.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Policies › Elevated role for Brand Managers <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Who can create and edit personal brand kits</strong><br><small>Tenant</small><br><small class="controls__note">Set Configuration setting to Enabled and give the security group email address. This policy controls who can create and edit personal brand kits.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Start with the basics › Choose the scope › Configure Settings › Restrict brand kit creation <a href="https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide switch for skills in Brand Kit</strong><br><small>Tenant</small><br><small class="controls__note">No setting specific to skills in Brand Kit is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -193,13 +195,4 @@ The two brand kit policies are Cloud Policy settings in the Microsoft 365 Apps a
 risk: Medium. A skill is a file of instructions that is available to everyone who has shared access to the brand kit holding it; adding one requires ownership or shared editing access to the kit, and only brand managers can edit official kits.
 cost: Low. Beyond the licence, the cost the sources show is admin time to set the brand kit policies and review skill content. Brand Kits require Copilot Premium; budget for licences where intended users do not already have them.
 impact: Medium. Brand managers and the people who build presentations with Copilot in PowerPoint on desktop notice it; other users are unaffected.
--->
-
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Governance controls table / applicability: The official-kit policy row says the governance page does not say it covers skills. | Found: Enterprise Brand Manager policy | Who can publish, edit, and manage official brand kits. | Fix: In controls[0].note and the rendered row, replace 'The page does not say it covers skills.' with 'This policy controls who can publish, edit and manage official brand kits.' Its documented reach includes kits containing skills. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [supported, minor] controls[1].note; Governance controls table / applicability: The personal-kit policy row says the governance page does not say it covers skills. | Found: Restrict brand kit creation policy | Who can create and edit personal brand kits. | Fix: In controls[1].note and the rendered row, replace 'The page does not say it covers skills.' with 'This policy controls who can create and edit personal brand kits.' Its documented reach includes kits containing skills. | Source: https://learn.microsoft.com/copilot/implement/configure-brand-kit-governance-organizational-assets
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist asks readers to review Can edit sharing access, but the controls table has no sharing-permissions row. | Found: Check which people and groups have Can edit access to each shared brand kit ... The controls table lists only the official-kit policy, personal-kit policy and tenant-wide skill-switch gap. | Fix: Remove the At rollout bullet 'Check which people and groups have **Can edit** access to each shared brand kit, since they can add skills to it.' It names a control absent from the table; do not add a row in this correction.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist asks readers to search the Purview audit log, but the controls table has no audit row. | Found: Search the Microsoft Purview audit log for Cloud Policy changes to the brand kit policies. The controls table lists only the official-kit policy, personal-kit policy and tenant-wide skill-switch gap. | Fix: Remove the After rollout bullet 'Search the Microsoft Purview audit log for Cloud Policy changes to the brand kit policies.' It names a control absent from the table; do not add a row in this correction.
 -->

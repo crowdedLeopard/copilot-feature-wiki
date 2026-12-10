@@ -71,7 +71,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy> -IntelligentRecapDocxFileExpirationDays 180"
       docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents"
-    note: "1 to 9999 days, or -1 for no expiry."
+    note: "Recap article: 1 to 9999 days, or -1 for no expiry. PowerShell reference: 1 to 99999 days; -1 support is rolling out and falls back to 120 days until available in the tenant."
   - governs: "Intelligent recap on or off"
     scope: "user"
     ui:
@@ -96,7 +96,7 @@ controls:
     note: "Other -Copilot values on the Learn page: EnabledWithTranscript (the default), EnabledWithTranscriptDefaultOn and Disabled. The cmdlet reference lists only Enabled and EnabledWithTranscript."
 confidence: "high"
 created: "2026-11-13"
-updated: "2026-12-03"
+updated: "2026-12-10"
 roadmapModified: "2026-11-04T00:02:09"
 changes:
   - date: "2026-11-13"
@@ -129,19 +129,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 80 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-10"
+    note: "Corrected the PowerShell reference note: it now documents the expiry and recap-off settings; added its 1 to 99999 day range, new-recaps-only scope and the rolling-out -1 (no expiry) value."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+version: 7
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 6
+  status: "verified"
+  date: "2026-12-10"
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 78
+  claims: 82
+  confirmed: 82
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "0063cd5c8f1c277fe90e98cd97bdc63e"
+  contradicted: 0
+  attempts: 0
+  hash: "b1c4d1adc097bd5db7c5e53760d7c1ee"
 ---
 
 ## What's changing
@@ -150,7 +154,7 @@ The full intelligent recap experience includes transcription and recordings. Thi
 
 The roadmap item describes the in-meeting option as available to organisers and eligible participants. Microsoft's notice MC1275312 is not consistent on this: its in-meeting controls paragraph says participants cannot change the setting, while its compliance table says organisers or participants with Copilot licences can toggle it during the meeting.
 
-Transcription data is held in a service-managed cache during generation and purged within a day; no transcript or recording is retained. The summary is stored as a **read-only Word document in the Meetings folder of the organiser's OneDrive**. It expires after **120 days** by default; administrators can set 1 to 9999 days or no expiry per meeting policy. The documents are indexed for Purview eDiscovery and support legal hold. Organisers can delete the summary from the Recap tab or OneDrive; deleting in one place deletes both. Guests and external attendees cannot view it.
+Transcription data is held in a service-managed cache during generation and purged within a day; no transcript or recording is retained. The summary is stored as a **read-only Word document in the Meetings folder of the organiser's OneDrive**. It expires after **120 days** by default; administrators can change the expiry period per meeting policy (the documented range and the no-expiry value are under Governance controls). The documents are indexed for Purview eDiscovery and support legal hold. Organisers can delete the summary from the Recap tab or OneDrive; deleting in one place deletes both. Guests and external attendees cannot view it.
 
 Intelligent recap is enabled by default in Teams meeting policies. Availability requires the organiser's policy to allow Copilot and intelligent recap without a saved transcript, Allow Copilot to be set to Only during the meeting, intelligent recap to be on for the meeting, and no recording or transcription to be started automatically or manually. The roadmap item lists it as Launched with a target of October CY2026. MC1275312 (updated 27 July 2026) gives Microsoft's expected rollout: Targeted Release from early October to mid-October 2026, and General Availability (Worldwide) from mid-October to late October 2026. The roadmap item lists desktop, Mac, web, iOS and Android.
 
@@ -211,7 +215,7 @@ Eligible users can use it without a separate administrator rollout; organisers t
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Expiry of recap documents for non-transcribed meetings</strong><br><small>User</small><br><small class="controls__note">1 to 9999 days, or -1 for no expiry.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -IntelligentRecapDocxFileExpirationDays 180</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Expiry of recap documents for non-transcribed meetings</strong><br><small>User</small><br><small class="controls__note">Recap article: 1 to 9999 days, or -1 for no expiry. PowerShell reference: 1 to 99999 days; -1 support is rolling out and falls back to 120 days until available in the tenant.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Set a default expiration time for Intelligent Recap .docx files for non-transcribed meetings <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -IntelligentRecapDocxFileExpirationDays 180</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Intelligent recap on or off</strong><br><small>User</small><br><small class="controls__note">Meeting-type UI controls are rolling out and might not be available in your tenant yet; they apply to newly created meetings when AllowIntelligentRecap is true.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap › Off <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-intelligent-recap-by-meeting-type" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Copilot in meetings and events</strong><br><small>User</small><br><small class="controls__note">Other -Copilot values on the Learn page: EnabledWithTranscript (the default), EnabledWithTranscriptDefaultOn and Disabled. The cmdlet reference lists only Enabled and EnabledWithTranscript.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Recording &amp; transcription › Copilot <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy&gt; -Copilot Enabled</code> <a href="https://learn.microsoft.com/microsoftteams/copilot-teams-transcription#manage-copilot-for-teams-meetings-and-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -219,7 +223,7 @@ Eligible users can use it without a separate administrator rollout; organisers t
 
 The expiry is the control that matters for data minimisation: it sets how long the summary document stays in the organiser's OneDrive (120 days by default). Both settings are meeting policy settings, and the Copilot meeting policy page says policies can be applied to groups or individual users. The full parameter list is in the [Set-CsTeamsMeetingPolicy reference](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy). The feature article says AI summary documents support Purview eDiscovery and legal hold.
 
-The [recap management article](https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings) documents -IntelligentRecapDocxFileExpirationDays for expiry and -AllowIntelligentRecap $false to disable recap, but the Set-CsTeamsMeetingPolicy reference still says this feature has not been fully released and the setting will have no effect ([-IntelligentRecapDocxFileExpirationDays](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-intelligentrecapdocxfileexpirationdays), [-AllowIntelligentRecap](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap)).
+The [recap management article](https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings) and Set-CsTeamsMeetingPolicy reference both document the expiry and recap-disable settings ([-IntelligentRecapDocxFileExpirationDays](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-intelligentrecapdocxfileexpirationdays), [-AllowIntelligentRecap](https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap)). The PowerShell reference says expiry changes apply only to newly generated recaps, not existing files. The recap management article lists 1 to 9999 days; the PowerShell reference lists 1 to 99999 days. The recap management article documents -1 for no expiry, but the PowerShell reference says support for -1 is rolling out and that setting -1 falls back to 120 days until available in the tenant.
 
 ## Open questions
 
@@ -230,14 +234,4 @@ The [recap management article](https://learn.microsoft.com/microsoftteams/manage
 risk: Medium. It is automatically available to Copilot-licensed users and creates a new AI-generated record with its own lifecycle, though no transcript or recording is saved.
 cost: Medium. Organisers and attendees who view the summary need a Copilot licence, documented as an add-on prerequisite. The feature guidance documents no separate meter at the time of writing (November 2026).
 impact: High. Intelligent recap is enabled by default in Teams meeting policies, so Copilot-licensed organisers and attendees can meet it in scheduled meetings that meet the feature prerequisites (Copilot only during the meeting, no recording or transcription started).
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: final paragraph, expiry reference warning / behaviour: The IntelligentRecapDocxFileExpirationDays reference still says the feature has not been fully released and the setting will have no effect. | Found: Controls how many days Intelligent Recap .docx summary files for meetings without a saved transcript are stored in the organizer's OneDrive before they expire. Changes apply to newly generated recaps only and don't apply retroactively to existing files. | Fix: Remove the assertion that the expiry setting has no effect. Replace the final paragraph with: 'The recap management article and Set-CsTeamsMeetingPolicy reference both document the expiry and recap-disable settings. The PowerShell reference says expiry changes apply only to newly generated recaps, not existing files.' Retain the existing links to the management article and both parameter sections; report their expiry-range and -1 rollout differences as specified in the other findings. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-intelligentrecapdocxfileexpirationdays
-- [contradicted, blocker] Governance controls: final paragraph, AllowIntelligentRecap reference warning / behaviour: The AllowIntelligentRecap reference still says the feature has not been fully released and the setting will have no effect. | Found: Controls whether Intelligent Recap is allowed for the user's meetings. Set this parameter to $false to turn off Intelligent Recap for meetings with or without a saved transcript. This setting doesn't turn off Copilot. | Fix: Remove the assertion that AllowIntelligentRecap has no effect, using the replacement final paragraph specified for the expiry-reference finding. The current reference documents $false as disabling intelligent recap for meetings with or without a saved transcript without turning off Copilot. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; What's changing; Governance controls / behaviour: Administrators can configure an expiry from 1 to 9999 days. | Found: You can specify a value from 1 to 9999 days, or -1 for no expiration. | Fix: Keep the management article's range, but add: 'The recap management article lists 1 to 9999 days; the PowerShell reference lists 1 to 99999 days.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-intelligentrecapdocxfileexpirationdays for the differing PowerShell range. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
-- [supported, minor] controls[0].note; What's changing; Governance controls / behaviour: Setting -1 provides no expiry. | Found: You can specify a value from 1 to 9999 days, or -1 for no expiration. | Fix: Qualify each no-expiry statement: 'The recap management article documents -1 for no expiry, but the PowerShell reference says support for -1 is rolling out and that setting -1 falls back to 120 days until available in the tenant.' Cite https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-intelligentrecapdocxfileexpirationdays. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#configure-expiration-for-ai-summary-documents
 -->

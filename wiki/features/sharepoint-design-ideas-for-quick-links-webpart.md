@@ -46,7 +46,21 @@ roadmapModified: "2025-03-10T23:30:35"
 changes:
   - date: "2026-12-09"
     note: "New briefing: planned Design ideas suggestions for single Quick links web parts; Microsoft's support page still excludes Quick links sections."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 3 of 40 statements not yet confirmed"
 version: 1
+verification:
+  status: "verified-with-gaps"
+  date: "2026-12-10"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 40
+  confirmed: 37
+  unconfirmed: 3
+  contradicted: 0
+  attempts: 0
+  hash: "b0d8469622275e5a90be83bb3f415c54"
 ---
 
 ## What's changing
@@ -134,4 +148,15 @@ The Section Design Ideas support page describes the feature from the page author
 risk: Low. The suggestions are formatting changes that a page author chooses to apply while editing a page, and no admin setting changes with it.
 cost: Low. The only cost the sources show is time to brief page authors; the licence that covers Design ideas for quick links is not yet published.
 impact: Medium. Page authors editing a section with a single Quick links web part notice it; Microsoft describes Design ideas as something authors open from the page toolbox.
+-->
+
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters / behaviour: The Quick links extension is not a data change. | Found: Searched: SharePoint "Design ideas" "Quick links" data identity permissions. Read the roadmap and cited support pages; the roadmap describes formatting outcomes but does not state the extension's data-processing behaviour. | Fix: Replace 'This is an authoring aid, not a data or identity change.' with 'The roadmap describes an authoring aid; it does not describe the extension's data processing or identity requirements.'
+- [unsupported, major] Why it matters / behaviour: The Quick links extension is not an identity change. | Found: Searched: SharePoint "Design ideas" "Quick links" data identity permissions. Read the roadmap, cited support pages and Copilot in SharePoint setup; none explicitly establishes unchanged identity behaviour for this extension. | Fix: Replace 'This is an authoring aid, not a data or identity change.' with 'The roadmap describes an authoring aid; it does not describe the extension's data processing or identity requirements.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model; Cost and licensing; rationale: cost / licensing: The licensing model is unknown because Microsoft has not published a licence specific to Quick links Design ideas. | Found: To access SharePoint, users in your organization need to be assigned a license that includes SharePoint. | Fix: Set licensing.model to included under the standard's product-level licensing rule. Replace the opening licensing statement and corresponding notes with: 'Users need a licence that includes SharePoint. Microsoft has not published a requirement specific to Design ideas for Quick links.' Cite https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description. Retain the narrower open question about any additional Copilot prerequisite; the general SharePoint requirement does not settle it. | Source: https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description
+- [supported, minor] front matter: licensing.notes; Cost and licensing / applicability: The Refine your SharePoint pages with AI support page says AI authoring requires Knowledge Agent turned on for the site. | Found: To access AI authoring, you need Knowledge Agent turned on for your site. | Fix: Remove the Knowledge Agent prerequisite sentence from the licensing notes and Cost and licensing rather than presenting it without the conflicting setup guidance. The linked https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started now says everyday capabilities require an active Microsoft 365 Copilot licence with 'no opt-in step' and that preview PowerShell availability settings cease to apply after November 1, 2026. Neither page explicitly resolves the Quick links extension's prerequisites; retain only that narrower question. | Source: https://support.microsoft.com/en-us/sharepoint/copilot-in-sharepoint/refine-your-sharepoint-pages-with-ai
+- [unsupported, minor] rationale: risk / default: No administrator setting changes when the Quick links extension arrives. | Found: Searched: "Quick links" "Design ideas" "default"; SharePoint "Design ideas" "disable". Read the roadmap, both cited support pages and Copilot in SharePoint setup; none states that administrator settings remain unchanged when this extension arrives. | Fix: Remove 'and no admin setting changes with it' from the risk rationale. An absence of a documented feature switch does not establish unchanged settings on arrival.
 -->

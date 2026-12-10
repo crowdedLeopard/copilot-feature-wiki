@@ -25,6 +25,9 @@ sources:
   - title: "The role of leaders"
     url: "https://learn.microsoft.com/viva/engage/leadership-identification"
     kind: "learn"
+  - title: "View and manage analytics in Viva Engage"
+    url: "https://learn.microsoft.com/viva/engage/analytics"
+    kind: "learn"
   - title: "Manage administrator roles in Viva Engage"
     url: "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions"
     kind: "learn"
@@ -36,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Create engagementRoleMember"
     url: "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0"
+    kind: "learn"
+  - title: "Set up self-service group management in Microsoft Entra ID"
+    url: "https://learn.microsoft.com/entra/identity/users/groups-self-service-management"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 420946"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=420946"
@@ -71,10 +77,10 @@ controls:
     scope: "user"
     ui:
       surface: "Viva Engage admin center"
-      path: "Feature management > Leadership identification and audiences > Manage leaders > leader > Entire organization"
+      path: "Feature management > Leadership identification and audiences > Manage leaders > leader > Manage audiences > Entire organization"
       docs: "https://learn.microsoft.com/viva/engage/leadership-identification"
     api: null
-    note: "Leaders and delegate managers can't enable this toggle; Engage, verified and network admins and corporate communicators can."
+    note: "Select the pencil icon on the leader's row. Leaders and delegate managers can't enable this toggle; Engage, verified and network admins and corporate communicators can."
   - governs: "Record of leaders and audiences added, edited or removed"
     scope: "tenant"
     ui:
@@ -85,26 +91,30 @@ controls:
     note: "The activity log on the Manage leaders page covers the past 30 days."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2025-04-14T16:45:06"
 changes:
   - date: "2026-12-09"
     note: "New briefing: planned group sync for Viva Engage leaders, with today's leader controls and the gaps Microsoft has yet to document."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected: audience analytics now stated as needing a primary assigned audience of at least five; removed advice to export the leader activity log; added Manage audiences to the Entire organization path; trimmed a checklist step."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-10"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 51
-  unconfirmed: 1
-  contradicted: 2
-  attempts: 1
-  hash: "137f6f2be31176ce432760d33d113cc1"
+  claims: 61
+  confirmed: 61
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "063848a9007fc18a6b215fb4efa235ba"
 ---
 
 ## What's changing
@@ -124,7 +134,7 @@ The practical gain is fewer stale leader lists after reorganisations, which toda
 ## Risk assessment
 
 **Data exposure**
-- Leaders see audience analytics for their audiences; a person added to the synced group gains that view without an Engage admin acting. Microsoft has not said whether a synced leader inherits any audience automatically.
+- Audience analytics require a leader to have at least one primary assigned audience, with a minimum audience size of five ([analytics page](https://learn.microsoft.com/viva/engage/analytics)). Microsoft has not said whether a synced leader inherits any audience automatically.
 
 **Security & identity**
 - Group owners, and anyone delegated to manage the group in Microsoft Entra ID, effectively gain the power to create Viva Engage leaders. Use a group with a short, known owner list.
@@ -159,7 +169,7 @@ The practical gain is fewer stale leader lists after reorganisations, which toda
 
 ### Before rollout
 - Record the current leader list from the **Manage leaders** page, so later group-driven changes can be compared against it.
-- Choose the group you would sync and list who can change its membership in Microsoft Entra ID; prefer one managed by the communications or HR team.
+- Choose the group you would sync; prefer one managed by the communications or HR team.
 - Decide who holds the Corporate Communicator role in Viva Engage, since that role can identify leaders and grant entire-organisation reach.
 
 ### At rollout
@@ -180,12 +190,12 @@ The practical gain is fewer stale leader lists after reorganisations, which toda
 <tr><td data-label="Control"><strong>Which users are leaders in Viva Engage (manual or one-off group import, today's method)</strong><br><small>Tenant</small><br><small class="controls__note">A group imported here is a one-off copy: later membership changes don't update the leader list.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Feature management › Leadership identification and audiences › Manage leaders › Add leaders <a href="https://learn.microsoft.com/viva/engage/leadership-identification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Setting that keeps leaders in sync with a group's membership</strong><br><small>Tenant</small><br><small class="controls__note">Planned on the roadmap (In development); not yet documented on Microsoft Learn.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Who holds the Corporate Communicator role, which can identify leaders</strong><br><small>User</small><br><small class="controls__note">Engage admins, network admins, verified admins and other corporate communicators can assign it.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup and configuration › Admin roles › Corporate communicator › Add user <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/employeeExperience/roles/{engagementRoleId}/members</code> <a href="https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a leader can reach the entire organisation</strong><br><small>User</small><br><small class="controls__note">Leaders and delegate managers can't enable this toggle; Engage, verified and network admins and corporate communicators can.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Feature management › Leadership identification and audiences › Manage leaders › leader › Entire organization <a href="https://learn.microsoft.com/viva/engage/leadership-identification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether a leader can reach the entire organisation</strong><br><small>User</small><br><small class="controls__note">Select the pencil icon on the leader's row. Leaders and delegate managers can't enable this toggle; Engage, verified and network admins and corporate communicators can.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Feature management › Leadership identification and audiences › Manage leaders › leader › Manage audiences › Entire organization <a href="https://learn.microsoft.com/viva/engage/leadership-identification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Record of leaders and audiences added, edited or removed</strong><br><small>Tenant</small><br><small class="controls__note">The activity log on the Manage leaders page covers the past 30 days.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Feature management › Leadership identification and audiences › Manage leaders <a href="https://learn.microsoft.com/viva/engage/leadership-identification" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-Leader identification is managed in the Viva Engage admin center, reached from the Engage app in Microsoft Teams through the ellipsis menu and **Admin**. The Microsoft Graph Viva Engage API documents role assignment for Network Admin, Verified Admin and Corporate Communicator, but no operation to identify leaders, at the time of writing (December 2026). The activity log keeps 30 days, so export it if you need a longer record. The setting that will name the synced group is not yet documented on any surface.
+Leader identification is managed in the Viva Engage admin center, reached from the Engage app in Microsoft Teams through the ellipsis menu and **Admin**. The Microsoft Graph Viva Engage API documents role assignment for Network Admin, Verified Admin and Corporate Communicator, but no operation to identify leaders, at the time of writing (December 2026). The activity log covers the past 30 days. The setting that will name the synced group is not yet documented on any surface.
 
 ## Open questions
 
@@ -201,15 +211,9 @@ cost: Low. Leader identification already sits with the Viva Engage Communities a
 impact: Low. Engage admins and corporate communicators notice the change in how the leader list is kept; leaders and their audiences see no change unless the group adds or removes leaders.
 -->
 
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: A person added to the synced leader group gains the audience analytics view without an Engage administrator acting. | Found: Audience analytics are visible for leaders with one or more primary assigned audiences (minimum audience size of 5), and for their delegates. | Fix: Remove 'a person added to the synced group gains that view without an Engage admin acting.' Replace the bullet's first sentence with: 'Audience analytics require a leader to have at least one primary assigned audience, with a minimum audience size of five.' Cite https://learn.microsoft.com/viva/engage/analytics. Keep the existing sentence saying audience inheritance is not stated. | Source: https://learn.microsoft.com/viva/engage/analytics
-- [unsupported, blocker] Governance controls / applicability: The leader activity log can be exported to preserve a longer record. | Found: Searched: "Viva Engage" "leader" "activity log" "export". Read leadership-identification and eac-as-manage-data, plus User Data Export API and Network Data Export API excerpts; none establishes export of the leader-and-audience change log. | Fix: Replace 'The activity log keeps 30 days, so export it if you need a longer record.' with 'The activity log covers the past 30 days.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The leadership page says administrators identifying leaders have the Viva Engage Communities and Communication service plan. | Found: Verified admins, Network admins, Engage admins, and corporate communications managers with a license to the Viva Engage Communities and Communication service plan can identify leaders. | Fix: After this statement add: 'Microsoft's administrator-roles page, however, says Viva Engage licences are not required for admins to configure core or premium features, and other Engage admin roles can administer premium features without a premium licence.' Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions. | Source: https://learn.microsoft.com/viva/engage/leadership-identification
-- [supported, minor] Risk assessment: Security & identity; Why it matters / behaviour: Group owners and delegated membership managers control membership, making their access relevant to the planned leader designation. | Found: The owner of the group can approve or deny membership requests and delegate control of group membership. | Fix: Add https://learn.microsoft.com/entra/identity/users/groups-self-service-management to sources for the group-owner and delegated-membership-management premise. | Source: https://learn.microsoft.com/entra/identity/users/groups-self-service-management#overview
-- [supported, minor] controls[2].api / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. ... POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members | Fix: Keep the call unchanged. Add to controls[2].note: 'The request body identifies the assignee using userId, documented as the Microsoft Entra ID of the user who has the role assigned.' | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
-- [supported, minor] controls[3].ui / admin-path: Entire organization is reached through Feature management > Leadership identification and audiences > Manage leaders > leader > Entire organization. | Found: On the Manage leaders list, find the leader’s row and select the pencil icon next in it to edit. ... The Manage audiences page appears, where you configure the leader’s audiences. | Fix: Use 'Feature management > Leadership identification and audiences > Manage leaders > leader > Manage audiences > Entire organization' in the Viva Engage admin center, and say to use the pencil icon on the leader's row. The omitted page label and unlabelled edit icon are minor omissions, not a wrong route. | Source: https://learn.microsoft.com/viva/engage/leadership-identification
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks the reader to review group membership-management access in Microsoft Entra ID, but no controls row covers that review. | Found: Choose the group you would sync and list who can change its membership in Microsoft Entra ID; ... Controls cover leader identification, sync, Corporate Communicator, Entire organization and the leader activity log. | Fix: The checklist instruction to list who can change group membership has no corresponding row. Remove 'and list who can change its membership in Microsoft Entra ID' from that bullet; do not add an unverified control row.
+- [supported, minor] front matter: licensing.notes; Cost and licensing: Licence / licensing: The leadership page says administrators who identify leaders need the Viva Engage Communities and Communication service plan. | Found: Verified admins, Network admins, Engage admins, and corporate communications managers with a license to the Viva Engage Communities and Communication service plan can identify leaders. | Fix: Keep the attribution, then add in both the licensing notes and Licence paragraph: 'Microsoft's administrator-roles page says a Viva Engage licence is not required to configure core or premium features, including for other Viva Engage admin roles; this differs from the leadership page's administrator licensing statement.' Cite https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions, which states: 'Other Viva Engage admin roles can also administer premium features without an assigned premium license.' | Source: https://learn.microsoft.com/viva/engage/leadership-identification
+- [supported, minor] controls[2].api; controls[2].note; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. ... POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members ... "user@odata.bind": "https://graph.microsoft.com/v1.0/users('e8d9f6a2-1c34-4b7a-9f11-2a4d8b7c9e01')" | Fix: Keep the call unchanged. Append to controls[2].note and its rendered table note: 'The request body uses user@odata.bind to identify the user receiving the role.' The cited v1.0 reference's HTTP example supplies that property. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
 -->

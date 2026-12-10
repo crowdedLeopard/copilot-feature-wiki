@@ -107,15 +107,17 @@ changes:
     note: "Corrected: the Edge management service is in public preview for GCC customers; narrowed the multi-tab content and impact statements; cited the Zero Trust and Edge policy configuration pages."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 74 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "verified-with-gaps"
+  date: "2026-12-10"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 74
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -209,4 +211,11 @@ No meter, price or licence specific to multi-tab context is published. The indir
 risk: Medium. Copilot can draw on several open tabs in one question, widening what enters a chat, but the existing EdgeEntraCopilotPageContext policy and DLP protections still govern page access.
 cost: None. Microsoft's Copilot overview says Copilot Chat (Basic) is included with eligible Microsoft 365 licences and lists Copilot Chat in Edge as a way to reach it; no meter for multi-tab context is published.
 impact: High. Page context widens for Edge for Business users with Copilot Chat in the side pane where page access is enabled.
+-->
+
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Scope: Rollout; Risk assessment; Governance guidance / availability: Edge 146 Stable release notes document a controlled feature rollout, described in Scope as a rollout from Edge 146. | Found: Microsoft 365 Copilot Chat support for multiple open tabs Note: This is a controlled feature rollout. If you don't see this feature, check back as we continue our rollout. | Fix: Replace the Scope rollout bullet with 'A controlled feature rollout, documented in the Edge 146 release notes.' This avoids implying that 146 was the earliest documented version: the archived Beta notes also list this rollout under 143.0.3650.7, November 6, 2025, at https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-beta-channel. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-relnote-archive-stable-channel
+- [supported, minor] controls[0].ui; Governance controls: row 1 / admin-path: Group Policy (ADMX) exposes the named Copilot page-content policy under Administrative Templates > Microsoft Edge. | Found: GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: For the row's user scope, give the full path: 'User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane'. The scope/navigation prefix is documented at the already cited https://learn.microsoft.com/deployedge/configure-microsoft-edge; the printed policy folder and label are correct. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
 -->

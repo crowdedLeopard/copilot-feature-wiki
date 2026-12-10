@@ -10,7 +10,7 @@ releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
 targetDate: "January CY2027"
-previewDate: "December CY2026"
+previewDate: "January CY2027"
 risk: "medium"
 cost: "low"
 impact: "medium"
@@ -51,6 +51,9 @@ sources:
     kind: "learn"
   - title: "Admins - Manage transcription and captions for Teams meetings"
     url: "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions"
+    kind: "learn"
+  - title: "Microsoft Teams Premium - Overview for admins"
+    url: "https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features"
     kind: "learn"
   - title: "Whether intelligent recap is allowed in meetings (AllowIntelligentRecap) (PowerShell)"
     url: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap"
@@ -104,8 +107,8 @@ controls:
     note: "Adjacent control. Learn says AI must be allowed in the meeting for an app to receive a transcript; Work IQ access is off by default. The PowerShell parameter requires the latest version of the Teams PowerShell module."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-12-09"
-roadmapModified: "2026-12-09T00:12:07"
+updated: "2026-12-10"
+roadmapModified: "2026-12-10T00:09:47"
 changes:
   - date: "2026-11-16"
     note: "First briefing: Microsoft's notice MC1532253 replaces the Copilot meeting policy with MeetingAI and TranscriptionWithMeetingAI; rollout moved to December 2026 and January 2027."
@@ -147,19 +150,23 @@ changes:
     note: "Corrected after verification: the December window is now MC1532253's Public Preview (Worldwide); removed the outdated claim that AllowIntelligentRecap has no effect; dropped checklist clauses with no controls-table row; phases and preview target now match the roadmap record."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
-version: 10
+  - date: "2026-12-10"
+    note: "Dates now follow the roadmap record and MC1532253's 9 December update (preview and GA from mid-January 2027); added the Teams Premium overview's note that intelligent meeting recap needs support assistance to turn off."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 79 statements confirmed"
+version: 11
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-09"
-  version: 10
+  status: "verified"
+  date: "2026-12-10"
+  version: 11
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 79
+  confirmed: 79
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "1e33249680e71728992067b960fc63a1"
+  hash: "858f2f70ce9c9e28835f8e15a1dfe660"
 ---
 
 ## What's changing
@@ -170,7 +177,7 @@ The new policies arrive without administrator action. Microsoft's notice MC15322
 
 The notice says the Teams admin center meeting policy will show the new settings under **Recording and transcription** and **Copilot and other AI**, with Allow AI in meetings (On; Off but organisers can change; Off and organisers cannot change) and Start transcription when AI is turned on (On but organisers can change; On and organisers cannot change; Off). The Transcription policy stays and still controls whether transcription is allowed. Meeting options for organisers change too: **Who can manage AI** replaces the Allow Copilot and Facilitator option (and is set to No one if an admin turns Meeting AI off), and **Who can use AI**, **Start Transcription with AI** and Intelligent Recap controls are added. Microsoft says administrators can also control Start Transcription with AI in the Teams admin center.
 
-Status is In development with a roadmap preview target of December CY2026 and a target of January CY2027. MC1532253 (updated 19 November 2026) gives Public Preview (Worldwide) starting early December 2026 and expected to complete by mid-December 2026, and General Availability (Worldwide) starting early January 2027 and completing mid-January 2027. The notice sets no act-by date.
+Status is In development with a roadmap preview target of January CY2027 and a target of January CY2027. MC1532253 (updated 9 December 2026) gives Public Preview (Worldwide) starting mid-January 2027 and expected to complete by end of January 2027 (previously early December 2026 to mid-December 2026), and General Availability (Worldwide) starting mid-January 2027 and expected to complete by end of January 2027 (previously early January to mid-January). The notice sets no act-by date.
 
 ## Why it matters
 
@@ -221,7 +228,7 @@ The settings sit in Teams meeting policies, which Learn says can be applied to g
 
 ### At rollout
 
-- Watch Message center for MC1532253 updates; Microsoft has already moved the dates once.
+- Watch Message center for MC1532253 updates; Microsoft has already moved the dates.
 - Switch updated scripts over once the controls reach your tenant, because the Copilot policy cannot then be updated directly.
 
 ### After rollout
@@ -249,23 +256,17 @@ The Set-CsTeamsMeetingPolicy reference lists the two parameters, for example `Se
 
 The Copilot row is today's control; Microsoft says it stops being directly updatable once the new controls are enabled. Learn's two pages disagree on the -Copilot values: the Manage Teams meeting transcription page lists four, while the Set-CsTeamsMeetingPolicy reference lists only Enabled and EnabledWithTranscript.
 
-Intelligent Recap has its own policy parameter. [Manage intelligent recap for Teams meetings](https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings) says setting -AllowIntelligentRecap $false turns off intelligent recap for newly created meetings, with or without saved transcripts; existing recaps from meetings with saved transcripts are not affected, and the intelligent recap option isn't available in Meeting options for meetings where the policy turns it off. Organiser meeting options (Who can manage AI, Who can use AI) are set per meeting; Microsoft's notice names Start Transcription with AI as the one organiser option administrators can also control in the Teams admin center.
+Intelligent Recap has its own policy parameter. [Manage intelligent recap for Teams meetings](https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings) says setting -AllowIntelligentRecap $false turns off intelligent recap for newly created meetings, with or without saved transcripts; existing recaps from meetings with saved transcripts are not affected, and the intelligent recap option isn't available in Meeting options for meetings where the policy turns it off. The [Teams Premium overview](https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features) still lists intelligent meeting recap as requiring support assistance to turn off, whereas the specific management guidance documents -AllowIntelligentRecap. Organiser meeting options (Who can manage AI, Who can use AI) are set per meeting; Microsoft's notice names Start Transcription with AI as the one organiser option administrators can also control in the Teams admin center.
 
 ## Open questions
 
 - What is the Teams admin center path and the exact setting labels for MeetingAI and TranscriptionWithMeetingAI once documented on Learn? Watch the Set-CsTeamsMeetingPolicy reference and the Manage Teams meeting transcription page.
 - How will a tenant know the new controls have been enabled, and is the Copilot policy retired per tenant or per policy? Watch MC1532253.
 - How does -AllowIntelligentRecap interact with MeetingAI, and will administrators get controls over Who can use AI? Microsoft has not said; watch the Learn pages and MC1532253.
-- Does the roadmap target of January CY2027 or the notice's General Availability window of early to mid-January 2027 apply to each tenant? Watch the roadmap item and MC1532253.
+- Does the roadmap target of January CY2027 or the notice's General Availability window of mid- to end of January 2027 apply to each tenant? Watch the roadmap item and MC1532253.
 
 <!-- rationale
 risk: Medium. Existing behaviour is mapped across, but once the new controls are enabled the Copilot policy can no longer be updated directly, so scripts and runbooks that set it will fail, and organisers gain new AI options.
 cost: Low. The only cost the sources show is admin time to update scripts and runbooks; Microsoft has not published a separate licence or meter for the new policies. Copilot in meetings itself lists an add-on Microsoft Copilot licence.
 impact: Medium. Teams administrators see two settings where there was one, and organisers get new AI options in their meeting options; Microsoft says the one-time mapping preserves each policy's current effective behaviour.
--->
-
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].api; Governance controls; Governance guidance: After rollout / command: Set-CsTeamsMeetingPolicy -Identity <policyname> -AllowIntelligentRecap $false turns off intelligent recap. | Found: To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false. | Fix: Add this qualification to the existing intelligent recap paragraph: 'The Teams Premium overview still lists intelligent meeting recap as requiring support assistance to turn off, whereas the specific management guidance documents -AllowIntelligentRecap.' Cite https://learn.microsoft.com/microsoftteams/enhanced-teams-experience#intelligent-meeting-features alongside the existing management-page citation. | Source: https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings#turn-off-intelligent-recap
 -->

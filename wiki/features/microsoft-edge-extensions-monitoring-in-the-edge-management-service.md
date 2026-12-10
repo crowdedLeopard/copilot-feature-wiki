@@ -143,15 +143,17 @@ changes:
     note: "Corrected the Clouds line in Scope: Learn states the Edge management service is available in public preview for GCC customers, not unavailable to them."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 95
+  claims: 85
+  confirmed: 85
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -4,7 +4,7 @@ slug: "microsoft-viva-engage-frequent-contributor-analytics"
 roadmapId: 511814
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Microsoft plans to add metrics and a new design to Viva Engage analytics about frequent contributors. Details, licence tier and default are not yet published; prepare analytics users and check privacy expectations."
+summary: "Microsoft plans to add metrics and a new design to Viva Engage analytics about frequent contributors. Details, the new metrics' licence tier and default are not yet published; prepare analytics users and check privacy expectations."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -59,7 +59,7 @@ controls:
     note: "Engage network admins. Not confirmed to include a frequent contributor setting."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2025-11-05T00:00:26"
 changes:
   - date: "2026-12-09"
@@ -70,19 +70,23 @@ changes:
     note: "Corrected: removed the claim that no frequent contributor setting exists, as Microsoft documents that Engage network admins can disable frequent contributors in network analytics; licensing model set to included."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-10"
+    note: "Corrected: the licence statement now says Microsoft documents existing community frequent-contributor analytics as an advanced feature for community admins in premium-licensed networks; only the new metrics' tier is unpublished."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 3
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 2
+  status: "verified"
+  date: "2026-12-10"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "ac3735764ded8f6d9f21adeeefd264fc"
+  contradicted: 0
+  attempts: 0
+  hash: "57d65c0f44fa8dbe405f5339f047b0ce"
 ---
 
 ## What's changing
@@ -116,7 +120,7 @@ Microsoft has not stated what happens on arrival, and no source says the update 
 
 ## Cost and licensing
 
-**Licence.** Microsoft has not published which licence tier frequent contributor analytics needs. The general rule on Microsoft's [analytics page](https://learn.microsoft.com/viva/engage/analytics) is that to use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licences, while users without those licences can still access conversations, live events and some community analytics. The [Viva Engage features service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features) marks Advanced Analytics as licensed through Viva Suite. Whether the new metrics sit in the premium or the base tier is not yet published.
+**Licence.** The licence tier for this update's new metrics is not yet published; Microsoft documents existing community frequent-contributor analytics as an advanced feature for community admins in premium-licensed networks ([Track engagement in Viva Engage with analytics](https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895)). The general rule on Microsoft's [analytics page](https://learn.microsoft.com/viva/engage/analytics) is that to use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licences, while users without those licences can still access conversations, live events and some community analytics. The [Viva Engage features service description](https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features) marks Advanced Analytics as licensed through Viva Suite. Whether the new metrics sit in the premium or the base tier is not yet published.
 
 **Meter.** The roadmap item describes no consumption charge.
 
@@ -163,18 +167,12 @@ Engage network admins use the **Analytics and AI** page for community analytics 
 
 - Which metrics will frequent contributor analytics add, and do they identify individual employees? Watch the roadmap item and Message center.
 - Which dashboard holds it (community, network or another), and which roles can see it?
-- Does it need Viva Engage Premium, or is it part of the analytics available without it?
+- Do the new metrics need Viva Engage Premium, or are they part of the analytics available without it?
 - Will this update change the existing network frequent-contributors disable control or add audience scoping?
 - Is the April CY2026 target still current, given the status still reads In development?
 
 <!-- rationale
 risk: Low. The roadmap describes an update to existing Engage analytics with no new data source or action; which per-person metrics are added and who sees them is not yet published.
-cost: Low. The licence tier for this feature is not yet published; Engage needs Viva Engage Premium for all analytics features, and the known cost is admin and communication time.
+cost: Low. The licence tier for this update's new metrics is not yet published; Engage needs Viva Engage Premium for all analytics features, and the known cost is admin and communication time.
 impact: Medium. People who read Engage analytics, such as community admins, network admins and corporate communicators, will notice a redesigned view with more metrics.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Licence, first sentence / licensing: Microsoft has not published which licence tier frequent contributor analytics needs. | Found: Community admins in premium licensed networks can see advanced analytics such as Time saved, People helped, Frequent contributors and Dormant conversations. | Fix: Replace the first sentence with: "The licence tier for this update's new metrics is not yet published; Microsoft documents existing community frequent-contributor analytics as an advanced feature for community admins in premium-licensed networks." Retain the existing support article citation. | Source: https://support.microsoft.com/topic/0d9f6fd5-6b0c-45a2-a0aa-0576ae1f6895
 -->

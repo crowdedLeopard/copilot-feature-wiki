@@ -25,8 +25,14 @@ sources:
   - title: "Microsoft 365 Roadmap 473461"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=473461"
     kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 473444"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=473444"
+    kind: "roadmap"
   - title: "2025 Microsoft 365 Copilot release notes"
     url: "https://learn.microsoft.com/copilot/previous-year-release-notes"
+    kind: "learn"
+  - title: "Archived Microsoft 365 Copilot release notes"
+    url: "https://learn.microsoft.com/copilot/release-notes-archive"
     kind: "learn"
   - title: "Microsoft Copilot overview"
     url: "https://learn.microsoft.com/copilot/plan/copilot-overview"
@@ -75,26 +81,30 @@ controls:
     note: "Microsoft Learn documents no setting for this behaviour at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-10"
 roadmapModified: "2025-07-21T23:15:32"
 changes:
   - date: "2026-12-09"
     note: "New briefing: Word desktop drafting on a selection keeps existing formatting; roadmap status and July 2025 release notes reported side by side."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 47 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-10"
+    note: "Corrected the release channel statements (the 2025 release notes cover Current Channel) and narrowed the claim about Copilot eligibility and content access to what the sources describe; added the Mac roadmap item and archived release notes as sources."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-09"
-  version: 1
+  status: "verified"
+  date: "2026-12-10"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 44
-  unconfirmed: 2
-  contradicted: 1
-  attempts: 1
-  hash: "830e6dc4885b47d760e65bd88b29aa0f"
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "1d8e27dc418ad5d2534836bbefd0535d"
 ---
 
 ## What's changing
@@ -103,13 +113,13 @@ When a user selects text in a Word document on desktop and asks Copilot to draft
 
 Microsoft's Copilot release notes describe closely matching behaviour without naming this roadmap item. The July 22, 2025 notes list "Preserve text formatting in drafted content" for Windows: Copilot in Word preserves the styling of surrounding content when it generates text, in lists, tables, headings and styled paragraphs, including bold, italic, underline and links. The September 3, 2025 notes list "Preserve formatting when drafting from selected text" for the web: Copilot retains the formatting of the selected text and lets users apply new formatting. The June 10, 2025 notes say that on Windows, drafting from a highlighted sentence or list item no longer expands the selection to the whole paragraph or table.
 
-The roadmap item is **In development**, with a target of **September CY2025**, for **Desktop**, in the **Worldwide (Standard Multi-Tenant)** cloud, at General Availability. That target has passed, and the record still shows In development, while the release notes describe the Windows behaviour as shipped in July 2025. Both are reported here; neither says which build or channel carries it. Microsoft lists the same feature for Word for Mac under roadmap item 473444, which has its own status and dates.
+The roadmap item is **In development**, with a target of **September CY2025**, for **Desktop**, in the **Worldwide (Standard Multi-Tenant)** cloud, at General Availability. That target has passed, and the record still shows In development, while the release notes describe the Windows behaviour as shipped in July 2025. Both are reported here. The 2025 release notes cover generally available changes in Current Channel for Microsoft 365 apps; the roadmap record does not name a channel or build. Microsoft lists the same feature for Word for Mac under roadmap item 473444, which has its own status and dates.
 
 ## Why it matters
 
 For a service owner this is a quality change inside an existing Copilot capability, not a new one. Users who already draft with Copilot in Word should spend less time reformatting its output, and help desks may see fewer questions about drafts that ignore a document's styles. Microsoft has not stated whether the behaviour can be turned off or what happens on arrival, but no source describes a new user choice or a new admin setting for it.
 
-Nothing about who can use Copilot in Word, or which content it can process, changes with this item. The controls that already decide that (the connected experiences policy and sensitivity labels that block content analysis) decide it for this behaviour too.
+The roadmap and formatting release notes describe formatting changes, not changes to Copilot eligibility or content access. The controls that already decide that (the connected experiences policy and sensitivity labels that block content analysis) decide it for this behaviour too.
 
 ## Risk assessment
 
@@ -138,7 +148,7 @@ No meter or separate licence is published for this change. The indirect cost is 
 - **Users:** people who can use Copilot in Word, through Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on licence.
 - **Prerequisites:** Copilot features in Word are unavailable where connected experiences that analyse content are turned off.
 - **Roles:** creating Cloud Policy settings for Microsoft 365 apps requires the Office Apps admin role.
-- **Rollout:** the release channel and build are not yet published.
+- **Rollout:** the 2025 release notes cover generally available changes in Current Channel for Microsoft 365 apps; the roadmap record does not name a channel or build.
 
 ## Governance guidance
 
@@ -151,7 +161,7 @@ No meter or separate licence is published for this change. The indirect cost is 
 - Brief the help desk that desktop, web and Mac may behave differently while the separate roadmap items roll out.
 
 ### After rollout
-- Watch the roadmap item and the Microsoft 365 Copilot release notes for a status change or a channel and build number.
+- Watch the roadmap item and the Microsoft 365 Copilot release notes for a status change, a build number, or confirmation that the July 2025 Windows entry is this roadmap item.
 
 ## Governance controls
 
@@ -170,7 +180,7 @@ Neither control is specific to this feature. The connected experiences policy tu
 
 ## Open questions
 
-- Which Word desktop build and update channel carries the retained-formatting behaviour, given the roadmap still shows In development? Watch the roadmap item and the Microsoft 365 Copilot release notes.
+- Which Word desktop build carries the retained-formatting behaviour, given the roadmap still shows In development? Watch the roadmap item and the Microsoft 365 Copilot release notes.
 - Is the July 2025 Windows release note the same change as roadmap item 473461, or an earlier step towards it?
 - Is drafting on a selection with retained formatting part of the Microsoft 365 Copilot (Basic) experience in Word, or only the add-on experience?
 - Will Microsoft offer any user or admin setting to turn the behaviour off, or is it fixed behaviour of Copilot drafting?
@@ -179,15 +189,4 @@ Neither control is specific to this feature. The connected experiences policy tu
 risk: Low. The change is to how Copilot's draft is formatted, not to what data Copilot reads, and Microsoft documents no new data access or action for it.
 cost: Low. No separate licence or meter is published for this change; Copilot in Word comes with the Microsoft 365 Copilot (Basic) experience or the Microsoft 365 Copilot add-on, and the only known cost is telling users.
 impact: Low. Only people who draft on a selection with Copilot in Word on desktop notice, and what they notice is less reformatting of the drafted text.
--->
-
-<!-- verifier-findings (2026-12-09, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Scope: Rollout; Open questions; governance: After rollout / absence: Neither the roadmap nor the release notes publishes the release channel for the described Windows formatting behaviour. | Found: It includes changes that were generally available (Current Channel for Microsoft 365 apps) and specific to each platform. | Fix: Replace the channel-absence statements with: 'The 2025 release notes cover generally available changes in Current Channel for Microsoft 365 apps; the roadmap record does not name a channel or build.' In the rollout bullet, questions and watch-list item, ask only for the specific build and confirmation linking the July entry to this roadmap item. | Source: https://learn.microsoft.com/copilot/previous-year-release-notes
-- [unsupported, blocker] Why it matters / licensing: Nothing about who can use Copilot in Word changes with this item. | Found: Searched: Copilot Word preserve formatting selection changes permissions identity licensing data access. Read the roadmap, 2025 formatting release notes and Copilot overview; they describe formatting and general eligibility, not an assurance of unchanged eligibility. | Fix: Replace 'Nothing about who can use Copilot in Word, or which content it can process, changes with this item.' with 'The roadmap and formatting release notes describe formatting changes, not changes to Copilot eligibility or content access.'
-- [unsupported, major] Why it matters / behaviour: Nothing about which content Copilot in Word can process changes with this item. | Found: Searched: Copilot Word preserve formatting selection changes permissions identity licensing data access. Read the roadmap, formatting release entries and Copilot privacy page; none explicitly guarantees unchanged content-processing scope for this item. | Fix: Use the same replacement sentence as for the eligibility claim: 'The roadmap and formatting release notes describe formatting changes, not changes to Copilot eligibility or content access.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Microsoft has a separate record, 473444, for the same retained-formatting description on Mac. | Found: "id": 473444; "title": "Word: Draft on a selection and retain your existing formatting"; "targetDate": "January CY2025"; "platforms": ["Mac"] | Fix: Add the Mac record to sources: https://www.microsoft.com/microsoft-365/roadmap?id=473444.
-- [supported, minor] Why it matters / behaviour: Selection-based drafting is an existing Copilot capability, rather than a capability introduced by this formatting change. | Found: Use Draft with Copilot in Word based on text, list, or table selection [Windows, Mac] Use Draft with Copilot in Word with the on-canvas Copilot menu when a user selects text, a list, or a table | Fix: Add https://learn.microsoft.com/copilot/release-notes-archive to sources to support the statement that selection-based drafting already existed. | Source: https://learn.microsoft.com/copilot/release-notes-archive#june,-2024
 -->

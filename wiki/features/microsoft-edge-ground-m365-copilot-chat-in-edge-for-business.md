@@ -105,16 +105,18 @@ changes:
     note: "Corrected: the Edge management service is in public preview for GCC customers; default-on wording notes existing user settings are respected; DLP blocking now follows the support guide's listed policy values."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 72 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-10"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 72
-  confirmed: 72
-  unconfirmed: 0
+  confirmed: 71
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "a54bfa90fd3a2cd80fc241a7a04c6213"
@@ -215,8 +217,10 @@ cost: None. Microsoft describes Copilot Chat, including Copilot Chat in Edge, as
 impact: High. Page-content access is enabled by default outside the EU when the policy is unconfigured, while existing user settings continue to be respected.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Change & support / behaviour: Setting the page-context policy as mandatory removes the user toggle. | Found: Searched: 'EdgeEntraCopilotPageContext mandatory policy user toggle disabled removed settings'; read EdgeEntraCopilotPageContext and Configure Microsoft Edge policy settings on Windows devices. Mandatory enforcement is documented, but removal of the toggle is not. | Fix: Replace 'setting the policy as mandatory removes the user toggle' with 'setting the policy as mandatory prevents users from changing the setting', as documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui / admin-path: The page-context control is under Group Policy Editor > Administrative Templates > Microsoft Edge with the printed GP name. | Found: GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: Move the starting nodes already given in the note into controls[0].ui.path and the matching table path: 'Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane'. The complete starting route is documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
+- [supported, minor] controls[0].ui / admin-path: Group Policy Editor exposes the printed page-context control under Administrative Templates > Microsoft Edge. | Found: GP name: Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane; GP path (Mandatory): Administrative Templates/Microsoft Edge | Fix: Move the scope-selection prefix already in the note into controls[0].ui.path and the matching table: 'Computer Configuration or User Configuration > Policies > Administrative Templates > Microsoft Edge > Control Copilot access to Microsoft Edge page content, browsing history, and video transcript for Entra account user profiles when using Copilot in the Microsoft Edge sidepane'. The starting route is documented at https://learn.microsoft.com/deployedge/configure-microsoft-edge. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgeentracopilotpagecontext
 -->

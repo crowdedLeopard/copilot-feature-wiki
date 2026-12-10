@@ -1,0 +1,961 @@
+{
+  "slug": "m365-apps-cloud-update-improvements-to-update-delivery-and-rollout-scheduling",
+  "roadmapId": 582983,
+  "title": "Microsoft 365 Apps cloud update: schedules sent ahead, adjustable throttling, local-time windows and a stronger pause",
+  "status": "held",
+  "date": "2026-12-10",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-10",
+    "reasons": [
+      "2 blocking findings (claims 58, 68)"
+    ]
+  },
+  "counts": {
+    "claims": 72,
+    "confirmed": 69,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The roadmap details, licensing and documented control paths are supported. The briefing invents a cutoff for changing schedules and omits the requirement that Microsoft 365 auditing be enabled before cloud update audit records are generated.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "General availability is targeted for March CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing; Scope",
+      "type": "record",
+      "claim": "Preview is targeted for February CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"February CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Preview release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Web platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap products are Microsoft 365 and Microsoft 365 app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft 365 app\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-10T00:09:47.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-10T00:09:47\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing: Schedules sent ahead; summary; Risk assessment",
+      "type": "record",
+      "claim": "Microsoft plans advance delivery of device update schedules so updates can start without waiting for policy generation and device check-in.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Each device will receive its update schedule in advance, so updates can start immediately on the scheduled start date, without waiting for policy generation and device check-in.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: Eligibility you can see; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans visible update eligibility for all devices in the Apps admin center for default rollout and custom waves.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Update eligibility will be visible for all devices in the Microsoft 365 Apps admin center, for both the default rollout and custom waves, making rollouts easier to plan and monitor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: Adjustable throttling; controls[0].note; Why it matters",
+      "type": "record",
+      "claim": "Microsoft plans to make previous throttling limits optional and adjustable, including on release day.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Previous throttling limits will become optional and adjustable to meet your organization's needs. Rollouts will move as quickly or as slowly as you define, including on release day.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing: Local time; summary; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans rollout schedules based on each device's local time rather than UTC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Rollout schedules and exclusion windows will follow each device's local time rather than UTC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Local time; controls[4].note; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "Microsoft plans exclusion windows based on each device's local time rather than UTC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Rollout schedules and exclusion windows will follow each device's local time rather than UTC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing: Stronger pause; controls[3].note; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft plans pause to stop an update even after downloading has started.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Pausing updates will stop an update even after it has started downloading.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says existing controls stay the same with added configuration options.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Your existing controls stay the same, with added options for you to configure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The arrival default for these improvements, including adjustable throttling, is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Apps cloud update adjustable throttle default scheduling delivery improvements 582983'; read roadmap record, cloud-update-enhancements and cloud-update-waves-deadline. No default for these improvements was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the licensing model for a new option inside cloud update under its existing subscription requirements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Your user must be assigned to one of the following subscription plans:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Cloud update requires a user subscription from Microsoft 365 A3/A5, Business Standard/Premium, Office 365 E3/E5 or Microsoft 365 E3/E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Education | - Microsoft 365 A3\n- Microsoft 365 A5\nBusiness | - Microsoft 365 Business Standard\n- Microsoft 365 Business Premium\nEnterprise | - Office 365 E3\n- Office 365 E5\n- Microsoft 365 E3\n- Microsoft 365 E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Scope: Licences",
+      "type": "availability",
+      "claim": "The requirements page lists Microsoft 365 operated by 21Vianet as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "The following plans are not supported:\n- Microsoft 365 operated by 21Vianet",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Scope: Licences",
+      "type": "availability",
+      "claim": "The requirements page lists Microsoft 365 GCC as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "The following plans are not supported:\n- Microsoft 365 operated by 21Vianet\n- Microsoft 365 GCC",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Scope: Licences",
+      "type": "availability",
+      "claim": "The requirements page lists Microsoft 365 GCC High and DoD as unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "The following plans are not supported:\n- Microsoft 365 operated by 21Vianet\n- Microsoft 365 GCC\n- Microsoft 365 GCC High and DoD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licensing requirement specific to these scheduling improvements is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update licensing pricing meter scheduling improvements' and 'Microsoft 365 Apps cloud update licensing requirements cost subscription'; opened cloud-update-requirements and cloud-update-enhancements. Found product requirements, no item-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: Not yet published; rationale: cost",
+      "type": "absence",
+      "claim": "No pricing note specific to these improvements is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update licensing pricing meter scheduling improvements' and 'Microsoft 365 Apps cloud update licensing requirements cost subscription'; opened cloud-update-requirements and cloud-update-enhancements. No item-specific pricing was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented for cloud update.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update licensing pricing meter scheduling improvements' and 'Microsoft 365 Apps cloud update licensing requirements cost subscription'; opened cloud-update-requirements, cloud-update and cloud-update-enhancements. No cloud update meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: opening paragraph; Open questions",
+      "type": "absence",
+      "claim": "Learn does not yet describe this roadmap item's new scheduling behavior.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Apps cloud update adjustable throttle default scheduling delivery improvements 582983' and 'cloud update local time'; opened cloud-update-enhancements, cloud-update and existing control pages. No description of item 582983 was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].ui; controls[0].api; controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No admin UI or automation control for adjustable cloud update throttling is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update throttling' and 'Microsoft 365 Apps cloud update adjustable throttle default scheduling delivery improvements 582983'; opened cloud-update-waves-deadline and cloud-update-enhancements. Only existing internal/global throttles, not a configurable throttle, were found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Rollout waves are reached in the Apps admin center through Cloud Update > Monthly Enterprise > Settings > Rollout configuration > Yes, create rollout waves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "In the left navigation, expand Cloud Update, and then select Monthly Enterprise.\nOn the Monthly Enterprise page, select the Settings tab.\nSelect Rollout configuration.\nSelect Yes, create rollout waves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation setting cloud update rollout waves is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update Microsoft Graph API PowerShell configure rollout waves deadline pause exclusion windows exclude groups'; 'site:learn.microsoft.com/graph cloud update'. Opened cloud-update-waves-deadline; results and page gave no setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "Existing rollout waves are disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "Rollout waves are optional for the Monthly Enterprise profile and disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Rollout waves use Microsoft Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "Rollout waves use Microsoft Entra groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Monthly Enterprise rollout wave delays and the update deadline cannot exceed a combined 25 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "For the Monthly Enterprise profile, the combined total for rollout wave delays and the update deadline can't exceed 25 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Devices; Governance controls",
+      "type": "applicability",
+      "claim": "Rollout waves are available for the Monthly Enterprise profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "Rollout waves are optional for the Monthly Enterprise profile and disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].ui; controls[2].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "The update deadline is under Cloud Update > profile > Settings > Rollout configuration > Update deadline, with the note's Deadline alternative for Current.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "In the left navigation, expand Cloud Update, and then select a profile.\nOn the profile page, select the Settings tab.\nSelect Deadline or Rollout configuration, depending on the profile.\nAdjust the Update deadline slider to the value that you want",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[2].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation setting the cloud update deadline is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update Microsoft Graph API PowerShell configure rollout waves deadline pause exclusion windows exclude groups'; 'site:learn.microsoft.com/graph cloud update'. Opened cloud-update-waves-deadline; results and page gave no setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "The existing update deadline defaults to three days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "The default deadline is 3 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The update deadline can be set from zero to fourteen days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "You can set the deadline from 0 to 14 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[2].governs; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The update deadline controls postponement after updates become available and applies to both Current and Monthly Enterprise profiles.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "Update deadlines define how long users can postpone installation after an update becomes available.\nAn update deadline is required for both the Current and Monthly Enterprise profiles.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Pause is reached in the Apps admin center through Cloud Update > Monthly Enterprise > Overview > Pause updates.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "In the navigation pane, expand Cloud Update, and then select Monthly Enterprise.\nOn the Overview tab for the Monthly Enterprise profile, select Pause updates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[3].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation setting cloud update pause is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update Microsoft Graph API PowerShell configure rollout waves deadline pause exclusion windows exclude groups'; 'site:learn.microsoft.com/graph cloud update'. Opened cloud-update-pause-rollback; results and page gave no setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[3].governs; Scope: Devices; Governance controls",
+      "type": "applicability",
+      "claim": "Pause temporarily stops profile update activity and is available only for Monthly Enterprise devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "Pause temporarily stops update activity.\nPause and rollback are available only for devices managed by the Monthly Enterprise profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[3].note; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Under today's documented pause behavior, an update already in progress continues installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "If an update is already in progress on a device, the installation continues. If needed, use rollback for affected devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[4].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Exclusion windows are reached in the Apps admin center through Cloud Update > Settings > Exclusion windows > Add exclusion window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "In the left navigation, expand Cloud Update, and then select Settings.\nOn the Settings page, select Exclusion windows.\nSelect Add exclusion window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[4].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation setting cloud update exclusion windows is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update Microsoft Graph API PowerShell configure rollout waves deadline pause exclusion windows exclude groups'; 'site:learn.microsoft.com/graph cloud update'. Opened cloud-update-exclusion-windows; results and page gave no setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[4].governs; Why it matters",
+      "type": "behaviour",
+      "claim": "Exclusion windows prevent updates from downloading and applying during a defined date range.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "Use exclusion windows to prevent updates for Microsoft 365 Apps from downloading and applying during a defined date range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[4].note; Scope: Devices; Governance controls",
+      "type": "applicability",
+      "claim": "Exclusion windows are available only for devices managed by the Monthly Enterprise profile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "Exclusion windows are available only for devices managed by the Monthly Enterprise profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[4].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "An exclusion window can last up to 28 days.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "An exclusion window can be up to 28 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[4].scope; controls[4].note",
+      "type": "applicability",
+      "claim": "Exclusion windows have a tenant setting whose default reach is all Monthly Enterprise managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "By default, an exclusion window applies to all devices managed by the Monthly Enterprise profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[4].note; Governance controls table",
+      "type": "applicability",
+      "claim": "An exclusion window can be scoped to devices or users through a Microsoft Entra group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "You can scope an exclusion window to specific devices or users by using a Microsoft Entra group. Devices or users outside the group continue to follow the regular update schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[4].note; What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Today's documented exclusion windows use UTC, with Microsoft advising planning for device time zones.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "Exclusion windows use Coordinated Universal Time (UTC). Plan the date range for the time zones where affected devices are located.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[5].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Exclude groups are reached through Cloud Update > Settings > Exclude groups > Exclude specific groups of devices and/or users in the Apps admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusions",
+      "quote": "In the left navigation, expand Cloud Update, and then select Settings.\nOn the Settings page, select Exclude groups.\nSelect Exclude specific groups of devices and/or users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[5].api; Governance controls",
+      "type": "absence",
+      "claim": "No PowerShell or Microsoft Graph operation configuring cloud update exclude groups is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update Microsoft Graph API PowerShell configure rollout waves deadline pause exclusion windows exclude groups'; 'site:learn.microsoft.com/graph cloud update'. Opened cloud-update-exclusions; results and page gave no setter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[5].governs; controls[5].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Exclude groups keep their devices or users outside cloud update management, not merely outside the new scheduling.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusions",
+      "quote": "If a device or user is included in an exclude group, cloud update doesn't manage the device from any profile until the exclusion no longer applies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Security & identity; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Cloud update's supported managing roles are Office Apps Administrator (recommended), Security Administrator and Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "You can use the following built-in Microsoft Entra roles for accessing and managing the feature:\nOffice Apps Administrator (Recommended)\nSecurity Administrator\nGlobal Administrator",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Security & identity; Governance controls",
+      "type": "role",
+      "claim": "Global Reader does not support cloud update.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+      "quote": "Global Reader is another built-in role supported by the Microsoft 365 Apps admin center, but it does not support some features like cloud update or the Modern App Settings page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The rollout wave schedule continues while a profile is paused.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "The rollout schedule continues when a profile is paused or an exclusion window is active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The rollout wave schedule continues during an exclusion window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+      "quote": "For rollout waves, the scheduled rollout continues while an exclusion window is active and doesn't restart when updates resume.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Waves that became eligible while paused start immediately when the profile resumes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+      "quote": "When the profile resumes, any waves that became eligible during the pause start immediately instead of restarting the rollout schedule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: final paragraph; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Cloud update admin actions are recorded in the Microsoft 365 audit log without a stated prerequisite.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "When auditing is enabled for Microsoft 365, cloud update audit records are generated for profile configuration changes, tenant-wide setting changes, and device actions that admins trigger.",
+      "severity": "blocker",
+      "fix": "Replace the final Governance controls paragraph's first sentence with: 'When auditing is enabled for Microsoft 365, cloud update admin actions, including rollout wave and deadline changes and excluded-device configuration, are recorded in the Microsoft 365 audit log and can be found in the Microsoft Purview portal by searching for cloud update in the activity list.' Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview."
+    },
+    {
+      "n": 59,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Update deadline configuration is among cloud update's audited activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "Profile configuration changes, such as setting update deadlines or configuring rollout waves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Rollout wave configuration is among cloud update's audited activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "Profile configuration changes, such as setting update deadlines or configuring rollout waves.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Excluded-device configuration is among cloud update's audited activities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "Tenant configuration changes, such as configuring excluded devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: final paragraph; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Cloud update audit activities can be selected by searching for cloud update in the Purview activity list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+      "quote": "In the Microsoft Purview portal, search for cloud update in the activity list, and then select the cloud update activities that you want to include in the search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Monthly Enterprise profile page has a wave chart for monitoring rollout.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "After you configure rollout waves, monitor rollout progress from the Monthly Enterprise profile page. Under the wave chart, select View waves overview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The profile's Devices tab provides managed-device update insights for monitoring.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+      "quote": "The Devices tab (also available for each profile) provides insights for all managed devices in that profile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Devices; Open questions",
+      "type": "applicability",
+      "claim": "The Current profile has no rollout waves.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "The Current profile doesn't support rollout waves because Current Channel updates are released more frequently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "What's changing: Adjustable throttling",
+      "type": "behaviour",
+      "claim": "Today's Current profile devices receive updates within one to two days after release in coordination with the global throttle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "Devices managed by the Current profile receive updates within one to two days after release in coordination with the global throttle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "What's changing: Adjustable throttling",
+      "type": "behaviour",
+      "claim": "Without rollout waves, today's Monthly Enterprise devices receive updates over four to five days in coordination with the internal cloud update throttle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+      "quote": "When rollout waves aren't enabled, devices managed by the Monthly Enterprise profile receive updates over four to five days in coordination with the internal cloud update throttle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "date",
+      "claim": "A schedule change needs to be made before the start date to take effect.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'cloud update schedule change before start date eligibility advance throttling Current profile'; 'Microsoft 365 Apps cloud update schedule changes take effect after start date'. Read roadmap record, cloud-update-waves-deadline and cloud-update-enhancements. No change cutoff was stated.",
+      "severity": "blocker",
+      "fix": "Replace 'so a schedule change needs to be made before the start date to take effect' with 'so confirm how later schedule changes propagate to devices'. Advance schedule delivery does not establish a deadline after which changes cannot take effect."
+    },
+    {
+      "n": 69,
+      "where": "Scope: Devices; Open questions",
+      "type": "absence",
+      "claim": "How adjustable throttling applies to the Current profile is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft 365 Apps cloud update adjustable throttle default scheduling delivery improvements 582983'. Read roadmap record, cloud-update-waves-deadline and cloud-update-enhancements; no profile scope for adjustable throttling was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether existing UTC exclusion windows convert automatically or how device local time is determined.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'cloud update local time'; 'cloud update throttling local time 582983 default scheduling'. Read roadmap record, cloud-update-exclusion-windows and cloud-update-enhancements. No migration behavior or source of device local time was specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes scheduling and delivery changes rather than additional data read by the service.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Cloud Update is introducing improvements to policy delivery and update scheduling, making rollouts more predictable and giving IT admins more control over timing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells readers to search audit activities, but the controls table has no corresponding audit-search row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Search the Microsoft Purview audit log for cloud update activities to see who changed waves, deadlines or exclusions. | Table rows: throttling, rollout waves, update deadline, pause, exclusion windows, exclude groups.",
+      "severity": "minor",
+      "fix": "The After rollout audit-search checklist step has no corresponding control row. Remove that checklist bullet; retain the corrected audit explanation and citation in Governance controls. Do not add a control row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-10T02:09:03.579Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 5,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-enhancements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582983",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Order and timing in which Monthly Enterprise devices receive updates (rollout waves)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Monthly Enterprise",
+          "Settings",
+          "Rollout configuration",
+          "Yes, create rollout waves"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "How long users can postpone installation after an update is available (update deadline)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-waves-deadline",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "profile",
+          "Settings",
+          "Rollout configuration",
+          "Update deadline"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether update activity stops for the Monthly Enterprise profile (pause)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Monthly Enterprise",
+          "Overview",
+          "Pause updates"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Date ranges in which updates don't download or apply (exclusion windows)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusion-windows",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Settings",
+          "Exclusion windows",
+          "Add exclusion window"
+        ],
+        "missing": []
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Which devices or users are kept out of cloud update management (exclude groups)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-exclusions",
+        "reachable": true,
+        "segments": [
+          "Cloud Update",
+          "Settings",
+          "Exclude groups",
+          "Exclude specific groups of devices and/or users"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

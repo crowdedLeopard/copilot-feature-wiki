@@ -5,7 +5,7 @@ roadmapId: 560822
 topic: "modern-work"
 products: ["Microsoft 365","SharePoint"]
 summary: "eSignature requests started from the Word desktop app will let one recipient slot be shared by up to 10 people, and the first to sign completes it. Microsoft says it is on by default and needs no admin action; the eSignature meter still applies."
-status: "in-development"
+status: "launched"
 releasePhase: ["Current Channel","General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop"]
@@ -94,8 +94,8 @@ controls:
     note: "Not yet documented on either surface; Microsoft's notices say the feature is enabled by default and respects existing tenant policies."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-12-01"
-roadmapModified: "2026-09-21T23:04:49"
+updated: "2026-12-10"
+roadmapModified: "2026-12-10T00:09:47"
 changes:
   - date: "2026-11-23"
     note: "First briefing: recipient groups for eSignature, with December 2026 General Availability rollout per MC1290821 and the existing eSignature controls."
@@ -115,19 +115,23 @@ changes:
     note: "Added MC1574664: recipient groups are limited to requests started from the Word desktop app, with General Availability scheduled for December 7, 2026."
   - date: "2026-12-01"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
-version: 4
+  - date: "2026-12-10"
+    note: "Corrected after the independent check: removed the checklist step about testing an external group member, which had no matching control row; status now reads Launched, as on the roadmap record."
+  - date: "2026-12-10"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+version: 5
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-01"
-  version: 4
+  status: "verified"
+  date: "2026-12-10"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 88
-  confirmed: 87
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "7323e8ecd217b24e1a04ff11cba680a4"
+  hash: "4136a0ee404c513d3f934cedd14c9153"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ Microsoft is adding recipient groups to eSignature for Microsoft 365. A recipien
 
 Microsoft's notice MC1574664 says recipient groups are available only when signing requests are started from the Microsoft Word desktop app, and that senders cannot use the feature from other entry points. Senders can assign up to 10 people to a single recipient slot, and signatures from every group member are not required. Both MC1574664 and the earlier MC1290821 say the feature is enabled by default, respects existing tenant policies and needs no admin action. MC1574664 recommends telling senders that they must start requests from the Word desktop app, and that groups suit cases where any one of the chosen people can sign, not cases where each must. MC1290821's compliance answer is that signature completion logic is updated so that one signer in a recipient group can fulfil the signing requirement for the group.
 
-The roadmap item is "In development", with a target of December CY2026, for Current Channel and General Availability on Desktop, in the Worldwide (Standard Multi-Tenant) cloud. MC1574664, published on 1 December 2026, schedules Public Preview for November 16, 2026 and General Availability (Worldwide) for December 7, 2026, with the General Availability rollout beginning in early December 2026 and expected to complete by mid December 2026. The earlier MC1290821 had given a public preview expected to complete by late September 2026, while MC1574664 gives a preview rollout from mid November to early December 2026; the two notices agree on the General Availability window. Microsoft Learn's eSignature pages do not describe recipient groups at the time of writing (December 2026), so what is stated above about behaviour comes from the roadmap record and the notices.
+The roadmap item is "Launched", with a target of December CY2026, for Current Channel and General Availability on Desktop, in the Worldwide (Standard Multi-Tenant) cloud. MC1574664, published on 1 December 2026, schedules Public Preview for November 16, 2026 and General Availability (Worldwide) for December 7, 2026, with the General Availability rollout beginning in early December 2026 and expected to complete by mid December 2026. The earlier MC1290821 had given a public preview expected to complete by late September 2026, while MC1574664 gives a preview rollout from mid November to early December 2026; the two notices agree on the General Availability window. Microsoft Learn's eSignature pages do not describe recipient groups at the time of writing (December 2026), so what is stated above about behaviour comes from the roadmap record and the notices.
 
 ## Why it matters
 
@@ -175,7 +179,7 @@ Indirect costs are admin time to brief senders and helpdesk time for questions a
 
 **Cloud and platform:** the roadmap record lists Worldwide (Standard Multi-Tenant) and Desktop; GCC, GCC High and DoD are not listed on the item, which is a record fact, not a statement that they are excluded. MC1574664 says the feature is not available from entry points other than the Word desktop app.
 
-**Release:** Current Channel and General Availability, per the roadmap record; status In development, target December CY2026. MC1574664 schedules General Availability (Worldwide) for December 7, 2026, rolling out from early December to mid December 2026.
+**Release:** Current Channel and General Availability, per the roadmap record; status Launched, target December CY2026. MC1574664 schedules General Availability (Worldwide) for December 7, 2026, rolling out from early December to mid December 2026.
 
 **Prerequisites that already apply to eSignature:** an Azure subscription linked to pay-as-you-go billing; eSignature set up in the Microsoft 365 admin center; the Word (Desktop) option turned on and the Office policy or registry setting applied; a subscription version of Word desktop; a .docx document, unencrypted, in a SharePoint site enabled for eSignature. For multi-geo tenants Learn says the service is available in the home geo only.
 
@@ -190,7 +194,6 @@ Indirect costs are admin time to brief senders and helpdesk time for questions a
 ### At rollout
 - Watch MC1574664 in Message center for changes to the December 7, 2026 date.
 - Send a test request from a Word document with a recipient group, using internal members first, and note who gets the document link and what the other members see after one signs.
-- Test one external member only if your Entra B2B and Conditional Access settings allow external signers.
 
 ### After rollout
 - Search the Purview audit log for eSignature* operations and check that the events you need for sign-off evidence record the signer (row 4).
@@ -227,10 +230,4 @@ The Org settings changes need the SharePoint Administrator or Global Administrat
 risk: Low. The change stays inside eSignature's existing sharing and sign-in rules, and Microsoft's notices say it respects existing tenant policies; the open point is who counts as the signer when a group signs.
 cost: Variable. eSignature is billed through pay-as-you-go at a published $2.00 per signature request; Microsoft publishes no separate meter or rate for recipient groups.
 impact: Medium. People who start eSignature requests from the Word desktop app notice it; tenants that have not set up eSignature are not the audience Microsoft's notices name.
--->
-
-<!-- verifier-findings (2026-12-01, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: Every control the governance checklist asks the reader to check is represented in the controls table. | Found: Checklist: "Test one external member only if your Entra B2B and Conditional Access settings allow external signers." Table: eSignature tenant switch, site scope, Word option, audit search and separate-group-switch gap; no B2B or Conditional Access row. | Fix: Remove the checklist bullet 'Test one external member only if your Entra B2B and Conditional Access settings allow external signers.' The risk section already explains those requirements; do not add control rows.
 -->
