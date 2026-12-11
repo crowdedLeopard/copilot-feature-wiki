@@ -99,7 +99,7 @@ controls:
     scope: "tenant"
     ui: null
     api: null
-    note: "Microsoft Learn documents only the People Skills controls, which apply to every profile card surface (December 2026)."
+    note: "The documented People Skills policies apply across Microsoft 365 profile-card surfaces; a Teams-only policy is not documented as of December 2026."
 confidence: "medium"
 created: "2026-12-11"
 updated: "2026-12-11"
@@ -109,19 +109,23 @@ changes:
     note: "New briefing: People Skills on the Teams profile card, with the Feature access management policies and cmdlets that decide which skills colleagues see."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 67 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected policy precedence (group or user policies take priority over tenant-wide ones) and narrowed the Teams-only setting statements to what Microsoft Learn documents."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 67 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 67
-  confirmed: 65
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "65e19c63dd4f276836ec68b7dbb38369"
+  confirmed: 67
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "fa8aeaf01e0ba6c92892501bf37919f5"
 ---
 
 ## What's changing
@@ -136,7 +140,7 @@ The roadmap item's status is **Launched**, with a target of March CY2026, for De
 
 Teams adds another place, and in most organisations a busy one, where colleagues open each other's profile cards and so see their skills. AI-inferred skills are generated from a user's Microsoft 365 activity and role and shown to colleagues before the user has confirmed them. Under the default policies, a user's skills show to colleagues without further administrator action. In organisations with a works council or regional privacy rules, or where some staff have not been told that skills are inferred, this is the moment to check the People Skills policies.
 
-The controls are not in the Teams admin center. They are Feature access management policies for People Skills, and they apply to every profile card surface at once. No setting hides skills in Teams only.
+The controls are not in the Teams admin center. They are Feature access management policies for People Skills, and they apply to every profile card surface at once. Microsoft Learn does not document a Teams-only skills visibility setting as of December 2026.
 
 ## Risk assessment
 
@@ -169,7 +173,7 @@ Microsoft documents no meter for People Skills. The indirect cost is admin time 
 - **Users:** Teams users on Desktop and Mac (as the roadmap record lists) in tenants where People Skills is in use. People Skills is available in the Microsoft 365 commercial public cloud, excluding education.
 - **Cloud:** the roadmap record lists Worldwide (Standard Multi-Tenant) only.
 - **Roles:** the AI administrator and Knowledge administrator roles can set up People Skills. Add-VivaModuleFeaturePolicy needs Global Administrator or the roles assigned at the feature level.
-- **Policy scope:** each Feature access management policy can target the tenant, or up to 20 users or groups in total. Where policies overlap, the most restrictive applies.
+- **Policy scope:** each Feature access management policy can target the tenant, or up to 20 users or groups in total. Specific user or group policies take priority over tenant-wide policies. Among applicable policies at the same access level, the most restrictive mode applies.
 - **Propagation:** policy changes take up to 24 hours to complete and up to 72 hours to reach every experience.
 
 ## Governance guidance
@@ -201,11 +205,11 @@ Microsoft documents no meter for People Skills. The indirect cost is admin time 
 <tr><td data-label="Control"><strong>Whether AI-inferred skills show to colleagues on profile cards</strong><br><small>Tenant</small><br><small class="controls__note">Feature: Show AI-Inferred skills. IsFeatureEnabled $false is the hard-disable mode.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowAISkills -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether administrator-imported skills show to colleagues on profile cards</strong><br><small>Tenant</small><br><small class="controls__note">Feature: Show Imported Skills (organisation-added skills).</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId ShowOrgAddedSkills -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether AI generates skills for users' profiles</strong><br><small>Tenant</small><br><small class="controls__note">Feature: Skills AI Inferencing. Hard disable stops new AI-generated skills; soft disable lets users opt in.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Feature access management › People Skills › Add policy › Apps and services › Feature › Access setting <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId PeopleSkills -FeatureId SkillsInferencing -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Teams-only switch to hide skills on the Teams profile card</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents only the People Skills controls, which apply to every profile card surface (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Teams-only switch to hide skills on the Teams profile card</strong><br><small>Tenant</small><br><small class="controls__note">The documented People Skills policies apply across Microsoft 365 profile-card surfaces; a Teams-only policy is not documented as of December 2026.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-All People Skills controls are Feature access management policies. They apply to every app that shows the profile card, so they cannot treat Teams differently from Outlook or SharePoint. They form a hierarchy. **People Skills user experiences** is the parent of every other control. **Skills Profile Visibility** is the parent of **Show AI-Inferred skills** and **Show Imported Skills**. Turning a parent off turns its children off too.
+All People Skills controls are Feature access management policies. The documented People Skills policies apply across Microsoft 365 profile-card surfaces; a Teams-only policy is not documented as of December 2026. They form a hierarchy. **People Skills user experiences** is the parent of every other control. **Skills Profile Visibility** is the parent of **Show AI-Inferred skills** and **Show Imported Skills**. Turning a parent off turns its children off too.
 
 Skills Profile Visibility cannot be hard disabled; users can always opt themselves in. It also does not stop skills data going to Viva Learning where the tenant holds a Viva Learning licence. Soft Enable and Soft Disable policies in PowerShell need Exchange PowerShell version 3.8.0. The cmdlet allows up to 10 policies per feature plus one tenant-wide policy.
 
@@ -220,11 +224,4 @@ Skills Profile Visibility cannot be hard disabled; users can always opt themselv
 risk: Medium. Skills, including AI-inferred ones, are visible to colleagues by default on profile cards, and Teams adds a heavily used place to see them. Feature access management policies can hide or switch them off.
 cost: Low. Microsoft says People Skills comes with Microsoft Copilot or Viva licences and needs no separate licence. The cost is admin time to review visibility and inferencing policies and to brief staff.
 impact: High. Every Teams desktop and Mac user who opens a colleague's profile card can see that person's shared skills. Users with People Skills also see and manage their own skills there.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Policy scope / behaviour: Where policies overlap, the most restrictive applies. | Found: Access level precedence Policies are evaluated in this order: 1. Specific people or group policies 2. Tenant-wide (organization-wide) policies Example: This means that if a user is included in both a group-level and an organization-wide policy, the group-level policy takes priority. | Fix: Replace 'Where policies overlap, the most restrictive applies.' with 'Specific user or group policies take priority over tenant-wide policies. Among applicable policies at the same access level, the most restrictive mode applies.' See https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls#policy-precedence. | Source: https://learn.microsoft.com/copilot/manage/people-skills-sharing-inferencing-controls
-- [unsupported, blocker] Why it matters; Governance controls / absence: No setting can hide skills in Teams only or treat Teams differently from Outlook and SharePoint. | Found: Searched: People Skills Teams profile card hide skills Teams only Set-CsTeams Microsoft Graph profileCardProperty settings. Read People Skills controls and overview plus Graph/profile-card customization excerpts; none states that Teams-specific configuration is impossible. | Fix: Replace 'No setting hides skills in Teams only.' with 'Microsoft Learn does not document a Teams-only skills visibility setting as of December 2026.' Replace 'They apply to every app that shows the profile card, so they cannot treat Teams differently from Outlook or SharePoint.' with 'The documented People Skills policies apply across Microsoft 365 profile-card surfaces; a Teams-only policy is not documented as of December 2026.'
 -->

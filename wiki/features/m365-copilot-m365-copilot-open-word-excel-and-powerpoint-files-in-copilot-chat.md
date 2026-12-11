@@ -78,10 +78,12 @@ changes:
     note: "Corrected the licensing section: removed the claim that the licence options page lists the plans eligible for Copilot Chat, and the inference that there is no spend to cap."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -185,8 +187,8 @@ cost: None. Opening files in chat is part of Copilot Chat, which Microsoft descr
 impact: Medium. Every Copilot Chat user who clicks a cited file on desktop, Mac or web sees it open beside the chat; the change is limited to that click, and the mobile app and Copilot in the Office apps are unchanged.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change to default file-opening behaviour across Copilot Chat. | Found: impact: "medium"; rationale: "Every Copilot Chat user who clicks a cited file on desktop, Mac or web sees it open beside the chat". The assessment scale defines high as "most users, or a change to default behaviour". | Fix: Set impact to high and start the impact rationale with 'High.': the verified change replaces default file-opening behaviour, which the assessment scale explicitly classifies as high impact.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits the standard for a change replacing default file-opening behavior. | Found: impact: "medium"; rationale: "Every Copilot Chat user who clicks a cited file on desktop, Mac or web sees it open beside the chat". The assessment scale defines high as "most users, or a change to default behaviour". | Fix: Set impact to high and replace the opening 'Medium.' in the impact rationale with 'High.': this replaces default file-opening behavior, which the assessment scale explicitly classifies as high impact.
 -->

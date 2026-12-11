@@ -75,15 +75,17 @@ changes:
     note: "Corrected: added the documented registry automation for the connected-experiences policy, narrowed the people-data wording, noted the 20-reference expansion, set licensing to included with the tier still unpublished, and removed an After rollout step with no control row."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0

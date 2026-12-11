@@ -114,15 +114,17 @@ changes:
     note: "Corrected the Global calling policy scope: it applies to users without a custom calling policy, not to everyone, per Learn's recording and transcription overview."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-03"
+  date: "2026-12-11"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 60
+  confirmed: 60
   unconfirmed: 0
   contradicted: 0
   attempts: 0

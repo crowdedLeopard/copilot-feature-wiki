@@ -111,18 +111,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 62
-  confirmed: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "ce648e577b0adef8141686df924a3f02"
 ---
 
@@ -214,11 +216,14 @@ cost: Low. No meter specific to referencing on a selection is documented; the co
 impact: Medium. Users who draft with Copilot in Word on desktop notice a new way to add context; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Cost and licensing: Indirect costs; controls[1].note; Governance guidance: Before rollout / licensing: The recommended sensitivity-label DLP control is presented with its licensing left to a service-descriptions pointer, omitting a tenant E5 prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: - Content contains > Sensitivity labels | Fix: Replace 'For the licence that the Copilot DLP rule needs, Microsoft's DLP page points to the Microsoft 365 service descriptions.' with 'Microsoft states that the tenant must have an E5 licence to configure Content contains > Sensitivity labels for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location.' Append 'Requires an E5 licence in the tenant.' to controls[1].note and its rendered counterpart. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Scope / record: The same feature for Mac is recorded separately as roadmap item 485729. | Found: "id": 485729; "title": "Microsoft Copilot (Microsoft 365): Drafting on a selection includes being able to reference files, people, emails, and meetings"; "platforms": ["Mac"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=485729 to sources for the existing statements about the separate Mac item.
-- [supported, minor] What's changing / behaviour: The 2025 release notes describe choosing as many as ten files, meetings or emails with / on Mac and Windows. | Found: Draft content from up to 10 chosen references [Mac, Windows] Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document. The release started with 10 chosen references but is expanding to support up to 20. | Fix: Append to the release-notes sentence: 'Those notes also say the release is expanding to support up to 20 references.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#june-10,-2025
-- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Opening a file in Word with a sensitivity label blocked by the DLP policy disables Copilot skills. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience. | Fix: Append to the Risk assessment statement: 'Certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.' Retain the focused test of drafting skills. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: After rollout / consistency: Every governance-checklist control has a corresponding controls-table row. | Found: Review DLP alerts for the Copilot location to see whether labelled content is being referenced. The controls table covers licence assignment, DLP policy configuration, Office privacy policy and the absent dedicated switch, not reviewing alerts. | Fix: Remove the checklist bullet 'Review DLP alerts for the Copilot location to see whether labelled content is being referenced.' It has no matching alert-review control row; do not add a row as part of this correction.
+- [supported, minor] What's changing; Risk assessment: Change & support; Scope / record: The same feature has a separate Mac roadmap item, 485729. | Found: "id": 485729; "title": "Microsoft Copilot (Microsoft 365): Drafting on a selection includes being able to reference files, people, emails, and meetings"; "platforms": ["Mac"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=485729 to sources for the existing statements about the Mac item. Its local roadmap record was read independently in this run.
+- [supported, minor] What's changing / behaviour: The 2025 release notes list choosing as many as ten files, meetings or emails with / on Mac and Windows. | Found: Draft content from up to 10 chosen references [Mac, Windows] Type a forward slash (/) to pick as many as ten files, meetings, or emails for Copilot to cite while drafting your document. The release started with 10 chosen references but is expanding to support up to 20. | Fix: Append to the release-notes sentence: 'Those notes also say the release is expanding to support up to 20 references.' | Source: https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Opening a file in Word with a DLP-blocked sensitivity label disables Copilot skills. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience. | Fix: Append to the Risk assessment statement: 'Certain experiences that do not reference file content or do not use large language models are not currently blocked in the user experience.' Retain the focused test of drafting skills. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The printed Purview route through Data Loss Prevention, Policies and the Custom policy wizard reaches the Copilot location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The route stops at the location rather than the label restriction. Retain the documented route and append to the row note: 'After selecting the location, add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' Make the same change to the rendered row. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every governance-checklist control has a corresponding controls-table row. | Found: Review DLP alerts for the Copilot location to see whether labelled content is being referenced. The controls table covers licence assignment, DLP configuration, Office privacy policy and the absent dedicated switch, not reviewing alerts. | Fix: Remove the checklist bullet 'Review DLP alerts for the Copilot location to see whether labelled content is being referenced.' It has no matching alert-review control row; do not add a row as part of this correction.
 -->

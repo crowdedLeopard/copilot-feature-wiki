@@ -110,7 +110,7 @@ controls:
     note: "Read-only. The report needs the SharedUseLicenseUsageReport and SharedUseServicePlans permissions."
 confidence: "high"
 created: "2026-12-03"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2025-01-08T00:15:04"
 changes:
   - date: "2026-12-03"
@@ -129,34 +129,38 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 68 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 72 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-11"
+    note: "Corrected the Dedicated-mode concurrency limit (per assignment and Cloud PC size), the worked example, the shared-pool statement and the no-borrowing rule for reserved assignments; narrowed the remedies to Microsoft's advice."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 72
-  confirmed: 68
-  unconfirmed: 0
-  contradicted: 4
-  attempts: 1
-  hash: "49ce5a2057bef57ec1cbb8f7fa80d89f"
+  claims: 68
+  confirmed: 67
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "eaeaa7d3ef40c50b558ae3c88709571b"
 ---
 
 ## What's changing
 
 Administrators can set aside part of the tenant's Windows 365 Frontline concurrent sessions for each Microsoft Entra group assigned to a Dedicated-mode provisioning policy. Microsoft Learn's What's new page describes it as allocating "concurrent sessions for Windows 365 Frontline Cloud PCs in Dedicated mode for each Microsoft Entra group assigned in the provisioning policy", so that sessions reserved for one group are not consumed by others. Microsoft Learn now documents the product under the name Windows 365 Flex.
 
-In Dedicated mode, one Windows 365 Flex licence lets you provision up to three Cloud PCs, each assigned to one user, and provides one concurrent session. The Dedicated-mode maximum is the tenant's purchased Windows 365 Flex licences, excluding licences used for Shared-mode Cloud PCs, and sessions are released for other users when someone signs off. The new step sits on the **Assignments** page of the provisioning policy: after choosing a group and a Cloud PC size, an administrator can optionally create an assignment and enter a **Number of licenses** to reserve for that group's members. The page also shows the number of unassigned licences.
+In Dedicated mode, one Windows 365 Flex licence lets you provision up to three Cloud PCs, each assigned to one user, and provides one concurrent session. A Dedicated assignment is limited to its reserved concurrency, or, without a reservation, shares the remaining concurrency for its Cloud PC size after Dedicated reservations and Shared-mode allocations. The concurrency buffer can temporarily allow additional connections. When a user signs out, another user sharing the same concurrency limit can connect. The new step sits on the **Assignments** page of the provisioning policy: after choosing a group and a Cloud PC size, an administrator can optionally create an assignment and enter a **Number of licenses** to reserve for that group's members. The page also shows the number of unassigned licences.
 
 The roadmap item lists the change as In development, with preview targeted for February CY2025 and general availability for June CY2025, for the Worldwide (Standard Multi-Tenant) cloud on Desktop. Microsoft Learn is further on than the record: its What's new page announced the capability in the week of February 3, 2025 and, in the week of June 2, 2025, said Dedicated mode concurrency management "has moved out of preview and into general availability".
 
 ## Why it matters
 
-Without reservations, every Dedicated-mode Cloud PC in the tenant competes for one shared pool of sessions. When the limit is reached, the next users cannot connect to their Cloud PCs, so a large shift in one department can lock out a smaller team elsewhere. Reserving licences per group lets a service owner guarantee capacity to critical teams, such as clinical or operations staff on rotation, and makes it clearer which group is driving demand for more licences.
+Without reservations, Dedicated assignments of the same Cloud PC size share the available concurrency for that size, excluding Shared-mode allocations. When the limit is reached, the next users cannot connect to their Cloud PCs, so a large shift in one department can lock out a smaller team elsewhere. Reserving licences per group lets a service owner guarantee capacity to critical teams, such as clinical or operations staff on rotation, and makes it clearer which group is driving demand for more licences.
 
-If nobody acts, the reservation is not set: Microsoft Learn presents it as an optional step, and the tenant continues to share its sessions across all groups. The trade-off is that capacity reserved for one group cannot be used by another, so reservations sized from guesswork can create the lockouts they are meant to prevent. Size them from the Connected Windows 365 Flex Cloud PCs report.
+If nobody acts, the reservation is not set: Microsoft Learn presents it as an optional step, and assignments without reservations continue to share the remaining concurrency for their Cloud PC size. The trade-off is that capacity reserved for one group cannot be used by another, so reservations sized from guesswork can create the lockouts they are meant to prevent. Size them from the Connected Windows 365 Flex Cloud PCs report.
 
 ## Risk assessment
 
@@ -170,12 +174,12 @@ If nobody acts, the reservation is not set: Microsoft Learn presents it as an op
 - No change: nothing runs on its own. Windows 365 still manages sessions automatically within the limits set.
 
 **Change & support**
-- When the maximum concurrency limit is reached, Microsoft Learn says subsequent users won't be able to connect to their Cloud PCs. A share set too small for a group's peak will surface as connection failures at shift changes; the documented remedies include restarting Cloud PCs, redistributing licences across the Entra group assignments and buying more licences.
+- When the maximum concurrency limit is reached, Microsoft Learn says subsequent users won't be able to connect to their Cloud PCs. A share set too small for a group's peak will surface as connection failures at shift changes; Microsoft advises using session length information to identify sessions to end or Cloud PCs to restart, and reviewing available licences and configured reservations.
 - The concurrency buffer lets a tenant temporarily exceed the limit up to four times per day for at most one hour each time, and excessive use blocks the buffer temporarily or permanently. Microsoft Learn does not say how the buffer interacts with per-group reservations.
 
 ## Cost and licensing
 
-**Licence.** The create provisioning policies page states that you must have Windows 365 Flex licences to create a provisioning policy for Windows 365 Flex Cloud PCs. The What is Windows 365 Flex page says that in Dedicated mode a single licence lets you provision up to three Cloud PCs and provides one concurrent session, and its planning table gives the Dedicated-mode maximum as the tenant's purchased Windows 365 Flex licences, excluding licences used for Shared-mode Cloud PCs. If all 10 licences are available for Dedicated mode, 10 licences allow up to 30 Cloud PCs, of which 10 can be active at a time.
+**Licence.** The create provisioning policies page states that you must have Windows 365 Flex licences to create a provisioning policy for Windows 365 Flex Cloud PCs. The What is Windows 365 Flex page says that in Dedicated mode a single licence lets you provision up to three Cloud PCs and provides one concurrent session. A Dedicated assignment is limited to its reserved concurrency, or, without a reservation, shares the remaining concurrency for its Cloud PC size after Dedicated reservations and Shared-mode allocations. The concurrency buffer can temporarily allow additional connections. For example, with 10 licences of the same Cloud PC size, all available for Dedicated mode and no assignment reservations, you can provision up to 30 Dedicated Cloud PCs with up to 10 connected users at a time, excluding temporary concurrency-buffer use.
 
 **Meter.** The reservation divides licences the tenant already holds; Microsoft Learn describes no meter for it.
 
@@ -225,7 +229,7 @@ The per-group reservation is set in the Intune admin centre only. Microsoft Grap
 
 ## Open questions
 
-- When all licences reserved for a group are in use, can its members draw on the tenant's unreserved licences, or are they blocked? Watch the create provisioning policies page.
+- Microsoft documents that Dedicated assignments with reserved sessions cannot borrow unused connections from other assignments or the remaining unallocated concurrency limit. See [Concurrency management](https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex#concurrency-management).
 - Does the concurrency buffer apply within each group's reservation or only to the tenant-wide limit? Watch the Concurrency buffer page.
 - Will Microsoft Graph expose the per-group licence count so reservations can be scripted? Watch the cloudPcProvisioningPolicyAssignment reference.
 - Does the Windows 365 Flex concurrency alert fire per group assignment or only for the tenant? Watch the Alerts in Windows 365 page.
@@ -237,15 +241,11 @@ cost: Low. It works within the Windows 365 Flex licences a Dedicated-mode policy
 impact: Low. Endpoint administrators configure it; Flex users notice only if their group's share is set too low and they cannot connect at peak times.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing, second paragraph; Cost and licensing: Licence / licensing: The Dedicated-mode maximum, including the cited planning table's maximum, is the tenant's purchased Flex licences minus Shared-mode licences. | Found: Maximum active connections are limited by | The assignment's reserved concurrency, or the remaining concurrency for that Cloud PC size if no reservation is configured. | Fix: Replace the maximum statement in both paragraphs with: 'A Dedicated assignment is limited to its reserved concurrency, or, without a reservation, shares the remaining concurrency for its Cloud PC size after Dedicated reservations and Shared-mode allocations. The concurrency buffer can temporarily allow additional connections.' Cite https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
-- [contradicted, blocker] Why it matters, first and second paragraphs / licensing: Without reservations every Dedicated-mode Cloud PC in the tenant competes for one shared session pool across all groups. | Found: Assignments without reserved sessions: Cloud PCs in these Dedicated assignments all share the unallocated concurrency limit. This shared limit is based on purchased licenses of the same Cloud PC size, minus Dedicated reservations and Shared-mode allocations. | Fix: Replace the first sentence of Why it matters with 'Without reservations, Dedicated assignments of the same Cloud PC size share the available concurrency for that size, excluding Shared-mode allocations.' Replace 'the tenant continues to share its sessions across all groups' with 'assignments without reservations continue to share the remaining concurrency for their Cloud PC size'. Cite https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
-- [contradicted, blocker] Cost and licensing: Licence, worked example / licensing: If all ten licences are available for Dedicated mode, they allow thirty Cloud PCs with ten active at a time without further qualifications. | Found: if you purchase 10 licenses of the same size, all 10 are available for Dedicated mode, and you haven't reserved sessions for any assignments, you can provision up to 30 Dedicated Cloud PCs, with up to 10 connected users at a time. | Fix: Replace the example with: 'For example, with 10 licences of the same Cloud PC size, all available for Dedicated mode and no assignment reservations, you can provision up to 30 Dedicated Cloud PCs with up to 10 connected users at a time, excluding temporary concurrency-buffer use.' Cite https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
-- [contradicted, blocker] Open questions, first bullet / absence: Whether a reserved group's members can use the unreserved pool when their reserved sessions are exhausted remains undocumented. | Found: Assignments with reserved sessions: Cloud PCs in the assignment share its reserved number of connections. They can't borrow unused connections from other assignments or the remaining unallocated concurrency limit. | Fix: Replace the first Open questions bullet with: 'Microsoft documents that Dedicated assignments with reserved sessions cannot borrow unused connections from other assignments or the remaining unallocated concurrency limit. See Concurrency management: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex#concurrency-management.' Keep the separate question about buffer allocation. | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Intune Create policy route through Dedicated and Assignments > Assignment > Number of licenses reaches the reservation control. | Found: On the General page, enter a Name and Description (optional) for the new policy. ... For Number of licenses, enter the number of licenses that you want to reserve for the group. | Fix: Insert the General heading after Create policy in controls[0].ui.path and the rendered path: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Assignment > Number of licenses'. Retain the note describing Select groups and Select one > Available sizes. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: Intune Tenant administration > Cloud PC Alerts > Alert rules > rule reaches the alert configuration page. | Found: Select a rule from the list. ... On the System rule page, make any changes that you want in the Conditions, Settings, and Notifications sections. | Fix: Complete controls[2].ui.path and the rendered path as 'Tenant administration > Cloud PC Alerts > Alert rules > rule > System rule > Settings'. Retain the note that Conditions and Notifications are also edited on that page. | Source: https://learn.microsoft.com/windows-365/enterprise/alerts
-- [supported, minor] Risk assessment: Change & support, first bullet / behaviour: Microsoft's documented remedies include redistributing licences across Entra group assignments. | Found: For Dedicated mode, use the session length information to identify sessions to end or Cloud PCs to restart, and review the available licenses and any configured reservations. | Fix: Narrow the attribution to the current guidance: replace 'the documented remedies include restarting Cloud PCs, redistributing licences across the Entra group assignments and buying more licences' with 'Microsoft advises using session length information to identify sessions to end or Cloud PCs to restart, and reviewing available licences and configured reservations'. Cite https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs. | Source: https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs
+- [supported, minor] controls[0].ui / admin-path: The printed Intune provisioning-policy creation route reaches the Dedicated assignment's Number of licenses control. | Found: On the General page ... Choose Experience type ... Choose a License type ... select a Windows 365 Flex type ... On the Assignments page ... Under Assignment ... For Number of licenses | Fix: Include the General page heading and incorporate the group/size selection currently in the note: Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Dedicated > Assignments > Select groups > group > Select one > Available sizes > size > Assignment > Number of licenses. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
+- [supported, minor] controls[2].ui / admin-path: Tenant administration > Cloud PC Alerts > Alert rules > rule reaches the rule configuration page. | Found: Tenant administration > Cloud PC Alerts > Alert rules. ... Select a rule from the list. ... On the System rule page, make any changes that you want in the Conditions, Settings, and Notifications sections. | Fix: Complete the path to the setting: Tenant administration > Cloud PC Alerts > Alert rules > rule > System rule > Settings. Keep the existing note identifying Conditions and Notifications for thresholds and delivery. | Source: https://learn.microsoft.com/windows-365/enterprise/alerts
+- [supported, minor] controls[3].api / command: POST /beta/deviceManagement/virtualEndpoint/reports/getFrontlineReport retrieves Frontline usage reports without changing concurrency. | Found: Get the Windows 365 Frontline reports, such as real-time or historical data reports. ... POST https://graph.microsoft.com/beta/deviceManagement/virtualEndpoint/reports/getFrontlineReport ... reportName | String | Specifies the report name. | Fix: Add to controls[3].note: 'The request body uses reportName to select the report; the reference example uses frontlineLicenseUsageReport.' Keep the existing read-only and UI-permissions notes. | Source: https://learn.microsoft.com/graph/api/cloudpcreports-getfrontlinereport?view=graph-rest-beta
+- [unsupported, minor] Cost and licensing: Indirect costs / behaviour: The Connected Flex Cloud PCs report page lists purchasing more licences among the ways to unblock users whose reserved share is insufficient. | Found: Searched: "Windows 365" "reserved" "purchase" "licenses" "unblock". Read the connected report and Flex introduction. The report advises reviewing available licences and reservations; its general purchase advice does not specifically prescribe buying to fix reserved shares. | Fix: Narrow the attributed advice: 'For Dedicated mode, Microsoft advises reviewing available licences and configured reservations. The report's concurrent connection history can help decide whether to purchase more licences.' The report states this at https://learn.microsoft.com/windows-365/enterprise/report-connected-windows-365-flex-cloud-pcs.
 -->

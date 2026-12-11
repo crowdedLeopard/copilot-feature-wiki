@@ -94,18 +94,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 60
+  confirmed: 59
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e95997ca192ab668115106649e15161b"
 ---
 
@@ -195,9 +197,11 @@ cost: Low. Microsoft publishes no separate licence or meter for citations; they 
 impact: Medium. Word users on Windows who draft with Copilot from referenced sources see citations in the generated text; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance guidance: At rollout; controls[0].note / licensing: Administrators are told to create the DLP policy if they decide to exclude labelled items, without the required E5 tenant-license qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: - **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' to controls[0].note and qualify the At rollout instruction with that requirement. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. This qualifies the optional DLP control, not the citation feature's own entitlement. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Purview route reaches the Copilot DLP policy location through the Custom policy template. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend the route, which stops early on the correct policy page, to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page documents that condition for excluding labelled items. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] Cost and licensing: Licence; sources: License options for Microsoft Copilot / licensing: Eligible base plans for the add-on are listed on the License options for Microsoft Copilot page. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. ### Commercial | License family | Eligible plans | | Fix: Remove the final sentence of the Licence paragraph about the eligible base-plan list and rename the cited licensing source to 'What you need to use Microsoft Copilot'. The search excerpt still contains the list, but fresh fetches of both licensing URLs show the renamed article without it and state that Copilot can also be purchased without a qualifying Microsoft 365 subscription. | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Microsoft Purview route reaches the Copilot DLP policy location through Custom > Custom policy. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Extend the route, which stops before the label condition, to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels'. The cited page documents adding a rule and this condition. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Cost and licensing: Licence; sources: License options for Microsoft Copilot / licensing: The License options for Microsoft Copilot page lists eligible base plans for the add-on. | Found: The following plans are eligible prerequisite licenses for Microsoft Copilot. ### Commercial | License family | Eligible plans| | Fix: Remove the final sentence of the Licence paragraph about the eligible base-plan list and rename this source 'What you need to use Microsoft Copilot'. The search excerpt still lists plans, but fresh fetches of both licensing URLs show the renamed article without the list and state: 'You can also purchase Microsoft 365 Copilot without a qualifying Microsoft 365 subscription.' | Source: https://learn.microsoft.com/copilot/plan/copilot-license-options#microsoft-copilot-licenses
 -->

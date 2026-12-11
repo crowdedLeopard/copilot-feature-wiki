@@ -102,18 +102,20 @@ changes:
     note: "New briefing: planned referencing of files, people, emails and meetings when drafting on a selection in Word for Mac, with licence, DLP and Mac privacy-preference controls."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 57 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 57 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 57
+  confirmed: 56
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8e7a0c1032a07c57959e9400a8454a88"
 ---
 
@@ -205,10 +207,14 @@ cost: Low. No meter is documented for Copilot in Word; the known cost is admin t
 impact: Medium. People who draft with Copilot in Word for Mac get a new way to add context to a rewrite; nobody else sees a change.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Risk assessment: Data exposure; Cost and licensing; Governance guidance: Before rollout / applicability: Administrators can configure the recommended sensitivity-label DLP exclusion for Copilot in Word, without the briefing stating an E5 prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: | Fix: Add to controls[1].note and the first DLP recommendation: "The tenant must have an E5 license to configure Content contains > Sensitivity labels for this location." Replace the last sentence of Indirect costs with: "Microsoft states that the tenant must have an E5 license to configure this sensitivity-label DLP control." Keep the existing DLP source link. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment; Governance guidance: At rollout / behaviour: Opening a file in Word with a DLP-blocked sensitivity label disables Copilot skills in the app. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience. | Fix: After the sentence about disabled skills, add: "Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience." Keep the test recommendation focused on drafting from the open file. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Purview route reaches the Copilot DLP location but stops before configuring the sensitivity-label restriction. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the existing route and append ' > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. The cited page's sensitivity-label section and supported conditions/actions table give the remaining condition and action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [supported, minor] controls[2].ui; Governance controls / admin-path: The Cloud Policy route reaches the connected-experiences setting for Mac, with the Policy configurations page heading omitted. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. | Fix: Use 'Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. Keep the existing Mac privacy docs link, which supplies the setting itself; Cloud Policy overview is already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Risk assessment: Data exposure; Governance guidance: At rollout / behaviour: Opening a file with a DLP-blocked sensitivity label in Word disables Copilot skills. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked | Fix: After the disabled-skills sentence add: "Certain experiences that do not reference file content or use large language models are not currently blocked." Keep the At rollout test focused on drafting from the open file. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] Cost and licensing: Meter; rationale: cost / absence: No meter is documented for Copilot in Word drafting. | Found: Searched: Copilot Word drafting usage based billing meter references selection; Copilot Word models usage based billing drafting Copilot Credits. Read Copilot and billing overviews; no selection-drafting meter found, but billing lists metered Office models. | Fix: Narrow the Meter paragraph to: "The overview ties usage-based billing to Cowork, Code and Autopilot. Microsoft's billing overview also lists models with usage-based billing in Copilot Chat and Office; no meter specific to this selection-referencing option is published." Cite https://learn.microsoft.com/copilot/plan/usage-based-billing-overview-copilot-credits. Change the rationale's first sentence to: "Low. No meter specific to this selection-referencing option is published; the known cost is admin time and user guidance."
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed Purview route reaches the Copilot DLP location, but stops before its sensitivity-label condition and processing restriction. | Found: Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Use the complete route: "Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content". Retain the existing docs link. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[2].ui; Governance controls / admin-path: The Cloud Policy route reaches the Mac connected-experiences setting, with the Policy configurations heading omitted. | Found: Under Customization, select Policy Management. 2. On the Policy configurations page, select Create. | Fix: Use "Customization > Policy Management > Policy configurations > Create > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content". Keep the existing Mac privacy docs link, which supplies the setting itself; the Cloud Policy overview is already cited. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Governance controls / behaviour: Cloud Policy settings apply when the Office app is restarted. | Found: Policies from Cloud Policy are applied only when the Office app is restarted. | Fix: Add the qualification from the same paragraph: "Some policies related to privacy controls apply without restarting Office apps." | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
 -->

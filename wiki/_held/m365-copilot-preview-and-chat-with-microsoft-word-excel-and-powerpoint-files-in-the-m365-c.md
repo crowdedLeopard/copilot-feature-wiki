@@ -93,18 +93,20 @@ changes:
     note: "New briefing: Word, Excel and PowerPoint files open in a preview with Copilot Chat in the Microsoft Copilot app on iPhone; launched, no feature-specific admin switch documented."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
+  claims: 44
   confirmed: 42
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "6700ae044bdb3c942e84854a4b805f38"
 ---
 
@@ -199,9 +201,11 @@ cost: Low. Copilot Chat needs an eligible Microsoft 365 licence, and Microsoft s
 impact: Medium. iPhone users of the Microsoft Copilot app who open Office files see the new preview with chat; other platforms are not part of this item.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].note; Risk assessment: Data exposure; Governance guidance: Before rollout; Cost and licensing / licensing: Administrators can configure the recommended sensitivity-label DLP processing restriction, with no tenant E5 prerequisite stated. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: - Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to controls[2].note and the Licence paragraph: 'Your tenant must have an E5 licence to configure the Content contains > Sensitivity labels DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Qualify the Before rollout DLP configuration bullet with this prerequisite. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The Purview route through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path reaches the correct policy page but stops before configuring the labelled-file restriction. Prepend this sentence to controls[2].note: 'The UI path ends at policy location selection; configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: The checklist names controls that are not represented in the controls table. | Found: apply Tenant Restrictions if not; Review DLP alerts and policy matches for the Copilot location. The controls table has rows for Integrated Apps blocking, self-install availability, labelled-file processing and the absent preview switch. | Fix: The checklist steps to apply Tenant Restrictions and review DLP alerts/policy matches have no corresponding controls-table rows. Remove those two checklist bullets; retain the existing explanatory Tenant Restrictions text and link elsewhere. Do not add rows as part of this correction.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview path through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork reaches the policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. 3. Select the Custom template, then Custom policy. 4. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Append to controls[2].note: 'The UI path ends at policy location selection; add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' Keep the existing path. Apply the same note in the rendered table. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, minor] Governance guidance: Before rollout; After rollout / consistency: Every control the governance checklist asks administrators to apply or review is represented in the controls table. | Found: apply Tenant Restrictions if not; Review DLP alerts and policy matches for the Copilot location. The controls table lists app blocking, self-install availability, labelled-file processing and the absent preview switch, but neither checklist control. | Fix: Remove the Before rollout bullet beginning 'Decide whether personal accounts may use the Copilot app on managed iPhones' and the After rollout bullet beginning 'Review DLP alerts and policy matches'. Keep the existing explanatory Tenant Restrictions text and link elsewhere; do not add control rows.
 -->

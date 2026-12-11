@@ -52,7 +52,7 @@ controls:
     scope: "app"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to"
+      path: "Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to"
       docs: "https://learn.microsoft.com/intune/app-management/protection/create-policy"
     api:
       kind: "graph"
@@ -61,7 +61,7 @@ controls:
     note: "Covers the whole Microsoft Copilot app, not Create alone. The request body sets apps. Data protection settings are set on later pages; the policy applies once assigned to user groups."
 confidence: "low"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-11"
 roadmapModified: "2026-06-09T23:15:32"
 changes:
   - date: "2026-12-03"
@@ -70,24 +70,28 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: removed the unsupported claim that the chat prompt replaces earlier Create screens, narrowed what Copilot Chat (Basic) can use, added the Basics step to the Intune path, and removed the save-copies checklist step."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 46
-  confirmed: 43
-  unconfirmed: 1
+  confirmed: 44
+  unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "68ff096895c98759c65ee8d606a800a4"
+  attempts: 2
+  hash: "fb324517b198cbf69d83bf2a4357a817"
 ---
 
 ## What's changing
 
-In the Create experience of the Microsoft 365 Copilot app on iPhone and iPad, users start a new document by describing it to Copilot in a chat prompt, rather than through the previous Create screens. Microsoft has since renamed the app: its Copilot overview says "The Microsoft 365 Copilot app is now called Microsoft Copilot".
+In the Create experience of the Microsoft 365 Copilot app on iPhone and iPad, users start a new document by describing it to Copilot in a chat prompt. Microsoft has since renamed the app: its Copilot overview says "The Microsoft 365 Copilot app is now called Microsoft Copilot".
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description: "users will see a chat-centered experience to create documents, enabling them to describe the document they want to create in a prompt." The roadmap item does not say which document types Create produces this way, where the finished document is saved, or what happens to documents created before the change.
 
@@ -95,14 +99,14 @@ The roadmap item is **Launched** and in **General Availability**, with a target 
 
 ## Why it matters
 
-This is a change to the user interface of a tool people already have, not a new capability for administrators to switch on. The roadmap says users "will see" the chat-centred experience, and Microsoft's Copilot settings page says built-in Create features are not configured individually, so iPhone and iPad users of Create have it without an administrator doing anything. Expect questions from users who learned the earlier Create screens, and update any mobile how-to material that shows them.
+This is a change to the user interface of a tool people already have, not a new capability for administrators to switch on. The roadmap says users "will see" the chat-centred experience, and Microsoft's Copilot settings page says built-in Create features are not configured individually, so iPhone and iPad users of Create have it without an administrator doing anything. Expect questions about the prompt-first flow, and update mobile how-to material for Create.
 
 The governance questions are the ones that already apply to Copilot on a managed phone: whether the Microsoft Copilot app is under an Intune app protection policy, and what that policy lets users do with the documents they produce.
 
 ## Risk assessment
 
 **Data exposure**
-- Users can type or paste work content into the prompt that describes the document. Microsoft has not described what Create on iOS can read beyond the prompt; the Copilot overview says Copilot Chat (Basic) uses organisational content only when the user provides it with the prompt.
+- Users can type or paste work content into the prompt that describes the document. Microsoft has not described what Create on iOS can read beyond the prompt; the Copilot overview says Copilot Chat (Basic) can use organisational content explicitly provided with a prompt.
 - Where the generated document is stored is not documented for this feature. On unmanaged or personal devices, the Intune app protection policy targeting Microsoft Copilot on iOS is the documented control over saving and sharing org data from the app (controls table).
 
 **Security & identity**
@@ -112,7 +116,7 @@ The governance questions are the ones that already apply to Copilot on a managed
 - No change documented: the user describes a document and Copilot drafts it; the roadmap describes no action taken without the user.
 
 **Change & support**
-- Users who know the earlier Create screens will meet a prompt-first flow on iPhone and iPad only; other platforms are not part of this roadmap item, so expect the experience to differ between a user's phone and desktop.
+- Other platforms are not part of this roadmap item.
 
 ## Cost and licensing
 
@@ -132,11 +136,10 @@ The governance questions are the ones that already apply to Copilot on a managed
 
 ### Before rollout
 - Confirm with the mobile team whether an Intune app protection policy targets Microsoft Copilot on iOS (Microsoft Intune admin center > Apps > Protection).
-- Decide, for unmanaged iPhones and iPads, whether users may save copies of org data from Microsoft Copilot, and set that in the app protection policy.
 
 ### At rollout
 - Tell iPhone and iPad users that Create now starts from a chat prompt describing the document they want.
-- Replace screenshots of the earlier Create screens in mobile how-to guides.
+- Update mobile how-to guides to describe the prompt-first flow.
 
 ### After rollout
 - Test where a document created through Create on iOS is saved, and whether the app protection policy treats it as org data, before relying on the policy for these files.
@@ -150,7 +153,7 @@ The governance questions are the ones that already apply to Copilot on a managed
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Separate on/off switch for the chat-centred Create experience</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft's Copilot settings page says built-in Create features aren't configured individually.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which apps an iOS/iPadOS app protection policy targets, such as Microsoft Copilot</strong><br><small>App</small><br><small class="controls__note">Covers the whole Microsoft Copilot app, not Create alone. The request body sets apps. Data protection settings are set on later pages; the policy applies once assigned to user groups.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Apps › Target policy to <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which apps an iOS/iPadOS app protection policy targets, such as Microsoft Copilot</strong><br><small>App</small><br><small class="controls__note">Covers the whole Microsoft Copilot app, not Create alone. The request body sets apps. Data protection settings are set on later pages; the policy applies once assigned to user groups.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Basics › Apps › Target policy to <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/managedAppPolicies/{managedAppPolicyId}/targetApps</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-managedapppolicy-targetapps?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -172,9 +175,6 @@ impact: Medium. Anyone who uses Create in the Microsoft Copilot app on iPhone or
 <!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / behaviour: The chat prompt replaces previous Create screens used to start documents. | Found: Searched: '"Create" "Copilot" "iPhone" "previous"' and '"Copilot" "Create" "iPhone" "documents" "chat-centered"'; opened 2025 release notes and searched Create screens, Create experience, chat.centered, describe the document and 500632; no matching history. | Fix: Remove 'rather than through the previous Create screens'. Replace 'Expect questions from users who learned the earlier Create screens' with 'Expect questions about the prompt-first flow'. Replace the Change & support bullet with 'Other platforms are not part of this roadmap item.' Replace the screenshot bullet with 'Update mobile how-to guides to describe the prompt-first flow.'
-- [contradicted, blocker] Risk assessment: Data exposure, first bullet / behaviour: Copilot Chat (Basic) uses organisational content only when the user provides it with the prompt. | Found: Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it instead of requiring you to copy and paste information or upload a file. | Fix: Replace 'the Copilot overview says Copilot Chat (Basic) uses organisational content only when the user provides it with the prompt' with 'the Copilot overview says Copilot Chat (Basic) can use organisational content explicitly provided with a prompt'. The same section also lists open-app content and pay-as-you-go work-data agents, so do not present prompt-supplied content as its exclusive data source. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: App targeting is reached in Microsoft Intune admin center through Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to. | Found: Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... On the Basics page ... Select Next to display the Apps page. ... In the Target policy to dropdown box | Fix: Use 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to' in controls[1].ui.path and the matching table cell. Basics is a wizard page passed on the documented route; the existing path's selected steps are correct. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to configure saving copies of organisational data has a corresponding controls-table row. | Found: Checklist: 'whether users may save copies of org data ... and set that in the app protection policy.' Table: 'Which apps an iOS/iPadOS app protection policy targets'; note: 'Data protection settings are set on later pages'. | Fix: Remove the Before rollout bullet beginning 'Decide, for unmanaged iPhones and iPads'. The table documents app targeting, not the saving restriction that bullet tells administrators to configure; retain the After rollout document-classification test.
+- [contradicted, blocker] front matter: licensing.model and notes; Cost and licensing; rationale: cost / licensing: The feature's licensing model is included on the basis of baseline Copilot Chat entitlement with eligible Microsoft 365 licenses. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Set licensing.model to 'add-on'. Replace the licensing notes and the Licence bullet with: 'AI-powered features in the Search and Create modules require a Microsoft 365 Copilot license. Microsoft's Copilot overview describes Microsoft 365 Copilot (Premium) as the add-on licensed experience. No separate licence specific to this interface change is published.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot alongside the overview. In the cost rationale, replace the baseline Chat entitlement premise with 'AI-powered Create features require a Microsoft 365 Copilot license; this change redesigns the interface for existing Create users.' | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing; Open questions: licence tiers / absence: Microsoft has not published whether access to chat-centred Create differs between baseline Chat users and Premium users. | Found: AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license. | Fix: Replace the tier-uncertainty sentence in the licensing notes and Cost and licensing with: 'Microsoft's service description requires a Microsoft 365 Copilot license for AI-powered Create features.' Cite https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot. Replace the second Open questions bullet with: 'Can chat-centred Create on iOS draw on organisational content beyond the prompt?' Do not present baseline Copilot Chat access as establishing entitlement to Create. | Source: https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot
 -->

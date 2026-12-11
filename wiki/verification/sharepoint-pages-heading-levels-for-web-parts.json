@@ -2,40 +2,33 @@
   "slug": "sharepoint-pages-heading-levels-for-web-parts",
   "roadmapId": 387500,
   "title": "SharePoint pages: page authors choose the heading level for web parts",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-11",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-11",
-    "reasons": [
-      "2 blocking findings (claims 18, 25)",
-      "4 major findings"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 36,
-    "confirmed": 30,
-    "unconfirmed": 5,
-    "contradicted": 1,
-    "blocker": 2,
-    "major": 4,
-    "minor": 3
+    "claims": 32,
+    "confirmed": 32,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold. The briefing overstates the Pages setting as controlling who can create pages and promises that readers notice changes only after an author uses the option, although effects on existing pages remain undocumented. Its assurances about unchanged data access, permissions and autonomous behaviour also go beyond the evidence.",
+  "summary": "The briefing passes: its launch details match the roadmap, and its licensing and page-creation statements match Microsoft documentation. Searches found no heading-level admin switch or published default, and the briefing keeps those gaps distinct from the author's choice to use the option.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope; Risk assessment; rationale: impact",
+      "where": "title; summary; What's changing; Scope; Risk assessment; rationale: risk and impact",
       "type": "record",
-      "claim": "Page authors can choose the heading level for web parts when authoring SharePoint pages.",
+      "claim": "Page authors can choose the heading level a web part uses while authoring a page.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When authoring pages, this will create the ability to choose heading level for webparts to help define the hierarchy of information on a page.",
@@ -46,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap describes heading-level selection as helping define the page's information hierarchy.",
+      "claim": "Choosing web part heading levels helps define the hierarchy of information on a page.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "to help define the hierarchy of information on a page.",
@@ -77,9 +70,9 @@
     },
     {
       "n": 5,
-      "where": "front matter: products; What's changing; Scope",
+      "where": "front matter: products; title; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap product is SharePoint.",
+      "claim": "The feature belongs to SharePoint.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"products\": [\"SharePoint\"]",
@@ -101,7 +94,7 @@
       "n": 7,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability as a release phase.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -110,6 +103,17 @@
     },
     {
       "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap also lists Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: clouds; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -120,7 +124,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -131,10 +135,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 11,
       "where": "front matter: roadmapModified",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-03-24T23:15:57.",
+      "claim": "The roadmap record's modification timestamp is 2026-03-24T23:15:57.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2026-03-24T23:15:57\"",
@@ -142,184 +146,19 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 12,
       "where": "front matter: defaultState",
       "type": "default",
-      "claim": "The capability is user-opt-in: page authors choose to use it.",
+      "claim": "The capability is user-opt-in: an author chooses to use the heading-level option.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When authoring pages, this will create the ability to choose heading level for webparts",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[0] (ui and api); summary; Governance controls; changes",
-      "type": "absence",
-      "claim": "No tenant-wide admin UI or automation switch specifically governing the heading-level option is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint heading level web parts tenant admin default; Set-SPOTenant Set-SPOSite heading level web parts Microsoft Graph. Opened Allow users to create modern pages, Set-SPOTenant (no heading matches), and Graph sitePage/webPart references; no feature-specific tenant switch found.",
+      "quote": "When authoring pages, this will create the ability to choose heading level for webparts. Searched: SharePoint \"heading\" \"admin center\"; SharePoint \"heading\" \"Set-SPOTenant\" \"Set-SPOSite\". No heading-level enablement switch found in Pages settings or either cmdlet reference.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "No site setting specifically governing this heading-level option is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Set-SPOTenant Set-SPOSite heading level web parts Microsoft Graph. Opened Set-SPOSite and searched its full reference for heading (no matches); also read Allow users to create modern pages and Graph sitePage, standardWebPart and webPartData.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].note; Governance controls",
-      "type": "behaviour",
-      "claim": "The documented Pages settings concern modern page creation and commenting, rather than heading levels.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Select Pages. Select or clear Allow users to create new modern pages. ... You can also select to allow or prevent commenting on modern pages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No Microsoft Learn description of the page-author heading-level feature was found at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint web parts heading levels author choose default existing pages heading accessibility; SharePoint headingLevel. Read Titles and descriptions for SharePoint web parts, Authoring pages in a SharePoint site and IPropertyPaneHeadingProps; none describes the roadmap's authoring feature.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated the web part heading level used when the author leaves the choice alone.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint heading levels web parts default. Read Titles and descriptions for SharePoint web parts, IPropertyPaneHeadingProps and heading passages in Create and use modern pages; no default for this feature was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing; Why it matters; Risk assessment; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether this change affects headings on existing pages.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Titles and descriptions for SharePoint web parts, Authoring pages and heading passages in Create and use modern pages; no existing-page migration behaviour was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "Readers notice changes only where authors explicitly use the heading-level option.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint heading levels web parts default; SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Authoring pages and Titles and descriptions; none guarantees unchanged rendering without author selection.",
-      "severity": "blocker",
-      "fix": "Remove 'The value comes only where authors use the option' and replace 'readers notice only where authors use it' in the impact rationale with 'Microsoft has not stated whether existing page headings change'. Keep user-opt-in for the authoring choice; it does not establish existing-page behaviour."
-    },
-    {
-      "n": 19,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Heading levels provide an outline or hierarchy for page content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings",
-      "quote": "Within a landmark, and in some cases outside one, annotate sub-sections as headings using a logical level hierarchy. That hierarchy helps users build a mental model of scope and depth while they navigate.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings to sources for the general explanation of heading hierarchy."
-    },
-    {
-      "n": 20,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "People using assistive technology can navigate content by headings.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings",
-      "quote": "Most screen readers expose dedicated commands for landmark navigation and heading navigation, including next/previous traversal and, where supported, filtering by heading level.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings for the screen-reader navigation statement."
-    },
-    {
-      "n": 21,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Headings help people scan and read SharePoint page content.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/sharepoint/information-architecture-modern-experience#levels-of-navigation",
-      "quote": "Since we know that most readers don't read every word on a web page or even scroll to the bottom, you need to pay attention to how you present information on each page. ... Use sections, headings, and bullets to make your pages easier to read.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/sharepoint/information-architecture-modern-experience to sources for the statement about making page content easier to scan and read."
-    },
-    {
-      "n": 22,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The heading-level option reads no new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint heading new data permissions; SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Titles and descriptions, Authoring pages and Graph webPartData; none states this feature's data-access behaviour.",
-      "severity": "major",
-      "fix": "Remove 'and reads no new data' from Data exposure and 'it reads no new data' from the risk rationale. The roadmap establishes heading selection, not a data-access guarantee."
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "The change does not alter who can edit a page.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint heading new data permissions. Read the permission-level search excerpts, Allow users to create modern pages, Create and use modern pages and Authoring pages; they describe general permissions, not whether this feature changes them.",
-      "severity": "major",
-      "fix": "Remove the assurance that this change does not alter who can edit pages, and remove 'grants no new access' from the risk rationale. The published roadmap does not describe permission changes."
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "The change does not alter who can view a page.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint heading new data permissions. Read permission-level search excerpts, Create and use modern pages and Authoring pages; no passage states this feature leaves viewing permissions unchanged.",
-      "severity": "major",
-      "fix": "Remove the assurance that the feature does not alter who can view a page; do not replace it with a claim of changed permissions. General page-access documentation does not establish the feature-specific guarantee."
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Security & identity",
-      "type": "applicability",
-      "claim": "Who can create pages is governed by the existing SharePoint admin center Pages settings.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
-      "quote": "Preventing users from creating modern pages hides the following options: ... Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
-      "severity": "blocker",
-      "fix": "Replace 'Who can create pages stays under the existing Pages settings in the SharePoint admin center' with 'The SharePoint admin center Pages setting hides certain page-creation entry points; Microsoft notes that users can still add pages from other modern pages or modern web parts such as News.' Keep the existing cited source."
-    },
-    {
-      "n": 26,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Nothing runs on its own as part of this change.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Authoring pages and Titles and descriptions; the authoring choice is described, but no source rules out automatic processing or changes.",
-      "severity": "major",
-      "fix": "Replace 'No change: nothing runs on its own; an author sets the level while editing' with 'The roadmap describes an author choosing the heading level while authoring a page.'"
-    },
-    {
-      "n": 27,
-      "where": "front matter: licensing.model and licensing.notes; rationale: cost",
+      "where": "front matter: licensing.model",
       "type": "licensing",
       "claim": "The licensing model is included as an option inside the already licensed SharePoint product.",
       "status": "supported",
@@ -329,10 +168,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 14,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Users need to be assigned a licence that includes SharePoint to access SharePoint.",
+      "claim": "Users need to be assigned a licence that includes SharePoint.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
       "quote": "To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.",
@@ -340,65 +179,186 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Cost and licensing",
-      "type": "availability",
-      "claim": "The SharePoint service description lists Pages and Web parts among features available across Small Business, Enterprise, Education, GCC, GCC-High and DOD plans.",
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Pages and Web parts are SharePoint features listed across Small Business, Enterprise, Education, GCC, GCC-High and DOD plans.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
-      "quote": "Unless otherwise noted, the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint ... Page approval and Pages ... Web parts",
+      "quote": "the following table lists the major features available across all plans (Small Business, Enterprise, Education, GCC, GCC-High, and DOD Plans) that include SharePoint",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a licence requirement specific to web part heading levels.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint heading levels web parts license pricing meter. Opened SharePoint service description and IPropertyPaneHeadingProps; the former states the product licence, with no heading-level-specific requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter specific to web part heading levels is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint heading levels web parts license pricing meter. Read the SharePoint service description and search results, including Billing meters for SharePoint Embedded; no meter for this authoring option was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this roadmap feature's authoring behaviour as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"heading level\" \"web parts\"; SharePoint web part heading levels default existing pages custom SPFx headingLevel. Opened all cited Learn pages; results documented surrounding pages and a preview property-pane API, not this authoring feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated which heading level is used when an author leaves the choice alone.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"heading level\" \"default\"; SharePoint web part heading levels default existing pages custom SPFx headingLevel. Opened IPropertyPaneHeadingProps and the cited SharePoint pages documentation; no default for this option was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Risk assessment; Open questions; rationale: impact",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether this change alters headings on existing pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint web part heading levels default existing pages custom SPFx headingLevel; SharePoint \"heading level\" \"default\". Read the roadmap, cited SharePoint pages documentation and IPropertyPaneHeadingProps; no existing-page migration behaviour was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Headings provide an outline through a logical hierarchy of sections and subsections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings",
+      "quote": "annotate sub-sections as headings using a logical level hierarchy. That hierarchy helps users build a mental model of scope and depth while they navigate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Heading structure helps people scan and read SharePoint pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/information-architecture-modern-experience",
+      "quote": "Use sections, headings, and bullets to make your pages easier to read.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "People using assistive technology can navigate by headings and their levels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings",
+      "quote": "Most screen readers expose dedicated commands for landmark navigation and heading navigation, including next/previous traversal and, where supported, filtering by heading level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Preventing modern page creation through the Pages setting hides certain page-creation entry points.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Preventing users from creating modern pages hides the following options: ... On the Site Pages and Site contents pages > New > Page. ... Settings > Add a page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Users can still add pages from other modern pages or modern web parts such as News.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The documented SharePoint admin center Pages choices cover modern page creation and commenting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages",
+      "quote": "Select Pages. ... Select or clear Allow users to create new modern pages. ... You can also select to allow or prevent commenting on modern pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0].ui and controls[0].api; summary; controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant-wide UI or automation switch for the web part heading-level option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"heading\" \"admin center\"; SharePoint \"heading\" \"Set-SPOTenant\" \"Set-SPOSite\". Opened Allow users to create modern pages; searched full Set-SPOTenant and Set-SPOSite references for heading and headingLevel, finding no matches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no site-level setting for this heading-level option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint \"heading\" \"Set-SPOTenant\" \"Set-SPOSite\"; SharePoint web parts heading levels headingLevel tenant admin switch default existing pages licensing. Opened Allow users to create modern pages and searched Set-SPOSite for heading and headingLevel; no setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope: Custom web parts; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether custom SharePoint Framework web parts get the same author-facing heading-level choice.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: SharePoint web part heading levels default existing pages custom SPFx headingLevel. Opened IPropertyPaneHeadingProps and read SPFx overview and customization results; the preview property-pane property does not establish this same author-facing choice.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "No licence specific to the heading-level option is published.",
+      "where": "Open questions: custom SharePoint Framework web parts",
+      "type": "behaviour",
+      "claim": "IPropertyPaneHeadingProps lists headingLevel as the heading level of the webpart title header.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint heading levels web parts licence meter pricing. Read SharePoint service description, including Available plans and the Pages/Web parts feature entries; no heading-level-specific licence was found.",
+      "source": "https://learn.microsoft.com/javascript/api/sp-property-pane/ipropertypaneheadingprops",
+      "quote": "Heading level of the webpart title header.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "No meter specific to the heading-level option is published.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint heading levels web parts licence meter pricing. Read SharePoint service description and the returned Billing meters excerpt (SharePoint Embedded transactions, egress and agent messages); no meter for page-heading selection was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Scope: Custom web parts; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not stated whether custom SharePoint Framework web parts receive the same author-facing heading-level choice.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint heading levels web parts custom; SharePoint headingLevel. Read IPropertyPaneHeadingProps, SPFx v1.19.0 release notes and Make your SharePoint client-side web part configurable; none establishes the same author-facing choice for custom web parts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "IPropertyPaneHeadingProps lists a headingLevel property described as the heading level of the web part title header.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/javascript/api/sp-property-pane/ipropertypaneheadingprops",
-      "quote": "Heading level of the webpart title header. ... headingLevel?: PropertyPaneHeadingLevel;",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Open questions",
-      "type": "behaviour",
-      "claim": "The cited headingLevel API is marked preview.",
+      "where": "Open questions: custom SharePoint Framework web parts",
+      "type": "availability",
+      "claim": "The headingLevel API property is documented as preview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/javascript/api/sp-property-pane/ipropertypaneheadingprops",
       "quote": "This API is provided as a preview for developers and may change based on feedback that we receive. Do not use this API in a production environment.",
@@ -406,32 +366,21 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Open questions",
+      "n": 32,
+      "where": "Open questions: custom SharePoint Framework web parts",
       "type": "absence",
-      "claim": "Microsoft has not explicitly linked the cited preview headingLevel property to this roadmap item.",
+      "claim": "Microsoft has not linked the preview property-pane headingLevel property to this roadmap item.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: SharePoint headingLevel; SharePoint heading levels web parts custom. Read IPropertyPaneHeadingProps, SPFx v1.19.0 release notes and the roadmap record; no explicit association with the roadmap item was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Open questions",
-      "type": "absence",
-      "claim": "The first-party web parts offering this heading-level choice remain unspecified in the sources found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: SharePoint heading levels web parts default; SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Titles and descriptions and searched Using web parts on SharePoint pages for heading; no feature-specific supported-web-part list found.",
+      "quote": "Searched: SharePoint web part heading levels default existing pages custom SPFx headingLevel; SharePoint \"heading level\" \"web parts\". Opened IPropertyPaneHeadingProps and read the roadmap record; neither links the property to the roadmap feature.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-11T17:08:34.496Z",
+    "at": "2026-12-11T20:10:19.654Z",
     "summary": {
-      "links": 4,
+      "links": 6,
       "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
@@ -459,10 +408,27 @@
         "url": "https://learn.microsoft.com/javascript/api/sp-property-pane/ipropertypaneheadingprops",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/information-architecture-modern-experience",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

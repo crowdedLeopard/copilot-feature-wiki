@@ -66,7 +66,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > policy > Configure Settings > Create and view Loop files in Microsoft apps that support Loop"
+      path: "Customization > Policy Management > policy > Choose the scope > Configure Settings > Create and view Loop files in Microsoft apps that support Loop"
       docs: "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration"
     api: null
     note: "Loop's page says this does not apply to Teams integration outside Teams New Calendar. Changes take up to 90 minutes, or 24 hours with no earlier policy configurations."
@@ -79,19 +79,23 @@ changes:
     note: "New briefing: Loop meeting Notes in instant meetings started with Meet now from the calendar, with the SharePoint and Cloud Policy settings that govern them."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: Why it matters now says the SharePoint controls are tenant-wide and Teams New Calendar uses group-scoped Cloud Policy; removed an unsupported identity comparison; added the Choose the scope step to the Cloud Policy path."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 52
-  unconfirmed: 1
+  claims: 59
+  confirmed: 58
+  unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "dfffafb4c548f4ac1cef301ec4539420"
+  attempts: 0
+  hash: "570cdf804939396bfd93290ce722d902"
 ---
 
 ## What's changing
@@ -106,7 +110,7 @@ The roadmap record gives the status as Rolling out, with a target of April CY202
 
 Meetings started on the spot are often the ones nobody planned to minute. Once a participant adds Notes, those notes become a .loop file that every participant can edit and that can be shared onwards, so informal conversations may now leave a written, shareable record. Loop's admin page says Loop components default to on for all organisations, so if nobody acts, users in a tenant where meeting notes are enabled get the option as the rollout reaches them.
 
-The controls are tenant-wide SharePoint properties, not Teams meeting policies, and Microsoft's own Loop page names more than one setting for meeting notes depending on the calendar in use. A tenant that turned meeting notes off earlier should check that every route is closed, rather than assume one switch covers instant meetings.
+The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups. Microsoft's own Loop page names more than one setting for meeting notes depending on the calendar in use. A tenant that turned meeting notes off earlier should check that every route is closed, rather than assume one switch covers instant meetings.
 
 ## Risk assessment
 
@@ -115,7 +119,7 @@ The controls are tenant-wide SharePoint properties, not Teams meeting policies, 
 - Microsoft's storage table puts Loop content created in a Teams private meeting in the user's OneDrive, in the Meetings folder, under that user account's lifetime; when the user leaves, the standard OneDrive policy applies.
 
 **Security & identity**
-- No change to identity: the notes use the same Loop and OneDrive permissions as notes in scheduled meetings. Loop's admin page points to Conditional Access to block access to existing Loop content and to Information Barriers to restrict collaboration between groups.
+- Loop's admin page points to Conditional Access to block access to existing Loop content and to Information Barriers to restrict collaboration between groups.
 
 **Autonomy & actions**
 - No change: Notes are written by people. Microsoft's Planner page says tasks from Teams collaborative meeting notes sync into Planner, and stop syncing when Loop is disabled.
@@ -165,7 +169,7 @@ The controls are tenant-wide SharePoint properties, not Teams meeting policies, 
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can create collaborative meeting notes in Teams</strong><br><small>Tenant</small><br><small class="controls__note">SharePoint Online administrator. Tenant-wide; can't be set per user. Loop's page says it does not apply to meeting notes in Teams New Calendar.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsCollabMeetingNotesFluidEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can create Loop components in Teams, which Loop's creation-path table lists for private meeting notes</strong><br><small>Tenant</small><br><small class="controls__note">Also turns off Loop components in Teams chats and channels. Tenant-wide; can't be set per user.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-SPOTenant -IsLoopEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether users can create Loop components in Teams New Calendar, Outlook, OneNote and Whiteboard</strong><br><small>Group</small><br><small class="controls__note">Loop's page says this does not apply to Teams integration outside Teams New Calendar. Changes take up to 90 minutes, or 24 hours with no earlier policy configurations.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Configure Settings › Create and view Loop files in Microsoft apps that support Loop <a href="https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create Loop components in Teams New Calendar, Outlook, OneNote and Whiteboard</strong><br><small>Group</small><br><small class="controls__note">Loop's page says this does not apply to Teams integration outside Teams New Calendar. Changes take up to 90 minutes, or 24 hours with no earlier policy configurations.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy › Choose the scope › Configure Settings › Create and view Loop files in Microsoft apps that support Loop <a href="https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -188,11 +192,8 @@ cost: Low. Loop's requirements page asks only for a OneDrive or SharePoint licen
 impact: Medium. People who start instant meetings with Meet now from the calendar get a Notes option they did not have there before; administrators see no new setting.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: 'The controls are tenant-wide SharePoint properties' / consistency: The controls are tenant-wide SharePoint properties, rather than a mixture including group-scoped Cloud Policy. | Found: The controls are tenant-wide SharePoint properties, not Teams meeting policies scope: "group" surface: "Microsoft 365 Apps admin center" The Cloud Policy setting can be scoped to groups. | Fix: Replace 'The controls are tenant-wide SharePoint properties, not Teams meeting policies' with 'The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups'. This matches the control rows and https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: There is no identity change and instant-meeting Notes use exactly the same permissions as scheduled-meeting notes. | Found: Searched: '"meeting notes" "instant" "permissions"' and 'Teams collaborative notes meeting permissions scheduled instant'; opened Loop admin policies, storage and components overview. They describe general Loop sharing, not this comparison with scheduled meetings. | Fix: Remove 'No change to identity: the notes use the same Loop and OneDrive permissions as notes in scheduled meetings.' Retain the following documented Conditional Access and Information Barriers sentence.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui / admin-path: The Loop Cloud Policy setting is reached through Microsoft 365 Apps admin center > Customization > Policy Management > policy > Configure Settings > Create and view Loop files in Microsoft apps that support Loop. | Found: Select **Customization** from the left pane. Select **Policy Management**. Create a new policy configuration or edit an existing one. From the **Choose the scope** dropdown list, choose either **All users** or select the group | Fix: Use 'Customization > Policy Management > policy > Choose the scope > Configure Settings > Create and view Loop files in Microsoft apps that support Loop' in controls[2].ui.path and the rendered table. The omitted scope-selection step is documented at https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration. | Source: https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration
+- [contradicted, minor] rationale: risk / consistency: The risk rationale presents the notes as governed by existing tenant-wide Loop switches without the New Calendar qualification given elsewhere. | Found: rationale: "the notes stay in OneDrive or SharePoint under the existing tenant-wide Loop switches." Why it matters: "The SharePoint controls are tenant-wide; Teams New Calendar uses Cloud Policy, which can be scoped to groups." | Fix: Replace the risk rationale's final clause with 'the notes stay in OneDrive or SharePoint, with creation governed by tenant-wide SharePoint controls or group-scoped Cloud Policy, depending on the calendar in use.' This preserves the distinction documented at https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration and already stated in the body.
 -->

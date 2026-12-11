@@ -85,15 +85,17 @@ changes:
     note: "Pointed the Admin UI link for Allow web search in Copilot to the web search page section that documents the setting; the Cloud Policy overview stays a source for the route into policy creation."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,8 +190,9 @@ cost: Low. Microsoft lists drafting in Word under Microsoft 365 Copilot (Basic),
 impact: Medium. People who draft with Copilot in Word for the web notice it: Microsoft plans for drafts to include information from Bing search.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the web-search policy using applyOnce and the microsoft.copilot.allowwebsearch resource. | Found: POST /admin/configurationManagement/configurationMonitors mode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly. | Fix: Keep the call unchanged. Add to controls[0].note and the rendered note: "The baseline resource sets properties.value: '0' enables web search in both services, '1' disables it in both, and '2' disables it in Microsoft Copilot Work mode only." The property and values are documented at https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
+- [supported, minor] Risk assessment: Data exposure / behaviour: Prompts and responses stay within Microsoft 365 under enterprise data protection. | Found: The user's prompts and Copilot's responses are stored within Microsoft 365 and never leave the service boundary for both Microsoft Copilot and Microsoft Copilot Chat without customer direction. | Fix: Replace the sentence with: "Prompts and responses are stored within Microsoft 365 and do not leave the service boundary without customer direction; enterprise data protection applies to them." | Source: https://learn.microsoft.com/copilot/plan/manage-public-web-access
+- [supported, minor] controls[0].api; controls[0].note; Governance controls table / command: POST /beta/admin/configurationManagement/configurationMonitors can apply the microsoft.copilot.allowwebsearch policy using applyOnce. | Found: POST /admin/configurationManagement/configurationMonitors ... mode ... The possible values are: monitorOnly, applyOnce, unknownFutureValue. ... An active applyOnce monitor runs in the background on behalf of the signed-in administrator | Fix: Keep the call unchanged. Add to controls[0].note and the rendered note: "The baseline resource sets properties.value: '0' enables web search in both services, '1' disables it in both, and '2' disables it in Microsoft Copilot Work mode only." Reference: https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type. | Source: https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta&preserve-view=true
 -->

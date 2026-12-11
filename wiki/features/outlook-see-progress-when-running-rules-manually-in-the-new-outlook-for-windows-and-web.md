@@ -34,10 +34,10 @@ sources:
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
     kind: "learn"
-  - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (Exchange admin center)"
+  - title: "View or modify policy properties in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
     kind: "learn"
-  - title: "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows (PowerShell)"
+  - title: "Set-OwaMailboxPolicy"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps"
     kind: "learn"
 videos: []
@@ -48,7 +48,7 @@ controls:
     ui:
       surface: "Exchange admin center"
       path: "Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules"
-      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties"
+      docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     api:
       kind: "powershell"
       call: "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false"
@@ -67,19 +67,23 @@ changes:
     note: "Corrected after the independent check: cost rating changed to low with a new rationale, risk rationale reworded, and unsupported statements that the indicator leaves rule behaviour unchanged and that no indicator setting exists removed."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected after the independent check: removed unsupported statements that rules run by hand move or delete existing mail, and pointed the Inbox Rules admin path at the mailbox-policy creation page that lists it."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 40
-  unconfirmed: 3
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "17d5fa59e9b5fe6dd349cc67b91c125c"
+  attempts: 0
+  hash: "5cb90bdd6ed27bdc6d7814c89ef93552"
 ---
 
 ## What's changing
@@ -94,7 +98,7 @@ The roadmap record lists the item as Launched, General Availability, with a targ
 
 For a service owner this is a support change, not a governance one. Running a rule by hand against a large mailbox can take a while; without feedback, users may run it again, edit the rule or raise a ticket. A visible indicator should reduce those calls.
 
-A rule that moves or deletes mail still does so when run by hand, and the January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well. The item is Launched and the release notes say their features roll out automatically, so the useful step is to tell the helpdesk what users will now see.
+The January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well. The item is Launched and the release notes say their features roll out automatically, so the useful step is to tell the helpdesk what users will now see.
 
 ## Risk assessment
 
@@ -105,7 +109,7 @@ A rule that moves or deletes mail still does so when run by hand, and the Januar
 - No change: Microsoft describes no new permission, sign-in or account behaviour for this feature.
 
 **Autonomy & actions**
-- Rules run by hand act on existing mail as their actions define; whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).
+- Whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).
 
 **Change & support**
 - Users see a new indicator in the message list and on the rules page. Expect fewer "did my rule run?" tickets; brief the helpdesk so the indicator is not mistaken for a stuck sync.
@@ -143,11 +147,11 @@ A rule that moves or deletes mail still does so when run by hand, and the Januar
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small>User</small><br><small class="controls__note">Existing control over inbox rules as a whole, set per Outlook on the web mailbox policy; it is not a setting for the progress indicator. Changes might take up to 60 minutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small>User</small><br><small class="controls__note">Existing control over inbox rules as a whole, set per Outlook on the web mailbox policy; it is not a setting for the progress indicator. Changes might take up to 60 minutes.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-The row above is the existing control over inbox rules as a whole. The Exchange admin center page describes **Inbox Rules** as letting a user create and edit custom rules in Outlook on the web and the new Outlook for Windows; the `RulesEnabled` reference describes server-side rules in Outlook on the web, with `$true` as the default. Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect. Changing a policy needs the permissions listed under the "Outlook on the web mailbox policies" entry in Feature permissions in Exchange Online.
+The row above is the existing control over inbox rules as a whole. The mailbox-policy creation page describes **Inbox Rules** as letting a user create and edit custom rules in Outlook on the web and the new Outlook for Windows; the `RulesEnabled` reference describes server-side rules in Outlook on the web, with `$true` as the default. Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect. Changing a policy needs the permissions listed under the "Outlook on the web mailbox policies" entry in Feature permissions in Exchange Online.
 
 ## Open questions
 
@@ -159,12 +163,4 @@ The row above is the existing control over inbox rules as a whole. The Exchange 
 risk: Low. The roadmap describes a visual progress indicator for a rule the user chooses to run, and describes no new data access.
 cost: Low. The known cost is a short helpdesk note; Microsoft publishes no licence or meter specific to the indicator.
 impact: Low. Only users who run a rule by hand notice it, most visibly in large mailboxes where a run takes time.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: A rule configured to move mail moves existing messages when run manually. | Found: Searched: "new Outlook" "Run rule now" "move" "delete"; "new Outlook" "rules" "existing messages" "move". Read release-notes-outlook-new and mailbox-policy articles; none states this manual move behaviour. | Fix: Remove 'A rule that moves or deletes mail still does so when run by hand, and' from Why it matters, starting the remaining sentence 'The January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well.' In Autonomy & actions, remove 'Rules run by hand act on existing mail as their actions define;' and begin 'Whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).'
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: A rule configured to delete mail deletes existing messages when run manually. | Found: Searched: "new Outlook" "Run rule now" "move" "delete"; Manage email messages by using rules in Outlook run existing mail move delete new Outlook. Read release-notes-outlook-new and mailbox-policy articles; none states this manual delete behaviour. | Fix: Remove 'A rule that moves or deletes mail still does so when run by hand, and' from Why it matters, starting the remaining sentence 'The January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well.' In Autonomy & actions, remove 'Rules run by hand act on existing mail as their actions define;' and begin 'Whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).'
-- [unsupported, blocker] controls[0].ui; Governance controls / admin-path: The linked policy-properties page documents the route Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules in Exchange admin center. | Found: Searched: "configure-outlook-web-app-mailbox-policy-properties" "Inbox Rules" "Information management". Opened that page and create-outlook-web-app-mailbox-policy. The linked properties page stops at expandable sections; only the creation page lists Inbox Rules. | Fix: Change controls[0].ui.docs to https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy, which documents Information management > Inbox Rules. Retain the existing policy-properties source for the route into Manage features. In Governance controls, replace 'The Exchange admin center page describes' with 'The mailbox-policy creation page describes'.
 -->

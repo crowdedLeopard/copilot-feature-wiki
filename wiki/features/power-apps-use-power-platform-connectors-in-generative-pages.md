@@ -132,15 +132,17 @@ changes:
     note: "Corrected after the check: cost now notes that optional additional AI models in the designer (preview) consume GitHub AI Credits billed to the connected GitHub account."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 59 statements not yet confirmed"
 version: 6
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-11"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 59
+  confirmed: 59
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -232,8 +234,8 @@ cost: Low. Connector adoption needs maker and admin time for review and piloting
 impact: Medium. Makers gain new data sources and app users see data from outside Dataverse.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Power Platform admin center > Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches connector-policy configuration. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy ... In the Prebuilt connectors section, select a Blockable connector | Fix: The path stops on the correct configuration page. Extend controls[0].ui.path and its rendered copy to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block' for blocking a blockable connector. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss, which documents the connector assignments and Block action, and cite that page. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Security > Data and privacy > Data policy > New Policy > Prebuilt connectors reaches connector-policy configuration. | Found: select Security ... select Data and privacy ... select Data policy ... select New Policy ... In the Prebuilt connectors section, select a Blockable connector | Fix: Extend controls[0].ui.path and its rendered copy to 'Security > Data and privacy > Data policy > New Policy > Prebuilt connectors > connector > Block' for a blockable connector. Set its docs to https://learn.microsoft.com/power-platform/admin/prevent-data-loss and add that source; it documents connector assignment and the Block action. | Source: https://learn.microsoft.com/power-platform/admin/connector-action-control
 -->

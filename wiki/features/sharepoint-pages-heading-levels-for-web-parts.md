@@ -34,6 +34,12 @@ sources:
   - title: "IPropertyPaneHeadingProps interface"
     url: "https://learn.microsoft.com/javascript/api/sp-property-pane/ipropertypaneheadingprops"
     kind: "learn"
+  - title: "Landmarks and Headings - Windows apps"
+    url: "https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings"
+    kind: "learn"
+  - title: "Introduction to SharePoint information architecture"
+    url: "https://learn.microsoft.com/sharepoint/information-architecture-modern-experience"
+    kind: "learn"
 videos: []
 related: ["sharepoint-design-ideas-for-quick-links-webpart"]
 controls:
@@ -51,19 +57,23 @@ changes:
     note: "New briefing: launched option for page authors to set web part heading levels; no admin control documented."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 36 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the risk assessment: removed unsupported statements about data access, permissions and automatic behaviour, and restated what the Pages setting hides; added accessibility and information architecture sources."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 30
-  unconfirmed: 5
-  contradicted: 1
-  attempts: 1
-  hash: "e6d2407d3380351e35121594d9c4a2fb"
+  claims: 32
+  confirmed: 32
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "0908212460e245d936982aeae31b3dc4"
 ---
 
 ## What's changing
@@ -78,18 +88,18 @@ The roadmap item's status is Launched, with a target of April CY2024, for ShareP
 
 Headings give a page its outline. When web part titles sit at the right level beneath the page title and section headings, the page reads in a sensible order for people who scan it, and for people who navigate by headings with assistive technology. This option gives authors a way to fix a heading order that does not match the page's structure, which is useful for organisations that check intranet pages for accessibility.
 
-No source says existing pages change. The value comes only where authors use the option, so it is a matter for page-authoring guidance rather than configuration.
+No source says existing pages change. It is a matter for page-authoring guidance rather than configuration.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the option affects how a web part heading is presented on a page and reads no new data.
+- No change: the option affects how a web part heading is presented on a page.
 
 **Security & identity**
-- No change: it does not alter who can edit or view a page. Who can create pages stays under the existing Pages settings in the SharePoint admin center.
+- The SharePoint admin center Pages setting hides certain page-creation entry points; Microsoft notes that users can still add pages from other modern pages or modern web parts such as News.
 
 **Autonomy & actions**
-- No change: nothing runs on its own; an author sets the level while editing.
+- The roadmap describes an author choosing the heading level while authoring a page.
 
 **Change & support**
 - Authors who are not told about the option may leave heading levels inconsistent across sites, which undermines accessibility checks on intranet pages.
@@ -144,22 +154,7 @@ Microsoft Learn documents no tenant or site setting for this option at the time 
 - Will custom SharePoint Framework web parts get the same choice? The SharePoint Framework reference lists a preview `headingLevel` property described as the heading level of the web part title header; Microsoft has not linked it to this roadmap item.
 
 <!-- rationale
-risk: Low. It is an authoring option that changes how a web part heading is marked up on a page; it reads no new data and grants no new access.
+risk: Low. It is an authoring option that changes how a web part heading is marked up on a page.
 cost: Low. It sits inside SharePoint, which needs a licence that includes SharePoint; the only cost the sources show is the time to update page-authoring guidance.
-impact: Medium. Page authors and site owners who build pages see the new choice; readers notice only where authors use it.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; rationale: impact / default: Readers notice changes only where authors explicitly use the heading-level option. | Found: Searched: SharePoint heading levels web parts default; SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Authoring pages and Titles and descriptions; none guarantees unchanged rendering without author selection. | Fix: Remove 'The value comes only where authors use the option' and replace 'readers notice only where authors use it' in the impact rationale with 'Microsoft has not stated whether existing page headings change'. Keep user-opt-in for the authoring choice; it does not establish existing-page behaviour.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The heading-level option reads no new data. | Found: Searched: SharePoint heading new data permissions; SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Titles and descriptions, Authoring pages and Graph webPartData; none states this feature's data-access behaviour. | Fix: Remove 'and reads no new data' from Data exposure and 'it reads no new data' from the risk rationale. The roadmap establishes heading selection, not a data-access guarantee.
-- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: The change does not alter who can edit a page. | Found: Searched: SharePoint heading new data permissions. Read the permission-level search excerpts, Allow users to create modern pages, Create and use modern pages and Authoring pages; they describe general permissions, not whether this feature changes them. | Fix: Remove the assurance that this change does not alter who can edit pages, and remove 'grants no new access' from the risk rationale. The published roadmap does not describe permission changes.
-- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: The change does not alter who can view a page. | Found: Searched: SharePoint heading new data permissions. Read permission-level search excerpts, Create and use modern pages and Authoring pages; no passage states this feature leaves viewing permissions unchanged. | Fix: Remove the assurance that the feature does not alter who can view a page; do not replace it with a claim of changed permissions. General page-access documentation does not establish the feature-specific guarantee.
-- [contradicted, blocker] Risk assessment: Security & identity / applicability: Who can create pages is governed by the existing SharePoint admin center Pages settings. | Found: Preventing users from creating modern pages hides the following options: ... Users can still add pages from other modern pages, either from the New menu or from modern webparts (such as News). | Fix: Replace 'Who can create pages stays under the existing Pages settings in the SharePoint admin center' with 'The SharePoint admin center Pages setting hides certain page-creation entry points; Microsoft notes that users can still add pages from other modern pages or modern web parts such as News.' Keep the existing cited source. | Source: https://learn.microsoft.com/sharepoint/let-users-create-modern-site-pages
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing runs on its own as part of this change. | Found: Searched: SharePoint web parts heading levels author choose default existing pages heading accessibility. Read roadmap, Authoring pages and Titles and descriptions; the authoring choice is described, but no source rules out automatic processing or changes. | Fix: Replace 'No change: nothing runs on its own; an author sets the level while editing' with 'The roadmap describes an author choosing the heading level while authoring a page.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Heading levels provide an outline or hierarchy for page content. | Found: Within a landmark, and in some cases outside one, annotate sub-sections as headings using a logical level hierarchy. That hierarchy helps users build a mental model of scope and depth while they navigate. | Fix: Add https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings to sources for the general explanation of heading hierarchy. | Source: https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings
-- [supported, minor] Why it matters / behaviour: People using assistive technology can navigate content by headings. | Found: Most screen readers expose dedicated commands for landmark navigation and heading navigation, including next/previous traversal and, where supported, filtering by heading level. | Fix: Cite https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings for the screen-reader navigation statement. | Source: https://learn.microsoft.com/windows/apps/design/accessibility/landmarks-and-headings
-- [supported, minor] Why it matters / behaviour: Headings help people scan and read SharePoint page content. | Found: Since we know that most readers don't read every word on a web page or even scroll to the bottom, you need to pay attention to how you present information on each page. ... Use sections, headings, and bullets to make your pages easier to read. | Fix: Add https://learn.microsoft.com/sharepoint/information-architecture-modern-experience to sources for the statement about making page content easier to scan and read. | Source: https://learn.microsoft.com/sharepoint/information-architecture-modern-experience#levels-of-navigation
+impact: Medium. Page authors and site owners who build pages see the new choice; Microsoft has not stated whether existing page headings change.
 -->

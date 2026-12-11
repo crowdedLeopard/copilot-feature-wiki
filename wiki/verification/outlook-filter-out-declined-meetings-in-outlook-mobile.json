@@ -1,0 +1,477 @@
+{
+  "slug": "outlook-filter-out-declined-meetings-in-outlook-mobile",
+  "roadmapId": 529848,
+  "title": "Outlook mobile: hide declined meetings from the calendar view",
+  "status": "verified",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 37,
+    "confirmed": 37,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The briefing passes: the roadmap facts, mobile filter behaviour and commercial licensing requirements match the sources checked. Searches confirmed the reported documentation gaps, including the absence of a documented administrator control for the mobile filter.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "This roadmap change is an Outlook feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-03-10T23:00:58.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-10T23:00:58\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Cost and licensing",
+      "type": "record",
+      "claim": "Outlook mobile adds a setting to hide declined meetings from the calendar view.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You can now declutter your calendar by hiding declined meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes the mobile setting for users who enabled Show declined meetings in new Outlook or Outlook on the web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you’ve enabled “Show declined meetings” in New Outlook or Outlook for the Web, you’ll see a setting in Outlook Mobile to hide them for a simpler view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The release notes describe the prerequisite as Show declined events in your calendar being enabled in new Outlook on the desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "If “Show declined events in your calendar” is enabled in New Outlook on your desktop, you can hide declined events in the app to declutter your mobile calendar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance; Risk assessment",
+      "type": "behaviour",
+      "claim": "Users show or hide declined events using the mobile calendar's Filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Use the Calendar’s Filter to show or hide declined events in the mobile app without affecting their display on your desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Hiding declined events with the mobile filter does not change their desktop display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Use the Calendar’s Filter to show or hide declined events in the mobile app without affecting their display on your desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: changes; What's changing; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The release notes list the declined-events filter in build 5.2605.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Build 5.2605.0",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The release notes date build 5.2605.0 to 13 February 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## February 13, 2026\n\n*Build 5.2605.0*",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "The release notes place the declined-events filter under iOS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "### Feature updates\n\n### iOS\n\n- Improved keyboard support in action sheet customization.\n- You can now save an event as a draft so you can make edits and send it when you are ready.\n- **Declined events:**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "No Android release-notes entry mentions declined events at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Android declined events filter release notes; searched the fetched release notes for declin. Only the iOS entry under February 13, 2026 matched; that build's Android entry says Various fixes to functionality and performance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page describing the desktop show-declined setting itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Show declined\" \"Outlook\" calendar settings; \"Show declined events in your calendar\". Read release notes and Set-MailboxCalendarConfiguration; search excerpts returned mobile notes, Q&A and unrelated references, not a desktop setting guide.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: defaultState; summary; Why it matters; Scope: Roles; rationale: impact",
+      "type": "default",
+      "claim": "The filter is user-opt-in: each user chooses whether to hide declined events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Use the Calendar’s Filter to show or hide declined events in the mobile app without affecting their display on your desktop.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The filter is included within Outlook mobile's existing product licensing rather than requiring a separately documented feature licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ generally requires commercial users to have a Microsoft 365 or Office 365 subscription including the Office desktop applications, subject to its small-screen exception.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ names Apps for Business, Business Standard, Apps for enterprise, Office 365 Enterprise E3 and E5 as qualifying subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Corresponding Government or Education versions of the listed plans also qualify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ's small-screen allowance covers Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic and Exchange Online without Office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The small-screen allowance is limited to devices with integrated screens measuring 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Neither the roadmap item nor the release-notes entry names a separate licence or meter for this filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"declined\" \"filter\" \"license\". Opened the Outlook mobile release notes and FAQ; read the roadmap record. The filter entry and roadmap description name no licence or meter; the FAQ supplies the product-level requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0] (ui and api); summary; Governance controls; front matter: defaultState",
+      "type": "absence",
+      "claim": "No administrator UI setting or automation operation is documented to allow, hide or force this Outlook mobile filter tenant-wide.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook mobile declined meetings filter admin Intune configuration policy API; \"Outlook\" \"declined\" \"filter\" \"Graph\"; \"PreserveDeclinedMeetings\". Read app configuration keys and Set-MailboxCalendarConfiguration; neither documents this mobile-filter control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Outlook mobile app configuration reference lists calendar controls for native sync, sharing and notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Calendar.NativeSyncEnabled ... com.microsoft.outlook.Calendar.BlockSharing ... com.microsoft.outlook.Calendar.Notifications.IntuneMAMOnly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Governance controls",
+      "type": "command",
+      "claim": "Set-MailboxCalendarConfiguration lists a Boolean PreserveDeclinedMeetings parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "[-PreserveDeclinedMeetings <Boolean>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "The PreserveDeclinedMeetings parameter is marked as available only in the cloud-based service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+      "quote": "### -PreserveDeclinedMeetings\n\n> \n> Applicable: Exchange Online\n\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Governance controls; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The cited cmdlet reference has no written description for PreserveDeclinedMeetings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PreserveDeclinedMeetings\"; opened Set-MailboxCalendarConfiguration and read its parameter section. The description is the placeholder {{ Fill PreserveDeclinedMeetings Description }}, followed by parameter properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documentation does not explain what PreserveDeclinedMeetings changes or identify it as the roadmap's desktop show-declined setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"PreserveDeclinedMeetings\"; \"Show declined\" \"Outlook\" calendar settings. Read the cmdlet reference and mobile release notes. The former has a placeholder description, and the latter does not connect its desktop setting to the parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft describes no new calendar-data access or sharing associated with this view filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook mobile\" \"declined\" permissions response sharing. Read the roadmap description and declined-events release-notes entry; they describe showing or hiding events, with no new access or sharing described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap description nor the filter's release-notes entry describes changes to sign-in, permissions or delegates.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook mobile\" \"declined\" permissions response sharing. Opened the release notes and read the complete declined-events entry and roadmap description; neither mentions sign-in, permissions or delegates.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft describes no action on the meeting or the user's response when the mobile filter is used.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook mobile\" \"declined\" permissions response sharing. Read the roadmap and complete declined-events release-notes entry; both describe a display filter, not an operation on the meeting or a change to the user's response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Outlook mobile features can roll out over time, so availability may differ between users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "We often roll out features (and sometimes fixes) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because this calendar-view option falls within Outlook mobile's existing qualifying subscription requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T20:10:17.275Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=529848",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

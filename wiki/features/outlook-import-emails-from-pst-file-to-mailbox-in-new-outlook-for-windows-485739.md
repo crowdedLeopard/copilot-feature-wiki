@@ -18,7 +18,7 @@ defaultState: "on"
 action: "act-now"
 licensing:
   model: "included"
-  notes: "Included. Microsoft's licensing page for new Outlook says using it with an organisational address needs a plan that includes the desktop versions of the Microsoft 365 apps; nothing specific to .pst import is published."
+  notes: "Included. Microsoft's licensing page for new Outlook says it needs a qualifying desktop-app licence on at least one added account, after which secondary accounts such as Business Basic or E1 can be added; nothing specific to .pst import is published."
 audiences: ["m365-admin","service-owner","compliance","change-adoption"]
 tags: ["outlook","new-outlook","exchange","migration","outlook-data-files","outlook-mailbox-policies"]
 sources:
@@ -88,19 +88,23 @@ changes:
     note: "New briefing: .pst email import in new Outlook for Windows (Worldwide), with the OutlookDataFile policy, policy assignment and primary-account controls."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 48 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the desktop-app licence is now stated as needed on at least one added account, with Business Basic or E1 secondary accounts allowed; removed the PSTDisableGrow checklist step."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "43b4af7b1a16878a864e10a8fd36e2a5"
+  contradicted: 0
+  attempts: 0
+  hash: "e1aa50e1ca2bdd193ec0cecc4141bee0"
 ---
 
 ## What's changing
@@ -133,7 +137,7 @@ If nobody acts, import is available: .pst support is on by default and `Allow` i
 
 ## Cost and licensing
 
-- **Licence:** *Understand licensing in new Outlook for Windows* says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. Users with Microsoft 365 frontline licences are required to use the web and mobile versions of Outlook.
+- **Licence:** *Understand licensing in new Outlook for Windows* says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address, you need a plan that includes the desktop versions of the Microsoft 365 apps. New Outlook requires a qualifying desktop-app licence on at least one added account. Once such an account is added, secondary accounts with licences such as Business Basic or E1 can also be added. Users with Microsoft 365 frontline licences are required to use the web and mobile versions of Outlook.
 - **Meter:** Microsoft's release notes and licensing page name no separate licence, meter or charge for .pst import.
 - **Indirect costs:** admin time to review the OutlookDataFile value on each mailbox policy and assign policies, and help-desk time while users move archives across from classic Outlook.
 
@@ -141,7 +145,7 @@ If nobody acts, import is available: .pst support is on by default and `Allow` i
 
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists it. GCC is covered by roadmap item 485740.
 - **Platform:** desktop, new Outlook for Windows.
-- **Users:** accounts licensed for the desktop Microsoft 365 apps; frontline licences are directed to web and mobile Outlook.
+- **Users:** new Outlook requires a qualifying desktop-app licence on at least one added account. Once such an account is added, secondary accounts with licences such as Business Basic or E1 can also be added. Frontline licences are directed to web and mobile Outlook.
 - **Item types:** email, per the roadmap description and the 20 March 2026 release note; the 12 June 2026 note extends import to calendar events, contacts and tasks.
 - **Configuration:** the OutlookDataFile parameter is available only in the cloud-based service and is set per Outlook on the web mailbox policy; the permissions needed to apply policies are those in the "Outlook on the web mailbox policies" entry of *Feature permissions in Exchange Online*.
 
@@ -155,7 +159,6 @@ If nobody acts, import is available: .pst support is on by default and `Allow` i
 ### At rollout
 - Set `-OutlookDataFile Deny` with Set-OwaMailboxPolicy on the policies for users who must not import, accepting that this also removes opening, exporting and copying .pst items.
 - Assign each mailbox the intended policy in the Exchange admin center or with `Set-CasMailbox -OwaMailboxPolicy`.
-- Check managed devices for PSTDisableGrow set to 1 where you intend to allow .pst use, since Microsoft says it might override the Exchange Online policy in new Outlook.
 
 ### After rollout
 - Check with `Get-CasMailbox` that mailboxes carry the intended OwaMailboxPolicy after joiners and moves.
@@ -189,14 +192,6 @@ If nobody acts, import is available: .pst support is on by default and `Allow` i
 
 <!-- rationale
 risk: Medium. Import is allowed by default and moves content from .pst files into Exchange Online mailboxes; the supported control, the OutlookDataFile mailbox policy, needs configuring and new Outlook enforces it for the primary account only.
-cost: Low. New Outlook needs a plan that includes the desktop Microsoft 365 apps, and Microsoft names no separate licence or charge for .pst import; the cost is admin time to review mailbox policies and support users.
+cost: Low. New Outlook needs a qualifying desktop-app licence on at least one added account, and Microsoft names no separate licence or charge for .pst import; the cost is admin time to review mailbox policies and support users.
 impact: Medium. Users of new Outlook who keep .pst archives, and the help desk supporting their move from classic Outlook, notice it; for others it is a new option in Settings.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Scope: Users; Cost and licensing: Licence; front matter: licensing.notes; rationale: cost / licensing: The accounts in scope are accounts licensed for the desktop Microsoft 365 apps, without the secondary-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop-app entitlement statements in Scope, Cost and licensing, licensing.notes and the cost rationale: 'New Outlook requires a qualifying desktop-app licence on at least one added account. Once such an account is added, secondary accounts with licences such as Business Basic or E1 can also be added.' Retain the separate frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: At rollout; controls / consistency: The checklist tells administrators to check PSTDisableGrow, but that registry control has no controls-table row. | Found: Check managed devices for PSTDisableGrow set to 1 where you intend to allow .pst use. The three controls rows cover OutlookDataFile, mailbox-policy assignment and primary-account matching, not PSTDisableGrow. | Fix: Remove the At rollout checklist bullet beginning 'Check managed devices for PSTDisableGrow set to 1'. The documented registry interaction can remain in Risk assessment and Governance controls without adding a control row.
 -->

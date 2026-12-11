@@ -1,7 +1,7 @@
 # Lint report
 
-Generated 2026-12-11T18:07:06.887Z. 1858 briefings, 103 concepts, 0 quarantined.
-Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 27 held and not published.
+Generated 2026-12-11T21:07:32.614Z. 1866 briefings, 103 concepts, 0 quarantined.
+Independent check: 634 verified, 1335 verified with gaps, 0 awaiting correction (live under grace), 0 not yet checked, 0 stale; 27 held and not published.
 
 ## Errors (0)
 
@@ -10,29 +10,29 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - _held/copilot-studio-computer-use-for-web-browsing-on-microsoft-copilot-harness.md: held (parked since 2026-11-16, 6 attempts): 5 blocking findings (claims 28, 48, 64, 66, 73)
 - _held/copilot-studio-mcp-tools-in-agents.md: held (parked since 2026-11-16, 6 attempts): 6 blocking findings (claims 20, 50, 51, 52, 68, 72)
 - _held/dataverse-agent-users-entra-agent-identity.md: held (parked since 2026-11-16, 6 attempts): 2 blocking findings (claims 33, 49)
+- _held/events-policy.md: held (failed since 2026-12-11, 1 attempt): 2 blocking findings (claims 35, 38)
 - _held/facilitator.md: held (parked since 2026-11-22, 4 attempts): 1 blocking finding (claim 14)
-- _held/file-upload.md: held (failed since 2026-12-11, 1 attempt): 6 blocking findings (claims 5, 6, 8, 33, 42, 49)
+- _held/file-upload.md: held (failed since 2026-12-11, 2 attempts): 1 blocking finding (claim 56)
 - _held/m365-admin-center-cross-tenant-orchestrated-migration.md: held (parked since 2026-11-16, 6 attempts): 4 blocking findings (claims 25, 53, 59, 70)
-- _held/m365-copilot-copilot-chat-centered-experience-for-creating-new-documents-in-the-m365-copil.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 30)
-- _held/m365-copilot-copilot-surfaces-key-statistics-in-the-top-of-a-document-487850.md: held (failed since 2026-12-11, 1 attempt): 2 blocking findings (claims 41, 51)
-- _held/m365-perform-granular-file-level-restore-using-m365-backup.md: held (failed since 2026-12-11, 1 attempt): 4 blocking findings (claims 30, 59, 69, 75)
+- _held/m365-copilot-copilot-chat-centered-experience-for-creating-new-documents-in-the-m365-copil.md: held (failed since 2026-12-11, 2 attempts): 2 blocking findings (claims 17, 21)
+- _held/m365-copilot-copilot-surfaces-key-statistics-in-the-top-of-a-document-487850.md: held (failed since 2026-12-11, 2 attempts): 1 blocking finding (claim 39)
+- _held/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 20)
+- _held/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-emails.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 46)
+- _held/m365-copilot-preview-and-chat-with-microsoft-word-excel-and-powerpoint-files-in-the-m365-c.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 15)
+- _held/m365-copilot-referenced-sources-are-cited-in-drafted-content.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 30)
 - _held/microsoft-copilot-studio-conversational-configuration-of-connectors-in-copilot-studio.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 28, 70)
 - _held/microsoft-purview-integration-with-entra-gsa-internet-access-to-enable-sensitive-file-filt.md: held (parked since 2026-11-18, 5 attempts): 2 blocking findings (claims 68, 73)
-- _held/microsoft-teams-attendee-capacity-packs-for-teams-events.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 27)
-- _held/microsoft-teams-meeting-notes-now-available-for-instant-meetings.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 25)
-- _held/microsoft-teams-people-skills-on-the-profile-card-expanding-to-teams.md: held (failed since 2026-12-11, 1 attempt): 2 blocking findings (claims 39, 64)
-- _held/microsoft-viva-allow-disable-reactions-in-engage-events.md: held (failed since 2026-12-11, 2 attempts): 2 blocking findings (claims 33, 35)
-- _held/outlook-draft-emails-using-saved-email-snippets-with-quick-parts-for-outlook-for-windows-a.md: held (failed since 2026-12-11, 1 attempt): 3 blocking findings (claims 13, 22, 23)
-- _held/outlook-import-emails-from-pst-file-to-mailbox-in-new-outlook-for-windows-485739.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 37)
-- _held/outlook-see-progress-when-running-rules-manually-in-the-new-outlook-for-windows-and-web.md: held (failed since 2026-12-11, 2 attempts): 1 blocking finding (claim 34)
+- _held/microsoft-teams-attendee-capacity-packs-for-teams-events.md: held (failed since 2026-12-11, 2 attempts): 3 blocking findings (claims 49, 51, 56)
+- _held/microsoft-viva-allow-disable-reactions-in-engage-events.md: held (unverified since 2026-12-11, 2 attempts): Written but not yet checked against Microsoft Learn.
+- _held/microsoft-viva-news-ai-audio-briefing-in-connections-mobile.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 34)
+- _held/outlook-draft-emails-using-saved-email-snippets-with-quick-parts-for-outlook-for-windows-a.md: held (failed since 2026-12-11, 2 attempts): 1 blocking finding (claim 38)
+- _held/outlook-enhanced-search-experience-in-win32.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 47)
+- _held/outlook-new-scheduling-and-event-creation-experience.md: held (failed since 2026-12-11, 1 attempt): 1 blocking finding (claim 37)
 - _held/planner-support-for-microsoft-information-protection-mip-content-sensitivity-labels.md: held (parked since 2026-12-03, 5 attempts): 3 blocking findings (claims 25, 45, 54)
 - _held/power-apps-manage-model-driven-app-ai-features-from-consolidated-settings.md: held (parked since 2026-11-18, 6 attempts): 8 blocking findings (claims 24, 26, 27, 28, 29, 80, 81, 82)
 - _held/retention.md: held (parked since 2026-11-18, 4 attempts): 4 blocking findings (claims 71, 73, 77, 115)
-- _held/sharepoint-onenote-usage-inclusion-in-sharepoint-site-analytics.md: held (failed since 2026-12-11, 1 attempt): 2 blocking findings (claims 25, 34)
-- _held/sharepoint-pages-heading-levels-for-web-parts.md: held (failed since 2026-12-11, 1 attempt): 2 blocking findings (claims 18, 25); 4 major findings
+- _held/sharepoint-onenote-usage-inclusion-in-sharepoint-site-analytics.md: held (failed since 2026-12-11, 2 attempts): 2 blocking findings (claims 10, 12)
 - _held/table-permissions.md: held (parked since 2026-12-01, 4 attempts): 1 blocking finding (claim 90)
-- _held/windows-365-concurrency-assignment-for-windows-365-frontline-in-dedicated-mode.md: held (failed since 2026-12-11, 1 attempt): 4 blocking findings (claims 16, 49, 62, 69)
-- _held/windows-365-frontline-in-shared-mode-availability-for-germany-west-central-korea-central-k.md: held (failed since 2026-12-11, 1 attempt): 2 blocking findings (claims 45, 50)
 - features/m365-copilot-copilot-in-sharepoint.md: status drift. Briefing says cancelled, roadmap says launched (queued for refresh)
 - concepts/app-management.md: body link to missing concepts/facilitator
 - concepts/archive-mailboxes.md: body link to missing concepts/retention
@@ -46,7 +46,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - concepts/sensitivity-labels.md: body link to missing concepts/retention
 - concepts/version-history.md: body link to missing concepts/retention
 
-## Info (2798)
+## Info (2806)
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: control "Administrator switch for LinkMasterFields and LinkChildFields on Access combo and list boxes" has neither an admin UI nor an API documented
 - features/access-cascading-combo-and-list-boxes-with-linkmasterfields-linkchildfields.md: low confidence, roadmap text only
 - features/access-design-access-forms-and-reports-without-22-inch-size-constraints.md: control "Whether designers can build forms and reports wider than 22 inches" has neither an admin UI nor an API documented
@@ -322,7 +322,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-critique-in-researcher.md: last checked 15 days ago (re-check due)
 - features/m365-copilot-critique-in-researcher.md: control "Tenant switch for Critique separate from Researcher and the Anthropic setting" has neither an admin UI nor an API documented
 - features/m365-copilot-csv-and-tsv-references-in-copilot-notebooks.md: last checked 9 days ago (re-check due)
-- features/m365-copilot-current-web-content-included-when-drafting-with-copilot-in-word.md: last checked 9 days ago (re-check due)
 - features/m365-copilot-current-web-content-included-when-drafting-with-copilot-in-word.md: control "A setting for web content in Draft with Copilot separately from other Copilot web search" has neither an admin UI nor an API documented
 - features/m365-copilot-customize-ai-generated-notes-in-meeting-recap.md: control "Whether users can use built-in or custom AI note templates, separately from intelligent recap" has neither an admin UI nor an API documented
 - features/m365-copilot-customize-copy-behavior-on-copilot.md: last checked 11 days ago (re-check due)
@@ -338,10 +337,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-document-snapshot-in-word-personalizes-output.md: control "Switch for the document snapshot or its personalisation on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-emails-and-mee.md: last checked 10 days ago (re-check due)
 - features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-emails-and-mee.md: control "Separate switch for referencing files, emails and meetings when drafting on a selection" has neither an admin UI nor an API documented
-- features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729.md: last checked 9 days ago (re-check due)
-- features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729.md: control "Separate switch for referencing files, people, emails and meetings when drafting on a selection" has neither an admin UI nor an API documented
-- features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-emails.md: last checked 8 days ago (re-check due)
-- features/m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-emails.md: control "Separate switch for referencing files, people, emails and meetings when drafting on a selection" has neither an admin UI nor an API documented
 - features/m365-copilot-dynamic-tool-discovery-for-declarative-agents-and-federated-copilot-connector.md: last checked 13 days ago (re-check due)
 - features/m365-copilot-dynamic-tool-discovery-for-declarative-agents-and-federated-copilot-connector.md: control "A tenant or agent switch for dynamic tool discovery itself" has neither an admin UI nor an API documented
 - features/m365-copilot-easier-access-to-researcher-in-microsoft-word-497913.md: last checked 13 days ago (re-check due)
@@ -405,7 +400,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-local-inferencing.md: low confidence, roadmap text only
 - features/m365-copilot-m365-admin-center-new-m365-copilot-usage-report-for-gcc-high-and-dod.md: last checked 11 days ago (re-check due)
 - features/m365-copilot-m365-copilot-integrates-with-adobe-experience-manager.md: last checked 10 days ago (re-check due)
-- features/m365-copilot-m365-copilot-open-word-excel-and-powerpoint-files-in-copilot-chat.md: last checked 9 days ago (re-check due)
 - features/m365-copilot-m365-copilot-open-word-excel-and-powerpoint-files-in-copilot-chat.md: control "Whether cited files open inside Copilot Chat or outside it" has neither an admin UI nor an API documented
 - features/m365-copilot-m365-copilot-search-supports-sharepoint-online-custom-properties-search.md: last checked 13 days ago (re-check due)
 - features/m365-copilot-m365-copilot-search-supports-sharepoint-online-custom-properties-search.md: control "Tenant switch for custom property search in Copilot Search" has neither an admin UI nor an API documented
@@ -445,16 +439,13 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-power-bi-reports-as-references-in-copilot-notebooks.md: control "Whether users can add Power BI reports as Notebook references" has neither an admin UI nor an API documented
 - features/m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app.md: last checked 11 days ago (re-check due)
 - features/m365-copilot-press-and-hold-win-c-or-copilot-key-to-activate-voice-on-the-m365-copilot-app.md: control "Feature-specific admin switch for Copilot voice chat, including press and hold of Win + C or the Copilot key" has neither an admin UI nor an API documented
-- features/m365-copilot-preview-and-chat-with-microsoft-word-excel-and-powerpoint-files-in-the-m365-c.md: related "m365-copilot-copilot-chat-centered-experience-for-creating-new-documents-in-the-m365-copil" is held and not published (the link is dropped from the page until it returns)
-- features/m365-copilot-preview-and-chat-with-microsoft-word-excel-and-powerpoint-files-in-the-m365-c.md: last checked 9 days ago (re-check due)
-- features/m365-copilot-preview-and-chat-with-microsoft-word-excel-and-powerpoint-files-in-the-m365-c.md: control "A switch for the file preview with Copilot Chat on its own" has neither an admin UI nor an API documented
+- features/m365-copilot-preview-and-chat-with-word-excel-and-powerpoint-files-in-the-m365-copilot-app.md: related "m365-copilot-preview-and-chat-with-microsoft-word-excel-and-powerpoint-files-in-the-m365-c" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-preview-and-chat-with-word-excel-and-powerpoint-files-in-the-m365-copilot-app.md: control "A switch for the file preview with Copilot Chat on its own" has neither an admin UI nor an API documented
 - features/m365-copilot-prompt-gallery-share-a-prompt-to-a-microsoft-teams-team.md: control "Tenant-wide switch for sharing prompts with a Teams team" has neither an admin UI nor an API documented
 - features/m365-copilot-query-coda-docs-and-wikis-with-copilot-connectors.md: last checked 8 days ago (re-check due)
 - features/m365-copilot-query-structured-data-via-copilot-connectors-for-postgresql.md: last checked 10 days ago (re-check due)
 - features/m365-copilot-quickly-edit-an-image-in-powerpoint-508530.md: control "Tenant or per-user switch for the image editor in PowerPoint desktop" has neither an admin UI nor an API documented
 - features/m365-copilot-quickly-edit-an-image-in-powerpoint.md: control "Tenant or per-user switch for the image editor in PowerPoint for the web" has neither an admin UI nor an API documented
-- features/m365-copilot-quickly-launch-the-m365-copilot-app-on-your-ios-device.md: last checked 9 days ago (re-check due)
 - features/m365-copilot-quickly-launch-the-m365-copilot-app-on-your-ios-device.md: control "A Copilot setting that turns off opening the app from the Action button or Siri" has neither an admin UI nor an API documented
 - features/m365-copilot-real-time-voice-interactions-in-a-podcast-in-word.md: control "A switch for voice questions in Word's audio overview alone" has neither an admin UI nor an API documented
 - features/m365-copilot-realtime-voice-interactions-in-word-and-powerpoint.md: last checked 11 days ago (re-check due)
@@ -481,7 +472,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-whe-555897.md: last checked 10 days ago (re-check due)
 - features/m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-when-creat.md: last checked 8 days ago (re-check due)
 - features/m365-copilot-reference-files-saved-in-sharepoint-libraries-and-onedrive-folders-when-creat.md: control "Whether this file-reference capability is available to users" has neither an admin UI nor an API documented
-- features/m365-copilot-reference-people-from-your-enterprise-in-copilot-in-word.md: last checked 9 days ago (re-check due)
 - features/m365-copilot-reference-people-from-your-enterprise-in-copilot-in-word.md: control "Tenant-wide switch for referencing people in Copilot in Word" has neither an admin UI nor an API documented
 - features/m365-copilot-reference-people-from-your-enterprise-in-copilot-in-word.md: low confidence, roadmap text only
 - features/m365-copilot-reference-the-content-of-a-powerpoint-file-when-creating-a-presentatio-555887.md: last checked 9 days ago (re-check due)
@@ -491,9 +481,11 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555896.md: last checked 9 days ago (re-check due)
 - features/m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-pow-555896.md: control "A switch for referencing webpages in PowerPoint Agent Mode alone" has neither an admin UI nor an API documented
 - features/m365-copilot-reference-webpages-when-creating-a-presentation-with-agent-mode-in-powerpoint.md: last checked 9 days ago (re-check due)
+- features/m365-copilot-referenced-sources-are-cited-in-drafted-content-380841.md: related "m365-copilot-referenced-sources-are-cited-in-drafted-content" is held and not published (the link is dropped from the page until it returns)
+- features/m365-copilot-referenced-sources-are-cited-in-drafted-content-380841.md: related "m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-referenced-sources-are-cited-in-drafted-content-380841.md: control "Separate switch for citations in Copilot-drafted Word content" has neither an admin UI nor an API documented
+- features/m365-copilot-referenced-sources-are-cited-in-drafted-content-380848.md: related "m365-copilot-referenced-sources-are-cited-in-drafted-content" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-referenced-sources-are-cited-in-drafted-content-380848.md: control "Separate switch for citations in Copilot-drafted Word content" has neither an admin UI nor an API documented
-- features/m365-copilot-referenced-sources-are-cited-in-drafted-content.md: control "Separate switch for citations in Copilot-drafted Word content" has neither an admin UI nor an API documented
 - features/m365-copilot-researcher-council.md: last checked 15 days ago (re-check due)
 - features/m365-copilot-researcher-council.md: control "Tenant switch for Council alone" has neither an admin UI nor an API documented
 - features/m365-copilot-researcher-is-in-microsoft-word.md: last checked 11 days ago (re-check due)
@@ -565,6 +557,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-updated-welcome-screen-for-the-m365-app-on-windows.md: low confidence, roadmap text only
 - features/m365-copilot-updates-to-memory-and-personalization-in-m365-copilot.md: control "What type of information is added to Copilot memory" has neither an admin UI nor an API documented
 - features/m365-copilot-updates-to-memory-and-personalization-in-m365-copilot.md: control "Retention rules for Copilot memory" has neither an admin UI nor an API documented
+- features/m365-copilot-updates-to-onedrive-file-browsing-experience-in-the-m365-copilot-app-on-ipad.md: related "m365-copilot-preview-and-chat-with-microsoft-word-excel-and-powerpoint-files-in-the-m365-c" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-updates-to-onedrive-file-browsing-experience-in-the-m365-copilot-app-on-ipad.md: related "m365-copilot-copilot-chat-centered-experience-for-creating-new-documents-in-the-m365-copil" is held and not published (the link is dropped from the page until it returns)
 - features/m365-copilot-updates-to-onedrive-file-browsing-experience-in-the-m365-copilot-app-on-ipad.md: control "Setting to keep OneDrive file browsing and management in the Copilot app" has neither an admin UI nor an API documented
 - features/m365-copilot-use-copilot-to-get-a-detailed-and-contextual-explanation-516565.md: control "Setting that turns off Explain alone" has neither an admin UI nor an API documented
@@ -704,7 +697,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-edge-allow-users-to-translate-pdf-documents-into-their-preferred-language.md: last checked 15 days ago (re-check due)
 - features/microsoft-edge-ask-copilot-about-an-image.md: last checked 9 days ago (re-check due)
 - features/microsoft-edge-autolaunch-opt-in-experience-for-managed-devices.md: last checked 8 days ago (re-check due)
-- features/microsoft-edge-energy-saver-toolbar-icon.md: last checked 9 days ago (re-check due)
 - features/microsoft-edge-energy-saver-toolbar-icon.md: control "Whether the energy saver toolbar icon and its temporary off option are shown" has neither an admin UI nor an API documented
 - features/microsoft-edge-enhanced-security-mode-plus.md: control "Lockdown Mode preset or custom modes" has neither an admin UI nor an API documented
 - features/microsoft-edge-enterprise-new-tab-page-experience.md: control "A dedicated switch for the modern Enterprise new tab page experience" has neither an admin UI nor an API documented
@@ -734,7 +726,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-edge-simplified-energy-saver.md: last checked 8 days ago (re-check due)
 - features/microsoft-edge-skills-recorder.md: control "Whether users can record skills with Skills Recorder in Edge" has neither an admin UI nor an API documented
 - features/microsoft-edge-smarter-and-faster-update-application.md: last checked 8 days ago (re-check due)
-- features/microsoft-edge-top-sites-in-edge-search-bar.md: last checked 9 days ago (re-check due)
 - features/microsoft-edge-top-sites-in-edge-search-bar.md: control "Setting that governs only Top Sites in the search bar" has neither an admin UI nor an API documented
 - features/microsoft-edge-v-144-contextual-nudges-on-address-bar-offering-help-summarizing-webpages.md: control "A setting named for the address bar summary nudge on its own" has neither an admin UI nor an API documented
 - features/microsoft-edge-v-145-add-summarize-and-explain-copilot-actions-in-pdf-reader.md: control "Separate switch for the Summarize and Explain actions in the PDF reader" has neither an admin UI nor an API documented
@@ -835,7 +826,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-data-loss-prevention-trigger-power-automate-workflows.md: last checked 12 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-dlp-policy-tip-support-in-outlook-mobile-491016.md: last checked 10 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-dlp-policy-tip-support-in-outlook-mobile.md: last checked 10 days ago (re-check due)
-- features/microsoft-purview-compliance-portal-ediscovery-advanced-review-set-explorer.md: last checked 15 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-ediscovery-generate-keyword-query-language-from-natura.md: last checked 13 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-ediscovery-premium-cmk-customer-managed-keys-encryptio.md: last checked 9 days ago (re-check due)
 - features/microsoft-purview-compliance-portal-ediscovery-premium-cmk-customer-managed-keys-encryptio.md: control "Review-set-specific switch for customer-managed key encryption" has neither an admin UI nor an API documented
@@ -1280,6 +1270,8 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-honor-windows-do-not-disturb-setting.md: low confidence, roadmap text only
 - features/microsoft-teams-identify-bots-joining-your-teams-meetings.md: last checked 17 days ago (re-check due)
 - features/microsoft-teams-identify-custom-apps-that-need-updates-for-teams-private-and-shared-channe.md: last checked 8 days ago (re-check due)
+- features/microsoft-teams-image-viewer-improvements-enable-scrolling-and-jumping-to-original-message.md: control "Tenant or per-user switch for the new image viewer" has neither an admin UI nor an API documented
+- features/microsoft-teams-image-viewer-improvements-enable-scrolling-and-jumping-to-original-message.md: low confidence, roadmap text only
 - features/microsoft-teams-impersonation-protection-for-teams-meetings.md: last checked 13 days ago (re-check due)
 - features/microsoft-teams-impersonation-protection-for-teams-meetings.md: control "Tenant or policy switch for meeting impersonation protection" has neither an admin UI nor an API documented
 - features/microsoft-teams-impersonation-protection-for-teams-meetings.md: low confidence, roadmap text only
@@ -1334,13 +1326,14 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-near-real-time-detection-of-malicious-qr-codes-in-messages.md: last checked 14 days ago (re-check due)
 - features/microsoft-teams-near-real-time-detection-of-malicious-qr-codes-in-messages.md: control "A switch for QR code detection separate from Malicious URL protection" has neither an admin UI nor an API documented
 - features/microsoft-teams-near-real-time-detection-of-malicious-qr-codes-in-messages.md: control "Blurring of QR code images from external senders" has neither an admin UI nor an API documented
+- features/microsoft-teams-network-strength-icon-to-understand-strength-of-your-network.md: control "Switch to show or hide the network strength icon" has neither an admin UI nor an API documented
+- features/microsoft-teams-network-strength-icon-to-understand-strength-of-your-network.md: low confidence, roadmap text only
 - features/microsoft-teams-new-controls-for-quick-views-in-the-chat-list-555856.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-new-controls-for-quick-views-in-the-chat-list-555856.md: control "Tenant or policy setting for quick view display in the chat and channels list" has neither an admin UI nor an API documented
 - features/microsoft-teams-new-controls-for-quick-views-in-the-chat-list.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-new-controls-for-quick-views-in-the-chat-list.md: control "Tenant or policy control over quick views in the chat list" has neither an admin UI nor an API documented
 - features/microsoft-teams-new-layout-when-sharing-content-for-teams-events.md: last checked 12 days ago (re-check due)
 - features/microsoft-teams-new-layout-when-sharing-content-for-teams-events.md: control "Which content-sharing layouts organisers can choose in Manage what attendees see" has neither an admin UI nor an API documented
-- features/microsoft-teams-new-policy-setting-to-require-explicit-consent-for-recording-and-transcrip.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-new-room-optimization-mode-user-experience-in-teams-desktop.md: control "Admin switch for meeting room mode itself" has neither an admin UI nor an API documented
 - features/microsoft-teams-new-sharing-panel-in-meetings-improved-content-discovery-and-ease-of-shari.md: last checked 10 days ago (re-check due)
 - features/microsoft-teams-new-sharing-panel-in-meetings-improved-content-discovery-and-ease-of-shari.md: control "A tenant-wide switch for the new sharing panel" has neither an admin UI nor an API documented
@@ -1360,6 +1353,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-organize-important-resources-in-chats-and-channels.md: low confidence, roadmap text only
 - features/microsoft-teams-pause-and-update-your-content-privately-before-resuming-screen-share.md: control "Whether presenters can pause and resume a screen share" has neither an admin UI nor an API documented
 - features/microsoft-teams-pause-and-update-your-content-privately-before-resuming-screen-share.md: low confidence, roadmap text only
+- features/microsoft-teams-people-skills-on-the-profile-card-expanding-to-teams.md: control "Teams-only switch to hide skills on the Teams profile card" has neither an admin UI nor an API documented
 - features/microsoft-teams-personal-message-reminders-for-chat-and-channels.md: last checked 13 days ago (re-check due)
 - features/microsoft-teams-personal-message-reminders-for-chat-and-channels.md: control "Tenant or policy switch for personal message reminders" has neither an admin UI nor an API documented
 - features/microsoft-teams-pick-up-where-you-left-off-in-channels-on-desktop.md: last checked 8 days ago (re-check due)
@@ -1409,6 +1403,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-room-health-signals-and-notifications-in-teams-rooms-on-windows.md: control "Whether the room health banner appears on room screens" has neither an admin UI nor an API documented
 - features/microsoft-teams-save-your-event-as-template-to-reuse-event-configurations.md: control "Whether saving event templates is allowed" has neither an admin UI nor an API documented
 - features/microsoft-teams-save-your-event-as-template-to-reuse-event-configurations.md: low confidence, roadmap text only
+- features/microsoft-teams-schedule-channel-meetings-from-outlook-calendar.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-teams-schedule-channel-meetings-from-outlook-calendar.md: last checked 8 days ago (re-check due)
 - features/microsoft-teams-schedule-teams-channel-meeting-from-win32.md: control "Setting specific to scheduling channel meetings from classic Outlook" has neither an admin UI nor an API documented
 - features/microsoft-teams-school-connection-providing-access-to-parents-via-their-phone-number.md: last checked 8 days ago (re-check due)
@@ -1438,6 +1433,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-share-key-moments-from-your-large-events-with-event-highlights.md: low confidence, roadmap text only
 - features/microsoft-teams-share-reactions-at-events-with-up-to-100-000-attendees.md: last checked 11 days ago (re-check due)
 - features/microsoft-teams-share-reactions-at-events-with-up-to-100-000-attendees.md: control "Tenant-wide switch for reactions in events above 20,000 attendees" has neither an admin UI nor an API documented
+- features/microsoft-teams-shared-and-delegate-mailbox-scheduling-for-events.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/microsoft-teams-shared-and-delegate-mailbox-scheduling-for-events.md: control "Tenant-wide switch for scheduling events from a shared or delegated mailbox" has neither an admin UI nor an API documented
 - features/microsoft-teams-sharepoint-app-in-teams.md: control "Whether SharePoint page and news links in Teams mobile open in the SharePoint app or the browser" has neither an admin UI nor an API documented
 - features/microsoft-teams-sharepoint-thumbnail-previews.md: control "Separate switch for SharePoint page preview cards in Teams" has neither an admin UI nor an API documented
@@ -1486,7 +1482,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-updated-header-and-dashboard-for-chats-and-channels-on-mobile.md: control "Whether users get the redesigned mobile chat and channel header and dashboard" has neither an admin UI nor an API documented
 - features/microsoft-teams-upgraded-call-history-in-teams-calls-app.md: control "Switch to turn the upgraded call history on or off for a tenant or user" has neither an admin UI nor an API documented
 - features/microsoft-teams-upload-custom-backgrounds-for-teams-events.md: control "Whether organisers and presenters can upload custom backgrounds in Manage what attendees see" has neither an admin UI nor an API documented
-- features/microsoft-teams-usability-and-privacy-improvements-for-live-captions-and-live-transcript-i.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-usability-and-privacy-improvements-for-live-captions-and-live-transcript-i.md: control "Admin setting for caption scrolling, transcript panel auto-open and the switch-to-captions banner" has neither an admin UI nor an API documented
 - features/microsoft-teams-use-copilot-chat-after-a-call-in-queues-app.md: last checked 9 days ago (re-check due)
 - features/microsoft-teams-user-reported-security-signals-in-teams-admin-center.md: last checked 12 days ago (re-check due)
@@ -1710,6 +1705,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-all-day-events-to-show-up-more-clearly-in-the-mail-module-calendar-preview.md: low confidence, roadmap text only
 - features/outlook-block-external-images-settings-update.md: last checked 17 days ago (re-check due)
 - features/outlook-block-external-images-settings-update.md: control "Admin allowance for users to load all external content by default" has neither an admin UI nor an API documented
+- features/outlook-book-a-workspace-when-creating-an-event.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-book-a-workspace-when-creating-an-event.md: control "Tenant-wide switch for workspace booking from the Outlook mobile event Location field" has neither an admin UI nor an API documented
 - features/outlook-bulk-opening-closing-calendar-groups-in-the-left-nav.md: control "Organisation or policy switch for selecting or clearing all calendars in a calendar group" has neither an admin UI nor an API documented
 - features/outlook-bulk-opening-closing-calendar-groups-in-the-left-nav.md: low confidence, roadmap text only
@@ -1718,6 +1714,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-calendar-lock-screen-widget-for-ios.md: last checked 8 days ago (re-check due)
 - features/outlook-calendar-mini-month-non-consecutive-date-selection-updates.md: control "Whether users can select non-consecutive dates in the calendar mini-month" has neither an admin UI nor an API documented
 - features/outlook-calendar-mini-month-non-consecutive-date-selection-updates.md: low confidence, roadmap text only
+- features/outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments.md: last checked 8 days ago (re-check due)
 - features/outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments.md: control "Per-feature switch for copying, cutting and pasting calendar items" has neither an admin UI nor an API documented
 - features/outlook-calendar-support-for-copying-cutting-and-pasting-events-and-appointments.md: low confidence, roadmap text only
@@ -1741,7 +1738,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-copilot-now-provides-concise-summaries-with-outlook-search-results.md: control "Whether the Outlook search summary card is shown, as a setting of its own" has neither an admin UI nor an API documented
 - features/outlook-copilot-now-provides-concise-summaries-with-outlook-search-results.md: low confidence, roadmap text only
 - features/outlook-copilot-pages-view-edit-and-share-in-outlook-mobile.md: control "Outlook for iOS and Android app configuration key for Copilot Pages" has neither an admin UI nor an API documented
-- features/outlook-copilot-provides-coaching-feedback-in-chat-as-you-draft-edit-and-format-emails.md: last checked 9 days ago (re-check due)
 - features/outlook-copilot-provides-coaching-feedback-in-chat-as-you-draft-edit-and-format-emails.md: control "Separate switch for Copilot coaching in Outlook" has neither an admin UI nor an API documented
 - features/outlook-copilot-settings-in-classic-outlook-for-windows.md: control "Admin switch to hide or lock the Copilot settings page in classic Outlook" has neither an admin UI nor an API documented
 - features/outlook-custom-mailtips.md: control "Whether custom MailTips appear in Outlook for iOS and Android separately from other clients" has neither an admin UI nor an API documented
@@ -1764,6 +1760,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-export-to-pdf-preserving-sensitivity-labels.md: last checked 17 days ago (re-check due)
 - features/outlook-external-tag-in-contact-suggestions.md: control "Whether the External tag appears in contact suggestions in new Outlook" has neither an admin UI nor an API documented
 - features/outlook-filter-messages-by-events.md: control "Whether the Events filter is available in Outlook for iOS and Android" has neither an admin UI nor an API documented
+- features/outlook-filter-out-declined-meetings-in-outlook-mobile.md: control "Admin setting to allow, hide or force the declined-meetings filter in Outlook for iOS and Android" has neither an admin UI nor an API documented
 - features/outlook-follow-meetings-in-outlook-mobile.md: control "Whether users can choose Follow as a meeting response in Outlook for iOS and Android" has neither an admin UI nor an API documented
 - features/outlook-font-improvements-in-outlook-for-android.md: control "Whether users can apply font colour, highlight colour and the recently used fonts list in Outlook for Android" has neither an admin UI nor an API documented
 - features/outlook-font-improvements-in-outlook-for-android.md: low confidence, roadmap text only
@@ -1773,6 +1770,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-font-search-in-outlook-for-ios.md: low confidence, roadmap text only
 - features/outlook-grant-mail-delegate-sharing-permissions-from-the-new-outlook.md: last checked 17 days ago (re-check due)
 - features/outlook-grid-keyboard-navigation-in-calendar-month-view-via-arrow-keys-in-new-outlook-for.md: control "Admin switch to turn arrow-key navigation in the calendar Month view on or off" has neither an admin UI nor an API documented
+- features/outlook-hide-declined-meetings-in-outlook-mobile.md: control "Admin setting that shows or hides declined events in Outlook for iOS and Android" has neither an admin UI nor an API documented
 - features/outlook-ics-preview-experience.md: control "Whether users can import or preview events from .ics files" has neither an admin UI nor an API documented
 - features/outlook-improved-pdf-preview-on-ios.md: last checked 14 days ago (re-check due)
 - features/outlook-improved-pdf-preview-on-ios.md: control "Whether the Outlook for iOS PDF previewer is available to users" has neither an admin UI nor an API documented
@@ -1824,10 +1822,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-new-and-improved-people-hub-on-web.md: control "Tenant-wide switch for the new People Hub in Outlook on the web" has neither an admin UI nor an API documented
 - features/outlook-new-cloud-policy-controls.md: last checked 14 days ago (re-check due)
 - features/outlook-new-copilot-entry-point-in-classic-outlook.md: last checked 8 days ago (re-check due)
-- features/outlook-new-scheduling-and-event-creation-experience.md: last checked 9 days ago (re-check due)
-- features/outlook-new-scheduling-and-event-creation-experience.md: control "Tenant or user switch for the new scheduling and event creation experience" has neither an admin UI nor an API documented
-- features/outlook-new-scheduling-and-event-creation-experience.md: control "Organisation-wide switch for Copilot room rebooking" has neither an admin UI nor an API documented
-- features/outlook-new-scheduling-and-event-creation-experience.md: low confidence, roadmap text only
 - features/outlook-new-search-folder-types-549286.md: control "Which individual Search Folder types users can create" has neither an admin UI nor an API documented
 - features/outlook-notification-when-not-responding-to-most-recent-message-of-email-thread.md: control "Whether Outlook shows the notification when a user replies to a message that is not the latest in its conversation" has neither an admin UI nor an API documented
 - features/outlook-notification-when-not-responding-to-most-recent-message-of-email-thread.md: low confidence, roadmap text only
@@ -1840,6 +1834,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-prepare-for-meetings-with-copilot-in-classic-outlook-for-windows.md: control "Tenant or user switch for meeting preparation alone in classic Outlook" has neither an admin UI nor an API documented
 - features/outlook-prepare-for-your-meeting-with-copilot-chat-in-outlook-mobile.md: control "Tenant or user switch for meeting preparation in Outlook mobile alone" has neither an admin UI nor an API documented
 - features/outlook-prepare-with-copilot-from-a-meeting-invitation.md: control "Tenant or user switch for the Copilot card on meeting invitation emails alone" has neither an admin UI nor an API documented
+- features/outlook-print-calendar-events-in-new-outlook-and-teams.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-print-calendar-events-in-new-outlook-and-teams.md: control "Feature-specific switch for the new calendar-event print options and attendee-list checkbox" has neither an admin UI nor an API documented
 - features/outlook-print-calendar-events-in-new-outlook-and-teams.md: low confidence, roadmap text only
 - features/outlook-prioritize-my-inbox-by-copilot.md: control "Switch for Copilot priority marking alone, separate from other Copilot features in Outlook" has neither an admin UI nor an API documented
@@ -1850,6 +1845,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-purview-label-inheritance-from-email-attachment-for-ios-and-android.md: last checked 15 days ago (re-check due)
 - features/outlook-read-only-access-to-contacts-within-a-pst-file-in-new-outlook-for-windows.md: control "Separate switch for access to contacts in .pst files" has neither an admin UI nor an API documented
 - features/outlook-remember-your-online-archive-folder-pane-state.md: control "Tenant or policy switch for remembering the archive's folder pane state" has neither an admin UI nor an API documented
+- features/outlook-replace-quick-compose-pop-up-with-inline-appointment-creation-in-new-outlook-for-w.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-replace-quick-compose-pop-up-with-inline-appointment-creation-in-new-outlook-for-w.md: control "Whether single-click opens the quick compose pop-up or inline appointment creation" has neither an admin UI nor an API documented
 - features/outlook-reply-options-for-eml-attachments-555232.md: control "Admin setting to hide reply, reply all and forward on opened .eml attachments" has neither an admin UI nor an API documented
 - features/outlook-reply-options-for-eml-attachments-555232.md: low confidence, roadmap text only
@@ -1861,7 +1857,9 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-rule-to-display-desktop-alert-496141.md: control "Admin switch for the Display a Desktop Alert rule action on its own" has neither an admin UI nor an API documented
 - features/outlook-rule-to-display-desktop-alert.md: control "Admin switch for the Display a Desktop Alert rule action alone" has neither an admin UI nor an API documented
 - features/outlook-s-mime-support-for-shared-mailboxes-and-delegate-mailboxes-in-new-outlook-for-wind.md: control "Tenant-wide switch for S/MIME in shared and delegate mailboxes in new Outlook" has neither an admin UI nor an API documented
+- features/outlook-save-an-event-as-a-draft-on-ios.md: control "Whether users can save events as drafts in Outlook for iOS" has neither an admin UI nor an API documented
 - features/outlook-save-calendar-events-as-ics.md: control "Whether users can save calendar events as .ics files" has neither an admin UI nor an API documented
+- features/outlook-scheduling-with-copilot-chat-in-classic-outlook-for-windows.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-scheduling-with-copilot-chat-in-classic-outlook-for-windows.md: control "Separate on/off switch for Copilot scheduling in classic Outlook" has neither an admin UI nor an API documented
 - features/outlook-send-availability-in-outlook-mobile-apps.md: control "Whether send availability is offered to users in Outlook for iOS and Android" has neither an admin UI nor an API documented
 - features/outlook-share-availability.md: last checked 16 days ago (re-check due)
@@ -1870,6 +1868,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-share-word-excel-and-powerpoint-local-files-via-the-new-outlook-for-windows.md: last checked 16 days ago (re-check due)
 - features/outlook-share-word-excel-and-powerpoint-local-files-via-the-new-outlook-for-windows.md: control "A switch for sending local Office files from the new Outlook alone" has neither an admin UI nor an API documented
 - features/outlook-shareable-links-now-show-as-the-document-name-in-meeting-descriptions.md: control "Whether the document-name display and link-permission control can be turned off in Outlook for Android" has neither an admin UI nor an API documented
+- features/outlook-show-teammates-calendars-in-the-left-navigation-pane.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-show-teammates-calendars-in-the-left-navigation-pane.md: control "Tenant or policy switch to stop teammates' calendars appearing in the left navigation pane" has neither an admin UI nor an API documented
 - features/outlook-show-teammates-calendars-in-the-left-navigation-pane.md: low confidence, roadmap text only
 - features/outlook-sort-by-flag.md: control "Whether users can sort the message list by flag status, due date or start date" has neither an admin UI nor an API documented
@@ -1882,8 +1881,10 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows.md: last checked 17 days ago (re-check due)
 - features/outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows.md: control "Whether the enhanced calendar-sharing architecture is used in new Outlook and Outlook on the web" has neither an admin UI nor an API documented
 - features/outlook-support-for-storing-s-mime-certificates-in-contacts-in-new-outlook.md: control "Whether users can store S/MIME certificates on contacts, or new Outlook uses them" has neither an admin UI nor an API documented
+- features/outlook-teammates-calendars-in-left-nav-in-calendar.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-teammates-calendars-in-left-nav-in-calendar.md: control "Tenant or policy switch to stop teammates' calendars appearing in the left navigation" has neither an admin UI nor an API documented
 - features/outlook-teammates-calendars-in-left-nav-in-calendar.md: low confidence, roadmap text only
+- features/outlook-teams-meeting-options.md: related "outlook-new-scheduling-and-event-creation-experience" is held and not published (the link is dropped from the page until it returns)
 - features/outlook-teams-meeting-options.md: control "Separate admin switch for the Meeting Options button in Outlook for Mac" has neither an admin UI nor an API documented
 - features/outlook-triage-your-inbox-on-the-go-with-copilot-voice-for-outlook-mobile.md: control "Tenant or group switch to turn off Copilot voice, including in Outlook mobile" has neither an admin UI nor an API documented
 - features/outlook-upcoming-visual-improvements-and-a-more-consistent-outlook-experience.md: control "Switch to turn off or defer the visual updates in classic Outlook" has neither an admin UI nor an API documented
@@ -1957,7 +1958,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: last checked 17 days ago (re-check due)
 - features/power-apps-start-sharepoint-connected-canvas-apps-with-a-modern-responsive-template-previe.md: control "Availability of the updated SharePoint list app template" has neither an admin UI nor an API documented
 - features/power-apps-use-dataverse-custom-apis-in-generative-pages.md: control "Switch specific to custom APIs in generative pages" has neither an admin UI nor an API documented
-- features/power-apps-use-power-platform-connectors-in-generative-pages.md: last checked 9 days ago (re-check due)
 - features/power-apps-use-power-platform-connectors-in-generative-pages.md: control "Switch specific to connectors in generative pages" has neither an admin UI nor an API documented
 - features/power-apps-use-the-modernized-personal-settings-experience.md: last checked 15 days ago (re-check due)
 - features/power-apps-use-the-modernized-personal-settings-experience.md: control "Admin switch for the modern Personal settings panel and its Switch to classic button" has neither an admin UI nor an API documented
@@ -2117,6 +2117,8 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/sharepoint-page-agent.md: last checked 17 days ago (re-check due)
 - features/sharepoint-page-agent.md: control "A switch specific to the SharePoint Page Agent" has neither an admin UI nor an API documented
 - features/sharepoint-page-agent.md: low confidence, roadmap text only
+- features/sharepoint-pages-heading-levels-for-web-parts.md: control "Tenant-wide switch for the web part heading level option" has neither an admin UI nor an API documented
+- features/sharepoint-pages-heading-levels-for-web-parts.md: low confidence, roadmap text only
 - features/sharepoint-personal-skills-in-copilot-in-sharepoint.md: control "Tenant-wide switch to turn personal skills on or off" has neither an admin UI nor an API documented
 - features/sharepoint-plan-and-create-pages-with-ai.md: control "Tenant-wide switch for AI page creation separate from the rest of Copilot in SharePoint" has neither an admin UI nor an API documented
 - features/sharepoint-power-automate-trigger-and-action-for-forms-in-sharepoint.md: last checked 15 days ago (re-check due)
@@ -2151,11 +2153,12 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/viva-engage-my-team-audiences-and-flexible-targeting-for-leader-communications.md: last checked 16 days ago (re-check due)
 - features/viva-engage-my-team-audiences-and-flexible-targeting-for-leader-communications.md: control "Tenant-wide switch for My Team and publish-time targeting" has neither an admin UI nor an API documented
 - features/whiteboard-existing-azure-board-migration.md: control "Tenant-wide opt-out or scheduling of the Azure to OneDrive migration" has neither an admin UI nor an API documented
-- features/windows-365-available-from-new-zealand-north.md: related "windows-365-frontline-in-shared-mode-availability-for-germany-west-central-korea-central-k" is held and not published (the link is dropped from the page until it returns)
-- features/windows-365-frontline-in-shared-mode-availability-for-switzerland-north-switzerland-west-n.md: related "windows-365-concurrency-assignment-for-windows-365-frontline-in-dedicated-mode" is held and not published (the link is dropped from the page until it returns)
 - features/word-3rd-party-citation-add-in-in-reference-tab.md: control "Tenant-wide switch for the References-tab citation provider integration" has neither an admin UI nor an API documented
 - features/word-3rd-party-citation-add-in-in-reference-tab.md: low confidence, roadmap text only
+- features/word-draft-on-a-selection-and-retain-your-existing-formatting-473444.md: related "m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-485729" is held and not published (the link is dropped from the page until it returns)
 - features/word-draft-on-a-selection-and-retain-your-existing-formatting-473444.md: control "Separate switch for retained formatting when drafting on a selection" has neither an admin UI nor an API documented
+- features/word-draft-on-a-selection-and-retain-your-existing-formatting.md: related "m365-copilot-drafting-on-a-selection-includes-being-able-to-reference-files-people-emails" is held and not published (the link is dropped from the page until it returns)
+- features/word-draft-on-a-selection-and-retain-your-existing-formatting.md: related "m365-copilot-referenced-sources-are-cited-in-drafted-content" is held and not published (the link is dropped from the page until it returns)
 - features/word-draft-on-a-selection-and-retain-your-existing-formatting.md: control "Separate switch for retained formatting when drafting on a selection" has neither an admin UI nor an API documented
 - features/work-iq-a2a-and-mcp-elicitation.md: control "Whether tasks may request missing information or authorisation, and from which agents" has neither an admin UI nor an API documented
 - features/work-iq-a2a-and-mcp-long-running-tasks.md: control "Tenant switch for Work IQ A2A and MCP long-running tasks" has neither an admin UI nor an API documented
@@ -2326,6 +2329,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-referenced-sources-are-cited-in-drafted-content-380848.md: orphan (no inbound related links)
 - features/m365-copilot-rich-bing-web-answer-cards-on-m365-copilot.md: orphan (no inbound related links)
 - features/m365-copilot-richer-more-visual-responses-with-generative-ui.md: orphan (no inbound related links)
+- features/m365-copilot-scheduling-with-copilot-532735.md: orphan (no inbound related links)
 - features/m365-copilot-seamless-search-and-chat-integration.md: orphan (no inbound related links)
 - features/m365-copilot-semantic-goodbye-word-for-voice-in-m365-copilot.md: orphan (no inbound related links)
 - features/m365-copilot-simplifying-content-in-the-input-box.md: orphan (no inbound related links)
@@ -2333,6 +2337,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-copilot-submit-agent-to-agent-store-from-agent-builder.md: orphan (no inbound related links)
 - features/m365-copilot-support-for-summarization-of-very-long-documents.md: orphan (no inbound related links)
 - features/m365-copilot-take-screenshot-in-copilot.md: orphan (no inbound related links)
+- features/m365-copilot-update-document-sections-from-new-sources.md: orphan (no inbound related links)
 - features/m365-copilot-updated-copilot-answers.md: orphan (no inbound related links)
 - features/m365-copilot-updated-ui-for-copilot-chat-entry-point-in-word-excel-and-powerpoint-apps.md: orphan (no inbound related links)
 - features/m365-copilot-updates-to-onedrive-file-browsing-experience-in-the-m365-copilot-app-on-ipad.md: orphan (no inbound related links)
@@ -2362,6 +2367,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/m365-new-map-based-room-booking-experience-in-places-finder.md: orphan (no inbound related links)
 - features/m365-organizational-data-service-is-now-available-in-gcc-high.md: orphan (no inbound related links)
 - features/m365-people-skills-profile-editing-improvements.md: orphan (no inbound related links)
+- features/m365-perform-granular-file-level-restore-using-m365-backup.md: orphan (no inbound related links)
 - features/m365-updates-to-the-m365-app.md: orphan (no inbound related links)
 - features/manage-workforce-requests-in-m365-copilot.md: orphan (no inbound related links)
 - features/microsoft-clipchamp-create-videos-from-powerpoint-with-copilot.md: orphan (no inbound related links)
@@ -2451,7 +2457,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-purview-compliance-portal-data-loss-prevention-enforce-dlp-protection-upon-new-c.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-expanding-access-to-diagnostics-t.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-data-loss-prevention-new-chatgpt-enterprise-connector.md: orphan (no inbound related links)
-- features/microsoft-purview-compliance-portal-ediscovery-generate-keyword-query-language-from-natura.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-always-on-diagnos-499431.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-endpoint-dlp-supp-500895.md: orphan (no inbound related links)
 - features/microsoft-purview-compliance-portal-endpoint-data-loss-prevention-expand-protection-to-cop.md: orphan (no inbound related links)
@@ -2569,6 +2574,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-facilitator-follow-up-mode.md: orphan (no inbound related links)
 - features/microsoft-teams-front-of-room-view-control-for-town-hall-in-teams-rooms-on-android.md: orphan (no inbound related links)
 - features/microsoft-teams-honor-windows-do-not-disturb-setting.md: orphan (no inbound related links)
+- features/microsoft-teams-image-viewer-improvements-enable-scrolling-and-jumping-to-original-message.md: orphan (no inbound related links)
 - features/microsoft-teams-improved-copy-and-paste-support-for-mentions-and-shared-contacts.md: orphan (no inbound related links)
 - features/microsoft-teams-improved-visibility-and-control-for-downloads.md: orphan (no inbound related links)
 - features/microsoft-teams-intelligent-recap-for-dod.md: orphan (no inbound related links)
@@ -2577,6 +2583,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-latest-meeting-experiences-with-performance-improvements-on-web-for-safari.md: orphan (no inbound related links)
 - features/microsoft-teams-make-hybrid-meetings-feel-like-everyone-s-in-the-room.md: orphan (no inbound related links)
 - features/microsoft-teams-malicious-url-protection-for-teams-chat-and-channels-for-gov-clouds.md: orphan (no inbound related links)
+- features/microsoft-teams-meeting-notes-now-available-for-instant-meetings.md: orphan (no inbound related links)
 - features/microsoft-teams-meeting-participants-can-request-collaborative-annotation-sessions.md: orphan (no inbound related links)
 - features/microsoft-teams-meeting-recap-app.md: orphan (no inbound related links)
 - features/microsoft-teams-migration-tool-for-teams.md: orphan (no inbound related links)
@@ -2584,14 +2591,14 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/microsoft-teams-multi-camera-view-support-for-gcc-h-and-dod-in-teams-rooms-on-windows.md: orphan (no inbound related links)
 - features/microsoft-teams-multi-line-calling-on-teams-mobile.md: orphan (no inbound related links)
 - features/microsoft-teams-multi-stream-intelliframe-support-for-gcc-h-and-dod-in-teams-rooms-on-wind.md: orphan (no inbound related links)
-- features/microsoft-teams-new-organization-chart-in-the-profile-card-for-web-and-desktop.md: orphan (no inbound related links)
+- features/microsoft-teams-network-strength-icon-to-understand-strength-of-your-network.md: orphan (no inbound related links)
 - features/microsoft-teams-new-room-optimization-mode-user-experience-in-teams-desktop.md: orphan (no inbound related links)
 - features/microsoft-teams-noise-suppression-for-dial-in-participants-in-teams-audio-conferences.md: orphan (no inbound related links)
 - features/microsoft-teams-onboarding-workflow-for-new-team-members.md: orphan (no inbound related links)
 - features/microsoft-teams-open-and-collaborate-on-pages-in-teams.md: orphan (no inbound related links)
-- features/microsoft-teams-open-message-links-in-new-window.md: orphan (no inbound related links)
 - features/microsoft-teams-opening-calls-in-a-small-window-in-teams.md: orphan (no inbound related links)
 - features/microsoft-teams-pause-and-update-your-content-privately-before-resuming-screen-share.md: orphan (no inbound related links)
+- features/microsoft-teams-people-skills-on-the-profile-card-expanding-to-teams.md: orphan (no inbound related links)
 - features/microsoft-teams-pinch-to-zoom-in-on-shared-screens.md: orphan (no inbound related links)
 - features/microsoft-teams-proximity-join-support-for-presenters-in-teams-events-from-teams-rooms-on.md: orphan (no inbound related links)
 - features/microsoft-teams-queues-app-historical-reporting-supports-45-days-of-data.md: orphan (no inbound related links)
@@ -2695,17 +2702,16 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-copilot-chat-available-in-shared-and-delegate-mailboxes-554936.md: orphan (no inbound related links)
 - features/outlook-copilot-in-file-previewer-for-ios.md: orphan (no inbound related links)
 - features/outlook-copilot-pages-view-edit-and-share-in-outlook-mobile.md: orphan (no inbound related links)
-- features/outlook-drag-and-drop.md: orphan (no inbound related links)
 - features/outlook-expand-and-collapse-folders-when-moving-emails.md: orphan (no inbound related links)
 - features/outlook-expand-to-full-event-details-on-ipad.md: orphan (no inbound related links)
 - features/outlook-expanded-conditions-for-conditional-formatting-in-the-new-outlook-for-web-and-wind.md: orphan (no inbound related links)
-- features/outlook-follow-meetings-in-outlook-mobile.md: orphan (no inbound related links)
+- features/outlook-filter-out-declined-meetings-in-outlook-mobile.md: orphan (no inbound related links)
 - features/outlook-font-search-in-outlook-for-android.md: orphan (no inbound related links)
 - features/outlook-font-search-in-outlook-for-ios.md: orphan (no inbound related links)
+- features/outlook-hide-declined-meetings-in-outlook-mobile.md: orphan (no inbound related links)
 - features/outlook-ics-preview-experience.md: orphan (no inbound related links)
-- features/outlook-import-calendars-and-contacts-from-pst-file-to-mailbox-in-new-outlook-for-w-486839.md: orphan (no inbound related links)
 - features/outlook-import-calendars-and-contacts-from-pst-file-to-mailbox-in-new-outlook-for-windows.md: orphan (no inbound related links)
-- features/outlook-import-emails-from-pst-file-to-mailbox-in-new-outlook-for-windows.md: orphan (no inbound related links)
+- features/outlook-import-emails-from-pst-file-to-mailbox-in-new-outlook-for-windows-485739.md: orphan (no inbound related links)
 - features/outlook-improved-handling-of-disallowed-and-failed-email-reactions.md: orphan (no inbound related links)
 - features/outlook-improved-results-when-filtering-your-message-list-557349.md: orphan (no inbound related links)
 - features/outlook-improvements-to-save-contacts-on-iphone-and-ipad.md: orphan (no inbound related links)
@@ -2733,7 +2739,9 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/outlook-reply-options-for-eml-attachments.md: orphan (no inbound related links)
 - features/outlook-rule-to-display-desktop-alert-496141.md: orphan (no inbound related links)
 - features/outlook-rule-to-display-desktop-alert.md: orphan (no inbound related links)
+- features/outlook-save-an-event-as-a-draft-on-ios.md: orphan (no inbound related links)
 - features/outlook-scheduling-with-copilot-chat-in-classic-outlook-for-windows.md: orphan (no inbound related links)
+- features/outlook-see-progress-when-running-rules-manually-in-the-new-outlook-for-windows-and-web.md: orphan (no inbound related links)
 - features/outlook-send-availability-in-outlook-mobile-apps.md: orphan (no inbound related links)
 - features/outlook-shareable-links-now-show-as-the-document-name-in-meeting-descriptions.md: orphan (no inbound related links)
 - features/outlook-show-teammates-calendars-in-the-left-navigation-pane.md: orphan (no inbound related links)
@@ -2793,7 +2801,6 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/sharepoint-content-security-policy-control-in-tenant-administration.md: orphan (no inbound related links)
 - features/sharepoint-create-new-workflows-with-copilot-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-create-word-excel-and-powerpoint-files-with-ai.md: orphan (no inbound related links)
-- features/sharepoint-design-ideas-for-quick-links-webpart.md: orphan (no inbound related links)
 - features/sharepoint-design-ideas-suggests-images-from-org-assets.md: orphan (no inbound related links)
 - features/sharepoint-document-libraries-a-new-forms-experience-for-streamlined-document-collection.md: orphan (no inbound related links)
 - features/sharepoint-enterprise-store-plugins-in-copilot-in-sharepoint.md: orphan (no inbound related links)
@@ -2806,6 +2813,7 @@ Independent check: 629 verified, 1332 verified with gaps, 0 awaiting correction 
 - features/sharepoint-new-file-format-support-for-document-translation.md: orphan (no inbound related links)
 - features/sharepoint-optimizing-version-history-for-lists-and-libraries.md: orphan (no inbound related links)
 - features/sharepoint-organization-wide-page-templates.md: orphan (no inbound related links)
+- features/sharepoint-pages-heading-levels-for-web-parts.md: orphan (no inbound related links)
 - features/sharepoint-personal-skills-in-copilot-in-sharepoint.md: orphan (no inbound related links)
 - features/sharepoint-sharepoint-setting-modernization.md: orphan (no inbound related links)
 - features/sharepoint-site-attestation.md: orphan (no inbound related links)

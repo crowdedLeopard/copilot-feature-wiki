@@ -59,7 +59,7 @@ sources:
     url: "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-assign?view=graph-rest-beta"
     kind: "docs"
 videos: []
-related: ["windows-365-concurrency-assignment-for-windows-365-frontline-in-dedicated-mode","microsoft-intune-autopilot-device-preparation-for-windows-365-frontline-shared-general-ava","data-residency"]
+related: ["microsoft-intune-autopilot-device-preparation-for-windows-365-frontline-shared-general-ava","data-residency"]
 controls:
   - governs: "Azure region in which a policy's Shared-mode Cloud PCs are provisioned"
     scope: "other"
@@ -85,7 +85,7 @@ controls:
     note: "Make the General page choices as in the region row. Removing the group from a Shared-mode policy deprovisions its Cloud PCs without a grace period. Body sets assignments (target groupId). Beta API."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-11"
 roadmapModified: "2026-03-13T22:00:48"
 changes:
   - date: "2026-12-09"
@@ -98,19 +98,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 65 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected: Shared-mode session limit now tied to provisioned Cloud PCs rather than licences; GPU page lists Germany West Central for shared GPU Flex; removed the ANC checklist step."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 62
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "7410abac78b51ac721d73b09031774aa"
+  contradicted: 0
+  attempts: 0
+  hash: "6a237d0532eb0d1c97c7ef2eb4b21b3b"
 ---
 
 ## What's changing
@@ -150,7 +154,7 @@ The change reaches nobody by itself. A Cloud PC is provisioned in one of these r
 
 Shared mode uses Windows 365 Flex licences. The [Windows 365 Flex licensing page](https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license) says these are pooled licences applied at tenant level, bought through the Microsoft 365 admin center, and that each user must be licensed for Windows 11 Enterprise or Windows 10 Enterprise, Microsoft Intune and Microsoft Entra ID P1. Those three are included in, among others, Microsoft 365 E3, E5, F3 and Business Premium.
 
-In Shared mode a single licence provisions one Cloud PC and provides one concurrent session, and the [Flex overview](https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex) says the concurrency buffer does not exist for Shared mode. The number of licences allocated to the group sets the maximum active sessions.
+In Shared mode a single licence provisions one Cloud PC and provides one concurrent session, and the [Flex overview](https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex) says the concurrency buffer does not exist for Shared mode. The maximum active sessions are limited by the number of fully provisioned Cloud PCs available through a policy the user has access to, with one connected user per Cloud PC.
 
 The licensing page publishes no price difference by region. The indirect cost is admin time to build or rebuild provisioning policies and to plan the cut-over.
 
@@ -160,7 +164,7 @@ The licensing page publishes no price difference by region. The indirect cost is
 - **Roles:** Intune Administrator or Windows 365 Administrator to provision Cloud PCs.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). The Flex page says Shared mode is currently only available for Azure Global Cloud.
 - **Platforms:** Desktop, per the record.
-- **Regions:** Learn documents Germany West Central (announced week of March 9, 2026) and lists Korea Central; Korea South is not listed. The GPU page lists Korea Central, but not Germany West Central, among regions for GPU Flex Cloud PCs in shared mode.
+- **Regions:** Learn documents Germany West Central (announced week of March 9, 2026) and lists Korea Central; Korea South is not listed. The GPU page lists both Korea Central and Germany West Central among regions for GPU Flex Cloud PCs in shared mode.
 - **Prerequisites:** Intune default enrollment restrictions must allow the Windows (MDM) platform for corporate enrollment; an ANC used with Shared mode must be in the same region.
 
 ## Governance guidance
@@ -168,7 +172,6 @@ The licensing page publishes no price difference by region. The indirect cost is
 ### Before rollout
 - Confirm that Germany West Central or Korea Central appears in the **Region** list when creating a Shared-mode provisioning policy in the Microsoft Intune admin center, before promising users a local host.
 - Check that every member of the target Entra group holds Windows Enterprise, Microsoft Intune and Microsoft Entra ID P1 licences.
-- Place the virtual network for any Azure network connection in the same region as the policy.
 
 ### At rollout
 - Create the Shared-mode provisioning policy with the specific region, using an account with the Intune Administrator or Windows 365 Administrator role.
@@ -196,7 +199,6 @@ Both controls sit on the provisioning policy, so the region and the group are de
 
 - Will Korea South be added to the supported-regions table for Shared mode, or has the roadmap title been superseded by the description, which names only Korea Central? Watch the Windows 365 requirements page.
 - When will the roadmap item move from In development, given that Learn already lists Germany West Central as available for Shared mode?
-- Will GPU Flex Cloud PCs in shared mode be offered in Germany West Central? Watch the GPU Cloud PCs page.
 
 <!-- rationale
 risk: Low. Shared-mode Cloud PCs are provisioned only in the one region an administrator picks in a provisioning policy, so the new regions reach nobody until a policy uses them.
@@ -204,14 +206,8 @@ cost: Low. Shared mode runs on the Windows 365 Flex licences a tenant already bu
 impact: Low. Endpoint administrators notice it, and frontline users notice it only when they are moved to a shared Cloud PC provisioned in Germany West Central or Korea Central.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing / licensing: The number of licences allocated to the group sets the maximum active sessions. | Found: The number of users who can connect at the same time depends on how many Cloud PCs are fully provisioned and available in a policy they have access to. | Fix: Replace the sentence with: 'The maximum active sessions are limited by the number of fully provisioned Cloud PCs available through a policy the user has access to, with one connected user per Cloud PC.' | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
-- [contradicted, blocker] Scope: Regions; Open questions / availability: Germany West Central is not listed for GPU Flex Cloud PCs in Shared mode and its availability remains an open question. | Found: The GPU Select and GPU Flex Cloud PCs (in shared mode) offerings are available in the following regions: ... Germany West Central | Fix: Replace the GPU sentence in Scope with: 'The GPU page lists both Korea Central and Germany West Central among regions for GPU Flex Cloud PCs in shared mode.' Remove the Open questions bullet asking whether GPU Flex Shared-mode Cloud PCs will be offered in Germany West Central. | Source: https://learn.microsoft.com/windows-365/enterprise/gpu-cloud-pc
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support / availability: The Flex overview lists cross-region disaster recovery as not yet supported for Windows 365 Flex. | Found: The following features aren't yet supported for Windows 365 Flex. ... Cross region disaster recovery | Fix: After this sentence add: 'Microsoft Learn is inconsistent on Dedicated mode: the operations guide says cross-region disaster recovery is available for Dedicated-mode Cloud PCs (https://learn.microsoft.com/windows-365/enterprise/windows-365-operations-guide#windows-365-flex-operations). This does not establish support for Shared mode.' | Source: https://learn.microsoft.com/windows-365/enterprise/introduction-windows-365-flex
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The printed Intune provisioning-policy route reaches the Shared-mode Region control. | Found: Devices > Provision Cloud PCs > Provisioning policies > Create policy ... Choose a License type ... select a Windows 365 Flex type ... Microsoft Entra Join ... Microsoft hosted network: Select a Geography ... Then, for Region | Fix: Restore omitted field headings in controls[0].ui.path and the rendered row: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
-- [supported, minor] controls[1].ui; Governance controls / admin-path: The printed assignment route reaches Select groups, with the note supplying the preceding General-page choices from the region row. | Found: On the Image page, for Image type ... Gallery image ... On the Configuration page, under Windows settings, choose a Language & Region. ... On the Assignments page, choose Select groups | Fix: Make controls[1].ui.path and its rendered row self-contained: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region > Image > Image type > Gallery image > Select > image > Select > Configuration > Windows settings > Language & Region > Scope tags > Assignments > Select groups'. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to place an ANC virtual network in the policy's region has a matching governance-control row. | Found: Checklist: 'Place the virtual network for any Azure network connection in the same region as the policy.' Controls cover the policy's Microsoft-hosted-network region and group assignment, not the ANC virtual network. | Fix: Remove the Before rollout bullet 'Place the virtual network for any Azure network connection in the same region as the policy.' Keep the verified same-region prerequisite in Scope; do not add a control row.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Intune provisioning-policy creation route reaches the Shared-mode Region control. | Found: Choose a License type: Windows 365 Flex If you choose Windows 365 Flex, you must also select a Windows 365 Flex type: Shared then you need to select a Join type. Microsoft Entra Join: You have three options for Network: | Fix: Include the intermediate field headings in controls[0].ui.path and the rendered row: 'Devices > Provision Cloud PCs > Provisioning policies > Create policy > General > Experience type > Access a full Cloud PC desktop > License type > Windows 365 Flex > Windows 365 Flex type > Shared > Join type > Microsoft Entra Join > Network > Microsoft hosted network > Geography > Region'. The choices already printed are correct; the cited creation page supplies these headings. | Source: https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy
 -->

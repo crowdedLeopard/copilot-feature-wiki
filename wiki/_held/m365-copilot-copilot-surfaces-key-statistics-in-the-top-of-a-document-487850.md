@@ -59,7 +59,7 @@ controls:
     ui:
       surface: "Microsoft 365 Apps admin center"
       path: "Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content"
-      docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
+      docs: "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls"
     api: null
     note: "Applies to all Copilot features in the Office apps, not only this summary. Office Apps Administrator is the recommended role."
   - governs: "Switch for the key statistics summary in Word on desktop on its own"
@@ -69,7 +69,7 @@ controls:
     note: "Not yet documented at the time of writing (December 2026); the controls above act on all Copilot features in the app."
 confidence: "medium"
 created: "2026-12-03"
-updated: "2026-12-03"
+updated: "2026-12-11"
 roadmapModified: "2025-04-08T23:00:23"
 changes:
   - date: "2026-12-03"
@@ -78,19 +78,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 51 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the Cloud Policy row now links the privacy controls page that names the setting; removed the unsupported claim that the change leaves Copilot costs unchanged; noted that some privacy-control policies apply without an app restart."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 55 statements contradicted, 1 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 49
-  unconfirmed: 2
+  claims: 55
+  confirmed: 54
+  unconfirmed: 1
   contradicted: 0
-  attempts: 1
-  hash: "1c52678220c77e3509afb9280db8545a"
+  attempts: 2
+  hash: "6bb99bffd8ce444848c71be33fbacf30"
 ---
 
 ## What's changing
@@ -103,7 +107,7 @@ Roadmap item 487850 covers the Desktop platform and the Worldwide (Standard Mult
 
 ## Why it matters
 
-This changes what desktop Word users see rather than what Copilot can reach or what it costs. The summary puts figures from the document (totals, dates and percentages, going by the web release note) in a prominent place, and users will read and quote them. AI-extracted numbers can be wrong or lose their context, so the practical risk is a wrong figure repeated in a report or an email, not a security exposure.
+The roadmap describes a change to what desktop Word users see. The summary puts figures from the document (totals, dates and percentages, going by the web release note) in a prominent place, and users will read and quote them. AI-extracted numbers can be wrong or lose their context, so the practical risk is a wrong figure repeated in a report or an email, not a security exposure.
 
 Microsoft has not stated what happens on arrival: whether the statistics appear automatically or only when a user asks Copilot. If they appear automatically, expect helpdesk questions about the new block at the top of documents. The admin controls Microsoft documents for Copilot in Word act on Copilot features as a whole, so plan to answer those questions with communication rather than a setting.
 
@@ -163,14 +167,14 @@ Microsoft has not stated what happens on arrival: whether the statistics appear 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Copilot features, this summary included, are available in Word on Windows (Group Policy)</strong><br><small>User</small><br><small class="controls__note">Turning it off makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, not only this summary. Needs the current ADMX/ADML files.</small></td><td data-label="Admin UI"><strong>Group Policy Management</strong><br>User Configuration › Policies › Administrative Templates › Microsoft Office 2016 › Privacy › Trust Center › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value UserContentDisabled set to 2 (Disabled) under HKEY_CURRENT_USER\Software\Policies\Microsoft\office\16.0\common\privacy</code> <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether Copilot features, this summary included, are available in Word (Cloud Policy)</strong><br><small>Group</small><br><small class="controls__note">Applies to all Copilot features in the Office apps, not only this summary. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot features, this summary included, are available in Word (Cloud Policy)</strong><br><small>Group</small><br><small class="controls__note">Applies to all Copilot features in the Office apps, not only this summary. Office Apps Administrator is the recommended role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › policy configuration › Choose the scope › Configure Settings › Allow the use of connected experiences in Office that analyze content <a href="https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Switch for the key statistics summary in Word on desktop on its own</strong><br><small>Tenant</small><br><small class="controls__note">Not yet documented at the time of writing (December 2026); the controls above act on all Copilot features in the app.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 Both documented controls work at the level of connected experiences that analyze content, not this summary. Microsoft says that if you turn off connected experiences that analyze your content, Copilot features won't be available in Excel, OneNote, Outlook, PowerPoint and Word, so this is a decision about Copilot in Office, not about key statistics. Disabling the broader Allow the use of connected experiences in Office setting has the same effect on Copilot and also turns off most other connected experiences.
 
-If the policy is not configured, these connected experiences are available. Users signed in with a work or school account can't turn them on or off themselves. Group Policy needs the most current Administrative Template files (ADMX/ADML). Cloud Policy settings take precedence over Group Policy and are applied when the Office app is restarted; Cloud Policy changes are recorded in Microsoft Purview Audit when auditing is enabled. The recommended Cloud Policy role is Office Apps Administrator. See [Cloud Policy](/concepts/cloud-policy/) and [Group Policy](/concepts/group-policy/).
+If the policy is not configured, these connected experiences are available. Users signed in with a work or school account can't turn them on or off themselves. Group Policy needs the most current Administrative Template files (ADMX/ADML). Cloud Policy settings take precedence over Group Policy and are applied when the Office app is restarted. Some policies related to privacy controls apply without restarting any Office apps. Cloud Policy changes are recorded in Microsoft Purview Audit when auditing is enabled. The recommended Cloud Policy role is Office Apps Administrator. See [Cloud Policy](/concepts/cloud-policy/) and [Group Policy](/concepts/group-policy/).
 
 ## Open questions
 
@@ -188,9 +192,7 @@ impact: Medium. People who use Copilot in Word on desktop see a new element at t
 <!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[1].ui; Governance controls table / admin-path: The Cloud Policy row's linked overview documents its route through Policy Management and Configure Settings to Allow the use of connected experiences in Office that analyze content. | Found: Searched: read Cloud Policy overview in full and privacy manage-privacy-controls. The overview documents Policy Management and Configure Settings, but never names the analyze-content setting; the privacy page documents that setting and its Cloud Policy availability. | Fix: Set controls[1].ui.docs and that row's rendered Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls, which names the actual setting and explicitly permits Cloud Policy. Keep the Cloud Policy overview in sources for the navigation.
-- [unsupported, blocker] Why it matters: opening sentence / cost: The change does not change what Copilot costs. | Found: Searched: Copilot Word key statistics summary license billing meter Basic Premium; "Word" "key statistics" "Copilot" "licensing". Read Copilot overview, release notes and meter search excerpt; none states that this desktop feature leaves costs unchanged. | Fix: Replace 'This changes what desktop Word users see rather than what Copilot can reach or what it costs.' with 'The roadmap describes a change to what desktop Word users see.' Keep the later statements that feature-specific licensing and a meter are not yet published.
+- [unsupported, blocker] controls[1].ui; Governance controls table / admin-path: The documented Cloud Policy route is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Searched: 'Cloud Policy edit configuration Choose the scope Configure Settings'; opened overview-cloud-policy and manage-privacy-controls. The wizard route explicitly selects Create; opening an existing configuration has a separate editing procedure, not the printed transition. | Fix: Replace controls[1].ui.path and the matching table path with 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. This is the creation route at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy combined with the setting documented at the existing docs URL. Keep that docs URL: it documents the setting itself.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / behaviour: Cloud Policy takes precedence over Group Policy. | Found: policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server | Fix: Replace the precedence clause with: 'The Cloud Policy overview says Cloud Policy takes precedence over Group Policy on Windows Server; Microsoft's sensitive-and-regulated Copilot guidance instead says Group Policy takes precedence for Win32 Office apps where both are used, and advises keeping them aligned.' Cite https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences alongside the overview. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] Governance controls / behaviour: Cloud Policy settings are applied when the Office app is restarted. | Found: Policies from Cloud Policy are applied only when the Office app is restarted. ... Some policies related to privacy controls will apply without restarting any Office apps. | Fix: After the restart statement, add: 'Some policies related to privacy controls apply without restarting any Office apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] Governance controls / behaviour: Cloud Policy takes precedence when the same policy is configured through Group Policy. | Found: When a policy is configured in both Group Policy and Cloud Policy, the Cloud Policy configuration will take precedence. | Fix: Add https://learn.microsoft.com/microsoft-365/baseline-security-mode/minimum-version-numbers-office?view=o365-worldwide to sources and cite its Office Cloud Policy service section for the general precedence statement. The currently cited Cloud Policy overview explicitly phrases its Group Policy precedence statement for Windows Server. | Source: https://learn.microsoft.com/microsoft-365/baseline-security-mode/minimum-version-numbers-office?view=o365-worldwide
 -->

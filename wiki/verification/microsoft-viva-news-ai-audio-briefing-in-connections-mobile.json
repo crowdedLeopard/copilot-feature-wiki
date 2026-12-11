@@ -1,0 +1,591 @@
+{
+  "slug": "microsoft-viva-news-ai-audio-briefing-in-connections-mobile",
+  "roadmapId": 498233,
+  "title": "Viva Connections: AI audio briefing of top news in Teams mobile",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 43,
+    "confirmed": 41,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The app-availability instructions omit Microsoft's prerequisite that the tenant use app-centric management; tenants still using permission policies need a different route. The roadmap facts and published licensing background are accurate, but the assurance that audio does not change who can read news goes beyond the available feature documentation.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The feature provides an AI-generated audio overview of the top 10 news items in the Viva Connections news reader.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature provides an AI generated audio overview of top 10 news items in the Viva Connections news reader experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The briefing plays 10 audio clips sequentially for hands-free news consumption.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "It plays the 10 audio clips sequentially to help users catch up on top news in a hands-free manner.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The audio experience is in the Viva Connections app in Teams mobile on iOS and Android.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This experience will be available in the Viva Connections App in Teams mobile on iOS and android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft now calls the former Viva Connections app the SharePoint app in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
+      "quote": "The SharePoint app in Teams, formerly Viva Connections, brings full SharePoint capabilities into Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users access the news reader through the News tab in Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "Users can access the news reader by selecting the News tab in their Connections experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The news reader draws SharePoint news from followed, frequent and trending sites, the home site, organization news sites and coworkers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "The news reader is a system driven news feed with SharePoint news posts from the user’s followed sites, frequent sites, trending sites, home site, organization news sites, and news posts published by people they work with.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "News posts in the news reader are filtered by the user's audience memberships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "Yes, news posts are filtered appropriately based on the user’s audience memberships.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope: Content",
+      "type": "behaviour",
+      "claim": "Home-site news, organization news and boosted news are prioritized at the top of the news reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "News posts published on the home site, organizational news sites, and boosted news are prioritized and show at the top of the news reader experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The documented text news summary is invoked with the Summarize top news button.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "Users are able to summarize the top news articles in their news feed using the Summarize top news button located under the All section of the News tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "availability",
+      "claim": "Learn documents the Copilot-powered text news summary as currently available only through Teams desktop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "The Copilot powered news summary is currently only available through the desktop version of Microsoft Teams and is rolling out to users with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Cost and licensing; Open questions",
+      "type": "licensing",
+      "claim": "Learn says the text news summary is rolling out to users with a Microsoft 365 Copilot license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "The Copilot powered news summary is currently only available through the desktop version of Microsoft Teams and is rolling out to users with a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the mobile top-news audio briefing at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news reader AI audio briefing top news mobile license settings audio overview; read Learn news-reader and sharepoint-app-in-teams-overview, plus their linked Copilot support article and FAQ. These describe the desktop text summary, not the mobile audio briefing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The roadmap does not specify how users start the audio briefing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the supplied roadmap description for a starting action, button or invocation. It describes sequential playback and the mobile platforms but names no starting action.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The roadmap does not specify the audio briefing's languages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the supplied roadmap description for languages and localization. It names iOS and Android but no language.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters",
+      "type": "absence",
+      "claim": "The roadmap does not identify which licensed users receive the audio briefing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the supplied roadmap description for entitlement, license and user eligibility. It identifies the Viva Connections app in Teams mobile, but no license or eligible user population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap names no new permission, identity or sharing setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the complete supplied roadmap description for permissions, identities and sharing settings. Its statements cover audio overviews, sequential playback and Teams mobile platforms only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The roadmap describes no operation that changes news content.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: the supplied roadmap description for content writes or modifications. It describes generating an audio overview and playing clips; it describes no changes to the source news.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The reviewed sources describe no changes to existing news, permissions or audience targeting and no new data source or sharing mechanism.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections audio briefing news permissions audience targeting who can read; read roadmap, Learn news-reader, app overview and linked Copilot support pages. No audio-specific change to permissions, targeting, data sources or sharing was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "The audio briefing is not a change to who can read the news.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Connections audio briefing news permissions audience targeting who can read; read roadmap, Learn news-reader, app overview and linked Copilot support FAQ. The sources describe existing filtering and desktop-summary permissions, not this audio feature's permission behavior.",
+      "severity": "major",
+      "fix": "Replace the first sentence with: 'The roadmap describes a new way to consume existing SharePoint news.' Keep the later, narrower statement that no source describes a change to existing news, permissions or audience targeting."
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Where the audio clips are generated is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news audio briefing supported languages storage clips default rollout; read roadmap, news-reader, app overview, linked Copilot support article and FAQ; reviewed the Viva Connections data-residency search excerpt. None identifies audio-clip generation location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Whether audio clips are retained in the service or on the device is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news audio briefing supported languages storage clips default rollout; read roadmap, news-reader and linked Copilot support pages; reviewed Viva Connections data-residency search excerpt. No audio-clip persistence or retention behavior was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The audio briefing's default state and arrival behavior are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news audio briefing supported languages storage clips default rollout; Viva Connections news audio briefing feature access management admin disable. Read roadmap, news-reader, app overview and feature-access-management; no audio default was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included, based on the existing product license requirement rather than a published audio-specific entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "An Enterprise (E), Frontline (F), or Academic (A) license type to create a Viva Connections experience. Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Creating a Viva Connections experience requires an Enterprise, Frontline or Academic license type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "An Enterprise (E), Frontline (F), or Academic (A) license type to create a Viva Connections experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users with an E, F or A Microsoft 365 subscription are limited to creating and using one experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "Users with a Microsoft 365 subscription (E, F, or A license) are limited to creating and using one experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Creating or using two or more experiences requires every tenant user to have Microsoft Viva Suite or Viva Communications and Communities licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+      "quote": "If you want to create or use two or more experiences (up to 50), then every user in your tenant must have a Microsoft Viva Suite or Viva Communications and Communities license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
+      "type": "absence",
+      "claim": "Audio-specific licensing, including whether Microsoft 365 Copilot is required, is not published in the reviewed documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections AI news audio briefing pricing license meter; read set-up-admin-center, news-reader, app overview and linked Copilot support pages. General Connections licensing and desktop-summary Copilot licensing are stated, but no mobile audio entitlement is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented specifically for the audio briefing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections AI news audio briefing pricing license meter; Viva Connections audio briefing top 10 news license pricing meter Copilot mobile default languages storage. Read setup prerequisites, app overview and news-reader; no audio-specific meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance guidance; rendered Governance controls row 1",
+      "type": "admin-path",
+      "claim": "The app-availability route is Teams admin center > Teams apps > Manage apps > app > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "If you see policies on the permission policies page, continue to use app permission policies or migrate to this feature on your own.",
+      "severity": "blocker",
+      "fix": "Keep the printed path, whose labels and order match the cited page, but add to controls[0].note and the first Before rollout bullet: 'This route requires app-centric management. If the tenant still shows app permission policies, continue using those policies or migrate to app-centric management first.' The prerequisite is documented at https://learn.microsoft.com/microsoftteams/app-centric-management."
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; rendered Governance controls row 1",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -AppAssignmentType UsersAndGroups -OperationType Add -Groups <group-ids> updates app availability for groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "This cmdlet allows administrators to modify app state, availability and installation status by adding or removing users and groups or changing assignment type or installation status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].governs; controls[0].note; Why it matters; Governance guidance",
+      "type": "applicability",
+      "claim": "App-centric availability governs use of the whole app by everyone, specific users or groups, or no one, rather than only its audio feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "This functionality lets you specify which users and groups can use each app or a copilot agent and you can control it on a per-app basis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "App-availability changes take up to 24 hours to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "It takes up to 24 hours for the availability changes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "In rare cases app-availability changes take up to six days to appear in the client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+      "quote": "In rare cases, it might take up to six days for the changes to reflect in the client.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1]; summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "No tenant-wide or per-user UI switch or API for the mobile audio briefing is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news audio briefing feature access management admin disable; Viva Connections mobile news audio briefing overview disable tenant per-user settings Set-SPOTenant PowerShell. Read feature-access-management, copilot-access-management, news-reader and Set-SPOTenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The feature-access-management table lists Engage, Glint, Goals, Insights, Pulse and People Skills features, but no Viva Connections feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news audio briefing feature access management admin disable. Read the complete Viva features management table at https://learn.microsoft.com/viva/feature-access-management; the listed apps match the briefing and Connections is absent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "Set-SPOTenant documents no parameter for news audio overviews.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: fetched Set-SPOTenant reference for audio|news|viva|connections|summary|briefing. Audio matches concern version-history file types; news and Connections matches concern digests, notifications, analytics and cards, not an audio-briefing switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Languages; Open questions",
+      "type": "absence",
+      "claim": "Audio-briefing language support and its handling of multilingual news posts are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news audio briefing supported languages storage clips default rollout; reviewed language-page and news-reader search excerpts, and read app overview and linked Copilot support pages. They cover app languages and desktop summaries, not audio language support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Scope: Content",
+      "type": "absence",
+      "claim": "The audio-specific selection mechanism for the 10 items is not described beyond the roadmap's top-news wording and the documented reader prioritization.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections news reader AI audio briefing top news mobile license settings audio overview. Read roadmap, news-reader and linked Copilot support article and FAQ; none describes an audio-specific ranking or selection mechanism.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T20:10:15.924Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498233",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/set-up-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one",
+        "docs": "https://learn.microsoft.com/microsoftteams/app-centric-management",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Users and groups",
+          "Select to manage who this app is installed for or available to in your organization",
+          "Availability",
+          "Edit availability",
+          "Available to"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users can use the SharePoint app in Teams (Viva Connections): everyone, specific users or groups, or no one",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
