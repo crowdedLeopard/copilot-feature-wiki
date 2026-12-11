@@ -72,15 +72,17 @@ changes:
     note: "Corrected after the independent check: the page no longer says Copilot Workspaces is undocumented or unlicensed; it now gives the Microsoft Copilot or Copilot Chat licence Workspaces needs and keeps only the memory-specific gaps."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 84 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "verified-with-gaps"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 84
+  confirmed: 84
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -180,4 +182,10 @@ The nearest documented control belongs to a different feature. The enhanced pers
 risk: Medium. The roadmap says Copilot will save workspace details, working preferences and recurring instructions, and Microsoft Learn documents no admin control, default or retention rule for workspace memory at the time of writing (November 2026).
 cost: Low. No licence, meter or credit rate specific to workspace memory is published, and the roadmap item names none; the extra cost the sources show is admin time.
 impact: Medium. People who use Copilot Workspaces on desktop or the web would see Copilot reuse saved context; the roadmap does not say how many users have workspaces or whether the memory is on by default.
+-->
+
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].note; Governance guidance: Before rollout; Governance controls / absence: Microsoft does not explicitly identify workspace memory as a linked feature of enhanced personalization. | Found: Searched: "Copilot Workspaces" memory Work IQ enhanced personalization; opened Enhanced personalization control and its linked memory page; they describe Work IQ memory generation generally but do not name workspace memory or roadmap item 580869. | Fix: Keep the narrow workspace-specific documentation gap, but replace 'The nearest documented control belongs to a different feature' with 'Enhanced personalization governs organizational consent to generate memory in Work IQ; disabling it stops memory generation and disables dependent features. The control page does not explicitly name workspace memory.' Replace the controls note's 'Enhanced personalization is documented for Copilot memory and personalized recommendations' with 'Enhanced personalization governs consent for Work IQ memory generation and its dependent features, including Memory in Work IQ and personalized recommendations.' Source: https://learn.microsoft.com/graph/control-enhanced-personalization-privacy. Do not infer workspace-specific storage, access or default behavior from that general description.
 -->

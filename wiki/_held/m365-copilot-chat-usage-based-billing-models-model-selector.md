@@ -134,18 +134,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 107 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 108 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-11"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 107
-  confirmed: 107
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 108
+  confirmed: 104
+  unconfirmed: 1
+  contradicted: 3
+  attempts: 1
   hash: "b254b7c62e943390fe6afdad6c7cd0f2"
 ---
 
@@ -246,8 +248,13 @@ cost: Variable. The meter is Copilot Credits, consumed per interaction under usa
 impact: Medium. Licensed users with usage-based billing enabled and credits gain extra model choices; users already under a spending policy with Auto-apply new services on get them with no new enablement action. Others have no access until it is enabled.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[2].ui; Governance controls table / admin-path: The Anthropic access path ends at Choose who can access Anthropic models for Copilot and generative AI experiences. | Found: Under Choose which users can access Anthropic models, select All users, or specify users and groups, and then select Save. | Fix: Replace controls[2].ui.path and the rendered path with 'Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > Available subprocessors for your organization > Anthropic > Choose which users can access Anthropic models'. Change its docs fragment to '#enable-the-use-claude-models' at https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor. Older search excerpts retain the old label, but both currently fetched Claude articles give the new label. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] Risk assessment: Data exposure; rationale: risk / availability: Claude models in Microsoft Copilot are currently excluded from the EU Data Boundary. | Found: As of December 9, 2026, eligible EU Data Boundary customers can use Claude Opus 5.5 and Claude Sonnet 5.5 models from Anthropic with processing within the EU Data Boundary. Other Claude models aren't yet covered by the EU Data Boundary processing commitment. | Fix: Replace the blanket EU Data Boundary exclusion in Data exposure with: 'Other Claude models, including Claude Fable 5.1, are not yet covered by the EU Data Boundary processing commitment; as of December 9, 2026, eligible customers can use Claude Opus 5.5 and Sonnet 5.5 with processing within that boundary.' In the risk rationale replace 'Claude models are excluded from the EU Data Boundary' with 'Claude Fable 5.1 is not yet covered by the EU Data Boundary processing commitment'. Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor#exclusions. | Source: https://learn.microsoft.com/copilot/implement/connect-to-ai-subprocessor
+- [contradicted, blocker] Risk assessment: Data exposure / default: Apps-only or unset Anthropic selections will become All users in an upcoming December 9 change. | Found: There are important setting changes that took effect on December 9, 2026 ... For customers who had this option selected, or who hadn't selected an option, Claude models are now enabled for all users. | Fix: Replace 'apps-only or unset selections will become All users; other selections, including No users, will not change' with 'as of December 9, 2026, apps-only or unset selections became All users; other selections, including No users, were unchanged'. Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps#important-setting-changes-that-took-effect-on-december-9-2026. | Source: https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: Spending policies are edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy. | Found: Select the Configuration tab. Select the spending policy you want to edit. The spending policy details fly-out opens, where you can modify its settings. | Fix: Extend controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to the row note: 'Alerts and Email alert settings are also available in the policy details fly-out.' These settings are documented in the Edit spending policy section at https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Spending policies are edited at Microsoft 365 admin center > Copilot > Cost Management > Configuration > policy. | Found: Select the Configuration tab. ... Select the spending policy you want to edit. ... The spending policy details fly-out opens, where you can modify its settings. | Fix: Extend controls[0].ui.path and the rendered route to 'Copilot > Cost Management > Configuration > policy > Spending limits'. Add to the row note: 'Alerts, and Email alert settings are also available in the policy details fly-out.' The Edit spending policy section at https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits documents these controls. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [unsupported, minor] Risk assessment: Data exposure / date: Microsoft's current EU/EFTA/UK guidance recommends checking the Anthropic setting before December 9, 2026. | Found: Searched: 'Copilot Anthropic subprocessor settings Microsoft Graph API PowerShell access users'. Read connect-to-ai-subprocessor and copilot-anthropic-apps; current text recommends checking, but reports December 9 changes as already effective, not a future check-by date. | Fix: Replace 'Its EU/EFTA/UK guidance recommends checking the Anthropic subprocessor setting before December 9, 2026' with 'Its EU/EFTA/UK guidance recommends checking the Anthropic subprocessor setting'. The recommendation is in https://learn.microsoft.com/copilot/implement/copilot-anthropic-apps.
 -->

@@ -37,6 +37,9 @@ sources:
   - title: "Set-CsTeamsFilesPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy"
     kind: "learn"
+  - title: "Data loss prevention and Microsoft Teams"
+    url: "https://learn.microsoft.com/purview/dlp-microsoft-teams"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-search-in-quick-sharing-experience","microsoft-teams-automatic-removal-of-exif-data-from-shared-images","microsoft-teams-add-alternate-text-to-images-shared-from-onedrive-and-sharepoint","microsoft-teams-qr-code-protection-in-teams-messaging"]
 controls:
@@ -54,19 +57,23 @@ changes:
     note: "New briefing: Quick Share for images in Teams chats and channels, rolling out with no documented admin setting."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the autonomy bullet now says the roadmap describes no automated action, and the controls notes no longer say guidance is the only governance; they name Microsoft Purview DLP for Teams chats and channels."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 35
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "2785fba8d5946bbf09add50d363eceaf"
+  claims: 43
+  confirmed: 43
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c514dccf93841f2f0dc3d58006f81fac"
 ---
 
 ## What's changing
@@ -92,7 +99,7 @@ The point worth checking is reach. Making it quicker to pass an image from one c
 - No change described: the roadmap names no new sign-in, consent or identity.
 
 **Autonomy & actions**
-- No change: a user chooses each image to copy or share; nothing is shared automatically.
+- The roadmap describes users copying links or sharing images through Quick Share menus; it describes no automated action.
 
 **Change & support**
 - New Quick Share entries appear in hover, right-click and overflow menus and in shared tabs on desktop, Mac and web. Expect questions from recipients who cannot open a shared image, since the permission behaviour is not documented.
@@ -136,7 +143,7 @@ The point worth checking is reach. Making it quicker to pass an image from one c
 </tbody>
 </table>
 
-Microsoft Learn documents no switch, at tenant or user level, for Quick Share for images at the time of writing (December 2026). Messaging policies in the Teams admin center control which chat and channel messaging features are available to users, and their published list of settings does not include Quick Share. The Set-CsTeamsMessagingPolicy and Set-CsTeamsFilesPolicy references list no parameter for it either. Until Microsoft documents a control, the feature is governed only by guidance to users.
+Microsoft Learn documents no switch, at tenant or user level, for Quick Share for images at the time of writing (December 2026). Messaging policies in the Teams admin center control which chat and channel messaging features are available to users, and their published list of settings does not include Quick Share. The Set-CsTeamsMessagingPolicy and Set-CsTeamsFilesPolicy references list no parameter for it either. No dedicated availability switch for Quick Share for images is documented at the time of writing (December 2026). Separately, [Microsoft's page on data loss prevention and Teams](https://learn.microsoft.com/purview/dlp-microsoft-teams) says that if your organisation has Microsoft Purview Data Loss Prevention (DLP), you can define policies that help prevent people from sharing sensitive information in a Microsoft Teams channel or chat session.
 
 ## Open questions
 
@@ -149,11 +156,4 @@ Microsoft Learn documents no switch, at tenant or user level, for Quick Share fo
 risk: Low. The roadmap describes quicker ways to copy links to images and share them that preserve existing permissions; it describes no new storage location, sign-in or automated action.
 cost: Low. The only cost the sources show is communication and help-desk time; Teams comes with qualifying Microsoft 365 offerings or a standalone SKU, and no separate licence or meter for this feature is published.
 impact: Medium. Users who share images in Teams chats and channels on desktop, Mac and web see new Quick Share options; the change adds options rather than changing what is already shared.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is shared automatically. | Found: Searched: 'Teams Quick Share images automatically shared user chooses' and 'Quick Share images'; read roadmap and cited policy references. They do not state that no automatic sharing occurs. | Fix: Replace 'No change: a user chooses each image to copy or share; nothing is shared automatically.' with 'The roadmap describes users copying links or sharing images through Quick Share menus; it describes no automated action.'
-- [contradicted, blocker] Governance controls: final sentence / absence: Until a dedicated control is documented, Quick Share for images is governed only by guidance to users. | Found: If your organization has Microsoft Purview Data Loss Prevention (DLP), you can define policies that help prevent people from sharing sensitive information in a Microsoft Teams channel or chat session. | Fix: Replace 'Until Microsoft documents a control, the feature is governed only by guidance to users.' with 'No dedicated availability switch for Quick Share for images is documented at the time of writing (December 2026).' The absence of that switch does not establish that general Teams governance is absent. | Source: https://learn.microsoft.com/purview/dlp-microsoft-teams
 -->

@@ -4,12 +4,12 @@ slug: "microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-si
 roadmapId: 572676
 topic: "governance"
 products: ["Microsoft Purview"]
-summary: "Microsoft plans explicit control over how Purview adaptive scopes evaluate recipient and site owner lifecycle status in GCC, GCC High and DoD, targeted January CY2027. Learn documents no such setting yet, and no admin action is stated."
+summary: "Microsoft plans explicit control over how Purview adaptive scopes evaluate recipient and site owner lifecycle status in GCC, GCC High and DoD, targeted July CY2027. Learn documents no such setting yet, and no admin action is stated."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["GCC","GCC High","DoD"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "July CY2027"
 previewDate: null
 risk: "low"
 cost: "low"
@@ -24,6 +24,9 @@ tags: ["purview","adaptive-scopes","retention","data-lifecycle-management","gove
 sources:
   - title: "Microsoft 365 Roadmap item 572676"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=572676"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap item 568785"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=568785"
     kind: "roadmap"
   - title: "Adaptive scopes"
     url: "https://learn.microsoft.com/purview/purview-adaptive-scopes"
@@ -72,8 +75,8 @@ controls:
     note: "Existing control for checking who is in a scope. Learn says the member list can take up to five days to update."
 confidence: "medium"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-14T23:01:02"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:06:28"
 changes:
   - date: "2026-11-21"
     note: "New briefing on the planned lifecycle status controls for Purview adaptive scopes in GCC, GCC High and DoD, targeted January CY2027; Learn does not yet describe the control."
@@ -87,26 +90,30 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
-version: 2
+  - date: "2026-12-11"
+    note: "Target date updated to July CY2027 to match the roadmap item; added roadmap item 568785 to sources; replaced the Scope Manager review step with deciding who will own the new setting."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-08"
-  version: 2
+  status: "verified"
+  date: "2026-12-11"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 42
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 1
+  contradicted: 0
   attempts: 0
-  hash: "6ea38ff4479db65b555863376e337550"
+  hash: "8489fd73efe9c7ee26690df280ba12ce"
 ---
 
 ## What's changing
 
 Microsoft plans to give administrators explicit control over lifecycle-state evaluation for recipients and site owners in Microsoft Purview adaptive scopes. An adaptive scope is a query that defines a changing set of users, Microsoft 365 groups or sites, which a communication compliance, retention or auto-labeling policy can then target. For communication compliance policies, SharePoint sites and OneDrive accounts are not supported. The roadmap description says the control is meant to keep policy targeting and scope membership aligned with organisational requirements.
 
-This roadmap item (572676) lists GCC, GCC High and DoD on the Web, with general availability targeted for January CY2027 and no preview date. The status is In development. Microsoft lists the same feature under a second roadmap item, 568785, for Worldwide (Standard Multi-Tenant), which has its own dates; see [the briefing for that item](/features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-owner-lifecycl/).
+This roadmap item (572676) lists GCC, GCC High and DoD on the Web, with general availability targeted for July CY2027 and no preview date. The status is In development. Microsoft lists the same feature under a second roadmap item, 568785, for Worldwide (Standard Multi-Tenant), which has its own dates; see [the briefing for that item](/features/microsoft-purview-adaptive-scope-evaluation-control-with-recipient-and-site-owner-lifecycl/).
 
 Microsoft Learn does not describe this control yet, so what follows about its behaviour is the roadmap's description. The roadmap text does not say which lifecycle states exist, what the default is, or where the setting will sit. The Adaptive scopes page documents one lifecycle-related filter today: the OPATH property IsInactiveMailbox, which the advanced query builder uses to exclude or target inactive mailboxes.
 
@@ -144,7 +151,7 @@ The cost the sources show is indirect: administrator time to review existing sco
 
 ## Scope
 
-The roadmap record lists GCC, GCC High and DoD, on the Web, with release phase General Availability and a target of January CY2027. The Worldwide cloud is covered by roadmap item 568785, not this item.
+The roadmap record lists GCC, GCC High and DoD, on the Web, with release phase General Availability and a target of July CY2027. The Worldwide cloud is covered by roadmap item 568785, not this item.
 
 Administrators who create or manage adaptive scopes are the people affected. Learn says any role group with the Scope Manager role can create an adaptive scope, and lists Compliance Administrator, Compliance Data Administrator, Organization Management, Records Management, Communication Compliance and Communication Compliance Admins as built-in role groups that include it. The Microsoft Purview GCC High planning page lists adaptive scopes for retention and labeling policies as Available. Rollout mechanics and prerequisites for the new control are not stated.
 
@@ -154,7 +161,7 @@ Administrators who create or manage adaptive scopes are the people affected. Lea
 
 - List the adaptive scopes in the Microsoft Purview portal and the policies that use each one, so you know what a change to scope evaluation could affect.
 - Find scopes whose advanced query already uses IsInactiveMailbox, because that is the documented way to exclude or target inactive mailboxes today.
-- Confirm who holds the Scope Manager role, and decide which team will own the new setting once Microsoft names the role that manages it.
+- Decide which team will own the new setting once Microsoft names the role that manages it.
 
 ### At rollout
 
@@ -195,11 +202,4 @@ The IsInactiveMailbox filter is documented for inactive mailboxes only. Creating
 risk: Low. The roadmap item describes a new administrator control and no source says existing scopes change; with the default not stated, this rates today's scope behaviour continuing.
 cost: Low. The only cost the sources show is administrator time to review scope definitions; Learn names licences for retention policies that use adaptive scopes, and nothing specific to this control is published.
 impact: Low. Purview administrators who create adaptive scopes would notice; the roadmap item describes no change for end users.
--->
-
-<!-- verifier-findings (2026-12-08, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 568785 describes the same feature for Worldwide with separate dates. | Found: 568785: "title": "Microsoft Purview: Adaptive Scope evaluation control with recipient and site owner lifecycle status"; "targetDate": "April CY2027"; "previewDate": "December CY2026"; "clouds": ["Worldwide (Standard Multi-Tenant)"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=568785 to sources as 'Microsoft 365 Roadmap item 568785', kind roadmap, for the comparison verified against that item's raw roadmap record.
-- [contradicted, minor] Governance guidance: Before rollout, third bullet / consistency: The checklist requests a review of Scope Manager role assignments without a corresponding control row. | Found: Confirm who holds the Scope Manager role ... Controls: Whether a scope evaluates recipient and site owner lifecycle status; Scope query, including excluding or targeting inactive mailboxes today; Scope membership review, including added and removed members. | Fix: Replace the third Before rollout bullet with: "Decide which team will own the new setting once Microsoft names the role that manages it."
 -->

@@ -134,15 +134,17 @@ changes:
     note: "Corrected licensing: added that access to advanced analysis requires at least 50 assigned Viva Insights licences, which Copilot and Viva Insights licences can combine to meet."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 81 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "verified-with-gaps"
+  date: "2026-12-11"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -245,4 +247,10 @@ The figures are not the bill. Microsoft says the dashboard's credit information 
 risk: Medium. It is on by default for managers whose team meets the minimum team size, Insights Analysts with global partition access and Global Administrators, and shows team-level Copilot Credit spend; Manager settings and the exclusion list govern who sees what.
 cost: Low. Microsoft has not published a separate licence specific to the dashboard. Cowork and Work IQ API usage is billed in Copilot Credits. The cost the sources show for the dashboard is admin time deciding who sees the data.
 impact: Medium. Managers, Insights analysts and Global Administrators get a new dashboard; Microsoft's page says consumption insights are currently available only to those roles.
+-->
+
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Security & identity / behaviour: According to the Consumption Dashboard page, dashboard access cannot currently be delegated. | Found: If you have access to the dashboard, you can't currently delegate access to other people in your company. Delegate access functionality will expand over time. | Fix: Replace this bullet with: 'Microsoft's Consumption Dashboard page says delegation is unavailable, but its delegation page says Combined access can include the Consumption Dashboard when the delegator has both company-level and group manager access.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/delegate-access alongside the existing dashboard source. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/ai-cost-dashboard
 -->

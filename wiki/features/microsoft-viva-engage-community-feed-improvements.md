@@ -5,7 +5,7 @@ roadmapId: 513275
 topic: "modern-work"
 products: ["Microsoft Viva"]
 summary: "Viva Engage community feeds will open on all posts, sorted by recent posts, with unread markers in both views. It is on by default for all users and Microsoft's notice says no admin action is required."
-status: "in-development"
+status: "rolling-out"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -17,8 +17,8 @@ impact: "high"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "unknown"
-  notes: "Not yet published. Microsoft's notice MC1187781 describes a change to how existing community feeds display and names no licence or charge."
+  model: "included"
+  notes: "Communities are part of Viva Engage Core, which comes with Microsoft 365. If Viva Engage licensing is enforced, each user needs a Microsoft 365 license and a Viva Engage Core Service Plan; without enforcement, users can still access the Core experience. No licence specific to this feed-default change is published."
 audiences: ["m365-admin","service-owner","change-adoption","end-user"]
 tags: ["viva-engage","user-experience","adoption","personal-settings"]
 sources:
@@ -34,6 +34,9 @@ sources:
   - title: "Manage Viva Engage experiences in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/teams-viva-experiences"
     kind: "learn"
+  - title: "Viva Engage setup requirements"
+    url: "https://learn.microsoft.com/viva/engage/setup"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -44,8 +47,8 @@ controls:
     note: "Microsoft's notice MC1187781 says the feature is on by default and describes no admin switch."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-16"
-roadmapModified: "2026-10-30T22:08:34"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:14:25"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item, using the roadmap record and Microsoft's notice MC1187781 as updated on 2026-10-29 (rollout moved to November 2026)."
@@ -55,19 +58,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 45 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
-version: 1
+  - date: "2026-12-11"
+    note: "Licensing corrected: communities are included in Viva Engage Core through Microsoft 365, with the enforcement rule; the after-rollout step now says Microsoft expects completion by the end of November 2026; status updated to Rolling out."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 1
+  status: "verified"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 47
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "b79a7aa83a9b52d37edb5c6aff267461"
+  hash: "d717ee555a3cb880f4ff3c539b645a10"
 ---
 
 ## What's changing
@@ -78,7 +85,7 @@ Microsoft's notice MC1187781 sets out the behaviour. Today, a community defaults
 
 The notice also introduces a sticky user preference. If someone changes the feed (new or all) or the sort order (recent posts or recent activity), that setting is kept across their communities. If someone picks "new" and the next community has no new content, that visit falls back to "all", but "new" stays the user's preference. The notice says the current system remains available as an option for people who prefer sorting by recent activity and filtering to new conversations only.
 
-The roadmap record lists the item as In development, with a General Availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice says rollout begins in November 2026 (previously October) and is expected to finish by the end of November 2026 (previously end of October). Microsoft Learn does not describe this feature at the time of writing (November 2026), so behaviour on this page comes from the roadmap item and the notice.
+The roadmap record lists the item as Rolling out, with a General Availability target of November CY2026, for Worldwide (Standard Multi-Tenant) on the web. Microsoft's notice says rollout begins in November 2026 (previously October) and is expected to finish by the end of November 2026 (previously end of October). Microsoft Learn does not describe this feature at the time of writing (November 2026), so behaviour on this page comes from the roadmap item and the notice.
 
 ## Why it matters
 
@@ -108,7 +115,7 @@ If nobody acts, the change still arrives and Microsoft's notice asks for no acti
 
 ## Cost and licensing
 
-Microsoft has not published a licence, meter or price for this change. The roadmap item and Microsoft's notice MC1187781 describe a different default view for existing community feeds and name no licence requirement or charge. Microsoft's notice names the affected group as all Viva Engage users in the organisation.
+Communities are part of Viva Engage Core, which comes with Microsoft 365. If Viva Engage licensing is enforced, each user needs a Microsoft 365 license and a Viva Engage Core Service Plan; without enforcement, users can still access the Core experience. No licence specific to this feed-default change is published. Microsoft's notice names the affected group as all Viva Engage users in the organisation.
 
 The cost the sources support is indirect: communications to community admins and members, and help desk time while the new default settles in.
 
@@ -134,7 +141,7 @@ The notice says rollout begins in November 2026 and is expected to finish by the
 ### After rollout
 
 - Collect feedback from community admins on whether replies to older threads are still noticed under the "recent posts" default.
-- Check that internal guidance matches the experience once the rollout completes at the end of November 2026.
+- Check that internal guidance matches the experience once the rollout completes, which Microsoft expects by the end of November 2026.
 
 ## Governance controls
 
@@ -155,18 +162,11 @@ The Teams admin centre setting for communities in Teams governs whether the expe
 
 - Will Microsoft add a tenant-level or community-level setting to keep "new" and "recent activity" as the default? Watch MC1187781 and the Viva Engage admin documentation on Microsoft Learn.
 - Does the change reach communities viewed inside Microsoft Teams, or only the web experience the roadmap lists? Watch the roadmap item and MC1187781.
-- Is the November 2026 rollout window firm, given it moved from October? Watch the roadmap item for status changes from In development.
-- Is any licence needed beyond what Viva Engage users already hold? Microsoft has not published one for this change.
+- Is the November 2026 rollout window firm, given it moved from October? Watch the roadmap item for status changes from Rolling out.
+- Will Microsoft publish any licensing requirement specific to this feed-default change?
 
 <!-- rationale
 risk: Low. The change reorders how existing community conversations are shown and stays inside existing data and permission boundaries; Microsoft's notice identifies no compliance considerations.
-cost: Low. The only cost the sources show is admin and communications time; Microsoft has not published a licence or meter for this change.
+cost: Low. The only cost the sources show is admin and communications time. Communities are included in Viva Engage Core through Microsoft 365; no licence specific to this feed-default change is published.
 impact: High. It changes the default view of every community for all Viva Engage users in the organisation, so anyone who relied on the old default will notice.
--->
-
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope; Governance guidance: After rollout / date: Rollout completion is expected by the end of November 2026, but the after-rollout checklist treats it as certain. | Found: expect to complete by the end of November 2026 (previously end of October). | Fix: Replace 'Check that internal guidance matches the experience once the rollout completes at the end of November 2026.' with 'Check that internal guidance matches the experience once the rollout completes, which Microsoft expects by the end of November 2026.'
-- [supported, minor] front matter: licensing.model and notes; Cost and licensing; Open questions; rationale: cost / licensing: The licensing model is unknown because Microsoft has published no licence specific to this feed-default change. | Found: Viva Engage Core or Yammer enterprise | Engage core experiences and the Answers in Viva core experiences Examples: Communities, storyline | Microsoft 365 | Fix: Set licensing.model to 'included' and add https://learn.microsoft.com/viva/engage/setup to sources. Replace licensing.notes and the opening Cost and licensing explanation with: 'Communities are part of Viva Engage Core, which comes with Microsoft 365. If Viva Engage licensing is enforced, each user needs a Microsoft 365 license and a Viva Engage Core Service Plan; without enforcement, users can still access the Core experience. No licence specific to this feed-default change is published.' Replace the licensing open question with 'Will Microsoft publish any licensing requirement specific to this feed-default change?' In the cost rationale, replace the licensing-gap clause with 'Communities are included in Viva Engage Core through Microsoft 365; no licence specific to this feed-default change is published.' | Source: https://learn.microsoft.com/viva/engage/setup
 -->

@@ -1933,3 +1933,13 @@ Append-only record of ingests, compiles and lint passes. One line per event.
 - 2026-12-11 lint: 1818 briefings ok, 0 errors (0 quarantined), 61 warnings, 2851 notes; 1917 checked, 0 awaiting correction, 26 held
 - 2026-12-11 index: 1807 briefings, 11 archived, 99 concepts indexed
 - 2026-12-11 digest: 2026-w50 written (533 updated briefings)
+- 2026-12-11 message-center: 837 posts read (federated credential (GitHub Actions OIDC)), 576 in scope and published, 0 new, 0 changed, 237 outside the topics, 24 withheld by the tenant screen (12 targeted-wording, 4 tenant-word, 2 tenant-domain, 1 email-address, 6 guid); 743 in the ledger, 22 with an act-by date ahead (4s)
+- 2026-12-11 ingest: 2446 roadmap items fetched, 1906 in scope, 7 new, 17 changed, 141 queued for compile (copilot-studio 4, power-platform 3, governance 5, m365-copilot 8, modern-work 121; 0 review due; 0 refresh after a Message Center post), 260 with Message Center posts, 2 duplicate listing(s) covered by another item's page, 1 archived, 27 briefed item(s) missing from the feed (2s)
+- 2026-12-11 archive: microsoft-purview-data-loss-prevention-dlp-policy-change-insights-with-security-copilot (cancelled by Microsoft)
+- 2026-12-11 source watch: 800 of 4367 Microsoft pages cited by 1905 live pages re-read in 175s (783 read earlier today), 8 read for the first time, 7 changed (19 briefings queued for a re-check), 2784 not reached (SOURCE_WATCH_LIMIT)
+- 2026-12-11 compile: 22 briefings written, 2 concept pages written, 0 rejected by schema, 0 not reached, 24 attempted (copilot, claude-opus-5.5, 2,243 AI credits)
+- 2026-12-11 verify: 48 checked (16 verified, 15 verified with gaps, 8 held, 9 not reached, 5 live page(s) held on re-check (source-changed 5; blockers: absence 5, admin-path 4, default 3, applicability 2, availability 2, licensing 1, consistency 1, date 1)) on copilot gpt-6.1-sol; stopped early: the run budget of 2000 AI credits was spent (VERIFY_MAX_RUN_CREDITS); 20 page(s) held in total
+- 2026-12-11 spend: 4,251 AI credits this run (2,243 writing, 2,008 checking); 8,920 of 15,000 today over 2 runs; next run starts when this one finishes
+- 2026-12-11 lint: 1822 briefings ok, 0 errors (0 quarantined), 38 warnings, 2803 notes; 1923 checked, 0 awaiting correction, 20 held
+- 2026-12-11 index: 1810 briefings, 12 archived, 101 concepts indexed
+- 2026-12-11 digest: 2026-w50 written (549 updated briefings)

@@ -4,8 +4,8 @@ title: "Spending policies: who and what can consume Copilot Credits, and up to h
 slug: "spending-policies"
 summary: "A spending policy is a rule in the Microsoft 365 admin center that sets which users, groups, agents or environments may consume Copilot Credits, on which services, up to what monthly limit and billed to which method."
 created: "2026-11-18"
-updated: "2026-12-07"
-version: 5
+updated: "2026-12-11"
+version: 6
 tags: ["spending-policies","copilot-credits","usage-based-billing","cost-management","finops","m365-admin-center","microsoft-graph"]
 covers: []
 sources:
@@ -39,6 +39,9 @@ sources:
   - title: "Update costManagementAlertSetting"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/costmanagementalertsetting-update"
     kind: "learn"
+  - title: "Usage-based billing for Microsoft 365 Copilot Business in Partner Center"
+    url: "https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot"
+    kind: "learn"
 related: ["copilot-credits","work-iq","m365-copilot-copilot-code","work-iq-retrieve"]
 controls:
   - governs: "Activating the default spending policy for the whole organisation"
@@ -47,8 +50,11 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Copilot > Cost Management > Get Started > Activate the default spending policy for your organization > Activate"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup"
-    api: null
-    note: "Global administrator or Billing administrator signs in to activate. The Graph page does not say that creating an allUsersSpendingPolicy is the same as activating this policy."
+    api:
+      kind: "rest"
+      call: "POST /v1/customers/{customerId}/subscriptions/spendingpolicies"
+      docs: "https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot"
+    note: "Global or Billing administrator activates. API: preliminary, unreleased Partner Center API for commercial CSP Microsoft 365 Copilot Business only, not Enterprise; creates the default policy asynchronously; not Graph."
   - governs: "Creating identity-based policies for users or groups, with services, limits and billing method"
     scope: "group"
     ui:
@@ -102,7 +108,7 @@ controls:
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview"
     note: "Deleting does not remove, reallocate or reset credits. Beta."
 confidence: "medium"
-dependents: 50
+dependents: 56
 changes:
   - date: "2026-11-18"
     note: "New concept page explaining Copilot Credit spending policies: kinds, limits, billing, controls and monitoring."
@@ -134,18 +140,22 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 124 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-11"
+    note: "Corrected after the independent check: the default policy row now names the preliminary Partner Center API that creates the default policy for CSP Microsoft 365 Copilot Business customers, in place of Not yet documented."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 110 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 124
-  confirmed: 123
+  claims: 110
+  confirmed: 110
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "07e52ed6d7429b0a1e81c08b9f8e7e7b"
+  contradicted: 0
+  attempts: 0
+  hash: "0864f2413e3f5fb320a59a83100ee74a"
 ---
 
 ## What it is
@@ -201,7 +211,7 @@ Licences depend on the service a policy covers: Microsoft lists Cowork as requir
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Activating the default spending policy for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global administrator or Billing administrator signs in to activate. The Graph page does not say that creating an allUsersSpendingPolicy is the same as activating this policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Get Started › Activate the default spending policy for your organization › Activate <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Activating the default spending policy for the whole organisation</strong><br><small>Tenant</small><br><small class="controls__note">Global or Billing administrator activates. API: preliminary, unreleased Partner Center API for commercial CSP Microsoft 365 Copilot Business only, not Enterprise; creates the default policy asynchronously; not Graph.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Get Started › Activate the default spending policy for your organization › Activate <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-copilot-credits-setup" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>REST API</strong><br><code>POST /v1/customers/{customerId}/subscriptions/spendingpolicies</code> <a href="https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Creating identity-based policies for users or groups, with services, limits and billing method</strong><br><small>Group</small><br><small class="controls__note">Beta; delegated work-or-school and application permissions, subject to authorization checks. Created disabled. Delegated access needs Billing Administrator or Global Administrator; application calls must pass authorization checks.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › + Add spending policy › Identity <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Changing a policy's scope, services, billing method, limits and alerts</strong><br><small>Group</small><br><small class="controls__note">Beta. Updates displayName, periodLimit, perUserLimit, billingMethods, with If-Match ETag; not scope, services or alerts. Adding payAsYouGo to other funding needs billingInstrument: billingSubscriptionId, billingResourceGroup, billingRegion.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › policy › Save changes <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Alert thresholds on a policy</strong><br><small>Group</small><br><small class="controls__note">Alerts notify; they do not stop use. Beta. The Graph request body sets isEnabled and thresholds.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › policy › Alerts, and Email alert settings <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies/{id}/emailThresholdSettings</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/overview" rel="noopener" class="controls__docs">Learn</a></td></tr>
@@ -234,10 +244,9 @@ Microsoft's setup page is inconsistent about License Administrator: it also list
 - When is excess per-user usage billed, given Microsoft's "sole discretion" wording?
 - How soon does a limit change take effect for identity-based policies?
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].api; Governance controls / absence: An API for activating the organisation's default spending policy is not yet documented. | Found: Use the following API to create the default policy. Customer and policy identifiers must be GUIDs. Limits are measured in credits, and `scopeType` accepts `AllUsers`. | Fix: Replace the unqualified API absence with the documented, restricted alternative: kind rest, call 'POST /v1/customers/{customerId}/subscriptions/spendingpolicies', docs https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot. Qualify it in the note and rendered table: 'Preliminary Partner Center API for commercial CSP Microsoft 365 Copilot Business customers only, not Microsoft 365 Copilot Enterprise; Microsoft says this documentation describes unreleased functionality. Creates the default policy asynchronously. The body sets name, cloudSubscriptionId, resourceGroupName, tenantLimit, userLimit, scopeType (AllUsers), and services. This is not a Graph activation operation.' | Source: https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; Governance controls / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates an identity-based policy with service, limit and billing settings. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies ... Required properties are `displayName`, `periodLimit`, `perUserLimit`, and `serviceSettings`. You can optionally supply `billingMethods` and `billingInstrument`. | Fix: Keep the call. Append to controls[1].note and its rendered counterpart: 'The request body sets a concrete @odata.type, displayName, periodLimit, perUserLimit and serviceSettings; billingMethods selects funding.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
+- [supported, minor] controls[0].api / command: Partner Center documents POST /v1/customers/{customerId}/subscriptions/spendingpolicies to create the default policy. | Found: Use the following API to create the default policy. Customer and policy identifiers must be GUIDs. Limits are measured in credits, and scopeType accepts AllUsers. POST /v1/customers/{customerId}/subscriptions/spendingpolicies | Fix: Append to controls[0].note: 'The request body sets scopeType to AllUsers, tenantLimit and userLimit in credits, and services with type and state.' Keep the existing preliminary, product and channel qualifications. | Source: https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot
+- [supported, minor] controls[1].api / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates an identity-based spending policy. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies | Fix: Append to controls[1].note: 'The request body sets @odata.type to #microsoft.graph.allUsersSpendingPolicy or #microsoft.graph.selectedGroupsSpendingPolicy, displayName, periodLimit, perUserLimit and serviceSettings; billingMethods is optional.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 -->

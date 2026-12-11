@@ -4,12 +4,12 @@ slug: "microsoft-teams-events-now-support-up-to-20-000-registrations-making-it-e
 roadmapId: 574110
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "Teams town halls and webinars are planned to accept up to 20,000 registrations per event, rolling out from early January 2027. Above 3,000 needs an Attendee Capacity Pack assigned to the organiser. No admin action is required."
+summary: "Teams town halls and webinars are planned to accept up to 20,000 registrations per event, with Public Preview from early January 2027. Above 3,000 needs an Attendee Capacity Pack assigned to the organiser. No admin action is required."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
-targetDate: "January CY2027"
+targetDate: "February CY2027"
 previewDate: "January CY2027"
 risk: "low"
 cost: "medium"
@@ -109,8 +109,8 @@ controls:
     note: "Existing control; defaults to Everyone."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-10"
-roadmapModified: "2026-11-30T23:56:15"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:05:59"
 changes:
   - date: "2026-11-22"
     note: "First briefing: registration capacity for Teams webinars and town halls rises to 20,000 from December 2026, with the Attendee Capacity Pack needed above 3,000."
@@ -140,19 +140,23 @@ changes:
     note: "MC1557760's 10 December update moved General Availability to early to mid-February 2027 (previously January); the roadmap's January CY2027 target is now earlier than the notice. Policy-settings note now cites Plan for Teams events."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
-version: 7
+  - date: "2026-12-11"
+    note: "Roadmap target date moved to February CY2027 and now agrees with MC1557760's early to mid-February 2027 General Availability window; Learn pages behind the controls and licensing re-checked."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 88 statements confirmed"
+version: 8
 verification:
   status: "verified"
-  date: "2026-12-10"
-  version: 7
+  date: "2026-12-11"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 84
+  claims: 88
+  confirmed: 88
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "a9fbe7885ac9c8e02be607ae8eeee69a"
+  hash: "f8dccdb4348baaa25bfb2e674b0b4943"
 ---
 
 ## What's changing
@@ -161,7 +165,7 @@ Registration capacity for Microsoft Teams town halls and webinars is planned to 
 
 The notice's 10 December update moved both rollout windows later. Public Preview is to begin rolling out in early January 2027 (previously mid-December 2026) and complete by early January 2027 (previously late December 2026). Worldwide General Availability is to begin in early February 2027 (previously early January) and complete by mid-February 2027 (previously late January). The notice adds that large webinars with registration don't support broadcast-style streaming, which is available with town halls.
 
-The roadmap record (item 574110) lists the item as In development, with a target date of January CY2027 and a preview date of January CY2027, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. The preview date matches the notice, but the roadmap's January CY2027 target is now earlier than the notice's February 2027 General Availability window. Both are Microsoft's targets, not commitments.
+The roadmap record (item 574110) lists the item as In development, with a target date of February CY2027 and a preview date of January CY2027, release phases General Availability and Preview, the Worldwide (Standard Multi-Tenant) cloud and the Web platform. Both dates now agree with the notice's windows. They are Microsoft's targets, not commitments.
 
 Microsoft Learn has not caught up at the time of writing (December 2026). The "Event features at scale" table in [Meetings and events feature and capacity comparison](https://learn.microsoft.com/microsoftteams/meetings-events-feature-comparison) lists registration as up to 1,000 attendees, while [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) gives 1,000 attendees for events with registration and engagement capabilities under Foundational event features licences and 3,000 under Advanced event features licences. The notice and the roadmap are the later statements of the 20,000 limit.
 

@@ -12,7 +12,7 @@ platforms: ["Web"]
 targetDate: "July CY2026"
 previewDate: null
 risk: "medium"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "on"
 action: "prepare"
@@ -107,19 +107,23 @@ changes:
     note: "Corrected licensing: tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or licence and the Agent 365 Terms of Use to see Agent 365 Dashboard data; licensing model is now mixed."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-11"
+    note: "Corrected the cost rating to medium: tenants in ten listed countries need an Agent 365 trial or valid licence to see Agent 365 Dashboard data, which can mean licence costs."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 87 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 84
-  confirmed: 83
+  claims: 87
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "7004a13b2634adc50367a58fc6946687"
+  contradicted: 0
+  attempts: 0
+  hash: "fa8236127f62619137596ff0d1083076"
 ---
 
 ## What's changing
@@ -210,12 +214,6 @@ The Viva Feature Access Management policies take effect within 24 hours unless a
 
 <!-- rationale
 risk: Medium. Learn says the dashboard is on by default and shows agent names and usage by group to leaders and analysts; existing controls (policy, minimum group size) cover it but need setting.
-cost: Low. Both views require at least 50 assigned Microsoft Copilot licences and agent activity; tenants in ten listed countries also need an Agent 365 trial or licence to see Agent 365 Dashboard data. Otherwise the known work is configuring access and briefing leaders; the dashboard page publishes no separate price.
+cost: Medium. Tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or valid licence, so tenants without that entitlement may incur licence costs. The dashboard page publishes no separate dashboard price.
 impact: Medium. Senior leaders, analysts and their delegates see it; Learn says the analysed population includes every employee who has had agent activity.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating classifies the change as indirect cost only despite the documented additional Agent 365 entitlement requirement in ten countries. | Found: cost: "low"; licensing: model: "mixed"; "In Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, seeing Agent 365 Dashboard data also requires an Agent 365 trial or valid licence" | Fix: Set cost to "medium". Replace the cost rationale with: "Medium. Tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or valid licence, so tenants without that entitlement may incur licence costs. The dashboard page publishes no separate dashboard price." Keep the existing licensing prerequisites and country qualification.
 -->

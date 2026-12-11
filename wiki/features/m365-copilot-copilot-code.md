@@ -15,7 +15,7 @@ risk: "medium"
 cost: "variable"
 impact: "medium"
 defaultState: "unknown"
-action: "review"
+action: "act-now"
 licensing:
   model: "mixed"
   notes: "An eligible Microsoft 365 Copilot licence is required for work accounts, and Copilot Code usage is billed in Copilot Credits through a spending policy. Running a published app needs Power Apps Premium or a Copilot Managed Runtime spending policy."
@@ -54,6 +54,12 @@ sources:
     kind: "learn"
   - title: "Manage licensing and Copilot Credits for apps on Copilot Managed Runtime"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/licensing-credits"
+    kind: "learn"
+  - title: "Security and governance in the Copilot Managed Runtime"
+    url: "https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance"
+    kind: "learn"
+  - title: "FAQ about Microsoft Copilot Managed Runtime"
+    url: "https://learn.microsoft.com/microsoft-365/admin/manage/apps/faq-about-apps"
     kind: "learn"
   - title: "Configure Microsoft Copilot settings in the Microsoft 365 admin center"
     url: "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center"
@@ -141,19 +147,23 @@ changes:
     note: "Sandbox row now ends at Code Tab sandbox required, uses the current macOS keys and notes the key disagreement between Learn pages; licence, platform, Work IQ and Frontier statements updated to current Learn pages and MC1587361."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 126 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-11"
+    note: "Corrected the shared-app data access, work-account sign-in and default permission-prompt statements, removed the unsupported claim that publishing is in preview, and set the action to act-now for the MC1587361 rollout."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 112 statements not yet confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 126
-  confirmed: 121
-  unconfirmed: 2
-  contradicted: 3
-  attempts: 1
-  hash: "80c8567f06d16c42ccb7ac6591bcba25"
+  claims: 112
+  confirmed: 112
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "65d1c22b0499ed7f2ceef136d68c5cb8"
 ---
 
 ## What's changing
@@ -175,15 +185,15 @@ Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licenc
 **Data exposure**
 
 - With a work account and applicable policies enabled, Copilot Code uses Microsoft 365 documents, emails, meetings and calendar as context. Microsoft's notice MC1587361 says Work IQ is enabled by default for cloud coding sessions and that local Work IQ access requires additional administrator consent; the Learn admin page lists the "Work IQ data in local Code sessions" setting as On by default.
-- Sharing a published app does not share its underlying data: people see only the data they already have permission to access in connected sources, and may be asked to approve a connection. Apps on Copilot Managed Runtime inherit the default environment group settings for connectors, sharing and external content.
+- Sharing a published app does not share its underlying data: by default, apps use each user's own connection and source permissions, and people may be asked to approve a connection; makers can instead configure a supported shared connection that uses shared credentials. Apps on Copilot Managed Runtime inherit the default environment group settings for connectors, sharing and external content.
 
 **Security & identity**
 
-- A Microsoft Entra work account is the required sign-in. The GitHub connection policy is documented as off by default, and Learn says the administrator must enable GitHub in Copilot Code. Once on, code can be pushed to GitHub, so settle which GitHub services and accounts are allowed first (the "Allowed Github Connections list" defaults to Both).
+- For work accounts, a Microsoft Entra work account is the default and only required sign-in. The GitHub connection policy is documented as off by default, and Learn says the administrator must enable GitHub in Copilot Code. Once on, code can be pushed to GitHub, so settle which GitHub services and accounts are allowed first (the "Allowed Github Connections list" defaults to Both).
 
 **Autonomy & actions**
 
-- By default Copilot Code asks permission before network calls, use of extensions and MCP, shell commands, and file access outside folders already in use. The "Auto-approve setting" is documented as on by default and lets users approve actions without confirming each one, and **Always allow** stays on until the user turns it off.
+- By default, Copilot Code asks before certain actions, such as running a command, connecting to the network, or accessing files outside your Local project. The "Auto-approve setting" is documented as on by default and lets users approve actions without confirming each one, and **Always allow** stays on until the user turns it off.
 - For local sessions on managed devices, the sandbox is required if the sandbox policy is not configured. It does not apply to cloud agent sessions, and it does not restrict an app a user runs outside a Copilot Code session.
 
 **Change & support**
@@ -209,7 +219,7 @@ Microsoft Learn says work accounts need an eligible Microsoft 365 Copilot licenc
 
 **Clouds.** The record lists Worldwide (Standard Multi-Tenant) only.
 
-**Apps.** Publishing to Copilot Managed Runtime is documented as a preview feature. Each Managed Runtime app appears in the Microsoft 365 admin center.
+**Apps.** Each Managed Runtime app appears in the Microsoft 365 admin center.
 
 ## Governance guidance
 
@@ -251,7 +261,6 @@ Learn says audit logs exist, but the page read gives no location or event names.
 - Which existing spending policies will include Code automatically when the general availability rollout in MC1587361 reaches the tenant?
 - What credit rate applies to building with Copilot Code, and can an alert or cap act on build usage separately from running apps?
 - Where are the Copilot Code audit logs read, and which event names do they use?
-- Will publishing to Copilot Managed Runtime stay in preview after Copilot Code reaches general availability?
 
 <!-- rationale
 risk: Medium. Copilot Code can run commands, use Microsoft 365 content as context and push to GitHub, but Microsoft Learn documents consent prompts, a sandbox for local sessions and admin policies over each.
@@ -259,15 +268,8 @@ cost: Variable. Usage is metered in Copilot Credits through a spending policy, o
 impact: Medium. Makers and developers who are included notice it; Microsoft Learn says only users in a spending policy for Copilot Code can build apps, so other users are not reached until included.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, sharing / behaviour: People running a shared app see only data they already have permission to access in connected sources. | Found: A maker can intentionally configure a supported shared connection instead. The app then uses the shared connection's credentials rather than each user's own connection. | Fix: Replace 'people see only the data they already have permission to access in connected sources' with 'by default, apps use each user's own connection and source permissions; makers can instead configure a supported shared connection that uses shared credentials'. Cite https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance. | Source: https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance
-- [contradicted, blocker] Risk assessment: Security and identity; Scope: Users and licences / behaviour: A Microsoft Entra work account is the required sign-in, without an account-type qualification. | Found: Copilot Code supports both work (organization) accounts and personal Microsoft accounts. | Fix: Replace 'A Microsoft Entra work account is the required sign-in.' with 'For work accounts, a Microsoft Entra work account is the default and only required sign-in.' This preserves the qualification at https://learn.microsoft.com/copilot/code/code-requirements and agrees with the personal-account support already stated in Scope. | Source: https://learn.microsoft.com/copilot/code/code-requirements
-- [unsupported, blocker] Risk assessment: Autonomy and actions / default: By default Copilot Code asks permission before use of extensions and MCP. | Found: Searched: Copilot Code asks MCP permission; Copilot Code permissions extensions; Copilot Code extensions and MCP. Read use-code, code-admin, code-faq, overview and the application-card consent search excerpt. They give certain-action examples, not this extension/MCP-wide guarantee. | Fix: Replace the first autonomy bullet's opening sentence with 'By default, Copilot Code asks before certain actions, such as running a command, connecting to the network, or accessing files outside your Local project.' This is the wording at https://learn.microsoft.com/copilot/code/use-code#stay-in-control; remove the extension/MCP guarantee.
-- [unsupported, major] Scope: Apps; Open questions: publishing preview / behaviour: Publishing from Code to Copilot Managed Runtime is documented as a preview feature. | Found: Searched: Copilot Code publishing preview; Copilot Code publishing is in preview. Read use-code, Code overview, requirements, Managed Runtime overview and admin overview. Current text documents publishing without a preview designation; personal Code and Studio previews are different cases. | Fix: Remove 'Publishing to Copilot Managed Runtime is documented as a preview feature.' Remove the open question asking whether publishing will 'stay in preview', which assumes the same unconfirmed status. Do not substitute a claim that publishing is generally available.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure, sharing / behaviour: Sharing an app does not itself grant access to its underlying data. | Found: Sharing grants access to the app, but it doesn't grant access to the app's underlying data. Recipients still need the appropriate source permissions and connections. | Fix: Cite https://learn.microsoft.com/microsoft-365/admin/manage/apps/faq-about-apps for the sentence about sharing not granting underlying-data permissions. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/faq-about-apps
-- [supported, minor] Risk assessment: Data exposure, connection approval / behaviour: App users may be asked to approve a connection. | Found: By default, end users consent to connection creation, and the app uses each user's own connection to retrieve data according to their permissions in the connected service. | Fix: Cite https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance for end-user connection consent. | Source: https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance
-- [contradicted, minor] front matter: action / consistency: The review action rating treats this as changing nothing until an administrator or maker chooses it. | Found: Code-specific execution location, automatic approval in local session, and Sandbox settings will become Microsoft Copilot controls. Administrators should review their existing policies to understand how these settings apply following the transition. | Fix: Set action to 'act-now': the supplied notice starts the phased Standard Release rollout in mid-December 2026 and asks organizations already using local plugins to configure the separate plugins policy before the transition. This is a transition affecting existing configurations, not solely an optional new capability.
+- [supported, minor] Risk assessment: Data exposure / applicability: Managed Runtime apps inherit the default environment group's connector, sharing and external-content settings. | Found: Every app inherits the default environment group settings, which control what it can connect to, who it can be shared with, and what external content it can load. | Fix: Add: 'The detailed security and governance page qualifies this for existing Power Platform customers: apps respect existing environment routing, environment groups and advanced connector policies.' Cite https://learn.microsoft.com/copilot/managed-runtime/managed-runtime-security-governance, which says existing configurations are preserved and defaults apply where no routing configuration exists. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/apps/
 -->

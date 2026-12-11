@@ -101,15 +101,17 @@ changes:
     note: "Removed two Before rollout checklist steps (the Information Barriers check and the plan-access review) that had no matching control row; the status now reads Launched, as the roadmap record gives it."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 115 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 113 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 115
-  confirmed: 115
+  claims: 113
+  confirmed: 113
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -221,8 +223,8 @@ cost: Variable. Users need a Microsoft 365 Copilot licence, and Cowork activity,
 impact: Medium. Licensed Copilot users who work in Planner and Cowork notice it once an admin installs it or makes it available; users outside that group see nothing.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; rendered table / admin-path: The Cowork access and credit-limit path runs through Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork. | Found: Create and name the policy and then choose Identity as the scope. ... switch to Specific groups and select the directory group. ... Select the agents and services that users and groups in this policy can access. | Fix: The cited Cowork governance page supplies the Cowork selection, and the already-cited billing page supplies Identity; Identity is not an invented step. To reach the advertised policy credit limit, extend controls[1].ui.path to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. Set its docs to https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits. Add to the row note: 'Optional monthly budget limits for users are also configured on Set limits and alerts.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [supported, minor] controls[1].ui; rendered table / admin-path: The Cowork access and credit-limit route is Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork. | Found: Create and name the policy and then choose Identity as the scope. ... switch to Specific groups and select the directory group. ... Set limits and alerts ... Limited monthly budget | Fix: The Identity step is documented, not invented; the cited Cowork governance page supplies the Cowork selection. To include the advertised credit-limit control, set controls[1].ui.path and the rendered path to 'Copilot > Cost Management > Configuration > + Add spending policy > Identity > Specific groups > group > Select agents and services > Cowork > Set limits and alerts > Limited monthly budget'. Set that UI docs link to https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits, already in sources. Add to the row note: 'Optional monthly budget limits for users are also configured on Set limits and alerts.' | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
 -->

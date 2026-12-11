@@ -46,6 +46,15 @@ sources:
   - title: "Microsoft Copilot requirements"
     url: "https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements"
     kind: "learn"
+  - title: "Microsoft Edge Browser Policy Documentation CopilotCoworkToolActionsEnabled"
+    url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled"
+    kind: "learn"
+  - title: "Microsoft 365 Roadmap 582706"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=582706"
+    kind: "roadmap"
+  - title: "Microsoft 365 Roadmap 566703"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=566703"
+    kind: "roadmap"
 videos: []
 related: ["microsoft-edge-upgraded-copilot-new-tab-page","m365-copilot-government-cloud-support-for-copilot-on-edge-sidebar-and-edge-ntp","microsoft-edge-commercial-journeys-ai-powered-task-completion-for-m365-copilot-users","microsoft-edge-enterprise-new-tab-page-experience","group-policy"]
 controls:
@@ -91,19 +100,23 @@ changes:
     note: "First briefing: the Copilot new tab page is off by default, controlled by CopilotNewTabPageEnabled, with a separate policy for the Work and Discover feed tabs."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 77 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: GPO and MDM precedence over the Edge management service is now stated as the default, with the documented override; the side-rail agents statement narrowed to the Copilot browsing-actions policy; cost rationale reworded; checklist bullets fixed."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 71
-  unconfirmed: 2
-  contradicted: 4
-  attempts: 1
-  hash: "e3d73313e0d4df1449686ba875c6cf14"
+  claims: 80
+  confirmed: 79
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "c7124ae930c4abe2133959b3a86ccd69"
 ---
 
 ## What's changing
@@ -128,10 +141,10 @@ If nobody acts, the page stays off, but the policy page says users can switch it
 
 **Security & identity**
 - `CopilotNewTabPageEnabled` applies only to Microsoft Entra ID profiles and does not apply to the Copilot new tab page on MSA (personal Microsoft account) profiles.
-- Policies set in the Edge management service are overridden by a conflicting Group Policy Object or MDM policy on the device.
+- By default, a conflicting Group Policy Object or MDM policy on the device overrides a policy set in the Edge management service. The [management service page](https://learn.microsoft.com/deployedge/microsoft-edge-management-service) documents `EdgeManagementPolicyOverridesPlatformPolicy`, a private policy set via the registry, to let the management service policy override MDM or Group Policy instead.
 
 **Autonomy & actions**
-- The side rail gives access to agents and skills, tasks and Cowork from the new tab. The page itself is an entry point; what those agents can do is governed by their own settings, not by this policy.
+- The side rail gives access to agents and skills, tasks and Cowork from the new tab. The page itself is an entry point. Whether Copilot can take browsing actions on the user's behalf has a separate control, [`CopilotCoworkToolActionsEnabled`](https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled).
 
 **Change & support**
 - Users who opt in, or are enabled, see a different layout from colleagues; the Learn FAQ attributes this to the organisation's setting.
@@ -158,16 +171,15 @@ No meter or charge specific to the page is published. Indirect costs are admin t
 ### Before rollout
 - Decide whether the Copilot new tab page is wanted, with the owner of the Copilot rollout, before users find the opt-in in their own settings.
 - Set `CopilotNewTabPageEnabled` to Disabled for users who should keep the existing new tab page, since leaving it unconfigured lets users turn it on.
-- Create or pick a Microsoft Entra group for a pilot in the Microsoft 365 admin center.
 - Check `ConfigureNTPFeedTabVisibility` and choose whether pilot users see the Work tab, the Discover tab or both.
 
 ### At rollout
-- Enable the page in Microsoft 365 admin center > Settings > Microsoft Edge > Copilot for the pilot group, and review the other Copilot settings the page switches to Enabled with it.
+- Enable the page in Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Copilot new tab page by selecting Enabled for the pilot group, and review the other Copilot settings the page switches to Enabled with it.
 - Confirm on a test device at edge://policy that `CopilotNewTabPageEnabled` shows as true, allowing up to 90 minutes for the configuration to arrive.
-- Tell pilot users how to turn off **Cards** and collapse the side rail.
+- Tell pilot users what changes in the new layout.
 
 ### After rollout
-- Check for Group Policy or MDM settings that override the management service configuration on devices where the page does not appear.
+- Check device Group Policy or MDM settings and any configured policy-source precedence override where the page does not appear.
 - Track service desk tickets about work card errors and sync before widening the group.
 
 ## Governance controls
@@ -183,7 +195,7 @@ No meter or charge specific to the page is published. Indirect costs are admin t
 </tbody>
 </table>
 
-The Edge management service needs Global admin or Edge admin privileges (the management service page names the Microsoft Edge Administrator role) and assigns policies to Microsoft Entra groups or all users; changes may take up to 90 minutes to reach devices. A Group Policy Object or MDM policy on the device overrides a conflicting management service policy. `CopilotNewTabPageEnabled` can also be set as a recommended policy, which users can override. The policy does not reach MSA profiles. Work cards can be turned off by each user; Microsoft Learn documents no admin policy for cards alone at the time of writing (December 2026).
+The Edge management service needs Global admin or Edge admin privileges (the management service page names the Microsoft Edge Administrator role) and assigns policies to Microsoft Entra groups or all users; changes may take up to 90 minutes to reach devices. By default, a conflicting Group Policy Object or MDM policy on the device overrides a management service policy; the management service page documents the `EdgeManagementPolicyOverridesPlatformPolicy` registry policy to reverse that precedence. `CopilotNewTabPageEnabled` can also be set as a recommended policy, which users can override. The policy does not reach MSA profiles. Work cards can be turned off by each user; Microsoft Learn documents no admin policy for cards alone at the time of writing (December 2026).
 
 ## Open questions
 
@@ -195,21 +207,12 @@ The Edge management service needs Global admin or Edge admin privileges (the man
 
 <!-- rationale
 risk: Medium. Work cards put a user's files and calendar events on the new tab page, and the policy page says users can turn the page on themselves while CopilotNewTabPageEnabled is not configured.
-cost: Low. The cost Microsoft documents is admin time to set the policy and brief users; no licence or meter specific to the Copilot new tab page is published.
+cost: Low. Allow for admin time to set the policy and brief users; no licence or meter specific to the Copilot new tab page is published.
 impact: Low. The page is off by default, so only users an administrator enables, or who switch it on themselves, see the new layout.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Security & identity; Governance guidance: After rollout; Governance controls / behaviour: A conflicting GPO or MDM policy on the device overrides an Edge management service policy. | Found: If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy. This is a private policy and must be set via the registry. | Fix: Qualify the precedence statements with 'By default': 'By default, a conflicting GPO or MDM policy on the device overrides an Edge management service policy.' In the After rollout checklist, replace the bullet with 'Check device Group Policy or MDM settings and any configured policy-source precedence override where the page does not appear.' The cited management service page documents EdgeManagementPolicyOverridesPlatformPolicy as the exception. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: What the agents accessed through the side rail can do is governed by their own settings, not by this policy. | Found: Searched: "Copilot new tab page" agents actions policy settings. Read configuration, CopilotNewTabPageEnabled, CopilotCoworkToolActionsEnabled and local-browser governance excerpts; these document a separate Cowork control, not the general rule asserted for agents. | Fix: Replace the second sentence with 'The page itself is an entry point. Cowork browsing actions have a separate control, CopilotCoworkToolActionsEnabled.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-policies/copilotcoworktoolactionsenabled for that narrower statement.
-- [unsupported, major] rationale: cost / cost: Microsoft documents admin time to set the policy and brief users as the cost of this change. | Found: Searched: "Copilot new tab page" "admin time". Read configuration and management service pages and release-note excerpts; they document configuration steps, not administrative or communication costs. The body presents those costs as the wiki's analysis. | Fix: Replace the cost rationale with 'Low. Allow for admin time to set the policy and brief users; no licence or meter specific to the Copilot new tab page is published.' This retains the rating and analysis without attributing the cost estimate to Microsoft.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: At rollout / admin-path: Microsoft 365 admin center > Settings > Microsoft Edge > Copilot is where an administrator enables the page for the pilot. | Found: From the top navigation bar, switch to the Copilot tab. Click the dropdown beside Copilot new tab page and select Enabled. | Fix: Complete the checklist route as 'Microsoft 365 admin center > Settings > Microsoft Edge > Copilot > Copilot new tab page' and say to select Enabled. The current route stops on the correct page but does not name its control. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-configure-the-copilot-new-tab-page
-- [supported, minor] Scope: Clouds / record: Government-cloud support for Copilot on the Edge sidebar and new tab page has its own roadmap item. | Found: 582706: Microsoft Copilot (Microsoft 365): Government Cloud Support for Copilot on Edge Sidebar and Edge NTP. Copilot on the right hand sidepane in Edge as well as the Edge New Tab Page will support government clouds (GCC-M, GCC-H, and DoD). | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=582706 for the separate government-cloud roadmap item; the linked wiki briefing is not primary evidence.
-- [supported, minor] Scope: Related change / record: The upgraded Copilot new tab page is a separate roadmap item. | Found: 566703: Microsoft Edge: Upgraded Copilot new tab page. Users will see upgraded Copilot new tab page functionality and features. | Fix: Cite https://www.microsoft.com/microsoft-365/roadmap?id=566703 for the separate upgraded-page roadmap item; the linked wiki briefing is not primary evidence.
-- [contradicted, minor] Governance guidance: Before rollout / consistency: The checklist asks administrators to create or select a Microsoft Entra group, but the controls table has no group-management row. | Found: Checklist: 'Create or pick a Microsoft Entra group for a pilot in the Microsoft 365 admin center.' Table: rows cover page availability and feed visibility, not group management. | Fix: Remove the group-creation checklist bullet. Keep the supported group-targeting explanation; do not add a new control row as part of this correction.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist names the user Cards control, but that control has no table row. | Found: Checklist: 'Tell pilot users how to turn off Cards and collapse the side rail.' Table: rows cover page availability and feed visibility, not Cards. | Fix: Replace that checklist bullet with 'Tell pilot users what changes in the new layout.' Keep the verified Cards behaviour in the risk and controls notes; do not add a new row.
-- [contradicted, minor] Governance guidance: At rollout / consistency: The checklist names the side-rail collapse control, but that control has no table row. | Found: Checklist: 'Tell pilot users how to turn off Cards and collapse the side rail.' Table: rows cover page availability and feed visibility, not side-rail collapse. | Fix: Use the same replacement for this shared checklist bullet: 'Tell pilot users what changes in the new layout.' Do not add a side-rail control row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The checklist asks readers to check a policy-source precedence override that has no controls-table row. | Found: Checklist: "Check device Group Policy or MDM settings and any configured policy-source precedence override". The table covers CopilotNewTabPageEnabled and ConfigureNTPFeedTabVisibility, not EdgeManagementPolicyOverridesPlatformPolicy. | Fix: Replace the first After rollout bullet with: "Check whether a conflicting device Group Policy or MDM value for CopilotNewTabPageEnabled is preventing the page from appearing." This keeps the checklist within the existing table without adding another control.
 -->

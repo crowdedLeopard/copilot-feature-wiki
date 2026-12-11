@@ -90,7 +90,7 @@ controls:
     note: "Configure TargetChannel and EdgePreviewEnrollmentType using Add setting on Settings; assign the Intune policy to target user groups on Assignments. For the Intune policy, -Assignments supplies the assignment targets."
 confidence: "high"
 created: "2026-12-06"
-updated: "2026-12-09"
+updated: "2026-12-11"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-12-06"
@@ -109,19 +109,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-11"
+    note: "Corrected the version monitoring statement: it creates a read-only Monitoring Policy for All Users setting ForceDiagnosticData to 2, not the DiagnosticData policy. Noted monitoring as an exception to GPO and MDM precedence."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 72 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 63
-  confirmed: 62
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "81e8127838ac99731ce482685cee83fd"
+  contradicted: 0
+  attempts: 0
+  hash: "38d6ac6c107d7db275c84c158110461f"
 ---
 
 ## What's changing
@@ -143,7 +147,7 @@ For most tenants nothing happens until an administrator sets TargetChannel to Be
 ## Risk assessment
 
 **Data exposure**
-- Turning on **Enable version monitoring**, which the Monitoring dashboard needs, sets the DiagnosticData policy at tenant level to send optional diagnostic data, with or without URL data depending on the option chosen. Choose the option without URL data unless page-level data is wanted.
+- Turning on **Enable version monitoring**, which the Monitoring dashboard needs, creates a read-only Monitoring Policy assigned to All Users in the tenant, setting ForceDiagnosticData to 2 for optional diagnostic data. This monitoring configuration takes precedence even when Intune or Group Policy sets DiagnosticData to 0 (Off); URL sharing is configured separately. Choose the option without URL data unless page-level data is wanted.
 
 **Security & identity**
 - Access to the Edge management service requires the Microsoft Edge Administrator role, and Microsoft notes there are no role restrictions inside the service, unlike Intune role-based access control.
@@ -153,7 +157,7 @@ For most tenants nothing happens until an administrator sets TargetChannel to Be
 
 **Change & support**
 - Pre-release builds can break sites or extensions. Users see the pre-release state only on edge://about, so helpdesk staff need a way to recognise pilot devices.
-- Policies set in the Edge management service are overridden by a conflicting Group Policy Object (GPO) or MDM policy on the device, so a GPO that already sets TargetChannel wins.
+- Policies set in the Edge management service are overridden by a conflicting Group Policy Object (GPO) or MDM policy on the device, so a GPO that already sets TargetChannel wins. Monitoring is an exception: its diagnostic data configuration takes precedence even when DiagnosticData is set to Off through Intune or Group Policy.
 
 ## Cost and licensing
 
@@ -199,7 +203,7 @@ Indirect costs are admin time to build and size the pilot group, and helpdesk ti
 </tbody>
 </table>
 
-The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless TargetChannel is Beta or Dev. Both are Microsoft Edge Update policies (msedgeupdate.admx), not browser policies, and the reference says they apply only to Windows devices joined to Active Directory. Policies set in the Edge management service are overridden by a conflicting GPO or MDM policy unless EdgeManagementPolicyOverridesPlatformPolicy is set. Seeing the flighting population needs **Enable version monitoring** on the [Monitoring dashboard](https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard), which sends optional diagnostic data. The Intune configuration policy can be assigned using Set-MgBetaDeviceManagementConfigurationPolicy in Microsoft.Graph.Beta.DeviceManagement.
+The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless TargetChannel is Beta or Dev. Both are Microsoft Edge Update policies (msedgeupdate.admx), not browser policies, and the reference says they apply only to Windows devices joined to Active Directory. Policies set in the Edge management service are overridden by a conflicting GPO or MDM policy unless EdgeManagementPolicyOverridesPlatformPolicy is set. Monitoring is an exception: its diagnostic data configuration takes precedence even when DiagnosticData is set to Off through Intune or Group Policy. Seeing the flighting population needs **Enable version monitoring** on the [Monitoring dashboard](https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard), which sends optional diagnostic data. The Intune configuration policy can be assigned using Set-MgBetaDeviceManagementConfigurationPolicy in Microsoft.Graph.Beta.DeviceManagement.
 
 ## Open questions
 
@@ -213,12 +217,4 @@ The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless 
 risk: Low. Nothing changes until an administrator sets TargetChannel to Beta or Dev; where it is already set, the new enrolment policy's default lets users leave the preview, so the main exposure is a smaller pilot than planned.
 cost: Low. No price or meter is published for enterprise preview; the Edge management service route requires Intune, and the main cost is admin and helpdesk time for the pilot group.
 impact: Low. Only the devices an administrator places in the pilot notice; Microsoft recommends between 0.1% and 10% of devices depending on estate size.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure / applicability: Enable version monitoring sets the DiagnosticData policy at tenant level. | Found: ForceDiagnosticData is an Edge management service-managed setting used by the monitoring experience. It isn't the same as directly configuring the DiagnosticData browser policy. | Fix: Replace the first Data exposure sentence with: 'Turning on Enable version monitoring creates a read-only Monitoring Policy assigned to All Users in the tenant, setting ForceDiagnosticData to 2 for optional diagnostic data. This monitoring configuration takes precedence even when Intune or Group Policy sets DiagnosticData to 0 (Off); URL sharing is configured separately.' Keep the advice to choose the option without URL data. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance controls / applicability: Conflicting device GPO or MDM policies override policies set in the Edge management service. | Found: Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device. | Fix: Qualify the general precedence statements in Risk assessment and Governance controls with: 'Monitoring is an exception: its diagnostic data configuration takes precedence even when DiagnosticData is set to Off through Intune or Group Policy.' The configuration-policy page gives the general rule, but https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard now explicitly documents this exception. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

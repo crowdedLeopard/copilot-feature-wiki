@@ -135,15 +135,17 @@ changes:
     note: "Removed two open questions Microsoft already answers: Learn states the call queue limitation on explicit consent without qualification, and documents which Teams admin roles manage calling policies."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 64
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -5,7 +5,7 @@ roadmapId: 559106
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Planned Security Copilot summaries of what changed after each DLP policy update in Microsoft Purview. Admin-facing; arrival behaviour is not stated. Security Copilot licensing applies; a feature-specific switch is not yet documented."
-status: "in-development"
+status: "cancelled"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -62,7 +62,7 @@ controls:
     note: "No setting is documented for this feature. The Purview source in Security Copilot is a prerequisite for Security Copilot experiences in Purview, not a switch for this feature alone."
 confidence: "low"
 created: "2026-11-22"
-updated: "2026-11-29"
+updated: "2026-12-11"
 roadmapModified: "2026-07-28T22:43:45"
 changes:
   - date: "2026-11-22"
@@ -79,6 +79,12 @@ changes:
     note: "Correction: replaced the storage open question with one on policy version history, added Microsoft's Security Copilot workspace storage rule to Data exposure, and reworded the prerequisites line."
   - date: "2026-11-29"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Archived: Microsoft marked the roadmap item as cancelled. The briefing is kept for reference."
+archived:
+  reason: "cancelled"
+  date: "2026-12-11"
+  lastSeen: "2026-12-11"
 version: 3
 verification:
   status: "verified-with-gaps"

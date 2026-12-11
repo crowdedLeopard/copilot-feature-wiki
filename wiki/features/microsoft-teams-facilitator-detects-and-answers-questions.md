@@ -6,7 +6,7 @@ topic: "m365-copilot"
 products: ["Microsoft Teams","Microsoft Copilot (Microsoft 365)"]
 summary: "Targeted for February 2027: in meetings where a licensed user adds Facilitator, it may post web-search answers to unanswered questions in the meeting chat. No action is required, but review the Copilot web search setting."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac","Web"]
 targetDate: "February CY2027"
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Use Microsoft Purview to manage data security & compliance for Microsoft Facilitator"
     url: "https://learn.microsoft.com/purview/ai-teams-facilitator"
+    kind: "learn"
+  - title: "Create and configure retention policies"
+    url: "https://learn.microsoft.com/purview/create-retention-policies"
     kind: "learn"
   - title: "Overview of Cloud Policy service for Microsoft 365"
     url: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
@@ -74,7 +77,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 Apps admin center"
-      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings"
+      path: "Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot"
       docs: "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy"
     api:
       kind: "graph"
@@ -90,17 +93,17 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Lifecycle Management > Policies > Retention Policies"
+      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats"
       docs: "https://learn.microsoft.com/purview/ai-teams-facilitator"
     api:
       kind: "powershell"
       call: "New-RetentionComplianceRule -Policy <policy name> -RetentionDuration <days> -RetentionComplianceAction Keep"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule"
-    note: "Adds a retention rule to an existing policy scoped to Teams chats; specify the rule name as required by the reference."
+    note: "Adds a retention rule to an existing policy scoped to Teams chats; specify the rule name as required by the reference. Retention settings are then set on the Decide if you want to retain content, delete it, or both page."
 confidence: "medium"
 created: "2026-11-17"
-updated: "2026-11-19"
-roadmapModified: "2026-11-13T19:41:44"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:14:03"
 changes:
   - date: "2026-11-17"
     note: "New briefing: Facilitator proactively detecting and answering meeting questions with web search, targeted for February 2027 (MC1409304 updated 12 November 2026)."
@@ -118,19 +121,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 93 statements confirmed"
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 102 statements not yet confirmed"
-version: 3
+  - date: "2026-12-11"
+    note: "Completed the Cloud Policy path to the Allow web search in Copilot policy, the Purview retention path to the Teams chats location, and the app-centric availability route; release phase now matches the roadmap record (General Availability)."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 98 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 3
+  date: "2026-12-11"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 102
-  confirmed: 102
+  claims: 98
+  confirmed: 98
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "0d3515c96999ff3bdba15b911ee1bc71"
+  hash: "ec4c7f85597d68dfaf40721807472e02"
 ---
 
 ## What's changing
@@ -139,7 +146,7 @@ Facilitator, the AI agent that sits in Microsoft Teams meetings, is planned to d
 
 Microsoft's notice MC1409304 (updated 12 November 2026) describes the behaviour more broadly. Facilitator monitors the meeting conversation in real time for explicit or implicit information needs, performs a web search and posts the response in the meeting chat. The notice says responses are infrequent, typically less than once per meeting, and are limited to questions relevant to the discussion based on agenda signals and conversational context. It says Facilitator must be added to the meeting manually and is not enabled by default, that a user with a Microsoft 365 Copilot (Premium) licence must enable it, and that the feature is supported in standard Teams meetings and not in calls, webinars or town halls.
 
-The roadmap item is "In development" with a target of February CY2027, for General Availability and Targeted Release, Worldwide (Standard Multi-Tenant) only, on Android, desktop, iOS, Mac and web. The notice moves the rollout from December: Targeted Release begins early February 2027 and is expected to complete mid-February 2027, and General Availability (Worldwide) begins mid-February 2027 and is expected to complete early March 2027. The notice sets no act-by date and says no immediate action is required.
+The roadmap item is "In development" with a target of February CY2027, for General Availability, Worldwide (Standard Multi-Tenant) only, on Android, desktop, iOS, Mac and web. The notice moves the rollout from December: Targeted Release begins early February 2027 and is expected to complete mid-February 2027, and General Availability (Worldwide) begins mid-February 2027 and is expected to complete early March 2027. The notice sets no act-by date and says no immediate action is required.
 
 Microsoft Learn does not yet describe the proactive behaviour. Its Facilitator page lists "AI-powered Q&A from meeting and web content" as generally available, which is a different, prompted capability, so what follows about proactive answers is the roadmap's and the notice's description.
 
@@ -211,15 +218,15 @@ No price, meter or credit rate for the proactive question-answering capability i
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether Copilot web search, which Facilitator's answers depend on, is allowed</strong><br><small>Tenant</small><br><small class="controls__note">Preview beta API, not for production. Body: mode applyOnce; resource microsoft.copilot.allowwebsearch, properties.value 0, 1 or 2. Tenant-level policies only. The notice does not name this policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Copilot web search, which Facilitator's answers depend on, is allowed</strong><br><small>Tenant</small><br><small class="controls__note">Preview beta API, not for production. Body: mode applyOnce; resource microsoft.copilot.allowwebsearch, properties.value 0, 1 or 2. Tenant-level policies only. The notice does not name this policy.</small></td><td data-label="Admin UI"><strong>Microsoft 365 Apps admin center</strong><br>Customization › Policy Management › Policy configurations › Create › Start with the basics › Choose the scope › Configure Settings › Allow web search in Copilot <a href="https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A separate switch for proactive question detection and answers</strong><br><small>Tenant</small><br><small class="controls__note">No such setting is documented at the time of writing (November 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Retention of Facilitator interactions in meetings</strong><br><small>Tenant</small><br><small class="controls__note">Adds a retention rule to an existing policy scoped to Teams chats; specify the rule name as required by the reference.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Lifecycle Management › Policies › Retention Policies <a href="https://learn.microsoft.com/purview/ai-teams-facilitator" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Policy &lt;policy name&gt; -RetentionDuration &lt;days&gt; -RetentionComplianceAction Keep</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Retention of Facilitator interactions in meetings</strong><br><small>Tenant</small><br><small class="controls__note">Adds a retention rule to an existing policy scoped to Teams chats; specify the rule name as required by the reference. Retention settings are then set on the Decide if you want to retain content, delete it, or both page.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Assign admin units › Choose the type of retention policy to create › Static › Choose locations to apply the policy › Teams chats <a href="https://learn.microsoft.com/purview/ai-teams-facilitator" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Policy &lt;policy name&gt; -RetentionDuration &lt;days&gt; -RetentionComplianceAction Keep</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-retentioncompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
 No setting that governs only the proactive question-detection capability is documented at the time of writing (November 2026). The documented levers are broader: the Copilot web search policy, which the notice says this feature depends on, and the Teams admin center Allow or Block action for Facilitator as a whole, which Learn says needs Teams admin credentials. Blocking Facilitator therefore removes its notes and other skills, not only this one.
 
-Learn says Facilitator is blocked if all apps are blocked for your organisation, and describes using app permission policies and app-centric management to allow it for a group of users. For tenants migrated to app-centric management, Microsoft documents app availability through Teams admin center > Teams apps > Manage apps > Facilitator > Users and groups > Availability > Edit availability instead (see https://learn.microsoft.com/microsoftteams/app-centric-management). For app-centric management, Microsoft documents Update-M365TeamsApp to manage app availability; the Set-CsTeamsAppPermissionPolicy warning, that app permission policies must be created and changed in the Teams admin center, concerns the older permission-policy mechanism.
+Learn says Facilitator is blocked if all apps are blocked for your organisation, and describes using app permission policies and app-centric management to allow it for a group of users. For tenants migrated to app-centric management, Microsoft documents app availability through Teams admin center > Teams apps > Manage apps > Facilitator > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to instead (see https://learn.microsoft.com/microsoftteams/app-centric-management). For app-centric management, Microsoft documents Update-M365TeamsApp to manage app availability; the Set-CsTeamsAppPermissionPolicy warning, that app permission policies must be created and changed in the Teams admin center, concerns the older permission-policy mechanism.
 
 Microsoft Learn documents a preview Microsoft Graph beta operation for the Cloud Policy web search policy, `POST /beta/admin/configurationManagement/configurationMonitors`, and says beta APIs are not supported for production use. Set `mode` to `applyOnce` and include a baseline resource of type `microsoft.copilot.allowwebsearch` with `resourceVersion` 1 and a `properties.value` string: `0` enables web search in Microsoft 365 Copilot and Copilot Chat, `1` disables it in both, and `2` disables it in Copilot Work mode only (see https://learn.microsoft.com/graph/utcm-copilot-resources#allowwebsearch-resource-type and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources). Learn says this preview supports tenant-level policies only and the operation fails if the setting is configured in a group-level policy. The TCM service principal needs the delegated `CopilotPolicySettings.ReadWrite` permission, the calling app needs the delegated `ConfigurationMonitoring.ReadWrite.All` permission, and the signed-in user needs the AI Administrator role.
 
@@ -239,10 +246,8 @@ cost: Low. The notice says a user with a Microsoft 365 Copilot (Premium) licence
 impact: Low. A licensed user has to add Facilitator to a meeting, so only those meetings see the answers, and the notice says responses typically occur less than once per meeting. Everyone in such a meeting sees them.
 -->
 
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls / admin-path: The Microsoft 365 Apps admin center path reaches Configure Settings for Cloud Policy. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. ... On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Extend controls[0].ui.path and its rendered counterpart to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow web search in Copilot'. The Cloud Policy page says to search policies by name, and the already cited https://learn.microsoft.com/copilot/plan/manage-public-web-access names this policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
-- [supported, minor] controls[2].ui; Governance controls / admin-path: Data Lifecycle Management > Policies > Retention Policies is the documented Purview route for Facilitator retention policies. | Found: In the Microsoft Purview portal, navigate to Data Lifecycle Management > Policies > Retention Policies and create a retention policy | Fix: Extend controls[2].ui.path and its rendered counterpart to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both'. This is the static-policy route documented at https://learn.microsoft.com/purview/create-retention-policies; add that URL to sources. Keep the existing Facilitator docs link, which supports the original route and applicability. | Source: https://learn.microsoft.com/purview/ai-teams-facilitator
-- [supported, minor] Governance controls / admin-path: For migrated tenants the app-centric route reaches Facilitator's Edit availability control. | Found: Select the Users and groups tab. Under Select to manage who this app is installed for or available to in your organization, select Availability. Select Edit availability. Select the required option from Available to menu. | Fix: Replace the prose route with 'Teams admin center > Teams apps > Manage apps > Facilitator > Users and groups > Select to manage who this app is installed for or available to in your organization > Availability > Edit availability > Available to', using the already cited https://learn.microsoft.com/microsoftteams/app-centric-management. The printed steps are correct, but omit the section heading and stop before the availability choice. | Source: https://learn.microsoft.com/microsoftteams/app-centric-management
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The Purview retention route correctly reaches the Teams chats location but stops before the page that configures retention settings. | Found: If you chose Static: On the Choose locations to apply the policy page, select one or more locations: ... Teams chats ... For Decide if you want to retain content, delete it, or both page, specify the configuration options for retaining and deleting content. | Fix: Append ' > Decide if you want to retain content, delete it, or both' to controls[2].ui.path and the corresponding rendered table path. The full route is Microsoft Purview portal > Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Choose the type of retention policy to create > Static > Choose locations to apply the policy > Teams chats > Decide if you want to retain content, delete it, or both, as documented at https://learn.microsoft.com/purview/create-retention-policies. Keep the existing cited Facilitator page, which confirms the control's Teams chats location. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

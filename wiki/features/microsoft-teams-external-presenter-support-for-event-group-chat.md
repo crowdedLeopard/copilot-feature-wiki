@@ -6,11 +6,11 @@ topic: "modern-work"
 products: ["Microsoft Teams"]
 summary: "Microsoft plans to let presenters from other tenants join the event group chat in Teams events and structured meetings, with rollout from late March 2027. Check external access settings and brief organisers."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Android","Desktop","iOS","Mac"]
 targetDate: "March CY2027"
-previewDate: null
+previewDate: "February CY2027"
 risk: "medium"
 cost: "low"
 impact: "medium"
@@ -95,8 +95,8 @@ controls:
     note: "Learn's events planning page lists \"No control\" for admins over event group chat."
 confidence: "medium"
 created: "2026-11-16"
-updated: "2026-11-26"
-roadmapModified: "2026-11-19T00:53:06"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:06:18"
 changes:
   - date: "2026-11-16"
     note: "First briefing for this item, based on roadmap item 573706 and Message Center post MC1528011 as updated on 29 October 2026."
@@ -124,11 +124,15 @@ changes:
     note: "Corrected the AllowedDomains note: it takes a domain object from New-CsEdgeAllowList or New-CsEdgeAllowAllKnownDomains, not a string; completed the two external access admin paths."
   - date: "2026-11-26"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
-version: 7
+  - date: "2026-12-11"
+    note: "Reworded the data exposure bullet to say earlier internal messages may be visible to external presenters if the thread shows history; release phases and preview target now match the roadmap record (Preview, February CY2027)."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 60 statements confirmed"
+version: 8
 verification:
-  status: "verified-with-gaps"
-  date: "2026-11-26"
-  version: 7
+  status: "verified"
+  date: "2026-12-11"
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 60
@@ -136,7 +140,7 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "9a54ec9f8929f73658da508b82777a77"
+  hash: "9481012f17a66acefc9e70b72fb91339"
 ---
 
 ## What's changing
@@ -145,7 +149,7 @@ Microsoft is adding support for external presenters in event group chat, the pri
 
 Microsoft's notice MC1528011 (published 27 October 2026, updated 18 November 2026) says the chat is used in meetings or events that have the **Enable Green room** Teams meeting option turned on, and that external user collaboration must be enabled for external presenters to use it. Microsoft Learn does not yet describe this change itself, so what follows about its behaviour is the roadmap item's description and the notice's.
 
-The updated notice gives the General Availability (Worldwide) rollout as beginning in late March 2027 (previously early December 2026) and expected to complete by mid-April 2027 (previously early January). The roadmap item shows the status In development with a target of March CY2027, release phases General Availability and Targeted Release, and the platforms Android, Desktop, iOS and Mac. Both fall in March 2027. The notice sets no act-by date. Dates are Microsoft's targets.
+The updated notice gives the General Availability (Worldwide) rollout as beginning in late March 2027 (previously early December 2026) and expected to complete by mid-April 2027 (previously early January). The roadmap item shows the status In development with a target of March CY2027 and a preview target of February CY2027, release phases General Availability and Preview, and the platforms Android, Desktop, iOS and Mac. The notice's rollout start and the roadmap target both fall in March 2027. The notice sets no act-by date. Dates are Microsoft's targets.
 
 The notice also states that external federated presenters will be able to read and post in the chat, including messages written before they joined if the thread shows history, and that the presenter's stored tenantId changes from the organiser's tenant to the presenter's own tenant.
 
@@ -159,7 +163,7 @@ The notice says external presenters will be able to join the chat, and sets no a
 
 **Data exposure**
 
-- External federated presenters can read and post in the event group chat, and the notice says that includes messages written before they joined if the thread shows history. Anything internal already in that chat, such as run-of-show notes, is visible to them.
+- External federated presenters can read and post in the event group chat, and the notice says that includes messages written before they joined if the thread shows history. Internal messages written before they joined, such as run-of-show notes, may be visible to them if the thread shows history.
 - The notice states that the change stores no new customer data and that external presenters' messages fall under existing federated-chat handling.
 
 **Security & identity**
@@ -188,7 +192,7 @@ The cost that is known is indirect: administrator time to check external access 
 - **Prerequisites:** the **Enable Green room** Teams meeting option on the meeting or event, and external user collaboration enabled, per the notice. Microsoft Learn says the organisation setting and a user policy must both allow external access, and that both are turned on by default.
 - **Cloud:** Worldwide (Standard Multi-Tenant) on the roadmap record. Other clouds are not listed.
 - **Platforms:** Android, Desktop, iOS and Mac on the roadmap record.
-- **Rollout:** General Availability, beginning late March 2027 and expected to complete by mid-April 2027 per MC1528011; the roadmap target is March CY2027 and it also lists Targeted Release.
+- **Rollout:** General Availability, beginning late March 2027 and expected to complete by mid-April 2027 per MC1528011; the roadmap target is March CY2027, and it also lists a Preview phase with a preview target of February CY2027.
 - **Default:** the notice names no admin switch for the feature. It states what will happen and asks administrators to confirm external collaboration only if they want external presenters to use the chat.
 
 ## Governance guidance
@@ -243,10 +247,4 @@ Learn's events planning page lists "No control" for admins over event group chat
 risk: Medium. Federated external presenters will be able to read and post in the event group chat, including earlier messages if the thread shows history, and Learn lists no admin control for that chat itself.
 cost: Low. Teams events use the organiser's eligible Teams licence, and no licence, price or meter specific to this change is yet published; the known added cost is admin time to check settings and brief organisers.
 impact: Medium. Organisers, co-organisers and presenters in Teams events and structured meetings with the green room enabled will notice; attendees do not use this chat.
--->
-
-<!-- verifier-findings (2026-11-26, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / record: Internal material already in the chat, such as run-of-show notes, is visible to external presenters under the preceding history condition. | Found: External federated presenters can now read and post in the event group chat. That includes messages written before they joined, if the thread shows history. | Fix: Replace 'Anything internal already in that chat, such as run-of-show notes, is visible to them.' with 'Internal messages written before they joined, such as run-of-show notes, may be visible to them if the thread shows history.'
 -->

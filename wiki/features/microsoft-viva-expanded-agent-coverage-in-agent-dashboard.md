@@ -142,19 +142,23 @@ changes:
     note: "Corrected after the independent check: added the Agent 365 trial or licence and Terms of Use requirement for tenants in ten named countries to the summary, licensing and checklist, and cited the Copilot Dashboard licence table."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-11"
+    note: "Corrected after the independent check: the step comparing dashboard sessions with a third-party agent's registry Activity tab now states its prerequisites, including a Microsoft E7 or Agent 365 licence."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 100 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 95
-  confirmed: 94
+  claims: 100
+  confirmed: 99
   unconfirmed: 0
   contradicted: 1
-  attempts: 2
-  hash: "795ba78f32863b89bafcbe3116ecc0d5"
+  attempts: 0
+  hash: "86a45f1a3ecf510b8d3734c43c28cf16"
 ---
 
 ## What's changing
@@ -218,7 +222,7 @@ Prerequisites and data: the Viva Insights web app and the Agent Dashboard contro
 - Tell dashboard users that agent and session figures may change as coverage widens.
 
 ### After rollout
-- Compare sessions shown in the dashboard with the **Activity** tab of a synced third-party agent in the Microsoft 365 agent registry.
+- Compare sessions shown in the dashboard with the **Activity** tab of a synced third-party agent in the Microsoft 365 agent registry, if your organisation has a Microsoft E7 or Agent 365 licence, you are an Agent 365 AI administrator, the platform supports observability, and collection and source-platform telemetry are enabled ([Monitor third-party agent activity](https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability)).
 - Track the roadmap item and the Agent Dashboard page for the platforms, metrics and licensing that Learn does not yet state.
 
 ## Governance controls
@@ -255,10 +259,9 @@ cost: Low. The known cost of this expansion is admin time to review access and e
 impact: Medium. Leaders, analysts and admins with Agent Dashboard access would see third-party agent figures.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: After rollout / licensing: The checklist directs dashboard administrators to compare third-party registry Activity without stating the additional licence prerequisite for that reporting surface. | Found: Your organization needs a Microsoft E7 or Agent 365 license to see Activity tab details for third-party agents. | Fix: Replace the comparison bullet with: 'If your organization has Microsoft E7 or Agent 365 licensing, you are an Agent 365 AI administrator, the platform supports observability, and collection and source-platform telemetry are enabled, compare sessions shown in the dashboard with the Activity tab of a synced third-party agent in the Microsoft 365 agent registry.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Governance guidance: Before rollout / licensing: The Agent Dashboard requirements specify at least 50 assigned Microsoft Copilot licences. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. | Fix: After the first licensing sentence, add: 'Microsoft documentation differs: the Copilot Dashboard licensing table also lists Agent Dashboard among the features included for tenants with at least 50 Viva Insights licences, regardless of the number of assigned Copilot licences.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [supported, minor] licensing.notes; Cost and licensing; Governance guidance: Before rollout / licensing: The current Agent 365 Dashboard view requires at least 50 assigned Microsoft Copilot licences. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. Agent 365 Dashboard: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: After the current dashboard licensing requirement, add: 'Microsoft's Copilot Dashboard licence table also lists Agent Dashboard access with at least 50 assigned Viva Insights licences, whereas the Agent Dashboard page specifies 50 Copilot licences.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard alongside https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, minor] Governance guidance: After rollout / consistency: Every monitoring control the governance checklist asks readers to check has a controls-table row. | Found: Checklist: Compare sessions shown in the dashboard with the Activity tab of a synced third-party agent. Table: dashboard availability, web app availability, non-public visibility, and third-party coverage switch only. | Fix: Remove the After rollout bullet beginning 'Compare sessions shown in the dashboard with the Activity tab': this monitoring step has no row in the controls table.
 -->

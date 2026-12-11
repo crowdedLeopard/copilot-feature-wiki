@@ -131,19 +131,23 @@ changes:
     note: "Corrected manager visibility of survey results, added the Copilot Dashboard's 50-licence threshold for survey data, restated the CSV upload as the roadmap gives it, and removed checklist steps with no matching control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Removed the open question on whether admins can hide the new templates: Viva Pulse admins can already deactivate Pulse-provided templates."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 95
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "37bd79a3b3757aca06a34400e9d771bb"
+  contradicted: 0
+  attempts: 0
+  hash: "b334b9579b39a97a70d228b79d96679d"
 ---
 
 ## What's changing
@@ -229,7 +233,7 @@ The Copilot Dashboard's own minimum group size (default 10) also decides which s
 
 ## Open questions
 
-- Will the new readiness, adoption and business value templates appear for authors automatically, and can an admin hide them? Watch Message center and the Measure Microsoft Copilot impact page.
+- Will the new readiness, adoption and business value templates appear for authors automatically? Watch Message center and the Measure Microsoft Copilot impact page.
 - Who can upload pilot group users by CSV, where is the list stored, and does a CSV audience get the same identity protection as pre-built audiences?
 - Will Copilot authoring of questions be governed by the **Copilot in Viva Pulse** policy, which today covers report summarisation?
 - Will results from the new templates be shared to the Copilot Dashboard automatically, as the Copilot impact template's are?
@@ -238,10 +242,4 @@ The Copilot Dashboard's own minimum group size (default 10) also decides which s
 risk: Medium. Leaders can survey staff about Copilot and see the results in the Copilot Dashboard; existing Viva Pulse privacy minimums and feature access policies cover most of this, but the planned CSV upload of pilot users is not yet documented.
 cost: Low. Premium Viva Pulse comes with Viva Suite, Viva Workplace Analytics and Employee Feedback or Viva Glint, and Microsoft Copilot licence holders get full Viva Pulse functionality; the known cost is admin and communication time. No price for these templates is published.
 impact: Medium. Leaders, their delegates and managers send the surveys, and the employees in Copilot pilot or user groups receive them.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: first bullet, 'and can an admin hide them?' / absence: Whether administrators can hide the Microsoft-provided survey templates remains an open governance question. | Found: Surveys that were originally provided with the Pulse app and have a source of either Pulse or Pulse (customized) can only be deactivated. When a survey has a state of Deactivated, it's not available for authors to use when sending a new Pulse | Fix: Remove 'and can an admin hide them?' from the first Open questions bullet, leaving 'Will the new readiness, adoption and business value templates appear for authors automatically? Watch Message center and the Measure Microsoft Copilot impact page.' Microsoft already documents deactivation of Pulse-provided templates for admins with premium access at https://learn.microsoft.com/viva/pulse/setup-admin-access/manage-available-surveys-and-questions; do not present the existence of that general control as unknown. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/manage-available-surveys-and-questions
 -->

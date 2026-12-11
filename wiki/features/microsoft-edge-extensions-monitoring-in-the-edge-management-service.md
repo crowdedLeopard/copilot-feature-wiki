@@ -52,9 +52,6 @@ sources:
   - title: "Microsoft 365 Roadmap item 552597"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=552597"
     kind: "roadmap"
-  - title: "Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional (API)"
-    url: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata"
-    kind: "learn"
 videos: []
 related: ["microsoft-edge-security-update-alerts-in-the-edge-management-service","microsoft-edge-cross-platform-policies-in-the-edge-management-service"]
 controls:
@@ -88,17 +85,14 @@ controls:
       call: "Registry value ExtensionSettings (REG_SZ) under SOFTWARE\\Policies\\Microsoft\\Edge"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings"
     note: "installation_mode values include blocked and force_installed. On Windows, force-installing extensions from outside the Microsoft Edge Add-ons website needs an Active Directory domain or Microsoft Azure Active Directory join."
-  - governs: "Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional"
+  - governs: "Optional diagnostic data and URL data sent by version monitoring"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Settings > Microsoft Edge > Enable version monitoring"
       docs: "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard"
-    api:
-      kind: "other"
-      call: "Registry value DiagnosticData (REG_DWORD) under SOFTWARE\\Policies\\Microsoft\\Edge"
-      docs: "https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata"
-    note: "Toggle options: Send optional diagnostic data without URL data, or with URL data. Registry values: 0 Off, 1 RequiredData, 2 OptionalData."
+    api: null
+    note: "Toggle options: Send optional diagnostic data without URL data, or with URL data."
   - governs: "Whether users can send extension installation requests to the Edge management service"
     scope: "user"
     ui:
@@ -112,7 +106,7 @@ controls:
     note: "Needs EdgeManagementEnabled, and ExtensionSettings or BlockExternalExtensions set through the service; no requests if either is set by Group Policy or Intune. Enabling it blocks extensions by default unless ExtensionSettings overrides."
 confidence: "medium"
 created: "2026-12-06"
-updated: "2026-12-09"
+updated: "2026-12-11"
 roadmapModified: "2026-06-22T23:00:47"
 changes:
   - date: "2026-12-06"
@@ -147,19 +141,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 92 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 6
+  - date: "2026-12-11"
+    note: "Corrected version monitoring: it creates a service-managed Monitoring Policy with ForceDiagnosticData set to 2, not the DiagnosticData browser policy; removed the DiagnosticData registry call and UrlDiagnosticDataEnabled mapping, and noted the monitoring precedence exception."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
+version: 7
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 6
+  version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 88
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "d61e846b0ce59e053f1e6d827dfcce0a"
+  claims: 88
+  confirmed: 87
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "fc8ebe82fb778376dde98a67fe247589"
 ---
 
 ## What's changing
@@ -174,12 +172,12 @@ The roadmap item is Launched, with general availability targeted for June CY2026
 
 Extensions run inside the browser where users handle organisational data, and Learn notes that they "can introduce security, privacy, and compliance risks when they're installed without visibility or oversight". This page gives Edge administrators an inventory, a risk score per version and the user request queue in one place, so that decisions to allow or block an extension can be based on what is actually installed. Because it is opt-in, no extension inventory is gathered and the page stays empty until an administrator turns it on.
 
-The price of the view is data. Extensions monitoring requires **Enable monitoring dashboard**, which is there, in Learn's words, to ensure that Edge receives the necessary diagnostic data. Separately, Learn documents that **Enable version monitoring** sets DiagnosticData to optional, with or without URL data; it does not establish that these differently named switches are identical. Treat switching it on as a privacy decision, not just a console setting.
+The price of the view is data. Extensions monitoring requires **Enable monitoring dashboard**, which is there, in Learn's words, to ensure that Edge receives the necessary diagnostic data. Separately, Learn documents that **Enable version monitoring** creates a service-managed Monitoring Policy for All Users with ForceDiagnosticData set to 2 (optional diagnostic data); this is not the DiagnosticData browser policy. Learn does not establish that these differently named switches are identical. Treat switching it on as a privacy decision, not just a console setting.
 
 ## Risk assessment
 
 **Data exposure**
-- Turning on **Enable version monitoring** on the monitoring dashboard sets DiagnosticData across the tenant to send optional diagnostic data, which the policy page says "includes data about how you use the browser, websites you visit, and crash reports". The option **Send optional diagnostic data with URL data** also enables UrlDiagnosticDataEnabled; the option without URL data disables it. Control: the toggle's option, or the DiagnosticData policy (row 4).
+- **Enable version monitoring** creates a service-managed Monitoring Policy for All Users with ForceDiagnosticData set to 2 (optional diagnostic data); this is not the DiagnosticData browser policy. **Send optional diagnostic data with URL data** enables optional diagnostic data and allows data about page URLs and per-page usage to be sent; **Send optional diagnostic data without URL data** enables the optional diagnostic data required for monitoring without sending data about page URLs and per-page usage. Control: the version-monitoring toggle and its URL-data option (row 4); the service-managed monitoring configuration takes precedence even when the separate DiagnosticData browser policy is Off.
 - The inventory can be downloaded with **Export**. Treat the file as a list of software running in the organisation's browsers.
 
 **Security & identity**
@@ -212,7 +210,7 @@ No meter or charge for this feature is published at the time of writing (Decembe
 ## Governance guidance
 
 ### Before rollout
-- Decide with the privacy owner which option of the **Enable version monitoring** toggle to use, since it sets DiagnosticData to optional data across the tenant and one option also sends URL data.
+- Decide with the privacy owner which option of the **Enable version monitoring** toggle to use, since it creates a service-managed Monitoring Policy for All Users with ForceDiagnosticData set to 2 (optional diagnostic data), which is not the DiagnosticData browser policy, and one option also allows data about page URLs and per-page usage to be sent.
 - Check Group Policy and MDM for existing DiagnosticData and ExtensionSettings values on Windows devices.
 - Decide which Cloud configuration policies should accept requests for blocked extensions, and who answers them.
 
@@ -235,12 +233,12 @@ No meter or charge for this feature is published at the time of writing (Decembe
 <tr><td data-label="Control"><strong>Whether extensions monitoring collects and shows the tenant's extension inventory</strong><br><small>Tenant</small><br><small class="controls__note">Opt-in. Learn does not name the tab holding the toggles. The toggle configures CloudProfileReportingEnabled, which the Edge policy reference does not list (December 2026).</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Enable monitoring dashboard › Extensions monitoring <a href="https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users covered by a configuration policy can request blocked extensions</strong><br><small>Group</small><br><small class="controls__note">Set to Enabled. Cloud policies only. From Edge 160, extensions blocked by ID can't be requested. The registry policy needs EdgeManagementEnabled and blocking set through the service, not Group Policy or Intune.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › Requests › Manage request settings <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether a requested or installed extension is allowed, blocked or force-installed</strong><br><small>Group</small><br><small class="controls__note">installation_mode values include blocked and force_installed. On Windows, force-installing extensions from outside the Microsoft Edge Add-ons website needs an Active Directory domain or Microsoft Azure Active Directory join.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Configuration policies › policy › Extensions › extension › Manage installation policy <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value ExtensionSettings (REG_SZ) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Level of Edge diagnostic data sent to Microsoft, which the monitoring dashboard toggle sets to optional</strong><br><small>Tenant</small><br><small class="controls__note">Toggle options: Send optional diagnostic data without URL data, or with URL data. Registry values: 0 Off, 1 RequiredData, 2 OptionalData.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Enable version monitoring <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value DiagnosticData (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/diagnosticdata" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Optional diagnostic data and URL data sent by version monitoring</strong><br><small>Tenant</small><br><small class="controls__note">Toggle options: Send optional diagnostic data without URL data, or with URL data.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Edge › Enable version monitoring <a href="https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether users can send extension installation requests to the Edge management service</strong><br><small>User</small><br><small class="controls__note">Needs EdgeManagementEnabled, and ExtensionSettings or BlockExternalExtensions set through the service; no requests if either is set by Group Policy or Intune. Enabling it blocks extensions by default unless ExtensionSettings overrides.</small></td><td data-label="Admin UI"><strong>Group Policy (Administrative Templates)</strong><br>Administrative Templates › Microsoft Edge › Manageability › Microsoft Edge management extensions feedback enabled <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>Registry value EdgeManagementExtensionsFeedbackEnabled (REG_DWORD) under SOFTWARE\Policies\Microsoft\Edge</code> <a href="https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-All management service controls need the Microsoft Edge Administrator role; the service has no finer role restrictions of its own, unlike Intune policies, where Intune role-based access control applies. By default, conflicting GPO or MDM settings override management service settings; EdgeManagementPolicyOverridesPlatformPolicy can reverse that precedence ([Control policy source precedence](https://learn.microsoft.com/deployedge/microsoft-edge-management-service#control-policy-source-precedence)). Between conflicting Cloud configuration policies, the higher priority wins (0 is highest); Intune configuration policies do not have priority, and their conflicts are not automatically resolved.
+All management service controls need the Microsoft Edge Administrator role; the service has no finer role restrictions of its own, unlike Intune policies, where Intune role-based access control applies. By default, conflicting GPO or MDM settings override management service settings; EdgeManagementPolicyOverridesPlatformPolicy can reverse that precedence ([Control policy source precedence](https://learn.microsoft.com/deployedge/microsoft-edge-management-service#control-policy-source-precedence)). Version monitoring is an exception: its monitoring configuration takes precedence even when DiagnosticData is set to 0 (Off) through Intune or Group Policy ([Policy precedence](https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard#policy-precedence)). Between conflicting Cloud configuration policies, the higher priority wins (0 is highest); Intune configuration policies do not have priority, and their conflicts are not automatically resolved.
 
 The **Extensions monitoring** toggle configures `CloudProfileReportingEnabled` in a configuration policy, but the Edge policy reference lists no policy of that name, and no automation equivalent is documented at the time of writing (December 2026). The extensions monitoring page names its prerequisite toggle **Enable monitoring dashboard**, while the monitoring dashboard page names its toggle **Enable version monitoring**; treat them as the same switch only after checking the console.
 
@@ -260,13 +258,8 @@ cost: Low. No licence or meter specific to extensions monitoring is published; t
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].governs; Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Enable version monitoring sets the DiagnosticData browser policy to optional across the tenant. | Found: ForceDiagnosticData is an Edge management service-managed setting used by the monitoring experience. It isn't the same as directly configuring the DiagnosticData browser policy. | Fix: Replace this statement wherever repeated with: 'Enable version monitoring creates a service-managed Monitoring Policy for All Users with ForceDiagnosticData set to 2 (optional diagnostic data); this is not the DiagnosticData browser policy.' In controls[3].governs use 'Optional diagnostic data and URL data sent by version monitoring'. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
-- [unsupported, blocker] Risk assessment: Data exposure / applicability: Selecting Send optional diagnostic data with URL data enables UrlDiagnosticDataEnabled. | Found: Searched: site:learn.microsoft.com/deployedge "Enable version monitoring" "UrlDiagnosticDataEnabled"; opened Monitoring dashboard and read the UrlDiagnosticDataEnabled search excerpt. Neither maps the monitoring option to that browser policy. | Fix: Replace the policy-name mapping with: 'Send optional diagnostic data with URL data enables optional diagnostic data and allows data about page URLs and per-page usage to be sent.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard.
-- [unsupported, blocker] Risk assessment: Data exposure / applicability: Selecting the option without URL data disables UrlDiagnosticDataEnabled. | Found: Searched: "Enable version monitoring" "UrlDiagnosticDataEnabled" configuration; opened Monitoring dashboard and read the UrlDiagnosticDataEnabled search excerpt. The current text describes the result, not this policy mapping. | Fix: Replace the policy-name mapping with: 'Send optional diagnostic data without URL data enables the optional diagnostic data required for monitoring without sending data about page URLs and per-page usage.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard.
-- [contradicted, blocker] controls[3].api; Risk assessment: Data exposure; Governance controls / command: Setting the DiagnosticData REG_DWORD value under SOFTWARE\Policies\Microsoft\Edge is the automation equivalent of the version-monitoring toggle. | Found: if DiagnosticData is set to 0 (Off) through Microsoft Intune or Group Policy, the monitoring configuration takes precedence and enables the diagnostic data required for monitoring. | Fix: Set controls[3].api to null and remove its note's 'Registry values: 0 Off, 1 RequiredData, 2 OptionalData.' sentence from both front matter and the rendered table. Replace 'Control: the toggle's option, or the DiagnosticData policy (row 4)' in Data exposure with 'Control: the version-monitoring toggle and its URL-data option; the service-managed monitoring configuration takes precedence even when the separate DiagnosticData browser policy is Off.' DiagnosticData exists, but does not configure the same monitoring control. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Change & support; Governance controls / behaviour: By default, conflicting GPO or MDM settings override management-service settings. | Found: Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device. | Fix: Keep this general rule but add: 'Version monitoring is an exception: its monitoring configuration takes precedence even when DiagnosticData is set to 0 (Off) through Intune or Group Policy.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard#policy-precedence, whose specific monitoring guidance differs from the general service page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
+- [contradicted, minor] Governance guidance: Before rollout, second bullet / consistency: The checklist asks administrators to take stock of DiagnosticData, but the controls table has no row for that separate browser policy. | Found: Check Group Policy and MDM for existing DiagnosticData and ExtensionSettings values on Windows devices. | Row 4: Optional diagnostic data and URL data sent by version monitoring | this is not the DiagnosticData browser policy. | Fix: Replace the Before rollout bullet with: "Check Group Policy and MDM for existing ExtensionSettings values on Windows devices." This removes the checklist control that has no corresponding table row without adding an unverified row.
 -->

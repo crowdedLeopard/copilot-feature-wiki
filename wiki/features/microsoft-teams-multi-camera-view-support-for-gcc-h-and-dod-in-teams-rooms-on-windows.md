@@ -56,7 +56,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-camera-view-switching-in-multi-camera-teams-rooms-on-windows","microsoft-teams-local-ptz-for-microsoft-teams-rooms-on-windows","microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows","microsoft-teams-enhanced-intelliframe-with-ai-data-channel-for-intelligent-cameras"]
+related: ["microsoft-teams-camera-view-switching-in-multi-camera-teams-rooms-on-windows","microsoft-teams-local-ptz-for-microsoft-teams-rooms-on-windows","microsoft-teams-intelliframe-people-labels-in-teams-rooms-on-windows"]
 controls:
   - governs: "Whether a room sends multiple camera feeds to the meeting"
     scope: "other"
@@ -99,19 +99,23 @@ changes:
     note: "New briefing: multiple camera view for GCC High and DoD Teams Rooms on Windows, with Pro licensing, per-room settings and hardware limits."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 65 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the IntelliFrame checklist step now says only that enabling multiple camera view disables the IntelliFrame toggle; removed unsupported identity, autonomy and data-source assurances and the Settings Job History step; full licence path in the checklist."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 60
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "aba9eb1ef524ac3d672faae1caba8b30"
+  claims: 55
+  confirmed: 54
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "09c7535fdec9e46631b02089384679a0"
 ---
 
 ## What's changing
@@ -136,10 +140,10 @@ If nobody acts, rooms keep sending a single camera feed. Expect the support ques
 - Up to four cameras show more of a room than one, and each remote participant can pick any feed for their own view. Expect people, whiteboards and screens outside the old single frame to be visible; agree camera placement with room owners before enabling the toggle.
 
 **Security & identity**
-- No change to identity: the only account requirement the feature page names is a Teams Rooms resource account with a Teams Rooms Pro license. Changing the setting remotely needs Rooms Management permissions in the Teams Rooms Pro Management portal.
+- The only account requirement the feature page names is a Teams Rooms resource account with a Teams Rooms Pro license. Changing the setting remotely needs Rooms Management permissions in the Teams Rooms Pro Management portal.
 
 **Autonomy & actions**
-- No autonomous behaviour. People choose views; from another Teams Rooms on Windows console, **Switch camera view** cycles the multi-camera room's feed for that viewing room.
+- People choose views; from another Teams Rooms on Windows console, **Switch camera view** cycles the multi-camera room's feed for that viewing room.
 
 **Change & support**
 - Turning on **Multiple camera view** disables the **IntelliFrame** toggle, and local PTZ controls are not available while it is active, so rooms that rely on either change behaviour.
@@ -165,10 +169,10 @@ If nobody acts, rooms keep sending a single camera feed. Expect the support ques
 ## Governance guidance
 
 ### Before rollout
-- Check which candidate rooms' resource accounts hold Microsoft Teams Rooms Pro, and assign it where they do not (Microsoft 365 admin center > Billing > Licenses).
+- Check which candidate rooms' resource accounts hold Microsoft Teams Rooms Pro, and assign it where they do not (Microsoft 365 admin center > Billing > Licenses > product > Assign licenses).
 - Confirm each candidate room runs Teams Rooms on Windows 5.2 or later and meets Microsoft's compute recommendation for the number of cameras.
 - Replace any multi-stream intelligent camera in those rooms with up to four Teams certified single stream USB cameras, each on its own USB port.
-- Decide per room between IntelliFrame and multiple camera view, since enabling one disables the other's toggle.
+- Decide per room whether to enable multiple camera view, since doing so disables the IntelliFrame toggle.
 
 ### At rollout
 - Turn on **Multiple Camera views** for each room in the Teams Rooms Pro Management portal, choosing **Schedule Later** to apply in the nightly maintenance window rather than restart the device during meetings.
@@ -176,7 +180,6 @@ If nobody acts, rooms keep sending a single camera feed. Expect the support ques
 - Tell room users that local pan, tilt and zoom is unavailable while multiple camera view is on, and that it does not apply to Teams Events.
 
 ### After rollout
-- Check **Settings Job History** on the device's **Activity** tab to confirm each change completed.
 - Watch for video freeze or missing streams on older compute and move cameras off shared USB hubs if they appear.
 
 ## Governance controls
@@ -203,20 +206,15 @@ The setting is per device. The Pro Management portal offers it for individual se
 - Will a meeting or device policy let admins control multiple camera view on the receiving side? Watch Message center and the feature page.
 
 <!-- rationale
-risk: Low. Multiple camera view is disabled by default and an admin turns it on room by room; it changes how a room's own video reaches people in the meeting, with no new data source or identity.
+risk: Low. Multiple camera view is disabled by default and an admin turns it on room by room; it changes how a room's own video reaches people in the meeting.
 cost: Low. The feature comes with Microsoft Teams Rooms Pro, so rooms already on Pro need no further licence for it; rooms on Teams Rooms Basic need Pro, and extra certified cameras are a hardware cost.
 impact: Low. Only rooms an admin configures send multiple feeds; remote participants in those meetings notice a composite room tile they can cycle through.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: Before rollout / behaviour: Enabling IntelliFrame also disables the Multiple camera view toggle. | Found: Searched: "IntelliFrame" "multiple camera view" "enabling" "disables". Read rooms/multicamera-view, rooms/camera-controls and Cloud IntelliFrame search excerpts; they do not document this reverse toggle interaction. | Fix: Replace 'Decide per room between IntelliFrame and multiple camera view, since enabling one disables the other's toggle.' with 'Decide per room whether to enable multiple camera view, since doing so disables the IntelliFrame toggle.'
-- [unsupported, major] Risk assessment: Security & identity; rationale: risk / behaviour: Multiple camera view makes no change to identity. | Found: Searched: "multiple camera view" "identity" "account"; "multiple camera view" "data source" identity autonomy. Read rooms/multicamera-view and camera-controls. They state the resource-account prerequisite, not that identity is unchanged. | Fix: Remove 'No change to identity:' from Risk assessment, retaining the narrower sentence about the account requirement named by the feature page. Remove 'or identity' from the risk rationale.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Multiple camera view has no autonomous behaviour. | Found: Searched: "multiple camera view" "autonomous"; "multiple camera view" "data source" identity autonomy. Read rooms/multicamera-view and camera-controls. They document manual view selection, not a categorical absence of autonomous behaviour. | Fix: Remove 'No autonomous behaviour.' Retain the supported description beginning 'People choose views'.
+- [unsupported, major] Why it matters / behaviour: IntelliFrame itself is switched off when multiple camera view is on. | Found: Searched: Teams Rooms "multiple camera view" "IntelliFrame" off. Read multicamera-view, camera-controls and Cloud IntelliFrame search excerpts; they state that the IntelliFrame toggle is disabled, not that enabling multiple camera view switches off IntelliFrame itself. | Fix: Replace 'in a room with multiple camera view on, IntelliFrame is switched off and local pan, tilt and zoom is unavailable' with 'in a room with multiple camera view on, the IntelliFrame toggle is disabled and local pan, tilt and zoom is unavailable'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Scope; Governance guidance / availability: Multiple camera view is not supported in Teams Events. | Found: Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events; it's available in scheduled and Meet Now Teams meetings only. | Fix: Replace the categorical Teams Events exclusion with: 'The feature page excludes Teams Events, but the Teams Rooms on Windows 5.4.210.0 release notes document multiple camera views in webinars and structured meetings with "Manage what attendees see" enabled; the pages disagree.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note alongside the feature page, and qualify the repeated Events exclusions consistently. | Source: https://learn.microsoft.com/microsoftteams/rooms/multicamera-view
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: Before rollout / admin-path: Room-account licence assignment uses Microsoft 365 admin center > Billing > Licenses > product > Assign licenses. | Found: In the admin center, go to the Billing > Licenses page. 2. Select a product. 3. On the product details page, select Assign licenses. | Fix: Keep controls[2].ui unchanged. Extend the shortened route in Governance guidance's first Before rollout bullet to 'Microsoft 365 admin center > Billing > Licenses > product > Assign licenses', matching the complete route already in the table. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [unsupported, minor] rationale: risk / behaviour: Multiple camera view introduces no new data source. | Found: Searched: "multiple camera view" "data source" identity autonomy. Read rooms/multicamera-view and camera-controls. These describe connected-camera feeds but do not state that no new data source is introduced. | Fix: Remove 'with no new data source or identity' from the risk rationale, leaving 'it changes how a room's own video reaches people in the meeting'. This also resolves the rationale's unsupported identity assurance.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: Every control the governance checklist asks readers to check appears in the controls table. | Found: Check Settings Job History on the device's Activity tab to confirm each change completed. The table covers sending-room configuration, camera order, licence assignment and receiving-side controls, but not settings-job monitoring. | Fix: The After rollout step 'Check Settings Job History on the device's Activity tab to confirm each change completed' has no corresponding controls-table row. Remove this checklist step; no additional control row is requested.
+- [supported, minor] What's changing; Why it matters; Scope: Meetings; Governance guidance: At rollout / availability: Multiple camera view is limited to scheduled and Meet Now meetings and is not supported in Teams Events. | Found: Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events; it's available in scheduled and Meet Now Teams meetings only. | Fix: Replace the categorical Teams Events exclusions with: 'The multiple camera view setup page excludes Teams Events, but the Teams Rooms 5.4.210.0 release notes document support in Teams webinars and structured meetings with "Manage what attendees see" enabled; confirm the government-cloud scenario before relying on either statement.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note. In the rollout checklist, replace 'it does not apply to Teams Events' with 'Microsoft guidance conflicts on Teams Events support'. | Source: https://learn.microsoft.com/microsoftteams/rooms/multicamera-view
 -->

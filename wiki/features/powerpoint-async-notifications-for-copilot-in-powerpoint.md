@@ -72,15 +72,17 @@ changes:
     note: "Corrected the licensing tiers to Microsoft 365 Copilot (Basic) users, removed unsupported claims about data reach and Copilot pausing for attention, and qualified the connected-experiences control to current app versions."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 56
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -80,10 +80,12 @@ changes:
     note: "Roadmap status moved to Launched; re-checked the Graph control, licensing and default, and added table rows for the memory content and retention controls Learn says admins don't have."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"

@@ -82,16 +82,18 @@ changes:
     note: "Corrected: the People Administrator role is now qualified to delegated access; removed the claims that memory was confined to typed chats, that no spending control applies and that Enhanced personalization is the only lever; dropped the eDiscovery checklist step."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 57 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 57 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 57
-  confirmed: 56
-  unconfirmed: 1
+  confirmed: 55
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "6b58fecbf52619fc29f72134424f260f"
@@ -188,8 +190,11 @@ cost: Low. Microsoft says Copilot memory is available to Copilot Chat users with
 impact: Medium. People who use Copilot voice chat notice spoken answers that reflect their saved memories and chat history details; admins and other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A voice chat reads memory but does not change it. | Found: Searched: Microsoft 365 Copilot voice chat automatically save update memories read only existing memory. Read roadmap record, Learn memory management and Windows voice pages; user editing is restricted, but no passage rules out automatic memory changes. | Fix: Remove the clause ', so a voice chat reads memory but does not change it'. Keep 'The roadmap item states users cannot modify or edit memories from voice chat yet.' The record limits user editing, not all automatic memory processing.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A voice chat reads memory but does not change it. | Found: Searched: Copilot memory voice chat licensing price meter automatic save memories voice; "Copilot" "voice" "memory" "edit". Read roadmap, memory management, Windows voice guidance and voice FAQ; they restrict user editing but do not rule out automatic memory changes. | Fix: Remove ', so a voice chat reads memory but does not change it'. Keep 'The roadmap item states users cannot modify or edit memories from voice chat yet'.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: No new data source is added. | Found: Searched: "Microsoft 365 Copilot" "voice" "memory" "data sources". Read roadmap, memory management, Enhanced personalization overview, Windows voice guidance and voice FAQ; they describe existing memories but do not state that no new data source is added. | Fix: Remove 'No new data source is added.' Keep the preceding sourced description of the user's existing memories and their storage.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support / behaviour: No audio from voice chats is stored. | Found: No user or Copilot audio is stored. | Fix: The cited Windows page supports this, but https://support.microsoft.com/topic/54f83fd3-ea7c-41f5-9502-07ed73fe4c64 qualifies it: 'If feedback is turned on, conversation audio is temporarily stored' and 'After 48 hours, this audio data is deleted.' Replace 'and no audio is stored' with 'and Microsoft's voice FAQ says conversation audio is temporarily stored when feedback is turned on and deleted after 48 hours; otherwise no user or Copilot audio is stored', citing the FAQ. | Source: https://learn.microsoft.com/windows/client-management/manage-windows-copilot
 -->

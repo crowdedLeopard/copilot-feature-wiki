@@ -96,18 +96,20 @@ changes:
     note: "Corrected: the Data Security for Gen AI Applications meter is now described as covering protection of non-Microsoft 365 prompts and responses, with only an Agents-specific rate unpublished; licensing model set to mixed per Purview's billing models."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 56 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 56
-  confirmed: 56
+  confirmed: 55
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a7086d6e8981e585e9ddef2757738f01"
 ---
 
@@ -202,4 +204,10 @@ The Agents location itself is not yet documented, so no admin path, role or Powe
 risk: Medium. Rated on today's behaviour continuing, as the default is not stated: the Purview DLP control documented for Copilot Studio agents today restricts content by sensitivity label for agents grounded in SharePoint, not sensitive text in prompts or tool calls.
 cost: Variable. Purview's Copilot Studio page requires pay-as-you-go billing, charged through an Azure subscription, to manage interactions with agents published to non-Microsoft channels. The licence and any rate for the Agents location are not yet published.
 impact: Low. Compliance and security administrators notice it first; users of an agent notice only once a policy scoped to that agent blocks a prompt, response or tool call.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; What's changing; Cost and licensing; Governance guidance: Before rollout / applicability: The existing Copilot-location sensitivity-label restriction is presented as usable for SharePoint-grounded Copilot Studio agents on Teams, SharePoint and Microsoft 365 Copilot without stating its E5 prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: - **Content contains** > **Sensitivity labels** | Fix: Keep the documented SharePoint-knowledge and channel qualifications. Add to controls[1].note and Cost and licensing: 'For the existing Microsoft Copilot, Copilot Chat, and Copilot Cowork location, your tenant must have an E5 license to configure Content contains > Sensitivity labels.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing. Do not apply this requirement to the still-undocumented Agents location. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

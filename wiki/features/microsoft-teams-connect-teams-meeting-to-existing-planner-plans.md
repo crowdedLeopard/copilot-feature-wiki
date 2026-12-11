@@ -6,7 +6,7 @@ topic: "modern-work"
 products: ["Microsoft Teams","Planner"]
 summary: "Microsoft plans to let Teams users link a meeting to an existing Planner plan instead of getting a new plan. The notice says it is on by default and needs no action; Targeted Release is planned to begin in late December 2026."
 status: "in-development"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Desktop","Teams and Surface Devices"]
 targetDate: "March CY2027"
@@ -34,9 +34,6 @@ sources:
   - title: "Overview of agent and app management and governance in Teams admin center"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
-  - title: "Understand Microsoft Teams apps and their capabilities"
-    url: "https://learn.microsoft.com/microsoftteams/apps-in-teams"
-    kind: "learn"
   - title: "Manage the Planner app for your organization in Microsoft Teams"
     url: "https://learn.microsoft.com/microsoftteams/manage-planner-app"
     kind: "learn"
@@ -49,14 +46,11 @@ sources:
   - title: "Admin policies for Loop components and Loop workspaces"
     url: "https://learn.microsoft.com/microsoft-365/loop/loop-admin-configuration"
     kind: "learn"
-  - title: "Set-SPOTenant"
-    url: "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant"
-    kind: "learn"
   - title: "Update-M365TeamsApp"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
 videos: []
-related: ["microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents","app-management","microsoft-teams-loop-meeting-notes-stored-in-the-meeting-organizer-s-onedrive"]
+related: ["microsoft-teams-facilitator-can-help-manage-tasks-and-create-documents","planner-expiration-of-plans-from-meetings-due-to-inactivity","app-management","microsoft-teams-loop-meeting-notes-stored-in-the-meeting-organizer-s-onedrive"]
 controls:
   - governs: "Whether Facilitator, which can create meeting tasks in the selected plan, is available"
     scope: "tenant"
@@ -95,8 +89,8 @@ controls:
     note: "The notice says users choose whether to link a meeting to an existing plan; it names no admin setting for the link itself."
 confidence: "medium"
 created: "2026-11-23"
-updated: "2026-12-03"
-roadmapModified: "2026-12-02T23:58:27"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:13:26"
 changes:
   - date: "2026-11-23"
     note: "First briefing for this item, based on the roadmap record, notice MC1392571 (timeline updated 12 October 2026) and Learn pages on Facilitator and Planner in Teams."
@@ -118,19 +112,23 @@ changes:
     note: "Roadmap target moved from December CY2026 to March CY2027. Added the Built-in Teams agents route for Facilitator, a Loop meeting notes row (Planner says meeting-note tasks stop syncing when Loop is off) and a row showing no setting governs the link."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
-version: 4
+  - date: "2026-12-11"
+    note: "The roadmap record now lists only the General Availability phase; Targeted Release timing is given from notice MC1392571. Controls and licensing re-checked against Microsoft Learn and unchanged."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 76 statements confirmed"
+version: 5
 verification:
   status: "verified"
-  date: "2026-12-03"
-  version: 4
+  date: "2026-12-11"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 76
+  confirmed: 76
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "fa0a19c6d204dd4525b89a30b8b44ab7"
+  hash: "1a67bedc12dc55e1cc5ce726e3561c90"
 ---
 
 ## What's changing
@@ -139,7 +137,7 @@ Microsoft plans to let users connect a Teams meeting to an existing Planner plan
 
 Under the notice, a user links a meeting to an existing plan and tasks created during the meeting can be added to that plan. If no plan is selected, meetings continue to create a new Planner plan, and existing or previously created plans do not change. Facilitator (the AI meeting agent in Teams) can create tasks in the selected plan, and users can create tasks manually if Facilitator is disabled. The notice states that the feature will be available by default and that no action is required.
 
-The roadmap record lists the item as In development with a target of March CY2027, in the Targeted Release and General Availability phases, for Worldwide (Standard Multi-Tenant) on Desktop and Teams and Surface Devices. The notice, updated 12 October 2026, says Targeted Release (Worldwide) begins in late December 2026 (previously late September) and is expected to complete by end of January 2027, and that Microsoft will announce General Availability through Message center. The notice sets no act-by date.
+The roadmap record lists the item as In development with a target of March CY2027, in the General Availability release phase, for Worldwide (Standard Multi-Tenant) on Desktop and Teams and Surface Devices. The notice, updated 12 October 2026, says Targeted Release (Worldwide) begins in late December 2026 (previously late September) and is expected to complete by end of January 2027, and that Microsoft will announce General Availability through Message center. The notice sets no act-by date.
 
 Microsoft Learn has no page for this feature at the time of writing (December 2026), so the behaviour above is the roadmap's and the notice's description. The Learn page for Facilitator lists "Task tracking integration with Planner" among Facilitator capabilities in public preview.
 
@@ -179,7 +177,7 @@ The roadmap record and the notice describe no meter or additional charge.
 ## Scope
 
 - **Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant), on Desktop and Teams and Surface Devices.
-- **Release phases.** Targeted Release and General Availability. The notice gives the Targeted Release window above and says General Availability will be announced in Message center.
+- **Release phases.** The roadmap record lists General Availability. The notice also gives a Targeted Release (Worldwide) window, described above, and says General Availability will be announced in Message center.
 - **Who is affected.** Users who create or take part in Teams meetings and use Planner, in organisations with Teams, Planner and Loop enabled (MC1392571).
 - **Facilitator.** Optional for the feature as the notice describes it. The Facilitator page says Loop experiences in Teams must be turned on for Facilitator in meetings, that only licensed users can initiate it, and that preview experiences need Teams Public preview participation.
 - **Out of scope as described.** Existing and previously created plans do not change.
@@ -217,9 +215,9 @@ The roadmap record and the notice describe no meter or additional charge.
 
 No row in the table governs the link itself. The notice says availability depends on Teams, Planner, Loop and, optionally, Facilitator being enabled in the tenant, and Microsoft Learn documents no setting for linking meetings to plans at the time of writing (December 2026). The other rows are neighbouring controls that affect parts of the feature.
 
-- **Facilitator row.** Restricting Facilitator removes its automatic task creation; per the notice, manual task creation remains. The Facilitator page tells admins to sign in to the Teams admin center with Teams admin credentials. Microsoft pages disagree on navigation: the Facilitator setup page gives Teams apps > Manage apps > Facilitator > Allow or Block, while the app-management page says built-in Teams agents such as Facilitator are managed under Teams apps > Built-in Teams agents, where Edit availability makes an agent available to everyone, to specific users or groups, or to no one. The page on Teams apps says these agents are no longer manageable from the Manage apps page. The Update-M365TeamsApp reference does not say whether it applies to agents on the Built-in Teams agents page.
+- **Facilitator row.** Restricting Facilitator removes its automatic task creation; per the notice, manual task creation remains. The Facilitator page tells admins to sign in to the Teams admin center with Teams admin credentials. Microsoft pages disagree on navigation: the Facilitator setup page gives Teams apps > Manage apps > Facilitator > Allow or Block, while the app-management page says built-in Teams agents such as Facilitator are managed from the Built-in Teams agents page, not the Manage apps page, under Teams apps > Built-in Teams agents, where Edit availability makes an agent available to everyone, to specific users or groups, or to no one. The Update-M365TeamsApp reference does not say whether it applies to agents on the Built-in Teams agents page.
 - **Planner row.** A coarse switch that turns Planner off, not a control over this feature. The Planner PowerShell page is written for a global admin and applies to basic plans in the Planner app in Teams and web, and to all plans in other Planner endpoints.
-- **Loop row.** Set-SPOTenant needs a SharePoint Online administrator, and the setting applies to the entire tenant. The Loop admin page names SharePoint PowerShell as the tool for Loop in Teams. Turning it off affects collaborative meeting notes for everyone, not only task syncing.
+- **Loop row.** The Loop admin page names SharePoint PowerShell as the tool for collaborative meeting notes in Teams, and says the setting applies to the entire tenant and can't be configured at the user level. Turning it off affects collaborative meeting notes for everyone, not only task syncing.
 
 ## Open questions
 

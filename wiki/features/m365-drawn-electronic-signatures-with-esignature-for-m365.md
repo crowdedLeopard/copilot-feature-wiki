@@ -90,19 +90,23 @@ changes:
     note: "First briefing: drawn signatures in eSignature for Microsoft 365, launched with a March CY2026 target, with the existing eSignature controls and meter."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 54 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the Change & support risk: it now says Microsoft Learn does not document a setting that restricts signers to typing or drawing, rather than that no such setting exists."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 54
-  confirmed: 53
-  unconfirmed: 1
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "4eb40a89ea33cd8578fbb1fdc321cdbb"
+  attempts: 0
+  hash: "1a351d9a2a8b9cc5a692de4c5f81bfef"
 ---
 
 ## What's changing
@@ -132,7 +136,7 @@ The practical questions are legal and procedural rather than technical. Microsof
 - No change: nothing acts on its own; each signer chooses to type or draw and then submits.
 
 **Change & support**
-- Signers may ask which method to use, or whether a drawn signature carries more weight. Microsoft describes the service as using simple electronic signatures either way; any stricter internal rule has to be communicated, because no setting enforces one (see the controls table).
+- Signers may ask which method to use, or whether a drawn signature carries more weight. Microsoft describes the service as using simple electronic signatures either way. Communicate any stricter internal rule; Microsoft Learn does not document a setting that restricts signers to typing or drawing (see the controls table).
 
 ## Cost and licensing
 
@@ -190,10 +194,4 @@ The eSignature settings in the Microsoft 365 admin center need the SharePoint Ad
 risk: Low. Drawing is a second way for a signer to add their signature on the existing eSignature signing screen, inside requests that the existing eSignature settings already govern.
 cost: Low. The eSignature meter ($2.00 per request) counts signature requests created, not how each recipient signs, so the cost of this change is telling senders and signers about it.
 impact: Medium. Everyone who signs an eSignature request from your tenant, inside or outside the organisation, sees the new option on the signing screen; nobody else notices.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Risk assessment: Change & support / applicability: No setting enforces a stricter internal rule about whether signers type or draw. | Found: Searched: 'eSignature admin setting restrict drawn signatures typed only signature method', '"eSignature" "draw" "admin"', Graph 'eSignature' settings; opened esignature-setup and esignature-review-sign-requests, searched Set-SPOTenant. Silence does not establish that no setting exists. | Fix: Replace 'any stricter internal rule has to be communicated, because no setting enforces one (see the controls table)' with 'communicate any stricter internal rule; Microsoft Learn does not document a setting that restricts signers to typing or drawing (see the controls table)'.
 -->
