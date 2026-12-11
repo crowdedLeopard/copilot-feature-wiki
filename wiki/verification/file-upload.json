@@ -1,0 +1,825 @@
+{
+  "slug": "file-upload",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "File upload to Copilot and agents: what happens to a file a user attaches, and who can switch it off?",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "6 blocking findings (claims 5, 6, 8, 33, 42, 49)"
+    ]
+  },
+  "counts": {
+    "claims": 63,
+    "confirmed": 55,
+    "unconfirmed": 3,
+    "contradicted": 5,
+    "blocker": 6,
+    "major": 1,
+    "minor": 5
+  },
+  "summary": "Hold: the automation shown does not specify how to change the upload setting, and the licensing gap overlooks Microsoft's documented Copilot Chat entitlement. The page also overstates administrator control over storage and DLP inspection, and omits important qualifications about encrypted labels and PDF character limits.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Users can attach a file to a Copilot Chat prompt for Copilot to reason over.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Users upload a file by selecting the '+' button in the chat box. They can also drag and drop a file into the chat box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What it is",
+      "type": "behaviour",
+      "claim": "Copilot Studio agents can analyze files and images uploaded by users to provide responses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "You can enable users of your agent to upload files and images. Your agent can analyze these files and use them to provide responses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "A user can upload a local file without first storing it in SharePoint or OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) and Microsoft 365 Copilot (Basic) users can provide organizational content as part of their prompt by manually uploading a file directly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What it is, opening paragraph",
+      "type": "behaviour",
+      "claim": "File upload is exposed through a paperclip or plus button in the chat box.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "To upload a file, select the paper clip icon in the Test your agent chat box.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators decide where uploaded files are kept.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Chat uploaded files change storage location administrator. Opened architecture-data-protection-auditing and privacy-and-protections; they specify the user's OneDrive, not an administrator-selectable upload destination.",
+      "severity": "blocker",
+      "fix": "Remove 'where uploaded files are kept' from the summary's list of administrator decisions. The cited storage documentation identifies the user's OneDrive but does not document a control for choosing the upload destination."
+    },
+    {
+      "n": 6,
+      "where": "summary",
+      "type": "applicability",
+      "claim": "Administrators decide what DLP can and cannot see in uploaded files.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Purview Endpoint DLP block file uploads third party AI websites; Copilot file upload allowfileupload Cloud Policy default File uploads Copilot Studio. Read the cited Copilot DLP page; no switch enabling inspection of prompt-uploaded file content was documented.",
+      "severity": "blocker",
+      "fix": "Replace the summary's second sentence with 'Tenant administrators and agent makers control whether uploads are allowed; Copilot Chat uploads are stored in the user's OneDrive, and Copilot prompt DLP does not inspect uploaded file content.'"
+    },
+    {
+      "n": 7,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Cloud Policy is configured in the Microsoft 365 Apps admin center through Customization > Policy Management > Create > Start with the basics > Choose the scope > Configure Settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "Under Customization, select Policy Management. On the Policy configurations page, select Create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "New-MgBetaAdminConfigurationManagementConfigurationMonitor, as printed without setting parameters, changes whether users can upload files.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue. Optional; defaults to monitorOnly.",
+      "severity": "blocker",
+      "fix": "Replace this side with kind 'graph', call 'POST /beta/admin/configurationManagement/configurationMonitors', and docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. State in the note: 'The request body sets mode to applyOnce and supplies baseline.resources with resourceType microsoft.copilot.allowfileupload, resourceVersion 1, and properties.value set to the string \"0\", \"1\", or \"2\".' Update both rendered and front-matter copies. The existing PowerShell reference verifies the cmdlet exists, but the bare cmdlet does not select applyOnce or the upload setting."
+    },
+    {
+      "n": 9,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The maker enables an agent's uploads at Settings > Generative AI > File processing capabilities > File uploads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Go to the Settings page for your agent, and select Generative AI. Navigate to the File processing capabilities section. Turn on File uploads.",
+      "severity": "minor",
+      "fix": "Use surface 'Copilot Studio (maker)' and path 'Agents > agent > Settings > Generative AI > File processing capabilities > File uploads' in both copies. Qualify the note with 'For agents powered by the standard harness'. The Agents > agent entry route is documented at https://learn.microsoft.com/copilot/manage/copilot-admin-reports#power-platform-reports-and-copilot-studio-analytics."
+    },
+    {
+      "n": 10,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "Microsoft has not documented an API operation for the per-agent File uploads switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"file uploads\" \"API\" \"setting\". Read image-input-analysis and returned pass-files-to-connectors guidance; these document maker settings and runtime attachments, not an operation configuring this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].note; What it is, implementation table",
+      "type": "applicability",
+      "claim": "The tenant upload control is an OCPS setting represented by microsoft.copilot.allowfileupload.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "The 20 Copilot resources are Office Cloud Policy Service (OCPS) settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What it is, Copilot and Copilot Chat; controls[0]",
+      "type": "behaviour",
+      "claim": "Upload value 0 allows files in both Microsoft 365 Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "0 allows uploads in both Microsoft 365 Copilot and Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What it is, Copilot and Copilot Chat; Why it matters; Risks and limits",
+      "type": "behaviour",
+      "claim": "Upload value 1 prevents uploads in both Microsoft 365 Copilot and Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "1 prevents uploads in both.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What it is, Copilot and Copilot Chat; controls[0]",
+      "type": "behaviour",
+      "claim": "Upload value 2 blocks Copilot Web mode and Copilot Chat while allowing Copilot Work mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "2 disables uploads in Microsoft 365 Copilot Web mode and Microsoft 365 Copilot Chat while allowing uploads in Microsoft 365 Copilot Work mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; Governance controls",
+      "type": "role",
+      "claim": "AI Administrator is required for the signed-in user for remediation and applyOnce of this setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; Governance controls",
+      "type": "availability",
+      "claim": "TCM support for these resources, including remediation and applyOnce, is preview through Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is, Copilot and Copilot Chat; Cost and licensing; What to check",
+      "type": "behaviour",
+      "claim": "Files uploaded to Copilot Chat are stored in a folder in the user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Files uploaded to Copilot Chat (OneDrive): This folder in the user's OneDrive stores files that users upload to Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What it is, Copilot and Copilot Chat; Risks and limits; Governance controls",
+      "type": "applicability",
+      "claim": "Configured Microsoft Purview retention policies govern retention and deletion of Copilot Chat upload data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "Retention and deletion of this data follow your configured Microsoft Purview retention policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is, Copilot Studio agents",
+      "type": "behaviour",
+      "claim": "Supported agent input formats include DOCX, CSV, PDF, TXT, JPG, PNG, WebP and nonanimated GIF.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "The system supports the following file types for upload: DOCX CSV PDF TXT JPG PNG WebP nonanimated GIF files",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is, Copilot Studio agents",
+      "type": "availability",
+      "claim": "Supported file-input channels include Teams, web chat and Microsoft Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Microsoft Teams; Custom website and Demo website (Direct Line and web chat); Facebook; Omnichannel for Customer Service; Microsoft Copilot",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is, Copilot Studio agents",
+      "type": "availability",
+      "claim": "Voice, telephony and SharePoint channels do not support this file input.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "The system doesn't support file input on voice and telephony channels or on SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is, Copilot Studio agents",
+      "type": "behaviour",
+      "claim": "An unsupported channel ignores an attached file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "On a channel where the system doesn't support file input, the system ignores an attached file and doesn't send its content to the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is, custom engine agents",
+      "type": "availability",
+      "claim": "Custom engine agents in Microsoft 365 Copilot do not support file or image attachments in agent chats.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+      "quote": "Custom engine agents don't support file or image attachments in agent chats. Images uploaded in chat aren't passed to the agent for processing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is, Other senses of the tag",
+      "type": "applicability",
+      "claim": "Teams chat file sharing is governed by product-specific settings rather than the Copilot upload setting described here.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats",
+      "quote": "File access is governed by existing OneDrive and SharePoint sharing settings. Enabling file sharing in Teams doesn't override these controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is, Other senses of the tag",
+      "type": "applicability",
+      "claim": "Viva Engage post attachments have their own upload settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "The File uploads setting only affects user actions for file uploads as part of their Viva Engage posting experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is, Other senses of the tag",
+      "type": "applicability",
+      "claim": "SharePoint document-library files are subject to SharePoint controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage",
+      "quote": "Policies in SharePoint's document libraries take precedence over settings for files, images, and videos in Viva Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is, Other senses of the tag",
+      "type": "applicability",
+      "claim": "Purview DLP can block sensitive file uploads to third-party AI websites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/ai-other-apps",
+      "quote": "Endpoint DLP supports an option to block the upload of files based on a specified sensitivity label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risks and limits; What to check",
+      "type": "applicability",
+      "claim": "Copilot prompt DLP does not scan the contents of files uploaded directly into prompts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Prompt DLP checks the text the user types rather than the uploaded file content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "DLP only checks the text you type into the prompt itself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters, second paragraph",
+      "type": "behaviour",
+      "claim": "An administrator must inspect agents individually to discover which accept uploaded files.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"file uploads\" inventory agents administrator report. Read image-input-analysis and admin-agent-inventory; the former documents a per-agent switch, but neither establishes that individual inspection is the only discovery method.",
+      "severity": "major",
+      "fix": "Remove 'so an administrator who wants to know which agents accept files has to look agent by agent'. Keep the documented statement that makers configure the switch per agent and the checklist's advice to ask makers."
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Open questions, first bullet",
+      "type": "absence",
+      "claim": "Microsoft does not state the default value of the Copilot file-upload policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot \"allowfileupload\" default policy display name; \"Copilot\" \"file upload\" \"Cloud Policy\" \"default\". Read utcm-copilot-resources and overview-cloud-policy; the sample value 0 is not identified as a default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Open questions, second bullet",
+      "type": "absence",
+      "claim": "Microsoft does not state whether the per-agent File uploads setting starts enabled for new agents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"file uploads\" \"default\". Read image-input-analysis in full; it instructs makers to turn on File uploads but does not explicitly identify the default for new agents.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing, opening sentence",
+      "type": "licensing",
+      "claim": "Licensing for file upload is not yet documented.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Copilot Chat (Basic) is the standalone baseline experience included with eligible Microsoft 365 licenses. To use organizational content with Copilot Chat: Copy and paste content, upload a file, or select a file when creating your prompt.",
+      "severity": "blocker",
+      "fix": "Replace 'Not yet documented: Microsoft publishes no licence, add-on or meter specific to file upload.' with 'Copilot Chat (Basic), which supports file upload, is included with eligible Microsoft 365 licences; some features are subject to fair-use limits.' Cite https://learn.microsoft.com/copilot/plan/copilot-overview. The education comparison also explicitly lists File upload in both Chat and Copilot at https://learn.microsoft.com/microsoft-365/education/guide/1-addons/addons-copilot."
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "Copilot Studio agent usage follows Copilot Studio's own billing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management",
+      "quote": "This article describes the rates for the different features and capabilities used in agents that Copilot Studio bills through the pay-as-you-go meter or Copilot Credit packs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; Open questions, fourth bullet",
+      "type": "absence",
+      "claim": "Microsoft does not explicitly state whether Copilot Chat uploads consume the user's OneDrive storage quota.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Chat file upload license storage quota OneDrive uploaded files; \"Copilot Chat\" \"uploaded\" \"quota\". Read architecture-data-protection-auditing and privacy-and-protections; neither states upload quota accounting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risks and limits, Group-level Cloud Policy; Governance controls",
+      "type": "applicability",
+      "claim": "TCM supports this Copilot upload setting only in tenant-level OCPS policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "TCM supports these settings only in tenant-level policies in the Microsoft 365 Apps admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risks and limits, Group-level Cloud Policy; What to check",
+      "type": "behaviour",
+      "claim": "Monitoring fails for the resource if it is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risks and limits, Group-level Cloud Policy",
+      "type": "behaviour",
+      "claim": "Snapshots fail for the resource if it is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risks and limits, Group-level Cloud Policy",
+      "type": "behaviour",
+      "claim": "Remediation fails for the resource if it is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risks and limits, Group-level Cloud Policy",
+      "type": "behaviour",
+      "claim": "applyOnce fails for the resource if it is configured in a group-level policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+      "quote": "If it is, monitoring, snapshots, remediation, and applyOnce fail for that resource.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risks and limits, Labelled files",
+      "type": "behaviour",
+      "claim": "The Copilot Studio file-input feature does not support encrypted files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Files with encryption, such as sensitivity labels or password protection, aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risks and limits, Labelled files",
+      "type": "applicability",
+      "claim": "Files with sensitivity labels are unsupported in Copilot Studio irrespective of encryption.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Files with encryption, such as sensitivity labels or password protection, aren't supported.",
+      "severity": "blocker",
+      "fix": "Change the bullet heading to 'Encrypted files fail in Copilot Studio agents' and its first clause to 'Files encrypted by sensitivity labels or protected by passwords are not supported'. The source's restriction is encryption, not the mere presence of any sensitivity label."
+    },
+    {
+      "n": 43,
+      "where": "Risks and limits, Labelled files",
+      "type": "behaviour",
+      "claim": "Password-protected files are unsupported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Files with encryption, such as sensitivity labels or password protection, aren't supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risks and limits, Labelled files",
+      "type": "behaviour",
+      "claim": "An agent reports that a password-protected or encrypted Office file cannot be read.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "When a user uploads a password-protected or encrypted Office file, the agent tells the user that the file is encrypted or password-protected and can't be read.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risks and limits, Labelled files",
+      "type": "behaviour",
+      "claim": "Some rights-managed or label-encrypted files produce a generic error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "For some rights-managed or label-encrypted files, the agent returns a generic error instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risks and limits, Labelled files",
+      "type": "behaviour",
+      "claim": "Copilot Chat supports sensitivity-labelled files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "use a Microsoft 365 experience such as Microsoft Copilot Chat, which supports sensitivity-labeled files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risks and limits, Customer-managed keys",
+      "type": "behaviour",
+      "claim": "Users may add file input in a Copilot Studio customer-managed-key environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "If your agent resides in a customer managed key enabled environment, adding files as input is allowed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risks and limits, Customer-managed keys",
+      "type": "behaviour",
+      "claim": "The agent does not process those files in a customer-managed-key environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "adding files as input is allowed, but the agent doesn't process the files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Risks and limits, Silent truncation",
+      "type": "behaviour",
+      "claim": "Without code interpreter the 30,000-character per-file and aggregate limit applies to uploaded files without exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "This character limit applies to the text that the agent extracts from Office documents, such as Word, PowerPoint, and Excel files. PDF files are processed as the file itself rather than as extracted text, so this character limit doesn't apply to them.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of this bullet with 'Without code interpreter, the extracted text from Office documents is limited to 30,000 characters per file and 30,000 in total across files; this character limit does not apply to PDFs.' Retain the separately documented file-size and PDF-page limits."
+    },
+    {
+      "n": 50,
+      "where": "Risks and limits, Silent truncation",
+      "type": "behaviour",
+      "claim": "An uploaded file's content is discarded when its extracted text exceeds the applicable character limit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "If an uploaded file's extracted text exceeds this limit, the agent discards the file's content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risks and limits, Silent truncation",
+      "type": "behaviour",
+      "claim": "The agent may answer as though no file was uploaded after this limit is exceeded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "The agent might respond as though the file couldn't be processed or as though no file was uploaded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risks and limits, Silent truncation",
+      "type": "behaviour",
+      "claim": "The individual upload size limit is 15 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Individual file size: 15 MB",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits, Silent truncation",
+      "type": "behaviour",
+      "claim": "The maximum PDF length is 40 pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "For PDF files, the maximum length is 40 pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits, Context build-up",
+      "type": "behaviour",
+      "claim": "Earlier uploaded files continue counting towards conversation content after the agent answers questions about them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "Keep in mind that files uploaded earlier in the conversation continue to count, even after the agent answers questions about them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits, Context build-up",
+      "type": "behaviour",
+      "claim": "Several large uploads can exceed what the model can process and make the agent stop responding or return an error.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+      "quote": "If a user uploads several large files in the same conversation, the combined content can exceed what the model can process at once, and the agent might stop responding or return an error.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits, Uploaded files persist",
+      "type": "behaviour",
+      "claim": "Copilot Chat upload copies persist in OneDrive under retention policies rather than being discarded at chat end.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+      "quote": "This folder in the user's OneDrive stores files that users upload to Copilot Chat. Retention and deletion of this data follow your configured Microsoft Purview retention policies.",
+      "severity": "minor",
+      "fix": "Replace the bullet with 'Copilot Chat uploads are stored in the user's OneDrive and follow configured Purview retention policies. Microsoft's Privacy and protections example separately says the document is no longer retained by Copilot Chat after the chat session ends.' Cite https://learn.microsoft.com/copilot/plan/privacy-and-protections alongside the architecture page; do not conflate session processing with the OneDrive copy."
+    },
+    {
+      "n": 57,
+      "where": "Governance controls, first paragraph",
+      "type": "absence",
+      "claim": "The Copilot OCPS upload policy is not documented as controlling the Copilot Studio agent File uploads switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot file upload allowfileupload Cloud Policy default File uploads Copilot Studio. Read utcm-copilot-resources and image-input-analysis: the policy names Copilot/Chat, while Studio documents a distinct per-agent maker switch; no cross-control interaction was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls, first paragraph; Open questions, third bullet",
+      "type": "absence",
+      "claim": "Microsoft has not documented a tenant-wide administrator switch specifically for conversation file input to Copilot Studio agents.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Copilot Studio\" \"file input\" \"tenant\" disable. Read image-input-analysis, security-faq and choose-knowledge-sources excerpts; tenant controls found govern publishing or maker-added knowledge, not this conversation-file-input switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls, second paragraph",
+      "type": "applicability",
+      "claim": "Cloud Policy configurations may target all users or specific groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls, second paragraph",
+      "type": "availability",
+      "claim": "TCM is available only in the global service, not national clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "TCM is available only in the global service, not in national clouds.",
+      "severity": "minor",
+      "fix": "Qualify this as 'The TCM remediation resource guide says TCM is global-service only; the configurationMonitor creation reference separately lists Global, US Government L4 and US Government L5 availability.' Cite https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta for the conflicting API availability table, without claiming the Copilot workload is confirmed in those government clouds."
+    },
+    {
+      "n": 61,
+      "where": "Governance controls, final paragraph",
+      "type": "behaviour",
+      "claim": "When Purview auditing is enabled, changes to Cloud Policy configurations and configured settings are tracked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "What to check, fifth bullet; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control that What to check asks readers to review has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm your Purview retention policies cover users' OneDrive, where Copilot Chat uploads are kept. The table contains only the Copilot upload policy and the agent File uploads setting.",
+      "severity": "minor",
+      "fix": "The checklist's Purview retention-policy review has no table row. Remove this checklist bullet and retain the existing Retention concept link; do not add an unverified control row."
+    },
+    {
+      "n": 63,
+      "where": "sources; What it is; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Several factual statements are supported by Microsoft pages that the concept page does not cite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/privacy-and-protections",
+      "quote": "Users upload a file by selecting the '+' button in the chat box. They can also drag and drop a file into the chat box. Uploaded files are stored in a user's OneDrive for Business as part of enterprise data protection.",
+      "severity": "minor",
+      "fix": "Add the Microsoft sources relied on for existing statements and these corrections: https://learn.microsoft.com/copilot/plan/privacy-and-protections ; https://learn.microsoft.com/copilot/plan/copilot-overview ; https://learn.microsoft.com/microsoft-copilot-studio/requirements-messages-management ; https://learn.microsoft.com/purview/ai-other-apps ; https://learn.microsoft.com/microsoftteams/share-files-loop-in-external-chats ; https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings ; https://learn.microsoft.com/viva/engage/get-started-with-viva-engage/file-storage ; https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta ; https://learn.microsoft.com/copilot/manage/copilot-admin-reports ."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T17:08:20.523Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-copilot-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.configurationmanagement/new-mgbetaadminconfigurationmanagementconfigurationmonitor?view=graph-powershell-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/plan/architecture-data-protection-auditing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/known-issues",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can upload files to Microsoft 365 Copilot and Copilot Chat (allow, block, or allow only in Work mode)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+        "reachable": true,
+        "segments": [
+          "Customization",
+          "Policy Management",
+          "Create",
+          "Start with the basics",
+          "Choose the scope",
+          "Configure Settings"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can upload files to Microsoft 365 Copilot and Copilot Chat (allow, block, or allow only in Work mode)",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.graph.beta.configurationmanagement/new-mgbetaadminconfigurationmanagementconfigurationmonitor?view=graph-powershell-beta",
+        "reachable": true,
+        "token": "New-MgBetaAdminConfigurationManagementConfigurationMonitor",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users of a Copilot Studio agent can attach files in conversations",
+        "docs": "https://learn.microsoft.com/microsoft-copilot-studio/image-input-analysis",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Generative AI",
+          "File processing capabilities",
+          "File uploads"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -75,7 +75,7 @@ controls:
     note: "Today's alternative; covers labelled items only. The action is Prevent Copilot and Cowork from processing content. $advRule names the label GUID."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2026-12-04T00:17:04"
 changes:
   - date: "2026-12-04"
@@ -88,19 +88,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected What's changing: for Cowork, the Copilot and Cowork DLP location documents file and email exclusion by sensitivity label; the wording no longer says label is the only documented exclusion."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 71 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 67
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6e4f441176dfff59cd81fe77cd85643d"
+  contradicted: 0
+  attempts: 0
+  hash: "4fd1c537417f89c1b8e0276ca8f815c0"
 ---
 
 ## What's changing
@@ -109,7 +113,7 @@ Microsoft plans to let a Microsoft Purview Data Loss Prevention (DLP) policy kee
 
 The roadmap item states that admins add the **Content contains sensitive information types** condition to a Copilot & Cowork DLP policy and choose the **Restrict Copilot from processing content** action. Content already classified with matching SITs is then excluded from Cowork grounding, even when it carries no sensitivity label. The item says the user's access to the content and its discoverability in search do not change, and that the condition can be combined with existing sensitivity label conditions.
 
-Today's Learn page for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location documents the SIT condition only for text typed into a prompt, and documents file and email exclusion only by sensitivity label. It also states that sensitive info types and sensitivity labels conditions cannot be used in the same rule, though each can have its own rule in the same policy. How the roadmap's "combined" will work against that rule is not yet documented.
+Today's Learn page for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location documents the SIT condition only for text typed into a prompt, and, for Cowork, documents file and email exclusion by sensitivity label. It also states that sensitive info types and sensitivity labels conditions cannot be used in the same rule, though each can have its own rule in the same policy. How the roadmap's "combined" will work against that rule is not yet documented.
 
 The item is **In development**, with preview and general availability both targeted for January CY2027, for the Worldwide (Standard Multi-Tenant) cloud on the Web platform.
 
@@ -193,12 +197,4 @@ The roles listed under Scope can create or edit policies for this location; Purv
 risk: Low. With the arrival default unstated, this assessment assumes today's behaviour continues; Microsoft has not described a change to existing policies. Cowork remains subject to existing permissions and applicable DLP policies.
 cost: Low. DLP that restricts Copilot from processing files and emails is included in Microsoft 365 E5/A5, Office 365 E5/A5 and the Purview Suite plans; E3 and Business plans do not include it. Otherwise the cost is admin time.
 impact: Low. Compliance and security admins configure it; users notice only where a policy excludes content from their Cowork responses.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: third paragraph / absence: The shared Microsoft Copilot, Copilot Chat, and Copilot Cowork location documents file and email exclusion only by sensitivity label. | Found: Restrict Microsoft 365 Copilot and Copilot Chat from processing external email (preview). ... Blocking external email isn't yet supported for Cowork. | Fix: Replace 'and documents file and email exclusion only by sensitivity label' with 'and, for Cowork, documents file and email exclusion by sensitivity label'. The cited page also documents the Email is received from > External users condition for Copilot and Copilot Chat, but explicitly excludes Cowork. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[1].note / behaviour: The documented SIT condition evaluates text typed into prompts rather than SIT matches in grounding files or emails. | Found: This feature is in preview ... Detects when the text entered directly into a Copilot or Cowork prompt contains chosen sensitive information types. | Fix: In What's changing, qualify the prompt-text comparison with: 'Prompt blocking is in preview; a separate action blocks external web search when prompt text matches chosen SITs.' This is documented under Block sensitive information types in prompts and Supported conditions and actions at the cited URL. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

@@ -105,14 +105,16 @@ changes:
     note: "Corrected: the Copilot image generation control now lists its Graph API (value 1 blocks access), the Designer policy row links to the page that names it, and Cloud Policy roles now list Office Apps Administrator as recommended, with Security Administrator and Global Administrator also supported."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 61
+  claims: 71
+  confirmed: 70
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -193,9 +195,9 @@ For users without a Microsoft 365 Copilot licence, Microsoft applies fair use li
 - Can an administrator restrict which image models (such as FLUX) users choose in Copilot in PowerPoint?
 - Which audit events, if any, record a user generating an image?
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: User-side control / admin-path: Users enable image watermarks at My Account > Data and Privacy > Data options > Watermarks for AI-generated content. | Found: your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content | Fix: Keep the cited path, but add: 'Microsoft's July 1, 2026 Copilot release notes instead describe Settings & Privacy > Privacy > Data options at My Account.' Cite https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026 for that alternative. | Source: https://learn.microsoft.com/copilot/manage/watermarks
-- [contradicted, minor] What to check: final bullet / consistency: Every control the checklist asks readers to check has a controls-table row. | Found: Checklist: 'Tell users that image watermarks are their own setting in My Account, if your policy expects them.' The table has image-generation, audio/video-watermark and Edge-theme controls, but no user-side image-watermark row. | Fix: Remove the final What to check bullet beginning 'Tell users that image watermarks'; retain the existing explanation and path in Governance controls: User-side control. Do not add a control row.
+- [supported, minor] Governance controls: User-side control / admin-path: Users enable image watermarks at My Account > Data and Privacy > Data options > Watermarks for AI-generated content. | Found: your users will be able to turn on watermarks for images by going to My Account > Data and Privacy > Data options > Watermarks for AI-generated content | Fix: Keep the cited path and add: "Microsoft's July 1, 2026 Copilot release notes instead describe Settings & Privacy > Privacy > Data options at My Account." Cite https://learn.microsoft.com/copilot/improve/release-notes#july-01,-2026 for the alternative. | Source: https://learn.microsoft.com/copilot/manage/watermarks
+- [contradicted, minor] What to check: Final bullet / consistency: Every control the checklist asks readers to check has a controls-table row. | Found: Checklist: 'Tell users that image watermarks are their own setting in My Account, if your policy expects them.' The table has image-generation, audio/video-watermark and Edge-theme controls, but no user-side image-watermark row. | Fix: Remove the final What to check bullet beginning 'Tell users that image watermarks'; retain the existing explanation and path in Governance controls: User-side control. Do not add a control row.
 -->

@@ -2,33 +2,39 @@
   "slug": "m365-copilot-copilot-surfaces-key-statistics-in-the-top-of-a-document-487850",
   "roadmapId": 487850,
   "title": "Word on desktop: Copilot shows key statistics from the document in a summary at the top",
-  "status": "verified-with-gaps",
-  "date": "2026-12-03",
+  "status": "held",
+  "date": "2026-12-11",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [],
-  "hold": null,
-  "counts": {
-    "claims": 46,
-    "confirmed": 46,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 1
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "2 blocking findings (claims 41, 51)"
+    ]
   },
-  "summary": "The roadmap facts, registry setting and broad Copilot privacy controls are supported. The desktop feature's default and specific licence tier remain unstated. Clarify that some privacy policies can apply without restarting Office.",
+  "counts": {
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 2,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the Cloud Policy control links to navigation instructions that do not document the named setting. The page also asserts that costs do not change although feature-specific licensing and billing remain unpublished. The roadmap facts and the Group Policy registry setting are supported.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; rationales",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "Microsoft plans a summary at the top containing key statistics from the Word document.",
+      "claim": "Microsoft plans a summary of key statistics from a Word document at the top of the document.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot includes a summary at the top of key statistics from your Word document.",
@@ -37,9 +43,20 @@
     },
     {
       "n": 2,
-      "where": "front matter: status; What's changing; Scope; Governance guidance",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The item concerns Microsoft Copilot (Microsoft 365) and Word.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Word\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status remains In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -47,10 +64,10 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Scope; Open questions",
       "type": "record",
-      "claim": "The roadmap target is June CY2025, which has passed by the run date.",
+      "claim": "The roadmap target is June CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"June CY2025\"",
@@ -58,10 +75,10 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The record publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -69,10 +86,10 @@
       "fix": null
     },
     {
-      "n": 5,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "This roadmap item covers Desktop.",
+      "claim": "This roadmap item lists Desktop.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\"]",
@@ -80,7 +97,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
@@ -91,7 +108,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -102,10 +119,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 9,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The roadmap record was last modified in April 2025.",
+      "claim": "The record was last modified in April 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-04-08T23:00:23\"",
@@ -113,10 +130,21 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 10,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The June CY2025 target has passed as of December 11, 2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
       "where": "What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "Roadmap item 487855 describes the same feature for Mac.",
+      "claim": "Roadmap item 487855 describes the same key-statistics feature for Mac.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "487855: \"description\": \"Copilot includes a summary at the top of key statistics from your Word document.\", \"platforms\": [\"Mac\"]",
@@ -124,10 +152,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 12,
       "where": "What's changing",
       "type": "record",
-      "claim": "The Mac roadmap item has a target of August CY2025.",
+      "claim": "The Mac item's target is August CY2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "487855: \"targetDate\": \"August CY2025\"",
@@ -135,95 +163,128 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Scope",
-      "type": "availability",
-      "claim": "The May 13, 2025 release notes list key statistics in Copilot summaries for Word on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025",
-      "quote": "May 13, 2025 ... Key statistics at a glance in Copilot summaries [Web]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "The web release note describes totals, dates and percentages in the Understanding tab.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#may-13,-2025",
-      "quote": "Instantly see critical numbers-totals, dates, percentages, and more-in the Understanding tab, so you can grasp a document's quantitative story in seconds.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The July 8, 2025 release notes describe automatic document summaries on file-open for Windows, Mac and web.",
+      "type": "absence",
+      "claim": "No Microsoft Learn page specifically documents the desktop key-statistics feature.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#july-8,-2025",
-      "quote": "Automatic summary of documents on file-open in Word [Windows, Mac, Web] When users open a document, Copilot generates a summary in the Word window.",
+      "source": null,
+      "quote": "Searched: Word desktop Copilot key statistics summary 487850 automatic licensing disable policy; \"Word\" \"key statistics\" \"desktop\"; \"Copilot\" \"statistics\" \"summary\" \"Word\". Read 2025 Copilot release notes: key statistics is labelled Web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "What's changing; Risk assessment: Change & support",
-      "type": "behaviour",
-      "claim": "Users can hide the related automatic summary.",
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The May 13, 2025 release notes list Key statistics at a glance in Copilot summaries for Word on the web.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#july-8,-2025",
-      "quote": "You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "May 13, 2025 ... Word ... Key statistics at a glance in Copilot summaries [Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "What's changing; Risk assessment: Change & support",
+      "where": "What's changing; Why it matters",
       "type": "behaviour",
-      "claim": "Users can open the Copilot chat pane from the related automatic summary.",
+      "claim": "The web release note describes totals, dates and percentages as examples of key statistics.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes#july-8,-2025",
-      "quote": "You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Instantly see critical numbers-totals, dates, percentages, and more-in the Understanding tab",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "No dedicated Microsoft Learn page was found describing desktop key statistics.",
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The documented web feature presents statistics in the Understanding tab.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Copilot\" \"Word\" \"key statistics\"' and '\"Word\" \"key statistics\" \"desktop\"'; read the returned 2025 release notes. The statistics entry specifies Web; no dedicated desktop page was returned.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "Instantly see critical numbers-totals, dates, percentages, and more-in the Understanding tab",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
-      "type": "default",
-      "claim": "The default state of desktop key statistics, including whether they appear automatically, is unknown.",
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The July 8, 2025 notes list Automatic summary of documents on file-open in Word for Windows, Mac and web.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word key statistics summary default automatic desktop'; read the roadmap description and May 13 and July 8 release notes. Automatic summaries are documented, but their relationship to desktop key statistics is not stated.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "July 8, 2025 ... Word ... Automatic summary of documents on file-open in Word [Windows, Mac, Web]",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "No source found describes this feature reading content beyond the Word document.",
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The related automatic-summary feature generates a summary in the Word window when users open a document.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word key statistics permissions data sources'; read the roadmap description, release-note statistics entry and Copilot privacy page. No feature-specific additional data source was found.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "When users open a document, Copilot generates a summary in the Word window.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can hide the related automatic summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Users can open the Copilot chat pane from the related automatic summary.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
+      "quote": "You can hide the summary or open the Copilot chat pane to ask specific questions about the document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The desktop key-statistics default is unknown, including whether it appears automatically within the file-open summary.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word desktop Copilot key statistics summary 487850 automatic licensing disable policy; \"Copilot\" \"key statistics\" \"automatically\". Read roadmap description and 2025 release notes, which distinguish web statistics from cross-platform automatic summaries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].ui; controls[2].api; summary; Risk assessment; Governance guidance",
+      "type": "absence",
+      "claim": "A separate administrative UI or automation switch for desktop key statistics is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word desktop Copilot key statistics summary 487850 automatic licensing disable policy; \"Word\" \"key statistics\" \"policy\"; \"key statistics\" \"disable\". Read privacy controls, Copilot privacy and Cloud Policy overview; none names a statistics-only control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes document statistics and does not describe a new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Copilot includes a summary at the top of key statistics from your Word document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
       "claim": "Copilot only surfaces organisational data for which the individual user has at least view permissions.",
@@ -234,32 +295,32 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "n": 25,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "AI-generated statistics may be inaccurate and should be checked before reuse.",
+      "claim": "Displaying a summary respects the document's existing access permissions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
-      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
+      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 26,
       "where": "Risk assessment: Security & identity; rationale: risk",
       "type": "absence",
-      "claim": "The sources describe no new sign-in, permission or identity for desktop key statistics.",
+      "claim": "The record and cited release notes describe no new sign-in, permission or identity for key statistics.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Word key statistics permissions data sources'; read the roadmap description and the release-note statistics and automatic-summary entries. None names a new sign-in, permission or identity for desktop key statistics.",
+      "quote": "Searched: Word desktop Copilot key statistics summary 487850 automatic licensing disable policy. Read roadmap description and the May 13 and July 8 Word release notes; these describe summaries, not new sign-in, permission or identity requirements.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 27,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes a summary rather than document edits.",
+      "claim": "The roadmap describes a summary rather than document edits or autonomous actions.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Copilot includes a summary at the top of key statistics from your Word document.",
@@ -267,7 +328,18 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "AI-generated statistics may be inaccurate and should be reviewed before reuse.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
+      "quote": "The responses that generative AI produces aren't guaranteed to be 100% factual. While we continue to improve responses, users should still use their judgment when reviewing the output before sending them to others.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot (Basic) users can use Copilot in Word without the Copilot add-on.",
@@ -278,10 +350,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 30,
       "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
       "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) add-on holders have the full Copilot in Word experience.",
+      "claim": "Microsoft 365 Copilot (Premium) users have the add-on and access to the full Copilot in Word experience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You have the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -289,7 +361,7 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 31,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Copilot Chat (Basic) users do not have access to Copilot in Word.",
@@ -300,7 +372,7 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 32,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "The Copilot overview says some features are subject to fair use limits.",
@@ -311,43 +383,43 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 33,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The mixed licensing model describes the surrounding Basic and Premium Copilot in Word entitlements, not confirmed access to key statistics in both.",
+      "claim": "The mixed model describes the Basic and add-on entitlements for the surrounding Copilot in Word product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel). ... Microsoft 365 Copilot (Premium) is the full add-on licensed experience",
+      "quote": "Microsoft 365 Copilot (Basic) refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions",
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Which of the Basic and Premium tiers includes desktop key statistics is not specifically published in the sources found.",
+      "claim": "The licence tier specifically required for desktop key statistics is not yet published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Word\" \"key statistics\" \"license\"' and 'Copilot Word key statistics license price meter'; read the Copilot overview and returned licensing and release-note excerpts. No desktop key-statistics tier assignment was found.",
+      "quote": "Searched: Copilot Word key statistics summary license billing meter Basic Premium; \"Word\" \"key statistics\" \"Copilot\" \"licensing\". Read Copilot overview's licence comparison, Basic and Premium sections and 2025 release notes; no desktop-statistics tier is specified.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
+      "n": 35,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "No meter specific to this feature was found at the time of writing.",
+      "claim": "No feature-specific meter for desktop key statistics is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot Word key statistics license price meter'; read the Copilot overview and the returned Meters for Microsoft Copilot pay-as-you-go services excerpt. No meter for Word key statistics was found.",
+      "quote": "Searched: Copilot Word key statistics summary license billing meter Basic Premium; \"Copilot\" \"key statistics\" \"meter\". Read Copilot overview and pay-as-you-go meters search excerpt: billing described there concerns agents, not this summary.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 36,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The named content-analysis setting is under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center in Group Policy Management.",
+      "claim": "Group Policy Management exposes the analyze-content setting under User Configuration > Policies > Administrative Templates > Microsoft Office 2016 > Privacy > Trust Center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "If you're using the Group Policy Management tool, all these policy settings are located under User Configuration\\Policies\\Administrative Templates\\Microsoft Office 2016\\Privacy\\Trust Center.",
@@ -355,10 +427,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 37,
       "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "UserContentDisabled set to 2 under HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables the named content-analysis policy.",
+      "claim": "Setting UserContentDisabled to 2 under HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy disables connected experiences that analyze content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "Allow the use of connected experiences in Office that analyze content | UserContentDisabled | 1=Enabled 2=Disabled ... [HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\common\\privacy]",
@@ -366,10 +438,10 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[0].note; controls[1].note; Scope; Governance controls",
+      "n": 38,
+      "where": "controls[0].governs; controls[1].governs; notes; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Turning off content-analyzing connected experiences makes Copilot unavailable in Excel, OneNote, Outlook, PowerPoint and Word, rather than only this summary.",
+      "claim": "Disabling analyze-content connected experiences makes Copilot features unavailable in Excel, OneNote, Outlook, PowerPoint and Word, rather than only key statistics.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
       "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps: Excel OneNote Outlook PowerPoint Word",
@@ -377,10 +449,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 39,
       "where": "Scope: Prerequisite",
       "type": "applicability",
-      "claim": "Microsoft describes that Copilot privacy-control effect for current versions on Windows, Mac, iOS and Android.",
+      "claim": "Microsoft states that the privacy-control restriction applies to current app versions on Windows, Mac, iOS and Android.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
       "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
@@ -388,65 +460,87 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 40,
       "where": "controls[0].note; Governance controls",
       "type": "behaviour",
-      "claim": "Group Policy implementation requires the most current Administrative Template files.",
+      "claim": "Group Policy requires the most current Administrative Template files (ADMX/ADML).",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "If you're using Group Policy, you need to download the most current version of the Administrative Template files (ADMX/ADML) from the Microsoft Download Center.",
+      "quote": "If you're using Group Policy, you need to download the most current version of the Administrative Template files (ADMX/ADML)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 41,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Cloud Policy exposes the content-analysis policy through Customization > Policy Management, a policy configuration, scope selection and Configure Settings.",
+      "claim": "The Cloud Policy row's linked overview documents its route through Policy Management and Configure Settings to Allow the use of connected experiences in Office that analyze content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: read Cloud Policy overview in full and privacy manage-privacy-controls. The overview documents Policy Management and Configure Settings, but never names the analyze-content setting; the privacy page documents that setting and its Cloud Policy availability.",
+      "severity": "blocker",
+      "fix": "Set controls[1].ui.docs and that row's rendered Learn link to https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls, which names the actual setting and explicitly permits Cloud Policy. Keep the Cloud Policy overview in sources for the navigation."
+    },
+    {
+      "n": 42,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented API operation sets the analyze-content setting in a Cloud Policy configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Cloud Policy service API Microsoft Graph configure Office connected experiences analyze content policy; \"officeCloudPolicy\"; \"Cloud Policy\" \"Graph\" \"configurations\" \"API\" \"Office\". Read Cloud Policy overview and privacy controls; no Cloud Policy write operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Office Apps Administrator is the recommended role for Cloud Policy management.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Under Customization, select Policy Management. ... On the Choose the scope page ... On the Configure Settings page, select the policies that you want to include in the policy configuration.",
+      "quote": "Office Apps Administrator (Recommended) | This role can manage Office apps cloud services, including policy and settings management",
       "severity": null,
       "fix": null
     },
     {
-      "n": 36,
-      "where": "controls[1].api",
-      "type": "absence",
-      "claim": "No documented Cloud Policy configuration API equivalent was found.",
+      "n": 44,
+      "where": "controls[1].scope",
+      "type": "applicability",
+      "claim": "Cloud Policy configurations can target groups.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Cloud Policy service API create update policy configuration Microsoft Graph Office connected experiences' and '\"Cloud Policy\" \"API\" \"Office\"'; read the Cloud Policy overview. No operation setting Cloud Policy configurations was found.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
+      "quote": "On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups, or to users who anonymously access documents using Office for the web.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
-      "where": "controls[2]; summary; Risk assessment; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "No standalone administrative UI or API switch for the desktop key-statistics summary was found.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Word key statistics summary admin policy disable', '\"Word\" \"key statistics\" \"policy\"' and '\"Copilot\" \"key statistics\" disable default'; read privacy controls and Cloud Policy documentation. No summary-specific admin switch or operation was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
+      "n": 45,
       "where": "Governance controls",
-      "type": "default",
-      "claim": "Content-analyzing connected experiences are available if their policy is not configured.",
+      "type": "applicability",
+      "claim": "Disabling the broader connected-experiences setting also disables Copilot and most other connected experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "You can use the Allow the use of connected experiences in Office that analyze content policy setting to control whether these types of connected experiences are available to your users. If you don't configure this policy setting, these connected experiences will be available to your users.",
+      "quote": "If you disable the Allow the use of connected experiences in Office policy setting, Microsoft Copilot features won't be available ... most other connected experiences are also turned off, such as coauthoring and online file storage.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 39,
+      "n": 46,
+      "where": "Governance controls",
+      "type": "default",
+      "claim": "Analyze-content connected experiences are available when the policy is not configured.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
+      "quote": "If you don't configure this policy setting, these connected experiences will be available to your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Users signed in with organisational credentials cannot choose to turn these included connected experiences on or off themselves.",
+      "claim": "Users signed in with work or school accounts cannot themselves turn the governed connected experiences on or off.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
       "quote": "Your users won't be able to choose whether to turn these connected experiences included with Microsoft 365 Apps for enterprise on or off if they're signed into Office with their organizational credentials",
@@ -454,18 +548,18 @@
       "fix": null
     },
     {
-      "n": 40,
+      "n": 48,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud Policy settings take precedence over Group Policy settings.",
+      "claim": "Cloud Policy takes precedence over Group Policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server, and taking precedence over preference settings or locally applied policy settings.",
-      "severity": null,
-      "fix": null
+      "quote": "policy settings implemented by using Cloud Policy take precedence over policy settings implemented by using Group Policy on Windows Server",
+      "severity": "minor",
+      "fix": "Replace the precedence clause with: 'The Cloud Policy overview says Cloud Policy takes precedence over Group Policy on Windows Server; Microsoft's sensitive-and-regulated Copilot guidance instead says Group Policy takes precedence for Win32 Office apps where both are used, and advises keeping them aligned.' Cite https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences alongside the overview."
     },
     {
-      "n": 41,
+      "n": 49,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "Cloud Policy settings are applied when the Office app is restarted.",
@@ -473,13 +567,13 @@
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "Policies from Cloud Policy are applied only when the Office app is restarted. ... Some policies related to privacy controls will apply without restarting any Office apps.",
       "severity": "minor",
-      "fix": "After the restart statement, add: 'Some policies related to privacy controls apply without restarting any Office apps.' The cited Cloud Policy overview gives this exception."
+      "fix": "After the restart statement, add: 'Some policies related to privacy controls apply without restarting any Office apps.'"
     },
     {
-      "n": 42,
+      "n": 50,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Cloud Policy configuration changes are tracked in Microsoft Purview auditing when auditing is enabled.",
+      "claim": "Cloud Policy configuration changes are recorded in Microsoft Purview Audit when auditing is enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
       "quote": "When auditing is enabled, events such as the creation, deletion, modification of policy configurations, changes to configured policy settings, and adjustments to priority order are tracked.",
@@ -487,52 +581,19 @@
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Governance controls",
-      "type": "applicability",
-      "claim": "The broader control disabling all connected experiences also makes Copilot unavailable in the listed apps and devices.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
-      "quote": "There's also a privacy control that turns off all connected experiences, including connected experiences that analyze your content. If you use that privacy control, Microsoft Copilot features won't be available in the apps and on the devices described above.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Disabling Allow the use of connected experiences in Office turns off most other connected experiences as well.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/manage-privacy-controls",
-      "quote": "In addition, if you disable this policy setting, most other connected experiences are also turned off, such as coauthoring and online file storage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "controls[1].scope; controls[1].note; Scope: Roles; Governance controls",
-      "type": "role",
-      "claim": "Office Apps Administrator is the recommended role for managing the group-scoped Cloud Policy configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy",
-      "quote": "Office Apps Administrator (Recommended) ... This role can manage Office apps cloud services, including policy and settings management ... On the Choose the scope page, determine whether the policy configuration applies to all users, specific groups",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure; Why it matters; rationale: risk",
-      "type": "behaviour",
-      "claim": "Displaying a summary remains within the existing document-access permission boundary.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy",
-      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services.",
-      "severity": null,
-      "fix": null
+      "n": 51,
+      "where": "Why it matters: opening sentence",
+      "type": "cost",
+      "claim": "The change does not change what Copilot costs.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Copilot Word key statistics summary license billing meter Basic Premium; \"Word\" \"key statistics\" \"Copilot\" \"licensing\". Read Copilot overview, release notes and meter search excerpt; none states that this desktop feature leaves costs unchanged.",
+      "severity": "blocker",
+      "fix": "Replace 'This changes what desktop Word users see rather than what Copilot can reach or what it costs.' with 'The roadmap describes a change to what desktop Word users see.' Keep the later statements that feature-specific licensing and a meter are not yet published."
     }
   ],
   "precheck": {
-    "at": "2026-12-03T03:55:02.554Z",
+    "at": "2026-12-11T17:08:42.747Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -622,5 +683,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-03",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -12,7 +12,7 @@ platforms: ["Desktop","Web"]
 targetDate: "December CY2025"
 previewDate: null
 risk: "low"
-cost: "none"
+cost: "low"
 impact: "low"
 defaultState: "on"
 action: "none"
@@ -63,19 +63,23 @@ changes:
     note: "New briefing: progress indicator for Run Rule Now in new Outlook for Windows and Outlook on the web, with the existing Inbox Rules policy control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 37 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected after the independent check: cost rating changed to low with a new rationale, risk rationale reworded, and unsupported statements that the indicator leaves rule behaviour unchanged and that no indicator setting exists removed."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 43 statements contradicted, 3 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 35
-  unconfirmed: 2
+  claims: 43
+  confirmed: 40
+  unconfirmed: 3
   contradicted: 0
-  attempts: 1
-  hash: "214baa6eb082f1ba96546cc53aed891c"
+  attempts: 2
+  hash: "17d5fa59e9b5fe6dd349cc67b91c125c"
 ---
 
 ## What's changing
@@ -90,7 +94,7 @@ The roadmap record lists the item as Launched, General Availability, with a targ
 
 For a service owner this is a support change, not a governance one. Running a rule by hand against a large mailbox can take a while; without feedback, users may run it again, edit the rule or raise a ticket. A visible indicator should reduce those calls.
 
-The indicator does not change what a rule does. A rule that moves or deletes mail still does so when run by hand, and the January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well. The item is Launched and the release notes say their features roll out automatically, so the useful step is to tell the helpdesk what users will now see.
+A rule that moves or deletes mail still does so when run by hand, and the January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well. The item is Launched and the release notes say their features roll out automatically, so the useful step is to tell the helpdesk what users will now see.
 
 ## Risk assessment
 
@@ -101,7 +105,7 @@ The indicator does not change what a rule does. A rule that moves or deletes mai
 - No change: Microsoft describes no new permission, sign-in or account behaviour for this feature.
 
 **Autonomy & actions**
-- No change from the indicator itself. Rules run by hand act on existing mail as their actions define; whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).
+- Rules run by hand act on existing mail as their actions define; whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).
 
 **Change & support**
 - Users see a new indicator in the message list and on the rules page. Expect fewer "did my rule run?" tickets; brief the helpdesk so the indicator is not mistaken for a stuck sync.
@@ -143,7 +147,7 @@ The indicator does not change what a rule does. A rule that moves or deletes mai
 </tbody>
 </table>
 
-Microsoft Learn documents no setting for the progress indicator itself at the time of writing (December 2026). The row above is the existing control over inbox rules as a whole. The Exchange admin center page describes **Inbox Rules** as letting a user create and edit custom rules in Outlook on the web and the new Outlook for Windows; the `RulesEnabled` reference describes server-side rules in Outlook on the web, with `$true` as the default. Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect. Changing a policy needs the permissions listed under the "Outlook on the web mailbox policies" entry in Feature permissions in Exchange Online.
+The row above is the existing control over inbox rules as a whole. The Exchange admin center page describes **Inbox Rules** as letting a user create and edit custom rules in Outlook on the web and the new Outlook for Windows; the `RulesEnabled` reference describes server-side rules in Outlook on the web, with `$true` as the default. Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect. Changing a policy needs the permissions listed under the "Outlook on the web mailbox policies" entry in Feature permissions in Exchange Online.
 
 ## Open questions
 
@@ -152,17 +156,15 @@ Microsoft Learn documents no setting for the progress indicator itself at the ti
 - How do the GCC High and DoD entries on the roadmap record fit with the release notes' statement that Outlook for Windows (new) is not available in Azure Government? Watch the release notes page.
 
 <!-- rationale
-risk: Low. The change adds a visual indicator to an existing action; it does not change what a rule can read, move or delete.
-cost: None. It is part of Outlook itself; Microsoft publishes no licence or meter specific to the indicator, and new Outlook needs a plan that includes the desktop Microsoft 365 apps.
+risk: Low. The roadmap describes a visual progress indicator for a rule the user chooses to run, and describes no new data access.
+cost: Low. The known cost is a short helpdesk note; Microsoft publishes no licence or meter specific to the indicator.
 impact: Low. Only users who run a rule by hand notice it, most visibly in large mailboxes where a run takes time.
 -->
 
 <!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: cost; rationale: cost / cost: The change has cost none, meaning it is explicitly included in licences already held. | Found: Searched: "new Outlook" "rules" "progress" "licensing"; Outlook "Run Rule Now" "progress" setting license meter permissions. Read licensing-options and release notes: general Outlook entitlement is documented, but no explicit no-additional-cost statement for the indicator. | Fix: Set cost to "low" and replace the cost rationale with: "Low. The known cost is a short helpdesk note; Microsoft publishes no licence or meter specific to the indicator." Keep the included product-level licensing model and its Outlook licensing explanation.
-- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions; rationale: risk / behaviour: The indicator does not change rule behaviour or what a rule can read, move or delete. | Found: Searched: "new Outlook" "Run Rule Now" "progress indicator"; Outlook "Run Rule Now" "progress" setting license meter permissions. Read roadmap and January release notes: they describe progress feedback, not an assurance that rule behaviour and data reach remain unchanged. | Fix: Remove "The indicator does not change what a rule does" and "No change from the indicator itself." Replace the risk rationale with: "Low. The roadmap describes a visual progress indicator for a rule the user chooses to run, and describes no new data access."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls / absence: Microsoft Learn documents no setting for the progress indicator itself as of December 2026. | Found: Searched: "new Outlook" "progress indicator" "policy"; Set-OwaMailboxPolicy RulesEnabled progress indicator Outlook rules. Opened policy-management, mailbox-policy create/modify pages and the cmdlet syntax; no indicator setting was documented. | Fix: Remove the sentence "Microsoft Learn documents no setting for the progress indicator itself at the time of writing (December 2026)." It asserts a missing control without a corresponding both-null controls row; removing it avoids adding a new row during correction.
-- [supported, minor] Scope; Open questions / availability: The release notes state that new Outlook for Windows is not currently available in Azure Government. | Found: Outlook for Windows (new) is currently not available in Azure Government. | Fix: After the Azure Government sentence, add: "Microsoft's Control installing and using new Outlook page also documents a public preview for DoD and GCC High, so Microsoft's pages disagree on availability." Cite https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/control-install#how-to-enable-new-outlook-for-windows-public-preview-in-dod-and-gcc-high. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: A rule configured to move mail moves existing messages when run manually. | Found: Searched: "new Outlook" "Run rule now" "move" "delete"; "new Outlook" "rules" "existing messages" "move". Read release-notes-outlook-new and mailbox-policy articles; none states this manual move behaviour. | Fix: Remove 'A rule that moves or deletes mail still does so when run by hand, and' from Why it matters, starting the remaining sentence 'The January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well.' In Autonomy & actions, remove 'Rules run by hand act on existing mail as their actions define;' and begin 'Whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).'
+- [unsupported, major] Why it matters; Risk assessment: Autonomy & actions / behaviour: A rule configured to delete mail deletes existing messages when run manually. | Found: Searched: "new Outlook" "Run rule now" "move" "delete"; Manage email messages by using rules in Outlook run existing mail move delete new Outlook. Read release-notes-outlook-new and mailbox-policy articles; none states this manual delete behaviour. | Fix: Remove 'A rule that moves or deletes mail still does so when run by hand, and' from Why it matters, starting the remaining sentence 'The January 2026 release notes describe running rules against Sent Items, Archive and custom folders as well.' In Autonomy & actions, remove 'Rules run by hand act on existing mail as their actions define;' and begin 'Whether users can create and edit rules at all is governed per Outlook on the web mailbox policy (see the controls table).'
+- [unsupported, blocker] controls[0].ui; Governance controls / admin-path: The linked policy-properties page documents the route Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules in Exchange admin center. | Found: Searched: "configure-outlook-web-app-mailbox-policy-properties" "Inbox Rules" "Information management". Opened that page and create-outlook-web-app-mailbox-policy. The linked properties page stops at expandable sections; only the creation page lists Inbox Rules. | Fix: Change controls[0].ui.docs to https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy, which documents Information management > Inbox Rules. Retain the existing policy-properties source for the route into Manage features. In Governance controls, replace 'The Exchange admin center page describes' with 'The mailbox-policy creation page describes'.
 -->

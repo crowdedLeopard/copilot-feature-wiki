@@ -37,14 +37,6 @@ sources:
 videos: []
 related: ["microsoft-viva-anonymous-comments-in-engage-events","microsoft-viva-engage-event-broadcast-meetings-and-custom-events-with-moderated-feed-annoy","microsoft-viva-organizers-reply-privately-to-individuals","content-moderation","microsoft-viva-engage-event-analytics"]
 controls:
-  - governs: "Whether attendees see and use reactions on an event's questions, discussions and comments"
-    scope: "other"
-    ui:
-      surface: "Viva Engage (event organiser)"
-      path: "Event creation/edit page > Additional settings"
-      docs: "https://www.microsoft.com/microsoft-365/roadmap?id=492983"
-    api: null
-    note: "Organiser-side setting for each event, as the roadmap item describes it. Not an admin control."
   - governs: "Tenant-wide setting or default for reactions in Engage events"
     scope: "tenant"
     ui: null
@@ -59,19 +51,23 @@ changes:
     note: "New briefing: organisers can turn off reactions in Engage events; no admin setting is documented."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 37 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: removed the organiser-setting row from the controls table, because its linked page did not show the route; the roadmap's description of the setting stays in the text."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 43 statements contradicted, 4 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
-  unconfirmed: 1
-  contradicted: 0
-  attempts: 1
-  hash: "d7831caa4920fd566f91aaf53509d55e"
+  claims: 43
+  confirmed: 38
+  unconfirmed: 4
+  contradicted: 1
+  attempts: 2
+  hash: "bf05c07dfc45d39e9236c8b682686966"
 ---
 
 ## What's changing
@@ -136,7 +132,6 @@ Microsoft's April 2026 Viva Engage blog, "Effective, engaging events in communit
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether attendees see and use reactions on an event's questions, discussions and comments</strong><br><small class="controls__note">Organiser-side setting for each event, as the roadmap item describes it. Not an admin control.</small></td><td data-label="Admin UI"><strong>Viva Engage (event organiser)</strong><br>Event creation/edit page › Additional settings <a href="https://www.microsoft.com/microsoft-365/roadmap?id=492983" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Tenant-wide setting or default for reactions in Engage events</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting or API for this at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -159,5 +154,10 @@ impact: Low. Event organisers decide per event; only attendees of events where a
 <!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[0].ui; Governance controls: first row / admin-path: The linked roadmap page documents the usable organiser route Event creation/edit page > Additional settings. | Found: Searched: 'Organize an Engage event' 'settings' reactions. Opened roadmap?id=492983 in full and Organize an Engage event. The roadmap returns a generic Copilot roadmap without this setting; Support gives Create new > Event but not the reactions control's Additional settings step. | Fix: Remove controls[0] and its rendered table row: its docs link does not show the control, and no opened live page supplies the complete reactions route. Retain the explicitly roadmap-attributed description of Additional settings in What's changing; do not replace the row with an assertion that the organiser setting is undocumented.
+- [unsupported, blocker] Why it matters; Risk assessment: Change & support / applicability: Administrators cannot enforce a central reactions rule, so communications teams have to rely on organisers. | Found: Searched: Viva Engage events disable reactions default admin tenant setting API PowerShell reactions; "Viva Engage" "reactions" "tenant". Read tenant settings, conversation settings and Graph overview. No documented tenant switch was found, but no source states central enforcement is impossible. | Fix: Replace 'This is a moderation option in the organiser’s hands, not the administrator’s' with 'The roadmap describes a moderation option managed by event organisers.' Replace the central-enforcement conclusions in Why it matters and Change & support with 'No tenant-wide reactions setting is documented at the time of writing (December 2026); agree the desired approach with event organisers.'
+- [unsupported, blocker] Risk assessment: Security & identity / role: The option introduces no new role. | Found: Searched: "Viva Engage" reactions disable data identity permissions. Read roadmap and Organize an Engage event. Organiser control is documented, but neither source makes an exhaustive statement that this option introduces no new role. | Fix: Replace the Security & identity bullet with 'The roadmap identifies event organisers as the people who manage this option.' Remove the unsupported assurance about new roles and identity.
+- [unsupported, major] Risk assessment: Security & identity / behaviour: The option introduces no new identity. | Found: Searched: "Viva Engage" reactions disable data identity permissions. Read roadmap, events blog and Organize an Engage event. None specifies the identity implementation of the reactions option. | Fix: Remove 'and introduces no new role or identity'; retain only 'The roadmap identifies event organisers as the people who manage this option.'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [unsupported, minor] rationale: risk / behaviour: The reactions option reads no new data. | Found: Searched: "Viva Engage" reactions disable data identity permissions. Read roadmap, events blog and Organize an Engage event. They describe the visible effect of disabling reactions, not the option's data-access implementation. | Fix: Replace the risk rationale with 'Low. The roadmap describes an organiser-controlled option that hides and disables reactions; no source says existing events change.'
+- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The governance checklist asks readers to test the organiser reactions control, but that control has no table row. | Found: Check, in a test event, whether turning reactions off also removes them from the event feed in the Teams Q&A panel. | The sole control row is 'Tenant-wide setting or default for reactions in Engage events'. | Fix: Remove the At rollout bullet beginning 'Check, in a test event'. The organiser control it asks readers to test is absent from the table; do not add an unverified path or another control row.
 -->

@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Planner support in Microsoft Purview"
     url: "https://learn.microsoft.com/planner/planner-in-purview"
     kind: "learn"
+  - title: "Security, privacy, and compliance in Microsoft Planner"
+    url: "https://learn.microsoft.com/planner/planner-security-privacy-compliance"
+    kind: "learn"
   - title: "Revert Planner back to previous version"
     url: "https://learn.microsoft.com/answers/a/12781571"
     kind: "learn"
@@ -78,19 +81,23 @@ changes:
     note: "Corrected: default state is now on and action act-now, citing a Microsoft Learn Q&A moderator who describes an automatic rollout replacing task comments in basic plans; narrowed the scope of the Planner off-switches."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected: Microsoft states retention policy is not currently supported for Planner, and plan access follows the plan's container membership; eDiscovery support narrowed to plans shared with groups."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 44
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 2
-  attempts: 2
-  hash: "d1093de6995124ab00e1593822b7f52a"
+  contradicted: 0
+  attempts: 0
+  hash: "2e898ce142617126bec12985ac75f6dc"
 ---
 
 ## What's changing
@@ -103,15 +110,15 @@ The roadmap item has the status Rolling out, release phase General Availability,
 
 ## Why it matters
 
-Task chat puts conversation about work inside the task, so discussion that might otherwise sit in a Teams channel or an email thread sits beside the task. For a service owner the question is where those messages are kept and whether compliance tools reach them. Microsoft documents that Planner comments are stored in Exchange as email threads and are supported in eDiscovery, but its Planner pages do not yet say where task chat messages are stored or whether eDiscovery and retention cover them.
+Task chat puts conversation about work inside the task, so discussion that might otherwise sit in a Teams channel or an email thread sits beside the task. For a service owner the question is where those messages are kept and whether compliance tools reach them. Microsoft documents that Planner comments are stored in Exchange as email threads, and documents eDiscovery support for tasks, comments and attachments in plans shared with groups. Microsoft [states](https://learn.microsoft.com/planner/planner-security-privacy-compliance) that retention policy is not currently supported for Planner. Task-chat-specific storage and eDiscovery coverage remain undocumented.
 
 A Microsoft External Staff moderator on [Microsoft Learn Q&A](https://learn.microsoft.com/answers/a/12781571) describes task chat as an automatic rollout with no admin action required. Expect questions from users about @mention notifications, and from compliance teams about search and holds, once task chat appears in your tenant.
 
 ## Risk assessment
 
 **Data exposure**
-- Task chat holds free text about work in every basic plan where people use it. Microsoft has not documented who can read a task's chat; confirm that it follows plan membership before teams discuss sensitive matters there.
-- Microsoft's Planner eDiscovery page lists tasks, comments and attachments as supported content and does not mention task chat messages, so whether holds and searches capture them is not yet documented.
+- Task chat holds free text about work in every basic plan where people use it. Planner access follows the plan container: Microsoft [says](https://learn.microsoft.com/planner/planner-security-privacy-compliance) members of a Modern Group can see the contents of its plan; other container types use their own membership.
+- Microsoft's Planner eDiscovery page documents eDiscovery support for tasks, comments and attachments in plans shared with groups and does not mention task chat messages, so whether holds and searches capture them is not yet documented.
 
 **Security & identity**
 - Microsoft Graph beta exposes list, create, update and delete operations for task chat messages, and each message records who created it and whom it mentions. Scripts and apps can therefore reach task chat through Graph as well as through the Planner interface.
@@ -144,7 +151,7 @@ A Microsoft External Staff moderator on [Microsoft Learn Q&A](https://learn.micr
 ## Governance guidance
 
 ### Before rollout
-- Ask Microsoft, through a support request, where task chat messages are stored and whether eDiscovery holds and retention policies cover them, before teams use task chat for regulated matters.
+- Ask Microsoft, through a support request, where task chat messages are stored and whether eDiscovery holds cover them, before teams use task chat for regulated matters. Microsoft states that retention policy is not currently supported for Planner.
 - Decide whether you can accept that Microsoft documents no setting for task chat alone. Blocking the Teams app removes access to Planner in Teams. The [PowerShell article](https://learn.microsoft.com/planner/disable-planner) covers basic plans in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it points to separate guidance for premium plans.
 - Prepare a short note for plan owners on what task chat is and how @mentions notify colleagues.
 
@@ -169,13 +176,12 @@ A Microsoft External Staff moderator on [Microsoft Learn Q&A](https://learn.micr
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns task chat off on its own at the time of writing (December 2026). The row that does exist is listed as a coarse alternative only. Blocking the Teams app removes access to Planner in Teams. The [PowerShell article](https://learn.microsoft.com/planner/disable-planner) covers basic plans in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it points to separate guidance for premium plans. To limit Planner in Teams to some users, Microsoft's [Planner app page](https://learn.microsoft.com/microsoftteams/manage-planner-app) points to a custom app permission policy assigned to those users. For compliance, [Microsoft Planner support in Microsoft Purview](https://learn.microsoft.com/planner/planner-in-purview) lists tasks, comments and attachments as supported content and says comments are stored in Exchange; it does not mention task chat messages.
+Microsoft Learn documents no setting that turns task chat off on its own at the time of writing (December 2026). The row that does exist is listed as a coarse alternative only. Blocking the Teams app removes access to Planner in Teams. The [PowerShell article](https://learn.microsoft.com/planner/disable-planner) covers basic plans in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it points to separate guidance for premium plans. To limit Planner in Teams to some users, Microsoft's [Planner app page](https://learn.microsoft.com/microsoftteams/manage-planner-app) points to a custom app permission policy assigned to those users. For compliance, [Microsoft Planner support in Microsoft Purview](https://learn.microsoft.com/planner/planner-in-purview) documents eDiscovery support for tasks, comments and attachments in plans shared with groups and says comments are stored in Exchange; it does not mention task chat messages.
 
 ## Open questions
 
-- Where are task chat messages stored, and do Microsoft Purview eDiscovery holds and retention policies cover them as they cover Planner comments? Watch the Planner Purview page.
+- Where are task chat messages stored, and does Microsoft Purview eDiscovery cover them as it covers Planner comments in plans shared with groups? Watch the Planner Purview page.
 - What happens to comments already posted on basic-plan tasks? Watch Message center.
-- Who can read a task's chat: every member of the plan, or a narrower group? Watch Microsoft Planner for admins.
 - Will Microsoft add an admin setting to turn task chat off or limit it, for example a Set-PlannerConfiguration parameter? Watch the Planner admin documentation.
 - When will the plannerTaskChatMessage API in Microsoft Graph move from beta to v1.0?
 
@@ -183,13 +189,4 @@ Microsoft Learn documents no setting that turns task chat off on its own at the 
 risk: Medium. Task chat adds a new place for work conversation, and Microsoft's Planner eDiscovery page names tasks, comments and attachments but not task chat messages, so compliance coverage needs confirming.
 cost: None. Microsoft's Planner service description lists task chat with @mentions as included with Planner in Microsoft 365, Planner Plan 1, Planner and Project Plan 3 and Microsoft 365 Copilot.
 impact: Medium. People who work in shared Planner plans on the web and in Teams see a chat on each task and can be notified through @mentions.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Governance guidance: Before rollout; Open questions / absence: Whether retention policies cover task chat is not yet documented. | Found: Retention policy isn't currently supported. | Fix: Replace the broad retention-policy uncertainty with: 'Microsoft states that retention policy is not currently supported for Planner. Task-chat-specific storage and eDiscovery coverage remain undocumented.' Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance and remove the Open questions wording that assumes retention policies cover Planner comments generally. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
-- [contradicted, blocker] Risk assessment: Data exposure; Open questions / absence: Microsoft has not documented who can read a task's chat or whether access follows plan membership. | Found: Within Planner, each Plan is inside a container, and access to the plan is defined by the container. For example, if the Plan is inside a Modern Group, then the members of the Group can see the contents of the Plan. | Fix: Replace the blanket access-documentation absence with: 'Planner access follows the plan container: Microsoft says members of a Modern Group can see the contents of its plan; other container types use their own membership.' Cite https://learn.microsoft.com/planner/planner-security-privacy-compliance. Remove the Open questions bullet asking whether plan members can read plan contents. | Source: https://learn.microsoft.com/planner/planner-security-privacy-compliance
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment: Data exposure; Governance controls / applicability: The Planner Purview page lists tasks, comments and attachments as supported eDiscovery content. | Found: Supported Planner content: Tasks in Plans that are shared with groups. - Includes Tasks, comments, and attachments. | Fix: Qualify the background eDiscovery statement as: 'Microsoft documents eDiscovery support for tasks, comments and attachments in plans shared with groups.' Keep the separate uncertainty about task-chat messages. | Source: https://learn.microsoft.com/planner/planner-in-purview
 -->

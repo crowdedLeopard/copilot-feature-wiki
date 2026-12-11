@@ -51,39 +51,43 @@ changes:
     note: "New briefing: full-screen event view in Outlook for iOS on iPad, launched in build 5.2614.0 (April 16, 2026), with no documented admin setting."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 40 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: removed the claim that users on iPhone or Android will not find the view, described expanding an event as done while viewing the calendar, and reworded the open question on editing."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 50 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 38
-  unconfirmed: 2
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "373f71a21e2030bbf1938db6da72e9d1"
+  attempts: 0
+  hash: "5f0c86b155a2593f67cd29bdd7aa9289"
 ---
 
 ## What's changing
 
 Outlook for iOS on iPad lets users expand a calendar event to a full-screen view. The Outlook mobile release notes describe it as giving "more space to review details"; the roadmap item says the extra space is for reviewing information and making edits.
 
-The user opens an event and chooses to expand it. Beyond that release-note line, Microsoft Learn does not describe the feature at the time of writing (December 2026), so what follows about its behaviour rests on the release note and the roadmap's description. Neither describes a change to the existing calendar views or to how events open by default.
+Users can expand an event while viewing their calendar on iPad. Beyond that release-note line, Microsoft Learn does not describe the feature at the time of writing (December 2026), so what follows about its behaviour rests on the release note and the roadmap's description. Neither describes a change to the existing calendar views or to how events open by default.
 
 The release notes list the change for iOS in build 5.2614.0, dated April 16, 2026. The roadmap item is Launched, released as General Availability, with a target of March CY2026, for Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. The release notes say Microsoft often rolls out features over a period of time, so the view may reach some users later than the build date.
 
 ## Why it matters
 
-For most tenants this is a convenience that needs no decision. It is a larger way to look at an event the user has already opened on an iPad, and Microsoft describes no new data, sharing path or setting with it.
+For most tenants this is a convenience that needs no decision. It is a larger way to look at a calendar event on an iPad, and Microsoft describes no new data, sharing path or setting with it.
 
-The likely service desk questions are where the expand option is, and why it does not appear on an iPhone or on Android: the roadmap and release note describe it for iPad only. The two sources also differ slightly on purpose (the release note says reviewing details; the roadmap adds making edits), so describe it to users as a larger view of the event rather than promising a new editing experience.
+The likely service desk question is where the expand option is. The roadmap and release note describe the full-screen event view on iPad. The two sources also differ slightly on purpose (the release note says reviewing details; the roadmap adds making edits), so describe it to users as a larger view of the event rather than promising a new editing experience.
 
 ## Risk assessment
 
 **Data exposure**
-- Microsoft describes a full-screen view of an event the user opens; the release note does not describe additional data access.
+- Microsoft describes a full-screen view of a calendar event; the release note does not describe additional data access.
 
 **Security & identity**
 - Microsoft describes no new sign-in, permission or identity for the view.
@@ -92,7 +96,7 @@ The likely service desk questions are where the expand option is, and why it doe
 - Nothing happens on its own: the user chooses to expand an event.
 
 **Change & support**
-- The release note lists the change for iPad; the Android entry for the same build reads "Various fixes to functionality and performance", so users on other devices will not find it.
+- The roadmap and release note describe the full-screen event view on iPad; the Android entry for the same build reads "Various fixes to functionality and performance".
 - Microsoft Learn documents no admin setting for the view at the time of writing (December 2026); see Governance controls.
 
 ## Cost and licensing
@@ -115,7 +119,7 @@ The same FAQ allows Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Micr
 ## Governance guidance
 
 ### Before rollout
-- Tell the service desk that Outlook for iOS on iPad can expand a calendar event to a full-screen view, and that the release note lists it for iPad only.
+- Tell the service desk that Outlook for iOS on iPad can expand a calendar event to a full-screen view, and that the release note describes it on iPad.
 - Check whether iPad users hold one of the plans the Outlook mobile FAQ limits to devices with screens 10.1" or less.
 
 ### At rollout
@@ -139,21 +143,12 @@ Microsoft Learn documents no admin setting for the full-screen event view at the
 
 ## Open questions
 
-- Can users edit an event from the full-screen view, as the roadmap item says, or only review it, as the release note says? Watch the Outlook mobile release notes.
+- How does editing work in the full-screen view? The roadmap mentions making edits; the release note mentions reviewing details but does not discuss editing. Watch the Outlook mobile release notes.
 - Will the full-screen event view come to Outlook for iOS on iPhone or to Outlook for Android? Watch the Outlook mobile release notes and the Microsoft 365 Roadmap.
 - Will administrators be able to pre-set or disable the view for managed devices? Watch the Outlook for iOS and Android app configuration page.
 
 <!-- rationale
-risk: Low. A larger view of an event the user opens on iPad; Microsoft describes more space to review details and no new data access, sharing or permission.
+risk: Low. A larger view of a calendar event on iPad; Microsoft describes more space to review details and no new data access, sharing or permission.
 cost: None. The view is part of Outlook for iOS, which commercial users are licensed for through the subscriptions the Outlook mobile FAQ lists; no separate licence or meter is published for it.
-impact: Low. Only Outlook for iOS users on iPad who choose to expand an event notice it; Microsoft describes no change to the existing calendar views.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: second paragraph; Risk assessment: Change & support; rationale: impact / availability: Users on iPhone, Android or other non-iPad devices will not find the full-screen event view. | Found: Searched: 'Outlook expand full event details full screen calendar iPhone Android iPad availability'. Opened mobile release notes and read roadmap record: they announce iPad support but do not state that other devices lack this view. | Fix: Remove 'why it does not appear on an iPhone or on Android' and 'so users on other devices will not find it'. Replace the availability explanation with 'The roadmap and release note describe the full-screen event view on iPad.' In the impact rationale, replace 'Only Outlook for iOS users on iPad who choose to expand an event notice it' with 'The documented change concerns Outlook for iOS users on iPad who choose to expand an event.'
-- [unsupported, major] What's changing: second paragraph; Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The user first opens an event and then chooses to expand that already-open event. | Found: Searched: 'Outlook iPad full-screen event view data access sharing sign-in permissions identity calendar views default opening'. Opened mobile release notes and read roadmap description; both say expand an event while viewing the calendar, without documenting this opening sequence. | Fix: Replace 'The user opens an event and chooses to expand it' with 'Users can expand an event while viewing their calendar on iPad.' Remove 'already opened' from Why it matters, and replace 'an event the user opens' with 'a calendar event' in Data exposure and the risk rationale. The cited sources do not document the steps preceding expansion.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Open questions: first bullet / behaviour: The release note mentions reviewing details, contrasted with the roadmap's mention of editing. | Found: When viewing your calendar on iPad, you can now expand an event to full screen view, giving you more space to review details. | Fix: Replace the first Open questions bullet with 'How does editing work in the full-screen view? The roadmap mentions making edits; the release note mentions reviewing details but does not discuss editing. Watch the Outlook mobile release notes.' The current 'only review it, as the release note says' misleadingly turns omission of editing into a review-only restriction. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
+impact: Low. The documented change concerns Outlook for iOS users on iPad who choose to expand an event; Microsoft describes no change to the existing calendar views.
 -->

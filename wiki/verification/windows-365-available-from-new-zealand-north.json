@@ -3,7 +3,7 @@
   "roadmapId": 481149,
   "title": "Windows 365: Cloud PCs can be provisioned in the New Zealand North Azure region",
   "status": "verified-with-gaps",
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,15 +14,15 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 67,
-    "confirmed": 67,
+    "claims": 73,
+    "confirmed": 73,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 4
   },
-  "summary": "The briefing passes: Microsoft documents New Zealand North availability, the placement controls and the corrected distinction between editing a policy and applying it. Minor corrections should complete the edit path and acknowledge differences between Microsoft's navigation and licensing pages.",
+  "summary": "The regional availability, licensing model, default behaviour and control operations are supported by Microsoft documentation. Minor corrections should complete the policy-edit path, acknowledge differing Microsoft navigation instructions, and cite the additional licensing and Graph property references.",
   "claims": [
     {
       "n": 1,
@@ -48,12 +48,12 @@
     },
     {
       "n": 3,
-      "where": "front matter: releasePhase; What's changing",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap release phase is General Availability.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
@@ -81,6 +81,17 @@
     },
     {
       "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
       "where": "title; summary; What's changing; Scope",
       "type": "availability",
       "claim": "Windows 365 Enterprise Cloud PCs can be provisioned in New Zealand North.",
@@ -91,35 +102,24 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "summary; Scope",
-      "type": "availability",
-      "claim": "Windows 365 Flex in Dedicated mode can be provisioned in New Zealand North.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
-      "quote": "You can provision Windows 365 Enterprise and Windows 365 Flex Cloud PCs in the following Azure regions (categorized by geography):\n...\n| New Zealand | New Zealand North |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 8,
       "where": "summary; What's changing; Scope",
       "type": "availability",
-      "claim": "Windows 365 Flex in Shared mode is available in New Zealand North.",
+      "claim": "Windows 365 Flex Dedicated Cloud PCs can be provisioned in New Zealand North.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
-      "quote": "Windows 365 Flex in Shared mode is now available in additional regions:\n\n- Poland (EU) – Central\n- Sweden (EU) – Central\n- Mexico – Central\n- New Zealand – North",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "You can provision Windows 365 Enterprise and Windows 365 Flex Cloud PCs in the following Azure regions (categorized by geography):",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "Learn records Enterprise and Frontline Dedicated availability under the week of February 9, 2026.",
+      "where": "summary; What's changing; Scope",
+      "type": "availability",
+      "claim": "Windows 365 Flex Shared is available in New Zealand North.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
-      "quote": "## Week of February 9, 2026\n...\n### Windows 365 support for New Zealand North\n\nWindows 365 Enterprise and Windows 365 Frontline (Dedicated mode) are now available in the New Zealand North region.",
+      "quote": "Windows 365 Flex in Shared mode is now available in additional regions:\n1. Poland (EU) – Central\n2. Sweden (EU) – Central\n3. Mexico – Central\n4. New Zealand – North",
       "severity": null,
       "fix": null
     },
@@ -127,18 +127,29 @@
       "n": 10,
       "where": "What's changing; Scope",
       "type": "date",
-      "claim": "Learn records Flex Shared availability under the week of March 23, 2026.",
+      "claim": "The Enterprise and Frontline Dedicated New Zealand North announcement appears under the week of February 9, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
-      "quote": "## Week of March 23, 2026\n\n### Additional regions for Windows 365 Flex (shared)\n\nWindows 365 Flex in Shared mode is now available in additional regions:",
+      "quote": "## Week of February 9, 2026",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The Flex Shared New Zealand North announcement appears under the week of March 23, 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
+      "quote": "## Week of March 23, 2026\n### Additional regions for Windows 365 Flex (shared)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "The additional Shared regions are selectable in Shared provisioning policies in Microsoft Intune.",
+      "claim": "New Zealand North is selectable in Flex Shared provisioning policies in Microsoft Intune.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
       "quote": "These regions are now selectable in Windows 365 Flex (shared) provisioning policies in Microsoft Intune.",
@@ -146,21 +157,10 @@
       "fix": null
     },
     {
-      "n": 12,
-      "where": "What's changing; Scope; Governance guidance",
-      "type": "availability",
-      "claim": "New Zealand North belongs to the New Zealand region group in the Australia & New Zealand geography.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
-      "quote": "### Australia & New Zealand (ANZ)\n\n| Region Group | Region |\n| --- | --- |\n| Australia | Australia East |\n| New Zealand | New Zealand North |",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 13,
-      "where": "What's changing; Governance guidance",
+      "where": "What's changing; Scope",
       "type": "availability",
-      "claim": "Australia East belongs to the Australia region group in the ANZ geography.",
+      "claim": "New Zealand North is in the New Zealand region group of the Australia & New Zealand geography.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
       "quote": "### Australia & New Zealand (ANZ)\n\n| Region Group | Region |\n| --- | --- |\n| Australia | Australia East |\n| New Zealand | New Zealand North |",
@@ -169,6 +169,17 @@
     },
     {
       "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "availability",
+      "claim": "Australia East is in the Australia region group of the ANZ geography.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "### Australia & New Zealand (ANZ)\n\n| Region Group | Region |\n| --- | --- |\n| Australia | Australia East |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Provisioning policies determine how Cloud PCs are created and configured.",
@@ -179,21 +190,32 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "What's changing; Governance guidance",
+      "n": 16,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft hosted network policies offer geography, region-group and specific-region placement choices.",
+      "claim": "For a Microsoft hosted network, the administrator selects a geography before the region selection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
-      "quote": "Select a Geography where you want your Cloud PCs provisioned. Then, for Region, you can select:\n...\n[Recommended] All default regions within the geography\n...\nA single region group:\n...\nA specific region:",
+      "quote": "Microsoft hosted network: Select a Geography where you want your Cloud PCs provisioned. Then, for Region, you can select:",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope; Governance guidance; controls[0].note",
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
       "type": "behaviour",
-      "claim": "Flex Shared requires one specific Azure region rather than multi-region selection.",
+      "claim": "Region selection supports all default regions in the geography, a region group, or specific regions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
+      "quote": "[Recommended] All default regions within the geography\nA single region group:\nA specific region:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; controls[0].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Flex Shared requires one specific region rather than multi-region selection.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
       "quote": "Windows 365 Flex in Shared mode requires selection of one specific Azure region. Multi-region selection is not available for this SKU.",
@@ -201,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "front matter: defaultState; What's changing; rationale: risk",
+      "n": 19,
+      "where": "What's changing; rationale: risk",
       "type": "default",
-      "claim": "The default state is on because Microsoft hosted network opts in all regions of the selected geography by default.",
+      "claim": "All regions in the selected geography are opted in by default when Microsoft hosted network is selected.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "By default, all regions in the customer’s selected geography are opted-in when Microsoft Hosted Network is selected. Customers can uncheck region groups or regions to limit deployment.",
@@ -212,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "New Cloud PCs under Microsoft hosted network multi-region policies are automatically distributed across selected healthy regions.",
+      "claim": "New Cloud PCs under Microsoft hosted network multi-region policies are distributed across selected regions that are in optimal health.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "Starting December 2025, new Cloud PCs deployed under provisioning policies with multi-region selection distribute Cloud PCs across all selected regions, provided those regions are in optimal health at the time of provisioning.",
@@ -223,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 21,
       "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
       "type": "behaviour",
-      "claim": "An ANZ geography-level policy can place new Cloud PCs in New Zealand North as well as Australia East.",
+      "claim": "An ANZ geography-level selection can place new Cloud PCs in New Zealand North as well as Australia East.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "Selects all region groups and regions within a geography by default, offering the highest resiliency by enabling placement across the maximum number of regions.",
@@ -234,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The multi-region page says existing policies map to the same regions previously selected.",
+      "claim": "The multi-region page says existing policies automatically map to their previously selected regions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "Starting December 2025, existing policies automatically map to the same regions previously selected in the two-tier experience.",
@@ -245,10 +267,10 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
       "where": "What's changing; Why it matters; Open questions",
       "type": "behaviour",
-      "claim": "The mapping table maps legacy Australia with Automatic region to ANZ with both Australia and New Zealand region groups.",
+      "claim": "The same page's mapping table maps Australia with Automatic to ANZ with Australia and New Zealand region groups.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "| Australia | Australia & New Zealand (ANZ) | Australia, New Zealand |",
@@ -256,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 24,
       "where": "What's changing",
       "type": "behaviour",
-      "claim": "Microsoft labels the legacy mapping table configuration guidance rather than an authoritative supported-region list.",
+      "claim": "Microsoft labels the mapping table as configuration guidance rather than an authoritative supported-region list.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "This table is not intended to be an authoritative list of supported regions or geographies. It is provided solely for configuration‑mapping guidance.",
@@ -267,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Scope; controls[1].note; Governance controls",
+      "n": 25,
+      "where": "What's changing; controls[1].note; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "Editing a provisioning policy's region alone does not move previously provisioned Cloud PCs.",
+      "claim": "Editing a provisioning policy's region does not move previously provisioned Cloud PCs until the change is applied.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
       "quote": "If you change the network, image, region or single sign-on configuration in a provisioning policy, no change occurs for previously provisioned Cloud PCs.",
@@ -278,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 26,
       "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
       "type": "behaviour",
-      "claim": "Cloud PC disks, customer content, data and associated storage reside in the region where the Cloud PC is provisioned.",
+      "claim": "The Cloud PC virtual disk, customer content, data and associated storage live in its provisioning region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/privacy-personal-data",
       "quote": "Cloud PC virtual disk, customer content, data and storage associated with the Cloud PC lives in the Azure region that the Cloud PC is provisioned in.",
@@ -289,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
+      "n": 27,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "Microsoft says New Zealand North enables provisioning closer to local users and helps improve performance.",
+      "claim": "Microsoft says New Zealand North lets nearby organisations provision closer to users, helping improve performance.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/whats-new",
       "quote": "This expansion allows organizations in New Zealand and nearby areas to provision Cloud PCs closer to their users, helping improve performance.",
@@ -300,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 28,
       "where": "Why it matters",
-      "type": "admin-path",
-      "claim": "Microsoft's ASD Blueprint guidance recommends Geography Australia and Region Automatic (recommended).",
+      "type": "behaviour",
+      "claim": "The ASD Blueprint configuration guidance recommends Geography Australia and Region Automatic (recommended).",
       "status": "supported",
       "source": "https://learn.microsoft.com/compliance/anz/blueprint-windows365",
       "quote": "1. Select *Geography***Australia**.\n2. Select *Region***Automatic (recommended)**",
@@ -311,10 +333,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 29,
       "where": "Why it matters",
       "type": "behaviour",
-      "claim": "The cited ASD guidance says the ISM has no mandatory data-storage-location requirements.",
+      "claim": "That guidance says the ISM has no mandatory data-storage-location requirements.",
       "status": "supported",
       "source": "https://learn.microsoft.com/compliance/anz/blueprint-windows365",
       "quote": "The ISM has no mandatory requirements regarding location storage of data.",
@@ -322,21 +344,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Data exposure; Governance guidance",
-      "type": "applicability",
-      "claim": "Selecting only the Australia region group or Australia East confines new provisioning to Australia.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
-      "quote": "A single region group: If you want your Cloud PCs to reside within a specific country or region group, select only that region group.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
+      "n": 30,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Management data including machine names and diagnostics is stored in North America, Europe or Asia Pacific according to tenant location.",
+      "claim": "Management data such as machine names and diagnostic data is stored in North America, Europe or Asia Pacific according to tenant location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/privacy-personal-data",
       "quote": "To manage the Cloud PC, certain data relating to the Cloud PC (like the machine’s name, diagnostic data, and service-generated data) is stored in Azure data centers in North America, Europe, or Asia Pacific, as defined by the tenant's location.",
@@ -344,10 +355,10 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 31,
       "where": "Risk assessment: Security & identity; Scope",
       "type": "behaviour",
-      "claim": "For an Azure network connection deployment, the connection in the provisioning policy defines the region.",
+      "claim": "With an Azure network connection, the connection settings in the provisioning policy define the Cloud PC region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/privacy-personal-data",
       "quote": "For Windows 365 Enterprise, the region is defined in the Microsoft hosted network or Azure network connection (ANC) settings within the Cloud PC's associated provisioning policy.",
@@ -355,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 32,
       "where": "Risk assessment: Security & identity",
       "type": "behaviour",
-      "claim": "For Flex Shared, selected Azure network connections must be in the same region.",
+      "claim": "For Flex Shared, the ANC must be in the same region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
       "quote": "For Windows 365 Flex in Shared mode, the ANC must be in the same region.",
@@ -366,10 +377,10 @@
       "fix": null
     },
     {
-      "n": 32,
+      "n": 33,
       "where": "Risk assessment: Autonomy & actions; Governance guidance; Governance controls",
       "type": "behaviour",
-      "claim": "The Region choice's Auto opt-in checkbox automatically includes future regions or region groups when enabled.",
+      "claim": "The Auto opt-in checkbox includes future regions or region groups automatically when enabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
       "quote": "Auto opt-in: You can enable the auto opt-in checkbox to automatically include any future regions or region groups as they become available, ensuring your Cloud PC deployment always benefits from the latest Azure expansion without manual updates.",
@@ -377,21 +388,32 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 34,
       "where": "Risk assessment: Change & support; controls[2].note; Cost and licensing; rationale: impact",
       "type": "behaviour",
-      "claim": "Applying a new region shuts down the targeted Cloud PCs and disconnects their users.",
+      "claim": "Applying a new region shuts down the targeted Cloud PCs during the operation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
-      "quote": "When you apply a new region, Cloud PCs are shutdown during the application process for the targeted Cloud PCs. Users are disconnected and any unsaved work is lost.",
+      "quote": "When you apply a new region, Cloud PCs are shutdown during the application process for the targeted Cloud PCs.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 35,
+      "where": "Risk assessment: Change & support; controls[2].note; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Users are disconnected when a new region is applied to their existing Cloud PCs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
+      "quote": "Users are disconnected and any unsaved work is lost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Change & support; controls[2].note; Governance guidance",
       "type": "behaviour",
-      "claim": "Moving a Cloud PC to another region permanently deletes restore points from its previous location.",
+      "claim": "Moving a Cloud PC to another region permanently deletes restore points from the previous location.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
       "quote": "Moving a Cloud PC to a different region or network permanently deletes all existing restore points from its previous location (for both Microsoft-hosted networks and ANCs).",
@@ -399,10 +421,10 @@
       "fix": null
     },
     {
-      "n": 35,
+      "n": 37,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The requirements page lists Windows E3, Intune, Microsoft Entra ID P1 and Windows 365 for Enterprise users.",
+      "claim": "Enterprise users require Windows E3, Intune, Microsoft Entra ID P1 and Windows 365 licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
       "quote": "Windows 365 Enterprise: Users must have licenses for Windows E3, Intune, Microsoft Entra ID P1, and Windows 365 to use their Cloud PC.",
@@ -410,7 +432,7 @@
       "fix": null
     },
     {
-      "n": 36,
+      "n": 38,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "licensing",
       "claim": "The requirements page lists Windows E3, Intune and Microsoft Entra ID P1 for Flex users.",
@@ -418,13 +440,13 @@
       "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
       "quote": "Windows 365 Flex: Users must\n    - Have licenses for Windows E3, Intune, Microsoft Entra ID P1.",
       "severity": "minor",
-      "fix": "After the licensing paragraph, add: 'Microsoft's Windows 365 Flex licensing page gives the Windows prerequisite more broadly as Windows 11 Enterprise or Windows 10 Enterprise, alongside Microsoft Intune and Microsoft Entra ID P1.' Cite and add https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license to sources; that page was read in the licensing search results."
+      "fix": "After the licensing paragraph, add: \"Microsoft's Windows 365 Flex licensing page gives the Windows prerequisite more broadly as Windows 11 Enterprise or Windows 10 Enterprise, alongside Microsoft Intune and Microsoft Entra ID P1, in addition to Windows 365 Flex licence entitlement.\" Cite and add https://learn.microsoft.com/windows-365/enterprise/windows-365-flex-license to sources."
     },
     {
-      "n": 37,
+      "n": 39,
       "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Flex users must belong to the Microsoft Entra security group in the provisioning policy.",
+      "claim": "Flex users must be in the Microsoft Entra security group in the provisioning policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
       "quote": "Be added to the Microsoft Entra security group in the provisioning policy to use their Cloud PC.",
@@ -432,32 +454,32 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "New Zealand North provisioning is an included placement option under the existing Enterprise or Flex licensing requirements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
-      "quote": "You must have a Windows 365 Enterprise or Windows 365 Flex license to manage Cloud PC configurations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
+      "n": 40,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "absence",
-      "claim": "The requirements page names no licence specific to the New Zealand North region.",
+      "claim": "The requirements page names no licence specific to a provisioning region.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Windows 365 New Zealand North region specific license pricing requirements'; opened Requirements for Windows 365 and Create provisioning policies, including licensing requirements and the New Zealand North region entry; no region-specific licence is named.",
+      "quote": "Searched: Windows 365 New Zealand North region additional license pricing requirements; read requirements, including Licensing requirements and Supported Azure regions, and Windows 365 Flex licensing. The requirements page names product licences, not a New Zealand North licence.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
+      "n": 41,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Regional provisioning uses the product's existing licence entitlement, making the licensing model included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
+      "quote": "Windows 365 Enterprise: Users must have licenses for Windows E3, Intune, Microsoft Entra ID P1, and Windows 365 to use their Cloud PC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
       "where": "Cost and licensing",
       "type": "behaviour",
-      "claim": "A Cloud PC move can take several hours.",
+      "claim": "Moving a Cloud PC can take several hours.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
       "quote": "The Cloud PC is shut down and unavailable until the move finishes. A move can take several hours.",
@@ -465,8 +487,8 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Scope; Governance controls; rationale: impact",
+      "n": 43,
+      "where": "Scope: Roles; Governance controls",
       "type": "role",
       "claim": "Provisioning Cloud PCs requires Intune Administrator or Windows 365 Administrator.",
       "status": "supported",
@@ -476,8 +498,8 @@
       "fix": null
     },
     {
-      "n": 42,
-      "where": "Scope",
+      "n": 44,
+      "where": "Scope: Roles",
       "type": "role",
       "claim": "The Move device action requires an Intune role with Cloud PCs > Relocate permission.",
       "status": "supported",
@@ -487,32 +509,21 @@
       "fix": null
     },
     {
-      "n": 43,
+      "n": 45,
       "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The printed Intune create-policy route through full desktop, Enterprise, Entra Join and Microsoft hosted network reaches Geography and Region.",
+      "claim": "The Intune create-policy path through General, full desktop, Enterprise, Microsoft Entra Join and Microsoft hosted network reaches Geography and Region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
-      "quote": "select Devices > Provision Cloud PCs > Provisioning policies > Create policy.\n...\nAccess a full Cloud PC desktop\n...\nEnterprise\n...\nMicrosoft Entra Join\n...\nMicrosoft hosted network: Select a Geography where you want your Cloud PCs provisioned. Then, for Region, you can select:",
+      "quote": "select Devices > Provision Cloud PCs > Provisioning policies > Create policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 44,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "POST /v1.0/deviceManagement/virtualEndpoint/provisioningPolicies creates a provisioning policy and accepts domainJoinConfigurations.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/virtualendpoint-post-provisioningpolicies?view=graph-rest-1.0",
-      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/provisioningPolicies",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
+      "n": 46,
       "where": "controls[0].note; Governance controls table",
       "type": "admin-path",
-      "claim": "Flex provisioning selects Windows 365 Flex and then Dedicated or Shared instead of Enterprise.",
+      "claim": "For Flex policies, choose Windows 365 Flex and then Dedicated or Shared instead of Enterprise.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/create-provisioning-policy",
       "quote": "If you choose Windows 365 Flex, you must also select a Windows 365 Flex type:",
@@ -520,18 +531,40 @@
       "fix": null
     },
     {
-      "n": 46,
+      "n": 47,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/deviceManagement/virtualEndpoint/provisioningPolicies creates a provisioning policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/virtualendpoint-post-provisioningpolicies?view=graph-rest-1.0",
+      "quote": "POST https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/provisioningPolicies",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].note; controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "The domainJoinConfigurations request-body property carries provisioning placement configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0",
+      "quote": "regionName | String | The supported Azure region where the IT admin wants the provisioning policy to create Cloud PCs.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0 to sources; it documents regionName inside domainJoinConfigurations, whose outer property is documented by the cited create and update references."
+    },
+    {
+      "n": 49,
       "where": "controls[0].note; Governance controls",
       "type": "role",
-      "claim": "The create, update and apply Graph operations require CloudPC.ReadWrite.All.",
+      "claim": "The create provisioning policy API requires CloudPC.ReadWrite.All.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-apply?view=graph-rest-beta",
+      "source": "https://learn.microsoft.com/graph/api/virtualendpoint-post-provisioningpolicies?view=graph-rest-1.0",
       "quote": "| Delegated (work or school account) | CloudPC.ReadWrite.All | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | CloudPC.ReadWrite.All | Not available. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 47,
+      "n": 50,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
       "claim": "Devices > Provision Cloud PCs > Provisioning policies > policy > Properties > General > Edit reaches the policy editor for placement changes.",
@@ -539,13 +572,13 @@
       "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
       "quote": "On the provisioning policy page, under Properties, you can edit the General information, Image, and Assignments by selecting Edit next to each header.",
       "severity": "minor",
-      "fix": "Complete the path for Microsoft hosted network placement as 'Devices > Provision Cloud PCs > Provisioning policies > policy > Properties > General > Edit > Join type details > Geography > Region'. The current path stops on the correct editor; the final setting is documented at the already-cited https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc."
+      "fix": "Complete the path as \"Devices > Provision Cloud PCs > Provisioning policies > policy > Properties > General > Edit > Join type details > Geography > Region\". The existing path stops on the correct editor; the final settings are documented at the already-cited https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc."
     },
     {
-      "n": 48,
+      "n": 51,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "PATCH /v1.0/deviceManagement/virtualEndpoint/provisioningPolicies/{id} updates domainJoinConfigurations for subsequent provisioning.",
+      "claim": "PATCH /v1.0/deviceManagement/virtualEndpoint/provisioningPolicies/{id} updates a policy's domainJoinConfigurations.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-1.0",
       "quote": "PATCH https://graph.microsoft.com/v1.0/deviceManagement/virtualEndpoint/provisioningPolicies/1d164206-bf41-4fd2-8424-a3192d39ffff",
@@ -553,32 +586,32 @@
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].note; Governance controls table",
-      "type": "admin-path",
-      "claim": "Geography and Region are edited under Join type details for Microsoft hosted network policies.",
+      "n": 52,
+      "where": "Governance controls: Graph permissions",
+      "type": "role",
+      "claim": "Updating a provisioning policy through Graph requires CloudPC.ReadWrite.All.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
-      "quote": "Under Join type details, make changes depending on the original type:\n...\nIf a Microsoft hosted network is used, change the Geography and/or Region.",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-update?view=graph-rest-1.0",
+      "quote": "| Delegated (work or school account) | CloudPC.ReadWrite.All | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | CloudPC.ReadWrite.All | Not available. |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 50,
+      "n": 53,
       "where": "controls[2].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "The cited edit page documents applying a policy's Region change through Apply this configuration.",
+      "claim": "The cited edit page documents Devices > Provision Cloud PCs > Provisioning policies > policy > Apply this configuration > Region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
       "quote": "From the policy page, select Apply this configuration.\n3. Select the configuration change to apply to existing Cloud PCs from the available list including:\n    1. Region.",
       "severity": "minor",
-      "fix": "Keep the path supported by the edit page, but append to this row's note: 'The Cloud PC Move guide instead gives Devices > Windows 365 (under Provisioning) > Provisioning policies > policy > Apply this configuration > Region or Azure network connections for all devices.' Link that sentence to https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc to acknowledge Microsoft's differing navigation and option labels."
+      "fix": "Keep the cited edit-page path, but append to this row's note: \"The Cloud PC Move guide instead gives Devices > Windows 365 (under Provisioning) > Provisioning policies > policy > Apply this configuration > Region or Azure network connections for all devices.\" Link that sentence to https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc to acknowledge Microsoft's differing navigation and option labels."
     },
     {
-      "n": 51,
+      "n": 54,
       "where": "controls[2].api; Governance controls table",
       "type": "command",
-      "claim": "POST /beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id}/apply applies the current region configuration to existing policy devices.",
+      "claim": "POST /beta/deviceManagement/virtualEndpoint/provisioningPolicies/{id}/apply applies the current policy configuration to its Cloud PCs.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-apply?view=graph-rest-beta",
       "quote": "POST https://graph.microsoft.com/beta/deviceManagement/virtualEndpoint/provisioningPolicies/1d164206-bf41-4fd2-8424-a3192d39ffff/apply",
@@ -586,21 +619,32 @@
       "fix": null
     },
     {
-      "n": 52,
+      "n": 55,
       "where": "controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "The apply action's policySettings request-body property accepts region.",
+      "claim": "The apply request selects a region change by setting policySettings to region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-apply?view=graph-rest-beta",
-      "quote": "The target property of the apply action. The possible values are: region, singleSignOn, unknownFutureValue. The default value is region. This action applies region as a value if this parameter is null.",
+      "quote": "policySettings | cloudPcPolicySettingType | The target property of the apply action. The possible values are: region, singleSignOn, unknownFutureValue. The default value is region.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
+      "n": 56,
+      "where": "Governance controls: Graph permissions",
+      "type": "role",
+      "claim": "The apply API requires CloudPC.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/cloudpcprovisioningpolicy-apply?view=graph-rest-beta",
+      "quote": "| Delegated (work or school account) | CloudPC.ReadWrite.All | Not available. |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | CloudPC.ReadWrite.All | Not available. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
       "where": "controls[3].ui; Governance controls table; Governance guidance",
       "type": "admin-path",
-      "claim": "In Intune, Devices > All Cloud PCs leads to the view whose Region column shows each Cloud PC's location.",
+      "claim": "Devices > All Cloud PCs > Region in Intune shows each Cloud PC's region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "The Region column (hidden by default) in the All Cloud PCs view displays the current deployment region of each Cloud PC. You can enable this column to surface the region information in the Intune portal.",
@@ -608,7 +652,18 @@
       "fix": null
     },
     {
-      "n": 54,
+      "n": 58,
+      "where": "controls[3].note; Governance controls table",
+      "type": "default",
+      "claim": "The Region column in All Cloud PCs is hidden by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
+      "quote": "The Region column (hidden by default) in the All Cloud PCs view displays the current deployment region of each Cloud PC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
       "where": "controls[3].api; Governance controls table",
       "type": "command",
       "claim": "GET /beta/deviceManagement/virtualEndpoint/cloudPCs lists the tenant's Cloud PCs.",
@@ -619,21 +674,10 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "controls[3].note; Governance controls table",
-      "type": "default",
-      "claim": "The All Cloud PCs Region column is hidden by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
-      "quote": "The Region column (hidden by default) in the All Cloud PCs view displays the current deployment region of each Cloud PC.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 60,
       "where": "controls[3].note; Governance controls table; Governance guidance",
-      "type": "behaviour",
-      "claim": "The ListCloudPCs response's deviceRegionName property identifies the Cloud PC's region.",
+      "type": "command",
+      "claim": "The list response's deviceRegionName property identifies each Cloud PC's provisioning region.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
       "quote": "The ListCloudPCs API includes a deviceRegionName property in its response, which indicates the provisioning region for each Cloud PC.",
@@ -641,10 +685,10 @@
       "fix": null
     },
     {
-      "n": 57,
+      "n": 61,
       "where": "controls[3].note; Governance controls",
       "type": "role",
-      "claim": "The list operation permits CloudPC.Read.All as its least-privileged Graph permission.",
+      "claim": "CloudPC.Read.All is the least-privileged permission for the list Cloud PCs API.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/virtualendpoint-list-cloudpcs?view=graph-rest-beta",
       "quote": "| Delegated (work or school account) | CloudPC.Read.All | CloudPC.ReadWrite.All |\n| Delegated (personal Microsoft account) | Not supported. | Not supported. |\n| Application | CloudPC.Read.All | CloudPC.ReadWrite.All |",
@@ -652,10 +696,32 @@
       "fix": null
     },
     {
-      "n": 58,
-      "where": "Governance controls",
+      "n": 62,
+      "where": "front matter: defaultState; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The regional placement capability is on for policies whose geography selection includes New Zealand North without another admin enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
+      "quote": "By default, all regions in the customer’s selected geography are opted-in when Microsoft Hosted Network is selected. Customers can uncheck region groups or regions to limit deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: region is not a tenant switch",
+      "type": "absence",
+      "claim": "Region selection is a provisioning-policy setting rather than a separate tenant-wide region switch.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Windows 365 New Zealand North tenant setting disable region provisioning policy; read create-provisioning-policy, edit-provisioning-policy, enhanced-resiliency-mhn and privacy-personal-data. These document policy-level selection, not a separate tenant region switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance controls: Flex Shared policy changes",
       "type": "behaviour",
-      "claim": "Flex Shared policy changes require bulk Reprovision before they apply even to new Cloud PCs added to the pool.",
+      "claim": "Flex Shared requires bulk Reprovision after policy edits even for changes to affect new Cloud PCs added to the pool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
       "quote": "If you don't bulk Reprovision after making provisioning policy changes, any policy changes (for example a new image) will not apply on new Cloud PCs added to the pool, or to devices that are individually reprovisioned with a device action.",
@@ -663,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 59,
-      "where": "Governance controls",
+      "n": 65,
+      "where": "Governance controls: Flex Shared policy changes",
       "type": "admin-path",
-      "claim": "For Flex Shared, the policy page's Reprovision action applies configuration changes instead of Apply this configuration.",
+      "claim": "For Flex Shared, the policy page uses Reprovision to apply configuration changes rather than Apply this configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/edit-provisioning-policy",
       "quote": "## Apply the current configuration for Windows 365 Flex in Shared mode\n\nTo apply a configuration to existing Cloud PCs:\n\n1. Modify and save the changes to an existing provisioning policy.\n2. From the policy page, select Reprovision.",
@@ -674,10 +740,10 @@
       "fix": null
     },
     {
-      "n": 60,
-      "where": "Scope; Governance controls",
-      "type": "availability",
-      "claim": "The individual Move device action is preview and supports Windows 365 Enterprise Cloud PCs.",
+      "n": 66,
+      "where": "Governance controls: individual Cloud PC move",
+      "type": "behaviour",
+      "claim": "The Move device action moves selected Enterprise Cloud PCs without changing their provisioning policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
       "quote": "Move device action (preview): Move one or more selected Windows 365 Enterprise Cloud PCs without changing their provisioning policy.",
@@ -685,10 +751,21 @@
       "fix": null
     },
     {
-      "n": 61,
-      "where": "Governance controls",
+      "n": 67,
+      "where": "Scope: Roles; Governance controls: individual Cloud PC move",
+      "type": "availability",
+      "claim": "The Move device action is in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
+      "quote": "The Move device action is in public preview. Preview features might change before general availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance controls: individual Cloud PC move",
       "type": "date",
-      "claim": "The Move device action preview is rolling out gradually beginning at Microsoft Ignite 2026.",
+      "claim": "The Move device action is rolling out gradually beginning at Microsoft Ignite 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
       "quote": "The Move device action (preview) is rolling out gradually, beginning at Microsoft Ignite 2026. It might not be available to everyone right away, even after this article is published.",
@@ -696,21 +773,10 @@
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Governance controls",
+      "n": 69,
+      "where": "Governance controls: individual Cloud PC move",
       "type": "behaviour",
-      "claim": "The Move device action moves selected Enterprise Cloud PCs without changing their provisioning policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
-      "quote": "The provisioning policy and the settings it uses for new Cloud PCs don't change. A Cloud PC that you move can have a different region or network than its provisioning policy specifies.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 63,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Reprovisioning a moved Cloud PC reapplies the provisioning policy's region.",
+      "claim": "Reprovisioning a moved Cloud PC uses the policy's region again.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
       "quote": "If you reprovision a Cloud PC after you move it, the Cloud PC is reprovisioned based on the region and network in its provisioning policy, so it can return to its previous location.",
@@ -718,52 +784,52 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Open questions",
-      "type": "availability",
-      "claim": "The alternate-regions table lists Australia Southeast as Australia's alternate for Australia East.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/windows-365/enterprise/requirements",
-      "quote": "| Australasia | Australia East | Australia Southeast |",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 65,
-      "where": "Open questions",
+      "n": 70,
+      "where": "Open questions: alternate disaster recovery regions",
       "type": "absence",
-      "claim": "The requirements page's alternate-regions table has no entry for New Zealand North.",
+      "claim": "The requirements page's alternate-region table lists Australia Southeast for Australia East but no alternate region for New Zealand North.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Windows 365 New Zealand North alternate region disaster recovery'; also scoped 'New Zealand North' and 'alternate' to Windows 365 Learn. Read the full Requirements alternate-regions table: Australasia, US West, Canada and India; no New Zealand North entry.",
+      "quote": "Searched: Windows 365 New Zealand North cross region disaster recovery alternate region; read requirements, Alternate regions for Business Continuity and Disaster Recovery. The table lists Australasia | Australia East | Australia Southeast, with no New Zealand North row.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Governance controls",
+      "n": 71,
+      "where": "controls[1].governs; Governance controls: subsequent provisioning",
       "type": "behaviour",
-      "claim": "The placement setting discussed here belongs to each provisioning policy rather than being a tenant-wide switch.",
+      "claim": "Updating a provisioning policy's region controls subsequent Enterprise and Flex Dedicated Cloud PC provisioning.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
+      "quote": "Any new Cloud PCs provisioned after updating the policy configuration follow the updated policy configuration and are created in the new region or ANC.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[2].governs; controls[2].note; Governance guidance",
+      "type": "applicability",
+      "claim": "Applying a provisioning policy region change to existing Cloud PCs supports Enterprise and Flex Dedicated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows-365/enterprise/move-cloud-pc",
+      "quote": "Provisioning policy: Change the region or ANC in a provisioning policy, and then apply the change to existing Cloud PCs. This method supports Windows 365 Enterprise and Windows 365 Flex dedicated Cloud PCs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "Restricting placement to the Australia region group or Australia East keeps new provisioning within that selected Australian boundary.",
       "status": "supported",
       "source": "https://learn.microsoft.com/windows-365/enterprise/enhanced-resiliency-mhn",
-      "quote": "Distribution of Cloud PCs across regions is achieved at the policy level; Cloud PCs region distribution in different policies is managed independently.",
+      "quote": "Microsoft Hosted Network with multi-region selection always respects the customer’s selected geography, region group, or region for data residency.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 67,
-      "where": "controls[0].note; controls[1].note; Governance controls table",
-      "type": "command",
-      "claim": "The domainJoinConfigurations request-body property configures placement through its domain-join configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0",
-      "quote": "regionName | String | The supported Azure region where the IT admin wants the provisioning policy to create Cloud PCs.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/graph/api/resources/cloudpcdomainjoinconfiguration?view=graph-rest-1.0 to sources. It documents the regionName placement setting inside domainJoinConfigurations; the existing create and update references document the outer property."
     }
   ],
   "precheck": {
-    "at": "2026-12-10T05:57:28.793Z",
+    "at": "2026-12-11T17:08:35.134Z",
     "summary": {
       "links": 13,
       "unreachable": 0,
@@ -949,6 +1015,12 @@
       "date": "2026-12-10",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-10",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

@@ -46,6 +46,9 @@ sources:
   - title: "copilotPackage: block"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
+  - title: "Outlook: Copilot Chat available in shared and delegate mailboxes"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=554936"
+    kind: "roadmap"
   - title: "Whether the Copilot app (Copilot Chat in Outlook and the Microsoft Copilot app) is blocked for the whole organisation (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/teams-apps-work-on-outlook-and-m365"
     kind: "learn"
@@ -106,7 +109,7 @@ controls:
     note: "Use the Copilot app block or availability rows, or mailbox permissions, instead."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2026-11-26T00:16:54"
 changes:
   - date: "2026-12-04"
@@ -119,19 +122,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected: the sensitivity-label DLP control for Copilot needs an E5 licence on the tenant; added roadmap item 554936 to sources."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 69 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 69
-  confirmed: 68
+  confirmed: 69
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "8d552f80e3ee16336e7a5ecd4bfc1cbd"
+  contradicted: 0
+  attempts: 0
+  hash: "2da1ef9fc3fc27eef0da63feb7d2d6b5"
 ---
 
 ## What's changing
@@ -152,7 +159,7 @@ The change reaches users with the right permissions without an administrator doi
 
 **Data exposure**
 - The roadmap plans direct Copilot Chat access for users with Full Access and/or folder-level permission. Microsoft's current [shared and delegate mailbox guide](https://support.microsoft.com/topic/use-copilot-in-shared-mailboxes-and-delegate-mailboxes-3e7e5130-eabe-4c19-94ea-117b2a4c14d6) says folder-only permission in a delegate mailbox is insufficient for Copilot to read or act on it; it requires full delegate access. Review delegation in the Exchange admin center (controls table) before relying on the existing grants.
-- Microsoft documents DLP that can prevent items with specific sensitivity labels from being used in Copilot and Copilot Chat responses ([Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat)); the Copilot DLP location covers labelled emails sent on or after January 1, 2025, and calendar invites are not supported ([Learn about DLP for Microsoft 365 Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)).
+- Microsoft documents DLP that can prevent items with specific sensitivity labels from being used in Copilot and Copilot Chat responses ([Manage Copilot Chat](https://learn.microsoft.com/copilot/manage/manage-copilot-chat)); the Copilot DLP location covers labelled emails sent on or after January 1, 2025, and calendar invites are not supported ([Learn about DLP for Microsoft 365 Copilot](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about)). Your tenant must have an E5 licence to configure this sensitivity-label DLP control.
 
 **Security & identity**
 - Copilot works within the mailbox permissions the user holds. Full Access granted to a mail-enabled security group extends to every member of the group.
@@ -225,12 +232,4 @@ The change reaches users with the right permissions without an administrator doi
 risk: Medium. Copilot uses content a user is already permitted to access in shared and delegate mailboxes, so broad or stale Full Access grants become easier to mine; no new access is granted.
 cost: Low. This change adds a mailbox entry point; review delegation and brief users. Microsoft requires a Microsoft Copilot licence for reading shared or delegate mailbox items.
 impact: Medium. Shared mailbox members and delegates who use classic Outlook notice it: typically service desks, assistants and team inboxes.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure, DLP bullet / applicability: Sensitivity-label DLP can prevent items from being used in Copilot and Copilot Chat responses, with no E5 licensing qualification stated. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to the DLP bullet: 'Your tenant must have an E5 licence to configure this sensitivity-label DLP control.' Keep the existing citation to https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope / record: Roadmap item 554936 covers the corresponding shared/delegate mailbox capability on the Web platform. | Found: 554936: "title": "Outlook: Copilot Chat available in shared and delegate mailboxes"; "platforms": [ "Web" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=554936 to sources, titled 'Outlook: Copilot Chat available in shared and delegate mailboxes', with kind 'roadmap'.
 -->

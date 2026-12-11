@@ -1,0 +1,455 @@
+{
+  "slug": "sharepoint-onenote-usage-inclusion-in-sharepoint-site-analytics",
+  "roadmapId": 537285,
+  "title": "SharePoint: OneNote notebook usage counted in site usage analytics",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "2 blocking findings (claims 25, 34)"
+    ]
+  },
+  "counts": {
+    "claims": 34,
+    "confirmed": 30,
+    "unconfirmed": 3,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 2,
+    "minor": 3
+  },
+  "summary": "Hold: the blanket licensing requirement omits Microsoft's qualification for users within the organization, and notebook-title visibility is presented as following site access without evidence about item permissions. The roadmap facts match, but the cited support article still lists .one files as excluded; that disagreement needs to be disclosed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; front matter: products, roadmapId",
+      "type": "record",
+      "claim": "This is SharePoint roadmap item 537285, concerning OneNote usage inclusion in SharePoint site analytics.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 537285, \"title\": \"SharePoint: OneNote usage inclusion in SharePoint site analytics\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The launched change includes usage from OneNote (.one) files in Unique viewers.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this release, usage from OneNote files (.one) in SharePoint will be included in SharePoint site analytics metrices \"Unique viewers\" and \"Site visits\".",
+      "severity": "minor",
+      "fix": "Add: 'The launched roadmap item says .one usage is included, but the linked Microsoft Support article still lists .one among excluded extensions as of December 2026.' Cite https://support.microsoft.com/en-us/office/view-usage-data-for-your-sharepoint-site-2fa8ddc2-c4b3-4268-8d26-a772dc55779e. Qualify Scope's excluded-file statement with this same disagreement rather than implying the sources agree."
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The change includes usage from OneNote (.one) files in Site visits.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this release, usage from OneNote files (.one) in SharePoint will be included in SharePoint site analytics metrices \"Unique viewers\" and \"Site visits\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope",
+      "type": "record",
+      "claim": "A heavily used OneNote file can appear in popular content for the last seven days.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will also see OneNote files appear in the popular content section if a OneNote file is heavily used in the last 7 days.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap target is February CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap publishes no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-01T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-01T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "OneNote usage inclusion arrives on as part of the release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this release, usage from OneNote files (.one) in SharePoint will be included in SharePoint site analytics metrices \"Unique viewers\" and \"Site visits\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes inclusion as part of the release and mentions no administrator step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this release, usage from OneNote files (.one) in SharePoint will be included in SharePoint site analytics metrices \"Unique viewers\" and \"Site visits\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Site usage is opened from a site's settings gear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
+      "quote": "To view usage data for your site, select the settings gear and then select Site usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment; Scope; Governance controls; rationale: risk",
+      "type": "role",
+      "claim": "Site admins, owners, members and visitors can view site usage data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
+      "quote": "Site admins, owners, members, and visitors can view site usage data, which includes a list of popular files on the sites.",
+      "severity": "minor",
+      "fix": "Add the qualification from the already-cited support article: 'Guest users with Site Owner permissions will not have access to site analytics or site usage data.' Source: https://support.microsoft.com/en-us/office/view-usage-data-for-your-sharepoint-site-2fa8ddc2-c4b3-4268-8d26-a772dc55779e."
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Site usage includes a list of popular files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
+      "quote": "Site admins, owners, members, and visitors can view site usage data, which includes a list of popular files on the sites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The popular files list can be sorted by visits or unique visitors.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
+      "quote": "You can sort the list of popular files and agents by visits or unique visitors.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the OneNote usage inclusion change itself.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"view usage data for your SharePoint site\" \"OneNote\"'; 'SharePoint site usage analytics OneNote default enabled automatically'; opened Monitor agent usage, the site usage support article and Graph itemAnalytics. No Learn description of the OneNote change was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap links to the SharePoint site usage support article for excluded file types.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Refer to the more information link to learn more about the list of excluded file types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "The change opens no new access to notebook content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneNote usage inclusion site analytics 537285 permissions content access changes'; opened Monitor agent usage and View usage data for your SharePoint site. Neither states the content-access guarantees of this OneNote change.",
+      "severity": "major",
+      "fix": "Replace 'The effect is on numbers, not on access' with 'The roadmap describes a change to usage reporting.' Replace 'it opens no new access to notebook content' in the risk rationale with 'the roadmap describes usage inclusion, not a change to notebook permissions'."
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item describes no new permission, role or sign-in requirement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this release, usage from OneNote files (.one) in SharePoint will be included in SharePoint site analytics metrices \"Unique viewers\" and \"Site visits\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The feature takes no action on content.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: '\"SharePoint\" \"OneNote\" \"site analytics\" \"modify\"'; opened Monitor agent usage and View usage data for your SharePoint site. The roadmap describes counting usage but no source explicitly states a no-content-action guarantee.",
+      "severity": "major",
+      "fix": "Replace the Autonomy & actions bullet with 'The roadmap describes counting OneNote usage and displaying popular files; it describes no action on notebook content.'"
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model, licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Site and hub analytics and site usage reports are included across plans that include SharePoint and SharePoint standalone plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... Site and hub analytics ... Site usage reports",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because site and hub analytics is included in SharePoint plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+      "quote": "Unless otherwise noted, the following table lists the major features available across all plans ... that include SharePoint, and all SharePoint standalone plans. ... Site and hub analytics",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Users need a licence that includes SharePoint to access SharePoint at all.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/sharepoint/external-sharing-overview",
+      "quote": "Because these guests don't have a license in your organization, they're limited to basic collaboration tasks: ... They can also view, add, update, and delete list items and files.",
+      "severity": "blocker",
+      "fix": "Replace the sentence with the cited service description's qualified statement: 'To access SharePoint, users in your organization need to be assigned a license that includes SharePoint.' The organizational qualification must not be dropped or replaced by 'at all'."
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing requirement or add-on specific to OneNote usage counting is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneNote site usage analytics licensing meter add-on price'; opened the SharePoint service description, including Available plans and Sites features. No OneNote-usage-counting licence or add-on was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is published for this OneNote analytics change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneNote site usage analytics licensing meter add-on price'; read the service description and search excerpts for pay-as-you-go pricing and billing meters. Those meters concern other services, not OneNote inclusion in site usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].ui; controls[0].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or site UI or automation switch to exclude OneNote files from site usage analytics is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint site usage analytics disable setting admin center exclude OneNote files'; searched Set-SPOTenant and Set-SPOSite references for analytics, OneNote and file exclusions; opened site usage, Teams analytics and Graph references. No matching switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -DisableVivaConnectionsAnalytics governs analytics for the SharePoint app in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-analytics",
+      "quote": "Use the following steps to disable the SharePoint app in Teams analytics feature using PowerShell. ... Run Set-SPOTenant -DisableVivaConnectionsAnalytics $True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "GET /sites/{site-id}/analytics/lastSevenDays retrieves a site's activity statistics.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/itemanalytics-get?view=graph-rest-1.0",
+      "quote": "GET /sites/{site-id}/analytics/lastSevenDays",
+      "severity": "minor",
+      "fix": "Make the API version explicit as required by the standard: 'GET /v1.0/sites/{site-id}/analytics/lastSevenDays'. The cited reference is the v1.0 reference."
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The cited Get itemAnalytics operation reads statistics rather than changing a setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/itemanalytics-get?view=graph-rest-1.0",
+      "quote": "Get itemAnalytics about the views that took place under this resource. The itemAnalytics resource is a convenient way to get activity stats for allTime and the lastSevenDays.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Open questions: Graph itemAnalytics",
+      "type": "absence",
+      "claim": "Whether Graph site itemAnalytics includes the new OneNote activity is not established by the reference.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneNote site analytics itemAnalytics lastSevenDays historical activity inclusion'; opened Get itemAnalytics and itemAnalytics resource type. They document site statistics and time ranges, not OneNote inclusion or parity with Site usage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Open questions: usage history",
+      "type": "absence",
+      "claim": "Whether earlier OneNote activity was added to usage history is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneNote site analytics itemAnalytics lastSevenDays historical activity inclusion'; opened the site usage support article and Graph itemAnalytics reference and read the roadmap. None states whether this change backfills earlier OneNote activity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; Governance controls",
+      "type": "role",
+      "claim": "Who sees a notebook's name in popular content follows who has access to the site.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'SharePoint OneNote site usage analytics popular content permissions security trimmed notebook names'; opened Monitor agent usage and the site usage support article. Access to Site usage is documented, but visibility of each OneNote title regardless of item permissions is not.",
+      "severity": "blocker",
+      "fix": "Remove 'so who sees a notebook's name in popular content follows who has access to the site' from Governance controls. Replace Why it matters' assertion that a name can be shown to everyone who can open Site usage with 'The roadmap says busy OneNote files can appear in popular content; it does not explain how item permissions affect title visibility.' Keep the existing advice to test with a visitor account and the corresponding open question."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T17:08:33.909Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=537285",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://support.microsoft.com/en-us/office/view-usage-data-for-your-sharepoint-site-2fa8ddc2-c4b3-4268-8d26-a772dc55779e",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/monitor-agent-usage",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/sharepoint-online-service-description/sharepoint-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/itemanalytics-get?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/sharepoint-app-in-teams-analytics",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

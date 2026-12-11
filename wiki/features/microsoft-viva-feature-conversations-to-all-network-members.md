@@ -81,19 +81,23 @@ changes:
     note: "Corrected: the page now gives Microsoft Support's description of where featured conversations appear and both audience choices, and drops an unchecked Graph removal call."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected the cost rationale: it no longer says users need the Viva Engage Core licence without qualification, and now says Viva Engage Core is bundled with Microsoft 365 plans such as Microsoft 365 Enterprise."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "27bdaceaf1a4393614884c95a38d9878"
+  contradicted: 0
+  attempts: 0
+  hash: "ac8d99b1a06d74ce599e5608309203b7"
 ---
 
 ## What's changing
@@ -178,14 +182,12 @@ Microsoft Learn documents no tenant or network setting that turns off featuring 
 
 <!-- rationale
 risk: Low. The option applies to conversations in public communities, and Microsoft Learn lists featuring conversations as a permission of the Corporate Communicator role, which administrators assign.
-cost: Low. The cost shown by the sources is administrator time to review role holders; users need the Viva Engage Core licence, and no licence specific to this option is published.
+cost: Low. The cost shown by the sources is administrator time to review role holders; Viva Engage Core is bundled with Microsoft 365 subscription plans such as Microsoft 365 Enterprise, and no licence specific to this option is published.
 impact: Medium. Corporate communicators gain a choice of audience; when they pick all network members, people outside the community are the intended audience of the featured conversation.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] rationale: cost / licensing: Users need the Viva Engage Core licence without qualification. | Found: If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience. If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license. a Viva Engage Core Service Plan. | Fix: Replace the cost rationale with: 'Low. The cost shown by the sources is administrator time to review role holders; Viva Engage Core is bundled with Microsoft 365 subscription plans such as Microsoft 365 Enterprise, and no licence specific to this option is published.' | Source: https://learn.microsoft.com/viva/engage/setup
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members | Fix: Keep the call unchanged and add to controls[0].note: 'The request body identifies the assignee with userId, the user's Microsoft Entra ID.' The property is documented at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members "user@odata.bind": "https://graph.microsoft.com/v1.0/users('e8d9f6a2-1c34-4b7a-9f11-2a4d8b7c9e01')" | Fix: Keep the call unchanged. Append to controls[0].note: "The request body identifies the assignee with user@odata.bind, as shown in the reference example." The example is at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
 -->

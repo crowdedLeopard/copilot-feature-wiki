@@ -1,0 +1,676 @@
+{
+  "slug": "outlook-import-emails-from-pst-file-to-mailbox-in-new-outlook-for-windows-485739",
+  "roadmapId": 485739,
+  "title": "Outlook: import email from .pst files into the mailbox in new Outlook for Windows (Worldwide)",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 37)"
+    ]
+  },
+  "counts": {
+    "claims": 48,
+    "confirmed": 46,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the licensing scope leaves out Microsoft's documented allowance for secondary Business Basic or E1 accounts when another account licenses the desktop app. The import controls, default policy, navigation paths and release dates are supported; a checklist instruction also names a registry control missing from the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "record",
+      "claim": "This update lets users import email from Outlook Data Files (.pst) into a mailbox in new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "With this update of support for .pst files (a.k.a. Outlook Data File) in the new Outlook for Windows, users will be able to import emails from .pst file to mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "Roadmap item 485739 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; front matter: clouds; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-03-30T23:00:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-30T23:00:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The release notes record PST email import on 20 March 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## March 20, 2026\nYou can now import email from PST files in Settings > Files > Import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: impact",
+      "type": "admin-path",
+      "claim": "Users start PST email import in new Outlook at Settings > Files > Import.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now import email from PST files in Settings > Files > Import.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The 12 June 2026 release note says PST import supports all item types, including calendar events, contacts and tasks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "## June 12, 2026\nPST import now supports all item types, including calendar events, contacts, and tasks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "PST support is enabled by default, supporting the on default state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Outlook Data File (.pst) support is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What's changing; Why it matters",
+      "type": "default",
+      "claim": "OutlookDataFile defaults to Allow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].governs; What's changing",
+      "type": "behaviour",
+      "claim": "Allow permits users to open .pst files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value. Users can open .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, and copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "summary; What's changing; Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Allow permits import from .pst files into Exchange Online mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "If you run the Set-OwaMailboxPolicy cmdlet to set the OutlookDataFile parameter to Allow, which is the default value, Exchange Online policy normally allows users to open, import, export, and copy items to and from PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].governs; What's changing",
+      "type": "behaviour",
+      "claim": "Allow permits export from a mailbox into a .pst file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value. Users can open .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, and copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].governs; What's changing",
+      "type": "behaviour",
+      "claim": "Allow permits copying items to and from .pst files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value. Users can open .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, and copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].api; summary; Risk assessment: Data exposure; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -OutlookDataFile Deny blocks import and also blocks opening new PSTs, export and copying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Deny: Users can't open new .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, or copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no Exchange admin center setting for OutlookDataFile at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'OutlookDataFile PST import Exchange admin center UI setting' and '\"OutlookDataFile\" \"admin center\"'; opened policy-management, control-pst-use, configure-outlook-web-app-mailbox-policy-properties and Set-OwaMailboxPolicy on Learn. No OutlookDataFile admin UI documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; What's changing; Risk assessment: Security & identity; rationale: risk",
+      "type": "applicability",
+      "claim": "New Outlook enforces the OutlookDataFile mailbox policy of the primary account only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "The new Outlook for Windows only enforces the OutlookDataFile mailbox policy of the primary account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Scope: Configuration",
+      "type": "availability",
+      "claim": "The OutlookDataFile parameter is available only in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "### -OutlookDataFile\nApplicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; controls[1].governs; Scope: Configuration",
+      "type": "applicability",
+      "claim": "The Outlook on the web mailbox policy assigned to a mailbox controls that user's new Outlook experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "The Outlook on the web mailbox policy (formerly known as an Outlook Web App mailbox policy) that's assigned to a mailbox controls the Outlook on the web and new Outlook for Windows experience for the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Policy assignment is at Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "In the EAC, go to Recipients > Mailboxes.\nIn the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section.\nIn the Outlook web app mailbox policy box, start typing the name of the policy, and then select it from the results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance guidance: At rollout",
+      "type": "command",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns a mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Use Exchange Online PowerShell to apply an Outlook on the web mailbox policy to a mailbox\nSet-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].note; Scope: Configuration",
+      "type": "role",
+      "claim": "Applying policies requires the permissions referenced by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[2].ui; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The primary-account requirement is at Microsoft Intune admin center > Apps > Policies for Microsoft 365 apps > Require the Primary Account to match the Windows signed-in account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Navigate to the Microsoft Intune admin center.\nSelect Apps > Policies for Microsoft 365 apps.\nSelect the Require the Primary Account to match the Windows signed-in account policy and configure it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "The registry equivalent sets outlookforwindowsprimaryaccountmustmatchdevicesigninaccount to 1 under HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Navigate to HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\outlook.\nSet the value of the outlookforwindowsprimaryaccountmustmatchdevicesigninaccount parameter to 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "If the primary-account policy is not configured, users are unrestricted in their choice of primary account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "If you disable or don't configure this policy setting, users aren't restricted in their choice of Primary Account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The primary-account policy uses OneAuth and requires Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "This feature uses OneAuth. Therefore, Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].governs; Risk assessment: Security & identity; Governance guidance: Before rollout",
+      "type": "applicability",
+      "claim": "Microsoft says administrators must require the primary account to match Windows sign-in to ensure the organisation's OwaMailboxPolicy is respected on managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "To ensure that your organization’s OwaMailboxPolicy is being respected in new Outlook on managed devices, administrators must set the policy to require that new Outlook’s primary account matches the account used to sign in to Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "The DisablePST and PSTDisableGrow registry controls are intended for classic Outlook rather than as supported controls for new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "The Group Policy (GPO) and the Office Customization Tool (OCT) registry keys that are described in this article are intended to control PST behavior in classic Outlook for Windows only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "OutlookDataFile is the only supported way to control or restrict PST access in new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "The only supported way to control or restrict access to PST files in new Outlook is to set the OwaMailboxPolicy OutlookDataFile parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "New Outlook relies on classic Outlook's MAPI components to interact with PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "This is because new Outlook for Windows currently relies on classic Outlook's MAPI components to interact with PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "PSTDisableGrow set to 1 might override Exchange Online policy for PST actions in new Outlook in some situations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "However, if the PSTDisableGrow registry entry is set to 1, it might override the Exchange Online policy for PST file actions in new Outlook clients, in some situations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "command",
+      "claim": "Microsoft advises leaving PSTDisableGrow and PSTDisableGrowAllowAuthenticodeOverrides unset or at 0 when allowing full PST use.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "If you intend to allow users to fully manage PST files in new Outlook, set the OutlookDataFile parameter to Allow, and ensure that the legacy registry keys, PSTDisableGrow and PSTDisableGrowAllowAuthenticodeOverrides, are either not configured, or are set to their default value (0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model reflects the product's existing desktop-app entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Scope: Users; Cost and licensing: Licence; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The accounts in scope are accounts licensed for the desktop Microsoft 365 apps, without the secondary-account qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
+      "severity": "blocker",
+      "fix": "Qualify the desktop-app entitlement statements in Scope, Cost and licensing, licensing.notes and the cost rationale: 'New Outlook requires a qualifying desktop-app licence on at least one added account. Once such an account is added, secondary accounts with licences such as Business Basic or E1 can also be added.' Retain the separate frontline restriction. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options."
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Microsoft 365 frontline accounts must use web and mobile Outlook rather than new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo.\nUsers with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "The cited release notes and licensing page publish no separate licence, meter or charge for PST import.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"PST\" \"license\" \"import\"', '\"new Outlook\" \"PST\" \"pricing\"'; opened learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options and learn.microsoft.com/officeupdates/release-notes-outlook-new. Neither specifies a separate PST-import charge or licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-OwaMailboxPolicy retrieves mailbox policies and their settings for review.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "To view an Outlook on the web mailbox policy, use the following syntax:\nGet-OwaMailboxPolicy [-Identity \"<Policy Name>\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance guidance: After rollout",
+      "type": "command",
+      "claim": "Get-CasMailbox can verify mailbox OwaMailboxPolicy assignments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Get-CasMailbox -Identity \"<MailboxIdentity>\" | Format-List OwaMailboxPolicy\nGet-CasMailbox -ResultSize unlimited | Format-Table Name,OwaMailboxPolicy -Auto",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook for Windows rather than being independently enabled in each.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls; Governance guidance: Before rollout; Open questions",
+      "type": "behaviour",
+      "claim": "Among the six documented OutlookDataFile values, Deny is the value whose restriction explicitly includes import; there is no documented import-only blocking value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Valid values are:\nAllow\nNoExport\nNoExportNoGrow\nNoExportNoOpen\nNoExportNoOpenNoGrow\nDeny: Users can't open new .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, or copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "Microsoft does not document this PST import capability as automatically starting imports on its own.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"import\" \"automatically\" \"PST\"'; opened release-notes-outlook-new, policy-management and control-pst-use on Learn. Notes document Settings > Files > Import; no automatic import found. Scheduled PST exports are a different operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "Roadmap item 485740 covers the same PST email-import feature for GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "485740: \"title\": \"Outlook: Import emails from PST file to mailbox in new Outlook for Windows\"; \"clouds\": [ \"GCC\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The GCC item 485740 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "485740: \"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The GCC item 485740 has a target of April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "485740: \"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: At rollout; controls",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to check PSTDisableGrow, but that registry control has no controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check managed devices for PSTDisableGrow set to 1 where you intend to allow .pst use.\nThe three controls rows cover OutlookDataFile, mailbox-policy assignment and primary-account matching, not PSTDisableGrow.",
+      "severity": "minor",
+      "fix": "Remove the At rollout checklist bullet beginning 'Check managed devices for PSTDisableGrow set to 1'. The documented registry interaction can remain in Risk assessment and Governance controls without adding a control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T17:08:32.046Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 1,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=485739",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can import from, open, export to and copy to or from .pst files in new Outlook",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Outlook on the web mailbox policy, and so which .pst setting, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Email apps & mobile devices",
+          "Manage email apps settings",
+          "Outlook web app mailbox policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Outlook on the web mailbox policy, and so which .pst setting, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "token": "Set-CasMailbox",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether new Outlook's primary account must match the Windows signed-in account, so the organisation's policy is enforced",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Policies for Microsoft 365 apps",
+          "Require the Primary Account to match the Windows signed-in account"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether new Outlook's primary account must match the Windows signed-in account, so the organisation's policy is enforced",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "token": "Registry: set",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -5,7 +5,7 @@ slug: "administrative-units"
 summary: "Administrative units are Microsoft Entra ID containers of users, groups or devices. Roles scoped to a unit, in Entra or in Purview role groups, let regional or departmental administrators manage only those members."
 created: "2026-11-27"
 updated: "2026-12-11"
-version: 4
+version: 5
 tags: ["administrative-units","entra-id","purview","role-groups","delegation","least-privilege","dlp","adaptive-scopes","microsoft-graph"]
 covers: []
 sources:
@@ -131,18 +131,22 @@ changes:
     note: "Re-checked against Microsoft Learn. Added which group types restricted management units accept, the 30-minute removal of protections on deletion, that Graph application permissions don't reach them, and that guests and service principals need tenant-wide read to use a unit-scoped role."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 124 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-11"
+    note: "Removed the unsupported statement that administrative units have no meter; Microsoft's licensing pages list prerequisites but do not say whether a meter exists."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 120 statements not yet confirmed"
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 124
-  confirmed: 123
-  unconfirmed: 1
+  claims: 120
+  confirmed: 120
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "602ca4cf4195d0390d24032e6e3f8287"
+  attempts: 0
+  hash: "ebfb59c798d6d27c213f4ecaa9c741e5"
 ---
 
 ## What it is
@@ -170,7 +174,7 @@ The scope covers management, not sight of the directory: units don't prevent mem
 
 **Microsoft Entra ID.** Creating administrative units is available with Microsoft Entra ID Free. Each administrator assigned directory roles over a unit's scope needs a Microsoft Entra ID P1 licence, and each member a Free licence. Where a unit uses dynamic membership rules, each member needs P1. Restricted management units carry the same P1-per-administrator, Free-per-member requirement.
 
-**Microsoft Purview.** Microsoft's page on administrative units in Purview lists Microsoft Entra ID P1 or P2 licensing as a prerequisite, together with one of: Microsoft 365 E5/A5/G5; Microsoft 365 E5/A5/G5/F5 Compliance or F5 Security & Compliance; Microsoft 365 E5/A5/G5/F5 Information Protection & Governance; or Microsoft 365 E5/A5/F5 Insider Risk Management. The `New-DlpCompliancePolicy` reference also states that administrative units are available only in Microsoft Entra ID P1 or P2. The Purview page does not say which users the Entra licence is counted for. There is no meter.
+**Microsoft Purview.** Microsoft's page on administrative units in Purview lists Microsoft Entra ID P1 or P2 licensing as a prerequisite, together with one of: Microsoft 365 E5/A5/G5; Microsoft 365 E5/A5/G5/F5 Compliance or F5 Security & Compliance; Microsoft 365 E5/A5/G5/F5 Information Protection & Governance; or Microsoft 365 E5/A5/F5 Insider Risk Management. The `New-DlpCompliancePolicy` reference also states that administrative units are available only in Microsoft Entra ID P1 or P2. The Purview page does not say which users the Entra licence is counted for.
 
 ## Risks and limits
 
@@ -222,10 +226,8 @@ Creating restricted management units, changing their members and changing roles 
 - Will Microsoft document a PowerShell or Graph operation for assigning units to Purview role-group members, or for SharePoint site queries? Not yet documented at the time of writing (December 2026).
 - When does administrative unit support for the Microsoft Copilot, Copilot Chat, and Copilot Cowork DLP location leave preview?
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing / cost: There is no meter. | Found: Searched: Microsoft Entra Purview administrative units pricing meter charge. Read Entra administrative units and Purview administrative units licensing sections and Purview billing-model search excerpts. None states that administrative units have no meter. | Fix: Delete 'There is no meter.' The licensing sections document prerequisites but do not state that no meter exists.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What it is: In Microsoft Purview; Why it matters / applicability: In supporting Purview solutions, unit assignments restrict visibility and management permissions to the assigned units' members. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: Qualify the broad visibility statement with: 'This does not scope every permission: the Insider Risk Management permissions table lists Content explorer access for scoped Insider Risk Management and Investigator roles as unrestricted.' The exception is documented at https://learn.microsoft.com/purview/insider-risk-management-permissions, under 'Effect of admin unit scoping on Insider Risk Management roles'. | Source: https://learn.microsoft.com/purview/purview-admin-units
+- [supported, minor] What it is: In Microsoft Purview / applicability: In the supporting Purview solutions, visibility and management permissions are restricted to members of assigned units. | Found: Microsoft Purview solutions that support administrative units restrict visibility and management permissions to members of the assigned unit. | Fix: Qualify the general sentence, which the cited overview supports, with: 'In Insider Risk Management, administrative units do not scope Content explorer access, global settings or notice templates.' The task-by-role table at https://learn.microsoft.com/purview/insider-risk-management-permissions#effect-of-admin-unit-scoping-on-insider-risk-management-roles marks those capabilities Unrestricted; this more specific qualification prevents the overview being read as a boundary around every permission. | Source: https://learn.microsoft.com/purview/purview-admin-units
 -->

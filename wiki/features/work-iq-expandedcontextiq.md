@@ -59,7 +59,7 @@ sources:
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block"
     kind: "learn"
 videos: []
-related: ["work-iq","work-iq-agent-policy-governance","work-iq-federated-connectors"]
+related: ["work-iq"]
 controls:
   - governs: "Tenant-wide switch for the new agent, skill and source choices in the Context IQ menu"
     scope: "tenant"
@@ -79,7 +79,7 @@ controls:
     note: "The block operation is preview, requires a Microsoft Agent 365 licence and delegated CopilotPackages.ReadWrite.All permission, and is not supported for production use."
 confidence: "medium"
 created: "2026-11-18"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2026-09-29T23:05:21"
 changes:
   - date: "2026-11-18"
@@ -110,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-11"
+    note: "Corrected after verification: blocking an agent created in SharePoint or Microsoft Foundry only affects its availability in Copilot Chat; the inventory path now includes the Registry tab."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+version: 6
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 5
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 79
-  confirmed: 78
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e3d4ac892c85622b10f5b142300d7317"
+  contradicted: 0
+  attempts: 0
+  hash: "eae7850f3dbdcca75b65581e1d869aeb"
 ---
 
 ## What's changing
@@ -177,7 +181,7 @@ The record gives release phases of General Availability and Preview, with a prev
 
 ### Before rollout
 
-- Take stock of the agents users can reach today by reading the Agents > All agents list in the Microsoft 365 admin center, so you know what could appear in a menu.
+- Take stock of the agents users can reach today by reading the Agents > All agents > Registry list in the Microsoft 365 admin center, so you know what could appear in a menu.
 - Block any agent you do not want users to select, using the Block action in the agent's details pane (see the controls table).
 - Brief the Copilot champions and service desk that the prompt menu is planned to offer more choices, and that the details are not yet published.
 - Ask your Microsoft account team to confirm how blocked agents appear in the menu and whether it follows the Work IQ setting.
@@ -206,7 +210,7 @@ The record gives release phases of General Availability and Preview, with a prev
 
 Microsoft Learn documents no tenant switch for the Context IQ menu or for its agent, skill or source choices at the time of writing (November 2026), so the first row has no path or call. The only user-level control the support article describes is the **Work IQ** button at the top right of the chat page: with it on, users can reference people, files, meetings and emails, and with it off only files.
 
-The agent row is a general control. The Manage agents page says members of an organisation can only access the agents the administrator has allowed, and the block action covers any agent in the list. Blocking restricts access to the selected agent across the organisation, preventing users from using it. The block call in the row is a preview operation documented on its own page. The registry overview labels its inventory API preview, while the List packages reference documents `GET /v1.0/copilot/admin/catalog/packages` as well as a beta version; its production-use warning is attached to beta. The API works with the AI Admin Role. The Package Management API requires a Microsoft Agent 365 licence and CopilotPackages.Read.All permission (or CopilotPackages.ReadWrite.All).
+The agent row is a general control. The Manage agents page says members of an organisation can only access the agents the administrator has allowed, and the block action covers any agent in the list. Blocking restricts access to the selected agent across the organisation; for agents created using SharePoint or Microsoft Foundry, it only affects availability in Microsoft Copilot Chat. The block call in the row is a preview operation documented on its own page. The registry overview labels its inventory API preview, while the List packages reference documents `GET /v1.0/copilot/admin/catalog/packages` as well as a beta version; its production-use warning is attached to beta. The API works with the AI Admin Role. The Package Management API requires a Microsoft Agent 365 licence and CopilotPackages.Read.All permission (or CopilotPackages.ReadWrite.All).
 
 Business Applications in Work IQ has its own tenant setting in the Microsoft 365 admin center, named **Business Applications data in Work IQ available to Copilot**, which governs whether Power Apps and Dynamics 365 data can be used in Microsoft 365 Copilot Chat. Microsoft has not said whether it governs Context IQ choices. See [Work IQ](/concepts/work-iq/) and the page [Business Applications in Work IQ default settings](https://learn.microsoft.com/power-platform/admin/business-applications-work-iq/default-settings).
 
@@ -222,12 +226,4 @@ Business Applications in Work IQ has its own tenant setting in the Microsoft 365
 risk: Medium. The roadmap says users will select more agents, skills and content sources in the prompt, but Microsoft has not described which of them appear, the default, or a switch for the menu.
 cost: Low. No separate charge for the new menu interaction is published; the known indirect costs are admin and communication time. Existing agent usage remains subject to published licensing and billing rules.
 impact: Medium. It changes the prompt box in Copilot Chat on the web for users who compose prompts, but the roadmap does not say which licensed or unlicensed users get the new choices.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph beginning 'The agent row is a general control' / applicability: Blocking restricts access to the selected agent across the organisation, preventing users from using it, without qualification by agent type or host. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Replace 'Blocking restricts access to the selected agent across the organisation, preventing users from using it.' with 'Blocking restricts access to the selected agent across the organisation; for agents created using SharePoint or Microsoft Foundry, it only affects availability in Microsoft Copilot Chat.' The qualification is documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Administrators can take stock of agents through Agents > All agents in the Microsoft 365 admin center. | Found: In the left navigation pane, select **Agents** > **All Agents** > **Registry**. | Fix: In the first Before rollout bullet, replace 'Agents > All agents list' with 'Agents > All agents > Registry list', following https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview. The omitted Registry tab is the inventory view. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
 -->

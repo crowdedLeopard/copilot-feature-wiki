@@ -58,19 +58,23 @@ changes:
     note: "Corrected after the independent check: reworded the roadmap description attribution, the data and spending statement, the autonomy bullet and the roles line; added roadmap item 554925 to sources."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 40 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected after the independent check: replaced \"There is nothing to configure\" with a dated statement that Microsoft Learn documents no feature-specific admin setting for gallery size."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
-  unconfirmed: 1
+  claims: 42
+  confirmed: 42
+  unconfirmed: 0
   contradicted: 0
-  attempts: 2
-  hash: "8824afa21159221a69422846fffb5818"
+  attempts: 0
+  hash: "0e285edc15d7ad8afa7ceeb13320c85c"
 ---
 
 ## What's changing
@@ -139,7 +143,7 @@ The resizable gallery is a view inside Teams meetings. No licence, add-on or pri
 </tbody>
 </table>
 
-There is nothing to configure. The audio and video section of a Teams meeting policy lists Mode for IP audio, Mode for IP video, Video conferencing, Media rate (Kbps) and Participants can use video effects; none of them concerns gallery size. The Set-CsTeamsMeetingPolicy reference's one gallery-related parameter, -AllowAvatarsInGallery, governs avatars in the Gallery view, not its size.
+Microsoft Learn documents no feature-specific admin setting for gallery size at the time of writing (December 2026). The audio and video section of a Teams meeting policy lists Mode for IP audio, Mode for IP video, Video conferencing, Media rate (Kbps) and Participants can use video effects; none of them concerns gallery size. The Set-CsTeamsMeetingPolicy reference's one gallery-related parameter, -AllowAvatarsInGallery, governs avatars in the Gallery view, not its size.
 
 ## Open questions
 
@@ -152,10 +156,4 @@ There is nothing to configure. The audio and video section of a Teams meeting po
 risk: Low. The change is to the size of the video gallery in a meeting that is already showing people's video; the roadmap describes no new data, sharing or permission.
 cost: Low. Meetings are part of the Teams plans listed in the Teams service description; the only cost the sources show is the time to tell users and update guidance.
 impact: Low. Meeting users notice an option they can choose to use while content is shared; the roadmap does not describe a change to the default meeting layout.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Governance controls: opening sentence after table / absence: There is nothing to configure. | Found: Searched: Teams resizable gallery admin setting role Set-CsTeamsMeetingPolicy; "Teams" "gallery" "resize" "policy". Read meeting-policies-audio-and-video; searched settings-policies-reference and Set-CsTeamsMeetingPolicy. No source states there is no configuration. | Fix: Replace 'There is nothing to configure.' with 'Microsoft Learn documents no feature-specific admin setting for gallery size at the time of writing (December 2026).' The searches support a documentation gap, not an absolute statement that no configuration exists.
 -->

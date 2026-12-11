@@ -68,18 +68,20 @@ changes:
     note: "New briefing: chat-centred Create on iPhone and iPad, launched; no Create switch documented, Intune app protection for the Microsoft Copilot app on iOS noted."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 46 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-03"
+  status: "held"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 46
-  confirmed: 44
+  confirmed: 43
   unconfirmed: 1
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "68ff096895c98759c65ee8d606a800a4"
 ---
 
@@ -167,10 +169,12 @@ cost: Low. Copilot Chat in the Microsoft Copilot app is included with eligible M
 impact: Medium. Anyone who uses Create in the Microsoft Copilot app on iPhone or iPad sees a different, prompt-first way to start a document.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph; Why it matters; Risk assessment: Change & support; Governance guidance / behaviour: The chat prompt replaces previous Create screens used to start documents. | Found: Searched: '"Create" "Copilot" "iPhone" "previous"' and '"Create" "iPhone" "documents" "Copilot" "chat-centered"'; opened 2025 Copilot release notes and searched for 'Create experience', 'chat.centered', 'describe the document' and '500632'; no matching history. | Fix: Remove 'rather than through the previous Create screens' from What's changing. Replace 'Expect questions from users who learned the earlier Create screens' with 'Expect questions about the prompt-first flow'; remove the 'Users who know the earlier Create screens' sentence in Change & support; replace the At rollout screenshot bullet with 'Update mobile how-to guides to describe the prompt-first flow.'
+- [unsupported, major] What's changing; Why it matters; Risk assessment: Change & support; Governance guidance / behaviour: The chat prompt replaces previous Create screens used to start documents. | Found: Searched: '"Create" "Copilot" "iPhone" "previous"' and '"Copilot" "Create" "iPhone" "documents" "chat-centered"'; opened 2025 release notes and searched Create screens, Create experience, chat.centered, describe the document and 500632; no matching history. | Fix: Remove 'rather than through the previous Create screens'. Replace 'Expect questions from users who learned the earlier Create screens' with 'Expect questions about the prompt-first flow'. Replace the Change & support bullet with 'Other platforms are not part of this roadmap item.' Replace the screenshot bullet with 'Update mobile how-to guides to describe the prompt-first flow.'
+- [contradicted, blocker] Risk assessment: Data exposure, first bullet / behaviour: Copilot Chat (Basic) uses organisational content only when the user provides it with the prompt. | Found: Use Copilot Chat in select Microsoft 365 apps like Teams and Outlook with content you have open. In this context, Copilot Chat is aware of your open content and can use it instead of requiring you to copy and paste information or upload a file. | Fix: Replace 'the Copilot overview says Copilot Chat (Basic) uses organisational content only when the user provides it with the prompt' with 'the Copilot overview says Copilot Chat (Basic) can use organisational content explicitly provided with a prompt'. The same section also lists open-app content and pay-as-you-go work-data agents, so do not present prompt-supplied content as its exclusive data source. | Source: https://learn.microsoft.com/copilot/plan/copilot-overview
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The governance checklist's instruction to configure saving org-data copies is represented in the controls table. | Found: Checklist: 'whether users may save copies of org data ... and set that in the app protection policy.' Table: 'Which apps an iOS/iPadOS app protection policy targets'; note: 'Data protection settings are set on later pages'. | Fix: Remove the Before rollout bullet beginning 'Decide, for unmanaged iPhones and iPads'. It directs readers to set Save copies of org data, but the table only documents app targeting; retain the existing After rollout instruction to test document classification.
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: App targeting is reached in Microsoft Intune admin center through Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to. | Found: Select Apps > Protection. ... Select Create policy and select either iOS/iPadOS or Android. ... On the Basics page ... Select Next to display the Apps page. ... In the Target policy to dropdown box | Fix: Use 'Apps > Protection > Create policy > iOS/iPadOS > Basics > Apps > Target policy to' in controls[1].ui.path and the matching table cell. Basics is a wizard page passed on the documented route; the existing path's selected steps are correct. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist's instruction to configure saving copies of organisational data has a corresponding controls-table row. | Found: Checklist: 'whether users may save copies of org data ... and set that in the app protection policy.' Table: 'Which apps an iOS/iPadOS app protection policy targets'; note: 'Data protection settings are set on later pages'. | Fix: Remove the Before rollout bullet beginning 'Decide, for unmanaged iPhones and iPads'. The table documents app targeting, not the saving restriction that bullet tells administrators to configure; retain the After rollout document-classification test.
 -->

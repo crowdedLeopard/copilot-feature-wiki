@@ -76,10 +76,12 @@ changes:
     note: "New briefing for the desktop roadmap item: Discussion tab comment summary, its licensing tiers and the Copilot controls that apply in Word."
   - date: "2026-12-03"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-03"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -182,8 +184,8 @@ cost: Low. Copilot in Word comes with or without the Microsoft 365 Copilot add-o
 impact: Medium. People who review and discuss documents through comments in Word on desktop will notice the new tab; others see no change.
 -->
 
-<!-- verifier-findings (2026-12-03, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a read-only summary. | Found: Searched: "Word" "Discussion tab" "read-only" resolve edit reply permissions. Read roadmap description and July 22 release notes: both describe summarising open comments, but neither states that the tab or summary is read-only. | Fix: Replace 'The roadmap describes a read-only summary.' with 'The roadmap describes a summary of open comments.'
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The roadmap describes a read-only summary. | Found: Searched: Word Copilot "Discussion" "read-only" resolve edit reply comments; "Discussion tab". Read roadmap and July 22 release notes: both describe summarising open comments, but neither states that the summary is read-only. | Fix: Replace 'The roadmap describes a read-only summary.' with 'The roadmap describes a summary of open comments.'
 -->
