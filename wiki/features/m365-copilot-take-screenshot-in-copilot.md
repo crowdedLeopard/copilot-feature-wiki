@@ -83,15 +83,17 @@ changes:
     note: "Corrected the Purview DLP statements: Microsoft states the check reads only text typed into the prompt and cannot scan files uploaded into prompts; removed the open question on this."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 42 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 42
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0

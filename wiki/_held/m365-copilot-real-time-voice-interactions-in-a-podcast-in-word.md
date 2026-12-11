@@ -80,18 +80,20 @@ changes:
     note: "New briefing: spoken questions during Copilot audio overviews in Word for the web, with the Copilot DLP label control and the missing feature switch."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 36
+  claims: 45
+  confirmed: 41
   unconfirmed: 1
-  contradicted: 2
-  attempts: 0
+  contradicted: 3
+  attempts: 1
   hash: "00e6a37a0886db8b3082ab6a842fe8cb"
 ---
 
@@ -182,11 +184,13 @@ cost: Low. Microsoft publishes no separate charge or meter for this feature, and
 impact: Low. Only people who generate an audio overview in Word for the web and choose to unmute and speak will notice it.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Risk assessment: Data exposure; Governance guidance / applicability: Administrators can use the recommended sensitivity-label DLP rule to exclude labelled files from Copilot in Word processing. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: - **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Retain the DLP control, but qualify controls[0].note, the rendered note, and the Cost and licensing section with: 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' This is a prerequisite for the recommended control, not a stated licence requirement for voice questions. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: rendered table / admin-path: The printed Purview route reaches the Copilot policy location from Data Loss Prevention > Policies > Create policy > Custom > Custom policy. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: The route stops at the correct policy location rather than the label restriction. Add 'Locations >' before its final step and append to the note: 'This route reaches the policy location. In the rule, use Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [unsupported, minor] rationale: risk / behaviour: The voice feature does not reach new data. | Found: Searched: Copilot Word real-time voice interactions admin settings Graph audio overview; Copilot Word audio overview voice questions DLP policy exclusions. Read release-notes and microsoft-365-copilot-privacy; asking about open content does not establish an exclusive data boundary. | Fix: Replace the risk rationale with: 'Low. The documented workflow is for a user to generate an audio overview, unmute and ask a question related to the document content.' Remove 'rather than reaching new data'; the feature entry does not establish that boundary.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional voice capability. | Found: action: "prepare"; defaultState: "user-opt-in"; 'The user opts in each time'; 'Only people who generate an audio overview ... and choose to unmute and speak will notice it.' | Fix: Set action to 'review': this is an optional additional capability that requires the listener to choose it, and no source states that existing document behaviour changes without that choice.
-- [contradicted, minor] Governance guidance: Before rollout, microphone-prompts bullet / consistency: Every control the governance checklist asks readers to check has a controls-table row. | Found: 'Confirm with your browser team that microphone prompts for Word on the web are allowed'; the table contains only a Copilot DLP row and the missing feature-specific switch. | Fix: Remove the Before rollout bullet beginning 'Confirm with your browser team'. It asks readers to check a browser control that has no table row; do not add an unverified control as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls: rendered table / admin-path: The printed Purview route reaches the Copilot DLP policy location. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Set controls[0].ui.path and the rendered route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork'. Add to the note: 'This route reaches the policy location; in the rule, use Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [unsupported, minor] rationale: risk / behaviour: The voice feature does not reach new data beyond the document the user already has open. | Found: Searched: Word audio overview questions data sources document only. Read the 523206 release-note entry and Copilot privacy page. Asking a question related to document content does not establish an exclusive data-source boundary. | Fix: Replace the risk rationale with: 'Low. The documented workflow is for a user to generate an audio overview, unmute and ask a question related to the document content.' Remove the assertion that the feature does not reach new data.
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional voice capability. | Found: action: "prepare"; defaultState: "user-opt-in"; "The user opts in each time"; "Only people who generate an audio overview ... and choose to unmute and speak will notice it." | Fix: Set action to 'review': this optional capability requires the listener to choose it, and no source states that existing document behaviour changes without that choice.
+- [contradicted, minor] Governance guidance: Before rollout, microphone-prompts bullet / consistency: The control the checklist asks the browser team to check appears in the controls table. | Found: "Confirm with your browser team that microphone prompts for Word on the web are allowed"; the controls table contains only a Copilot DLP row and the missing feature-specific switch. | Fix: Remove the Before rollout bullet beginning 'Confirm with your browser team'. It asks readers to check a browser control that has no controls-table row; do not add an unverified control as part of this correction.
 -->

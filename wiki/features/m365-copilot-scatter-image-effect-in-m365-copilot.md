@@ -65,15 +65,17 @@ changes:
     note: "New briefing: the Scatter image effect in the Copilot Chat image editor and Create, with the Copilot image generation setting and the licence note for Create."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 31 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
 version: 1
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 31
+  claims: 38
+  confirmed: 38
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -158,4 +160,10 @@ Changing Copilot settings in the Microsoft 365 admin center needs an appropriate
 risk: Low. The Scatter effect is a visual style users choose to apply to an image they already generated or uploaded; Microsoft describes no new data access or action.
 cost: Low. Microsoft publishes no separate licence or meter for the Scatter effect; the service description ties AI-powered features in the Create module to a Microsoft 365 Copilot licence. The only known cost is telling users and the service desk.
 impact: Low. Only users who open the image editor in Copilot Chat or work in the Create module see the new effect, and they choose whether to use it.
+-->
+
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] summary; What's changing; Scope: Users / behaviour: The app containing Create is called the Microsoft 365 Copilot app. | Found: ### Microsoft 365 Copilot app - **Scatter image effect** [Android, Windows, iOS, Mac, Web] | Fix: Use 'Microsoft Copilot app' in the summary, What's changing and Scope: Users when naming the current app. The already-cited https://learn.microsoft.com/copilot/plan/copilot-overview now states: 'The Microsoft 365 Copilot app is now called Microsoft Copilot.' Retain historical roadmap and release-note titles. | Source: https://learn.microsoft.com/microsoft-365/copilot/release-notes
 -->

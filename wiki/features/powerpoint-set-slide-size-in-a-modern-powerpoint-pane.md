@@ -58,15 +58,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 37 statements not yet confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 47 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 46 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 46
+  claims: 46
+  confirmed: 45
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -168,8 +170,8 @@ cost: Low. PowerPoint comes with Microsoft 365 Apps in many Microsoft 365 plans;
 impact: Medium. People who change slide size, such as communications, marketing and design staff, will notice a different screen; other users are unlikely to.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] summary / behaviour: The feature changes an editing screen, not data. | Found: Searched: PowerPoint "slide size" "pane"; PowerPoint modern slide size task pane default rollout license price prerequisites. Read roadmap, both cited release-note pages and search excerpts; none states that data is unchanged. | Fix: Replace 'It changes an editing screen, not data.' with 'The roadmap describes an editing change and mentions no new data access.'
+- [unsupported, major] summary / behaviour: The feature changes an editing screen, not data. | Found: Searched: PowerPoint "slide size" "pane"; PowerPoint "slide size" "pane" data sharing security. Read roadmap, both channel notes and returned pane/API excerpts. These describe editing or other APIs, not a guarantee that this feature leaves data unchanged. | Fix: Replace 'It changes an editing screen, not data.' with 'The roadmap describes an editing change and mentions no new data access.'
 -->

@@ -2,8 +2,8 @@
   "slug": "m365-copilot-scatter-image-effect-in-m365-copilot",
   "roadmapId": 537288,
   "title": "Microsoft 365 Copilot: Scatter effect in the image editor in Copilot Chat and Create",
-  "status": "verified",
-  "date": "2026-12-04",
+  "status": "verified-with-gaps",
+  "date": "2026-12-11",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,73 +14,29 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 31,
-    "confirmed": 31,
+    "claims": 38,
+    "confirmed": 38,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, release window, user workflow and image-generation control match Microsoft's documentation. It appropriately distinguishes the general Create licensing requirement from unpublished Scatter-specific details and does not promise that blocking image generation also blocks editing uploaded images.",
+  "summary": "The briefing passes: its roadmap facts, release window, user workflow and administrative control match Microsoft's documentation. Its caveats distinguish image generation from editing uploaded images; only the app's outdated name needs a minor update.",
   "claims": [
     {
       "n": 1,
-      "where": "summary; What's changing; rationale: risk",
-      "type": "behaviour",
-      "claim": "Scatter applies a stylised visual effect to AI-generated or uploaded images.",
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap associates this change with Microsoft 365 and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "We're introducing a new Scatter image effect that helps users quickly apply a modern, stylized look to AI-generated or uploaded images.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft 365\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Scope: Users; rationale: impact",
-      "type": "availability",
-      "claim": "Scatter is available in the Copilot Chat image editor.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "The image editor in Copilot Chat and the Create module now includes a Scatter effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "title; summary; What's changing; Scope: Users; rationale: impact",
-      "type": "availability",
-      "claim": "Scatter is available in the Create module in the Microsoft 365 Copilot app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "### Microsoft 365 Copilot app\nThe image editor in Copilot Chat and the Create module now includes a Scatter effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "A user can generate an image in Chat, select it to open the editor and apply Scatter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Generate an image in Chat, click the image to open Editor and apply the Scatter effect to give it a more artistic look.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Users can choose to apply Scatter in the Create module.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "Use the Scatter effect in the Create module to enhance visuals for presentations or social posts.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: status; summary; What's changing; Scope: Rollout",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -91,7 +47,7 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 3,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -102,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -113,10 +69,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap publishes no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -124,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 6,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The roadmap platforms are Android, Desktop, iOS, Mac and Web.",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
@@ -135,10 +91,10 @@
       "fix": null
     },
     {
-      "n": 11,
+      "n": 7,
       "where": "front matter: clouds; What's changing; Scope: Clouds",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) only.",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed in the roadmap record.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -146,10 +102,98 @@
       "fix": null
     },
     {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on March 19, 2026 at 23:30:43.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-03-19T23:30:43\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; rationale: risk",
+      "type": "behaviour",
+      "claim": "Scatter is an image effect that applies a modern, stylized visual appearance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "We're introducing a new Scatter image effect that helps users quickly apply a modern, stylized look to AI-generated or uploaded images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Scope: Users; rationale: impact",
+      "type": "availability",
+      "claim": "Scatter is available in the image editor in Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "The image editor in Copilot Chat and the Create module now includes a Scatter effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Scope: Users; rationale: impact",
+      "type": "availability",
+      "claim": "Scatter is available in the Create module.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "The image editor in Copilot Chat and the Create module now includes a Scatter effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 12,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Scatter can be applied to AI-generated images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "We're introducing a new Scatter image effect that helps users quickly apply a modern, stylized look to AI-generated or uploaded images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Scatter can be applied to uploaded images.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "We're introducing a new Scatter image effect that helps users quickly apply a modern, stylized look to AI-generated or uploaded images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can generate an image in Chat, select the image to open the editor and apply Scatter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Generate an image in Chat, click the image to open Editor and apply the Scatter effect to give it a more artistic look.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Users can choose to apply Scatter in Create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Use the Scatter effect in the Create module to enhance visuals for presentations or social posts.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
       "where": "What's changing; Scope: Rollout",
       "type": "date",
-      "claim": "The release notes place Scatter in updates released between March 10, 2026 and March 24, 2026.",
+      "claim": "The release notes list Scatter among updates released between March 10, 2026 and March 24, 2026.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "## March 24, 2026\nUpdates released between March 10, 2026, March 24, 2026\n### Microsoft 365 Copilot app\n- **Scatter image effect** [Android, Windows, iOS, Mac, Web]",
@@ -157,10 +201,10 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 17,
       "where": "What's changing; Scope: Platforms",
       "type": "availability",
-      "claim": "The release notes list Scatter for Android, Windows, iOS, Mac and Web.",
+      "claim": "The release notes list Android, Windows, iOS, Mac and Web for Scatter.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "**Scatter image effect** [Android, Windows, iOS, Mac, Web]",
@@ -168,43 +212,43 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "front matter: defaultState; What's changing; Why it matters; Risk: Autonomy; rationale: impact",
+      "n": 18,
+      "where": "front matter: defaultState; What's changing; Why it matters; Risk assessment: Autonomy; rationale: impact",
       "type": "default",
-      "claim": "The effect is user-opt-in: it is an available editor option that users choose to apply rather than an automatic alteration.",
+      "claim": "Scatter is user-opt-in: users choose to apply the available effect rather than it automatically changing images.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
-      "quote": "The image editor in Copilot Chat and the Create module now includes a Scatter effect. Generate an image in Chat, click the image to open Editor and apply the Scatter effect to give it a more artistic look.",
+      "quote": "Generate an image in Chat, click the image to open Editor and apply the Scatter effect to give it a more artistic look.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
-      "where": "controls[0].note; What's changing; Risk: Change & support",
+      "n": 19,
+      "where": "controls[0].note; What's changing; Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Built-in Create features are not configured individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
-      "quote": "Built-in Create features aren't configured individually. To make organization brand kits available in Create, set up the applicable Cloud Policy.",
+      "quote": "Built-in Create features aren't configured individually.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[0].ui; controls[0].api; summary; What's changing; Risk: Change & support; Open questions",
+      "n": 20,
+      "where": "controls[0].ui; controls[0].api; summary; What's changing; Open questions",
       "type": "absence",
-      "claim": "Microsoft documents no individual tenant UI or API control for Scatter or other individual built-in Create features.",
+      "claim": "Microsoft documents no individual tenant admin UI or API control for Scatter or other individual built-in Create features.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Scatter Copilot settings admin effect permission data'; 'Scatter Copilot effect Microsoft Graph API admin enable disable'. Opened configure-copilot-admin-center and copilotAdminSetting reference; no individual effect switch or API documented.",
+      "quote": "Searched: '\"Scatter\" \"Copilot\" administrator disable setting PowerShell Graph'; '\"Scatter\" \"Copilot\" \"disable\"'. Opened configure-copilot-admin-center, release-notes and Graph copilotAdminSetting; no individual effect switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "controls[1].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "The image-generation setting is at Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation.",
+      "claim": "The control is at Microsoft 365 admin center > Copilot > Settings > Copilot actions > Copilot image generation.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions",
       "quote": "**Copilot image generation** | Allow or prevent supported image-generation experiences. | **Copilot** > **Settings** > **Copilot actions** > **Copilot image generation**.",
@@ -212,10 +256,10 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "controls[1].governs; controls[1].note; Risk: Change & support; Governance controls",
+      "n": 22,
+      "where": "controls[1].governs; controls[1].scope; controls[1].note; Governance controls",
       "type": "applicability",
-      "claim": "Copilot image generation allows or prevents supported image-generation experiences.",
+      "claim": "The tenant's Copilot image generation setting allows or prevents supported image-generation experiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center#configure-copilot-actions",
       "quote": "**Copilot image generation** | Allow or prevent supported image-generation experiences.",
@@ -223,32 +267,32 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
+      "where": "controls[1].note; Why it matters; Risk assessment: Change & support; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether the image-generation control removes Scatter editing effects on uploaded images.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Copilot image generation\" \"Scatter\" uploaded disable'; '\"Copilot\" \"Scatter\" \"uploaded images\" \"settings\"'. Opened configure-copilot-admin-center, copilot-overview and release-notes; none specifies the setting's effect on Scatter editing uploaded images.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
       "where": "controls[1].api; Governance controls table",
       "type": "absence",
-      "claim": "Microsoft documents no API or automation operation for the Copilot image generation admin setting.",
+      "claim": "Microsoft documents no automation call for the Copilot image generation setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Copilot image generation setting Microsoft Graph API PowerShell disable Scatter'; 'Copilot image generation Graph settings API beta'. Opened Copilot settings and copilotAdminSetting reference: Properties None; only limitedMode relationship, for Teams.",
+      "quote": "Searched: '\"Copilot image generation\" PowerShell Graph API disable'; 'site:learn.microsoft.com/copilot \"Copilot image generation\" API'. Opened configure-copilot-admin-center and Graph copilotAdminSetting; neither documents an operation for this setting.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[1].note; Why it matters; Risk: Change & support; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not document whether the image-generation setting also blocks Scatter editing effects on uploaded images.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot image generation setting Microsoft Graph API PowerShell disable Scatter'; 'Scatter Copilot disable'. Opened Copilot settings and overview: scope says supported image-generation experiences, not editing effects on uploaded images.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
+      "n": 25,
       "where": "controls[1].note; Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Managing Copilot settings in Microsoft 365 admin center requires an appropriate admin role such as AI Administrator.",
+      "claim": "AI Administrator is an example of an appropriate role to manage Copilot settings in the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "To manage Copilot settings in the Microsoft 365 admin center, use an appropriate admin role, such as **AI Administrator**.",
@@ -256,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
-      "claim": "Global Reader can view but cannot change Copilot settings.",
+      "claim": "Global Reader can view Copilot settings but cannot change them.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/implement/configure-copilot-admin-center",
       "quote": "If you have the **Global Reader** role, you can view but not change settings.",
@@ -267,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; rationale: cost",
       "type": "licensing",
       "claim": "The service description requires a Microsoft 365 Copilot licence for AI-powered features in Search and Create.",
       "status": "supported",
@@ -278,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included within the product's existing licence requirement, rather than a separately documented Scatter entitlement.",
+      "claim": "The licensing model is included within the surrounding product's licence rather than a separately licensed Scatter product.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
       "quote": "AI-powered features in the Search and Create modules are only available with a Microsoft 365 Copilot license.",
@@ -289,85 +333,118 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "front matter: licensing.notes; Cost and licensing; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence requirement specific to Scatter, including whether the Create effect falls under its AI-powered feature requirement.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Scatter Copilot license credits meter image editor'; 'Copilot Scatter uploaded license'. Opened the service description and Scatter release notes: general AI-powered Create requirement, no Scatter-specific entitlement or classification.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "Cost and licensing; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not publish whether Copilot Chat users without a Microsoft 365 Copilot licence receive Scatter in the image editor.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Copilot Scatter uploaded license'; 'Scatter Copilot license credits meter image editor'. Opened the Copilot service description, overview and release notes; none states Scatter image-editor entitlement for unlicensed Chat users.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter or credit rate specific to the Scatter effect.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Scatter Copilot license credits meter image editor'; 'Scatter Copilot price billing credit rate'. Opened service description and release notes; read billing-rates search excerpts, which concern agents, AI tools, Fabric or Cowork, not Scatter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Why it matters; Risk: Data exposure; rationale: risk",
-      "type": "absence",
-      "claim": "Microsoft describes no new data source or data-access capability introduced by Scatter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Scatter Copilot image effect storage permissions data processing'. Opened Scatter release notes; read privacy search excerpt. Scatter is described as styling generated or uploaded images, with no new data source or access capability described.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 29,
-      "where": "Why it matters",
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Open questions; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft describes no change to where images go specifically because of Scatter.",
+      "claim": "Microsoft has not published a licence requirement specific to the Scatter effect, distinct from general Create licensing.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Scatter Copilot image effect storage permissions data processing'. Opened Scatter release notes and read related search results; no Scatter-specific storage or image-destination change was described.",
+      "quote": "Searched: '\"Scatter effect\" \"license\" Copilot Chat Create'; 'site:learn.microsoft.com/copilot \"Scatter\" licensing'. Opened service description, copilot-license-options, copilot-overview and release-notes; no Scatter-specific entitlement is stated.",
       "severity": null,
       "fix": null
     },
     {
       "n": 30,
-      "where": "Risk: Security & identity",
+      "where": "Cost and licensing: Licence; Open questions",
       "type": "absence",
-      "claim": "Microsoft describes no new permission, sign-in or connection introduced by Scatter.",
+      "claim": "Microsoft has not stated whether Copilot Chat users without the Microsoft 365 Copilot licence see Scatter in the editor.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Scatter Copilot settings admin effect permission data'; 'Scatter Copilot image effect storage permissions data processing'. Opened Scatter release notes and Copilot settings; no effect-specific permission, sign-in or connection is described.",
+      "quote": "Searched: '\"Scatter effect\" \"license\" Copilot Chat Create'; '\"Scatter\" \"Copilot\" license credits pricing meter'. Opened release-notes, copilot-overview and service description; none specifies Scatter editor availability for unlicensed Chat users.",
       "severity": null,
       "fix": null
     },
     {
       "n": 31,
-      "where": "Governance guidance: Before rollout; Why it matters",
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter or credit rate specifically for Scatter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Scatter\" \"Copilot\" license credits pricing meter'; '\"Copilot\" \"Scatter\" \"meter\"'. Opened pay-as-you-go-meters, service description and release-notes; no Scatter meter or credit rate is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft describes no new data source or data access introduced by the Scatter effect.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Scatter\" \"Copilot\" data permissions storage uploaded images'. Opened release-notes and copilot-overview; Scatter is described as styling generated or uploaded images, with no new data source or access described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "Microsoft describes no change to where images go as a result of Scatter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Scatter\" \"Copilot\" data permissions storage uploaded images'; '\"Scatter image effect\" permissions sign-in connections data storage'. Opened release-notes and copilot-overview; no Scatter-specific storage or destination change is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new permission required for Scatter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Scatter\" \"Copilot\" data permissions storage uploaded images'; '\"Scatter image effect\" permissions sign-in connections data storage'. Opened release-notes, copilot-overview and configure-copilot-admin-center; no new Scatter permission is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new sign-in requirement for Scatter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Scatter image effect\" permissions sign-in connections data storage'. Opened release-notes and copilot-overview; no new sign-in requirement for Scatter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Microsoft describes no new connection required for Scatter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Scatter image effect\" permissions sign-in connections data storage'. Opened release-notes, copilot-overview and configure-copilot-admin-center; no new connection for Scatter is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Scatter is a built-in editor option rather than an add-in requiring an external editing tool.",
+      "claim": "Scatter is a built-in editor option rather than an add-in.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "The image editor in Copilot Chat and the Create module now includes a Scatter effect. Users asked for more built-in creative effects to help them produce unique visuals without needing external editing tools.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 38,
+      "where": "summary; What's changing; Scope: Users",
+      "type": "behaviour",
+      "claim": "The app containing Create is called the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "### Microsoft 365 Copilot app\n- **Scatter image effect** [Android, Windows, iOS, Mac, Web]",
+      "severity": "minor",
+      "fix": "Use 'Microsoft Copilot app' in the summary, What's changing and Scope: Users when naming the current app. The already-cited https://learn.microsoft.com/copilot/plan/copilot-overview now states: 'The Microsoft 365 Copilot app is now called Microsoft Copilot.' Retain historical roadmap and release-note titles."
     }
   ],
   "precheck": {
-    "at": "2026-12-04T22:05:06.897Z",
+    "at": "2026-12-11T07:08:47.216Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -427,5 +504,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "verified",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

@@ -1,0 +1,555 @@
+{
+  "slug": "microsoft-viva-feature-conversations-to-all-network-members",
+  "roadmapId": 558438,
+  "title": "Viva Engage: feature a public community conversation to all network members",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 34)"
+    ]
+  },
+  "counts": {
+    "claims": 40,
+    "confirmed": 39,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 5
+  },
+  "summary": "Hold: the briefing says Microsoft has not described where network-wide featured conversations appear, but Microsoft Support documents their placement in the Home feed and discovery email. The roadmap facts and role-assignment controls are supported; the Graph examples need minor clarification.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed cloud is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-05-08T22:15:03.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-08T22:15:03\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap lists Microsoft Viva as the product.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "Featuring a conversation offers a choice between all network members and only community members.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The featured conversation feature in public Viva Engage communities will include the option to feature a conversation to all network members or only to community members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Risk assessment; Scope; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes this option for conversations in public Viva Engage communities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The featured conversation feature in public Viva Engage communities will include the option",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes an additional option within the existing featured-conversation feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The featured conversation feature in public Viva Engage communities will include the option to feature a conversation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].governs; What's changing; Risk assessment; Scope; rationale: risk",
+      "type": "role",
+      "claim": "The Corporate Communicator role includes the Feature conversations permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator\nPermissions ... Feature conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Corporate Communicators create and manage official campaigns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator | Creates and manages official campaigns, defines leaders, and manages content across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "role",
+      "claim": "Corporate Communicators define leaders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator | Creates and manages official campaigns, defines leaders, and manages content across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters",
+      "type": "role",
+      "claim": "Corporate Communicators manage content across the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator | Creates and manages official campaigns, defines leaders, and manages content across the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Corporate Communicator assignments are reached in the Viva Engage admin center through Setup and configuration > Admin roles > Corporate communicator > Add user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "In the Viva Engage admin center, on the Setup and configuration tab, select Admin roles. Select the Corporate communicator tab > Add user to search for a user by name or email ID. Assignees appear in the list of active corporate communicators in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
+      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user. ... POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members",
+      "severity": "minor",
+      "fix": "Keep the call unchanged. Add to controls[0].note: 'The request body identifies the assignee through user@odata.bind, as shown in the reference example.'"
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Engage admins can assign the Corporate Communicator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator ... Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Network admins can assign the Corporate Communicator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator ... Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Verified admins can assign the Corporate Communicator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator ... Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].note; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Other corporate communicators can assign the Corporate Communicator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Corporate Communicator ... Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "The Graph role-assignment operation uses EngagementRole.ReadWrite.All.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
+      "quote": "Delegated (work or school account) | EngagementRole.ReadWrite.All | Not available. ... Application | EngagementRole.ReadWrite.All | Not available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The Viva Engage API in Microsoft Graph supports native-mode networks only.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1] (ui and api); summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No network-wide featuring switch is documented in UI or API, including conversation settings and the Viva feature access management table.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage disable featuring'; 'Viva Engage Microsoft Graph API network disable feature conversations'. Read conversation settings, feature-access-management, Graph engagement overview and Support's Feature a conversation; no network-wide featuring switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "default",
+      "claim": "The option is user-opt-in: an eligible person chooses an audience when featuring a conversation, with no documented admin enablement switch.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The featured conversation feature in public Viva Engage communities will include the option to feature a conversation to all network members or only to community members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included under the product's existing Viva Engage Core entitlement, with no feature-specific requirement published.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "When you assign user licenses as part of a bundled Microsoft 365 subscription plan, such as Microsoft 365 Enterprise, the user receives a Viva Engage Core license. ... The Viva Engage Core service plan also enables access to Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Users assigned bundled Microsoft 365 subscription plans such as Microsoft 365 Enterprise receive a Viva Engage Core licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "When you assign user licenses as part of a bundled Microsoft 365 subscription plan, such as Microsoft 365 Enterprise, the user receives a Viva Engage Core license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Viva Engage Core enables users to access Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+      "quote": "The Viva Engage Core service plan also enables access to Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence requirement specific to featuring a conversation to all network members.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage featured conversations license'. Read Core licensing, Features service description, the setup search excerpt and Support's Feature a conversation; no licence specific to network-wide featuring found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Not yet published",
+      "type": "absence",
+      "claim": "The cited Viva Engage Features service description does not list featured conversations.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage featured conversations license'. Read https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features in full; its Elements list does not name featured conversations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing: Not yet published",
+      "type": "licensing",
+      "claim": "The Features service description marks Social Campaigns as licensed through Viva Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+      "quote": "Social Campaigns* - Dedicated spaces to drive important initiatives that support business goals and objectives. ... * Licensed through Viva Suite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing: Not yet published",
+      "type": "licensing",
+      "claim": "The Features service description marks Leadership Corner as licensed through Viva Suite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+      "quote": "Leadership Corner* - A space for leaders to encourage open dialog and feedback across communities and teams through news, Ask Me Anything (AMA) events, surveys, and more. ... * Licensed through Viva Suite",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the audience option, so the briefing relies on the roadmap for its behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage feature conversation all network members'; 'Viva Engage feature conversation preselected default audience Microsoft Graph API disable featuring'. Learn's roles page links to Support, where the audience option is documented; no Learn explanation found.",
+      "severity": "minor",
+      "fix": "Replace 'Microsoft Learn does not describe this option yet, so what follows about its behaviour is the roadmap's description.' with 'Microsoft Support documents both audience choices: Feature to members of this community and Feature to entire network.' Cite https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4 in sources."
+    },
+    {
+      "n": 34,
+      "where": "What's changing: second paragraph; Open questions: first bullet",
+      "type": "absence",
+      "claim": "Microsoft has not described where a conversation featured to all network members appears for people outside the community.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4",
+      "quote": "Featured conversations will display at the top of everyone's home feed and be included in discovery email. It will not be seen again after it's viewed. ... Feature to entire network will display to everyone, even non-members.",
+      "severity": "blocker",
+      "fix": "Replace the placement-absence clause with 'Microsoft Support says featured conversations appear at the top of the Home feed and in discovery email until viewed; Feature to entire network includes non-members.' Retain the separate statement that the preselected audience is not documented. Remove the first Open questions bullet and cite https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4."
+    },
+    {
+      "n": 35,
+      "where": "What's changing: second paragraph; Open questions: second bullet",
+      "type": "absence",
+      "claim": "Microsoft has not stated which audience is preselected when someone features a conversation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Viva Engage featured default audience'; 'Viva Engage feature conversation preselected default audience Microsoft Graph API disable featuring'. Read Support's Feature a conversation and Learn's roles page; neither states the preselected audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Data exposure; Why it matters",
+      "type": "behaviour",
+      "claim": "A corporate communicator can amplify a public community conversation beyond that community, including a post written by someone else.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4",
+      "quote": "Engage admins, verified admins, and corporate communicators can feature conversations to give relevant content priority treatment in feeds and to promote content discovery. ... Feature to entire network will display to everyone, even non-members.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4 to sources as the supporting page for featuring behaviour."
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes no change to sign-in or permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The featured conversation feature in public Viva Engage communities will include the option to feature a conversation to all network members or only to community members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "type": "record",
+      "claim": "The described change is an option people use when featuring a conversation, not an automatic featuring action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "will include the option to feature a conversation to all network members or only to community members",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: final paragraph",
+      "type": "command",
+      "claim": "DELETE /employeeExperience/roles/{roleId}/members/{userId} removes a Viva Engage role from a user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Delete a Viva Engage role from a user | DELETE /employeeExperience/roles/{roleId}/members/{userId} | If successful, this method revokes a Viva Engage role from a user.",
+      "severity": "minor",
+      "fix": "The cited overview supports the printed call, but the operation reference disagrees about the member identifier. Replace it with 'DELETE /v1.0/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}' and cite https://learn.microsoft.com/graph/api/engagementrole-delete-members?view=graph-rest-1.0, whose HTTP request uses engagementRoleMemberId rather than userId."
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: final paragraph; Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "GET /employeeExperience/roles/{engagementRoleId}/members lists users holding a Viva Engage role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+      "quote": "Get a list of users with a specific Viva Engage role | GET /employeeExperience/roles/{engagementRoleId}/members | If successful, this method returns a 200 OK response code and a list of engagement role members in the response body.",
+      "severity": "minor",
+      "fix": "Print the version explicitly: 'GET /v1.0/employeeExperience/roles/{engagementRoleId}/members'. The v1.0 example is at https://learn.microsoft.com/graph/api/engagementrole-list-members?view=graph-rest-1.0."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:39.650Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558438",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/manage-engage-licenses-microsoft-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-engage-features",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Who holds the Corporate Communicator role, which includes the Feature conversations permission",
+        "docs": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+        "reachable": true,
+        "segments": [
+          "Setup and configuration",
+          "Admin roles",
+          "Corporate communicator",
+          "Add user"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Who holds the Corporate Communicator role, which includes the Feature conversations permission",
+        "docs": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/employeeExperience/roles",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

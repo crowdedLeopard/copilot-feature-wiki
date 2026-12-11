@@ -65,15 +65,17 @@ changes:
     note: "New briefing: Access removes the 22-inch limit on form and report design, listed in Current Channel (Preview) Version 2605; no admin switch documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 35 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 36 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-10"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
+  claims: 36
+  confirmed: 35
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -164,10 +166,10 @@ cost: Low. It ships as a feature update to the Access desktop app in Microsoft 3
 impact: Low. Only Access database designers who choose to build wider forms or reports, and the people who use those databases, will notice.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout, first bullet / behaviour: Wider forms and reports will not display as intended for colleagues on older builds. | Found: Searched: Microsoft Access wider forms reports 22 inches older builds compatibility. Read Current Channel (Preview) feature entry, Report.Width and Access conversion results; none states how wider objects display on older builds. | Fix: Replace the first At rollout bullet with: Tell Access designers that compatibility of wider forms and reports with older builds is not yet documented and should be tested before sharing wider objects.
+- [unsupported, major] Governance guidance: At rollout, first bullet / behaviour: Wider forms and reports will not display as intended for colleagues on older builds. | Found: Searched: Access "22-inch" older builds compatibility Runtime maximum width; site:learn.microsoft.com/office Access forms reports 22 inch size constraints compatibility older versions. Read the preview entry and Report.Width; neither states how wider objects display on older builds. | Fix: Replace the first At rollout bullet with: Tell Access designers that compatibility of wider forms and reports with older builds is not yet documented and should be tested before sharing wider objects.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] controls[1].ui; Governance guidance: At rollout; Governance controls table / admin-path: The printed Intune route reaches Microsoft Office 2016 (Machine) > Updates > Update Channel. | Found: In the Microsoft Intune admin center, go to **Devices** > **Configuration**, and create a new policy. Select **Windows 10 and later** as the platform and **Settings catalog** as the profile type. In the Settings picker, select **Microsoft Office 2016 (Machine)** > **Updates** | Fix: Include the omitted Settings picker heading in controls[1].ui.path and the rendered table: Devices > Configuration > new policy > Windows 10 and later > Settings catalog > Settings picker > Microsoft Office 2016 (Machine) > Updates > Update Channel. | Source: https://learn.microsoft.com/microsoft-365-apps/updates/change-update-channels
 -->

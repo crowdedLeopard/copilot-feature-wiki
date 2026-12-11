@@ -15,7 +15,7 @@ risk: "medium"
 cost: "low"
 impact: "medium"
 defaultState: "unknown"
-action: "prepare"
+action: "review"
 licensing:
   model: "included"
   notes: "The Microsoft Intune licensing page requires an Intune licence for any user who benefits from the Intune service, which covers Intune-managed accounts. No licence specific to multiple managed government accounts is published."
@@ -64,7 +64,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Configuration > Create > Managed devices > iOS/iPadOS > Select app > Settings > Configuration settings format > Use configuration designer"
+      path: "Apps > Configuration > Create > Managed devices > iOS/iPadOS > Select app > app > Settings > Configuration settings format > Use configuration designer"
       docs: "https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios"
     api:
       kind: "graph"
@@ -75,7 +75,7 @@ controls:
     scope: "group"
     ui:
       surface: "Microsoft Intune admin center"
-      path: "Apps > Protection > Create policy > iOS/iPadOS > Data protection"
+      path: "Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to > Selected apps > Select public apps > app > Data protection"
       docs: "https://learn.microsoft.com/intune/app-management/protection/create-policy"
     api:
       kind: "graph"
@@ -99,19 +99,23 @@ changes:
     note: "New briefing: multiple Intune-managed government accounts in Outlook for iOS and Android, targeted for January CY2027."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 56 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: replaced 'No meter applies' with a dated statement that no feature-specific meter is documented; added the app-targeting steps to both Intune admin paths; action changed to review."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 67 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 56
-  confirmed: 54
+  claims: 67
+  confirmed: 66
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "d2c552a2faaec0f93c579d95adb98a42"
+  contradicted: 0
+  attempts: 0
+  hash: "ad695f9b4407e130bafdee0703b579ea"
 ---
 
 ## What's changing
@@ -150,7 +154,7 @@ Microsoft has not stated whether the capability reaches users without admin acti
 
 The [Microsoft Intune licensing](https://learn.microsoft.com/intune/fundamentals/licensing) page says an Intune licence is required for any user or device that benefits directly or indirectly from the Intune service, so each Intune-managed account in scope already needs one. The page also lists Intune app protection policies among functions not supported on devices enrolled with a device-only licence.
 
-No meter applies. Microsoft publishes no separate licence, price or add-on for multiple managed government accounts on the roadmap item or on Intune's MMA page at the time of writing (December 2026). The indirect costs are policy review across the tenants whose accounts may share a device, and help desk time for the mixed-view restrictions.
+No feature-specific meter is documented in the roadmap item or Intune MMA page at the time of writing (December 2026). Microsoft publishes no separate licence, price or add-on for multiple managed government accounts on the roadmap item or on Intune's MMA page at the time of writing (December 2026). The indirect costs are policy review across the tenants whose accounts may share a device, and help desk time for the mixed-view restrictions.
 
 ## Scope
 
@@ -185,8 +189,8 @@ No meter applies. Microsoft publishes no separate licence, price or add-on for m
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch to allow or block multiple managed accounts in Outlook</strong><br><small>Tenant</small><br><small class="controls__note">Intune states MMA has no first-class admin control to enable or disable it. On iOS managed devices, row 2 restricts Outlook to one managed account.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Outlook for iOS on enrolled devices accepts only the managed account named by IntuneMAMUPN</strong><br><small>Group</small><br><small class="controls__note">Set key IntuneMAMAllowedAccountsOnly to Enabled. Managed (enrolled) iOS devices only. The request body sets settings (appConfigKey, appConfigKeyValue).</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Configuration › Create › Managed devices › iOS/iPadOS › Select app › Settings › Configuration settings format › Use configuration designer <a href="https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/mobileAppConfigurations</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Data protection rules such as cut, copy, paste and save-as for each managed account in Outlook for iOS</strong><br><small>Group</small><br><small class="controls__note">Each tenant's policy applies to its own account. The request body sets allowedOutboundClipboardSharingLevel and saveAsBlocked. Mixed views apply the most restrictive behaviour regardless.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Data protection <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/iosManagedAppProtections</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Outlook for iOS on enrolled devices accepts only the managed account named by IntuneMAMUPN</strong><br><small>Group</small><br><small class="controls__note">Set key IntuneMAMAllowedAccountsOnly to Enabled. Managed (enrolled) iOS devices only. The request body sets settings (appConfigKey, appConfigKeyValue).</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Configuration › Create › Managed devices › iOS/iPadOS › Select app › app › Settings › Configuration settings format › Use configuration designer <a href="https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/mobileAppConfigurations</code> <a href="https://learn.microsoft.com/graph/api/intune-apps-iosmobileappconfiguration-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Data protection rules such as cut, copy, paste and save-as for each managed account in Outlook for iOS</strong><br><small>Group</small><br><small class="controls__note">Each tenant's policy applies to its own account. The request body sets allowedOutboundClipboardSharingLevel and saveAsBlocked. Mixed views apply the most restrictive behaviour regardless.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › iOS/iPadOS › Apps › Target policy to › Selected apps › Select public apps › app › Data protection <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/deviceAppManagement/iosManagedAppProtections</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-iosmanagedappprotection-create?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether non-FedRAMP Outlook mobile features, multi-account support included, stay disabled in GCC</strong><br><small>Tenant</small><br><small class="controls__note">Existing control; $true is the default for GCC. Microsoft has not said whether it governs this feature. $false also sends in-app support data outside the GCC compliance boundary.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OrganizationConfig -OutlookMobileGCCRestrictionsEnabled $true</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -207,12 +211,8 @@ cost: Low. Intune-managed accounts already need an Intune licence; Microsoft pub
 impact: Medium. Noticed by government mobile users who hold more than one managed account, such as staff working across organisations or handling several mailboxes.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Cost and licensing: second paragraph / cost: No meter applies. | Found: Searched: "Outlook" "multiple managed accounts" "meter"; Intune Outlook multiple managed accounts government licensing additional license price metering charge. Read Intune licensing, MMA and the roadmap; none states that no meter applies. | Fix: Replace 'No meter applies.' with 'No feature-specific meter is documented in the roadmap item or Intune MMA page at the time of writing (December 2026).'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The Intune Apps > Configuration > Create > Managed devices > iOS/iPadOS > Select app > Settings > Configuration settings format > Use configuration designer route reaches the allowed-accounts configuration. | Found: On the Targeted app pane, choose the managed app to associate with the configuration policy and select OK. | Fix: Make the omitted target-app selection explicit: 'Apps > Configuration > Create > Managed devices > iOS/iPadOS > Select app > app > Settings > Configuration settings format > Use configuration designer'. Here 'app' is the managed Outlook app selected on the Targeted app pane. Keep the existing key and value in the note. | Source: https://learn.microsoft.com/intune/app-management/configuration/configure-managed-ios
-- [supported, minor] controls[2].ui; Governance guidance: Before rollout / admin-path: The Intune Apps > Protection > Create policy > iOS/iPadOS > Data protection route reaches cut, copy, paste and save-as controls. | Found: Select Next to display the Apps page. The Apps page allows you to choose which apps this policy targets. You must add at least one app. | Fix: Include the omitted app-targeting page and selection: 'Apps > Protection > Create policy > iOS/iPadOS > Apps > Target policy to > Selected apps > Select public apps > app > Data protection'. Here 'app' is the Outlook app selected for protection. | Source: https://learn.microsoft.com/intune/app-management/protection/create-policy
-- [contradicted, minor] front matter: action; Why it matters / consistency: The prepare action rating fits a capability whose default is unknown and for which no source says existing behaviour changes. | Found: action: "prepare" Microsoft has not stated whether the capability reaches users without admin action, and no source says existing behaviour changes before the update arrives. | Fix: Set action to 'review'. The assessment scale assigns review to a new optional capability whose default is not stated when no source says existing behaviour will change; retain the practical policy-review advice.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action on its own. | Found: Searched: "Outlook" "multiple managed accounts" "automatic actions". Read the roadmap and Intune MMA behavior and FAQ sections. They describe adding accounts and policy enforcement but do not state a guarantee that the feature takes no action on its own. | Fix: Replace 'No change: the feature adds accounts to a mail client and takes no action on its own.' with 'The roadmap describes users adding and using additional managed government accounts in Outlook.'
 -->

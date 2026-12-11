@@ -1,0 +1,465 @@
+{
+  "slug": "outlook-improved-handling-of-disallowed-and-failed-email-reactions",
+  "roadmapId": 558442,
+  "title": "Outlook desktop: Reactions button greyed out on emails that disallow reactions, and failed reactions undone",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 24)"
+    ]
+  },
+  "counts": {
+    "claims": 32,
+    "confirmed": 29,
+    "unconfirmed": 3,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 2,
+    "minor": 0
+  },
+  "summary": "Hold: the briefing says the fix arrives automatically, but the sources checked do not establish its default or activation requirements. The mail flow rule path and PowerShell command are supported; the assurances about no new data reads and no other actions go beyond the published description.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap change greys out the desktop Outlook Reactions button on emails that disallow reactions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Emails with reactions disallowed will now see the Reactions button grayed out correctly.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "A failed reaction attempt has its local on-screen update undone rather than remaining visible.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Additionally, when any attempt to react fails, the local update will no longer remain onscreen and be properly undone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target date is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as its platform, without separately listing web, mobile or Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed release phases are Current Channel, General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"Current Channel\",\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap description names no administrator step.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Emails with reactions disallowed will now see the Reactions button grayed out correctly. Additionally, when any attempt to react fails, the local update will no longer remain onscreen and be properly undone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; controls[0].governs; Governance guidance",
+      "type": "behaviour",
+      "claim": "The x-ms-reactions: disallow message header disallows reactions on the email carrying it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "If this header is present on a message, reactions are explicitly disallowed. This behavior is enforced regardless of how the message is sent or which Outlook client is used to view it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Why it matters; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "A sender can disallow reactions while composing in a supported client, which adds the header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "Senders can disallow reactions from recipients when writing an email message. Disallowing reactions during composition adds the x-ms-reactions: disallow header to the outbound email message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Why it matters; Scope; controls[0]; Governance controls",
+      "type": "applicability",
+      "claim": "An Exchange administrator can add this header using Exchange Online mail flow rules, including for inbound mail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "As an Exchange administrator, you can add x-ms-reactions: disallow to email message header fields by using Exchange Online mail flow rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Exchange Online enforces the header at the service layer independently of client UI support, so reaction enforcement does not depend on this display fix.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "Server-side blocking doesn't depend on client UI support. Even if an Outlook client doesn't disable or gray out reaction controls in the message UI, Exchange Online prevents reactions from being recorded or delivered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Reaction submissions fail on disallowed messages even when the client still displays reaction controls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "Reaction submissions fail even if a client still displays reaction controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].governs; What's changing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Clients supporting the reading UI disable or grey out reaction controls when a message carries the header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "Supported clients disable or gray out reaction controls in the UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Open questions",
+      "type": "availability",
+      "claim": "The linked Learn matrix lists classic Outlook for Windows desktop as Not supported for honouring the header in the reading UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "| Classic Outlook for Windows (desktop) | Not available | Not supported |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Open questions",
+      "type": "availability",
+      "claim": "The linked Learn matrix lists classic Outlook for Windows desktop as Not available for disallowing reactions during composition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "| Classic Outlook for Windows (desktop) | Not available | Not supported |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope; Governance controls",
+      "type": "availability",
+      "claim": "The Learn matrix lists Outlook on the web, Mac, iOS and Android as supporting the reading UI and offering disallow-on-send composition UI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "| Outlook on the web | Available | Supported |\n| New Outlook for Windows | Available | Supported |\n| Outlook for Mac | Available | Supported |\n| Outlook for iOS | Available | Supported |\n| Outlook for Android | Available | Supported |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not identified which desktop client this roadmap item covers.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook 558442 disallowed failed reactions desktop automatic rollout default client version; \"Outlook\" \"disallowed\" \"reactions\" \"2026\"; site:learn.microsoft.com/officeupdates \"reactions\" \"disallowed\". Opened reactions page; read roadmap record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the reactions client support table will be updated for this roadmap item.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook 558442 disallowed failed reactions desktop automatic rollout default client version; \"Outlook\" \"failed\" \"reactions\" \"558442\". Opened Use the x-ms-reactions header to disallow reactions in Outlook; read roadmap record.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Exchange admin center route is Mail flow > Rules > Add a rule > Create a new rule > Set rule conditions > Do the following... > Modify the message properties > set a message header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+      "quote": "Modify the message properties > set a message header; Manage mail flow rules: go to Mail flow > Rules; select Add a rule > Create a new rule; On the Set rule conditions page; Do the following...: Select an action from the list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Exchange PowerShell New-TransportRule -Name \"<rule name>\" -SetHeaderName \"x-ms-reactions\" -SetHeaderValue \"disallow\" creates a rule that sets the reactions header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+      "quote": "The SetHeaderName parameter specifies an action that adds or modifies a header field in the message header. The value of this parameter is the name of the header field that you want to add or modify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "A rule without conditions or exceptions applies to all messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+      "quote": "The action of a rule without conditions or exceptions is applied to all messages, which could have unintended consequences.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The fix is on by default and arrives with the client if no administrator acts.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook 558442 disallowed failed reactions desktop automatic rollout default client version; \"Outlook\" \"disallowed\" \"reactions\" \"default\". Opened reactions page; read roadmap record. Neither states automatic activation or the absence of an enabling step for this fix.",
+      "severity": "blocker",
+      "fix": "Set defaultState to \"unknown\". Replace \"If nobody acts, the fix arrives with the client and nothing about enforcement changes: which emails disallow reactions is still decided by senders and by any mail flow rule you run.\" with \"Microsoft has not stated the activation requirements for this client fix. Exchange Online enforces the reactions header independently of the client display.\""
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model follows the Outlook desktop app requirement for a plan including desktop Microsoft 365 apps when used with a Microsoft 365 organisational email address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate licence specific to this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook email reactions licensing price meter disallowed failed reactions; \"Outlook\" \"reactions\" \"license\" \"price\"; site:learn.microsoft.com/microsoft-365-apps \"reactions\" \"licensing\". Opened Understand licensing in new Outlook for Windows and the reactions header page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook email reactions licensing price meter disallowed failed reactions; \"Outlook\" \"reactions\" \"license\" \"price\". Opened Understand licensing in new Outlook for Windows and Use the x-ms-reactions header to disallow reactions in Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter for this change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook email reactions licensing price meter disallowed failed reactions. Opened Understand licensing in new Outlook for Windows and Use the x-ms-reactions header to disallow reactions in Outlook; neither documents a meter for this client change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The change reads no new data.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook improved handling disallowed failed reactions data access reads actions client. Opened Use the x-ms-reactions header to disallow reactions in Outlook; read roadmap record. They describe the UI and header enforcement, not the fix's data access.",
+      "severity": "major",
+      "fix": "Replace the Data exposure bullet with \"The roadmap describes a display change: the Reactions button is greyed out on emails that disallow reactions.\""
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The client takes no other action beyond undoing the on-screen failed reaction.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Outlook improved handling disallowed failed reactions data access reads actions client. Opened reactions header page; read roadmap record. The record says the local update is undone but does not state that no other action occurs.",
+      "severity": "major",
+      "fix": "Remove \"; it takes no other action\" from the Autonomy & actions bullet."
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A newly created mail flow rule might take 30 minutes or more to apply to emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules",
+      "quote": "After you create or copy a mail flow rule, it might take 30 minutes or more for the new rule to be applied to emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Applying the header through a mail flow rule requires no client support or user action for service-side enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+      "quote": "When you apply the header through a mail flow rule:\n- Exchange Online inserts the header on the server side.\n- No client support or user action is required.\n- Exchange Online consistently enforces reaction blocking.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:41.034Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558442",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-outlook-reactions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which inbound emails carry x-ms-reactions: disallow, so reactions are refused and supported clients grey out the button",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions",
+        "reachable": true,
+        "segments": [
+          "Mail flow",
+          "Rules",
+          "Add a rule",
+          "Create a new rule",
+          "Set rule conditions",
+          "Do the following",
+          "Modify the message properties",
+          "set a message header"
+        ],
+        "missing": [
+          "Add a rule",
+          "Create a new rule",
+          "Set rule conditions"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which inbound emails carry x-ms-reactions: disallow, so reactions are refused and supported clients grey out the button",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+        "reachable": true,
+        "token": "New-TransportRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -4,7 +4,7 @@ slug: "power-automate-power-automate-for-desktop-invoke-computer-use-action-in-p
 roadmapId: 582056
 topic: "power-platform"
 products: ["Power Automate"]
-summary: "A new desktop flow action, planned for public preview, lets an AI model you host decide and perform clicks and keystrokes. Model use is billed by your model host. Admins should check data policy and endpoint rules before makers adopt it."
+summary: "A planned desktop flow action lets an AI model you host decide and perform clicks and keystrokes. Customers are responsible for model consumption and hosting costs, according to the roadmap. Admins should check data policy and endpoint rules first."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "mixed"
-  notes: "The roadmap item states the action introduces no additional Power Automate for desktop licensing charges and that customers pay for model consumption and hosting. Attended and unattended desktop flow runs need the RPA entitlements in Types of Power Automate licenses."
+  notes: "The roadmap item states the action introduces no additional Power Automate for desktop licensing charges and that customers pay for model consumption and hosting. Premium RPA operations and bot-based desktop flow runs use the entitlements in Types of Power Automate licenses."
 audiences: ["power-platform-admin","maker","security","finops"]
 tags: ["power-automate","desktop-flows","computer-use","ui-automation","microsoft-foundry","data-policies","gcc","gcc-high","dod"]
 sources:
@@ -80,19 +80,23 @@ changes:
     note: "New briefing on the planned Invoke computer use action for Power Automate for desktop, with the data policy controls that exist for desktop flows today."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the billing wording to the roadmap's statement that customers are responsible for model costs, and narrowed the RPA licence statement to premium operations and bot-based runs."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 59
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "3eb14ac24fb237a5f5dcf00a5a45db0b"
+  claims: 62
+  confirmed: 62
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "676a98304cedbddfe2993d682eb40193"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ The item is **In development**, with public preview targeted for January CY2027 
 
 This moves the decision about what to click, type and read on a screen from a maker's fixed selectors to a model's judgement at run time, and sends the work to a model endpoint the maker configures. For a service owner that is two new questions: which model endpoints are acceptable destinations for what appears on those screens, and what a model may do inside line-of-business applications when no person is watching an unattended run.
 
-Microsoft has not stated whether the action is available to every maker on arrival or behind an admin setting. No source says existing desktop flows change; the exposure starts when a maker adds the action. Because spend lands on the model host's bill rather than on Power Automate, finance owners of Foundry subscriptions may see consumption from flows they did not know about.
+Microsoft has not stated whether the action is available to every maker on arrival or behind an admin setting. No source says existing desktop flows change; the exposure starts when a maker adds the action. Because customers are responsible for model consumption costs, finance owners of Foundry subscriptions may see consumption from flows they did not know about.
 
 ## Risk assessment
 
@@ -128,9 +132,9 @@ Microsoft has not stated whether the action is available to every maker on arriv
 
 ## Cost and licensing
 
-**Licence.** The roadmap item states that the action introduces no additional Power Automate for desktop licensing charges. Running desktop flows still needs the RPA entitlements described on [Types of Power Automate licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types): the attended RPA entitlement (one attended bot with the Premium user licence or the Trial user licence) to add premium and custom actions and trigger attended runs, and the unattended RPA entitlement (one unattended bot with the Process licence, allocated to a machine) for unattended runs. The [Power Automate sign-up FAQ](https://learn.microsoft.com/power-automate/organization-q-and-a) says one Process licence is needed per machine used for unattended desktop flows. Whether Invoke computer use counts as a premium action is not yet published.
+**Licence.** The roadmap item states that the action introduces no additional Power Automate for desktop licensing charges. Premium RPA operations and bot-based runs use the entitlements described on [Types of Power Automate licenses](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types): the attended RPA entitlement (one attended bot with the Premium user licence or the Trial user licence) to add premium and custom actions and trigger attended runs through an attended bot, and the unattended RPA entitlement (one unattended bot with the Process licence, allocated to a machine) for unattended runs. The [Power Automate sign-up FAQ](https://learn.microsoft.com/power-automate/organization-q-and-a) says one Process licence is needed per machine used for unattended desktop flows. Whether Invoke computer use counts as a premium action is not yet published.
 
-**Meter.** Customers are responsible for model consumption and associated infrastructure or hosting costs, according to the roadmap item. That charge appears with the model host (the customer's Microsoft Foundry deployment, or whoever runs the OpenAI-compatible endpoint), not on a Power Automate bill. The roadmap notes that Automation framework mode lowers token consumption compared with Pure vision.
+**Meter.** Customers are responsible for model consumption and associated infrastructure or hosting costs, according to the roadmap item. The roadmap notes that Automation framework mode lowers token consumption compared with Pure vision.
 
 **Caps.** The roadmap item names no Power Automate-side budget or token limit for this action; plan any spending limit with the model host.
 
@@ -191,12 +195,8 @@ cost: Variable. The roadmap item says the action adds no Power Automate for desk
 impact: Medium. Desktop flow makers choose to use it; the people who notice are RPA makers and the owners of the applications and machines the flows operate.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary; Why it matters; Cost and licensing: Meter / cost: Model consumption is billed by the model host, not on a Power Automate bill. | Found: Searched: Power Automate Invoke computer use model billing host costs. Read roadmap, Billing and metering questions, and Foundry billing excerpts. These establish customer costs or other services' meters, not this action's invoice placement across all supported endpoints. | Fix: Replace the summary's billing sentence with 'Customers are responsible for model consumption and hosting costs, according to the roadmap.' Replace 'Because spend lands on the model host's bill rather than on Power Automate' with 'Because customers are responsible for model consumption costs'. Remove 'That charge appears with the model host (the customer's Microsoft Foundry deployment, or whoever runs the OpenAI-compatible endpoint), not on a Power Automate bill.' The roadmap establishes responsibility for costs, not the invoicing arrangement.
-- [contradicted, blocker] licensing.notes; Cost and licensing: Licence / licensing: Running desktop flows, including attended runs generally, requires the listed Premium/Trial attended RPA or Process unattended RPA entitlements. | Found: The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended). | Fix: Replace 'Running desktop flows still needs the RPA entitlements described on' with 'Premium RPA operations and bot-based runs use the entitlements described on', and qualify 'trigger attended runs' as 'trigger attended runs through an attended bot'. In licensing.notes replace the final sentence with 'Premium RPA operations and bot-based desktop flow runs use the entitlements in Types of Power Automate licenses.' The cited page also permits locally attended runs with Power Automate Free; the action's premium classification remains unpublished. | Source: https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: second row / admin-path: Security > Settings > Data and privacy > Data policy > + New Policy reaches data policy creation in the Power Platform admin center. | Found: Select Security in the navigation pane. 3. In the Security pane, under Settings, select Data and privacy. 4. In the Data protection and privacy screen, select the Data policy section. Select + New Policy. | Fix: The route stops at policy creation rather than module classification. Extend controls[1].ui.path and its rendered counterpart to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > desktop flow module > Block'. The cited Manage data policies page names the Pre-built connectors page and Block action; https://learn.microsoft.com/power-automate/prevent-data-loss states desktop modules are managed the same way as cloud connectors. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
-- [supported, minor] Governance controls: desktop UI automation endpoint filtering / applicability: Desktop UI automation endpoint filtering validates any action in the UI automation group against permitted applications. | Found: Validation is performed on any action within the UI automation group by checking the Process and/or Name attributes in the selector of the targeted screen | Fix: The cited overview supports this, but https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering qualifies it. Replace the clause with 'which checks Process and/or Name selector attributes to determine whether interaction is permitted; filtering is not enforced if those attributes are absent and does not support certain Windows UI elements, including desktop icons, taskbar buttons and Start menu components'. Identify endpoint filtering as preview and add that reference to sources. Retain the separate uncertainty about Invoke computer use membership. | Source: https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention
+- [supported, minor] controls[1].ui / admin-path: Security > Settings > Data and privacy > Data policy > + New Policy is the route into data-policy creation in the Power Platform admin center. | Found: Select Security in the navigation pane. In the Security pane, under Settings, select Data and privacy. In the Data protection and privacy screen, select the Data policy section. Select + New Policy. | Fix: Extend controls[1].ui.path and its rendered counterpart to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > Assign connectors'. The cited Manage data policies walkthrough places connector classification on that screen after entering the policy name. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

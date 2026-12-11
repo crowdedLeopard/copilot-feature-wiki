@@ -117,14 +117,16 @@ changes:
     note: "Corrected Cost and licensing: removed an unsupported charging start date and licence exemptions; the FAQ now says billing depends on how the server is accessed and what the licence covers. Completed the single-environment connector policy path."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 82 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 92 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 82
+  claims: 92
+  confirmed: 92
   unconfirmed: 0
   contradicted: 0
   attempts: 0

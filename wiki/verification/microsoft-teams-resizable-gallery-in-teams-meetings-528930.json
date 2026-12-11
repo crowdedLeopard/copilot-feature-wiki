@@ -1,0 +1,435 @@
+{
+  "slug": "microsoft-teams-resizable-gallery-in-teams-meetings-528930",
+  "roadmapId": 528930,
+  "title": "Microsoft Teams: resize the video gallery in meetings while content is shared (Worldwide and GCC)",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "2 blocking findings (claims 31, 32)",
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 33,
+    "confirmed": 28,
+    "unconfirmed": 5,
+    "contradicted": 0,
+    "blocker": 2,
+    "major": 3,
+    "minor": 1
+  },
+  "summary": "Hold: the roadmap details and general Teams licensing are supported, but the briefing turns missing feature documentation into assurances about spending and administrator involvement. Keep those statements limited to what Microsoft documents; the searches confirmed no published gallery-size policy or parameter, not unconditional guarantees about the feature.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "Teams meeting participants can resize the video gallery to see more people while content is shared.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Resize the video gallery in Teams meetings to see more people when content is being shared",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; changes",
+      "type": "record",
+      "claim": "Roadmap item 528930 is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "title; summary; front matter: clouds; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Item 528930 lists Worldwide (Standard Multi-Tenant) and GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; front matter: platforms; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The listed platforms are Desktop and Mac.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "Scope: Platforms",
+      "type": "record",
+      "claim": "This roadmap item lists neither web nor mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The resizable gallery is a user-opt-in capability: each user chooses whether to resize it.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Resize the video gallery in Teams meetings to see more people when content is being shared. Searched: resizable gallery Teams meetings default user resize admin setting; read meeting policy and Set-CsTeamsMeetingPolicy references; no enabling switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: licensing.model and licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses the existing Teams meetings entitlement for this new meeting view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "The following table lists the major Teams features available across plans. Certain caveats apply. | Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Meetings in Teams Business, Teams Enterprise, GCC, GCC High, DoD and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to the resizable gallery is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable\" \"license\"; Teams resizable gallery resize video gallery content shared admin policy licensing. Opened Microsoft Teams service description; read licensing search excerpts. No gallery-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No add-on specific to the resizable gallery is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable\" \"license\"; Teams resizable gallery resize video gallery content shared admin policy licensing. Opened Microsoft Teams service description and examined licensing results; none named a gallery-specific add-on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to the resizable gallery is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable\" \"license\"; Teams resizable gallery resize video gallery content shared admin policy licensing. Opened Teams service description; read Teams interoperability pricing excerpt. No gallery-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].ui and controls[0].api; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "No admin UI control or automation for allowing, disabling or fixing gallery size is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"gallery\" \"resize\" \"policy\"; Set-CsTeamsMeetingPolicy gallery size resize. Opened Meeting policy settings for audio & video, Teams settings and policies reference, and Set-CsTeamsMeetingPolicy; searched gallery, resize and layout. No size control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The meeting policy's Audio & video instructions list Mode for IP audio, Mode for IP video, Video conferencing, Media rate (Kbps) and Participants can use video effects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+      "quote": "Go to the Audio & video section and select the values (described in the following sections) you want for Mode for IP audio, Mode for IP video, Video conferencing, Media rate (Kbps), and Participants can use video effects.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Those listed audio and video settings do not document gallery-size configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"gallery\" \"resize\" \"policy\". Opened and read Meeting policy settings for audio & video: its settings concern audio, video, bandwidth and video effects, not resizing the gallery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0].note; Governance controls",
+      "type": "absence",
+      "claim": "AllowAvatarsInGallery is the only gallery-related parameter in the Set-CsTeamsMeetingPolicy reference, with none for gallery size.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Set-CsTeamsMeetingPolicy gallery size resize. Opened Set-CsTeamsMeetingPolicy and searched its full fetched text for gallery, resize and layout. Only AllowAvatarsInGallery and its description matched; no resizing parameter appeared.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "AllowAvatarsInGallery governs avatar representation in Gallery view rather than gallery size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "If admins disable avatars in 2D meetings, then users cannot represent themselves as avatars in the Gallery view. This does not disable avatars in Immersive view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this resizable desktop and Mac meeting gallery feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable gallery\"; Teams resizable gallery resize video gallery content shared admin policy licensing; resizable gallery Teams meetings default user resize admin setting. Read results and meeting policy references; no feature description found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "The roadmap item's description is the whole of what Microsoft has said about the feature.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable gallery\" and Teams resizable gallery resize video gallery content shared admin policy licensing. Read Learn results and cited references. These checks do not establish completeness across Microsoft's support articles and announcements.",
+      "severity": "major",
+      "fix": "Replace 'The roadmap item's description is the whole of what Microsoft has said:' with 'The roadmap item describes the change as follows:'. Keep the separate, narrower statement about the absence of Microsoft Learn documentation."
+    },
+    {
+      "n": 22,
+      "where": "What's changing: third paragraph; Scope: Clouds; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft also lists the resizable meeting gallery under roadmap item 554925.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 554925: \"title\": \"Microsoft Teams: Resizable Gallery in Teams Meetings\"; \"description\": \"Resize the top video gallery in Teams meetings to see more people when content is being shared.\"",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=554925 to sources for the statements about the second roadmap item."
+    },
+    {
+      "n": 23,
+      "where": "What's changing: third paragraph",
+      "type": "record",
+      "claim": "Roadmap item 554925 is also Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 554925: \"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing: third paragraph; Scope: Clouds; Governance guidance",
+      "type": "record",
+      "claim": "Roadmap item 554925 lists Worldwide only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 554925: \"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing: third paragraph",
+      "type": "record",
+      "claim": "Roadmap item 554925 has an April CY2026 target.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Item 554925: \"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes gallery resizing, not access to new content or new sharing permissions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Resize the video gallery in Teams meetings to see more people when content is being shared",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap names no new sign-in, permission or identity for this feature.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Resize the video gallery in Teams meetings to see more people when content is being shared",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "type": "record",
+      "claim": "The roadmap presents resizing as an action taken in a meeting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Resize the video gallery in Teams meetings to see more people when content is being shared",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Nothing acts on its own.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable gallery\"; resizable gallery Teams meetings default user resize admin setting. Read roadmap, Learn results and meeting policy references. They describe resizing, not whether any automatic gallery behaviour exists.",
+      "severity": "major",
+      "fix": "Replace the bullet with 'No autonomous action is described: the roadmap describes resizing the video gallery during a meeting.'"
+    },
+    {
+      "n": 30,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "The feature has no new data capability behind it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable gallery\"; Teams resizable gallery resize video gallery content shared admin policy licensing. Read roadmap and cited Learn pages. No feature-specific account of data access or processing was found.",
+      "severity": "major",
+      "fix": "Replace 'This is a layout option for meeting participants, not a new capability with data or spending behind it.' with 'The roadmap describes a layout option for meeting participants and does not describe new data access.'"
+    },
+    {
+      "n": 31,
+      "where": "Why it matters: first paragraph",
+      "type": "cost",
+      "claim": "The feature has no new spending behind it.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"resizable\" \"license\"; Teams resizable gallery resize video gallery content shared admin policy licensing. Read Teams service description and pricing search excerpts; general Teams entitlement is stated, but no feature-specific no-spending assurance.",
+      "severity": "blocker",
+      "fix": "Remove 'or spending behind it' as part of the replacement sentence specified for the preceding data claim. Retain the narrower Cost and licensing statement, 'No licence, add-on or price specific to it is published.'"
+    },
+    {
+      "n": 32,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "No admin role is involved.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: resizable gallery Teams meetings default user resize admin setting; \"Teams\" \"gallery\" \"resize\" \"policy\". Read meeting policy, settings reference and Set-CsTeamsMeetingPolicy pages. No feature-specific role statement found.",
+      "severity": "blocker",
+      "fix": "Replace the Roles bullet with 'Roles: Microsoft Learn documents no feature-specific admin setting or required admin role at the time of writing (December 2026).' The absence of a documented switch does not establish an unconditional role requirement."
+    },
+    {
+      "n": 33,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The roadmap does not describe a change to the default meeting layout.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Resize the video gallery in Teams meetings to see more people when content is being shared",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:38.374Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=528930",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-policies-audio-and-video",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

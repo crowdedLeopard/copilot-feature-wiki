@@ -97,15 +97,17 @@ changes:
     note: "Correction: the no-extra-credits statement now notes that GitHub-connected models in the designer (preview) consume GitHub AI Credits; licensing model set to included; dates worded as targets; Copilot control note narrowed."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 5
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -193,8 +195,8 @@ cost: Low. The generative-pages FAQ says the maker experience needs no additiona
 impact: Low. It affects makers and developers building model-driven apps; end users see only the resulting page.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance controls table / role: The export setup page requires the Power Platform administrator or Dynamics 365 administrator role at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Keep the stated setup requirements. Add: 'Microsoft's troubleshooting page additionally lists Microsoft 365 Global administrator among the administrative roles: https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights.' | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
+- [supported, minor] controls[1].note; Governance controls table / role: The export setup article requires Power Platform administrator or Dynamics 365 administrator at tenant level. | Found: This includes being assigned to the Power Platform administrator or Dynamics 365 administrator role at the tenant-level in Microsoft Entra ID | Fix: Keep the setup article's requirements. Append: 'Microsoft's troubleshooting article additionally lists Microsoft 365 Global administrator among the administrative roles: https://learn.microsoft.com/troubleshoot/power-platform/dataverse/import-export-data/data-export-option-not-available-in-application-insights.' That article says: 'Confirm the user has one of the required administrative roles' and lists Power Platform administrator, Dynamics 365 administrator and Microsoft 365 Global administrator. | Source: https://learn.microsoft.com/power-platform/admin/set-up-export-application-insights
 -->

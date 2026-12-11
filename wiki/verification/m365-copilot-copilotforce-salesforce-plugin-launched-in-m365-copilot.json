@@ -2,47 +2,52 @@
   "slug": "m365-copilot-copilotforce-salesforce-plugin-launched-in-m365-copilot",
   "roadmapId": 583107,
   "title": "Microsoft 365 Copilot: Salesforce connector (Copilotforce) brings live Salesforce data and actions into Copilot",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-11",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-11",
-    "reasons": [
-      "2 blocking findings (claims 15, 17)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 90,
-    "confirmed": 88,
+    "claims": 103,
+    "confirmed": 100,
     "unconfirmed": 0,
-    "contradicted": 2,
-    "blocker": 2,
+    "contradicted": 3,
+    "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 4
   },
-  "summary": "Hold: the briefing incorrectly says no API is documented for User access or Agent and plugin access. Microsoft Graph beta Tenant Configuration Management supports applying both settings; the roadmap facts, connector setup paths and licence prerequisites are otherwise supported.",
+  "summary": "The preview description, licensing prerequisites, admin-opt-in setup and tenant-wide Graph controls are supported. Minor corrections should name the publisher-setting properties in the control row and reconcile the checklist with the controls table.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: status; What's changing",
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The roadmap product is Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is January CY2027.",
@@ -53,40 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The record gives no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 4,
-      "where": "front matter: clouds; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "front matter: platforms; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Web.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -97,219 +69,54 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "What's changing: roadmap paragraph",
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description says Copilotforce is available in public preview.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Salesforce in Microsoft Copilot, also known as Copilotforce, is available in public preview.",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 8,
-      "where": "controls[0].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Salesforce connector setup is reached in Microsoft 365 admin center through Copilot > Connectors > connector gallery > Salesforce.",
+      "where": "What's changing: roadmap paragraph",
+      "type": "record",
+      "claim": "The roadmap description says Copilotforce is available in public preview and brings live Salesforce data into supported Copilot experiences.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "In the Microsoft 365 admin center, go to Copilot > Connectors and open the connector gallery.\n2. Select Salesforce.",
+      "source": "roadmap record",
+      "quote": "Salesforce in Microsoft Copilot, also known as Copilotforce, is available in public preview. It brings live Salesforce data into supported Microsoft Copilot experiences.",
       "severity": null,
       "fix": null
     },
     {
       "n": 9,
-      "where": "controls[0].api; Governance controls: Automation",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation is documented for creating this admin-published Salesforce connector with its initial audience.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Salesforce federated Graph create connector API'; 'federated connector PowerShell create disable staged'. Opened Salesforce setup, admin-published connectors, Package Management overview and Update Copilot package; no connector-creation operation found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The individual connector Enable / Disable control is under Microsoft 365 admin center > Copilot > Connectors > Your connections.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "controls[1].api; Governance controls: Automation",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation is documented for the connection's Enable / Disable setting.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'federated connector Graph enable API'; 'federated connector PowerShell create disable staged'. Opened connector management, Package Management overview, update, block and unblock; no operation explicitly setting the connection's Enable / Disable state found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "controls[2].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Audience changes are reached through Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit in Microsoft 365 admin center.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "go to Copilot > Connectors > Your Connections.\n2. Find the connector that you want to modify.\n3. In the Staged Rollout column, next to Staged, choose Edit.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[2].api; Governance controls: Automation",
-      "type": "absence",
-      "claim": "No Graph or PowerShell operation is documented for federated connector staged rollout.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'federated connectors staged rollout API'; 'federated allowedUsersAndGroups'; 'federated copilotPackage'. Opened staged rollout, connector management and Update Copilot package; no documented mapping from package audience updates to connector staging found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[3].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "The tenant User access setting is at Microsoft 365 admin center > Agents > Settings > User access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[3].api; Governance controls: Automation",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no Graph or PowerShell operation for the User access setting.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type",
-      "quote": "These resources also support remediation and applyOnce.\nuserAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
-      "severity": "blocker",
-      "fix": "Replace controls[3].api null with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to its note: 'Preview, global service only. Set mode to applyOnce and status to active; baseline.resources contains resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne. This schema does not document specific-user/group assignment. Requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Remove User access from the Automation paragraph's list of undocumented operations and replace that part with 'Microsoft Graph beta TCM applyOnce supports the everyone and noOne User access values.'"
-    },
-    {
-      "n": 16,
-      "where": "controls[4].ui; Governance controls table; Governance guidance",
-      "type": "admin-path",
-      "claim": "Publisher-category access is at Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[4].api; Governance controls: Automation",
-      "type": "absence",
-      "claim": "Microsoft Learn documents no Graph or PowerShell operation for Agent and plugin access.",
-      "status": "contradicted",
-      "source": "https://learn.microsoft.com/graph/utcm-agent-resources#allowedagenttypes-resource-type",
-      "quote": "These resources also support remediation and applyOnce.\nControls which types of apps, agents, and plugins users can see in their store and install. The author of an app, agent, or plugin determines its type.",
-      "severity": "blocker",
-      "fix": "Replace controls[4].api null with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to its note: 'Preview, global service only. Set mode to applyOnce and status to active; baseline.resources contains resourceType microsoft.agent.allowedagenttypes, resourceVersion 1, and properties.valueObject.areMicrosoftAppsAllowed, areTenantScopedAppsAllowed and areISVAppsAllowed for the publisher categories. Requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Remove Agent and plugin access from the Automation paragraph's list of undocumented operations and replace that part with 'Microsoft Graph beta TCM applyOnce supports the publisher-category settings through microsoft.agent.allowedagenttypes.'"
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
-      "type": "default",
-      "claim": "This connector is admin-opt-in: an administrator must configure and publish it before users can use it.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/admin-published-federated-connectors",
-      "quote": "They can use these templates to create and publish connectors within their organization. End users use the published connector like any other federated Copilot connector in Microsoft 365 Copilot.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Users need Salesforce licences and Microsoft 365 Copilot access.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: impact",
-      "type": "licensing",
-      "claim": "The federated connectors overview requires a Microsoft 365 Copilot licence for a user to see a federated connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\nThe user has a Microsoft 365 Copilot license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the named Microsoft 365 Copilot entitlement, with Salesforce licensing also required.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No separate connector price or meter is published on the connector page.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Salesforce Copilotforce federated connector licensing pricing meter supported editions publisher'; 'Salesforce federated price license'. Read the complete Salesforce connector page and federated overview; no connector-specific price or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing: Indirect costs; Open questions",
-      "type": "absence",
-      "claim": "The Salesforce connector Learn page does not list the supported Salesforce editions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Salesforce Copilotforce federated connector licensing pricing meter supported editions publisher'. Read the complete Salesforce connector page; prerequisites say supported edition without listing editions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "What's changing: preview paragraph",
-      "type": "availability",
-      "claim": "Learn documents the connector as public preview using Salesforce's beta MCP server.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "The Salesforce federated connector is in public preview and uses the Salesforce beta MCP server.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing: preview paragraph",
-      "type": "date",
-      "claim": "Learn says Microsoft will announce general availability later.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "The connector is in public preview. Microsoft will announce general availability later.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "title; What's changing: first paragraph",
+      "where": "title; summary; What's changing",
       "type": "behaviour",
-      "claim": "The Salesforce connector, also called Copilotforce, brings live Salesforce CRM data and Salesforce-built skills into Microsoft 365 Copilot.",
+      "claim": "The Salesforce connector, also called Copilotforce, brings live Salesforce CRM data into Microsoft 365 Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "The Salesforce connector, also known as Copilotforce, brings live Salesforce CRM data and Salesforce-built skills into Microsoft 365 Copilot.",
@@ -317,21 +124,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "summary; What's changing; Scope: Experiences",
-      "type": "availability",
-      "claim": "The Salesforce page applies to Microsoft 365 Copilot Chat and Copilot Cowork.",
+      "n": 10,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "The connector brings Salesforce-built skills into Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Applies to: Microsoft 365 Copilot Chat and Copilot Cowork",
+      "quote": "The Salesforce connector, also known as Copilotforce, brings live Salesforce CRM data and Salesforce-built skills into Microsoft 365 Copilot.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 11,
       "where": "What's changing: first paragraph",
       "type": "behaviour",
-      "claim": "Administrators create an admin-published federated connector from a template whose connector definition Microsoft provides.",
+      "claim": "This is an admin-published federated connector created from a Microsoft-provided template.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/admin-published-federated-connectors",
       "quote": "Microsoft initiates the draft connector for all other values, including the connector definition, quality evaluation, security reviews, and documentation.",
@@ -339,7 +146,40 @@
       "fix": null
     },
     {
-      "n": 29,
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The connector is admin-opt-in: an administrator must create and configure it before users can use it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/admin-published-federated-connectors",
+      "quote": "They can use these templates to create and publish connectors within their organization. End users use the published connector like any other federated Copilot connector in Microsoft 365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; controls[0].note; Governance guidance",
+      "type": "role",
+      "claim": "A Salesforce administrator creates the External Client App and the Microsoft 365 administrator supplies its client ID and secret during connector setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "A Salesforce administrator creates an External Client App that Copilot uses for OAuth 2.0 sign-in.\nAfter saving the app, copy its consumer key (client ID) and consumer secret (client secret).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "summary; What's changing; controls[0].note; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "During setup the administrator chooses selected users or groups, or the whole organization, before creating the connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Choose the audience: selected users or groups, or your whole organization.\nSelect Create.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing: first paragraph",
       "type": "behaviour",
       "claim": "Microsoft and Salesforce jointly maintain the connector.",
@@ -350,10 +190,32 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing: second paragraph",
+      "n": 16,
+      "where": "summary; What's changing; Scope: Experiences",
+      "type": "availability",
+      "claim": "The Salesforce page applies to Microsoft 365 Copilot Chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Applies to: Microsoft 365 Copilot Chat and Copilot Cowork",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary; What's changing; Scope: Experiences",
+      "type": "availability",
+      "claim": "The Salesforce page applies to Copilot Cowork.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Applies to: Microsoft 365 Copilot Chat and Copilot Cowork",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: MCP paragraph",
       "type": "behaviour",
-      "claim": "The Salesforce beta MCP server is part of Salesforce Headless 360.",
+      "claim": "The connector uses Salesforce's beta MCP server, part of Salesforce Headless 360.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "The connector uses the Salesforce beta Model Context Protocol (MCP) server, part of Salesforce Headless 360.",
@@ -361,21 +223,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "What's changing: second paragraph",
+      "n": 19,
+      "where": "What's changing: MCP paragraph",
       "type": "behaviour",
-      "claim": "Copilot discovers available Salesforce operations at runtime.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Copilot uses the server's tools to discover available Salesforce operations at runtime rather than relying on a fixed list of operations.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "What's changing: second paragraph",
-      "type": "behaviour",
-      "claim": "The four tools are Discover, Describe, Dispatch and Dispatch (Read-Only).",
+      "claim": "The server exposes Discover, Describe, Dispatch and Dispatch (Read-Only) for runtime operation discovery and execution.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "The server provides four tools: Discover finds available operations, Describe returns an operation's specification, Dispatch runs an operation, and Dispatch (Read-Only) retrieves information without changing data or configuration.",
@@ -383,10 +234,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 20,
       "where": "What's changing; Risk assessment: Autonomy & actions",
       "type": "behaviour",
-      "claim": "The operation library grows independently of the tools, so available operations can change as Salesforce adds capabilities.",
+      "claim": "The operation library grows independently of the connector tools, so Salesforce can add available actions without changing the Microsoft-side configuration.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "The operation library grows independently of these tools, so available actions can change as Salesforce adds capabilities.",
@@ -394,21 +245,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "What's changing; Why it matters; rationale: risk",
+      "n": 21,
+      "where": "title; summary; What's changing; Why it matters; rationale: risk",
       "type": "behaviour",
-      "claim": "Subject to available operations and user permissions, the connector can create, read, update, delete, query and search Salesforce records.",
+      "claim": "Users can create, read, update, delete, query and search Salesforce records when their permissions allow.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Work with Salesforce records: Create, read, update, delete, query, and search records in standard and custom objects, and traverse relationships between records.",
+      "quote": "Depending on the operations available from the server and the user's permissions, users can:\nWork with Salesforce records: Create, read, update, delete, query, and search records",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
-      "where": "What's changing; Why it matters; Governance guidance",
+      "n": 22,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Users with the necessary Salesforce permissions can create, deactivate or freeze Salesforce users.",
+      "claim": "Users whose Salesforce permissions allow it can create, deactivate or freeze Salesforce users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Manage users and access: Create, deactivate, or freeze users, and assign permission sets and permission set licenses.",
@@ -416,21 +267,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "What's changing; Why it matters",
+      "n": 23,
+      "where": "What's changing; Why it matters; Governance guidance",
       "type": "behaviour",
-      "claim": "Users with the necessary Salesforce permissions can assign permission sets.",
+      "claim": "Users whose Salesforce permissions allow it can assign permission sets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "assign permission sets and permission set licenses.",
+      "quote": "Manage users and access: Create, deactivate, or freeze users, and assign permission sets and permission set licenses.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 24,
       "where": "What's changing; Why it matters; Governance guidance; rationale: risk",
       "type": "behaviour",
-      "claim": "Users with the necessary Salesforce permissions can read, write and deploy Apex triggers.",
+      "claim": "Users whose Salesforce permissions allow it can read, write and deploy Apex triggers.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Develop Apex triggers: Read, write, and deploy triggers.",
@@ -438,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "What's changing: second paragraph",
+      "n": 25,
+      "where": "What's changing: capabilities",
       "type": "behaviour",
-      "claim": "The available capabilities include configuring named credentials.",
+      "claim": "Users whose Salesforce permissions allow it can configure named credentials.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Configure named credentials: Set up authentication mechanisms, endpoints, and certificate handling for external services.",
@@ -449,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "What's changing: second paragraph",
+      "n": 26,
+      "where": "What's changing: capabilities",
       "type": "behaviour",
-      "claim": "The available capabilities include managing Commerce Cloud orders.",
+      "claim": "Users whose Salesforce permissions allow it can manage Commerce Cloud orders.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Manage Commerce Cloud orders.",
@@ -460,8 +311,8 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "What's changing: second paragraph",
+      "n": 27,
+      "where": "What's changing: skills",
       "type": "behaviour",
       "claim": "Salesforce skills provide guided workflows including account planning, pipeline reviews and outreach drafts.",
       "status": "supported",
@@ -471,10 +322,10 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 28,
       "where": "What's changing; Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Some skills use the user's available Outlook email and calendar, Teams chats and SharePoint or OneDrive files.",
+      "claim": "Some skills use the user's available Outlook email and calendar, Teams chats, and SharePoint or OneDrive files.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Some skills also use email, calendar, conversations, or documents when those sources are available to the user. For example, Microsoft providers can supply Outlook email and calendar, Teams chats, and SharePoint or OneDrive files.",
@@ -482,54 +333,87 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 29,
+      "where": "What's changing: sign-in; Scope: Users",
+      "type": "behaviour",
+      "claim": "The first Salesforce question prompts each user to sign in with their own Salesforce credentials.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "The first time a user asks a Salesforce question, Copilot prompts them to sign in to Salesforce. Each user signs in with their own Salesforce credentials.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "Every action runs as the signed-in Salesforce user and cannot exceed that user's Salesforce permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Every action runs as the signed-in Salesforce user. If a user can't perform an action in Salesforce, they can't perform it through the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Salesforce data is retrieved at query time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "The connector retrieves Salesforce data at query time and doesn't index or store it permanently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing: data retrieval",
+      "type": "behaviour",
+      "claim": "The connector does not index Salesforce data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "The connector retrieves Salesforce data at query time and doesn't index or store it permanently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The connector does not store Salesforce data permanently in Microsoft 365.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Is my Salesforce data stored in Microsoft 365?\nThe connector retrieves data at query time and doesn't index or store it permanently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing: synced connector comparison",
+      "type": "behaviour",
+      "claim": "This connector does not replace the Salesforce CRM synced connector that indexes content for search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "It doesn't replace the Salesforce CRM synced connector, which indexes content for search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing: preview qualification",
+      "type": "availability",
+      "claim": "Learn describes a public preview and says Microsoft will announce general availability later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "The connector is in public preview. Microsoft will announce general availability later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
       "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Skills can create or update Salesforce account plans, tasks and calendar events.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Some skills create or update Salesforce records, such as account-plan objectives and measures, tasks, lead or contact assignments, and calendar events.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "What's changing: sign-in paragraph; Scope: Users",
-      "type": "behaviour",
-      "claim": "Copilot prompts a user to sign in the first time they ask a Salesforce question.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "The first time a user asks a Salesforce question, Copilot prompts them to sign in to Salesforce.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "What's changing: sign-in paragraph; summary",
-      "type": "behaviour",
-      "claim": "Each user signs in with their own Salesforce credentials.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Each user signs in with their own Salesforce credentials.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "What's changing; Risk assessment: Security & identity; rationale: risk",
-      "type": "behaviour",
-      "claim": "Every action runs as the signed-in Salesforce user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Every action runs as the signed-in Salesforce user.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Risk assessment: Data exposure; Why it matters; Governance controls",
-      "type": "behaviour",
-      "claim": "Salesforce enforces object, field, record-sharing, role and territory permissions at query time.",
+      "claim": "Salesforce enforces object permissions, field security, record sharing, role hierarchies and territory-based access at query time.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Salesforce enforces object-level permissions, field-level security, record-level sharing rules, role hierarchies, and territory-based access controls at query time.",
@@ -537,8 +421,52 @@
       "fix": null
     },
     {
-      "n": 47,
-      "where": "Risk assessment: Security & identity; Governance guidance: After rollout",
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Write actions export Customer Data to Salesforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "These actions export Customer Data to the connected system to create, update, delete, or otherwise modify data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Skills can write Salesforce tasks, calendar events and account-plan content, creating the stated risk of Microsoft 365 content reaching Salesforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Some skills create or update Salesforce records, such as account-plan objectives and measures, tasks, lead or contact assignments, and calendar events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "The agent settings page warns that data processed by non-Microsoft services is not subject to Microsoft agreements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Use of the connector during preview is subject to the Salesforce Beta Services Agreement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "During preview, use of the connector is subject to the Salesforce Beta Services Agreement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
       "claim": "Salesforce attributes connector actions to the signed-in user in its audit trail.",
       "status": "supported",
@@ -548,76 +476,10 @@
       "fix": null
     },
     {
-      "n": 48,
-      "where": "What's changing; Risk assessment: Data exposure",
+      "n": 42,
+      "where": "Risk assessment: Security & identity; Governance guidance",
       "type": "behaviour",
-      "claim": "Salesforce data is retrieved at query time and is not indexed or stored permanently by the connector.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "The connector retrieves Salesforce data at query time and doesn't index or store it permanently.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "What's changing: sign-in paragraph",
-      "type": "behaviour",
-      "claim": "This connector does not replace the Salesforce CRM synced connector, which indexes content for search.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "It doesn't replace the Salesforce CRM synced connector, which indexes content for search.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "controls[0].note; What's changing; Scope: Users",
-      "type": "behaviour",
-      "claim": "Before creation, the administrator chooses selected users or groups or the whole organisation as the audience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "7. Choose the audience: selected users or groups, or your whole organization.\n8. Select Create.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "controls[0].note; What's changing: first paragraph",
-      "type": "behaviour",
-      "claim": "Connector setup needs the Salesforce External Client App's client ID and client secret.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Enter the client ID and client secret from Step 1.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
-      "where": "What's changing; Scope: Admin roles; Cost and licensing; Governance guidance",
-      "type": "role",
-      "claim": "A Salesforce administrator creates the External Client App.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "A Salesforce administrator creates an External Client App that Copilot uses for OAuth 2.0 sign-in.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 53,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "A Salesforce organisation on a supported edition with its Salesforce MCP server enabled is a prerequisite.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "A Salesforce organization on a supported edition, with the Salesforce MCP server enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 54,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The External Client App uses the mcp_api OAuth scope.",
+      "claim": "The External Client App uses mcp_api and Perform requests at any time (refresh_token, offline_access) scopes.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "OAuth scopes | mcp_api and Perform requests at any time (refresh_token, offline_access)",
@@ -625,65 +487,43 @@
       "fix": null
     },
     {
-      "n": 55,
-      "where": "Risk assessment: Security & identity",
-      "type": "behaviour",
-      "claim": "The External Client App uses Perform requests at any time (refresh_token, offline_access).",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Perform requests at any time (refresh_token, offline_access)",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 56,
+      "n": 43,
       "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "The Salesforce connector Learn page documents callback URL, OAuth scopes, PKCE and JWT settings for the External Client App.",
+      "claim": "Learn specifies a required PKCE setting for the Salesforce External Client App.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Security | Require Proof Key for Code Exchange (PKCE) extension for supported authorization flows\nJWT access tokens | Select Issue JSON Web Token (JWT)-based access tokens for named users under Security.",
+      "quote": "Require Proof Key for Code Exchange (PKCE) extension for supported authorization flows",
       "severity": null,
       "fix": null
     },
     {
-      "n": 57,
-      "where": "Risk assessment: Data exposure",
+      "n": 44,
+      "where": "Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Write actions export Customer Data to the connected Salesforce system.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "These actions export Customer Data to the connected system to create, update, delete, or otherwise modify data.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The agent settings documentation warns that data processed by non-Microsoft services is not subject to Microsoft agreements.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
-      "quote": "Data processed by non-Microsoft services isn't subject to Microsoft agreements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 59,
-      "where": "Why it matters; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "Use during preview is subject to the Salesforce Beta Services Agreement.",
+      "claim": "Learn specifies a JWT access-token setting for the Salesforce External Client App.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "During preview, use of the connector is subject to the Salesforce Beta Services Agreement.",
+      "quote": "Select Issue JSON Web Token (JWT)-based access tokens for named users under Security.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 60,
+      "n": 45,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Learn supplies the callback URL to configure in the Salesforce External Client App.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Callback URL | https://teams.microsoft.com/api/platform/v1.0/oAuthRedirect",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
       "where": "Risk assessment: Autonomy & actions; Governance guidance; rationale: risk",
       "type": "default",
-      "claim": "Write, update and delete tools default to Needs approval.",
+      "claim": "Write, update and delete tools initially default to Needs approval.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Write, update, and delete tools default to Needs approval, which means Copilot asks for confirmation each time.",
@@ -691,21 +531,21 @@
       "fix": null
     },
     {
-      "n": 61,
+      "n": 47,
       "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "A user can select Always allow for an individual tool rather than the whole connector.",
+      "claim": "Users can select Always allow for an individual tool rather than the whole connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector. Users can decide which tools to allow.",
+      "quote": "Always allow and Allow for conversation apply to the individual tool, not to the whole connector.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 62,
-      "where": "Risk assessment: Autonomy & actions",
+      "n": 48,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance",
       "type": "behaviour",
-      "claim": "Always allow suppresses prompts until the user changes the setting or the publisher changes the tool.",
+      "claim": "Always allow stops repeated prompts until the user changes the setting or the publisher changes the tool.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Always allow | Runs the action and doesn't ask again for this tool until the user changes the setting or the publisher changes the tool.",
@@ -713,7 +553,7 @@
       "fix": null
     },
     {
-      "n": 63,
+      "n": 49,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "Write tools are part of the connector and are not enabled separately.",
@@ -724,21 +564,32 @@
       "fix": null
     },
     {
-      "n": 64,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "n": 50,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "An older Salesforce MCP listing might also be enabled, producing two entries, and Learn suggests considering disabling it.",
+      "claim": "An enabled older Salesforce MCP listing can cause two Salesforce entries to appear.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "Two Salesforce entries appear | The older Salesforce MCP listing might also be enabled. Use the entry named Salesforce and consider disabling the older listing.",
+      "quote": "Two Salesforce entries appear | The older Salesforce MCP listing might also be enabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 65,
-      "where": "Risk assessment: Change & support; Why it matters",
+      "n": 51,
+      "where": "Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
-      "claim": "Salesforce handles support for its organisation configuration, MCP server, External Client App and skill-response content.",
+      "claim": "Learn suggests considering disabling the older Salesforce listing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Use the entry named Salesforce and consider disabling the older listing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Salesforce Support handles Salesforce configuration, MCP server, External Client App, permissions and skill-response content.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Salesforce Support: Salesforce organization configuration, the MCP server, the External Client App, Salesforce data or permissions, and the content of skill responses.",
@@ -746,10 +597,10 @@
       "fix": null
     },
     {
-      "n": 66,
-      "where": "Risk assessment: Change & support; Why it matters",
+      "n": 53,
+      "where": "Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Microsoft handles connector setup, deployment, visibility and result display in Copilot.",
+      "claim": "Microsoft Support handles connector setup, deployment, visibility and result display in Copilot.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
       "quote": "Microsoft Support: Connector setup in the Microsoft 365 admin center, deployment and visibility, and how Copilot displays results.",
@@ -757,7 +608,84 @@
       "fix": null
     },
     {
-      "n": 67,
+      "n": 54,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Users need Salesforce licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The Salesforce connector prerequisites require Microsoft 365 Copilot access for its users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: impact",
+      "type": "licensing",
+      "claim": "The federated connectors overview lists a Microsoft 365 Copilot license as a condition for seeing a federated connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "quote": "A user sees a federated connector in Copilot only when all of the following are true:\nThe user has a Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The connector takes the existing Salesforce and Microsoft 365 Copilot entitlements, recorded as included rather than an independently licensed connector.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "Salesforce licenses and Microsoft 365 Copilot access for the users who use the connector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A Salesforce organization on a supported edition with its MCP server enabled is a prerequisite.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "A Salesforce organization on a supported edition, with the Salesforce MCP server enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Indirect costs; Open questions",
+      "type": "absence",
+      "claim": "The Salesforce connector Learn page does not enumerate the supported Salesforce editions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Salesforce federated connector publisher type Microsoft external supported editions MCP. Opened Salesforce connector prerequisites and setup in full; they say supported edition without listing editions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate connector-specific price or meter is published in the checked Microsoft documentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Salesforce Copilotforce federated connector licensing price meter Copilot credits; \"Salesforce\" \"federated\" \"price\" license. Read Salesforce connector, admin-published connectors and federated overview; no connector-specific price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
       "where": "Scope: Experiences",
       "type": "behaviour",
       "claim": "Federated connectors remain read-only in the Researcher agent.",
@@ -768,10 +696,10 @@
       "fix": null
     },
     {
-      "n": 68,
+      "n": 62,
       "where": "Scope: Admin roles; Governance controls: Roles",
       "type": "role",
-      "claim": "The federated connector management page names Global Administrator or Search Administrator as the required roles.",
+      "claim": "The management page names Global Administrator or Search Administrator for managing federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "To manage federated connectors, you need one of the following administrator roles:\nGlobal Administrator\nSearch Administrator",
@@ -779,7 +707,7 @@
       "fix": null
     },
     {
-      "n": 69,
+      "n": 63,
       "where": "controls[2].note; Scope: Admin roles; Governance controls: Roles",
       "type": "role",
       "claim": "The staged rollout page requires an AI administrator.",
@@ -790,29 +718,7 @@
       "fix": null
     },
     {
-      "n": 70,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The staged rollout list allows up to 100 users.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 71,
-      "where": "controls[2].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "The staged rollout list allows up to 15 Microsoft 365 groups.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 72,
+      "n": 64,
       "where": "Scope: Rollout",
       "type": "behaviour",
       "claim": "The connector is typically ready to test within 30 minutes after creation.",
@@ -823,10 +729,10 @@
       "fix": null
     },
     {
-      "n": 73,
+      "n": 65,
       "where": "Scope: Rollout",
       "type": "behaviour",
-      "claim": "Availability-setting changes can take up to 10 minutes to take effect across Microsoft 365 experiences.",
+      "claim": "Availability-setting changes can take up to 10 minutes to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Changes can take up to 10 minutes to take effect across Microsoft 365 experiences.",
@@ -834,7 +740,128 @@
       "fix": null
     },
     {
+      "n": 66,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Salesforce setup is reached in Microsoft 365 admin center through Copilot > Connectors > connector gallery > Salesforce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
+      "quote": "In the Microsoft 365 admin center, go to Copilot > Connectors and open the connector gallery.\nSelect Salesforce.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "controls[0].api; Governance controls: Automation",
+      "type": "absence",
+      "claim": "Microsoft documents no Graph or PowerShell operation that creates this admin-published Salesforce connector.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Salesforce admin published federated connector create enable disable staged rollout Microsoft Graph PowerShell API; \"federated\" \"connector\" \"PowerShell\" \"Graph\" enable create. Read Salesforce setup, admin-published connectors and Package Management API references.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Enable / Disable is available for a connector under Microsoft 365 admin center > Copilot > Connectors > Your connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Enable / Disable | Copilot > Connectors > Your connections | Turns an individual connector on or pauses it without removing configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "controls[1].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Disabling pauses the connector without removing its configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Turns an individual connector on or pauses it without removing configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[1].api; Governance controls table; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No Graph or PowerShell operation is documented specifically for this connector's Enable / Disable setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Salesforce admin published federated connector create enable disable staged rollout Microsoft Graph PowerShell API. Read management and package block/unblock references; package blocking is documented, but no reference maps it to this Salesforce connection's Enable / Disable flag.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Staged audience editing is reached through Copilot > Connectors > Your Connections > connector > Staged Rollout > Edit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "go to Copilot > Connectors > Your Connections.\nFind the connector that you want to modify.\nIn the Staged Rollout column, next to Staged, choose Edit.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The staged rollout list permits up to 100 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "The staged rollout list permits up to 15 Microsoft 365 groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
+      "quote": "You can only add up to 100 users and 15 Microsoft 365 groups to the staged rollout list.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 74,
+      "where": "controls[2].note; Governance controls: How the controls combine",
+      "type": "applicability",
+      "claim": "Connector staging cannot extend access beyond the population allowed by User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "Only these users can use any connector. Connector staging can narrow but not widen this population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "controls[2].api; Governance controls table; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No Graph or PowerShell operation is documented specifically for this Salesforce connector's Staged Rollout setting.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph copilot admin catalog packages update availability specific users groups staged rollout connectors; \"federated\" \"staged\" \"API\". Read staged rollout and package update references; no mapping from package availability to this connection's Staged Rollout is stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "controls[3].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Tenant-wide User access is under Microsoft 365 admin center > Agents > Settings > User access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "Select Agents > Settings > User access to manage your organization's agents and plugins.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
       "where": "controls[3].note; Governance controls table",
       "type": "default",
       "claim": "All users is the default User access value.",
@@ -845,32 +872,65 @@
       "fix": null
     },
     {
-      "n": 75,
+      "n": 78,
       "where": "controls[3].note; Governance controls table",
       "type": "behaviour",
       "claim": "User access offers All users, Specific users or groups, and No users.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Options: All users (default), Specific users or groups, No users.",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings",
+      "quote": "The setting has three options:\nAll users\nNo users\nSpecific users or groups",
       "severity": null,
       "fix": null
     },
     {
-      "n": 76,
-      "where": "controls[2].note; controls[3]; Governance controls: How the controls combine",
+      "n": 79,
+      "where": "controls[3].governs; Governance controls: How the controls combine",
       "type": "applicability",
-      "claim": "User access is the tenant ceiling for connectors, and connector staging can narrow but not widen that population.",
+      "claim": "User access is the tenant-wide maximum population for agents and plugins, including federated connectors.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "User access doesn't turn connectors on or off; it sets the maximum population.\nOnly these users can use any connector. Connector staging can narrow but not widen this population.",
+      "quote": "User access in Agents > Settings applies to all agents and plugins, including federated connectors delivered as Microsoft 365 app packages.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 77,
+      "n": 80,
+      "where": "controls[3].api; Governance controls table",
+      "type": "command",
+      "claim": "POST /beta/admin/configurationManagement/configurationMonitors can apply User access once with mode applyOnce and the microsoft.agent.useraccess baseline resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "POST https://graph.microsoft.com/beta/admin/configurationManagement/configurationMonitors\nAn active applyOnce monitor runs in the background on behalf of the signed-in administrator and then becomes inactive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "controls[3].note; Governance controls: Automation",
+      "type": "command",
+      "claim": "The microsoft.agent.useraccess schema exposes userAssignmentCategory values everyone and noOne, not a specific-users-or-groups value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "controls[4].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "Bulk publisher-type control is under Microsoft 365 admin center > Agents > Settings > Agent and plugin access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
+      "quote": "In the Microsoft 365 admin center, go to Agents > Settings > Agent and plugin access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
       "where": "controls[4].note; Governance controls: How the controls combine",
       "type": "applicability",
-      "claim": "An individual connector setting takes precedence over bulk Agent and plugin access, while User access always applies.",
+      "claim": "Individual connector settings take precedence over bulk Agent and plugin access, while User access always applies.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "A setting you make on an individual connector takes precedence over the bulk Agent and plugin access setting. User access always applies.",
@@ -878,10 +938,142 @@
       "fix": null
     },
     {
-      "n": 78,
+      "n": 84,
+      "where": "controls[4].note; Open questions",
+      "type": "absence",
+      "claim": "The checked Learn pages do not identify the Salesforce connector's specific bulk publisher category.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Salesforce federated connector publisher type Microsoft external supported editions MCP. Read Salesforce connector, admin-published connectors, federated overview and management pages; none assigns Salesforce a specific publisher category.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "controls[4].api; controls[4].note; Governance controls table; Automation",
+      "type": "command",
+      "claim": "An applyOnce configurationMonitor can apply microsoft.agent.allowedagenttypes publisher-category settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "These resources also support remediation and applyOnce.\n\"resourceType\": \"microsoft.agent.allowedagenttypes\"\n\"areMicrosoftAppsAllowed\": true,\n\"areTenantScopedAppsAllowed\": true,\n\"areISVAppsAllowed\": false",
+      "severity": "minor",
+      "fix": "Append to controls[4].note and the rendered row: 'The baseline resource sets properties.valueObject.areMicrosoftAppsAllowed, properties.valueObject.areTenantScopedAppsAllowed and properties.valueObject.areISVAppsAllowed.' The prose already names these deciding properties, but the control row does not."
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: Automation",
+      "type": "command",
+      "claim": "The configurationMonitor request accepts mode applyOnce and a baseline holding the desired resource.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "baseline | configurationBaseline | The desired-state baseline.\nmode | monitorMode | The monitor mode. The possible values are: monitorOnly, applyOnce, unknownFutureValue.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: Automation",
+      "type": "command",
+      "claim": "The Agent baseline resources use resourceVersion 1.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "All resources on this page use resourceVersion: 1 and are singletons.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "controls[3].note; controls[4].note; Governance controls: Automation",
+      "type": "availability",
+      "claim": "TCM remediation and applyOnce are preview capabilities available through Microsoft Graph beta.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "These capabilities are available in preview through Microsoft Graph beta.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: Automation",
+      "type": "availability",
+      "claim": "TCM is available only in the global service, not national clouds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+      "quote": "TCM is available only in the global service, not in national clouds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Governance controls: Automation",
+      "type": "role",
+      "claim": "The calling application needs delegated ConfigurationMonitoring.ReadWrite.All for an applyOnce monitor.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+      "quote": "Creating an applyOnce monitor supports delegated permissions only. In addition to the calling app's delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal needs delegated permissions for the target workloads",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "Governance controls: Automation",
+      "type": "role",
+      "claim": "The TCM service principal needs delegated CopilotPolicySettings.ReadWrite for Agent-resource applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "For remediation and applyOnce, grant it the CopilotPolicySettings.ReadWrite delegated permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "Governance controls: Automation",
+      "type": "role",
+      "claim": "AI Administrator is the required least-privileged signed-in user role for Agent-resource applyOnce.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/utcm-agent-resources",
+      "quote": "AI Administrator is the least-privileged role for the signed-in user for remediation and applyOnce; don't assign that user-role requirement to the service principal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "The Package Management API blocks and unblocks packages representing agents or tools including plugins, MCP servers and skills.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.\nBlock, unblock, and reassign ownership of packages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Governance controls: Automation",
+      "type": "availability",
+      "claim": "The documented package block and unblock operations are Microsoft Graph beta preview APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.\nPOST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Governance controls: Automation",
+      "type": "licensing",
+      "claim": "Access to the Agent 365 Package Management API requires an Agent 365 license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 96,
       "where": "Governance controls: How the controls combine",
       "type": "admin-path",
-      "claim": "The management page lists tool-level and connector-level Tools block / unblock under Agents > Tools.",
+      "claim": "The management page lists tool-level and connector-level block/unblock under Agents > Tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
       "quote": "Tools block / unblock | Agents > Tools | Tool-level and connector-level blocking.",
@@ -889,7 +1081,7 @@
       "fix": null
     },
     {
-      "n": 79,
+      "n": 97,
       "where": "Governance controls: How the controls combine",
       "type": "admin-path",
       "claim": "The management page lists Delete under Copilot > Connectors > Your connections.",
@@ -900,10 +1092,10 @@
       "fix": null
     },
     {
-      "n": 80,
+      "n": 98,
       "where": "Governance controls: What these controls do not reach",
       "type": "admin-path",
-      "claim": "Users can review or reset tool permissions through Copilot Settings > Sources and the connector.",
+      "claim": "Users can review or reset write-tool approvals through Copilot Settings > Sources and the connector.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/federated-connectors-overview",
       "quote": "Users can review or reset tool permissions in Copilot by going to Settings > Sources and selecting the connector.",
@@ -911,95 +1103,7 @@
       "fix": null
     },
     {
-      "n": 81,
-      "where": "Governance controls: Automation",
-      "type": "behaviour",
-      "claim": "The Package Management API manages packages representing agents or tools such as plugins, MCP servers and skills.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "A package represents an agent or a tool, such as a plugin, MCP server, or skill, in the organization catalog.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 82,
-      "where": "Governance controls: Automation",
-      "type": "behaviour",
-      "claim": "The Package Management API can block and unblock packages.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Block, unblock, and reassign ownership of packages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 83,
-      "where": "Governance controls: Automation",
-      "type": "availability",
-      "claim": "Package blocking is exposed through Microsoft Graph beta.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
-      "quote": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 84,
-      "where": "Governance controls: Automation",
-      "type": "licensing",
-      "claim": "The Package Management API requires a Microsoft Agent 365 licence.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
-      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 85,
-      "where": "controls[4].note; Governance controls table; Open questions",
-      "type": "absence",
-      "claim": "Learn does not identify which Agent and plugin access publisher category contains this Salesforce connector.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Salesforce connector publisher type'; 'Salesforce Copilotforce federated connector licensing pricing meter supported editions publisher'. Opened Salesforce setup, admin-published connectors, management and federated overview; no Salesforce publisher-category assignment found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 86,
-      "where": "controls[4].governs; Governance controls table",
-      "type": "applicability",
-      "claim": "Agent and plugin access governs federated connectors in bulk by Microsoft, organisation or external-publisher category.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Agent and plugin access controls which types of agents and plugins, including connectors and MCP servers, are available in your organization.\nTurn off all connectors of a publisher type (Microsoft, your organization, or external publishers) in a single step.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 87,
-      "where": "Why it matters; Risk assessment: Security & identity; Governance controls",
-      "type": "behaviour",
-      "claim": "Users cannot perform Salesforce actions through the connector that they are not permitted to perform in Salesforce.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector",
-      "quote": "If a user can't perform an action in Salesforce, they can't perform it through the connector.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 88,
-      "where": "controls[1].note; Governance controls table",
-      "type": "behaviour",
-      "claim": "Disabling the connector pauses it without removing its configuration.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors",
-      "quote": "Turns an individual connector on or pauses it without removing configuration.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 89,
+      "n": 99,
       "where": "Governance guidance: After rollout",
       "type": "applicability",
       "claim": "Administrators can audit federated connector activity in Microsoft Purview.",
@@ -1010,25 +1114,58 @@
       "fix": null
     },
     {
-      "n": 90,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Administrators can expand or reduce the connector's staged rollout audience.",
+      "n": 100,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to review Salesforce profiles and permission sets, but the controls table has no Salesforce-permissions row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Decide with the Salesforce administrator which Salesforce profiles and permission sets the pilot users hold.\nThe five control rows cover connector setup, connector enablement, staging, User access and publisher access.",
+      "severity": "minor",
+      "fix": "The Before rollout step about Salesforce profiles and permission sets has no corresponding row. Remove it from the checklist, leaving the verified Salesforce-permissions explanation in the body; do not add a control row during correction."
+    },
+    {
+      "n": 101,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to configure the Salesforce External Client App, but the controls table has no Salesforce app-configuration row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Have the Salesforce administrator create the External Client App with the callback URL, scopes, PKCE and JWT settings the Learn page lists.\nThe table's setup row covers Microsoft 365 connector creation, not Salesforce app configuration.",
+      "severity": "minor",
+      "fix": "The Before rollout step about creating the Salesforce External Client App has no corresponding Salesforce configuration row. Remove this step from the checklist; keep the verified setup prerequisites in the body and controls[0].note."
+    },
+    {
+      "n": 102,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells administrators to review Salesforce and Purview audit activity, but neither audit control appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review Salesforce's audit trail for actions made through the connector, and Copilot activity in Microsoft Purview.\nThe controls table has no audit row.",
+      "severity": "minor",
+      "fix": "The After rollout audit-review step has no corresponding control row. Remove that checklist bullet; retain the verified audit statements elsewhere and the open question about connector-specific Purview events."
+    },
+    {
+      "n": 103,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-12-11T00:02:46.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout",
-      "quote": "You can expand or reduce the scope of the rollout at any time.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-11T00:02:46\"",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-11T05:06:47.034Z",
+    "at": "2026-12-11T07:08:33.000Z",
     "summary": {
-      "links": 8,
+      "links": 11,
       "unreachable": 0,
       "uiPaths": 5,
       "uiPathsWithMissingWords": 0,
-      "apiCalls": 0,
+      "apiCalls": 2,
       "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
@@ -1070,6 +1207,21 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-agent-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
         "ok": true,
         "status": 200
       }
@@ -1132,6 +1284,15 @@
         "missing": []
       },
       {
+        "index": 3,
+        "side": "api",
+        "governs": "Which users can use any agent or plugin, connectors included (tenant ceiling)",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
+      },
+      {
         "index": 4,
         "side": "ui",
         "governs": "Which publisher types of agents and plugins, connectors included, are allowed in bulk",
@@ -1143,9 +1304,25 @@
           "Agent and plugin access"
         ],
         "missing": []
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which publisher types of agents and plugins, connectors included, are allowed in bulk",
+        "docs": "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta",
+        "reachable": true,
+        "token": "/beta/admin/configurationManagement",
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

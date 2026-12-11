@@ -235,14 +235,16 @@ changes:
     note: "Corrected after the independent check: the Dataverse MCP server cost line now follows Microsoft's FAQ (billable use measured in Copilot Credits, depending on access method and licence); the unsupported start date and licence exemptions are removed."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 132 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 115 statements confirmed"
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-11"
   version: 9
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 132
-  confirmed: 132
+  claims: 115
+  confirmed: 115
   unconfirmed: 0
   contradicted: 0
   attempts: 0

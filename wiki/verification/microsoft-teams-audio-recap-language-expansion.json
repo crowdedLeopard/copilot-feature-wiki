@@ -1,0 +1,716 @@
+{
+  "slug": "microsoft-teams-audio-recap-language-expansion",
+  "roadmapId": 554926,
+  "title": "Microsoft Teams: audio recap of meetings in eight more languages",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "2 blocking findings (claims 22, 48)"
+    ]
+  },
+  "counts": {
+    "claims": 51,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft Learn already documents the audio recap language expansion, contrary to the briefing's claim that it publishes no language list. The briefing also questions whether intelligent recap policy governs audio recap despite documenting that audio recap belongs to that feature class; the paths and commands themselves are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope: Languages; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap adds eight language groups: Chinese, variations across English, French, German, Italian, Japanese, Portuguese and Spanish.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Audio recap in Teams will begin supporting 8 new languages. These are (in alphabetical order) Chinese, variations across English, French, German, Italian, Japanese, Portuguese, and Spanish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop, iOS and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-11T23:15:11.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-11T23:15:11\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Audio recap is a podcast-style spoken summary of selected meeting content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recap provides a podcast-like summary of the selected meeting's content, allowing users to quickly catch up on what was discussed in multiple meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Learn lists audio recap among intelligent meeting recap features accessed through the Recap tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "After the meeting or event ends, your users can access the following AI powered features for their meetings through the Recap tab in the Teams calendar and chat:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "One audio recap can summarise up to eight meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recaps create a single content summary of up to eight meetings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; controls[1].note; Scope: Meetings; Governance guidance",
+      "type": "behaviour",
+      "claim": "Learn describes users generating and listening to audio recaps for transcribed (or recorded) scheduled meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope: Platforms",
+      "type": "availability",
+      "claim": "The cited Learn audio recap section names desktop and mobile clients without mentioning Web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Generated audio recaps are stored in the user's OneDrive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recaps are stored for 60 days within a user's OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure; Cost and licensing: Indirect costs",
+      "type": "behaviour",
+      "claim": "Learn states a 60-day storage period for generated audio recaps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recaps are stored for 60 days within a user's OneDrive",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Audio recap files are under Documents, or My files online, then Recordings > AudioRecaps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "under Documents (or My files if accessing online) > Recordings > AudioRecaps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "availability",
+      "claim": "The cited Learn feature page still labels audio recap Public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "### Audio recap\n\nNote\n\nThis feature is currently in Public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Scope: Meetings",
+      "type": "availability",
+      "claim": "Audio recap is only available for scheduled meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recap is only available for scheduled meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Meetings with transcripts too short to generate insight are excluded from the final audio recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "If a user selects a meeting with a transcription that's too short to generate insight, it isn't included in the final audio recap.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Chapters that fail to generate can be skipped.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Occasionally, some chapters might fail to generate due to transcription quality or technical issues. These chapters are skipped in the final episode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft warns that AI-generated audio recaps and voices can contain inaccuracies or audio glitches.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Audio recaps, including voices, are AI-generated and might contain inaccuracies or audio glitches.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Change & support; Cost and licensing; Governance guidance",
+      "type": "absence",
+      "claim": "Microsoft Learn publishes no audio recap language list, so the language detail is known only from the roadmap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#may-06,-2026",
+      "quote": "Audio Recap — Expanded language support: This feature enables Audio Recap to support additional languages, including variations across English, Spanish, French, Chinese, Japanese, German, Italian, and Portuguese.",
+      "severity": "blocker",
+      "fix": "Replace the language-list absence and roadmap-only attribution with: 'Microsoft Learn release notes dated April 08, 2026 also describe expanded audio recap support across English, Spanish, French, Chinese, Japanese, German, Italian and Portuguese, without enumerating specific variants.' Cite https://learn.microsoft.com/officeupdates/teams-admin. Remove the repeated claims that Learn publishes no audio recap language list; in the checklist, watch for a detailed variant list instead."
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Open questions: language choice and mixed-language meetings",
+      "type": "absence",
+      "claim": "Microsoft does not document how audio recap chooses its output language, including when selected meetings use different languages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"audio recap\" \"language\" \"choose\"' and '\"audio recap\" \"languages\"'; read intelligent-recap-calls-meetings, Teams admin release-note excerpts and Support's Listen to audio recaps of your meetings; none specifies language selection or mixed-language resolution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Scope: Languages; Open questions: variants",
+      "type": "absence",
+      "claim": "Specific Chinese, English, Portuguese and Spanish variants are not enumerated for audio recap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"audio recap\" \"languages\"', '\"Teams\" \"audio recap\" \"language\" \"choose\"'; read roadmap, intelligent-recap-calls-meetings, Teams admin release-note excerpts and Support's audio recap supported-language list; none enumerates those variants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The arrival default and admin-action requirement for this language expansion are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"audio recap\" policy language control default', '\"Teams\" \"audio recap\" \"admin\" \"enable\"'; read roadmap, intelligent-recap-calls-meetings, manage-intelligent-recap-meetings and expansion release-note excerpt; none states this expansion's arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources describe no change to existing policy settings caused by the added languages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"audio recap\" \"admin\" \"enable\"', '\"audio recap\" policy language control default'; read roadmap, intelligent-recap-calls-meetings, manage-intelligent-recap-meetings and expansion release-note excerpt; no expansion-driven policy change is described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Users require a Microsoft 365 subscription including Teams, or a no-Teams Microsoft 365 subscription plus a separate Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign your users a Microsoft 365 subscription that includes Teams or a Microsoft 365 (no Teams) subscription with a separate Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.model and notes; Cost and licensing; controls[2]; rationale: cost",
+      "type": "licensing",
+      "claim": "Audio recap comes with the Microsoft Copilot licence, supporting an included model for the language expansion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "You must assign a Teams Premium license or Microsoft Copilot license to your users. For audio recap, you must assign a Microsoft Copilot license.",
+      "severity": "minor",
+      "fix": "Keep the specific Microsoft Copilot requirement and included model. Add: 'The AI overview table also lists audio recap under features included with Teams Premium, whereas the detailed intelligent recap licensing page specifically requires Microsoft Copilot for audio recap.' Cite https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview#ai-features-included-with-teams-premium alongside the existing detailed feature source."
+    },
+    {
+      "n": 29,
+      "where": "summary; front matter: licensing.notes; Cost and licensing: Meter and price; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence or price for the added languages is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams audio recap\" \"pricing\" \"languages\"', '\"audio recap\" \"license\" \"meter\"'; read intelligent-recap-calls-meetings licensing, Support's audio recap page and expansion release-note excerpt; none names a separate language licence or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: Meter and price; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no audio recap meter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"audio recap\" \"license\" \"meter\"', '\"Teams audio recap\" \"pricing\" \"languages\"'; read intelligent-recap-calls-meetings prerequisites and audio recap section; results name the Microsoft Copilot licence but no audio recap meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Meeting policies > policy > Copilot and other AI > Intelligent recap reaches the intelligent recap control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "go to Meetings > Meeting policies.\n2. Select the policy you want to change.\n3. Under Copilot and other AI, choose one of the Intelligent recap options:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false turns off intelligent recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "To turn off intelligent recap for both meeting types, use the Set-CsTeamsMeetingPolicy cmdlet and set -AllowIntelligentRecap to $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].governs and note; Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "The intelligent recap policy governs meetings organised by users assigned the policy, and Learn places audio recap within intelligent meeting recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy.",
+      "severity": "minor",
+      "fix": "Replace 'The page does not name audio recap' in controls[0].note and the rendered row with: 'Controls intelligent recap for meetings created by organizers assigned the policy; Learn lists audio recap among intelligent meeting recap features.' Both facts are on the existing manage-intelligent-recap-meetings and intelligent-recap-calls-meetings sources."
+    },
+    {
+      "n": 34,
+      "where": "controls[0].note; Governance controls prose and table",
+      "type": "default",
+      "claim": "AllowIntelligentRecap defaults to True.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "### -AllowIntelligentRecap\n\nControls whether Intelligent Recap is allowed for the user's meetings.\n\nDefault value: | True",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "AllowIntelligentRecap set to false overrides the meeting-type controls configured by the admin centre presets.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "This setting takes precedence over the meeting type controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].note; Governance controls prose and table",
+      "type": "behaviour",
+      "claim": "Intelligent recap policy changes apply to newly created meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Changes to the intelligent recap policy apply to newly created meetings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Existing recaps from meetings with saved transcripts are unaffected by policy changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "Existing recaps from meetings with saved transcripts aren't affected by policy changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "The admin centre presets configure both meeting types without changing AllowIntelligentRecap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+      "quote": "The presets set both meeting types together without changing AllowIntelligentRecap:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls prose",
+      "type": "availability",
+      "claim": "The meeting-type controls are still rolling out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "The meeting type controls are currently rolling out and might not be available in your tenant yet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Meetings > Meeting policies > policy > Transcription reaches the meeting transcription toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "go to Meetings > Meeting policies. ... Select the policy that you want to edit or create a new one. ... Toggle Transcription On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowTranscription $true allows meeting transcription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity \"Your Policy Name\" -AllowTranscription $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls table",
+      "type": "default",
+      "claim": "Transcription is on by default for new policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+      "quote": "Toggle Transcription On or Off. This setting is On by default for new policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].governs; Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Meeting transcription policy governs the transcripts used to generate audio recap.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+      "quote": "Users can generate and listen to audio recaps for transcribed (or recorded) scheduled meetings on Teams desktop and mobile clients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses reaches user licence assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "go to the Users > Active users page.\n2. Select the row of the user that you want to assign a license to.\n3. In the right pane, select Licenses and Apps.\n4. Expand the Licenses section",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and empty RemoveLicenses assigns the specified licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Scope: Users; Governance controls",
+      "type": "role",
+      "claim": "Assigning licences in the Microsoft 365 admin center requires at least a License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].ui and api; summary; Governance controls: parameter absence",
+      "type": "absence",
+      "claim": "No separate admin UI switch or meeting-policy parameter for audio recap or its languages is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"audio recap\" \"admin\" \"enable\"', '\"Set-CsTeamsMeetingPolicy\" \"audio recap\" language'; read manage-intelligent-recap-meetings and searched full Set-CsTeamsMeetingPolicy reference for audio recap, AudioRecap and language; no separate switch or parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance controls prose; Open questions: Intelligent recap Off",
+      "type": "absence",
+      "claim": "How the intelligent recap policy acts on audio recap is undocumented, leaving it open whether disabling intelligent recap stops audio recap.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+      "quote": "As an admin, you use Teams meeting policies to control intelligent recap for meetings created by organizers who are assigned the policy. You can enable or disable intelligent recap for meetings with or without a saved transcript",
+      "severity": "blocker",
+      "fix": "Replace the prose sentence beginning 'The Manage intelligent recap' with: 'The meeting policy controls intelligent recap for meetings created by organisers assigned the policy; Learn lists audio recap as an intelligent meeting recap feature.' Remove the open question asking whether turning off intelligent recap governs audio recap. The existing manage-intelligent-recap-meetings and intelligent-recap-calls-meetings citations establish the general control's reach and audio recap's membership in that class."
+    },
+    {
+      "n": 49,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap item describes no new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Audio recap in Teams will begin supporting 8 new languages. These are (in alphabetical order) Chinese, variations across English, French, German, Italian, Japanese, Portuguese, and Spanish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item describes no new identity, permission or sharing behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Audio recap in Teams will begin supporting 8 new languages. These are (in alphabetical order) Chinese, variations across English, French, German, Italian, Japanese, Portuguese, and Spanish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap item adds no automatic generation or actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Audio recap in Teams will begin supporting 8 new languages. These are (in alphabetical order) Chinese, variations across English, French, German, Italian, Japanese, Portuguese, and Spanish.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:32.374Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=554926",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/intelligent-recap-calls-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether intelligent recap, which Learn lists audio recap under, is allowed in policy holders' meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Copilot and other AI",
+          "Intelligent recap"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether intelligent recap, which Learn lists audio recap under, is allowed in policy holders' meetings",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can transcribe meetings, which audio recap is generated from",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "segments": [
+          "Meetings",
+          "Meeting policies",
+          "Transcription"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can transcribe meetings, which audio recap is generated from",
+        "docs": "https://learn.microsoft.com/microsoftteams/meeting-transcription-captions",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which users hold the Microsoft Copilot licence that audio recap requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Users",
+          "Active users",
+          "Licenses and Apps",
+          "Licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which users hold the Microsoft Copilot licence that audio recap requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

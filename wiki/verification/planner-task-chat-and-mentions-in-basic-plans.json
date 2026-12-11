@@ -1,0 +1,616 @@
+{
+  "slug": "planner-task-chat-and-mentions-in-basic-plans",
+  "roadmapId": 512432,
+  "title": "Planner: task chat with @mentions in basic plans",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "4 blocking findings (claims 28, 29, 30, 43)"
+    ]
+  },
+  "counts": {
+    "claims": 46,
+    "confirmed": 41,
+    "unconfirmed": 0,
+    "contradicted": 5,
+    "blocker": 4,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Microsoft Learn Q&A describes an automatic rollout replacing task comments, contrary to the briefing's claims that Microsoft has not stated either point. The PowerShell off-switch is also described too broadly: its cited guidance limits coverage in Teams and on the web to basic plans.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap change brings task chat directly to tasks in basic plans.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Planner: Task chat and mentions in basic plans",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Task chat lets team members write rich-text messages directly on tasks.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Task chat lets team members collaborate directly on tasks using rich text, formatting, and mentions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Task chat supports formatting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "using rich text, formatting, and mentions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment: Change & support; rationale: impact",
+      "type": "record",
+      "claim": "Mentions in task chat notify teammates about what needs attention.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "using rich text, formatting, and mentions - making it easier to discuss work and notify teammates on what needs attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is January CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"January CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Teams and Surface Devices, and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; Scope",
+      "type": "record",
+      "claim": "The cloud listed on the roadmap is Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "Microsoft updated the roadmap on 23 April 2026 to say the feature was still rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Updated April 23, 2026: We are still rolling out this feature. We apologize for any inconvenience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: licensing.model, cost; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Task chat is included with Planner in Microsoft 365, Planner Plan 1, Planner and Project Plan 3, and Microsoft 365 Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "| Capability | Feature name | Microsoft Planner Included in Microsoft 365 | Planner Plan 1 | Planner and Project Plan 3 | Microsoft 365 Copilot |\n|  | Task chat with @Mentions^3^ | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "The service description currently limits task chat to unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "^3^Currently available only in unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Cost and licensing: Licence; Scope: Users",
+      "type": "licensing",
+      "claim": "Users with any of the four listed licence types can use unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "All users with Microsoft 365, Planner Plan 1, Planner and Project Plan 3, or Microsoft 365 Copilot can use unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Users",
+      "type": "behaviour",
+      "claim": "Basic plans are now unified plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Basic plans are now unified plans.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing: Teams",
+      "type": "licensing",
+      "claim": "Planner integration with Teams requires a Microsoft Teams licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Teams integration requires a Microsoft Teams license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Planner admin page lists Business Basic, Business Standard with Copilot, Business Premium with Copilot, Office 365 E1, E3 and E5, and Microsoft 365 A1 as including Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-for-admins",
+      "quote": "Planner in Microsoft 365 is included with the following subscription plans:\n- Microsoft 365 Business Basic\n- Microsoft 365 Business Standard with Copilot\n- Microsoft 365 Business Premium with Copilot\n- Office 365 E1\n- Office 365 E3\n- Office 365 E5\n- Microsoft 365 A1",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing: Meters",
+      "type": "absence",
+      "claim": "The Planner service description publishes no separate price or meter for task chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner task chat price meter licensing' and '\"task chat\" \"Planner\" \"meter\" -site:learn.microsoft.com/answers'; read the full Microsoft Planner service description, including its feature table and entitlements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Meters",
+      "type": "cost",
+      "claim": "Some Planner APIs in Microsoft Graph are metered.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+      "quote": "Some Planner APIs in Microsoft Graph are metered.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft Graph beta has a plannerTaskChatMessage resource representing a message associated with a Planner task.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "Represents a chat message associated with a plannerTask. Task chat messages allow users to communicate and collaborate directly within the context of a task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The beta API supports listing a task's chat messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "Get the chat messages associated with a Planner task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The beta API supports creating a task chat message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "Create a new chat message on a Planner task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The beta API supports updating a task chat message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "Update the properties of a chat message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The beta API supports deleting a task chat message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "Delete a chat message from a Planner task.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A task chat message records who created it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "| createdBy | identitySet | The identity of the user who created the message. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A task chat message records its mentions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "| mentions | plannerTaskChatMention collection | The list of mentions in the message. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft does not support beta APIs in production applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+      "quote": "Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing: second paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn has no page for task chat itself.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/answers/a/12781571",
+      "quote": "the new Task chat that you're seeing is a part of new rollout Planner experience in Teams/Planner on the web and the old task comments experience is replaced with Task chat for basic plans.",
+      "severity": "blocker",
+      "fix": "Remove 'Microsoft Learn has no page for task chat itself, so what follows about its behaviour is the roadmap's description and the Planner service description.' A Microsoft External Staff moderator discusses the feature and its rollout on Microsoft Learn Q&A at https://learn.microsoft.com/answers/a/12781571; the briefing also already cites its beta API reference."
+    },
+    {
+      "n": 29,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The default is unknown because Microsoft has not stated whether task chat appears without admin action.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/answers/a/12781571",
+      "quote": "Since it is described as an automatic rollout with \"no admin action required\", unfortunately there is no official setting or admin action that can be done to disable Task chat or revert the comment feature back.",
+      "severity": "blocker",
+      "fix": "Set defaultState to 'on'. Replace the claims that Microsoft has not stated what happens on arrival with: 'A Microsoft External Staff moderator on Microsoft Learn Q&A describes task chat as an automatic rollout with no admin action required.' Cite https://learn.microsoft.com/answers/a/12781571. Keep the separately attributed roadmap status and target unchanged."
+    },
+    {
+      "n": 30,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether task chat replaces existing basic-plan comments, and no source says existing Planner behaviour changes.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/answers/a/12781571",
+      "quote": "the old task comments experience is replaced with Task chat for basic plans.",
+      "severity": "blocker",
+      "fix": "Replace the absence statements with: 'A Microsoft External Staff moderator on Microsoft Learn Q&A says task chat replaces the old task comments experience in basic plans.' Cite https://learn.microsoft.com/answers/a/12781571. Remove 'Does task chat replace the existing comments on basic-plan tasks' from Open questions; keep the narrower question about what happens to comments already posted."
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "The Planner documentation does not state where task chat messages are stored.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner task chat messages storage retention eDiscovery Purview'; read Planner support in Microsoft Purview, Manage the Planner app, Planner for admins, and the plannerTaskChatMessage resource. None identifies storage for task chat messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions; rationale: risk",
+      "type": "absence",
+      "claim": "The Planner documentation does not explicitly establish eDiscovery searches and holds for task chat messages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner task chat messages storage retention eDiscovery Purview'; read Planner support in Microsoft Purview and Manage the Planner app. These document tasks, comments and attachments but do not identify task chat messages as supported content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Retention-policy coverage for task chat messages is not documented in the Planner pages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner task chat messages storage retention eDiscovery Purview' and '\"task chat\" \"Planner\" \"retention\" -site:learn.microsoft.com/answers'; read Planner support in Microsoft Purview and Manage the Planner app. No task-chat retention rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specifically documented who can read a task's chat.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"task chat\" \"Planner\" \"members\" -site:learn.microsoft.com/answers' and 'site:learn.microsoft.com/graph \"task chat\" permissions read'; read List messages, plannerTaskChatMessage and Use the Planner REST API. No chat-specific reader rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Planner comments are stored in Exchange as email threads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Comments in Planner are stored in Exchange as email threads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "The Planner Purview page lists tasks, comments and attachments as content supported for eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/planner-in-purview",
+      "quote": "- eDiscovery content search and legal hold.\n- Supported Planner content: Tasks in Plans that are shared with groups.\n- Includes Tasks, comments, and attachments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "The Planner Purview page does not mention task chat messages.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner task chat messages storage retention eDiscovery Purview'; read the complete Microsoft Planner support in Microsoft Purview page. It names tasks, comments and attachments but does not mention task chat messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Scope: Settings",
+      "type": "applicability",
+      "claim": "Settings and policies configured for Planner for web also apply to Planner in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "Settings and policies that you configure for Planner for web will also apply to Planner in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[0]; summary; Governance guidance; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide switch specifically for task chat is documented in the Teams admin center or Set-PlannerConfiguration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Planner task chat disable admin Teams Set-PlannerConfiguration task chat setting' and 'Set-PlannerConfiguration task chat IsPlannerAllowed parameters'; read Manage the Planner app, Turn off Planner, Turn off Planner Agent, and Learn Q&A answer 12781571.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > Planner > Block is the documented path to block the Planner app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "In the left pane of the Teams admin center, go to Teams apps > Manage apps.\nTo turn off Planner for your organization, search for the Planner app, select it, and then select Block.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-PlannerConfiguration -IsPlannerAllowed $false is the documented PowerShell off-switch for Planner.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "## Turn off Planner for your organization using PowerShell\nSet-PlannerConfiguration -IsPlannerAllowed $false",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[1].note; Governance controls table",
+      "type": "role",
+      "claim": "The PowerShell article describes turning off Planner as a global-admin task.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "If you're a global admin and you want to turn off Microsoft Planner for your organization, you can use Windows PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].governs, note; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The documented off-switches remove Planner as a whole in Teams or for the organisation.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/planner/disable-planner",
+      "quote": "Basic plans in the Planner app in Teams and Web\nAll plans in other Planner endpoints (including Planner mobile, and Planner connectors). For\npremium plans, see Disable Project for the web or Roadmap from Microsoft 365.",
+      "severity": "blocker",
+      "fix": "Replace 'the Planner off switches it documents remove Planner as a whole' and the equivalent governance prose with: 'Blocking the Teams app removes access to Planner in Teams. The PowerShell article covers basic plans in Teams and on the web, and all plans in other Planner endpoints, including mobile and connectors; it points to separate guidance for premium plans.' Set controls[1].governs to 'Planner app access in Teams, or basic-plan access in Teams and Web (coarse alternatives)' and give the same PowerShell scope qualification in its note. Keep the documented UI path and command unchanged. Source: https://learn.microsoft.com/planner/disable-planner."
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: paragraph after table",
+      "type": "applicability",
+      "claim": "The Planner app page documents using a custom app permission policy assigned to specific users to allow or block Planner in Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+      "quote": "To allow or block specific users in your organization from using Planner, make sure Planner is turned on for your organization on the Manage apps page, and then create a custom policy for app permissions and assign it to those users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap describes a messaging feature used by team members rather than an automated task-execution change.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Task chat lets team members collaborate directly on tasks using rich text, formatting, and mentions - making it easier to discuss work and notify teammates on what needs attention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "front matter: action; Why it matters",
+      "type": "consistency",
+      "claim": "The review action rating treats task chat as an optional capability with no documented change to existing behaviour.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/answers/a/12781571",
+      "quote": "the old task comments experience is replaced with Task chat for basic plans. Since it is described as an automatic rollout with \"no admin action required\"",
+      "severity": "minor",
+      "fix": "Change action from 'review' to 'act-now': the roadmap says Rolling out, the briefing rates risk medium and asks for a compliance decision, and the Microsoft Learn Q&A response describes automatic arrival replacing existing comments. Remove the rationale that no source says existing behaviour changes. Cite https://learn.microsoft.com/answers/a/12781571."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:41.446Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=512432",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-planner-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-for-admins",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/plannertaskchatmessage?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/disable-planner",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/planner/planner-in-purview",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Planner is available at all (coarse alternative; not specific to task chat)",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-planner-app",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Planner",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Planner is available at all (coarse alternative; not specific to task chat)",
+        "docs": "https://learn.microsoft.com/planner/disable-planner",
+        "reachable": true,
+        "token": "Set-PlannerConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

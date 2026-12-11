@@ -132,16 +132,18 @@ changes:
     note: "New briefing: Edge 158 Settings import from a Google account, with the existing Edge import policies and what they are documented to cover."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 58 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 59
-  unconfirmed: 1
+  claims: 58
+  confirmed: 56
+  unconfirmed: 2
   contradicted: 0
   attempts: 0
   hash: "484f56d3e8621bf4b38080ed4b8344f3"
@@ -241,8 +243,9 @@ cost: Low. Neither the roadmap item nor the Edge 158 release notes names a licen
 impact: Medium. Windows users see a new import entry in Edge Settings as the controlled rollout reaches them; it matters to those who keep data in a Google account or in Chrome.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Security & identity; Why it matters / behaviour: Passwords imported from a Google account join the password manager of the existing destination profile, including a work profile. | Found: Searched: '"Edge" "Google account" "password manager" import', '"Edge" "Google account" "import" "work profile"'; read Stable 158, archived 104 and privacy excerpts. None specifies the destination profile or password manager for Google account imports. | Fix: Replace the first Security & identity sentence with 'The release notes say users can import saved passwords from a Google account; confirm the destination profile during testing.' In Why it matters, replace 'into an Edge profile on a work device' with 'into Edge on a work device', and phrase arrival in managed work profiles as something to test rather than established behaviour.
+- [unsupported, major] Why it matters; Risk assessment: Security & identity / behaviour: Google account imports enter an existing managed work profile. | Found: Searched: '"Microsoft Edge" "Google account" "import" "password manager" "work profile"'; read Stable 158/104 notes, privacy Import browser data and Profiles sections, and password-manager security excerpts. None establishes the destination work profile for this Google account route. | Fix: In Why it matters, replace 'into an Edge profile on a work device' with 'into Edge on a work device'. Replace the following sentence with 'Where staff keep personal Google accounts, test whether imported personal passwords and browsing history enter managed work profiles.'
+- [unsupported, major] Risk assessment: Security & identity / behaviour: Passwords imported from a Google account join the destination profile's Edge password manager. | Found: Searched: '"Microsoft Edge" "Google account" "import" "password manager" "work profile"'; read Stable 158/104 notes, privacy Import browser data and Microsoft Password Manager sections, and password-manager security excerpts. None identifies this import's password-manager destination. | Fix: Replace the first Security & identity sentence with 'The release notes say users can import saved passwords from a Google account; confirm the destination profile and password-manager storage during testing.'
 -->

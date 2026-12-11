@@ -2,29 +2,35 @@
   "slug": "m365-copilot-real-time-voice-interactions-in-a-podcast-in-word",
   "roadmapId": 523206,
   "title": "Word for the web: ask spoken questions while a Copilot audio overview plays",
-  "status": "verified-with-gaps",
-  "date": "2026-12-04",
+  "status": "held",
+  "date": "2026-12-11",
   "version": 1,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 0,
+  "attempts": 1,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "pass",
+  "verifierVerdict": "hold",
   "notes": [
-    "claim 37: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 41: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
-  "hold": null,
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 24)"
+    ]
+  },
   "counts": {
-    "claims": 39,
-    "confirmed": 36,
+    "claims": 45,
+    "confirmed": 41,
     "unconfirmed": 1,
-    "contradicted": 2,
-    "blocker": 0,
+    "contradicted": 3,
+    "blocker": 1,
     "major": 0,
     "minor": 4
   },
-  "summary": "The launch details, user-initiated workflow, licensing context and DLP command are supported. The page passes, but should narrow its unsupported assertion about reaching no new data and clarify the shortened DLP route and governance guidance.",
+  "summary": "The recommended sensitivity-label DLP control now has a documented E5 tenant licensing requirement that the briefing omits. The roadmap facts and published voice workflow are supported, but the DLP prerequisite must be stated before administrators rely on the guidance.",
   "claims": [
     {
       "n": 1,
@@ -61,17 +67,28 @@
     },
     {
       "n": 4,
-      "where": "front matter: platforms; title; What's changing; Scope",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap platform is Web for this Word feature.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"], \"platforms\": [\"Web\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
+      "where": "front matter: platforms; title; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
@@ -82,10 +99,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "Scope: Clouds",
       "type": "record",
-      "claim": "No US Government cloud is listed on the roadmap item.",
+      "claim": "No US Government cloud is listed on this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
@@ -93,21 +110,32 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: previewDate",
+      "n": 8,
+      "where": "front matter: products",
       "type": "record",
-      "claim": "The record provides no preview date.",
+      "claim": "The roadmap products are Word and Microsoft Copilot (Microsoft 365).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"products\": [\"Word\", \"Microsoft Copilot (Microsoft 365)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 8,
-      "where": "summary; What's changing",
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-05-29T22:30:02.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-29T22:30:02\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: first paragraph; summary",
       "type": "behaviour",
-      "claim": "Copilot can turn a Word document into a podcast-style audio summary.",
+      "claim": "Copilot can turn a Word document into a podcast-style audio overview.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
       "quote": "Transform your Word document into a dynamic audio experience with Copilot. Enjoy a podcast-style discussion that makes your content easy to consume on the go.",
@@ -115,10 +143,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
       "where": "What's changing: first paragraph",
       "type": "behaviour",
-      "claim": "An audio overview can be generated through Copilot from the Summary tab.",
+      "claim": "The audio overview is generated through Copilot from the Summary tab.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
       "quote": "Generate a convenient audio overview of your document through Copilot from the Summary tab, enhancing your document review process.",
@@ -126,10 +154,21 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "title; summary; What's changing; Risk assessment",
+      "n": 12,
+      "where": "What's changing: first paragraph; title; summary",
       "type": "behaviour",
-      "claim": "Audio Overview in Word supports spoken questions and immediate answers without pausing playback or switching apps.",
+      "claim": "Listeners can ask questions aloud while the audio overview plays.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "With real time voice interactions, you can ask questions verbally while listening and get answers instantly - all while staying in the audio experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: first paragraph",
+      "type": "behaviour",
+      "claim": "Listeners receive immediate answers without pausing or switching apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "Audio Overview in Word now supports real-time voice interactions, allowing listeners to ask questions and receive immediate answers without pausing or switching apps.",
@@ -137,8 +176,8 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk and impact",
+      "n": 14,
+      "where": "What's changing: second paragraph; Risk assessment; Governance guidance; rationale: impact",
       "type": "behaviour",
       "claim": "The documented workflow is to open a Word document on the web, generate an overview, then unmute and ask about its content.",
       "status": "supported",
@@ -148,43 +187,43 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 15,
       "where": "Why it matters: first paragraph",
-      "type": "record",
-      "claim": "The existing audio-summary experience was one-way.",
+      "type": "behaviour",
+      "claim": "Audio summaries previously provided a one-way listening experience.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Today, audio summaries help you absorb content on the go, but they’re one-way—listeners can’t clarify or explore without stopping.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "Previously, audio summaries were one-way experiences requiring manual searches to explore content further.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 13,
-      "where": "What's changing; Scope: Language",
-      "type": "availability",
-      "claim": "The July 2025 release notes introduced audio summaries and described them as available in English.",
+      "n": 16,
+      "where": "What's changing: second paragraph; Scope: Language",
+      "type": "date",
+      "claim": "The July 2025 release notes announced the Word audio summary as available in English.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/previous-year-release-notes",
-      "quote": "## July 22, 2025\n\nUpdates released between July 8, 2025, and July 22, 2025.\n\nCurrently available in English, this feature allows you to listen to your documents anytime, anywhere.",
+      "quote": "## July 22, 2025\nUpdates released between July 8, 2025, and July 22, 2025.\nCurrently available in English, this feature allows you to listen to your documents anytime, anywhere.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing; Scope: Rollout",
+      "n": 17,
+      "where": "What's changing: third paragraph; Scope: Rollout",
       "type": "date",
-      "claim": "The real-time voice interaction feature appears under July 01, 2026 in Microsoft's release notes.",
+      "claim": "The voice-interaction feature appears under July 01, 2026 in the Copilot release notes.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes#july-01,-2026",
-      "quote": "## July 01, 2026\n\nAudio Overview in Word now supports real-time voice interactions, allowing listeners to ask questions and receive immediate answers without pausing or switching apps.",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
+      "quote": "## July 01, 2026\nUpdates released between June 17, 2026, and July 01, 2026.\nReal-time voice interactions with Audio Overview\nRoadmap ID: 523206",
       "severity": null,
       "fix": null
     },
     {
-      "n": 15,
+      "n": 18,
       "where": "front matter: defaultState; What's changing; Why it matters",
       "type": "default",
-      "claim": "The feature is user-opt-in, with listeners choosing to unmute rather than administrators enabling a feature-specific switch.",
+      "claim": "The feature is user-opt-in, with the listener choosing to unmute and ask a question.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365/copilot/release-notes",
       "quote": "While listening, unmute and ask a question related to the content.",
@@ -192,21 +231,186 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "controls[1]; summary; Governance guidance; Governance controls",
+      "n": 19,
+      "where": "controls[1]; summary; Governance controls; Governance guidance: At rollout",
       "type": "absence",
-      "claim": "No tenant admin UI or API switch specifically for voice questions in Word audio overview is documented.",
+      "claim": "No separate admin UI or Graph switch for voice questions in Word audio overview is documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Copilot Word real-time voice interactions admin settings Graph audio overview; Copilot audio overview voice Microsoft Graph admin setting. Opened configure-copilot-admin-center and copilotAdminSetting reference; neither lists this switch.",
+      "quote": "Searched: Copilot Word audio overview voice disable admin Graph settings; real-time voice interactions Audio Overview Word administrator setting Graph. Read configure-copilot-admin-center and copilotAdminSetting: no audio-overview switch; the latter lists only limitedMode for Teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The feature's release-note entry describes no change to identity or permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word audio overview real time voice identity permissions edits actions. Read the full Roadmap ID 523206 entry in Copilot release-notes; it describes spoken questions and immediate answers, not identity or permission changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The feature's release-note entry describes answers rather than edits or actions on the user's behalf.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Word audio overview real time voice identity permissions edits actions. Read the full 523206 release-notes entry: generate an overview, unmute, ask a question, and hear instant answers; no edits or delegated actions are described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].ui; Governance controls: rendered table",
+      "type": "admin-path",
+      "claim": "The printed Purview route reaches the Copilot DLP policy location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**.\nSelect the **Custom** template, then **Custom policy**.\nOn the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on.",
+      "severity": "minor",
+      "fix": "Set controls[0].ui.path and the rendered route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork'. Add to the note: 'This route reaches the policy location; in the rule, use Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.'"
+    },
+    {
+      "n": 23,
+      "where": "controls[0].api; Governance controls: rendered table",
+      "type": "command",
+      "claim": "The printed New-DLPComplianceRule call configures the sensitivity-label Copilot content-processing restriction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Risk assessment: Data exposure; Governance guidance",
+      "type": "applicability",
+      "claim": "Administrators can use the recommended sensitivity-label DLP rule to exclude labelled files from Copilot in Word processing.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location:\n- **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed.",
+      "severity": "blocker",
+      "fix": "Retain the DLP control, but qualify controls[0].note, the rendered note, and the Cost and licensing section with: 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' This is a prerequisite for the recommended control, not a stated licence requirement for voice questions."
+    },
+    {
+      "n": 25,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft lists Copilot in Word among the experiences covered by sensitivity-label file-processing exclusions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "## Block files and emails with sensitivity labels from being processed\nThis feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[0].note",
+      "type": "behaviour",
+      "claim": "The Content contains > Sensitivity labels condition selects which labelled items are excluded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "create DLP policies that use the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location with the **Content contains** > **Sensitivity labels** condition to exclude items from being processed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[0]: scope",
+      "type": "applicability",
+      "claim": "The Copilot DLP policy can be scoped to users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Select the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location and choose the users and groups to include or exclude within the selected administrative units.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[0].note; Governance controls: rendered table",
+      "type": "command",
+      "claim": "The documented command is available in Security & Compliance PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
+      "quote": "This cmdlet is available only in Security & Compliance PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: DLP roles",
+      "type": "role",
+      "claim": "Purview Data Security AI Admin is one of the roles that can create or edit a DLP policy for the Copilot location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:\n**Purview Data Security AI Admin**",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: DLP roles",
+      "type": "behaviour",
+      "claim": "Items excluded by sensitivity-label rules can still appear in citations, but their content is not used in the response.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
+      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft does not describe the audio-overview-specific presentation or behaviour of DLP exclusions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word audio overview DLP sensitivity labels voice data scope. Read the Copilot DLP page and the 523206 release-note entry: the DLP page covers Word and open files but does not describe audio-overview playback or voice-question behaviour specifically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Governance controls: Connected experiences policies and the web",
+      "type": "applicability",
+      "claim": "Turning off connected experiences that analyse content removes Copilot features from Word.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n- Word",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support; Governance controls: Connected experiences policies and the web",
+      "type": "applicability",
+      "claim": "The Office for the web privacy-controls list names only the optional connected experiences control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "For those Office apps in web browsers, the following privacy controls are available:\n- Allow the use of additional optional connected experiences in Office",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls: Connected experiences policies and the web",
+      "type": "admin-path",
+      "claim": "Cloud Policy configures the documented Office for the web privacy control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "To configure this privacy control for your users that are using Office on the web, you need to use Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Copilot Chat (Basic) users do not have the Microsoft 365 Copilot add-on and do not have Copilot in Word.",
+      "claim": "Copilot Chat (Basic) users do not have access to Copilot in Word.",
       "status": "supported",
       "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
       "quote": "You **don't** have the Microsoft 365 Copilot add-on license and **don't** have access to Copilot in Word, Excel, PowerPoint, and OneNote.",
@@ -214,8 +418,8 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 36,
+      "where": "front matter: licensing; Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Microsoft 365 Copilot (Basic) users can use Copilot in Word without the Copilot add-on.",
       "status": "supported",
@@ -225,246 +429,114 @@
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "Microsoft 365 Copilot (Premium) users have the add-on with the full Copilot in Word experience.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "The Copilot overview says some features are subject to fair use limits.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "Some features are subject to **[fair use limits](https://support.microsoft.com/microsoft-365-copilot/limits-for-features-copilot-chat)**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is included within the product's licensing, with the notes distinguishing Basic and Premium rather than claiming universal entitlement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
-      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost",
-      "type": "absence",
-      "claim": "A licence-tier allocation specifically naming audio overview and its voice questions is not published in the documentation located.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word audio overview real-time voice interactions license Premium Basic pricing meter; Copilot Word audio overview licensing billing. Read copilot-overview and feature release notes; no audio-specific tier. The linked support article redirects to Copilot help.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or per-use charge specifically for this feature is published in the documentation located.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Word audio overview real-time voice interactions license Premium Basic pricing meter; Copilot Word audio overview licensing billing. Read copilot-overview, usage-based-billing-overview-copilot-credits and the feature release notes; no feature-specific meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].governs; Why it matters; Risk assessment",
-      "type": "applicability",
-      "claim": "Purview DLP can exclude sensitivity-labelled files from Copilot in Word processing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "This feature is available in Microsoft 365 Copilot, Copilot Chat, Cowork, and Copilot in Word, Excel, and PowerPoint.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[0].ui; Governance controls: rendered table",
-      "type": "admin-path",
-      "claim": "The printed Purview route reaches the Copilot policy location from Data Loss Prevention > Policies > Create policy > Custom > Custom policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**.\nSelect the **Custom** template, then **Custom policy**.\nOn the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on.",
-      "severity": "minor",
-      "fix": "The route stops at the correct policy location rather than the label restriction. Add 'Locations >' before its final step and append to the note: 'This route reaches the policy location. In the rule, use Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about."
-    },
-    {
-      "n": 26,
-      "where": "controls[0].api; Governance controls: rendered table",
-      "type": "command",
-      "claim": "The printed New-DLPComplianceRule call creates the rule that blocks labelled content processing, using Security & Compliance PowerShell.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-      "quote": "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].note",
-      "type": "behaviour",
-      "claim": "Content contains > Sensitivity labels selects the labels whose content is excluded.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "create DLP policies that use the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location with the **Content contains** > **Sensitivity labels** condition to exclude items from being processed.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "Governance controls: DLP roles",
-      "type": "role",
-      "claim": "Purview Data Security AI Admin is one of the roles that can create or edit a DLP policy for the Copilot location.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Accounts with one of the following roles or role groups can create or edit a DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location:\n\n**Purview Data Security AI Admin**",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 29,
-      "where": "Governance controls: DLP roles",
-      "type": "behaviour",
-      "claim": "Excluded items can appear in citations without their content being used in the response.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about",
-      "quote": "Identified items still appear in the citations of the response, but Copilot and Cowork don't access or use the content of the item in the response.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Change & support; Governance controls: Connected experiences policies and the web",
-      "type": "applicability",
-      "claim": "Turning off connected experiences that analyse content makes Copilot features unavailable in Word.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "If you turn off connected experiences that analyze your content on devices in your organization, Microsoft Copilot features won't be available to your users in the following apps:\n\n- Excel\n- OneNote\n- Outlook\n- PowerPoint\n- Word",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Change & support; Governance controls: Connected experiences policies and the web",
-      "type": "availability",
-      "claim": "Microsoft describes that analyse-content policy effect for current apps on Windows, Mac, iOS and Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
-      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Risk assessment: Change & support; Governance controls: Connected experiences policies and the web",
-      "type": "behaviour",
-      "claim": "The Office for the web privacy-controls list names only Allow the use of additional optional connected experiences in Office.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-      "quote": "For those Office apps in web browsers, the following privacy controls are available:\n\n- Allow the use of additional optional connected experiences in Office",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 33,
-      "where": "Governance controls: Connected experiences policies and the web",
-      "type": "behaviour",
-      "claim": "The Office for the web privacy control is configured through Cloud Policy.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
-      "quote": "To configure this privacy control for your users that are using Office on the web, you need to use Cloud Policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
-      "type": "absence",
-      "claim": "Microsoft does not describe audio-overview-specific DLP behaviour separately from the documented coverage of Copilot in Word.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word audio overview voice questions DLP policy exclusions. Read the DLP coverage and file-open enforcement sections and the audio-overview release entry; Word skills are covered, but no audio-overview-specific behaviour is described.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The feature's release-note entry describes no change to identity or permissions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word real-time voice interactions admin settings Graph audio overview. Read the complete roadmap 523206 entry under July 01, 2026 in release-notes; it describes voice questions and playback, not identity or permission changes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "absence",
-      "claim": "The feature's release-note entry describes spoken answers but no document edits or actions on the user's behalf.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Copilot Word real-time voice interactions admin settings Graph audio overview. Read the complete roadmap 523206 release-note entry: it instructs users to generate an overview, unmute, ask about content and hear answers; no editing or delegated actions are described.",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 37,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The voice feature does not reach new data.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Copilot Word real-time voice interactions admin settings Graph audio overview; Copilot Word audio overview voice questions DLP policy exclusions. Read release-notes and microsoft-365-copilot-privacy; asking about open content does not establish an exclusive data boundary.",
-      "severity": "minor",
-      "fix": "Replace the risk rationale with: 'Low. The documented workflow is for a user to generate an audio overview, unmute and ask a question related to the document content.' Remove 'rather than reaching new data'; the feature entry does not establish that boundary."
+      "where": "front matter: licensing; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft 365 Copilot (Premium) includes the add-on and access to the full Copilot in Word experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "You **have** the Microsoft 365 Copilot add-on license with access to the full experience of Copilot in Word, Excel, PowerPoint, and OneNote.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 38,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Some Copilot features are subject to fair use limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "Some features are subject to **fair use limits**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The included licensing model treats this as a capability within the existing Copilot in Word entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/copilot-overview",
+      "quote": "**Microsoft 365 Copilot (Basic)** refers to users without the Copilot add-on license, but who have access to Copilot capabilities inside apps (for example, Word or Excel).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate meter or per-use charge for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word audio overview licensing billing; 523206 license pricing audio overview. Read Copilot overview, licence options, service description and release notes; reviewed usage-based billing search excerpts. None names a meter or per-use charge for Word audio-overview voice questions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "The voice feature does not reach new data beyond the document the user already has open.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Word audio overview questions data sources document only. Read the 523206 release-note entry and Copilot privacy page. Asking a question related to document content does not establish an exclusive data-source boundary.",
+      "severity": "minor",
+      "fix": "Replace the risk rationale with: 'Low. The documented workflow is for a user to generate an audio overview, unmute and ask a question related to the document content.' Remove the assertion that the feature does not reach new data."
+    },
+    {
+      "n": 42,
       "where": "front matter: action",
       "type": "consistency",
       "claim": "The prepare action rating fits this optional voice capability.",
       "status": "contradicted",
       "source": "page",
-      "quote": "action: \"prepare\"; defaultState: \"user-opt-in\"; 'The user opts in each time'; 'Only people who generate an audio overview ... and choose to unmute and speak will notice it.'",
+      "quote": "action: \"prepare\"; defaultState: \"user-opt-in\"; \"The user opts in each time\"; \"Only people who generate an audio overview ... and choose to unmute and speak will notice it.\"",
       "severity": "minor",
-      "fix": "Set action to 'review': this is an optional additional capability that requires the listener to choose it, and no source states that existing document behaviour changes without that choice."
+      "fix": "Set action to 'review': this optional capability requires the listener to choose it, and no source states that existing document behaviour changes without that choice."
     },
     {
-      "n": 39,
+      "n": 43,
       "where": "Governance guidance: Before rollout, microphone-prompts bullet",
       "type": "consistency",
-      "claim": "Every control the governance checklist asks readers to check has a controls-table row.",
+      "claim": "The control the checklist asks the browser team to check appears in the controls table.",
       "status": "contradicted",
       "source": "page",
-      "quote": "'Confirm with your browser team that microphone prompts for Word on the web are allowed'; the table contains only a Copilot DLP row and the missing feature-specific switch.",
+      "quote": "\"Confirm with your browser team that microphone prompts for Word on the web are allowed\"; the controls table contains only a Copilot DLP row and the missing feature-specific switch.",
       "severity": "minor",
-      "fix": "Remove the Before rollout bullet beginning 'Confirm with your browser team'. It asks readers to check a browser control that has no table row; do not add an unverified control as part of this correction."
+      "fix": "Remove the Before rollout bullet beginning 'Confirm with your browser team'. It asks readers to check a browser control that has no controls-table row; do not add an unverified control as part of this correction."
+    },
+    {
+      "n": 44,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has not published an audio-overview-specific Basic-versus-Premium licensing distinction.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot Word audio overview licensing billing; 523206 license pricing audio overview. Read copilot-overview, copilot-license-options, Copilot service description and release-notes: app entitlement is documented; no audio-overview-specific tier distinction is named.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Change & support; Governance controls: Connected experiences policies and the web",
+      "type": "applicability",
+      "claim": "The documented analyse-content policy effect applies to current app versions on Windows, Mac, iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-04T06:08:49.470Z",
+    "at": "2026-12-11T07:08:47.082Z",
     "summary": {
       "links": 10,
-      "unreachable": 2,
+      "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -495,8 +567,8 @@
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/resources/copilotadminsetting",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
@@ -515,8 +587,8 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -541,12 +613,19 @@
         "side": "api",
         "governs": "Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "New-DLPComplianceRule",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-04",
+      "status": "verified-with-gaps",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

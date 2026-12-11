@@ -92,15 +92,17 @@ changes:
     note: "New briefing on Explain in Copilot in PowerPoint for desktop, with the licence and the connected-experiences and label controls that govern it."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 37
+  confirmed: 37
   unconfirmed: 0
   contradicted: 0
   attempts: 0

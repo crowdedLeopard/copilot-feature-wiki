@@ -95,18 +95,20 @@ changes:
     note: "Corrected the note on product names: the roadmap item already uses the new name Microsoft Copilot; only the release notes use the older names."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 46 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 43
+  claims: 46
+  confirmed: 45
   unconfirmed: 0
   contradicted: 1
-  attempts: 0
+  attempts: 1
   hash: "a61bc756df4d6d0973a12531cbcdabd0"
 ---
 
@@ -201,9 +203,10 @@ cost: Low. List references come with the Microsoft Copilot licence and Microsoft
 impact: Medium. Users with a Microsoft Copilot licence on the web notice a new list option in the references menu; users without the licence can reference only files.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence / licensing: A Microsoft Copilot licence needs a qualifying prerequisite licence, as stated by the requirements page. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: In licensing.notes and the Licence paragraph, replace the qualifying-prerequisite requirement with: 'Users need a Microsoft Copilot licence. Microsoft says it can be purchased without a qualifying Microsoft 365 subscription; users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Keep the remaining list-reference licensing statements unchanged. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance guidance: At rollout / admin-path: Restricted Content Discovery is configured at SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: expand Sites and select Active sites. ... Select the site you want to configure. ... Open the Settings tab, and then turn Restrict content from Microsoft Copilot on. | Fix: Keep the path supported by the control's own page. Add: 'Microsoft's readiness guidance at https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing instead labels the setting Restrict content discovery > On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
-- [contradicted, minor] front matter: action / consistency: The act-now rating fits the briefing's description of an optional list-reference capability. | Found: action: "act-now"; defaultState: "user-opt-in". The standard defines review as 'an optional capability ... that changes nothing until an admin or maker chooses it. Check fit.' | Fix: Set action to "review": this is a user-selected new capability, and no supplied notice sets an administrator deadline.
+- [supported, minor] controls[1].ui; Governance controls table; Governance guidance: At rollout / admin-path: Restricted Content Discovery is under SharePoint admin center > Sites > Active sites > site > Settings > Restrict content from Microsoft Copilot. | Found: expand **Sites** and select **Active sites**. ... Select the site you want to configure. ... Open the **Settings** tab, and then turn **Restrict content from Microsoft Copilot** on. | Fix: Keep the cited path. Add: 'Microsoft's readiness guidance at https://learn.microsoft.com/sharepoint/get-ready-copilot-sharepoint-advanced-management#step-3-prevent-accidental-oversharing instead labels the setting Restrict content discovery > On.' | Source: https://learn.microsoft.com/sharepoint/restricted-content-discovery
 -->

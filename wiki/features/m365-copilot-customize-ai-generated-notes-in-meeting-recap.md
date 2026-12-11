@@ -71,7 +71,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowIntelligentRecap $false"
       docs: "https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings"
-    note: "On by default. The admin centre options are rolling out. The cmdlet reference says AllowIntelligentRecap has no effect yet; the Manage page says it turns recap off."
+    note: "On by default. The admin centre options are rolling out. The cmdlet reference says AllowIntelligentRecap controls intelligent recap and is honored for newly created meetings that save a transcript, not retroactively."
   - governs: "Whether users can transcribe meetings, which the full recap experience depends on"
     scope: "user"
     ui:
@@ -101,7 +101,7 @@ controls:
     note: "No template-specific setting is documented at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2026-05-29T22:30:02"
 changes:
   - date: "2026-12-04"
@@ -118,19 +118,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-11"
+    note: "Corrected: removed the outdated statement that AllowIntelligentRecap has no effect; the cmdlet reference says it is honored for newly created meetings that save a transcript."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 50
-  confirmed: 49
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "023e7f0a2838c29809a603f7a18adb0d"
+  contradicted: 0
+  attempts: 0
+  hash: "1b377c7b34978779708ded48bb4cd1d8"
 ---
 
 ## What's changing
@@ -198,14 +202,14 @@ The practical consequence is support and expectation management. Two people read
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether intelligent recap, including AI meeting notes, is available for meetings an organiser creates</strong><br><small>User</small><br><small class="controls__note">On by default. The admin centre options are rolling out. The cmdlet reference says AllowIntelligentRecap has no effect yet; the Manage page says it turns recap off.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether intelligent recap, including AI meeting notes, is available for meetings an organiser creates</strong><br><small>User</small><br><small class="controls__note">On by default. The admin centre options are rolling out. The cmdlet reference says AllowIntelligentRecap controls intelligent recap and is honored for newly created meetings that save a transcript, not retroactively.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Copilot and other AI › Intelligent recap <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowIntelligentRecap $false</code> <a href="https://learn.microsoft.com/microsoftteams/manage-intelligent-recap-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can transcribe meetings, which the full recap experience depends on</strong><br><small>User</small><br><small class="controls__note">On by default for new policies. Copilot-licensed organisers of scheduled meetings can get AI summaries without a saved transcript.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Transcription <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowTranscription $true</code> <a href="https://learn.microsoft.com/microsoftteams/meeting-transcription-captions" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users hold a Teams Premium or Microsoft Copilot licence</strong><br><small>User</small><br><small class="controls__note">Microsoft's January 2026 Teams release notes state that customized recap summaries are available with a Microsoft Copilot license.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = &quot;&lt;SkuId&gt;&quot;} -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can use built-in or custom AI note templates, separately from intelligent recap</strong><br><small>Tenant</small><br><small class="controls__note">No template-specific setting is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-No setting specific to recap templates appears in the Teams admin center pages or the Set-CsTeamsMeetingPolicy reference at the time of writing (December 2026), so availability is governed indirectly: by the intelligent recap setting, by transcription, and by licence assignment. Meeting policy settings apply to meetings created by organisers who are assigned the policy, and Learn says intelligent recap policy changes apply to newly created meetings. The intelligent recap meeting type controls are documented as still rolling out, and the Set-CsTeamsMeetingPolicy reference carries a note that the AllowIntelligentRecap setting "will have no effect" because the feature is not fully released, which disagrees with the Manage intelligent recap page; test in your tenant before relying on it.
+No setting specific to recap templates appears in the Teams admin center pages or the Set-CsTeamsMeetingPolicy reference at the time of writing (December 2026), so availability is governed indirectly: by the intelligent recap setting, by transcription, and by licence assignment. Meeting policy settings apply to meetings created by organisers who are assigned the policy, and Learn says intelligent recap policy changes apply to newly created meetings. The intelligent recap meeting type controls are documented as still rolling out. The cmdlet reference says AllowIntelligentRecap controls intelligent recap and is honored for newly created meetings that save a transcript; it does not apply retroactively to earlier meetings.
 
 ## Open questions
 
@@ -217,10 +221,4 @@ No setting specific to recap templates appears in the Teams admin center pages o
 risk: Low. Templates reshape notes that intelligent recap already generates from the meeting transcript; no new data source is described, and the intelligent recap policy governs recap availability, while custom recap summaries require a transcribed meeting.
 cost: Medium. Customized recap summaries require a Microsoft Copilot licence; tenants that do not already license the intended users must budget for that entitlement, as well as communication and support time. No template-specific meter is published.
 impact: Medium. Users with Microsoft Copilot can choose customized recap summaries for transcribed meetings, subject to the applicable recap policy, on Teams desktop or Mac; nothing changes for people who do not use them, and admins have no template-specific setting to manage.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls: row 1 and paragraph after table / applicability: The current cmdlet reference says AllowIntelligentRecap has no effect because the feature is not fully released, disagreeing with the management page. | Found: Set this parameter to `$false` to turn off Intelligent Recap for meetings with or without a saved transcript. This setting doesn't turn off Copilot. For newly created meetings that save a transcript, Teams honors the configured value of this policy. | Fix: Remove the obsolete no-effect warning and the claimed disagreement from controls[0].note, the matching rendered row and the paragraph after the table. Replace those warning clauses with: 'The cmdlet reference says AllowIntelligentRecap controls intelligent recap and is honored for newly created meetings that save a transcript; it does not apply retroactively to earlier meetings.' Source: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. Remove 'test in your tenant before relying on it' as the conclusion of that claimed disagreement; keep the separate warning that meeting-type controls are rolling out. | Source: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 -->

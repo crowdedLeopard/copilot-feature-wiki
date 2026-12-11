@@ -1,0 +1,854 @@
+{
+  "slug": "microsoft-teams-miracast-support-for-teams-rooms-on-windows-devices",
+  "roadmapId": 506748,
+  "title": "Microsoft Teams Rooms on Windows: wireless screen sharing with Miracast on touch boards",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 42)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 62,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: the automatic screen-sharing control incorrectly says automation is not documented, although Microsoft documents the AutoScreenShare setting in SkypeSettings.xml. The roadmap details, Miracast requirements, default state and portal controls are supported; the beacon-name checklist also names a control missing from the table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-05-11T23:15:11.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-11T23:15:11\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes Miracast support for Teams Rooms on Windows devices including touch boards.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "you are able to share wirelessly using Miracast with Teams Rooms on Windows devices including touch boards. Available in Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Miracast lets a Windows PC wirelessly project its screen to a Teams Room on Windows without requiring Teams Cast or an HDMI cable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Miracast allows users to wirelessly project their Windows device screen to a Microsoft Teams Room on Windows without cables, complementing existing sharing options such as Teams Cast and HDMI ingest.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; controls[0].note; What's changing; Scope; rationale: impact",
+      "type": "availability",
+      "claim": "The feature requires an all-in-one touch board Teams Rooms on Windows device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Use an all-in-one touch board Teams Rooms on Windows device (Teams Rooms devices with a console are not yet supported)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment; Scope; Open questions; rationale: impact",
+      "type": "availability",
+      "claim": "Teams Rooms devices with a console are not yet supported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Teams Rooms devices with a console are not yet supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment; Scope",
+      "type": "availability",
+      "claim": "Miracast is not available for Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Miracast isn't available for Teams Rooms on Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState; summary; controls[0].note; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "Miracast is disabled by default and requires an administrator to enable it per device, making admin-opt-in the appropriate default state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Miracast is disabled by default on Teams Rooms devices but can be enabled with device-level settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model and notes; summary; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Miracast is included with Teams Rooms Pro and requires that licence on the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "License the device with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Microsoft provides Teams Rooms Basic at no additional cost.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Microsoft Teams Rooms Basic provides core meeting experiences to organizations that purchase a certified Microsoft Teams Rooms system, at no additional cost.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Licence; rationale: cost",
+      "type": "licensing",
+      "claim": "A room licensed with Teams Rooms Basic would need Teams Rooms Pro to use Miracast.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Before enabling Miracast, ensure the following requirements are met: ... License the device with a Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No separate Miracast charge or meter is published on the Miracast page.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Miracast pricing meter additional charge Pro license. Opened learn.microsoft.com/microsoftteams/rooms/miracast and /rooms-licensing; the Miracast page requires Pro and states no separate charge or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters; Cost and licensing: Indirect costs; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "User workstations must support Miracast.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "User workstations must support Miracast to use this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Users project with the Windows built-in Cast feature, accessed with Win + K.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Users can project content using the Windows built-in Cast (Win + K) feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Teams Cast and HDMI remain available alongside Miracast.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Teams Cast and HDMI remain available as alternative forms of sharing with the Teams meeting room.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Miracast switch is in Teams Rooms Pro Management portal at Rooms > room > Settings > Device > Miracast.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Select Rooms, and then select the room you want. Select Settings. Select Device and scroll down to Miracast. Toggle Miracast to On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API or automation operation is documented to set the Teams Rooms Miracast on/off control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Miracast Connection PIN requirement Automatic screen sharing PowerShell Graph XML settings automation; \"Miracast\" \"Teams Rooms\" \"PowerShell\" \"PIN\". Opened Miracast, XML configuration and teamworkDeviceConfiguration references; no Miracast-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The PIN control is in Teams Rooms Pro Management portal at Rooms > room > Settings > Device > Connection PIN requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Select Rooms, and then select the room you want. Select Settings. Select Device and scroll down to Miracast. ... Toggle the Connection PIN requirement as desired.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].api; Governance controls table; Governance controls: Automation",
+      "type": "absence",
+      "claim": "No API or automation operation is documented to set the Teams Rooms Connection PIN requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Miracast\" \"Teams Rooms\" \"PowerShell\" \"PIN\"; Teams Rooms Pro Management device settings jobs API PowerShell Miracast Connection PIN requirement. Opened Miracast, XML and Graph configuration references; no Teams Rooms PIN-setting operation found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].governs; What's changing; Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "Connection PIN requirement offers Always on, First time only and Off.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "PIN requirement ... Always on ... First time only ... Off",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance controls: How the controls interact",
+      "type": "behaviour",
+      "claim": "Always on displays a PIN for authorisation after a personal device initiates a Miracast session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Always on ... PIN is displayed on the Teams Rooms device after a Miracast session is initiated from a personal device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "First time only asks for a PIN on the first connection and automatically casts from an already authorised device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "PIN is displayed on the Teams Rooms device after a Miracast session is initiated from a personal device if it's the first time for that device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "With Connection PIN requirement Off, no PIN is displayed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "PIN isn't displayed on the Teams Rooms device after a Miracast session is initiated from a personal device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "With the PIN requirement Off, the personal device's content automatically appears on the front-of-room display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Off ... Off ... Content from the personal device is automatically cast onto the Teams Rooms FoR display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Microsoft recommends Always on for the PIN requirement to avoid accidental shares.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "To avoid accidental shares, a best practice is to configure the Connection PIN requirement setting to Always on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; What's changing; Risk assessment; Scope; Governance guidance; rationale: cost",
+      "type": "behaviour",
+      "claim": "Changes to Miracast settings take effect after a device restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "After you finish customizing your Miracast settings in the Pro Management Portal, the changes take effect after a device restart.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The device becomes discoverable for Miracast projection after the settings change and restart.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "the changes take effect after a device restart. The device is then discoverable for Miracast projection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Teams Rooms treats Miracast content like HDMI ingest.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Miracast is treated just like the HDMI ingest",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Miracast content is visible on the front-of-room display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "content from that device is automatically cast onto the Teams Rooms FoR display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Miracast content can be shared with remote participants in a Teams meeting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "content is visible in the room and can also be shared to remote participants in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[2].note; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "applicability",
+      "claim": "Enabling Automatic screen sharing automatically sends a Miracast projection into the meeting for remote participants.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "If the Automatic screen sharing toggle in the Pro Management Portal is enabled for this room device, a Miracast projection of the content from your PC is automatically shared into the meeting to remote audiences when casting with Miracast.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "With Automatic screen sharing Off, the user must initiate sharing to remote participants from the share tray.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "To share content to remote participants, the user must initiate from the share tray during the meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "An enabled Teams Rooms device is a Miracast receiver supporting both peer-to-peer and over-the-network projection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Teams Rooms devices are the receiver in this Miracast connection and when Miracast is set to On, they support both peer-to-peer and over the network functionality.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Over-the-network projection requires the sender and receiver to be on the same network.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "With over the network, the devices must be on the same network in order for the Miracast connection to function.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What's changing; Why it matters; Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Peer-to-peer projection communicates directly between wireless adapters and permits the sender and receiver to be on separate networks.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "With peer-to-peer, the Miracast sender and receiver can be on entirely separated networks and the wireless adapters in the devices communicate directly with each other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Automatic Screen sharing is reached in the Pro Management portal through Rooms > room > Settings > Meetings > Automatic Screen sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Meetings ... Automatic Screen sharing | Toggle | Disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft has not documented automation for the Automatic screen sharing control for cast or HDMI content.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "<AutoScreenShare> | Boolean ... If true, a connected HDMI ingest will be automatically shared on the Front of Room display and when in a Teams Meeting it will be automatically shared to remote participants.",
+      "severity": "blocker",
+      "fix": "Replace controls[2].api and its rendered Not yet documented cell with the documented XML mechanism: kind other, call 'SkypeSettings.xml: <AutoScreenShare>false</AutoScreenShare>', docs https://learn.microsoft.com/microsoftteams/rooms/xml-config-file. Add to that row's note: 'AutoScreenShare is a first-level Boolean under SkypeSettings; the configuration file is applied at device startup. Microsoft recommends the Pro Management portal instead of XML.'"
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Governance controls table",
+      "type": "default",
+      "claim": "Automatic Screen sharing is disabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Automatic Screen sharing | Toggle | Disabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Data exposure",
+      "type": "admin-path",
+      "claim": "On a Teams Rooms on Windows device, the local control is Settings > Meetings > Automatic screen sharing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "To disable automatic sharing into a meeting, open Settings > Meetings and toggle Automatic screen sharing to Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Turning off Automatic screen sharing prevents automatic meeting sharing but does not prevent automatic sharing to the front-of-room display.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+      "quote": "On a Teams Rooms on Windows device, you can disable automatic sharing into a Teams meeting but this doesn't disable automatic sharing onto the front-of-room display.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3].governs; Cost and licensing; Governance guidance: At rollout",
+      "type": "applicability",
+      "claim": "Miracast and PIN settings can be applied across multiple rooms using a settings job.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "You can also apply these settings across multiple rooms at once using a settings job.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].ui; Governance controls table; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "Bulk settings jobs are reached in Teams Rooms Pro Management portal through Settings > Device Settings > Jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "In the left navigation of the Microsoft Teams Rooms Pro Management portal, go to Settings > Device Settings. Select the Jobs tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "No API or automation operation is documented for creating Pro Management portal device settings jobs.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms Pro Management device settings jobs API PowerShell Miracast Connection PIN requirement. Opened pro-portal-settings and teamworkDeviceConfiguration; jobs are documented through the portal, with no job-creation API or cmdlet found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[3].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "A settings job selects devices or groups, settings, and either immediate application or the nightly maintenance window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Add devices or groups of devices where the setting changes are to be applied. Select Settings changes to be applied to devices. Schedule whether the settings changes should apply now or schedule in the nightly maintenance window.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Scope: Who configures it; Governance controls: Roles",
+      "type": "role",
+      "claim": "Device settings management requires the role-based access control permissions for Rooms Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Scope: Who configures it; Governance controls: Roles",
+      "type": "behaviour",
+      "claim": "Settings management is available only for signed-in devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Settings management is available only for signed-in devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Apply Now queues a settings job and restarts the device as soon as possible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Apply Now - Queues a job to apply the setting and restarts the device as soon as possible to apply the setting changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Schedule Later applies the settings change during the nightly maintenance window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Schedule Later - Schedules the settings change to be applied during the nightly maintenance window to avoid disrupting scheduled meetings during business hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risk assessment: Change & support; Governance guidance; Governance controls: Beacon name",
+      "type": "behaviour",
+      "claim": "The Miracast beacon name displays the device's Computer description value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "The Miracast beacon name displays the value from the Computer description field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls: Beacon name",
+      "type": "command",
+      "claim": "Set-ItemProperty with the printed LanmanServer Parameters path, srvcomment name and chosen value changes the beacon name.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+      "quote": "Set-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Services\\LanmanServer\\Parameters\" -Name \"srvcomment\" -Value \"Miracast Broadcast Name Here\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Licence; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The License Type column in the Pro Management portal's Rooms and Inventory views shows device licensing status.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Go to Rooms and Inventory views. In both views, locate the License Type column to see device licensing status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Settings Job History is under the Activity tab on the room detail panel.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "there's a Settings Job History activity under the Activity tab on the Rooms detail panel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Settings Job History shows job status and completion information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Status | Indicates the status of the settings job. ... Completed on | Indicates the timestamp when the job completed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Settings Job History identifies who initiated a settings change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Submitted by | Indicates the individual who initiated the settings change or the Teams Rooms Pro Managed Rooms Service",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "Microsoft no longer publishes new XML settings and recommends the Pro Management portal for configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+      "quote": "We recommend using the individual and bulk settings configuration options within the Teams Rooms Pro Management Portal instead of the XML configuration. We no longer publish new XML settings but all settings are managable within the Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "The teamworkDeviceConfiguration beta resource lists only a read operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+      "quote": "Get ... Read the properties and relationships of a teamworkDeviceConfiguration object.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: Automation",
+      "type": "behaviour",
+      "claim": "The Graph teamworkDeviceConfiguration beta resource is being deprecated.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+      "quote": "The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date.",
+      "severity": "minor",
+      "fix": "Replace 'is being deprecated' with 'is documented as deprecated and unsupported after November 2025', since this briefing is dated December 2026."
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Automation",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation that sets Automatic screen sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams Rooms\" \"Automatic screen sharing\" \"Graph\"; Teams Rooms Automatic screen sharing AutoScreenShare SkypeSettings.xml PowerShell. Opened XML and Graph configuration references; XML automation exists, but no deciding PowerShell cmdlet or Graph operation was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "The checklist tells readers to configure the beacon name, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Set each room's Computer description so the Miracast beacon name identifies the room. ... The four controls rows cover Miracast, Connection PIN requirement, Automatic Screen sharing and bulk settings jobs.",
+      "severity": "minor",
+      "fix": "Remove the At rollout checklist bullet 'Set each room's Computer description so the Miracast beacon name identifies the room.' The separate Beacon name explanation and verified command can remain; do not add a control row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:37.931Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=506748",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/mtr-home-refresh",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a Teams Rooms on Windows touch board accepts Miracast projection",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "room",
+          "Settings",
+          "Device",
+          "Miracast"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a PIN must be entered before a personal device can cast (Always on, First time only, Off)",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/miracast",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "room",
+          "Settings",
+          "Device",
+          "Connection PIN requirement"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether cast or HDMI content is shared automatically to remote meeting participants",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "room",
+          "Settings",
+          "Meetings",
+          "Automatic Screen sharing"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Miracast and PIN settings applied to many rooms at once",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Device Settings",
+          "Jobs"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

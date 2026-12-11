@@ -46,6 +46,15 @@ sources:
   - title: "Agent 365 Package Management API overview"
     url: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/overview"
     kind: "learn"
+  - title: "Supported Agent resources for Tenant Configuration Management (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-agent-resources"
+    kind: "learn"
+  - title: "Supported resources for remediation and applyOnce (preview)"
+    url: "https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources"
+    kind: "learn"
+  - title: "Create configurationMonitor"
+    url: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    kind: "learn"
 videos: []
 related: ["copilot-connectors","m365-copilot-integrate-the-sales-development-agent-with-salesforce","mcp","m365-copilot-enable-semantic-model-in-sales-agent"]
 controls:
@@ -79,16 +88,22 @@ controls:
       surface: "Microsoft 365 admin center"
       path: "Agents > Settings > User access"
       docs: "https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings"
-    api: null
-    note: "All users is the default. Options: All users, Specific users or groups, No users."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "All users is the default. Options: All users, Specific users or groups, No users. Graph (preview): mode applyOnce, microsoft.agent.useraccess, userAssignmentCategory everyone or noOne only."
   - governs: "Which publisher types of agents and plugins, connectors included, are allowed in bulk"
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
       path: "Agents > Settings > Agent and plugin access"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors"
-    api: null
-    note: "A setting on an individual connector takes precedence. Learn does not state which publisher type the Salesforce connector is listed under."
+    api:
+      kind: "graph"
+      call: "POST /beta/admin/configurationManagement/configurationMonitors"
+      docs: "https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta"
+    note: "A setting on an individual connector takes precedence. Learn does not state which publisher type the Salesforce connector is listed under. Graph (preview): mode applyOnce, microsoft.agent.allowedagenttypes."
 confidence: "high"
 created: "2026-12-11"
 updated: "2026-12-11"
@@ -98,19 +113,23 @@ changes:
     note: "New briefing: the admin-published Salesforce federated connector (Copilotforce), its write actions and the Microsoft 365 admin center controls that decide who gets it."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 90 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the Automation note and the User access and Agent and plugin access rows: both settings can be applied through the Microsoft Graph beta Tenant Configuration Management applyOnce monitor (preview)."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 103 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 88
+  claims: 103
+  confirmed: 100
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5a45ee58efe594114dd68450eb3c1421"
+  contradicted: 3
+  attempts: 0
+  hash: "11388c34e339b827e9559af8fd578d47"
 ---
 
 ## What's changing
@@ -192,8 +211,8 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 <tr><td data-label="Control"><strong>Whether the Salesforce connector exists in the tenant, and its initial audience</strong><br><small>Tenant</small><br><small class="controls__note">The audience (selected users or groups, or the whole organisation) is chosen later in the same setup, before Create. Needs the client ID and secret of the Salesforce External Client App.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › connector gallery › Salesforce <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/salesforce-admin-published-federated-connector" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the published Salesforce connection is on or paused</strong><br><small>App</small><br><small class="controls__note">Pauses the connector without removing its configuration.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your connections › connector › Enable / Disable <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups get the Salesforce connection</strong><br><small>Group</small><br><small class="controls__note">AI administrator. Up to 100 users and 15 Microsoft 365 groups. Cannot widen beyond User access.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Connectors › Your Connections › connector › Staged Rollout › Edit <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/staged-rollout" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which users can use any agent or plugin, connectors included (tenant ceiling)</strong><br><small>Tenant</small><br><small class="controls__note">All users is the default. Options: All users, Specific users or groups, No users.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Which publisher types of agents and plugins, connectors included, are allowed in bulk</strong><br><small>Tenant</small><br><small class="controls__note">A setting on an individual connector takes precedence. Learn does not state which publisher type the Salesforce connector is listed under.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent and plugin access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which users can use any agent or plugin, connectors included (tenant ceiling)</strong><br><small>Tenant</small><br><small class="controls__note">All users is the default. Options: All users, Specific users or groups, No users. Graph (preview): mode applyOnce, microsoft.agent.useraccess, userAssignmentCategory everyone or noOne only.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › User access <a href="https://learn.microsoft.com/microsoft-agent-365/admin/agent-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which publisher types of agents and plugins, connectors included, are allowed in bulk</strong><br><small>Tenant</small><br><small class="controls__note">A setting on an individual connector takes precedence. Learn does not state which publisher type the Salesforce connector is listed under. Graph (preview): mode applyOnce, microsoft.agent.allowedagenttypes.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Settings › Agent and plugin access <a href="https://learn.microsoft.com/microsoft-365/copilot/connectors/manage-federated-connectors" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /beta/admin/configurationManagement/configurationMonitors</code> <a href="https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -203,7 +222,7 @@ Nothing reaches users until an admin creates the connector, so a tenant that doe
 
 **What these controls do not reach.** The settings in the table decide who gets the connector. What a user can do once connected is limited by that user's Salesforce permissions, and users review or reset write-tool approvals themselves in Copilot **Settings > Sources**.
 
-**Automation.** Microsoft Learn documents no Microsoft Graph or PowerShell operation for creating this connector, enabling it, its staged rollout or the **User access** and **Agent and plugin access** settings at the time of writing (December 2026). The Agent 365 Package Management API (Microsoft Graph beta, Agent 365 licence required) blocks and unblocks packages, which it describes as agents or tools such as plugins, MCP servers and skills.
+**Automation.** Microsoft Learn documents no Microsoft Graph or PowerShell operation for creating this connector, enabling it or its staged rollout at the time of writing (December 2026). Microsoft Graph beta TCM (Tenant Configuration Management) applyOnce supports the everyone and noOne **User access** values, and the publisher-category settings through microsoft.agent.allowedagenttypes (areMicrosoftAppsAllowed, areTenantScopedAppsAllowed, areISVAppsAllowed). The call creates a configurationMonitor with mode `applyOnce` whose baseline holds the resource, with resourceVersion 1. The useraccess schema documents only the everyone and noOne values, not specific users or groups. TCM remediation and applyOnce are in preview through Microsoft Graph beta, and TCM is available only in the global service, not in national clouds. The calling app needs the delegated ConfigurationMonitoring.ReadWrite.All permission, the TCM service principal the delegated CopilotPolicySettings.ReadWrite permission, and the signed-in user the AI Administrator role. The Agent 365 Package Management API (Microsoft Graph beta, Agent 365 licence required) blocks and unblocks packages, which it describes as agents or tools such as plugins, MCP servers and skills.
 
 ## Open questions
 
@@ -219,9 +238,11 @@ cost: Low. Users need Salesforce licences and Microsoft 365 Copilot access; the 
 impact: Medium. Only users an admin places in the connector's audience see it, typically sales and account teams who already hold Salesforce and Microsoft 365 Copilot licences.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].api; Governance controls: Automation / absence: Microsoft Learn documents no Graph or PowerShell operation for the User access setting. | Found: These resources also support remediation and applyOnce. userAssignmentCategory | Write | String | Specifies whether all users or no users can access agents and plugins. | everyone, noOne | Fix: Replace controls[3].api null with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to its note: 'Preview, global service only. Set mode to applyOnce and status to active; baseline.resources contains resourceType microsoft.agent.useraccess, resourceVersion 1, and properties.valueObject.userAssignmentCategory set to everyone or noOne. This schema does not document specific-user/group assignment. Requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Remove User access from the Automation paragraph's list of undocumented operations and replace that part with 'Microsoft Graph beta TCM applyOnce supports the everyone and noOne User access values.' | Source: https://learn.microsoft.com/graph/utcm-agent-resources#useraccess-resource-type
-- [contradicted, blocker] controls[4].api; Governance controls: Automation / absence: Microsoft Learn documents no Graph or PowerShell operation for Agent and plugin access. | Found: These resources also support remediation and applyOnce. Controls which types of apps, agents, and plugins users can see in their store and install. The author of an app, agent, or plugin determines its type. | Fix: Replace controls[4].api null with kind graph, call 'POST /beta/admin/configurationManagement/configurationMonitors', docs 'https://learn.microsoft.com/graph/api/configurationmanagement-post-configurationmonitors?view=graph-rest-beta'. Add to its note: 'Preview, global service only. Set mode to applyOnce and status to active; baseline.resources contains resourceType microsoft.agent.allowedagenttypes, resourceVersion 1, and properties.valueObject.areMicrosoftAppsAllowed, areTenantScopedAppsAllowed and areISVAppsAllowed for the publisher categories. Requires delegated ConfigurationMonitoring.ReadWrite.All for the caller, delegated CopilotPolicySettings.ReadWrite for the TCM service principal, and AI Administrator for the signed-in user.' Cite https://learn.microsoft.com/graph/utcm-agent-resources and https://learn.microsoft.com/graph/utcm-remediation-applyonce-resources. Remove Agent and plugin access from the Automation paragraph's list of undocumented operations and replace that part with 'Microsoft Graph beta TCM applyOnce supports the publisher-category settings through microsoft.agent.allowedagenttypes.' | Source: https://learn.microsoft.com/graph/utcm-agent-resources#allowedagenttypes-resource-type
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[4].api; controls[4].note; Governance controls table; Automation / command: An applyOnce configurationMonitor can apply microsoft.agent.allowedagenttypes publisher-category settings. | Found: These resources also support remediation and applyOnce. "resourceType": "microsoft.agent.allowedagenttypes" "areMicrosoftAppsAllowed": true, "areTenantScopedAppsAllowed": true, "areISVAppsAllowed": false | Fix: Append to controls[4].note and the rendered row: 'The baseline resource sets properties.valueObject.areMicrosoftAppsAllowed, properties.valueObject.areTenantScopedAppsAllowed and properties.valueObject.areISVAppsAllowed.' The prose already names these deciding properties, but the control row does not. | Source: https://learn.microsoft.com/graph/utcm-agent-resources
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells administrators to review Salesforce profiles and permission sets, but the controls table has no Salesforce-permissions row. | Found: Decide with the Salesforce administrator which Salesforce profiles and permission sets the pilot users hold. The five control rows cover connector setup, connector enablement, staging, User access and publisher access. | Fix: The Before rollout step about Salesforce profiles and permission sets has no corresponding row. Remove it from the checklist, leaving the verified Salesforce-permissions explanation in the body; do not add a control row during correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist tells administrators to configure the Salesforce External Client App, but the controls table has no Salesforce app-configuration row. | Found: Have the Salesforce administrator create the External Client App with the callback URL, scopes, PKCE and JWT settings the Learn page lists. The table's setup row covers Microsoft 365 connector creation, not Salesforce app configuration. | Fix: The Before rollout step about creating the Salesforce External Client App has no corresponding Salesforce configuration row. Remove this step from the checklist; keep the verified setup prerequisites in the body and controls[0].note.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist tells administrators to review Salesforce and Purview audit activity, but neither audit control appears in the controls table. | Found: Review Salesforce's audit trail for actions made through the connector, and Copilot activity in Microsoft Purview. The controls table has no audit row. | Fix: The After rollout audit-review step has no corresponding control row. Remove that checklist bullet; retain the verified audit statements elsewhere and the open question about connector-specific Purview events.
 -->

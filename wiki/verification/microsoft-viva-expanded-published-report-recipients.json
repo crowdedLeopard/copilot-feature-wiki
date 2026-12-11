@@ -1,0 +1,877 @@
+{
+  "slug": "microsoft-viva-expanded-published-report-recipients",
+  "roadmapId": 558257,
+  "title": "Viva Insights: analysts can publish Power BI reports to anyone in the organisation",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 30)"
+    ]
+  },
+  "counts": {
+    "claims": 61,
+    "confirmed": 60,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The briefing incorrectly guarantees that a policy change cannot stop publishing later the same day. Microsoft documents an upper propagation window of 24 hours, not a minimum delay; the core expansion, default, licensing and control references are otherwise supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Analysts can publish Viva Insights Power BI reports to individuals and security groups across the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "By default this feature is on, meaning analysts can publish them to individuals and security groups in the organization.",
+      "severity": "minor",
+      "fix": "Retain the cited feature description, but add: 'Microsoft's Reports page documentation also says analyst publishing remains within assigned partitions and recipients do not gain access outside existing permissions; its relationship to expanded recipients needs clarification.' Cite https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page alongside the Publish reports page."
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Why it matters",
+      "type": "record",
+      "claim": "The roadmap describes the previous publishing audience as people with Copilot Dashboard access only.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Today, analysts can publish them only to people with Copilot Dashboard access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-04-24T22:00:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-24T22:00:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; summary; controls[0].note; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Expanded publish report recipients is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "By default this feature is on, meaning analysts can publish them to individuals and security groups in the organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; controls[0].note; What's changing; Scope; Governance guidance",
+      "type": "role",
+      "claim": "Viva Insights admins can change the expanded-recipient default by creating a feature access policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "To change this default, Viva Insights admins can create a policy to manage this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Recipients who already have Viva Insights access see an unfiltered published report on their Reports tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Recipients who already have access to Viva Insights can see the report in their Reports tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Recipients without Viva Insights access receive limited access consisting of the Reports and Contact admin tabs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Those without access are granted limited access to Viva Insights with access only to the Reports tab (to view the report) and the Contact admin tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Every individual recipient receives an email notification.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "An email notification is sent to all individual recipients.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment",
+      "type": "date",
+      "claim": "The publisher selects an end date up to 365 days out.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Set a date when the published report card will no longer be available for recipients to view. You can select a date up to 365 days out.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "Organisation-wide recipient search requires both publisher and intended recipients to have an E3 or E5 Exchange licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "To identify people across your entire organization to publish to, both the publisher and intended recipients must have an E3 or E5 Exchange license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Scope; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Disabling Expanded publish report recipients limits unfiltered Viva Insights Power BI report recipients to people granted Copilot Dashboard access through the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "When Viva Insights admins turn this off, analysts can only publish unfiltered Viva Insights Power BI reports to people who have been granted access to the Copilot Dashboard in Viva Insights using the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "An unfiltered publish displays the report as the analyst sees it without filtering.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "This option lets you publish the report as you see it, with no filtering applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A custom report is stored outside Viva Insights and published by linking to it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "A custom report stored outside of Viva Insights that includes Viva Insights metrics or other types of metrics like surveys or Microsoft Copilot metrics.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Custom reports can be published to anyone in the organisation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "You can publish a custom report to anyone in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Publishing a custom report does not grant permission to its linked content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "This feature doesn't provide recipients permissions to the URL you’re publishing. Ensure that you have already made this URL available to your recipient audience so there aren’t permissions issues when recipients access this link from the card.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].note; Risk assessment; Governance guidance",
+      "type": "default",
+      "claim": "There is no Analyst report publish policy by default, so all analysts can publish.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "By default, there are no policies set, so all analysts can publish reports and manage them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[2].governs; Scope: Publishers",
+      "type": "role",
+      "claim": "Viva Insights Analysts can create publishes in the Viva Insights web app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Viva Insights Analysts and admins can access this feature within the Viva Insights web app. Analysts can create new publishes, view publishes, and remove their existing publishes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Publishers",
+      "type": "role",
+      "claim": "Viva Insights admins can view all publishes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Viva Insights admins can view all publishes, remove any publishes, and set feature access management policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Scope: Publishers; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Viva Insights admins can remove any active publish from the Publish reports page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Viva Insights admins can view all publishes, remove any publishes, and set feature access management policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The documented publishing workflow is initiated by the analyst, who chooses recipients and duration before publishing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "You define what data the recipients can see, select the card's recipients, and specify how long you want it to be published.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A security group receives notification only if it is mail-enabled and allows external senders.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "An email notification is sent to security groups if they're mail-enabled and set up to allow external senders to email the group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "admin-path",
+      "claim": "The external-sender notification setting is configured in the Exchange admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Go to the Exchange Admin Center and select General Settings. Select Allow external senders to email this group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[0].note; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Feature access policy changes take effect within 24 hours for this feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Changes to access policies take effect for the user within 24 hours, unless noted for a specific feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "A policy change made today does not stop a publish made this afternoon.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "Changes to policies can take up to 24 hours to go into effect for most features.",
+      "severity": "blocker",
+      "fix": "Replace the Change & support bullet with: 'Feature access policy changes can take up to 24 hours to take effect; do not assume immediate enforcement.' The documented maximum does not guarantee that publishing remains possible for the rest of the day."
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Publishing is an included capability of licensed Viva Insights advanced analysis rather than a separately licensed expansion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "With the applicable Viva Insights licensing, your company can get manager and leader insights in the Viva Insights web app, and advanced analysis features as an add-on to the licensing agreement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Microsoft Copilot plans include manager, leader and advanced analysis for employees assigned a Copilot licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Microsoft Copilot plans also include manager, leader, and advanced analysis for all employees who have an assigned Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A Viva Insights subscription can be purchased with the Microsoft 365 and Office 365 plans listed on the environment requirements page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "With the following Microsoft 365 plans, a Viva Insights subscription is available for purchase: Microsoft 365 E3, A3, E5, A5, Business Basic, Business Standard, or Business Premium; Office 365 E1, E3, A3, E5, A5.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "Advanced analysis and the Microsoft Copilot Dashboard require at least 50 assigned Viva Insights licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "At least 50 assigned Viva Insights licenses are required to access advanced analysis and the Microsoft Copilot Dashboard. This minimum threshold can be achieved through a combination of licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing",
+      "type": "cost",
+      "claim": "The environment requirements page directs readers to their Microsoft account team for pricing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+      "quote": "Contact your Microsoft account team for pricing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "The Publish reports page does not specify whether recipients granted limited access need a Viva Insights licence.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"publish reports\" \"limited access\" \"Viva Insights\" license'. Opened Publish reports and Environment requirements for Viva Insights; neither specifies a Viva Insights licence requirement for the new limited-access recipient case.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "The expanded-recipient policy is configured through Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy with ModuleId VivaInsights, a discovered FeatureId, Name, IsFeatureEnabled $false and Everyone creates a tenant-wide disabling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Analyst report publish uses Settings > Viva > Settings > Manage feature access > Create a policy > app and feature > Access setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Select Viva from the settings menu. Select the Settings tab and select Manage feature access. Select Create a policy. Name the policy and select the app and feature for which you'd like to set the policy. Select the Access setting option and choose On or Off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Add-VivaModuleFeaturePolicy with ModuleId VivaInsights, FeatureId, Name, IsFeatureEnabled $false and Everyone can disable analyst publishing tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Now that you have the featureID, use the Add-VivaModuleFeaturePolicy PowerShell cmdlet to create an access policy for the feature. If you want to disable the feature for all users, use the -Everyone parameter instead.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Insights Analyst role assignment is reached through Settings > Viva > Viva Insights > Add-on Plan > Insights Analyst > Add users in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "Go to the Settings tab and select Viva, then Viva Insights. Under Add-on Plan, select the role you want to assign: Insights Admin or Insights Analyst. Select Add users or Add groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "POST /v1.0/roleManagement/directory/roleAssignments creates a Microsoft Entra directory role assignment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "Create a role assignment for the directory provider: POST /roleManagement/directory/roleAssignments. POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Audit > Search > Activities - operations names in the Microsoft Purview portal locates the operation-name audit search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/audit-search",
+      "quote": "Select the Audit solution card. On the Search page, configure the following search criteria as applicable: Activities - operations names: Enter the exact operation names to search for audited activities to include in your search results.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[3].api; controls[3].note; Governance guidance",
+      "type": "command",
+      "claim": "Search-UnifiedAuditLog accepts StartDate, EndDate and Operations PublishReport,RemovedPublishedReport to search publishing audit events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+      "quote": "Search-UnifiedAuditLog -EndDate <ExDateTime> -StartDate <ExDateTime> [-Operations <String[]>]. The Operations parameter filters the log entries by operation. You can enter multiple values separated by commas.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not print the Expanded publish report recipients FeatureId at the time of writing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Expanded publish report recipients\" \"FeatureId\"'. Opened Publish reports, Control access to features in Microsoft 365, Manage access policies and Add-VivaModuleFeaturePolicy; the feature's ID is not printed, unlike AnalystReportPublish.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The feature table on Control access to features in Microsoft 365 has no Expanded publish report recipients row.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Expanded publish report recipients\" \"FeatureId\"'; 'Viva Insights publish reports Expanded recipients user group policies tenant wide supported scopes'. Read the feature table on Control access to features in Microsoft 365; no expanded-recipient row.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Get-VivaModuleFeature -ModuleId VivaInsights retrieves available Viva Insights features and their IDs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Use the Get-VivaModuleFeature PowerShell cmdlet to get a list of all of the features available in a specific Microsoft 365 app and their associated IDs. Get-VivaModuleFeature -ModuleId VivaInsights",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "Analyst report publish controls which analysts can publish, using FeatureId AnalystReportPublish in ModuleID VivaInsights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "This feature lets Viva Insights admins decide which analysts are enabled to publish reports. The FeatureId is AnalystReportPublish and the corresponding ModuleID is VivaInsights.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1].note; Governance guidance",
+      "type": "command",
+      "claim": "GroupIds and UserIds can target a feature access policy to selected analysts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/manage-access-policies",
+      "quote": "Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId Reflection -Name UsersAndGroups -IsFeatureEnabled $false -GroupIds group1@contoso.com,group2@contoso.com -UserIds user1@contoso.com,user2@contoso.com",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "The documented Microsoft 365 admin center role-assignment steps are performed by a Global Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "These steps must be performed by the Microsoft 365 Global Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note",
+      "type": "role",
+      "claim": "The Insights Analyst role can also be assigned in Microsoft Entra PIM.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+      "quote": "If your organization uses PIM, you might choose to assign roles in Microsoft Entra PIM rather than the Microsoft 365 admin center. Here are the role names to search for: Insights Administrator; Insights Analyst.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].note",
+      "type": "command",
+      "claim": "The role-assignment request body uses principalId to identify the assignee.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+      "quote": "principalId | String | Required. Identifier of the principal to which the assignment is granted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Scope: Configuration",
+      "type": "role",
+      "claim": "The Add-VivaModuleFeaturePolicy reference permits Global Administrators or roles assigned at the feature level to run the cmdlet.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+      "quote": "Currently, you need to be a member of the Global Administrators role or the roles that have been assigned at the feature level to run this cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The feature access management controls are unavailable in GCC-High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "The access controls described in this document aren't available in GCC-High or DoD.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The Publish reports page lists all publishes from the past year.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "This page displays all the publishes within the past year from the partition, regardless of their state.",
+      "severity": "minor",
+      "fix": "Replace 'which lists all publishes from the past year' with 'which lists publishes from the past year from the partition, regardless of state'. Do not imply that this landing page is a tenant-wide inventory."
+    },
+    {
+      "n": 56,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Removing an active publish makes it unavailable to recipients in Viva Insights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Remove publish: This is only available for actively published reports. This removes a publish so that it’s no longer available for recipients to view in their Viva Insights app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "When several user or group policies apply, the most restrictive policy assigned to that user or group takes precedence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "If a user is directly assigned a policy as an individual or as a member of a group, that policy takes precedence. If a user has multiple instances of those policies, the most restrictive policy applies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Each feature supports a maximum of 10 user or group policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "You can assign a maximum of 10 policies per feature to users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Each policy can target at most 20 users or groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/control-access-admin-center",
+      "quote": "Each policy can be assigned to a maximum of 20 users or groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Administrators can review the Publish reports landing page and remove unwanted publishes, as the checklist instructs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "From this page, you can publish a new custom report, view your publishes, and remove existing publishes.",
+      "severity": "minor",
+      "fix": "The After rollout checklist bullet beginning 'Review the Publish reports page' has no corresponding publish-review/removal control row; the audit-search row is a different control. Remove this checklist bullet rather than adding an unchecked control row."
+    },
+    {
+      "n": 61,
+      "where": "controls[3].note; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Publishing and removing published reports are audited as PublishReport and RemovedPublishedReport.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+      "quote": "Publishing related actions are captured in the Unified Audit Log. Publish Report | PublishReport | Analyst published a report. Remove Published Report | RemovedPublishedReport | Analyst removed an actively published report.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T07:08:39.344Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 4,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=558257",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/feature-access-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/manage-access-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/environment-requirements",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/audit-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether analysts can publish Viva Insights Power BI reports beyond Copilot Dashboard users",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "app and feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether analysts can publish Viva Insights Power BI reports beyond Copilot Dashboard users",
+        "docs": "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which analysts can publish reports (Analyst report publish)",
+        "docs": "https://learn.microsoft.com/viva/control-access-admin-center",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Settings",
+          "Manage feature access",
+          "Create a policy",
+          "app and feature",
+          "Access setting"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which analysts can publish reports (Analyst report publish)",
+        "docs": "https://learn.microsoft.com/viva/manage-access-policies",
+        "reachable": true,
+        "token": "Add-VivaModuleFeaturePolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Who holds the Insights Analyst role and so can publish",
+        "docs": "https://learn.microsoft.com/viva/insights/advanced/setup-maint/assign-user-roles",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Viva",
+          "Viva Insights",
+          "Add-on Plan",
+          "Insights Analyst",
+          "Add users"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Who holds the Insights Analyst role and so can publish",
+        "docs": "https://learn.microsoft.com/graph/api/rbacapplication-post-roleassignments?view=graph-rest-1.0",
+        "reachable": true,
+        "token": "/v1.0/roleManagement/directory",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Record of who published or removed a report",
+        "docs": "https://learn.microsoft.com/purview/audit-search",
+        "reachable": true,
+        "segments": [
+          "Audit",
+          "Search",
+          "Activities - operations names"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Record of who published or removed a report",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog",
+        "reachable": true,
+        "token": "Search-UnifiedAuditLog",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

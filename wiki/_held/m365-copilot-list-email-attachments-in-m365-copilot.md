@@ -69,18 +69,20 @@ changes:
     note: "Corrected the default state to user-opt-in (users ask Copilot for the list), set licensing to the Microsoft Copilot licence requirement, and extended the Purview path to the label condition and action."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
+  claims: 63
   confirmed: 61
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "e9890f437c1dbb895516fb9f1fec5c25"
 ---
 
@@ -169,4 +171,13 @@ Microsoft Learn documents no setting that switches attachment listing off on its
 risk: Low. Copilot lists attachments from mail the user sent or received, and Microsoft states that Copilot prompts run in the security context of the user who initiates the prompt, so nothing new becomes reachable.
 cost: Low. Microsoft Copilot requires a Microsoft Copilot licence and a qualifying prerequisite licence. No licence requirement specific to attachment listing is published, and no meter for it; the known cost is admin time to check Copilot DLP coverage and brief users and the help desk.
 impact: Medium. Copilot users who ask for attachments by sender or date get a new kind of answer; administrators get no new setting to manage.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] licensing.notes; Cost and licensing; Scope; Open questions; rationale: cost / licensing: Microsoft Copilot requires a qualifying prerequisite licence in addition to the Copilot licence. | Found: Users need a Microsoft Copilot license. You can purchase Microsoft Copilot without a qualifying Microsoft 365 subscription. Users need licenses for the Microsoft 365 apps and services where they plan to use Copilot. | Fix: Remove 'and a qualifying prerequisite licence' wherever it occurs in licensing.notes, Cost and licensing, Scope, Open questions and the cost rationale. Use: 'Microsoft Copilot requires a Microsoft Copilot licence. Users need licences for the Microsoft 365 apps and services where they plan to use Copilot.' Retain the separately stated Exchange Online mailbox requirement. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
+- [contradicted, blocker] Cost and licensing: Indirect costs; controls[1]; Governance guidance / licensing: The briefing describes configuring label-based Copilot DLP and refers readers elsewhere for licensing without stating a licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: - **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Replace the final DLP licensing sentence in Cost and licensing with: 'To configure Content contains > Sensitivity labels at the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location, the tenant must have an E5 licence.' Keep its existing DLP source link: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] licensing.notes; Cost and licensing: Licence / licensing: Copilot Chat is available to users with an eligible Microsoft 365 subscription. | Found: Eligible Microsoft 365 subscriptions provide access to Copilot Chat but available features and access to organizational information vary by license, organizational settings, and feature rollout. | Fix: Update this sentence and its attribution to the current cited requirements page: 'Microsoft's requirements page says a Microsoft Copilot licence is not required for Copilot Chat.' The current fetched requirements page uses that wording rather than the older eligible-subscription wording returned in some search excerpts. Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements. | Source: https://learn.microsoft.com/training/modules/work-smarter-with-microsoft-365-copilot-chat/
 -->
