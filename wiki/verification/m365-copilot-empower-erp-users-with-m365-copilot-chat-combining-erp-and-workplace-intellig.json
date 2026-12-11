@@ -1,0 +1,945 @@
+{
+  "slug": "m365-copilot-empower-erp-users-with-m365-copilot-chat-combining-erp-and-workplace-intellig",
+  "roadmapId": 582070,
+  "title": "Dynamics 365 finance and operations: Microsoft 365 Copilot Chat pane that reads and changes ERP data",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "5 blocking findings (claims 43, 50, 51, 65, 68)"
+    ]
+  },
+  "counts": {
+    "claims": 71,
+    "confirmed": 64,
+    "unconfirmed": 0,
+    "contradicted": 7,
+    "blocker": 5,
+    "major": 0,
+    "minor": 6
+  },
+  "summary": "Hold: the briefing overstates the changes Copilot can make and reports automation as undocumented where Microsoft documents configuration imports through an API. Its billing discussion also needs the announced early-2027 ERP MCP charging changes, rather than treating applicability as wholly unpublished.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "General availability is targeted for July CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"July CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "Preview is targeted for December CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"December CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The record lists Microsoft Copilot (Microsoft 365) and Dynamics 365 Finance and Operations cross-app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Copilot (Microsoft 365)\", \"Dynamics 365 Finance and Operations cross-app\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-12-11T00:03:54.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-12-11T00:03:54\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft 365 Copilot Chat opens in a side pane inside finance and operations apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot in Dynamics 365 ERP apps puts a Microsoft 365 Copilot chat pane inside your finance and operations apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing",
+      "type": "behaviour",
+      "claim": "Users can ask natural-language questions to look up and summarize ERP data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Summarize ERP data with totals and groupings that you would otherwise build with manual queries and exports.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot can create, update and delete ERP records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "You can ask Copilot to make changes in finance and operations apps for you. For example, Copilot can create a purchase requisition, change a value on a customer record, or delete a record that you no longer need.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "The pane runs the same Dynamics 365 ERP apps agent that is available in the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "The pane runs the Dynamics 365 ERP apps agent. The same agent is also available in the Microsoft 365 Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Inside the pane, Copilot knows which page and record the user has open.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Because the pane opens next to your work, Copilot knows which page and record you have open.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "admin-path",
+      "claim": "Users open the pane by selecting Copilot and then M365 Copilot in the switcher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Select Copilot near the upper-right corner of the page to open the switcher. ... Select M365 Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The existing Copilot sidecar remains available as App Chat in that switcher.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot in Dynamics 365 ERP apps doesn't replace any existing functionality. The existing Copilot sidecar is available as App Chat in the switcher that opens when you select Copilot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment; Why it matters",
+      "type": "applicability",
+      "claim": "Copilot shows only ERP data the user already has permission to see.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot shows only data that you already have permission to see in finance and operations apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Copilot asks the user to allow each change before making it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot asks you to allow each change before it makes it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "Copilot makes changes as the signed-in user and cannot exceed that user's application permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot makes each change as you. It uses your security roles, and the app's business logic, validations, and workflows still apply. Copilot can't make a change that you can't make in the app yourself.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The application's business logic, validations and workflows still apply to Copilot's changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "The app's business logic, validations, and workflows still apply.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "Copilot connects to the environment through the Dynamics 365 ERP MCP server.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot connects to your environment through the Dynamics 365 ERP MCP server.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes connecting financial tasks with emails, meetings, documents and Teams conversations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can connect financial tasks with the broader business context from emails, meetings, documents, and Teams conversations, helping them resolve issues faster and make more informed decisions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The feature is off by default and requires an administrator to activate the agent and enable the environment feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Copilot in Dynamics 365 ERP apps is off by default. To make it available, an administrator completes the following tasks: ... Make the Dynamics 365 ERP apps agent available in Microsoft 365. ... Turn on the feature in finance and operations apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Learn documentation is prerelease and the preview and Frontier labels refer to the same prerelease experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "For this feature, the preview and Frontier labels refer to the same prerelease experience. The preview restrictions described in this article apply to both labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft first tuned and measured the preview on procure-to-pay processes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "The preview is available across finance and operations apps, but Microsoft tuned and measured it first on procure-to-pay: from purchase requisition through purchase order, product receipt, and vendor invoice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Copilot can choose the wrong record or value even when security roles allow the change.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot can choose the wrong record or value, even when your security roles allow the change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "A delete cannot be undone from Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "You can't undo a delete from Copilot. Ensure you have the right record before you allow the change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Why it matters; Governance guidance; Governance controls",
+      "type": "behaviour",
+      "claim": "Disabling the feature removes access to the pane but leaves the agent available in the Microsoft 365 Copilot app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Users can't open M365 Copilot from the app. The agent stays available in the Microsoft 365 Copilot app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "Microsoft says the data flow cannot be turned off while keeping the agent, and directs administrators to remove the agent.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "You can't turn off only the data flow and keep the agent. To stop the data flow, remove the agent.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "ERP customer data shared through these interactions is subject to applicable Microsoft 365 terms and data residency commitments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Customer data shared through these interactions is subject to the applicable Microsoft 365 terms and data residency commitments in the Product Terms and the Microsoft Products and Services Data Protection Addendum (DPA).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Data exposure",
+      "type": "applicability",
+      "claim": "Existing Microsoft 365 permissions and labels govern the Microsoft 365 content Copilot reads.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy",
+      "quote": "Microsoft Copilot presents only data that each individual can access using the same underlying controls for data access used in other Microsoft 365 services. ... Microsoft Copilot honors the usage rights granted to the user.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/microsoft-365/copilot/microsoft-365-copilot-privacy and narrow the sentence to: 'Microsoft 365 Copilot respects existing content permissions and the usage rights on content encrypted by Microsoft Purview Information Protection, including encryption applied through sensitivity labels.'"
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Copilot cannot use Feature management, Users, User groups or security configuration pages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot can't use pages such as Feature management, Users, User groups, and security configuration pages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "For records with lines, Copilot creates the header first and adds lines in separate steps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "For records that have lines, such as orders and journals, Copilot creates the header first and then adds the lines in separate steps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A failed creation step can leave already-created content that users should inspect before retrying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "If a step fails, ask Copilot to show what it already created before you try again, so you don't create duplicate records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Preview list answers may be shortened.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "List answers might return a limited number of rows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Some preview responses are slow, especially analyses across many records.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Some answers take longer than expected, especially for analysis across many records.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "This preview does not search the organization's own SharePoint documentation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot doesn't search your organization's SharePoint documentation in this preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence; Scope",
+      "type": "licensing",
+      "claim": "Users need an eligible Dynamics 365 license and an eligible Microsoft 365 subscription providing Copilot Chat access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Users need an eligible Dynamics 365 license and an eligible Microsoft 365 subscription that provides access to Microsoft 365 Copilot Chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Mixed licensing reflects the basic embedded experience included in eligible full Dynamics 365 user licenses and additional entitlement for Microsoft 365 grounding.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Eligible Finance, Supply Chain Management, Commerce, Project Operations, and Human Resources licenses, including Finance Premium and Supply Chain Management Premium, include the basic embedded experience without an additional Microsoft 365 Copilot license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; What's changing; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Grounding in Microsoft 365 content such as email, chats and files requires an additional eligible Microsoft 365 Copilot entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "An additional eligible Microsoft 365 Copilot entitlement is required for grounding in Microsoft 365 content, such as email, chats, and files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Licensing grants no additional ERP data or action access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Licensing doesn't grant additional access to ERP data or actions. Users must have the appropriate finance and operations security permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Meter; Governance guidance; Open questions",
+      "type": "cost",
+      "claim": "The MCP page documents 0.1 Copilot Credits per tool call for agents built on clients other than Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "quote": "For agents built on other agent clients, usage of the Dynamics 365 ERP MCP server incurs a cost of one copilot credit per 10 tool calls to the server (or 0.1 credits per tool call).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Meter; Open questions",
+      "type": "licensing",
+      "claim": "The cited MCP page exempts Finance Premium and Supply Chain Management Premium users from tool execution billing outside Copilot Studio.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+      "quote": "The following premium licenses are exempt from the tool execution billing for agents built on clients other than Copilot Studio. ... Dynamics 365 Finance Premium ... Dynamics 365 Supply Chain Management Premium",
+      "severity": "minor",
+      "fix": "Retain this as what the MCP page currently says, but append: 'Microsoft's December 10, 2026 announcement says ERP MCP tools move to usage-based billing during January 4 through January 31, 2027, including usage previously included with Dynamics 365 Premium or other qualifying licenses.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools."
+    },
+    {
+      "n": 43,
+      "where": "Cost and licensing: Meter; Governance guidance; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not said whether the MCP tool-call rate applies to the agent in this pane.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools",
+      "quote": "Business Central, Dynamics 365 ERP, and Commerce MCP tools move to usage-based billing. This change includes MCP tool usage that was previously included with Dynamics 365 Premium or other qualifying licenses. Each MCP tool call uses 0.1 Copilot Credits.",
+      "severity": "blocker",
+      "fix": "Replace the broad absence and its repetitions with: 'The current MCP page distinguishes Copilot Studio from other clients. Microsoft's December 10, 2026 announcement says ERP MCP tools move to usage-based billing during January 4 through January 31, 2027, at 0.1 Copilot Credits per call, including usage previously included with Dynamics 365 Premium or other qualifying licenses. Confirm the transition's treatment of this embedded agent before deployment.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools."
+    },
+    {
+      "n": 44,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The agent activation path is Microsoft 365 admin center > Agents > All Agents > Dynamics 365 ERP apps > Activate.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Go to Agents > All Agents. ... Select Dynamics 365 ERP apps to open the agent details. ... On the agent's details page, select Activate.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The pane is enabled through System administration > Workspaces > Feature management > M365 Copilot Chat > Enable now.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "In finance and operations apps, go to System administration > Workspaces > Feature management. ... Search for M365 Copilot Chat. ... Select the feature, review the preview terms, and then select Enable now.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].ui; Governance controls table; Governance guidance",
+      "type": "admin-path",
+      "claim": "An administrator can block the agent through Microsoft 365 admin center > Agents > All agents > agent > Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Select Agents > All agents. ... In the All agents page, select an agent from the list of agents. ... In the agent details pane that opens, immediately under the agent's name, select Block or Unblock.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The privilege control is reached through System administration > Security > Security configuration > Role > System user > Privileges > SysM365CopilotChatView.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Go to System administration > Security > Security configuration. ... On the Role tab, select System user. ... Select Privileges, select SysM365CopilotChatView, and then select Remove.",
+      "severity": "minor",
+      "fix": "Finish the removal route at its control: 'System administration > Security > Security configuration > Role > System user > Privileges > SysM365CopilotChatView > Remove'. Retain the note explaining that the privilege must be granted to a pilot role before publishing."
+    },
+    {
+      "n": 48,
+      "where": "controls[0].api; controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} sets package availability and deployment using allowedUsersAndGroups and acquireUsersAndGroups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "PATCH https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id} ... allowedUsersAndGroups ... Users/groups for whom the package is available. ... acquireUsersAndGroups ... Users/groups for whom the package is deployed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].api; controls[2].note; Governance controls table",
+      "type": "command",
+      "claim": "POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block prevents use of the package.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Block a Copilot package to prevent its usage. ... POST https://graph.microsoft.com/beta/copilot/admin/catalog/packages/{id}/block",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no API or automation for changing the environment's Feature management setting.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/get-started/feature-management/feature-management-overview#data-entities",
+      "quote": "A data entity with the name Feature management lets you export the Feature management settings from one environment and then import them into another environment. ... If you change the value of the Enabled field to Yes, the feature is enabled",
+      "severity": "blocker",
+      "fix": "Replace the null side with kind 'rest', call 'POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage', and docs https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage. Add to the note: 'Bulk configuration import, not a feature-specific toggle: packageUrl identifies a prepared Feature management data package; Enabled=Yes enables an existing feature, subject to the same Feature management rules. Set execute=true to run the target step.' Cite the Feature management overview as well."
+    },
+    {
+      "n": 51,
+      "where": "controls[3].api; Governance controls table",
+      "type": "absence",
+      "claim": "Microsoft documents no API or automation for changing the security configuration controlling pane access.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage",
+      "quote": "Use the ImportFromPackage API to start an import from the data package you upload to the Blob storage associated with your implementation. ... POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage",
+      "severity": "blocker",
+      "fix": "Replace the null side with kind 'rest', call 'POST /data/DataManagementDefinitionGroups/Microsoft.Dynamics.DataEntities.ImportFromPackage', and docs https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-management-api#importfrompackage. Add to the note: 'Bulk security configuration import, not a direct per-privilege setter: packageUrl identifies a prepared package containing Security role metadata customization and any required duty or privilege customization entities. Set execute=true to run the target step.' Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security for the security entities."
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Scope; Governance controls",
+      "type": "role",
+      "claim": "Microsoft's activation instructions say to sign in as an AI admin.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Sign in to the Microsoft 365 admin center as an AI admin.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Scope; Governance guidance",
+      "type": "applicability",
+      "claim": "Agent deployment can be scoped to all users or specific users and groups in both the Microsoft 365 Copilot app and the embedded pane.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "It controls which users can use the agent, both in the Microsoft 365 Copilot app and in the pane inside finance and operations apps. ... Deploy the agent to all users, or to specific users and groups.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].note; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "Feature management enables the feature for the whole environment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "When you turn on the feature in Feature management, it's on for the whole environment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].note; Scope; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "The System user role carries SysM365CopilotChatView before the documented pilot customization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Step 1: Remove the privilege from the System user role ... On the Role tab, select System user. ... Select Privileges, select SysM365CopilotChatView, and then select Remove.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[3].note; Governance guidance",
+      "type": "behaviour",
+      "claim": "Publishing removal from System user before granting the privilege elsewhere leaves no one able to open Copilot in Dynamics 365 ERP apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Don't publish yet. If you publish this change before you complete step 2, no one can open Copilot in Dynamics 365 ERP apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[3].note; Governance controls table",
+      "type": "admin-path",
+      "claim": "Security customization changes are published under Unpublished objects on the Security configuration page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "On the Security configuration page, select Unpublished objects. ... Review the changes, and then select Publish all.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Opening the embedded pane requires agent deployment, environment enablement and a role carrying SysM365CopilotChatView.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "To start with a smaller group, such as a pilot team, use finance and operations security roles to control who can open the Copilot pane. ... After you finish, ensure the users who have access are included in the agent deployment in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Removing a user's Copilot access role hides the pane but leaves the agent in the Microsoft 365 Copilot app unless deployment also changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Those users can't open M365 Copilot from the app. The agent stays available to them in the Microsoft 365 Copilot app unless you also change the agent deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].note; controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "The listed Graph package operations are beta APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+      "quote": "APIs under the /beta version are subject to change. Use of these APIs in production applications is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[0].note; controls[2].note; Governance controls",
+      "type": "licensing",
+      "claim": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+      "quote": "Access to the Package Management API requires a Microsoft Agent 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance controls: final sentence",
+      "type": "behaviour",
+      "claim": "Customized security can be moved between environments through Data management entities rather than a per-privilege setter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security",
+      "quote": "This article explains how to export and import a customized security configuration across environments by using the Data management framework.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/import-export-customized-security for this sentence. Replace 'which is not a per-privilege API' with 'through bulk configuration imports' so it does not imply that the documented import mechanism lacks an API."
+    },
+    {
+      "n": 63,
+      "where": "Scope: Out of scope",
+      "type": "behaviour",
+      "claim": "The Dynamics 365 ERP apps plugin for Copilot Cowork is a different experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "The Dynamics 365 ERP apps plugin for Copilot Cowork is a different experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users need to refresh their browser after enablement for the pane to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Refresh your browser. The Copilot pane doesn't appear until the page reloads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "front matter: cost; rationale: cost",
+      "type": "consistency",
+      "claim": "A medium cost rating based only on optional grounding entitlement captures the documented costs.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools",
+      "quote": "Business Central, Dynamics 365 ERP, and Commerce MCP tools move to usage-based billing. ... Each MCP tool call uses 0.1 Copilot Credits.",
+      "severity": "blocker",
+      "fix": "Set cost to 'variable'. Replace the cost rationale with: 'Variable. The December 10, 2026 announcement says ERP MCP calls move to usage-based billing during January 4 through January 31, 2027, at 0.1 Copilot Credits per call, including previously included premium-license usage; confirm the embedded agent's transition treatment before rollout. Microsoft 365 content grounding also needs an eligible Microsoft 365 Copilot entitlement.' Cite https://learn.microsoft.com/partner-center/announcements/2026-december#copilot-credit-billing-for-dynamics-365-agents-and-tools."
+    },
+    {
+      "n": 66,
+      "where": "front matter: risk; rationale: risk",
+      "type": "consistency",
+      "claim": "Medium risk fits the scale for a tenant where no administrator has opted in.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "risk: \"medium\"; defaultState: \"admin-opt-in\"; 'The feature is off by default.' The standard defines low risk to include 'nothing happens until an admin opts in.'",
+      "severity": "minor",
+      "fix": "Set risk to 'low' and the rationale to: 'Low. Nothing changes until an administrator activates the agent and enables the feature. After opt-in, the agent can change ERP records within the user's permissions and asks for approval before each change.'"
+    },
+    {
+      "n": 67,
+      "where": "Governance guidance: Before rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every governance checklist control has a corresponding controls-table row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "'Review the finance and operations security roles of pilot users'; the table covers agent deployment, pane enablement, blocking and the pane-opening privilege, not ERP data/action permissions.",
+      "severity": "minor",
+      "fix": "The checklist's review of pilot users' ERP data and action permissions has no corresponding row; the SysM365CopilotChatView row governs opening the pane, not those underlying permissions. Do not add a row as part of this correction."
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Copilot can make any change the pilot users' security roles allow.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+      "quote": "Copilot can't set values in some controls, such as calendar, radio button, time, HTML editor, image, and custom controls. Make these changes in the app.",
+      "severity": "blocker",
+      "fix": "Replace 'since Copilot can make any change those roles allow' with 'since Copilot can create, update and delete supported records and fields within those roles' permissions'. The existing administration-page and preview-limit qualifications must remain."
+    },
+    {
+      "n": 69,
+      "where": "What's changing; Cost and licensing: Not yet published; Open questions",
+      "type": "record",
+      "claim": "The roadmap says enablement and licensing details will be documented on Microsoft Learn at release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enablement and licensing details will be documented on Microsoft Learn at release.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "controls[2].note; Governance controls table; Governance guidance",
+      "type": "applicability",
+      "claim": "Blocking restricts agent access across the organization and prevents users from using it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+      "quote": "Restrict access to an agent across the organization, preventing any user from using it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "controls[3].note; Scope; Governance guidance",
+      "type": "role",
+      "claim": "A pilot can be staged by granting SysM365CopilotChatView to a new or existing role instead of System user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+      "quote": "Option 2: Add the privilege to an existing role ... On the Role tab, select the existing role. ... Select Privileges, and then select Add references. ... Select the SysM365CopilotChatView privilege, and then select OK.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T05:06:48.011Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/copilot/copilot-erp-use",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-mcp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582070",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users can use the Dynamics 365 ERP apps agent, in the Microsoft 365 Copilot app and in the pane",
+        "docs": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "All Agents",
+          "Dynamics 365 ERP apps",
+          "Activate"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users can use the Dynamics 365 ERP apps agent, in the Microsoft 365 Copilot app and in the pane",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackagedetail-update",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the M365 Copilot pane is available in a finance and operations environment",
+        "docs": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+        "reachable": true,
+        "segments": [
+          "System administration",
+          "Workspaces",
+          "Feature management",
+          "M365 Copilot Chat",
+          "Enable now"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Blocking or unblocking the agent for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions",
+        "reachable": true,
+        "segments": [
+          "Agents",
+          "All agents",
+          "Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Blocking or unblocking the agent for the whole organisation",
+        "docs": "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/package/copilotpackage-block",
+        "reachable": true,
+        "token": "/beta/copilot/admin",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which finance and operations users can open the M365 Copilot pane",
+        "docs": "https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/copilot/copilot-erp-enable",
+        "reachable": true,
+        "segments": [
+          "System administration",
+          "Security",
+          "Security configuration",
+          "Role",
+          "System user",
+          "Privileges",
+          "SysM365CopilotChatView"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

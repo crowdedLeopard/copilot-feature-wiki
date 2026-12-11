@@ -89,15 +89,17 @@ changes:
     note: "Removed the claim that pulling back after rollout means blocking or deleting agents one by one; default state now shown as Not stated, since the on-by-default statement comes from earlier preview guidance."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 101 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 106 statements not yet confirmed"
 version: 4
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "verified-with-gaps"
+  date: "2026-12-11"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 101
-  confirmed: 101
+  claims: 106
+  confirmed: 106
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -204,4 +206,10 @@ Earlier Copilot Tuning preview guidance describes **Enable for all users** as th
 risk: High. Model tuning copies the SharePoint content a user selects into a snapshot that, per earlier snapshot guidance, source-content DLP and retention policies do not automatically cover, and earlier Copilot Tuning preview guidance describes Enable for all users as the eligible-tenant default.
 cost: Low. Microsoft states there is no charge for Frontier Tuning during its private preview, and earlier preview guidance tied tuning to existing Microsoft Copilot licences; the known cost is admin and data-owner time.
 impact: Medium. Agent creators in Agent Builder see the new templates and the tune option; colleagues notice only when a tuned agent is shared with them.
+-->
+
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support; Governance controls: How the controls interact / behaviour: The transition and lifecycle guidance says restricting or disabling tuning preserves existing agents and their inference availability. | Found: **Inference is unaffected.** Users can continue to use existing agents for inference, subject to the agent's sharing and permission settings. | Fix: In Change & support, begin the lifecycle bullet with 'Earlier Copilot Tuning preview guidance says restricting or disabling tuning is forward-looking'. In How the controls interact, begin the paragraph with 'Earlier Copilot Tuning preview guidance says'. Describe the conflicting Disable tuning option as belonging to that earlier guidance, rather than to the current Frontier Tuning admin guide, which no longer contains that transition table or option. | Source: https://learn.microsoft.com/copilot/manage/copilot-tuning-admin-guide#eligibility-requirements
 -->

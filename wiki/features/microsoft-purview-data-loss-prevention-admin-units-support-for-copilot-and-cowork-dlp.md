@@ -5,7 +5,7 @@ roadmapId: 575287
 topic: "governance"
 products: ["Microsoft Purview"]
 summary: "Purview DLP policies for Microsoft 365 Copilot, Copilot Chat and Cowork can be scoped to Entra administrative units and managed by regional or departmental admins. Existing tenant-wide policies keep applying; using units is optional."
-status: "in-development"
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -61,14 +61,14 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Settings > Roles and scopes > Role groups > role group > Edit > Edit members of the role group > Choose users > Assign admin units"
+      path: "Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users > Assign admin units"
       docs: "https://learn.microsoft.com/purview/purview-permissions"
     api: null
     note: "Requires the Role management role. Units make the member a restricted administrator; for overlapping capabilities an Entra role takes precedence and leaves access unscoped."
 confidence: "high"
 created: "2026-11-21"
-updated: "2026-11-21"
-roadmapModified: "2026-10-13T23:01:05"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:05:32"
 changes:
   - date: "2026-11-21"
     note: "New briefing: administrative unit scoping for Copilot, Copilot Chat and Cowork DLP policies, with its Purview portal paths and prerequisites."
@@ -84,19 +84,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
   - date: "2026-11-28"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 60 statements not yet confirmed"
-version: 3
+  - date: "2026-12-11"
+    note: "Role-group unit assignment path now includes the Role groups for Microsoft Purview solutions step; status text now matches the roadmap's Launched status, with Learn still marking the feature as preview."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 58 statements not yet confirmed"
+version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-11-28"
-  version: 3
+  date: "2026-12-11"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 60
+  claims: 58
+  confirmed: 58
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "dc99c3f6ee21dee5b66697c7e214a574"
+  hash: "12465762b90745a6580e6bdf5bd66b13"
 ---
 
 ## What's changing
@@ -107,7 +111,7 @@ Learn describes the setup. In the Microsoft Purview portal an administrator crea
 
 Scoping follows the user who submits the prompt, not the owner of a file or email the experience reads. Learn's example: a policy scoped to a Finance unit applies to Finance users' Copilot and Cowork interactions even when they open content owned by someone outside Finance. DLP alerts and Activity explorer visibility follow the administrator's assigned units and permissions.
 
-The roadmap item is In development, with a preview target of October CY2026 and a general availability target of November CY2026, both Microsoft's targets. Learn already describes the feature and marks it as in preview and rolling out, so the option might not yet be available in your tenant.
+The roadmap item is marked Launched, with a preview date of October CY2026 and a general availability date of November CY2026. Learn still marks administrative unit support for this location as in preview and rolling out, so the option might not yet be available in your tenant.
 
 ## Why it matters
 
@@ -148,7 +152,7 @@ No meter, credit rate or separate charge for administrative-unit scoping of Copi
 
 **Cloud and platform.** The roadmap record lists Worldwide (Standard Multi-Tenant) and Web.
 
-**Rollout.** The roadmap item is In development, with a preview target of October CY2026 and a general availability target of November CY2026. Learn says the support is in preview and rolling out, and might not yet be available in a tenant.
+**Rollout.** The roadmap item is marked Launched, with a preview date of October CY2026 and a general availability date of November CY2026. Learn says the support is in preview and rolling out, and might not yet be available in a tenant.
 
 **Prerequisite.** Configure administrative units in Microsoft Entra ID and assign them to the appropriate Purview role-group members before creating a scoped policy.
 
@@ -175,7 +179,7 @@ No meter, credit rate or separate charge for administrative-unit scoping of Copi
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Which administrative units a Copilot, Copilot Chat and Cowork DLP policy is scoped to</strong><br><small>Tenant</small><br><small class="controls__note">Preview and rolling out per Learn. Restricted administrators see only their assigned units; unrestricted administrators can keep Full directory.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › + Create policy › Custom › Custom policy › Admin units <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DlpCompliancePolicy -Name &lt;policy-name&gt; -PolicyRBACScopes &lt;administrative-unit-GUIDs&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which administrative units a role-group member is assigned to</strong><br><small>User</small><br><small class="controls__note">Requires the Role management role. Units make the member a restricted administrator; for overlapping capabilities an Entra role takes precedence and leaves access unscoped.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › role group › Edit › Edit members of the role group › Choose users › Assign admin units <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Which administrative units a role-group member is assigned to</strong><br><small>User</small><br><small class="controls__note">Requires the Role management role. Units make the member a restricted administrator; for overlapping capabilities an Entra role takes precedence and leaves access unscoped.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Settings › Roles and scopes › Role groups › Role groups for Microsoft Purview solutions › role group › Edit › Edit members of the role group › Choose users › Assign admin units <a href="https://learn.microsoft.com/purview/purview-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -185,7 +189,7 @@ Security & Compliance PowerShell documents New-DlpCompliancePolicy -PolicyRBACSc
 
 ## Open questions
 
-- When does administrative unit support for the Copilot DLP location leave preview, and will it match the roadmap's November CY2026 target? Watch the roadmap item and the Copilot DLP Learn page.
+- When does administrative unit support for the Copilot DLP location leave preview on Learn, now that the roadmap item is marked Launched? Watch the roadmap item and the Copilot DLP Learn page.
 - Does any licence beyond those listed for administrative units apply to this feature? Watch the Microsoft 365 security and compliance licensing guidance.
 - Will Message center carry a notice for this item? None was supplied with the roadmap record.
 
@@ -195,8 +199,8 @@ cost: Low. Learn lists Microsoft Entra ID P1 or P2 and a qualifying Purview subs
 impact: Low. Only Purview and Entra administrators see the change; users notice only if a newly scoped policy blocks or restricts their Copilot or Cowork interactions.
 -->
 
-<!-- verifier-findings (2026-11-28, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The unit-assignment route is Settings > Roles and scopes > Role groups > role group > Edit > Edit members of the role group > Choose users > Assign admin units. | Found: On Role groups for Microsoft Purview solutions, select a Microsoft Purview role group you want to add users to. Select Edit on the control bar. ... On Edit members of the role group, select Choose users or Choose groups. | Fix: In controls[1].ui and the rendered table, include the omitted heading: 'Settings > Roles and scopes > Role groups > Role groups for Microsoft Purview solutions > role group > Edit > Edit members of the role group > Choose users > Assign admin units'. The cited permissions page documents this heading. | Source: https://learn.microsoft.com/purview/purview-permissions
+- [supported, minor] Cost and licensing: first paragraph / absence: No licence of its own is named for the administrative-unit extension. | Found: Searched: Purview Copilot DLP administrative units licensing price meter; opened Copilot DLP Licensing and Admin units, Purview administrative-units prerequisites, and Purview service description. No separate AU-extension licence stated; Copilot DLP Licensing explicitly requires E5 for two controls. | Fix: Replace the first sentence with: 'No separate licence specific to administrative-unit scoping is stated. The Copilot DLP page requires an E5 tenant licence to configure sensitivity-label controls and the Performing Web Searches action.' Keep the existing links and administrative-unit prerequisites. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about#licensing
 -->

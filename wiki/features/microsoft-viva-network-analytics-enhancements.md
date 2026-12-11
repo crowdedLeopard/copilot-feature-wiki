@@ -40,7 +40,7 @@ sources:
   - title: "Control access to features in Microsoft 365"
     url: "https://learn.microsoft.com/viva/feature-access-management"
     kind: "learn"
-  - title: "Who holds the Corporate Communicator role, which can use Network Analytics filtering (Microsoft Graph)"
+  - title: "Create engagementRoleMember"
     url: "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0"
     kind: "learn"
 videos: []
@@ -64,7 +64,7 @@ controls:
       kind: "graph"
       call: "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members"
       docs: "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0"
-    note: "Assigned by Engage, network and verified admins and other corporate communicators. The Graph call needs EngagementRole.ReadWrite.All."
+    note: "Assigned by Engage, network and verified admins and other corporate communicators. Graph needs EngagementRole.ReadWrite.All. The Graph API supports native-mode networks only; it cannot manage legacy or external Viva Engage networks."
   - governs: "Separate switch for people-manager filters, custom date ranges or faster refresh"
     scope: "tenant"
     ui: null
@@ -89,19 +89,23 @@ changes:
     note: "Target moved from December CY2026 to January CY2027; added the Corporate Communicator role and its Graph call as the control over who uses network analytics filtering."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-11"
+    note: "Qualified the Graph role-assignment control: the Viva Engage Graph API supports native-mode networks only, not legacy or external networks."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
+version: 4
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 3
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "6c128656755087206ba4cae19fba5ac9"
+  contradicted: 0
+  attempts: 0
+  hash: "837838642a6c21939af1f6d34158e465"
 ---
 
 ## What's changing
@@ -175,14 +179,14 @@ Prerequisites documented today: Viva Engage Premium licensing as above, and orga
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can filter network analytics by employee attributes</strong><br><small>Tenant</small><br><small class="controls__note">Verified Admins and Network Admins. Documented for country, department and job title filters; not stated to cover the new people-manager filters.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup &amp; Configuration › Analytics and AI › Network Analytics › Organizational Data Filters <a href="https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Who holds the Corporate Communicator role, which can use Network Analytics filtering</strong><br><small>User</small><br><small class="controls__note">Assigned by Engage, network and verified admins and other corporate communicators. The Graph call needs EngagementRole.ReadWrite.All.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup and configuration › Admin roles › Corporate communicator › Add user <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/employeeExperience/roles/{engagementRoleId}/members</code> <a href="https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Who holds the Corporate Communicator role, which can use Network Analytics filtering</strong><br><small>User</small><br><small class="controls__note">Assigned by Engage, network and verified admins and other corporate communicators. Graph needs EngagementRole.ReadWrite.All. The Graph API supports native-mode networks only; it cannot manage legacy or external Viva Engage networks.</small></td><td data-label="Admin UI"><strong>Viva Engage admin center</strong><br>Setup and configuration › Admin roles › Corporate communicator › Add user <a href="https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>POST /v1.0/employeeExperience/roles/{engagementRoleId}/members</code> <a href="https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Separate switch for people-manager filters, custom date ranges or faster refresh</strong><br><small>Tenant</small><br><small class="controls__note">No such setting is documented at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 The documented control is the **Organizational Data Filters** toggle. Learn says the feature is enabled by default in a network, and that Verified Admins and Network Admins can manage it. Whether the new people-manager filters, custom date ranges or faster refresh sit behind that toggle is not stated.
 
-The Microsoft Graph API for Viva Engage manages communities and roles, and documents no analytics setting at the time of writing (December 2026); Viva Feature Access Management lists AI Summarization as its Viva Engage feature, with no network analytics entry. Role assignment is the lever Graph does offer: the Corporate Communicator role decides who, alongside network and verified admins, uses filtering in Network Analytics. Organisational data itself comes from Entra ID or a CSV upload in the Microsoft 365 admin center, so correcting filter values happens there, not in Viva Engage.
+The Microsoft Graph API for Viva Engage manages communities and roles, and documents no analytics setting at the time of writing (December 2026); Viva Feature Access Management lists AI Summarization as its Viva Engage feature, with no network analytics entry. For native-mode networks, role assignment is the lever Graph does offer: the Corporate Communicator role decides who, alongside network and verified admins, uses filtering in Network Analytics. Organisational data itself comes from Entra ID or a CSV upload in the Microsoft 365 admin center, so correcting filter values happens there, not in Viva Engage.
 
 ## Open questions
 
@@ -197,10 +201,8 @@ cost: Low. Network analytics already depends on Viva Engage Premium licensing (V
 impact: Medium. The dashboard and metric tables are redesigned for the roles that use network analytics: network admins and corporate communicators. Other users are not the audience for this dashboard.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].api; controls[1].note; Governance controls / applicability: Graph role assignment is presented as a control for Viva Engage networks without qualifying the network modes it supports. | Found: The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks. | Fix: Add to controls[1].note and its rendered note: 'The Graph API supports native-mode networks only; it cannot manage legacy or external Viva Engage networks.' Qualify the Governance controls sentence as: 'For native-mode networks, role assignment is the lever Graph does offer.' The existing cited Graph engagement overview states this restriction. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST /employeeExperience/roles/{engagementRoleId}/members userId | String | The Microsoft Entra ID of the user who has the role assigned. | Fix: Keep the call unchanged. Add to controls[1].note and the rendered note: 'The request body's userId property identifies the assignee.' The v1.0 request-body table documents this property at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
+- [supported, minor] controls[1].api; controls[1].note; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST /employeeExperience/roles/{engagementRoleId}/members. userId | String | The Microsoft Entra ID of the user who has the role assigned. | Fix: Keep the call unchanged. Add to controls[1].note and the matching rendered note: 'The request body supplies an engagementRoleMember; userId identifies the assignee by Microsoft Entra ID.' The v1.0 reference documents this property at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
 -->

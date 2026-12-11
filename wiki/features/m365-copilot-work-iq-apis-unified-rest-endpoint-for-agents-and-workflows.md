@@ -131,15 +131,17 @@ changes:
     note: "Corrected the permissions for the two spending-policy Graph calls: both support delegated work or school account and application permissions, not delegated only."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-06"
+  date: "2026-12-11"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0

@@ -6,7 +6,7 @@ topic: "modern-work"
 products: ["Outlook"]
 summary: "Users of new Outlook for Windows and Outlook on the web can create inbox rules that reply to incoming mail with a saved template. It rolls out automatically; Microsoft's notice says no admin action is required."
 status: "rolling-out"
-releasePhase: ["General Availability","Targeted Release"]
+releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
 targetDate: "October CY2026"
@@ -20,7 +20,7 @@ licensing:
   model: "included"
   notes: "Microsoft's licensing page says using Outlook for Windows with a Microsoft 365 organisational address needs a plan that includes the desktop Microsoft 365 apps; Business Basic gives the web and mobile versions of Outlook. A licence or meter specific to this feature is not yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
-tags: ["outlook","new-outlook","exchange","inbox-rules","automation"]
+tags: ["outlook","new-outlook","exchange","inbox-rules","automation","outlook-mailbox-policies"]
 sources:
   - title: "MC1505607: (Updated) Outlook: Reply With a Template in Rules"
     url: "https://admin.microsoft.com/Adminportal/Home#/MessageCenter/:/messages/MC1505607"
@@ -73,8 +73,8 @@ controls:
     note: "Microsoft Learn documents no separate setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-11-22"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:18:46"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:16:36"
 changes:
   - date: "2026-11-22"
     note: "First briefing for this item: rollout windows from MC1505607, the Inbox Rules mailbox policy as the only documented control, and no feature-specific licence published."
@@ -94,11 +94,15 @@ changes:
     note: "Corrected What's changing: Microsoft Learn's November 6, 2026 Targeted Release notes for new Outlook list this feature, so the statement that Learn had no page on it was replaced."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
-version: 4
+  - date: "2026-12-11"
+    note: "The roadmap record now lists General Availability as the only release phase, and the page says so; the mailbox policy control, licensing and release notes were re-checked and still read as before."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
+version: 5
 verification:
   status: "verified"
-  date: "2026-12-08"
-  version: 4
+  date: "2026-12-11"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 54
@@ -106,7 +110,7 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "ce3c3a57492b938ffc7c6b8747e441b4"
+  hash: "5a561206df750755b84105bc0bef4563"
 ---
 
 ## What's changing
@@ -115,7 +119,7 @@ Microsoft is adding an option to inbox rules in new Outlook for Windows and Outl
 
 MC1505607 (published 2026-10-12, updated 2026-10-26) gives the rollout window for Worldwide. Targeted Release was to begin in mid-October 2026 and complete by early November 2026. General Availability is to begin in early December 2026 and complete by late December 2026, so by the notice's schedule the General Availability rollout is under way at the time of writing (December 2026). The notice says the capability rolls out automatically, that no admin action is required before rollout, and it sets no act-by date.
 
-The roadmap record shows the item as Rolling out, with the target "October CY2026", release phases General Availability and Targeted Release, the cloud Worldwide (Standard Multi-Tenant) and the platform Web. The notice names both new Outlook for Windows and Outlook on the web, so the record and the notice differ on platforms. Microsoft Learn's November 6, 2026 Targeted Release notes also state that inbox rules can send automatic replies using a template.
+The roadmap record shows the item as Rolling out, with the target "October CY2026", the release phase General Availability, the cloud Worldwide (Standard Multi-Tenant) and the platform Web. The notice names both new Outlook for Windows and Outlook on the web, so the record and the notice differ on platforms. Microsoft Learn's November 6, 2026 Targeted Release notes for new Outlook for Windows also state that inbox rules can now send automatic replies using a template.
 
 ## Why it matters
 
@@ -152,7 +156,7 @@ If nobody acts, the capability still arrives on the schedule above, and the noti
 
 **Clouds and platforms.** The roadmap record lists Worldwide (Standard Multi-Tenant) only, and the platform Web. The notice names new Outlook for Windows as well.
 
-**Rollout.** Targeted Release from mid-October 2026 to early November 2026; General Availability from early December 2026 to late December 2026, per MC1505607. The roadmap record gives the target as October CY2026 and the status as Rolling out.
+**Rollout.** Targeted Release from mid-October 2026 to early November 2026; General Availability from early December 2026 to late December 2026, per MC1505607. The roadmap record gives the target as October CY2026, the release phase as General Availability and the status as Rolling out.
 
 **Mailbox policy default.** The Set-OwaMailboxPolicy reference says $true is the default for the RulesEnabled parameter, so users can create rules unless a policy turns that off.
 

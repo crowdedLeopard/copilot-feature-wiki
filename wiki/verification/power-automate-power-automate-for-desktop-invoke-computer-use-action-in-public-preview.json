@@ -1,0 +1,810 @@
+{
+  "slug": "power-automate-power-automate-for-desktop-invoke-computer-use-action-in-public-preview",
+  "roadmapId": 582056,
+  "title": "Power Automate for desktop: Invoke computer use action drives UI automation with your own AI model",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "2 blocking findings (claims 32, 35)"
+    ]
+  },
+  "counts": {
+    "claims": 61,
+    "confirmed": 59,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold for corrections to licensing and billing claims. The briefing overstates the entitlement needed for locally attended desktop flows and specifies where model charges appear without documentation establishing that billing arrangement. The roadmap details and the existing data policy commands are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "Microsoft plans Invoke computer use as a new Power Automate for desktop action using CUA models.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "a new Power Automate for desktop action that enables UI automation using AI-powered Computer Use Agent (CUA) models.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "A maker describes a task in natural language and the model determines and performs the UI interactions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Makers can describe a task in natural language and let the AI model determine and perform the necessary UI interactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope: Models",
+      "type": "record",
+      "claim": "Makers can bring their own model through Microsoft Foundry.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Bring your own model: Connect through Microsoft Foundry or a compatible OpenAI API endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Scope: Models",
+      "type": "record",
+      "claim": "Makers can instead connect through an OpenAI-compatible API endpoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OpenAI-compatible API endpoints: Connect to compatible computer-use models hosted locally, on-premises, or in the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope: Models",
+      "type": "record",
+      "claim": "The initial preview supports Foundry OpenAI models from the GPT-5.6, GPT-6, GPT-6.1 and GPT-6.2 families.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Microsoft Foundry: Supported OpenAI models from the GPT-5.6, GPT-6, GPT-6.1, and GPT-6.2 families.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Scope: Models",
+      "type": "record",
+      "claim": "Customers need their own Foundry deployment.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers need their own Foundry deployment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Compatible endpoint models can be hosted locally, on-premises or in the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "OpenAI-compatible API endpoints: Connect to compatible computer-use models hosted locally, on-premises, or in the cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment: Security & identity; Scope: Prerequisites",
+      "type": "record",
+      "claim": "Makers configure a model endpoint and credentials.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To get started, configure a model endpoint and credentials, select a compatible model, and provide task instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Scope: Prerequisites",
+      "type": "record",
+      "claim": "Makers select a compatible model.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "select a compatible model",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Makers provide task instructions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "provide task instructions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "Pure vision mode uses the model's visual capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Pure vision, which uses the model's visual capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "Automation framework mode uses Power Automate for desktop's built-in automation capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automation framework, which leverages Power Automate for desktop's built-in automation capabilities",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes Automation framework mode as providing faster execution.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "for faster execution and lower token consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Cost and licensing: Meter",
+      "type": "record",
+      "claim": "The roadmap describes Automation framework mode as lowering token consumption relative to Pure vision.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Choose between Pure vision, which uses the model's visual capabilities, and Automation framework, which leverages Power Automate for desktop's built-in automation capabilities for faster execution and lower token consumption.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Who",
+      "type": "record",
+      "claim": "The action can be incorporated into attended desktop flows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Incorporate computer use into attended or unattended desktop flows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Scope: Who; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The action can be incorporated into unattended desktop flows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Incorporate computer use into attended or unattended desktop flows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; rationale: risk",
+      "type": "record",
+      "claim": "UI interactions are performed on the machine running the flow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "with UI interactions performed on the machine running the flow.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The action includes in-action testing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Test and refine instructions directly within the action without running the entire flow",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The action includes a prompt gallery.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Built-in testing and prompt gallery",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is In development.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"In development\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: previewDate; What's changing; Scope: Timing",
+      "type": "record",
+      "claim": "Public preview is targeted for January CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"January CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: targetDate; What's changing; Scope: Timing",
+      "type": "record",
+      "claim": "General availability is targeted for April CY2027.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2027\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: clouds; What's changing; Scope: Clouds",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\n    \"Worldwide (Standard Multi-Tenant)\",\n    \"GCC\",\n    \"GCC High\",\n    \"DoD\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: platforms; Scope: Platforms",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\n    \"Desktop\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The roadmap release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\n    \"General Availability\",\n    \"Preview\"\n  ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the Invoke computer use desktop action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke computer use\"; Power Automate for desktop Invoke computer use action Pure vision Automation framework. Read returned desktop automation and Copilot Studio excerpts; searched UI automation actions reference. No documentation for this desktop action found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Whether the action is available to every maker on arrival or gated by an admin setting is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke computer use\" \"tenant\" \"enable\"; \"Power Automate\" \"Invoke computer use\" action preview admin setting premium license DLP. Read roadmap, List tenant settings and desktop DLP pages; no action-specific default or switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "No source states existing desktop flows change; the documented plan describes a new action makers incorporate.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate for desktop Invoke computer use action Pure vision Automation framework; \"Invoke computer use\". Read roadmap and returned desktop automation excerpts. Found no statement that existing flows are changed automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "licensing.notes; Cost and licensing: Licence; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap states the action introduces no additional Power Automate for desktop licensing charges.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The action introduces no additional Power Automate for desktop licensing charges.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "record",
+      "claim": "Customers are responsible for model consumption costs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers are responsible for model consumption and associated infrastructure or hosting costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "record",
+      "claim": "Customers are responsible for associated infrastructure or hosting costs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers are responsible for model consumption and associated infrastructure or hosting costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "summary; Why it matters; Cost and licensing: Meter",
+      "type": "cost",
+      "claim": "Model consumption is billed by the model host, not on a Power Automate bill.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Power Automate Invoke computer use model billing host costs. Read roadmap, Billing and metering questions, and Foundry billing excerpts. These establish customer costs or other services' meters, not this action's invoice placement across all supported endpoints.",
+      "severity": "blocker",
+      "fix": "Replace the summary's billing sentence with 'Customers are responsible for model consumption and hosting costs, according to the roadmap.' Replace 'Because spend lands on the model host's bill rather than on Power Automate' with 'Because customers are responsible for model consumption costs'. Remove 'That charge appears with the model host (the customer's Microsoft Foundry deployment, or whoever runs the OpenAI-compatible endpoint), not on a Power Automate bill.' The roadmap establishes responsibility for costs, not the invoicing arrangement."
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is mixed, combining desktop-flow entitlements with customer-funded model consumption and hosting.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The action introduces no additional Power Automate for desktop licensing charges. Customers are responsible for model consumption and associated infrastructure or hosting costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Variable cost is supported by model consumption and hosting costs.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Customers are responsible for model consumption and associated infrastructure or hosting costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Running desktop flows, including attended runs generally, requires the listed Premium/Trial attended RPA or Process unattended RPA entitlements.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The Power Automate Free license includes creating and running cloud flows (without sharing), as well as authoring and running desktop flows locally (attended).",
+      "severity": "blocker",
+      "fix": "Replace 'Running desktop flows still needs the RPA entitlements described on' with 'Premium RPA operations and bot-based runs use the entitlements described on', and qualify 'trigger attended runs' as 'trigger attended runs through an attended bot'. In licensing.notes replace the final sentence with 'Premium RPA operations and bot-based desktop flow runs use the entitlements in Types of Power Automate licenses.' The cited page also permits locally attended runs with Power Automate Free; the action's premium classification remains unpublished."
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The attended RPA entitlement is required to add premium and custom actions to desktop flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The attended RPA entitlement is needed to perform most of the RPA related operations: register a machine, access RPA management portal pages, add premium and custom actions to desktop flows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The Premium and Trial user licences each include one attended bot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "the Trial user license and the Premium user license bear one attended bot each.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Unattended bot-based desktop flow runs require the unattended RPA entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "The unattended RPA entitlement is needed to trigger desktop flows in unattended mode through an unattended bot.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "A Process licence includes one unattended bot allocated to a machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "the Trial user license and the Process license bear one unattended bot each (to be allocated to a machine for the Process license).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The sign-up FAQ requires one Process licence per machine used for unattended desktop flows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/organization-q-and-a",
+      "quote": "You need to assign one Process license per machine that is used for unattended desktop flows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Licence; Open questions",
+      "type": "absence",
+      "claim": "Whether Invoke computer use is a premium action is not yet published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke computer use\" \"premium\"; \"Power Automate\" \"Invoke computer use\" action preview admin setting premium license DLP. Read Types of Power Automate licenses and Premium RPA features, and searched the licensing page for the action; no classification found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Cost and licensing: Caps",
+      "type": "record",
+      "claim": "The roadmap item names no Power Automate-side budget or token limit for this action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Licensing and costs\n\nThe action introduces no additional Power Automate for desktop licensing charges. Customers are responsible for model consumption and associated infrastructure or hosting costs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "In unattended runs the bot signs into the machine on the user's behalf.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "When an unattended run is triggered, the unattended bot securely signs into the machine on user's behalf",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Unattended desktop flow actions execute within the signed-in user's session.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "the unattended bot securely signs into the machine on user's behalf, executes the desktop flow actions on the target applications, and then signs out of the device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Unattended runs execute without human supervision.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+      "quote": "Unattended run mode refers to a desktop flow execution without human supervision",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Autonomy & actions; Governance controls",
+      "type": "applicability",
+      "claim": "Data policies can block desktop flow modules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "Power Automate allows you to create and enforce DLP policies that classify desktop flow modules and individual module actions as Business, Non-business, or Blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Violating desktop flows are suspended, including when policy changes introduce violations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "When desktop flow modules are added to DLP policies, your tenant's desktop flows are evaluated against them, and they're suspended if they're noncompliant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].note; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Only explicitly classified desktop flow modules are enforced during DLP evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "only desktop flow modules that are explicitly classified in a policy group (Business, Non-business, or Blocked) are enforced during DLP evaluation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Unclassified desktop flow modules are not blocked even when the default group is Blocked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "Desktop flow modules that aren't explicitly added to any group aren't subject to the default group classification and aren't blocked, even if the default group is set to Blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The tenant toggle is at Settings > Tenant settings > Desktop flow actions in DLP > Show desktop flow actions in DLP policies in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "On the left side panel, select Settings.\n3. On the Tenant settings page, select Desktop flow actions in DLP.\n4. Turn on Show desktop flow actions in DLP policies, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].api; Governance controls: first row",
+      "type": "command",
+      "claim": "Set-TenantSettings -RequestBody <Object> updates tenant settings through the property named in the note.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings",
+      "quote": "Set-TenantSettings\n    [-RequestBody] <Object>\n    [[-ApiVersion] <String>]\n    [<CommonParameters>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[0].note; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Once Show desktop flow actions in DLP policies is enabled, it cannot be changed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "After this setting is enabled, it can't be changed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[0].note; Governance controls: first row",
+      "type": "command",
+      "claim": "The preview tenant settings reference documents powerPlatform.governance.policy.enableDesktopFlowDataPolicyManagement for viewing and managing desktop action groups in data policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
+      "quote": "| powerPlatform.governance.policy.enableDesktopFlowDataPolicyManagement | Boolean | When this setting is true, admins can view and manage desktop flow action groups in data policies in the Power Platform admin center. Default value is false. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[1].ui; Governance controls: second row",
+      "type": "admin-path",
+      "claim": "Security > Settings > Data and privacy > Data policy > + New Policy reaches data policy creation in the Power Platform admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "Select Security in the navigation pane.\n3. In the Security pane, under Settings, select Data and privacy.\n4. In the Data protection and privacy screen, select the Data policy section. Select + New Policy.",
+      "severity": "minor",
+      "fix": "The route stops at policy creation rather than module classification. Extend controls[1].ui.path and its rendered counterpart to 'Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > desktop flow module > Block'. The cited Manage data policies page names the Pre-built connectors page and Block action; https://learn.microsoft.com/power-automate/prevent-data-loss states desktop modules are managed the same way as cloud connectors."
+    },
+    {
+      "n": 55,
+      "where": "controls[1].api; Governance controls: second row",
+      "type": "command",
+      "claim": "Add-ConnectorsToPolicy with desktop flow module objects, a policy name and -Classification Blocked adds those modules to the policy's Blocked group.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "Add-ConnectorsToPolicy -Connectors $desktopFlowModulesToAddToPolicy -PolicyName $dlpPolicy.name -classification Blocked -Verbose",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[1].note; Risk assessment: Data exposure; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "The published Desktop flow modules in DLP list names no Invoke computer use module.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke computer use\" \"data\" \"policy\"; Power Automate desktop computer use endpoint filtering data policies module. Read the full Desktop flow modules in DLP list on prevent-data-loss and the desktop DLP page; no computer-use module listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance controls; Risk assessment: Autonomy & actions; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not established how the two listed general data policy controls cover this new action.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Invoke computer use\" \"data\" \"policy\"; Power Automate desktop computer use endpoint filtering data policies module. Read prevent-data-loss, desktop DLP, List tenant settings and UI automation action names. No classification or group membership for this action found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls: desktop UI automation endpoint filtering",
+      "type": "applicability",
+      "claim": "Desktop UI automation endpoint filtering validates any action in the UI automation group against permitted applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
+      "quote": "Validation is performed on any action within the UI automation group by checking the Process and/or Name attributes in the selector of the targeted screen",
+      "severity": "minor",
+      "fix": "The cited overview supports this, but https://learn.microsoft.com/power-platform/admin/connector-endpoint-filtering qualifies it. Replace the clause with 'which checks Process and/or Name selector attributes to determine whether interaction is permitted; filtering is not enforced if those attributes are absent and does not support certain Windows UI elements, including desktop icons, taskbar buttons and Start menu components'. Identify endpoint filtering as preview and add that reference to sources. Retain the separate uncertainty about Invoke computer use membership."
+    },
+    {
+      "n": 59,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether Invoke computer use belongs to the UI automation group and is covered by its endpoint filtering.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Power Automate desktop computer use endpoint filtering data policies module; \"Invoke computer use\" \"data\" \"policy\". Read desktop DLP and Connector endpoint filtering; searched the UI automation reference for Invoke computer use, computer.use and CUA; no membership found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "controls[0].governs; Governance controls",
+      "type": "behaviour",
+      "claim": "The tenant toggle exposes desktop flow action groups in data policies; classification in a policy provides enforcement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+      "quote": "You can now classify desktop flow action groups when you create a data policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "controls[1].scope; Governance controls: second row",
+      "type": "applicability",
+      "claim": "A data policy's restrictions apply to flows in its selected environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+      "quote": "the data policy settings are applied to all the remaining (Available) environments. For environment-level policy, you can only select a single environment from the list of available environments.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T05:06:36.432Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=582056",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/desktop-flows/data-loss-prevention",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/list-tenantsettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-platform/admin/power-automate-licensing/types",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/power-automate/organization-q-and-a",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether desktop flow action groups can be classified in data policies",
+        "docs": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Tenant settings",
+          "Desktop flow actions in DLP",
+          "Show desktop flow actions in DLP policies"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether desktop flow action groups can be classified in data policies",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/set-tenantsettings",
+        "reachable": true,
+        "token": "Set-TenantSettings",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which desktop flow modules flows in an environment may use (data policy)",
+        "docs": "https://learn.microsoft.com/power-platform/admin/prevent-data-loss",
+        "reachable": true,
+        "segments": [
+          "Security",
+          "Settings",
+          "Data and privacy",
+          "Data policy",
+          "+ New Policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which desktop flow modules flows in an environment may use (data policy)",
+        "docs": "https://learn.microsoft.com/power-automate/prevent-data-loss",
+        "reachable": true,
+        "token": "Add-ConnectorsToPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

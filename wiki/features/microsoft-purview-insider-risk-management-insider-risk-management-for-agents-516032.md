@@ -120,15 +120,17 @@ changes:
     note: "Removed the unsupported statement that agent registry risk details let IRM Analyst or IRM Investigator role holders open Insider Risk Management alerts."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-11"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 77
+  confirmed: 77
   unconfirmed: 0
   contradicted: 0
   attempts: 0

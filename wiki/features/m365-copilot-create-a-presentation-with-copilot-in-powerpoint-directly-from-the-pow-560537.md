@@ -91,15 +91,17 @@ changes:
     note: "New briefing for the PowerPoint for the web home-screen entry point to Copilot presentation creation, with licensing tiers from the release notes and the usage report."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 47 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
-  confirmed: 41
+  claims: 47
+  confirmed: 46
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -195,9 +197,10 @@ cost: Low. The release notes tie the option to Microsoft 365 Copilot Basic and P
 impact: Medium. PowerPoint for the web users with Microsoft 365 Copilot Basic or Premium see a new Copilot option on the home screen when they open the app.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Governance controls: prose; Open questions / applicability: The cited Copilot privacy page describes the connected-experiences control for current apps on Windows, Mac, iOS and Android rather than the web. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: After the platform qualification in Governance controls, add: 'Microsoft's sensitive-and-regulated-customer guidance also says Copilot requires Analyze Content to be enabled and that web experiences are controlled exclusively by Cloud Policy; the two pages differ in their stated scope.' Cite https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences. Replace the second Open questions bullet with: 'How do these differing statements about Cloud Policy apply to Microsoft 365 Copilot (Basic) in PowerPoint for the web?' | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to take stock of a sensitivity-label control that has no controls-table row. | Found: Checklist: 'Check whether you rely on the sensitivity label setting that prevents connected experiences that analyse content'. The table covers only the home-screen switch, licence assignment and usage reporting. | Fix: Remove the 'Check whether you rely on the sensitivity label setting that prevents connected experiences that analyse content; it is listed as not available for the web' checklist bullet. Keep the supported web limitation in Risk assessment.
+- [supported, minor] Why it matters; Governance controls: prose; Open questions / applicability: The cited Copilot privacy page describes the Analyze Content connected-experiences control for current Windows, Mac, iOS and Android apps rather than web apps. | Found: This applies to when you're running the most current version of these apps on Windows, Mac, iOS, or Android devices. | Fix: After the platform qualification in Governance controls, add: 'Microsoft's guidance for sensitive and regulated customers in Australia and New Zealand also says Copilot requires Analyze Content to be enabled and that web experiences are controlled exclusively by Cloud Policy; the pages differ in their stated scope.' Cite https://learn.microsoft.com/compliance/anz/blueprint-copilot-reqconfig#connected-experiences. Replace the second Open questions bullet with: 'How do these differing statements about Cloud Policy apply to Microsoft 365 Copilot (Basic) in PowerPoint for the web?' | Source: https://learn.microsoft.com/copilot/microsoft-365/microsoft-365-copilot-privacy
+- [supported, minor] controls[2].api / command: GET /v1.0/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period={period}, version={version}) retrieves per-user Copilot usage. | Found: GET https://graph.microsoft.com/v1.0/copilot/reports/getMicrosoft365CopilotUsageUserDetail(period={period}, version={version}) | Fix: Keep the endpoint unchanged. Append to controls[2].note and the matching rendered note: 'The per-user report covers users licensed for Microsoft Copilot; the Graph API does not return unlicensed Copilot Chat usage.' In Governance controls prose, qualify 'The usage report counts all Copilot in PowerPoint features' as 'For licensed users, the usage report counts all Copilot in PowerPoint features'. The cited API explicitly says: 'This API only returns usage data for users who have a Microsoft 365 Copilot license. Unlicensed Copilot Chat usage data isn't available through Microsoft Graph reports APIs.' The cited admin-report FAQ likewise limits its user-level table to users licensed for Microsoft Copilot. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls table / consistency: The checklist asks readers to take stock of a sensitivity-label control that has no controls-table row. | Found: Checklist: 'Check whether you rely on the sensitivity label setting that prevents connected experiences that analyse content'. The controls table lists only the home-screen switch, licence assignment and usage reporting. | Fix: Remove the Before rollout bullet 'Check whether you rely on the sensitivity label setting that prevents connected experiences that analyse content; it is listed as not available for the web.' Keep the supported web limitation in Risk assessment.
 -->

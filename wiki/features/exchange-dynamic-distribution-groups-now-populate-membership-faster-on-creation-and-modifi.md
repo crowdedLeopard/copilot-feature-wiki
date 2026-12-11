@@ -63,7 +63,7 @@ controls:
     scope: "group"
     ui:
       surface: "Exchange admin center"
-      path: "Recipients > Groups > Dynamic distribution list > group > Members > View all members"
+      path: "Recipients > Groups > Dynamic distribution list > group > Members > Members > View all members"
       docs: "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups"
     api:
       kind: "powershell"
@@ -83,19 +83,23 @@ changes:
     note: "Corrected the role requirement to include equivalent custom role groups and management roles, limited the no-wait statement to groups of 5,000 members or fewer, and removed the role-check step that had no control row."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 44 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-11"
+    note: "Limited the helpdesk guidance step to groups whose rules return 5,000 members or fewer, and added the Members section heading to the EAC path for viewing a group's members."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 44
-  confirmed: 43
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "f59d60a0a2e6fc91d0436eaa5dee26a4"
+  contradicted: 0
+  attempts: 0
+  hash: "1308be3500b5802d3e6ddfc59707b726"
 ---
 
 ## What's changing
@@ -149,7 +153,7 @@ Microsoft publishes no separate licence, meter or charge for the faster populati
 ### Before rollout
 - Preview each new or edited custom recipient filter with Get-Recipient -RecipientPreviewFilter before applying it, since groups of 5,000 or fewer members use the new list straight away.
 - Review provisioning scripts and runbooks that create or edit a DDG and then wait or poll for membership, and remove the wait for groups of 5,000 or fewer members.
-- Update helpdesk guidance to say that new groups and rule changes fill at once, but attribute changes on users still wait for the 24-hour refresh.
+- Update helpdesk guidance to say that groups whose rules return 5,000 members or fewer fill at once on creation or rule changes, but attribute changes on users still wait for the next routine refresh.
 
 ### At rollout
 - Check the membership of a new or changed group under Members > View all members in the EAC, or with Get-DynamicDistributionGroupMember, before announcing its address.
@@ -167,7 +171,7 @@ Microsoft publishes no separate licence, meter or charge for the faster populati
 <tbody>
 <tr><td data-label="Control"><strong>Membership rules that decide who is in a dynamic distribution group</strong><br><small>Group</small><br><small class="controls__note">The EAC handles pre-canned filters only; custom recipient filters are changed with PowerShell. Requires Organization Management, Recipient Management, an equivalent custom role group, or an equivalent management role.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Groups › Dynamic distribution list › group › Members <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-DynamicDistributionGroup -Identity &lt;DDGIdentity&gt; -RecipientFilter &lt;custom recipient filter&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Previewing which recipients a filter matches before applying it</strong><br><small>Group</small><br><small class="controls__note">Learn states preview is not available in the EAC. Results reflect recipients at the time the command runs.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-Recipient -RecipientPreviewFilter &lt;custom recipient filter&gt; -ResultSize 100</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Checking a group's stored membership list after creation or a rule change</strong><br><small>Group</small><br><small class="controls__note">Read-only check of the list Exchange uses for delivery and mail flow rules.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Groups › Dynamic distribution list › group › Members › View all members <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-DynamicDistributionGroupMember -Identity &lt;DDGIdentity&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Checking a group's stored membership list after creation or a rule change</strong><br><small>Group</small><br><small class="controls__note">Read-only check of the list Exchange uses for delivery and mail flow rules.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Groups › Dynamic distribution list › group › Members › Members › View all members <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-DynamicDistributionGroupMember -Identity &lt;DDGIdentity&gt;</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -185,11 +189,8 @@ cost: None. Dynamic distribution groups are part of Exchange Online, and Microso
 impact: Low. Exchange administrators and scripts that create or edit dynamic distribution groups notice; recipients see no change beyond mail reaching a new group sooner.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance guidance: Before rollout, helpdesk guidance / consistency: The helpdesk checklist tells readers that new groups and rule changes fill at once without limiting that statement to groups of 5,000 members or fewer. | Found: Update helpdesk guidance to say that new groups and rule changes fill at once | Groups whose rules return more than 5,000 members keep the background process: population after creation and recalculation after a rule change complete within up to 2 hours | Fix: Replace that bullet with: 'Update helpdesk guidance to say that groups whose rules return 5,000 members or fewer fill at once on creation or rule changes, but attribute changes on users still wait for the next routine refresh.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Risk assessment: Change & support; Scope; Governance guidance / behaviour: Every DDG retains its routine membership refresh at least once every 24 hours, regardless of size. | Found: After initial population, the system refreshes every DDG's membership list at least once every 24 hours, regardless of group size. | Fix: Add a source caveat: 'The Set-DynamicDistributionGroup reference still describes membership as recalculated whenever an email is sent; the Exchange Online management guide instead documents a stored list with routine refresh at least once every 24 hours.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-dynamicdistributiongroup alongside the existing management guide. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups
-- [supported, minor] controls[2].ui; Governance controls table; Governance guidance: At rollout / admin-path: Stored DDG membership can be viewed in the EAC through Recipients > Groups > Dynamic distribution list > group > Members > View all members. | Found: Select Recipients > Groups > Dynamic distribution list. | Select the desired group from the group list. | Navigate to the Members tab. | Under the Members section, select View all members. | Fix: Include the intervening section heading in controls[2].ui.path and the rendered route: 'Recipients > Groups > Dynamic distribution list > group > Members > Members > View all members'. The first Members is the tab; the second is the section on that tab. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: Membership rules can be edited in EAC at Recipients > Groups > Dynamic distribution list > group > Members. | Found: In the EAC, select Recipients > Groups > Dynamic distribution list. ... Members ... Use Members section to change the conditions used to determine membership of the group. | Fix: Include the inner section heading in controls[0].ui.path and its rendered table cell: 'Recipients > Groups > Dynamic distribution list > group > Members > Members'. The cited page places the editable conditions in the Members section of the Members tab. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups
 -->

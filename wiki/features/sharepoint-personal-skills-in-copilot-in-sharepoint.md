@@ -4,8 +4,8 @@ slug: "sharepoint-personal-skills-in-copilot-in-sharepoint"
 roadmapId: 567668
 topic: "modern-work"
 products: ["SharePoint"]
-summary: "Copilot in SharePoint users can save a workflow as a personal skill, kept in their OneDrive and reused on any site they can reach. Learn documents no admin switch for skills; govern through licences, Restricted Content Discovery and spending policies."
-status: "in-development"
+summary: "Copilot in SharePoint users can save a workflow as a personal skill, kept in their OneDrive and reused on any site they can reach. Launched. No admin switch for skills; govern via licences, Restricted Content Discovery and spending policies."
+status: "launched"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -15,7 +15,7 @@ risk: "medium"
 cost: "variable"
 impact: "low"
 defaultState: "user-opt-in"
-action: "review"
+action: "act-now"
 licensing:
   model: "mixed"
   notes: "The Get started page lists Create and manage skills among the capabilities included with the Microsoft 365 Copilot license. Skills in scheduled AI automations are advanced work, which requires usage-based billing and consumes Copilot Credits."
@@ -50,7 +50,7 @@ sources:
     url: "https://learn.microsoft.com/graph/api/security-auditcoreroot-post-auditlogqueries?view=graph-rest-1.0"
     kind: "learn"
 videos: []
-related: ["sharepoint-extending-ai-in-sharepoint-using-custom-skills","sharepoint-site-skills-in-copilot-in-sharepoint","m365-copilot-copilot-in-sharepoint","spending-policies","restricted-content-discovery"]
+related: ["sharepoint-extending-ai-in-sharepoint-using-custom-skills","sharepoint-site-skills-in-copilot-in-sharepoint","m365-copilot-copilot-in-sharepoint","skills","spending-policies"]
 controls:
   - governs: "Tenant-wide switch to turn personal skills on or off"
     scope: "tenant"
@@ -103,8 +103,8 @@ controls:
     note: "Learn says personal skills are subject to applicable OneDrive auditing policies."
 confidence: "high"
 created: "2026-12-09"
-updated: "2026-12-09"
-roadmapModified: "2026-07-14T22:41:38"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:12:21"
 changes:
   - date: "2026-12-09"
     note: "New briefing: personal skills in Copilot in SharePoint, with licensing, credit spend and the site and spending controls that apply in place of a skills switch."
@@ -114,11 +114,15 @@ changes:
     note: "Corrected the spending policy row: the Graph PATCH call sets monthly credit limits, not who is in the policy's access scope. Removed a checklist step on OneDrive policies that had no control row."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
-version: 2
+  - date: "2026-12-11"
+    note: "Roadmap status moved to Launched, so action is now act-now; re-checked the skills, licensing and control pages, and added that skills are available by default only in the first-party Copilot in SharePoint experience."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
+version: 3
 verification:
   status: "verified"
-  date: "2026-12-09"
-  version: 2
+  date: "2026-12-11"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 95
@@ -126,24 +130,24 @@ verification:
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "9f8210c6d2397417af0e5ab7f213df45"
+  hash: "7d0a23d3bf316f851d682e985726b45e"
 ---
 
 ## What's changing
 
 Users of Copilot in SharePoint can save a repeatable, multistep workflow as a **personal skill** and reuse it on any SharePoint site, rather than recreating it site by site. The roadmap item states that personal skills travel with the user across SharePoint sites and OneDrive, and that each skill is saved as a Markdown file in the user's OneDrive.
 
-Microsoft Learn already documents personal skills on its [skills page](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills). A user asks Copilot in SharePoint chat to create a skill; the built-in **Create skill** capability helps define the workflow and choose between a personal skill and a site skill, and the user reviews the draft before saving it. A personal skill is owned by the user, stored in the user's OneDrive and can load for its owner across SharePoint sites. A site skill, by contrast, is owned by the site admin, stored in the site's **Agent Assets** library and loads only on its own site (see [site skills](/features/sharepoint-site-skills-in-copilot-in-sharepoint/)). When the user later gives an instruction, Copilot in SharePoint loads the skills the prompt needs, and a skill indicator card in chat confirms that a skill was loaded.
+Microsoft Learn documents personal skills on its [skills page](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-skills). A user asks Copilot in SharePoint chat to create a skill; the built-in **Create skill** capability helps define the workflow and choose between a personal skill and a site skill, and the user reviews the draft before saving it. A personal skill is owned by the user, stored in the user's OneDrive and is available to its owner across supported Copilot in SharePoint experiences. A site skill, by contrast, is owned by the site admin, stored in the site's **Agent Assets** library and loads only on its own site (see [site skills](/features/sharepoint-site-skills-in-copilot-in-sharepoint/)). When the user later gives an instruction, Copilot in SharePoint loads the skills the prompt needs, and a skill indicator card in chat confirms that a skill was loaded. Learn adds that, by default, skills are available only within the first-party Copilot in SharePoint experience.
 
 Learn states that skills can't connect to external systems or execute custom code, and that a personal skill can act only on sites and content the user already has permission to access.
 
-The roadmap item is **In development**, with preview targeted for August CY2026 and general availability targeted for December CY2026, on the web, in the Worldwide (Standard Multi-Tenant) cloud. Learn already documents how to create and run personal skills while the roadmap item still reads In development. The [Get started page](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started) says Copilot in SharePoint itself is in public preview, with general availability beginning to roll out on September 30, 2026.
+The roadmap item is now **Launched**, with preview targeted for August CY2026 and general availability targeted for December CY2026, on the web, in the Worldwide (Standard Multi-Tenant) cloud. The [Get started page](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started) still describes Copilot in SharePoint itself as in public preview, with general availability beginning to roll out on September 30, 2026.
 
 ## Why it matters
 
 Personal skills turn one person's way of working into a stored workflow that runs wherever that person works in SharePoint. For a service owner, the point is where the controls sit: Learn states there are no separate admin controls to turn skills on or off, so personal skills are governed by the controls on Copilot in SharePoint as a whole (the user's Microsoft 365 Copilot licence, Restricted Content Discovery on a site), by spending policies for advanced work, and by the OneDrive policies that Learn says apply to the skill files.
 
-If nobody acts, licensed users can create personal skills when they choose to: the Get started page says everyday Copilot in SharePoint capabilities, which include creating and managing skills, come with the Microsoft 365 Copilot licence and need no opt-in step. A skill does not change anyone's permissions, but it makes it easy to repeat the same multistep operation across every site a user can reach, so existing oversharing becomes easier to act on at scale.
+With the item launched, licensed users can create personal skills now when they choose to: the Get started page says everyday Copilot in SharePoint capabilities, which include creating and managing skills, come with the Microsoft 365 Copilot licence and need no opt-in step. A skill does not change anyone's permissions, but it makes it easy to repeat the same multistep operation across every site a user can reach, so existing oversharing becomes easier to act on at scale.
 
 ## Risk assessment
 
@@ -152,7 +156,7 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 - The skill itself is a file in the owner's OneDrive, and Learn says personal skills are subject to applicable OneDrive retention, sensitivity, auditing and lifecycle policies. Treat the instructions users write into a skill as OneDrive content.
 
 **Security & identity**
-- Skills can't connect to external systems or execute custom code, and they run within the permissions of the person running them (Learn). No new identity, connection or consent is documented for personal skills.
+- Skills can't connect to external systems or execute custom code, and they can only perform actions the user already has permission to do (Learn). No new identity, connection or consent is documented for personal skills.
 
 **Autonomy & actions**
 - A skill chains Copilot in SharePoint's built-in capabilities, which Learn says can organise files and folders and interact with SharePoint content such as lists, so one instruction can make several changes in a library or list the user can edit.
@@ -166,9 +170,9 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 
 **Licence.** The [Get started page](https://learn.microsoft.com/sharepoint/copilot-in-sharepoint-get-started) says users must have an active Microsoft 365 Copilot license, and lists **Create and manage skills** among the capabilities included with that licence at no extra cost.
 
-**Meter.** Advanced work in Copilot in SharePoint requires usage-based billing and consumes Copilot Credits; the same page lists "skills in scheduled AI automations" under advanced work. Users with credits are asked to confirm before moving into advanced work, and prompting `/cost` shows how many credits a task used and how much of the monthly limit remains. The page says credit consumption varies with the type and complexity of the task and the nature and volume of the content, and points to the Copilot Credits Guide for examples. See [Copilot Credits](/concepts/copilot-credits/).
+**Meter.** Advanced work in Copilot in SharePoint requires usage-based billing and consumes Copilot Credits; the same page lists "skills in scheduled AI automations" under the capabilities that require Copilot Credits. Users with credits are asked to confirm before moving into advanced work, and prompting `/cost` shows how many credits a task used and how much of the monthly limit remains. The page says credit consumption varies with the type and complexity of the task and the nature and volume of the content, and points to the Copilot Credits Guide for examples. See [Copilot Credits](/concepts/copilot-credits/).
 
-**Limits.** Credits come from a spending policy that includes **Advanced work in SharePoint** (controls table, row 4). The page says that when 20% of the monthly credit limit remains, Copilot warns the user that usage-based features pause until the next month when the limit is reached. Existing cost management policies might automatically include newly available services if **Allow new agents and services as they become available** is turned on for the policy.
+**Limits.** Usage-based billing is enabled through a spending policy that includes **Advanced work in SharePoint** (controls table, row 4). The page says that when 20% of the monthly credit limit remains, Copilot notifies the user that usage-based features pause until the next month when the limit is reached. Existing cost management policies might automatically include newly available services if **Allow new agents and services as they become available** is turned on for the policy.
 
 **Indirect costs.** Restricted Content Discovery can be configured where the organisation is licensed for Copilot and has SharePoint Advanced Management available. Expect admin and adoption time to explain personal and site skills.
 
@@ -178,8 +182,8 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 - **Who owns what:** the user owns their personal skills; built-in skills are maintained by Microsoft and are not personal or site skills.
 - **Clouds:** the roadmap record lists Worldwide (Standard Multi-Tenant). The Get started page says GCC, GCC High, DoD, Office 365 air-gapped cloud environments and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.
 - **Platforms:** Web, per the roadmap record.
-- **Rollout:** Copilot in SharePoint general availability begins rolling out on September 30, 2026; this roadmap item targets preview in August CY2026 and general availability in December CY2026.
-- **Availability settings:** the preview PowerShell settings for opting tenants and sites in or out were honoured until November 1, 2026; after that, the Get started page says to manage availability with Site AI settings and Restricted Content Discovery.
+- **Rollout:** the roadmap item is Launched (preview targeted August CY2026, general availability December CY2026); Copilot in SharePoint general availability began rolling out on September 30, 2026, per the Get started page.
+- **Availability settings:** the preview PowerShell settings for opting tenants and sites in or out remained in effect until November 1, 2026; after that, the Get started page says to manage availability with Site AI settings and Restricted Content Discovery.
 
 ## Governance guidance
 
@@ -196,7 +200,7 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 ### After rollout
 - Search OneDrive and SharePoint activity in Microsoft Purview portal > Audit > Search when investigating changes a user made with Copilot in SharePoint.
 - Review Copilot Credit use against the spending policy's limits each month.
-- Watch the skills Learn page and Message center for changes as the roadmap item moves from In development.
+- Watch the skills Learn page and Message center for changes to how personal skills are stored and governed.
 
 ## Governance controls
 
@@ -216,6 +220,7 @@ If nobody acts, licensed users can create personal skills when they choose to: t
 - **No skills switch.** The skills page states that skills are a native capability within Copilot in SharePoint and that there are no separate admin controls to turn skills on or off. The licence and Restricted Content Discovery rows govern all of Copilot in SharePoint, and the spending policy row governs all advanced work in SharePoint, not personal skills alone.
 - **Restricted Content Discovery** is not supported for OneDrive sites. By default only SharePoint administrators can manage it; `Set-SPOTenant -DelegateRestrictedContentDiscoverabilityManagement $true` lets site administrators manage it for their own sites, with a justification required for each change.
 - **Site owners** can use **Settings > Site AI** on a site to hide the Copilot button on site pages for site visitors only.
+- **Licences** are assigned by at least a License or User Administrator.
 - The spending policy API is under `/beta`, which the reference says is subject to change and not supported for production use.
 - Personal skills are subject to applicable OneDrive retention, sensitivity, auditing and lifecycle policies, so the Purview row searches the same audit log as other OneDrive activity.
 

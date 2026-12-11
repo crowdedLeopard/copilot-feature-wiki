@@ -46,6 +46,9 @@ sources:
   - title: "Turn auditing on or off"
     url: "https://learn.microsoft.com/purview/audit-log-enable-disable"
     kind: "learn"
+  - title: "Apply encryption using sensitivity labels"
+    url: "https://learn.microsoft.com/purview/encryption-sensitivity-labels"
+    kind: "learn"
 videos: []
 related: ["microsoft-purview-information-protection-auto-labeling-for-legacy-office-fil-us-government","auto-labeling","sensitivity-labels","microsoft-purview-information-protection-auto-labeling-per-policy-coverage-report","auditing"]
 controls:
@@ -77,10 +80,7 @@ controls:
       surface: "Microsoft Purview portal"
       path: "Solutions > Information Protection > Policies > Auto-labeling policies > policy > Edit policy"
       docs: "https://learn.microsoft.com/purview/apply-sensitivity-label-automatically"
-    api:
-      kind: "powershell"
-      call: "Set-AutoSensitivityLabelPolicy -Identity <AutoLabelingPolicyName> -Comment <String>"
-      docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy"
+    api: null
     note: "MC1530948 gives a comment edit followed by another policy run as the example. Whether the PowerShell -Comment edit triggers the rescan is not stated."
   - governs: "Labelling progress for files an enabled auto-labeling policy covers"
     scope: "tenant"
@@ -139,19 +139,23 @@ changes:
     note: "Status moved to Launched; the GCC, GCC High and DoD item now targets January CY2027; added a labelling-progress control row; confidence raised as Learn now documents legacy-format support."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 76 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 7
+  - date: "2026-12-11"
+    note: "Corrected after verification: the rescan row no longer gives Set-AutoSensitivityLabelPolicy -Comment as its automation, which is now shown as Not yet documented; added the sensitivity-label encryption page as a source."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+version: 8
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 7
+  version: 8
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
-  unconfirmed: 1
+  claims: 81
+  confirmed: 81
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "703dc3beb38426c9dcc777c395309537"
+  attempts: 0
+  hash: "5c939aa4345d7f94fc3a0a095bee9bf2"
 ---
 
 ## What's changing
@@ -234,7 +238,7 @@ If nobody acts, existing policies label new and modified legacy files only; olde
 <tbody>
 <tr><td data-label="Control"><strong>Whether an auto-labeling policy runs in simulation or enforces labels</strong><br><small>Tenant</small><br><small class="controls__note">TestWithoutNotifications keeps the policy in test mode. Turning on needs Compliance Administrator or Compliance Data Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Turn on policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -Mode Enable</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which SharePoint and OneDrive locations an auto-labeling policy covers</strong><br><small>Site</small><br><small class="controls__note">Use -AddOneDriveLocation for OneDrive sites. Both parameters add sites by URL when the location isn't set to All.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Edit policy › Choose locations where you want to apply the label <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -AddSharePointLocation &lt;SharePointSiteURL&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>The edit and save that makes an existing policy scan legacy files it previously skipped</strong><br><small>Tenant</small><br><small class="controls__note">MC1530948 gives a comment edit followed by another policy run as the example. Whether the PowerShell -Comment edit triggers the rescan is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Edit policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AutoSensitivityLabelPolicy -Identity &lt;AutoLabelingPolicyName&gt; -Comment &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>The edit and save that makes an existing policy scan legacy files it previously skipped</strong><br><small>Tenant</small><br><small class="controls__note">MC1530948 gives a comment edit followed by another policy run as the example. Whether the PowerShell -Comment edit triggers the rescan is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › Edit policy <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Labelling progress for files an enabled auto-labeling policy covers</strong><br><small>Tenant</small><br><small class="controls__note">Reports SharePoint and OneDrive files only; Exchange email isn't included in policy-level labelling progress.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Information Protection › Policies › Auto-labeling policies › policy › View details <a href="https://learn.microsoft.com/purview/apply-sensitivity-label-automatically" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Get-AutoSensitivityLabelPolicy -Identity &quot;&lt;policy name&gt;&quot; -IncludeProgressFeedback</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/get-autosensitivitylabelpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether auditing is on, which the Learn page requires for simulation</strong><br><small>Tenant</small><br><small class="controls__note">Run in Exchange Online PowerShell. Needs the Audit Logs role in Exchange Online.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Audit › Start recording user and admin activity <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-AdminAuditLogConfig -UnifiedAuditLogIngestionEnabled $true</code> <a href="https://learn.microsoft.com/purview/audit-log-enable-disable" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
@@ -254,12 +258,4 @@ The cmdlet references state that Set-AutoSensitivityLabelPolicy and Get-AutoSens
 risk: Medium. Existing auto-labeling policies start labelling new and modified legacy files that match their conditions without an admin acting, and an edit-and-save brings older legacy files into scope; simulation and policy locations cover it.
 cost: Low. The Purview service description lists client and service-side automatic sensitivity labeling as included with E5-tier plans; no licence or meter specific to legacy formats is published, so the known cost is admin time.
 impact: Medium. Owners of legacy Office files in the SharePoint sites and OneDrive accounts an auto-labeling policy covers may find those files labelled; compliance administrators decide which policies to extend.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[2].api; rendered controls table / command: Set-AutoSensitivityLabelPolicy -Identity <AutoLabelingPolicyName> -Comment <String> is the automation for the edit and save that starts the legacy-file rescan. | Found: Searched: 'Set-AutoSensitivityLabelPolicy Comment legacy files restart crawl edit save'. Read Set-AutoSensitivityLabelPolicy and the auto-labeling page. Comment changes an optional comment; neither page establishes that this command triggers the legacy-file rescan. | Fix: Set controls[2].api to null and remove its command from the rendered table. Keep the existing note and Open questions caveat that PowerShell-triggered rescanning is not stated; the cmdlet reference documents changing a comment, not restarting this scan.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Applying a sensitivity label with encryption can change who can open the file. | Found: When a document, email, or meeting invite is encrypted, access to the content is restricted, so that it: Can be decrypted only by users authorized by the label's encryption settings. | Fix: Add https://learn.microsoft.com/purview/encryption-sensitivity-labels to sources for the statement that label encryption can change who can open the file. | Source: https://learn.microsoft.com/purview/encryption-sensitivity-labels
 -->

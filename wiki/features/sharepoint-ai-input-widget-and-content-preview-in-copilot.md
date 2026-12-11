@@ -5,7 +5,7 @@ roadmapId: 574106
 topic: "modern-work"
 products: ["SharePoint"]
 summary: "Copilot in SharePoint users will see saved and unsaved preview content beside the chat and can answer HTML forms Copilot creates. No feature-specific switch is documented; tell site owners and Copilot users what to expect."
-status: "in-development"
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -69,8 +69,8 @@ controls:
     note: "Microsoft Learn documents no feature-specific setting at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-05"
-updated: "2026-12-05"
-roadmapModified: "2026-10-08T23:04:12"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:06:08"
 changes:
   - date: "2026-12-05"
     note: "New briefing: preview area beside chat and HTML form input in Copilot in SharePoint, with the site and licence controls that apply."
@@ -80,19 +80,23 @@ changes:
     note: "Corrected: removed the claim that admins need not switch the feature on and the sentence equating Copilot's HTML with HTML pages; reworded the general-availability date; dropped the Site AI checklist step."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 51 statements not yet confirmed"
-version: 2
+  - date: "2026-12-11"
+    note: "Corrected: the preview is described as saved and unsaved preview content, not content Copilot produced; licence-check path given in full; status updated to Launched to match the roadmap record."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+version: 3
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
-  version: 2
+  status: "verified"
+  date: "2026-12-11"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 50
-  unconfirmed: 1
+  claims: 53
+  confirmed: 53
+  unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "80846f4222d799d333f3df5d1caccb36"
+  hash: "fdcb1b54819a7e852b899044b479616e"
 ---
 
 ## What's changing
@@ -101,7 +105,7 @@ Copilot in SharePoint is getting a preview area beside the chat and a way for us
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The roadmap does not say which content types the preview shows, where unsaved preview content is held, or what a form response contains once it is sent to chat. The surrounding product is documented: Microsoft lists creating HTML, Word, Excel or PowerPoint files among the everyday Copilot in SharePoint capabilities included with the Microsoft 365 Copilot licence.
 
-The roadmap record lists the item as In development, targeted for November CY2026, for general availability on the web in the Worldwide (Standard Multi-Tenant) cloud. That target month has passed while the status still reads In development, so treat the date as a target that has slipped until Microsoft updates the record. The Copilot in SharePoint Learn page still labels the product public preview, while saying general availability begins rolling out on September 30, 2026 and capabilities may appear later as rollout progresses.
+The roadmap record lists the item as Launched, targeted for November CY2026, for general availability on the web in the Worldwide (Standard Multi-Tenant) cloud. The Copilot in SharePoint Learn page still labels the product public preview, while saying general availability begins rolling out on September 30, 2026 and capabilities may appear later as rollout progresses.
 
 ## Why it matters
 
@@ -112,7 +116,7 @@ The forms matter most for support. A form that Copilot generates and a user then
 ## Risk assessment
 
 **Data exposure**
-- No new data source is described: the roadmap covers displaying content Copilot has produced and taking form input inside the chat. Where Restricted Content Discovery is on for a site, Copilot in SharePoint and AI actions do not appear on that site, so the preview and forms do not reach it either.
+- No new data source is described: the roadmap covers displaying saved and unsaved preview content beside chat and sending confirmed HTML form responses to chat. Where Restricted Content Discovery is on for a site, Copilot in SharePoint and AI actions do not appear on that site, so the preview and forms do not reach it either.
 - Unsaved preview content: Microsoft has not said where it is held before a user saves it, or whether it is kept after the chat ends.
 
 **Security & identity**
@@ -137,14 +141,14 @@ The forms matter most for support. A form that Copilot generates and a user then
 - **Users:** users of Copilot in SharePoint, which requires an active Microsoft 365 Copilot licence.
 - **Platform:** Web, per the roadmap record.
 - **Clouds:** Worldwide (Standard Multi-Tenant) on the roadmap record. The Copilot in SharePoint Learn page says GCC, GCC High, DoD, Office 365 air-gapped cloud environments and Microsoft 365 operated by 21Vianet don't currently support Copilot in SharePoint.
-- **Release phase:** General Availability, targeted for November CY2026; status In development.
+- **Release phase:** General Availability, targeted for November CY2026; status Launched.
 - **Site exclusions:** sites with Restricted Content Discovery turned on, where Copilot in SharePoint does not appear.
 - **Rollout mechanics and default:** not stated.
 
 ## Governance guidance
 
 ### Before rollout
-- Check which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Users > Active users), since they are the users who will see the change.
+- Check which users hold a Microsoft 365 Copilot licence (Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses), since they are the users who will see the change.
 - List the sites that have Restrict content from Microsoft Copilot turned on in the SharePoint admin center, so you know where Copilot in SharePoint, and with it this feature, does not appear.
 - Prepare a short note for Copilot in SharePoint users explaining that a preview beside the chat may be unsaved, and that form answers are sent to the chat.
 
@@ -179,18 +183,9 @@ Restricted Content Discovery is a site-level setting that also limits the site's
 - Where is unsaved preview content held, and is it kept after the chat session ends?
 - When a user confirms a form response, is it stored anywhere other than the chat, and can it trigger Copilot to act on content?
 - Can viewing previews or answering forms ever count as advanced work that consumes Copilot Credits?
-- With the November CY2026 target passed and the status still In development, when will the roadmap record be updated?
 
 <!-- rationale
 risk: Low. The roadmap describes a change to how Copilot in SharePoint displays content and takes input, not new data access, and existing site-level controls for Copilot in SharePoint still apply.
 cost: Low. Copilot in SharePoint needs a Microsoft 365 Copilot licence, and creating HTML files is listed as included with it; whether this feature ever draws Copilot Credits is not yet published, so the known cost is user communication.
 impact: Medium. Users with a Microsoft 365 Copilot licence who use Copilot in SharePoint on the web notice a changed chat layout and new form input; other users and admins see nothing new.
--->
-
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The preview displays content that Copilot has produced. | Found: Searched: Copilot in SharePoint saved unsaved content preview generated content forms confirm responses send chat. Read the roadmap and Get started with Copilot in SharePoint; neither identifies the preview content as produced by Copilot. | Fix: Replace 'the roadmap covers displaying content Copilot has produced and taking form input inside the chat' with 'the roadmap covers displaying saved and unsaved preview content beside chat and sending confirmed HTML form responses to chat'.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, licence-check bullet / admin-path: Microsoft 365 admin center > Users > Active users is the route given for checking which users hold a Microsoft 365 Copilot licence. | Found: go to the Users > Active users page. Select the row of the user that you want to assign a license to. In the right pane, select Licenses and Apps. Expand the Licenses section | Fix: In the Before rollout licence-check bullet, replace the parenthetical path with 'Microsoft 365 admin center > Users > Active users > user > Licenses and Apps > Licenses', matching controls[1].ui. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

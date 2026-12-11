@@ -4,8 +4,8 @@ slug: "m365-copilot-copilot-app-mode-handoffs"
 roadmapId: 577841
 topic: "m365-copilot"
 products: ["Microsoft Copilot (Microsoft 365)"]
-summary: "Chat in the Copilot app will show a card suggesting a better-fit mode, such as Cowork, and carry the chat into it. Only users with access to that mode see it. No admin action is required, but Cowork use is metered."
-status: "rolling-out"
+summary: "Chat in the Copilot app shows a card suggesting a better-fit mode, such as Cowork, and carries the chat into it. Only users with access to that mode see it. No admin action is required, but Cowork use is metered."
+status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
 platforms: ["Web"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "Microsoft's usage-based billing page lists Cowork as requiring a Copilot licence, and Cowork usage counts towards consumption. No licence or meter specific to the suggestion card is published."
+  notes: "Microsoft's usage-based billing page lists Cowork as requiring a Copilot licence, and Cowork usage counts towards consumption of Copilot Credits. No licence or meter specific to the suggestion card is published."
 audiences: ["m365-admin","finops","change-adoption"]
 tags: ["copilot","copilot-chat","cowork","microsoft-copilot-app","spending-policies","usage-based-billing","copilot-credits","user-experience"]
 sources:
@@ -104,8 +104,8 @@ controls:
     note: "This operation splits one user's raw consumption of Copilot Credits by governed service, for a window of at most 24 hours. Beta API."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-08"
-roadmapModified: "2026-12-08T00:18:46"
+updated: "2026-12-11"
+roadmapModified: "2026-12-11T00:05:10"
 changes:
   - date: "2026-11-20"
     note: "First briefing for this roadmap item, covering the Chat mode suggestion, the Cowork access and billing controls behind it, and the November and December 2026 rollout windows."
@@ -133,34 +133,38 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 64 statements confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 77 statements confirmed"
-version: 4
+  - date: "2026-12-11"
+    note: "Roadmap status moved to Launched; re-checked the Cowork access, spending limit and consumption controls against Microsoft Learn, which still read as before."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+version: 5
 verification:
   status: "verified"
   date: "2026-12-11"
-  version: 4
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 77
-  confirmed: 77
+  claims: 68
+  confirmed: 68
   unconfirmed: 0
   contradicted: 0
   attempts: 0
-  hash: "dfecb903c5c0cdd3eedf22c79628de80"
+  hash: "4cb23487a3f210e39dde0bfd4c64e179"
 ---
 
 ## What's changing
 
-The Chat experience in the Copilot app will suggest a better-fit mode after a user sends a prompt, where one applies. The roadmap item gives Cowork as the example and says other supported modes will be suggested as they become available. The user sees a suggestion card that explains why the mode fits and offers a switch, and the chat conversation is attached to the prompt in the new mode to keep context.
+The Chat experience in the Copilot app suggests a better-fit mode after a user sends a prompt, where one applies. The roadmap item gives Cowork as the example and says other supported modes will be suggested as they become available. The user sees a suggestion card that explains why the mode fits and offers a switch, and the chat conversation is attached to the prompt in the new mode to keep context.
 
 Microsoft's notice MC1536065 adds detail. The suggestion appears as a banner, with an option to switch or to stay in Chat. If the user switches, they go directly to the suggested experience with the prompt already sent and the Chat context attached. Users see suggestions only for experiences they can access, so a user without access to Cowork does not see a Cowork suggestion. The notice does not say how Copilot decides that a mode fits better.
 
-The roadmap item is listed as Rolling out, with a target of November CY2026, for Worldwide (Standard Multi-Tenant), on the Web platform, at General Availability. MC1536065 (updated 7 December 2026) gives the Standard (Worldwide) schedule as beginning in mid-November 2026 and expected to complete by late November 2026, and the Deferred (Worldwide) schedule as beginning in January 2027 (previously mid-December 2026) and expected to complete by end of January 2027 (previously late December 2026). The notice sets no act-by date. Microsoft Learn does not describe the suggestion card itself at the time of writing (December 2026), so its behaviour here is as the roadmap item and the notice describe it.
+The roadmap item is now listed as Launched, with a target of November CY2026, for Worldwide (Standard Multi-Tenant), on the Web platform, at General Availability. MC1536065 (updated 7 December 2026) gives the Standard (Worldwide) schedule as beginning in mid-November 2026 and expected to complete by late November 2026, and the Deferred (Worldwide) schedule as beginning in January 2027 (previously mid-December 2026) and expected to complete by end of January 2027 (previously late December 2026). The notice sets no act-by date. Microsoft Learn does not describe the suggestion card itself at the time of writing (December 2026), so its behaviour here is as the roadmap item and the notice describe it.
 
 ## Why it matters
 
 The card is a prompt towards an experience that costs money. Microsoft's Cowork page says users in the scope of a spending policy that selects Cowork can use Cowork, and that Cowork activity counts towards the organisation's consumption. Expect users who already hold that access to move work from Chat into Cowork more often, and so to use more Copilot Credits than before.
 
-Microsoft's notice says no admin action is required, so the card reaches users with Cowork access as the rollout lands. The wiki's view is that the useful preparation is a review of who sits inside Cowork-granting spending policies, and a short note to the help desk, because the card makes that group's access visible to them. Microsoft Learn documents no setting that turns the suggestion off at the time of writing (December 2026), so the spending policy is the lever you have.
+Microsoft's notice says no admin action is required, so the card reaches users with Cowork access as the rollout lands; tenants on the Deferred schedule still have until January 2027. The wiki's view is that the useful preparation is a review of who sits inside Cowork-granting spending policies, and a short note to the help desk, because the card makes that group's access visible to them. Microsoft Learn documents no setting that turns the suggestion off at the time of writing (December 2026), so the spending policy is the lever you have.
 
 ## Risk assessment
 
@@ -174,7 +178,7 @@ Microsoft's notice says no admin action is required, so the card reaches users w
 - Switching is the user's choice, but it moves a prompt from Chat into Cowork, which Microsoft describes as carrying out tasks such as sending emails and scheduling meetings, with sensitive actions needing the user's explicit approval. Brief users that accepting the card starts that kind of work.
 
 **Change & support**
-- Users will see a new card in Chat. The notice suggests informing users and the help desk that Copilot may suggest another mode. Microsoft Learn documents no tenant switch for the card, so questions about it are answered through access rather than a setting.
+- Users see a new card in Chat. The notice suggests informing users and the help desk that Copilot may suggest another mode. Microsoft Learn documents no tenant switch for the card, so questions about it are answered through access rather than a setting.
 
 ## Cost and licensing
 
@@ -234,5 +238,5 @@ The spending policy rows govern Cowork, the destination, not the card. Microsoft
 <!-- rationale
 risk: Low. Microsoft's notice says users see suggestions only for modes they can already access, and the user chooses whether to switch, so the card grants no new access.
 cost: Variable. Switching leads into Cowork, which needs a Copilot licence and whose usage counts as Copilot Credit consumption under usage-based billing. Microsoft publishes no separate charge for the card itself.
-impact: Medium. Users who already have Cowork (or another supported mode) will see the card in Chat; users without access should not, so the audience is a subset of users, not everyone.
+impact: Medium. Users who already have Cowork (or another supported mode) see the card in Chat; users without access should not, so the audience is a subset of users, not everyone.
 -->

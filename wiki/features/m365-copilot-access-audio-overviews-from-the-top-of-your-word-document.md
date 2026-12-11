@@ -50,13 +50,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "The rule's Content contains > Sensitivity labels condition picks the labels. Microsoft lists Copilot in Word among the experiences covered. Security & Compliance PowerShell."
+    note: "Your tenant must have an E5 licence to configure this sensitivity-label DLP control. Microsoft lists Copilot in Word among the experiences covered. Security & Compliance PowerShell."
   - governs: "A switch for audio overview in Word alone"
     scope: "tenant"
     ui: null
@@ -64,7 +64,7 @@ controls:
     note: "Not documented in the Microsoft 365 admin center Copilot settings or the Graph copilotAdminSetting resource at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2026-03-30T23:00:38"
 changes:
   - date: "2026-12-04"
@@ -73,19 +73,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 35 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the Purview DLP control: the admin path now runs to the Sensitivity labels condition and its action, and the E5 licence needed to configure it is stated."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 38
-  unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "bd526051cb4acef5856fd753c960d283"
+  claims: 45
+  confirmed: 44
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 0
+  hash: "04ae8a8b5eeca88e77d5c765fec61d77"
 ---
 
 ## What's changing
@@ -137,7 +141,7 @@ For compliance teams, the existing Copilot data controls are the ones that matte
 
 ### Before rollout
 - Tell Word for the web users that the Summary tab can generate an audio overview of the open document, and suggest headphones for confidential content.
-- Check which sensitivity labels your Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes from Copilot processing (controls table, row 1).
+- Check which sensitivity labels your Purview DLP policy on the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes from Copilot processing (controls table, row 1). Your tenant must have an E5 licence to configure this sensitivity-label DLP control.
 
 ### At rollout
 - Open a document carrying a label your DLP rule excludes in Word for the web, and confirm the audio overview option is unavailable, as Microsoft says Copilot skills in Word are disabled for such files.
@@ -153,7 +157,7 @@ For compliance teams, the existing Copilot data controls are the ones that matte
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word</strong><br><small>User</small><br><small class="controls__note">The rule's Content contains &gt; Sensitivity labels condition picks the labels. Microsoft lists Copilot in Word among the experiences covered. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word</strong><br><small>User</small><br><small class="controls__note">Your tenant must have an E5 licence to configure this sensitivity-label DLP control. Microsoft lists Copilot in Word among the experiences covered. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork › Content contains › Sensitivity labels › Prevent Copilot and Cowork from processing content <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch for audio overview in Word alone</strong><br><small>Tenant</small><br><small class="controls__note">Not documented in the Microsoft 365 admin center Copilot settings or the Graph copilotAdminSetting resource at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -175,8 +179,8 @@ cost: Low. Microsoft publishes no separate charge or meter for audio overviews, 
 impact: Low. Only Word for the web users with Copilot in Word who choose to generate an audio overview from the Summary tab will notice it.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].ui; Governance controls: row 1; Governance guidance / admin-path: Administrators can configure the sensitivity-label Copilot exclusion in Microsoft Purview through Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to controls[0].note and the DLP configuration guidance: 'Your tenant must have an E5 licence to configure this sensitivity-label DLP control.' The printed route is otherwise in the documented order but stops early; extend controls[0].ui.path and its rendered path to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content'. Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [unsupported, major] Risk assessment: Change & support / behaviour: Audio plays from the user's device. | Found: Searched: 'Copilot Word audio overview playback device listen permissions identity document edits'; opened the 2025 release notes and the linked audio-overview support URL, which returned the Copilot help hub. No passage specifies the playback device. | Fix: Replace 'Audio plays from the user's device, so expect help desk questions about playback and about using it near other people.' with 'Plan for help desk questions about audio playback and about using it near other people.'
 -->

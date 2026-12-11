@@ -2,33 +2,27 @@
   "slug": "microsoft-viva-network-analytics-enhancements",
   "roadmapId": 576274,
   "title": "Viva Engage: network analytics gets custom date ranges, faster refresh and people-manager filters",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-11",
-  "version": 3,
+  "version": 4,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-11",
-    "reasons": [
-      "1 blocking finding (claim 49)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 58,
-    "confirmed": 57,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 1
   },
-  "summary": "The roadmap details, existing filter controls and licensing statements are supported. The Graph role-assignment control needs an important qualification: Microsoft supports this API only for native-mode networks, not legacy or external networks. Its note should also identify the request-body property that selects the assignee.",
+  "summary": "The briefing passes: its roadmap facts, licensing requirements, admin paths and native-mode restriction match the sources checked. The Graph role-assignment note needs only a minor clarification identifying the request-body property for the assignee.",
   "claims": [
     {
       "n": 1,
@@ -111,7 +105,7 @@
       "n": 8,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
-      "claim": "The roadmap status is In development.",
+      "claim": "The item is In development.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"In development\", \"statusKey\": \"in-development\"",
@@ -122,7 +116,7 @@
       "n": 9,
       "where": "front matter: targetDate; summary; What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "January CY2027 is the roadmap target, rather than a committed availability date.",
+      "claim": "The current roadmap target is January CY2027, not a committed release date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"January CY2027\"",
@@ -133,7 +127,7 @@
       "n": 10,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
-      "claim": "The listed release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -166,7 +160,7 @@
       "n": 13,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap provides no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -175,9 +169,9 @@
     },
     {
       "n": 14,
-      "where": "What's changing",
+      "where": "front matter: products; title; What's changing",
       "type": "record",
-      "claim": "The roadmap description says the updates are rolling out despite its In development status.",
+      "claim": "The Microsoft Viva roadmap item concerns network analytics in Viva Engage.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Network analytics updates are rolling out in Microsoft Viva Engage",
@@ -186,19 +180,41 @@
     },
     {
       "n": 15,
-      "where": "summary",
-      "type": "absence",
-      "claim": "Microsoft names no administrator action for these enhancements.",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The description says the updates are rolling out despite the In development status.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Viva Engage network analytics people manager filters admin role automatic rollout enabled by default'; read the roadmap record and Learn analytics and filtering pages. No administrator action for the enhancements is specified.",
+      "source": "roadmap record",
+      "quote": "Network analytics updates are rolling out in Microsoft Viva Engage",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
-      "where": "summary; What's changing; Scope; rationale: risk; rationale: impact",
-      "type": "role",
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap does not quantify the planned refresh improvement.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "faster activity data refreshes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "summary",
+      "type": "record",
+      "claim": "The supplied roadmap names no required admin action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "These enhancements make it easier to explore trends, understand audience engagement, and measure communications impact across the network.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "summary; What's changing; Why it matters; rationale: risk; rationale: impact",
+      "type": "behaviour",
       "claim": "Network admins and corporate communicators use network analytics to track organisation-wide engagement.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics",
@@ -207,32 +223,32 @@
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Learn does not yet describe the newly announced manager filters or custom date ranges.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Viva Engage network analytics organizational data filters people manager custom date ranges' and the enhancements/default/privacy query; read Learn analytics and filtering pages. They describe existing filters, not these new capabilities.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The All filters panel offers Date Range, Country, Department and Job Title.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "Select the All filters button at the top of the Network analytics dashboard to open the side panel. The available categories for filtering are:\n- Date Range\n- Country\n- Department\n- Job Title",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 19,
       "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn does not yet describe the roadmap's new enhancement-specific behaviour.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage network analytics people manager filters custom date ranges default enabled privacy reporting hierarchy attribute. Opened Filter Viva Engage analytics and View and manage analytics in Viva Engage; neither describes the new enhancements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
       "type": "behaviour",
-      "claim": "Users can search for and select multiple values in each organisational filter category.",
+      "claim": "The current All filters panel offers Date Range, Country, Department and Job Title.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "Select the All filters button at the top of the Network analytics dashboard to open the side panel. The available categories for filtering are: Date Range; Country; Department; Job Title",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Current organisational filters support searching and selecting multiple values within each category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
       "quote": "For Organizational Data Filters, you can search for and select multiple values from each category within the dropdown.",
@@ -240,7 +256,7 @@
       "fix": null
     },
     {
-      "n": 20,
+      "n": 22,
       "where": "What's changing",
       "type": "applicability",
       "claim": "Organizational Data Filters apply to Network Analytics metrics except retention, engagement benchmarks, themes and sentiment.",
@@ -251,7 +267,29 @@
       "fix": null
     },
     {
-      "n": 21,
+      "n": 23,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The filtering documentation names no people-manager filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage people manager network analytics filter privacy default custom dates 576274. Opened Filter Viva Engage analytics in full; its filter list is Date Range, Country, Department and Job Title.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The filtering documentation does not describe custom date ranges.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage network analytics organizational data filters people manager custom date ranges. Opened Filter Viva Engage analytics in full; it lists Date Range but does not describe a custom range.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Most current analytics data refreshes every 24 hours.",
@@ -262,7 +300,7 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 26,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Conversation analytics update in near real time.",
@@ -273,7 +311,7 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "Community analytics update in near real time.",
@@ -284,29 +322,18 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap does not quantify the planned faster refresh.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "faster activity data refreshes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
+      "n": 28,
       "where": "front matter: defaultState; Why it matters",
       "type": "default",
       "claim": "The default state of the new enhancements is not stated.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Viva Engage network analytics people manager filters admin role automatic rollout enabled by default'; read roadmap, Learn analytics and filtering pages. Only the existing Organizational Data Filters default is stated, not the enhancements' arrival behaviour.",
+      "quote": "Searched: Viva Engage network analytics people manager filters custom date ranges default enabled privacy reporting hierarchy attribute. Read the roadmap, filtering and analytics pages; the existing filters' enabled default does not establish the enhancements' default.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 26,
+      "n": 29,
       "where": "Why it matters; Risk assessment",
       "type": "behaviour",
       "claim": "Viva Engage does not clean uploaded organisational data.",
@@ -317,21 +344,21 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Risk assessment; Open questions",
+      "n": 30,
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "absence",
       "claim": "Microsoft has not described privacy protections specifically for the new people-manager filters.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Viva Engage network analytics enhancements people manager filters custom date ranges faster refresh default privacy reporting hierarchy attribute switch'; read Learn analytics and filtering pages. The privacy grouping documented there concerns existing organisational filters.",
+      "quote": "Searched: Viva Engage people manager network analytics filter privacy default custom dates 576274. Opened filtering and analytics documentation; privacy grouping is documented for existing organisational filters, not people-manager filters.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment; Open questions",
+      "n": 31,
+      "where": "Risk assessment: Data exposure; Open questions",
       "type": "behaviour",
-      "claim": "Existing organisational filter attribute groups with fewer than 10 users are grouped under Other for privacy.",
+      "claim": "Existing organisational filter values with fewer than 10 users are grouped under Other for privacy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
       "quote": "Any attributes with fewer than 10 users are also grouped into the Other category to maintain user privacy.",
@@ -339,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment",
+      "n": 32,
+      "where": "Risk assessment: Data exposure",
       "type": "behaviour",
-      "claim": "Applying existing organisational filters includes only Microsoft 365 accounts active in the last 30 days.",
+      "claim": "Organisational filters include only active Microsoft 365 accounts from the last 30 days.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
       "quote": "For data security, only active Microsoft 365 accounts from the last 30 days are included when you apply organizational filters.",
@@ -350,8 +377,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "Risk assessment; Scope; Governance controls",
+      "n": 33,
+      "where": "Risk assessment: Data exposure; Scope; Governance controls",
       "type": "behaviour",
       "claim": "Organisational filter attributes come from the network's Entra ID directory by default.",
       "status": "supported",
@@ -361,10 +388,10 @@
       "fix": null
     },
     {
-      "n": 31,
-      "where": "Risk assessment; Cost and licensing; Scope; Governance controls",
+      "n": 34,
+      "where": "Risk assessment: Data exposure; Cost and licensing; Scope; Governance controls",
       "type": "behaviour",
-      "claim": "A Microsoft 365 admin can alternatively upload organisational data in a CSV through the Microsoft 365 admin center.",
+      "claim": "A Microsoft 365 admin can alternatively upload organisational data as a CSV through the Microsoft 365 admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
       "quote": "Alternatively, Microsoft 365 admins can also upload a CSV file that contains organizational data from the Microsoft 365 Admin Center.",
@@ -372,8 +399,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment; Scope; controls[1].governs; Governance controls",
+      "n": 35,
+      "where": "controls[1].governs; Risk assessment: Security & identity; Scope; Governance controls",
       "type": "role",
       "claim": "Verified Admins, Network Admins and Corporate Communicators can use Network Analytics filtering.",
       "status": "supported",
@@ -383,139 +410,7 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment",
-      "type": "absence",
-      "claim": "No new role is described for these enhancements.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Viva Engage network analytics people manager filters admin role automatic rollout enabled by default'; read roadmap, Learn filtering and administrator-role pages. None describes a new role for the enhancements.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "controls[1].note; Risk assessment; Governance controls",
-      "type": "role",
-      "claim": "Engage admins, network admins, verified admins and other corporate communicators can assign corporate communicators.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
-      "quote": "Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
-      "type": "licensing",
-      "claim": "Learn says users need Viva Engage Premium to use all analytics features.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "To use all analytics features, users must have Viva Engage Premium",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "Viva Engage Premium is bundled with Viva Suite and Employee Communications and Communities licences.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "front matter: licensing.notes; Risk assessment; Cost and licensing",
-      "type": "licensing",
-      "claim": "The analytics page requires at least 50% of network users licensed for Viva Suite, Employee Communications and Communities or Viva Engage premium for a visible Network analytics dashboard.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "For a visible Network analytics dashboard, at least 50% of the network's users must be licensed for Viva Suite or Employee Communications and Communities, or for the Viva Engage premium license.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment",
-      "type": "licensing",
-      "claim": "The filtering page names only Viva Suite and Employee Communications and Communities in its 50% dashboard threshold.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "If less than 50% of your network's users are licensed for Viva Suite or Employee Communications and Communities, the Network Analytics dashboard is unavailable.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Organizational Data Filters is a Viva Engage premium feature.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "Organizational Data Filters is a Viva Engage premium feature",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price or meter for the network analytics enhancements at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Viva Engage network analytics enhancements licensing price meter premium per user'; opened Learn analytics, filtering and setup pages and Microsoft Viva plans and pricing. They give product licensing, not a separate enhancements price or meter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "Scope",
-      "type": "behaviour",
-      "claim": "A CSV used for Organizational Data Filters must include Microsoft_PersonEmail as a column header.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "For Organizational Data Filters, the CSV file must include the Microsoft_PersonEmail attribute as a column header.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Scope; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented which attribute the new people-manager filters read or additional CSV columns for them.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Viva Engage network analytics enhancements people manager filters custom date ranges faster refresh default privacy reporting hierarchy attribute switch'; opened Learn filtering and analytics pages. No manager-filter attribute or associated CSV requirement was found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "The Organizational Data Filters toggle is in Viva Engage admin center > Setup & Configuration > Analytics and AI > Network Analytics > Organizational Data Filters.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "On the Setup & Configuration tab, select Analytics and AI.\n3. Go to the Network Analytics section to access the Organizational Data Filters toggle. When you enable it, users can filter their analytics by employee attributes.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "controls[0].api; Governance controls",
-      "type": "absence",
-      "claim": "No automation for the Organizational Data Filters toggle or analytics setting in the Viva Engage Graph API is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Viva Engage Organizational Data Filters settings API Microsoft Graph PowerShell enable disable analytics'; opened filtering, Graph engagement overview and feature-access-management pages. Graph documents community and role operations, not this toggle.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "controls[0].note; Scope; Governance controls",
       "type": "role",
       "claim": "Verified Admins and Network Admins can manage Organizational Data Filters.",
@@ -526,10 +421,153 @@
       "fix": null
     },
     {
+      "n": 37,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No new role is described for these enhancements.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"network analytics\" pricing premium enhancements people manager roles. Read the roadmap, filtering page and Manage administrator roles in Viva Engage; no enhancement-specific new role was described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Risk assessment: Security & identity",
+      "type": "role",
+      "claim": "Engage admins, network admins, verified admins and other corporate communicators can assign corporate communicators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
+      "quote": "Who can assign | Engage admin, network admin, verified admin, and other corporate communicators",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Users need Viva Engage Premium to use all analytics features.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "To use all analytics features, users must have Viva Engage Premium",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Viva Engage Premium is bundled with Viva Suite and Employee Communications and Communities licences.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The documented analytics entitlement is licensed per user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "To use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "front matter: licensing.notes; Risk assessment: Change & support; Cost and licensing",
+      "type": "licensing",
+      "claim": "The dashboard requires at least 50% of network users licensed for Viva Suite, Employee Communications and Communities or Viva Engage premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics",
+      "quote": "For a visible Network analytics dashboard, at least 50% of the network's users must be licensed for Viva Suite or Employee Communications and Communities, or for the Viva Engage premium license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Change & support",
+      "type": "licensing",
+      "claim": "The filtering page's threshold statement names only Viva Suite and Employee Communications and Communities.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "If less than 50% of your network's users are licensed for Viva Suite or Employee Communications and Communities, the Network Analytics dashboard is unavailable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Organizational Data Filters is a Viva Engage premium feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "Organizational Data Filters is a Viva Engage premium feature",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate price or meter for the enhancements is published in the sources found as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Viva Engage\" \"network analytics\" pricing premium enhancements people manager roles. Opened analytics and filtering pages and Microsoft Viva plans and pricing; found product licences but no enhancement-specific price or meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 46,
-      "where": "controls[1].ui; Governance controls table; Governance guidance",
+      "where": "Scope",
+      "type": "behaviour",
+      "claim": "The organisational-filter CSV must include the Microsoft_PersonEmail column.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "For Organizational Data Filters, the CSV file must include the Microsoft_PersonEmail attribute as a column header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Scope; Open questions",
+      "type": "absence",
+      "claim": "The profile attribute and extra CSV columns used by people-manager filters are not yet documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage network analytics people manager filters custom date ranges default enabled privacy reporting hierarchy attribute. Read Filter Viva Engage analytics; it documents country, department and job title, not a manager attribute or manager-filter CSV columns.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[0].ui; Governance controls table",
       "type": "admin-path",
-      "claim": "Corporate communicators are assigned through Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
+      "claim": "The Organizational Data Filters toggle is at Viva Engage admin center > Setup & Configuration > Analytics and AI > Network Analytics > Organizational Data Filters.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "On the Setup & Configuration tab, select Analytics and AI. Go to the Network Analytics section to access the Organizational Data Filters toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "An API or PowerShell operation setting Organizational Data Filters is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage Organizational Data Filters toggle Microsoft Graph PowerShell API Set-Viva analytics. Read filtering, Graph overview and Feature Access Management; also searched Exchange Viva policy references. Found no operation setting this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Corporate communicators are assigned at Viva Engage admin center > Setup and configuration > Admin roles > Corporate communicator > Add user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions",
       "quote": "In the Viva Engage admin center, on the Setup and configuration tab, select Admin roles. Select the Corporate communicator tab > Add user to search for a user by name or email ID.",
@@ -537,52 +575,52 @@
       "fix": null
     },
     {
-      "n": 47,
+      "n": 51,
       "where": "controls[1].api; controls[1].note; Governance controls table",
       "type": "command",
       "claim": "POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user.\nPOST /employeeExperience/roles/{engagementRoleId}/members\nuserId | String | The Microsoft Entra ID of the user who has the role assigned.",
+      "quote": "Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST /employeeExperience/roles/{engagementRoleId}/members. userId | String | The Microsoft Entra ID of the user who has the role assigned.",
       "severity": "minor",
-      "fix": "Keep the call unchanged. Add to controls[1].note and the rendered note: 'The request body's userId property identifies the assignee.' The v1.0 request-body table documents this property at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0."
+      "fix": "Keep the call unchanged. Add to controls[1].note and the matching rendered note: 'The request body supplies an engagementRoleMember; userId identifies the assignee by Microsoft Entra ID.' The v1.0 reference documents this property at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0."
     },
     {
-      "n": 48,
+      "n": 52,
       "where": "controls[1].note; Governance controls table",
-      "type": "role",
-      "claim": "The Graph role-assignment call requires EngagementRole.ReadWrite.All.",
+      "type": "command",
+      "claim": "The Graph assignment operation requires EngagementRole.ReadWrite.All.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0",
-      "quote": "Delegated (work or school account) | EngagementRole.ReadWrite.All | Not available.\nApplication | EngagementRole.ReadWrite.All | Not available.",
+      "quote": "Delegated (work or school account) | EngagementRole.ReadWrite.All; Application | EngagementRole.ReadWrite.All",
       "severity": null,
       "fix": null
     },
     {
-      "n": 49,
-      "where": "controls[1].api; controls[1].note; Governance controls",
+      "n": 53,
+      "where": "controls[1].note; Governance controls table; Governance controls prose",
       "type": "applicability",
-      "claim": "Graph role assignment is presented as a control for Viva Engage networks without qualifying the network modes it supports.",
-      "status": "contradicted",
+      "claim": "The Viva Engage Graph API supports only native-mode networks and cannot manage legacy or external networks.",
+      "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0",
       "quote": "The Viva Engage API in Microsoft Graph is only supported for Viva Engage networks in native mode. You can't use this API to manage legacy or external Viva Engage networks.",
-      "severity": "blocker",
-      "fix": "Add to controls[1].note and its rendered note: 'The Graph API supports native-mode networks only; it cannot manage legacy or external Viva Engage networks.' Qualify the Governance controls sentence as: 'For native-mode networks, role assignment is the lever Graph does offer.' The existing cited Graph engagement overview states this restriction."
-    },
-    {
-      "n": 50,
-      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls table",
-      "type": "absence",
-      "claim": "No separate administrator switch for people-manager filters, custom date ranges or faster refresh is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: the enhancements/default/privacy/reporting-hierarchy/switch query and 'Viva Engage Organizational Data Filters settings API Microsoft Graph PowerShell enable disable analytics'; opened filtering, analytics, feature-access-management and Graph overview. No separate switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 51,
-      "where": "Governance controls",
+      "n": 54,
+      "where": "controls[2].ui; controls[2].api; controls[2].note; Governance controls table",
+      "type": "absence",
+      "claim": "No separate UI or API switch is documented for people-manager filters, custom date ranges or faster refresh.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage network analytics people manager filters refresh enable disable admin setting. Read filtering, analytics, Graph overview and Feature Access Management; searched Exchange Viva policy references. Found no separate switch for the enhancements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Governance controls prose",
       "type": "default",
       "claim": "The existing Organizational Data Filters feature is enabled by default in a network.",
       "status": "supported",
@@ -592,19 +630,19 @@
       "fix": null
     },
     {
-      "n": 52,
-      "where": "controls[0].note; Governance controls; Open questions",
+      "n": 56,
+      "where": "controls[0].note; Why it matters; Governance controls prose; Open questions",
       "type": "absence",
-      "claim": "Microsoft does not state whether the existing Organizational Data Filters toggle governs the new people-manager filters, custom date ranges or faster refresh.",
+      "claim": "Documentation does not state whether the existing filter toggle controls the new manager filters, custom date ranges or faster refresh.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Viva Engage network analytics enhancements people manager filters custom date ranges faster refresh default privacy reporting hierarchy attribute switch'; opened Learn filtering and analytics pages. The toggle is documented for employee-attribute filtering, without the new capabilities.",
+      "quote": "Searched: Viva Engage network analytics people manager filters refresh enable disable admin setting. Read the filtering page's toggle instructions and analytics documentation; the stated reach covers existing employee attributes, not the new manager filters, custom ranges or refresh.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 53,
-      "where": "Governance controls",
+      "n": 57,
+      "where": "Governance controls prose",
       "type": "behaviour",
       "claim": "The Microsoft Graph API for Viva Engage manages communities and roles.",
       "status": "supported",
@@ -614,29 +652,62 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls",
+      "n": 58,
+      "where": "Governance controls prose",
       "type": "absence",
-      "claim": "Viva Feature Access Management lists AI Summarization for Viva Engage and no network analytics entry.",
+      "claim": "The Viva Engage Graph documentation contains no analytics-setting operation.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Viva Engage Organizational Data Filters settings API Microsoft Graph PowerShell enable disable analytics'; opened Control access to features in Microsoft 365 and read its feature table. Its Viva Engage entry is AI Summarization; no network analytics entry appears.",
+      "quote": "Searched: Viva Engage Organizational Data Filters toggle Microsoft Graph PowerShell API Set-Viva analytics. Read the entire Viva Engage Graph API overview and its operation table; found community and role management, not analytics configuration.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 55,
+      "n": 59,
+      "where": "Governance controls prose",
+      "type": "behaviour",
+      "claim": "Feature Access Management lists AI Summarization for Viva Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/feature-access-management",
+      "quote": "AI Summarization | Yes | Engage admin | Viva Engage",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls prose",
+      "type": "absence",
+      "claim": "Feature Access Management lists no network analytics entry.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage network analytics Organizational Data Filters PowerShell Exchange Set-VivaModuleFeaturePolicy Microsoft Graph analytics settings. Read Control access to features in Microsoft 365 and its feature table; only AI Summarization is listed for Engage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls prose; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Filter-value quality depends on the Entra ID or uploaded CSV source rather than data cleaning in Viva Engage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
+      "quote": "By default, Viva Engage populates Organizational Data Filters using user profiles within Entra ID. Viva Engage doesn't perform data cleaning or data processing, so be sure to review your data before you upload.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
       "where": "rationale: risk",
       "type": "record",
-      "claim": "The roadmap description names no new data source for the enhancements.",
+      "claim": "The roadmap description names no new data source.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "custom date ranges, faster activity data refreshes, updated dashboard and metric table designs, expanded organizational filters with search, and new people-manager filters for viewing direct reports or full reporting hierarchies.",
+      "quote": "custom date ranges, faster activity data refreshes, updated dashboard and metric table designs, expanded organizational filters with search, and new people-manager filters for viewing direct reports or full reporting hierarchies",
       "severity": null,
       "fix": null
     },
     {
-      "n": 56,
+      "n": 63,
       "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
       "claim": "The roadmap describes reporting views and filters, not autonomous action on a user's behalf.",
@@ -645,32 +716,10 @@
       "quote": "These enhancements make it easier to explore trends, understand audience engagement, and measure communications impact across the network.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 57,
-      "where": "Governance guidance: After rollout",
-      "type": "behaviour",
-      "claim": "Other and Unspecified are existing organisational filter categories that can be inspected for data-quality context.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics-organizational-data-filtering",
-      "quote": "The Other and Unspecified categories appear at the bottom of the dropdown to provide context of their data quality and distribution, but we don't calculate metrics for those categories.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 58,
-      "where": "front matter: licensing.model",
-      "type": "licensing",
-      "claim": "The licensing model is per-user.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/viva/engage/analytics",
-      "quote": "To use all analytics features, users must have Viva Engage Premium, which is bundled with the Viva Suite and Employee Communications and Communities (C&C) licenses.",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-11T02:54:55.889Z",
+    "at": "2026-12-11T05:06:44.039Z",
     "summary": {
       "links": 7,
       "unreachable": 0,
@@ -775,6 +824,12 @@
       "date": "2026-11-27",
       "status": "verified",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-11",
+      "status": "held",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

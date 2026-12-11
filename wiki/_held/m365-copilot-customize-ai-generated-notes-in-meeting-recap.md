@@ -116,18 +116,20 @@ changes:
     note: "Corrected: cost rated medium because customized recap summaries need a Microsoft Copilot licence; open question on template retention and eDiscovery reworded; service description added as a licensing source."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 50 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 50
+  confirmed: 49
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "023e7f0a2838c29809a603f7a18adb0d"
 ---
 
@@ -215,4 +217,10 @@ No setting specific to recap templates appears in the Teams admin center pages o
 risk: Low. Templates reshape notes that intelligent recap already generates from the meeting transcript; no new data source is described, and the intelligent recap policy governs recap availability, while custom recap summaries require a transcribed meeting.
 cost: Medium. Customized recap summaries require a Microsoft Copilot licence; tenants that do not already license the intended users must budget for that entitlement, as well as communication and support time. No template-specific meter is published.
 impact: Medium. Users with Microsoft Copilot can choose customized recap summaries for transcribed meetings, subject to the applicable recap policy, on Teams desktop or Mac; nothing changes for people who do not use them, and admins have no template-specific setting to manage.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].note; Governance controls: row 1 and paragraph after table / applicability: The current cmdlet reference says AllowIntelligentRecap has no effect because the feature is not fully released, disagreeing with the management page. | Found: Set this parameter to `$false` to turn off Intelligent Recap for meetings with or without a saved transcript. This setting doesn't turn off Copilot. For newly created meetings that save a transcript, Teams honors the configured value of this policy. | Fix: Remove the obsolete no-effect warning and the claimed disagreement from controls[0].note, the matching rendered row and the paragraph after the table. Replace those warning clauses with: 'The cmdlet reference says AllowIntelligentRecap controls intelligent recap and is honored for newly created meetings that save a transcript; it does not apply retroactively to earlier meetings.' Source: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps. Remove 'test in your tenant before relying on it' as the conclusion of that claimed disagreement; keep the separate warning that meeting-type controls are rolling out. | Source: https://learn.microsoft.com/en-us/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps
 -->
