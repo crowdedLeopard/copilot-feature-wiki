@@ -71,8 +71,11 @@ controls:
       surface: "Teams Rooms Pro Management portal"
       path: "Rooms > room > Settings > Meetings > Automatic Screen sharing"
       docs: "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available"
-    api: null
-    note: "Disabled by default. Applies to Miracast as well as HDMI ingest, per the Miracast page."
+    api:
+      kind: "other"
+      call: "SkypeSettings.xml: <AutoScreenShare>false</AutoScreenShare>"
+      docs: "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file"
+    note: "Disabled by default; applies to Miracast as well as HDMI ingest, per the Miracast page. The XML file is applied at device startup; Microsoft recommends the Pro Management portal instead of XML."
   - governs: "Miracast and PIN settings applied to many rooms at once"
     scope: "other"
     ui:
@@ -90,19 +93,23 @@ changes:
     note: "New briefing: Miracast wireless sharing on Teams Rooms on Windows touch boards, with the Pro Management portal settings for Miracast, the PIN rule and automatic sharing."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 64 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the Automatic screen sharing row now gives the SkypeSettings.xml AutoScreenShare element; the Graph beta deprecation is dated November 2025; removed the beacon-name checklist step."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 62
+  claims: 65
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "5a05e724bba46b26f3bf0b52d42797f8"
+  contradicted: 1
+  attempts: 0
+  hash: "e56f8ec6cadfb364bfd80b75d9d16876"
 ---
 
 ## What's changing
@@ -165,7 +172,6 @@ The decision that matters is the PIN rule. With **Connection PIN requirement** s
 ### At rollout
 - Turn on **Miracast** and set the PIN requirement under Rooms > room > Settings > Device in the Pro Management portal, or for many rooms with a job under Settings > Device Settings > Jobs.
 - Schedule the change for the nightly maintenance window rather than Apply Now, because the setting takes effect after a device restart.
-- Set each room's *Computer description* so the Miracast beacon name identifies the room.
 - Tell room users that Miracast works on touch boards only, and which rooms have it.
 
 ### After rollout
@@ -182,14 +188,14 @@ The decision that matters is the PIN rule. With **Connection PIN requirement** s
 <tbody>
 <tr><td data-label="Control"><strong>Whether a Teams Rooms on Windows touch board accepts Miracast projection</strong><br><small class="controls__note">Per device. Disabled by default; takes effect after a device restart. Requires a Teams Rooms Pro licence and an all-in-one touch board.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Device › Miracast <a href="https://learn.microsoft.com/microsoftteams/rooms/miracast" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether a PIN must be entered before a personal device can cast (Always on, First time only, Off)</strong><br><small class="controls__note">Microsoft recommends Always on to avoid accidental shares.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Device › Connection PIN requirement <a href="https://learn.microsoft.com/microsoftteams/rooms/miracast" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether cast or HDMI content is shared automatically to remote meeting participants</strong><br><small class="controls__note">Disabled by default. Applies to Miracast as well as HDMI ingest, per the Miracast page.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Meetings › Automatic Screen sharing <a href="https://learn.microsoft.com/microsoftteams/rooms/device-settings-available" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether cast or HDMI content is shared automatically to remote meeting participants</strong><br><small class="controls__note">Disabled by default; applies to Miracast as well as HDMI ingest, per the Miracast page. The XML file is applied at device startup; Microsoft recommends the Pro Management portal instead of XML.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Rooms › room › Settings › Meetings › Automatic Screen sharing <a href="https://learn.microsoft.com/microsoftteams/rooms/device-settings-available" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>API</strong><br><code>SkypeSettings.xml: &lt;AutoScreenShare&gt;false&lt;/AutoScreenShare&gt;</code> <a href="https://learn.microsoft.com/microsoftteams/rooms/xml-config-file" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Miracast and PIN settings applied to many rooms at once</strong><br><small class="controls__note">Devices, settings and schedule (now or nightly maintenance window) are chosen in the job.</small></td><td data-label="Admin UI"><strong>Teams Rooms Pro Management portal</strong><br>Settings › Device Settings › Jobs <a href="https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 - **Roles.** Changing device settings in the Pro Management portal needs the role-based access control permissions for Rooms Management, and works only for signed-in devices.
 - **How the controls interact.** The PIN requirement decides whether a personal device must be authorised before its content reaches the front-of-room display; Automatic screen sharing decides whether it then goes into the meeting. Microsoft's scenario table on the Miracast page gives the outcome of each combination.
-- **Automation.** Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation that sets Miracast, the PIN requirement or Automatic screen sharing at the time of writing (December 2026). Microsoft no longer publishes new settings for the SkypeSettings.xml file and directs administrators to the Pro Management portal. The Graph `teamworkDeviceConfiguration` beta resource offers only a read operation and is being deprecated.
+- **Automation.** Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation that sets Miracast, the PIN requirement or Automatic screen sharing at the time of writing (December 2026). Microsoft no longer publishes new settings for the SkypeSettings.xml file and directs administrators to the Pro Management portal. The Graph `teamworkDeviceConfiguration` beta resource offers only a read operation and is documented as deprecated and unsupported after November 2025.
 - **Beacon name.** The Miracast page gives a registry command to change the *Computer description* value the beacon shows: `Set-ItemProperty -Path "HKLM:\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters" -Name "srvcomment" -Value "<name>"`.
 
 ## Open questions
@@ -205,11 +211,8 @@ cost: Low. Miracast needs a Teams Rooms Pro licence on the device. Rooms already
 impact: Low. Only people using rooms where an administrator has enabled Miracast notice it, and only on all-in-one touch boards; rooms with a console are not yet supported.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / absence: Microsoft has not documented automation for the Automatic screen sharing control for cast or HDMI content. | Found: <AutoScreenShare> | Boolean ... If true, a connected HDMI ingest will be automatically shared on the Front of Room display and when in a Teams Meeting it will be automatically shared to remote participants. | Fix: Replace controls[2].api and its rendered Not yet documented cell with the documented XML mechanism: kind other, call 'SkypeSettings.xml: <AutoScreenShare>false</AutoScreenShare>', docs https://learn.microsoft.com/microsoftteams/rooms/xml-config-file. Add to that row's note: 'AutoScreenShare is a first-level Boolean under SkypeSettings; the configuration file is applied at device startup. Microsoft recommends the Pro Management portal instead of XML.' | Source: https://learn.microsoft.com/microsoftteams/rooms/xml-config-file
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Automation / behaviour: The Graph teamworkDeviceConfiguration beta resource is being deprecated. | Found: The Microsoft Graph beta APIs related to device management under the teamworkDevice resource type will be deprecated by November 2025 and will no longer be supported after that date. | Fix: Replace 'is being deprecated' with 'is documented as deprecated and unsupported after November 2025', since this briefing is dated December 2026. | Source: https://learn.microsoft.com/graph/api/resources/teamworkdeviceconfiguration?view=graph-rest-beta
-- [contradicted, minor] Governance guidance: At rollout; Governance controls table / consistency: The checklist tells readers to configure the beacon name, but the controls table has no corresponding row. | Found: Set each room's Computer description so the Miracast beacon name identifies the room. ... The four controls rows cover Miracast, Connection PIN requirement, Automatic Screen sharing and bulk settings jobs. | Fix: Remove the At rollout checklist bullet 'Set each room's Computer description so the Miracast beacon name identifies the room.' The separate Beacon name explanation and verified command can remain; do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout and After rollout; controls / consistency: Every control the governance checklist tells readers to check has a controls-table row. | Found: Check the License Type column ... Review Settings Job History ... [The controls table contains only Miracast, Connection PIN requirement, Automatic Screen sharing and bulk settings jobs.] | Fix: Remove the checklist bullets beginning 'Check the License Type column' and 'Review Settings Job History': neither licensing inventory nor settings-job history has a controls-table row. Do not add rows as part of this correction.
 -->

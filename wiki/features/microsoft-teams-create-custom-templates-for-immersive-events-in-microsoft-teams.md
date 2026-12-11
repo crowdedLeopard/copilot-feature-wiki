@@ -62,12 +62,15 @@ controls:
     note: "Assigned to users and groups. -ImmersiveEvents defaults to Enabled. The cmdlet reference says this policy is currently still in preview."
   - governs: "Which users can create Microsoft 365 groups, a prerequisite for creating a Collection"
     scope: "tenant"
-    ui: null
+    ui:
+      surface: "Microsoft Entra admin center"
+      path: "Microsoft Entra ID > All groups > Groups > General > Users can create Microsoft 365 groups in Azure portals, API or PowerShell"
+      docs: "https://learn.microsoft.com/entra/identity/users/groups-self-service-management"
     api:
       kind: "powershell"
       call: "Update-MgBetaDirectorySetting -DirectorySettingId $settingsObjectID -BodyParameter $params"
       docs: "https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups"
-    note: "The body sets EnableGroupCreation and GroupCreationAllowedGroupId in the Group.Unified setting. Affects all group-based services. Needs Microsoft Entra ID P1 or P2."
+    note: "The UI sets the creation toggle; the script body also sets EnableGroupCreation and GroupCreationAllowedGroupId (allowed creators) in Group.Unified. Affects all group-based services. Needs Microsoft Entra ID P1 or P2."
   - governs: "Switch for immersive templates and Collections separate from immersive events"
     scope: "tenant"
     ui: null
@@ -82,19 +85,23 @@ changes:
     note: "New briefing: immersive event templates and Immersive Collections, the events policy that governs them, the group-creation prerequisite and the April 2, 2027 retirement."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 66 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the group-creation row: it now gives the Microsoft Entra admin center path for the Microsoft 365 group creation setting; spelled out the Collection membership route and removed two checklist items with no matching control."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 71 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 63
+  claims: 71
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "751d78371a6dd65ef30929260f5931e6"
+  contradicted: 0
+  attempts: 0
+  hash: "e81f91435a2c9f4c46241abb1df3962f"
 ---
 
 ## What's changing
@@ -155,11 +162,9 @@ The larger point is timing. Microsoft retires immersive events on April 2, 2027,
 
 ### At rollout
 - Tell organisers that Collections are private by default and that every owner and member of a Collection sees and can edit its templates.
-- Tell organisers which sensitivity label to choose when they create a Collection.
 - Give designers the custom environment limits: under 250 MB per upload, with 100 MB or less recommended.
 
 ### After rollout
-- Ask Collection owners to review their member lists after each event programme.
 - Watch the *Plan for immersive events in Teams* page and Message center for retirement details, including what happens to Collections and templates.
 
 ## Governance controls
@@ -170,13 +175,13 @@ The larger point is timing. Microsoft retires immersive events on April 2, 2027,
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether organisers can schedule immersive events, where templates are saved and used</strong><br><small>User</small><br><small class="controls__note">Assigned to users and groups. -ImmersiveEvents defaults to Enabled. The cmdlet reference says this policy is currently still in preview.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Immersive events <a href="https://learn.microsoft.com/microsoftteams/immersive-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -ImmersiveEvents Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which users can create Microsoft 365 groups, a prerequisite for creating a Collection</strong><br><small>Tenant</small><br><small class="controls__note">The body sets EnableGroupCreation and GroupCreationAllowedGroupId in the Group.Unified setting. Affects all group-based services. Needs Microsoft Entra ID P1 or P2.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgBetaDirectorySetting -DirectorySettingId $settingsObjectID -BodyParameter $params</code> <a href="https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which users can create Microsoft 365 groups, a prerequisite for creating a Collection</strong><br><small>Tenant</small><br><small class="controls__note">The UI sets the creation toggle; the script body also sets EnableGroupCreation and GroupCreationAllowedGroupId (allowed creators) in Group.Unified. Affects all group-based services. Needs Microsoft Entra ID P1 or P2.</small></td><td data-label="Admin UI"><strong>Microsoft Entra admin center</strong><br>Microsoft Entra ID › All groups › Groups › General › Users can create Microsoft 365 groups in Azure portals, API or PowerShell <a href="https://learn.microsoft.com/entra/identity/users/groups-self-service-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-MgBetaDirectorySetting -DirectorySettingId $settingsObjectID -BodyParameter $params</code> <a href="https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for immersive templates and Collections separate from immersive events</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no such setting at the time of writing (December 2026); use the events policy in row 1.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
 - The events policy decides who can schedule immersive events, which is where templates are saved and used. Microsoft does not say whether turning **Immersive events** off also removes access to Collections a user already belongs to.
-- Collection membership is managed by each Collection's owners in the Events app (**Manage** > **View Immersive Collections**, then **Add people** under **Members**), not in an admin centre.
+- Collection membership is managed by each Collection's owners in the Events app (Teams desktop > Events app > **Manage** > **View Immersive Collections** > collection > **Members** > **Add people**), not in an admin centre.
 - The group-creation restriction affects every service that relies on groups, including Microsoft Teams, Outlook, SharePoint and Planner, and the page says it can't prevent members of certain roles, such as Teams Service Administrator, from creating groups. Microsoft Entra ID also has a setting labelled "Users can create Microsoft 365 groups in Azure portals, API or PowerShell", which its page describes in those terms.
 
 ## Open questions
@@ -193,13 +198,8 @@ cost: Low. Immersive events need a commercial Teams licence such as Teams Enterp
 impact: Low. Only event organisers who choose to build immersive templates, and the people they add to a Collection, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[1].ui; rendered controls table / absence: Microsoft has not documented an admin UI for controlling Microsoft 365 group creation. | Found: Select Microsoft Entra ID. Select All groups > Groups, and then select General settings. ... Set Users can create Microsoft 365 groups in Azure portals, API or PowerShell to Yes or No. | Fix: Replace controls[1].ui=null with surface 'Microsoft Entra admin center', path 'Microsoft Entra ID > All groups > Groups > General > Users can create Microsoft 365 groups in Azure portals, API or PowerShell', docs 'https://learn.microsoft.com/entra/identity/users/groups-self-service-management'. Add to the existing note: 'The UI controls the creation toggle; the documented script also sets the allowed-creators exception group through GroupCreationAllowedGroupId.' Make the same correction in the rendered table. | Source: https://learn.microsoft.com/entra/identity/users/groups-self-service-management
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; rendered controls table / command: Set-CsTeamsEventsPolicy -Identity <policy name> -ImmersiveEvents Disabled prevents organisers with that policy creating immersive events. | Found: To prevent organizers with this policy from creating immersive, use the following script: Set-CsTeamsEventsPolicy -Identity <policy name> -ImmersiveEvents Disabled | Fix: Keep the call. Add to row 1's note: 'The Plan page explicitly documents Disabled; the cmdlet reference currently lists only Enabled under possible values for -ImmersiveEvents.' Both https://learn.microsoft.com/microsoftteams/immersive-events and https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy were checked. | Source: https://learn.microsoft.com/microsoftteams/immersive-events
-- [supported, minor] Governance controls: Collection membership path / admin-path: Collection owners manage membership in Events through Manage > View Immersive Collections, then Add people under Members. | Found: Select Manage, then scroll down and select View Immersive Collections. ... Open the Collection, and then select Add people under Members. | Fix: Write the full documented route as 'Teams desktop > Events app > Manage > View Immersive Collections > collection > Members > Add people'. The omitted Collection selection is a permitted item-selection omission, not a blocker. | Source: https://learn.microsoft.com/microsoftteams/teams-immersive-collections
-- [contradicted, minor] Governance guidance: At rollout, sensitivity-label instruction / consistency: The checklist instructs organisers which Collection sensitivity label to choose, but the controls table has no corresponding row. | Found: Tell organisers which sensitivity label to choose when they create a Collection. | Controls cover immersive-event scheduling, group creation and a separate-switch absence, but not sensitivity-label selection. | Fix: Remove the checklist bullet 'Tell organisers which sensitivity label to choose when they create a Collection.' Do not add a control row in this correction.
-- [contradicted, minor] Governance guidance: After rollout, member-list review / consistency: The checklist tells Collection owners to review membership, but membership has no row in the controls table. | Found: Ask Collection owners to review their member lists after each event programme. | The controls table has no Collection-membership row. | Fix: Remove the checklist bullet 'Ask Collection owners to review their member lists after each event programme.' Do not add a control row in this correction.
+- [supported, minor] controls[1].note; Governance controls: row 2 note / licensing: The group-creation control note gives Entra ID P1 or P2 as the licensing requirement. | Found: To manage who creates groups, the following people need Microsoft Entra ID P1 or P2 licenses or Microsoft Entra Basic Education (EDU) licenses assigned to them: | Fix: Replace 'Needs Microsoft Entra ID P1 or P2.' in both copies of the row note with 'The configuring admin and allowed creators need Microsoft Entra ID P1 or P2 or Microsoft Entra Basic Education licences.' This matches the body and https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups; the omitted Education alternative does not change licensing for this feature's commercial-only audience. | Source: https://learn.microsoft.com/microsoft-365/solutions/manage-creation-of-groups
 -->

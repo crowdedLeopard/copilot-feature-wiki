@@ -140,15 +140,17 @@ changes:
     note: "Noted that Microsoft does not support production use of the beta agent block API, and aligned the target and preview dates with the roadmap record (January CY2027, December CY2026)."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 91 statements confirmed"
 version: 6
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 91
+  confirmed: 91
   unconfirmed: 0
   contradicted: 0
   attempts: 0

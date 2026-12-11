@@ -14,7 +14,7 @@ previewDate: "April CY2026"
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "on"
+defaultState: "unknown"
 action: "none"
 licensing:
   model: "included"
@@ -63,19 +63,23 @@ changes:
     note: "New briefing: desktop Outlook fix for disallowed and failed email reactions, with the mail flow rule that sets the x-ms-reactions header."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 32 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: default state set to unknown, as Microsoft has not stated how the fix is activated; removed unsupported statements about the change's data access and further client actions."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 29
-  unconfirmed: 3
+  claims: 41
+  confirmed: 41
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "d222cb345f61a0427be7b21bcfb00f01"
+  attempts: 0
+  hash: "7c92a5d455a7c86de219688ccf3039a3"
 ---
 
 ## What's changing
@@ -90,18 +94,18 @@ The roadmap item is **Launched**, with a preview date of April CY2026 and a targ
 
 Organisations that disallow reactions on certain mail (announcements, mail from external senders, large distribution lists) rely on Exchange Online to refuse reactions, and Microsoft notes that clients without the greyed-out behaviour might still display reaction controls. The roadmap item says a failed reaction will no longer remain on screen, so desktop users stop seeing a reaction that was never recorded. This brings the desktop client into line with what Exchange Online enforces and should remove a source of confusion and helpdesk calls.
 
-If nobody acts, the fix arrives with the client and nothing about enforcement changes: which emails disallow reactions is still decided by senders and by any mail flow rule you run. Expect no change for clients that the Learn page already lists as honouring the header.
+Microsoft has not stated the activation requirements for this client fix. Exchange Online enforces the reactions header independently of the client display. Expect no change for clients that the Learn page already lists as honouring the header.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the roadmap item describes how the client displays reactions and reads nothing new.
+- The roadmap describes a display change: the Reactions button is greyed out on emails that disallow reactions.
 
 **Security & identity**
 - No change: reactions on disallowed emails are refused by Exchange Online at the service layer whether or not the client greys out the button.
 
 **Autonomy & actions**
-- No change: the client undoes its own on-screen reaction when the attempt fails; it takes no other action.
+- No change: the client undoes its own on-screen reaction when the attempt fails.
 
 **Change & support**
 - Users on the desktop client will see the **Reactions** button greyed out on emails that disallow reactions, which may prompt questions where a mail flow rule adds the header to large groups of mail.
@@ -156,12 +160,4 @@ The mail flow rule decides which emails disallow reactions; this change only alt
 risk: Low. The change corrects what the desktop client shows; Exchange Online already blocks reactions on emails marked x-ms-reactions: disallow, whatever the client displays.
 cost: Low. It comes with the Outlook desktop app, which needs a plan that includes the desktop Microsoft 365 apps; no separate licence or meter is published for this change. The only cost is a short note to the helpdesk.
 impact: Low. Desktop users notice it only when they open an email that disallows reactions or when a reaction fails to save.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters / default: The fix is on by default and arrives with the client if no administrator acts. | Found: Searched: Outlook 558442 disallowed failed reactions desktop automatic rollout default client version; "Outlook" "disallowed" "reactions" "default". Opened reactions page; read roadmap record. Neither states automatic activation or the absence of an enabling step for this fix. | Fix: Set defaultState to "unknown". Replace "If nobody acts, the fix arrives with the client and nothing about enforcement changes: which emails disallow reactions is still decided by senders and by any mail flow rule you run." with "Microsoft has not stated the activation requirements for this client fix. Exchange Online enforces the reactions header independently of the client display."
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The change reads no new data. | Found: Searched: Outlook improved handling disallowed failed reactions data access reads actions client. Opened Use the x-ms-reactions header to disallow reactions in Outlook; read roadmap record. They describe the UI and header enforcement, not the fix's data access. | Fix: Replace the Data exposure bullet with "The roadmap describes a display change: the Reactions button is greyed out on emails that disallow reactions."
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The client takes no other action beyond undoing the on-screen failed reaction. | Found: Searched: Outlook improved handling disallowed failed reactions data access reads actions client. Opened reactions header page; read roadmap record. The record says the local update is undone but does not state that no other action occurs. | Fix: Remove "; it takes no other action" from the Autonomy & actions bullet.
 -->

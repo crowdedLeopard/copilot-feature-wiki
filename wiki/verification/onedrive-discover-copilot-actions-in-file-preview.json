@@ -5,27 +5,503 @@
   "status": "held",
   "date": "2026-12-11",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 0,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-12-11",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "3 blocking findings (claims 28, 33, 35)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 0
+    "claims": 39,
+    "confirmed": 35,
+    "unconfirmed": 1,
+    "contradicted": 3,
+    "blocker": 3,
+    "major": 1,
+    "minor": 2
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Hold: the briefing overlooks Microsoft's documented licensing and per-user service-plan control for Copilot in OneDrive. It also describes response storage as undocumented even though Microsoft's Copilot privacy documentation covers stored prompts and responses. The roadmap facts and release-note description match, and no separate switch for these suggested prompts was found.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is April CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"April CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products; title; summary; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap describes file preview in both OneDrive and SharePoint.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "See what Copilot can do the moment you preview a file in OneDrive or SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "Scope: Clouds",
+      "type": "record",
+      "claim": "US Government clouds are not listed in the roadmap record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk and impact",
+      "type": "behaviour",
+      "claim": "Suggested Copilot prompts appear beside the Copilot button when users preview a file.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "When previewing a file, users now see suggested Copilot prompts—such as summarizing documents or generating FAQs—next to the Copilot button.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The ready-to-use prompts help users summarise documents without writing a prompt.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ready-to-use prompts appear alongside the Copilot button, helping you summarize documents, generate FAQs, and more — all without writing a single prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Governance guidance; rationale: risk",
+      "type": "record",
+      "claim": "The ready-to-use prompts help users generate FAQs without writing a prompt.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Ready-to-use prompts appear alongside the Copilot button, helping you summarize documents, generate FAQs, and more — all without writing a single prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; Why it matters; Risk assessment: Change & support",
+      "type": "default",
+      "claim": "The suggested prompts are on when eligible users preview files, without a separate admin enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Users can now see ready‑to‑use Copilot actions directly when previewing files in OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing: second paragraph",
+      "type": "behaviour",
+      "claim": "The release notes call the Web change Discover Copilot actions in OneDrive file preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Discover Copilot actions in OneDrive file preview [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "date",
+      "claim": "The suggested-prompts entry is in the May 19, 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes#may-19,-2026",
+      "quote": "May 19, 2026\nOneDrive\nDiscover Copilot actions in OneDrive file preview [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The release note gives selecting a suggested summary prompt on a previewed document as an example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Preview a document and select a suggested summary prompt.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance",
+      "type": "behaviour",
+      "claim": "The release note gives generating FAQs from a policy or procedure file as an example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Generate FAQs from a policy or procedure file.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "The release note gives extracting key points from a PDF as an example.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Use a suggested prompt to extract key points from a PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope; Open questions",
+      "type": "behaviour",
+      "claim": "The suggested-prompts release-note entry names OneDrive, not SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Users can now see ready‑to‑use Copilot actions directly when previewing files in OneDrive.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing: third paragraph",
+      "type": "date",
+      "claim": "The floating Copilot icon change is listed in the July 29, 2026 release notes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes#july-29,-2026",
+      "quote": "July 29, 2026\nFloating Copilot icon in File Previewer for OneDrive [Web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The floating Copilot icon is a separate change with roadmap ID 513432.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Floating Copilot icon in File Previewer for OneDrive [Web]\nRoadmap ID: 513432",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing: third paragraph",
+      "type": "behaviour",
+      "claim": "The floating-button change moves the Copilot button from the command bar to the bottom-right corner of the OneDrive and SharePoint file previewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "The file previewer in OneDrive and SharePoint now shows a floating Copilot button at the bottom right corner instead of the command bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The floating-button change offers prompts tailored to the file type.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "This button offers prompts tailored to the file type and quick access to Copilot chat.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft says it introduced suggested prompts because many users are unsure what to ask Copilot.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Many users are unsure what to ask Copilot. Suggested prompts help them get started without writing their own.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "The prompts put common requests one click away for any file someone can preview.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: OneDrive Copilot file preview any file. Read release notes, Get started with Copilot in OneDrive and its FAQ; none says suggested actions are available for every previewable file.",
+      "severity": "major",
+      "fix": "Replace 'the prompts put common requests one click away for any file someone can preview' with 'the prompts help users get started without writing their own requests'."
+    },
+    {
+      "n": 25,
+      "where": "controls[0] (ui and api null); summary; Why it matters; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No dedicated admin UI setting or automation operation is documented to hide these suggested prompts separately from Copilot.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive SharePoint disable suggested Copilot prompts file preview admin PowerShell Graph; OneDrive file preview suggested Copilot prompts Microsoft Graph hide disable PowerShell. Read release notes, Set-SPOTenant, OneDrive getting-started and FAQ pages; no prompt-only switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "Neither the roadmap record nor this release-note entry describes a new permission, connection or identity for the suggested prompts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive suggested Copilot prompts file preview admin role identity permission. Read the full roadmap description and May 19 release-note entry; neither describes a new permission, connection or identity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The release-note examples describe user-selected prompts rather than autonomous file actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/copilot/release-notes",
+      "quote": "Preview a document and select a suggested summary prompt.\nGenerate FAQs from a policy or procedure file.\nUse a suggested prompt to extract key points from a PDF.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Data exposure; Open questions: output location",
+      "type": "absence",
+      "claim": "Microsoft has not documented where a generated summary or FAQ is kept.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy",
+      "quote": "The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response.",
+      "severity": "blocker",
+      "fix": "Replace 'Microsoft has not documented where a generated summary or FAQ is kept' with 'Microsoft documents that prompts and responses are stored as Copilot activity history'. Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. Keep only the narrower open question about whether these actions also create a new file."
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model and notes; changes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Licensing is unknown because no licence specific to these suggested prompts has been published.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d",
+      "quote": "You need a Microsoft 365 Copilot license to use Copilot in OneDrive and SharePoint.",
+      "severity": "minor",
+      "fix": "Set licensing.model to 'included' and replace the notes with 'Microsoft documents a Microsoft 365 Copilot licence as a prerequisite for using Copilot in OneDrive and SharePoint. No separate entitlement for these suggested prompts is documented.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. Use that same distinction in Cost and licensing, the change note and the cost rationale."
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "The roadmap description and suggested-prompts release-note entry name no licence, meter or charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot in OneDrive license Microsoft 365 Copilot file preview. Read the complete roadmap description and May 19 suggested-prompts entry in Microsoft 365 Copilot release notes; neither entry specifies licensing, metering or a charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The cited service description lists Copilot in SharePoint and SharePoint agents under Copilot in SharePoint & OneDrive, but no separate row for Copilot in OneDrive or the file previewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+      "quote": "Copilot in SharePoint & OneDrive\nCopilot in SharePoint\nSharePoint agents",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; Governance guidance: Before rollout; Open questions: licensing",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly published whether users without a Microsoft 365 Copilot licence can see these suggested prompts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot in OneDrive license Microsoft 365 Copilot file preview. Read release notes, service description, Copilot licensing, OneDrive getting-started and FAQ pages. They document licensed use, not whether unlicensed users see these particular suggestions.",
+      "severity": "minor",
+      "fix": "After the visibility question, add 'Microsoft does document that using Copilot in OneDrive and SharePoint requires a Microsoft 365 Copilot licence.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. Keep the question specifically about visibility, not entitlement to use Copilot."
+    },
+    {
+      "n": 33,
+      "where": "Scope: Users",
+      "type": "licensing",
+      "claim": "The licence that brings the Copilot button and prompts is not yet published.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947",
+      "quote": "Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users.",
+      "severity": "blocker",
+      "fix": "Replace 'The licence that brings the button and prompts is not yet published' with 'Microsoft documents a Microsoft 365 Copilot licence for using Copilot in OneDrive and SharePoint; whether unlicensed users see these particular suggestions is not explicitly stated.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d."
+    },
+    {
+      "n": 34,
+      "where": "Scope: Roles; Governance controls",
+      "type": "absence",
+      "claim": "No admin role is documented for a setting specific to these suggested prompts.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OneDrive suggested Copilot prompts file preview admin role identity permission. Read release notes, Set-SPOTenant, OneDrive getting-started and FAQ pages. No prompt-specific administrative operation or required role was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment: Change & support",
+      "type": "applicability",
+      "claim": "Because no admin setting for the prompts is documented, the service desk cannot offer to hide them for one user or one site.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947",
+      "quote": "Copilot in OneDrive can be disabled in your service plan by your administrator by unchecking Microsoft Copilot for SharePoint from the Microsoft 365 admin center > Turn apps and services on or off.",
+      "severity": "blocker",
+      "fix": "Replace the bullet with 'No setting specifically for these suggested prompts is documented. Microsoft documents disabling Copilot through the Microsoft Copilot for SharePoint service plan; that disables Copilot in both OneDrive and SharePoint, not just the suggestions.' Cite https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947. Per-user service access is documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users under 'Change the apps and services a user has access to'."
+    },
+    {
+      "n": 36,
+      "where": "Governance controls: Set-SPOTenant explanation",
+      "type": "command",
+      "claim": "Set-SPOTenant has a FilePreviewAllowedDomainList parameter governing the file-preview domain allow list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Set-SPOTenant -IsFilePreviewDomainRestrictionEnabled $true -FilePreviewAllowedDomainList \"contoso.com,fabrikam.com\"\nThis example restricts file preview to the specified domains.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Governance controls: Set-SPOTenant explanation",
+      "type": "command",
+      "claim": "Set-SPOTenant has an IsFilePreviewDomainRestrictionEnabled parameter controlling enforcement of the file-preview domain allow list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "Enables or disables enforcement of the file preview domain allow list defined by FilePreviewAllowedDomainList.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls: Set-SPOTenant explanation",
+      "type": "applicability",
+      "claim": "Those file-preview parameters govern content-loading domains, not a Copilot prompt setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "This example disables the file preview domain restriction. The previously configured allow list is retained but ignored, so the file preview viewer can load content from any domain.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: cost; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No direct charge or meter specific to displaying these suggested prompts is published in the sources; the briefing's low cost estimate concerns communication and support time.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Copilot OneDrive suggested prompts file preview license admin disable settings summary FAQ output; Copilot in OneDrive license Microsoft 365 Copilot file preview. Read roadmap, release notes, service description and OneDrive prerequisites; no prompt-display price or meter found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T14:12:41.857Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=559481",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/copilot/release-notes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/microsoft-365-copilot",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

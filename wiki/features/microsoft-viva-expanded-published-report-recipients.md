@@ -111,19 +111,23 @@ changes:
     note: "New briefing: the Expanded publish report recipients setting, on by default, and the policies, role and audit events that govern publishing."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 61 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the policy-timing risk: feature access policy changes can take up to 24 hours, so do not assume immediate enforcement; removed the checklist step on reviewing the Publish reports page."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 60
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "0135fb9cc39820411e2985a1a3b6613a"
+  contradicted: 0
+  attempts: 0
+  hash: "adfb4af46a753688b6c6e1e611de89c4"
 ---
 
 ## What's changing
@@ -155,7 +159,7 @@ If nobody acts, the default on the Publish reports page applies: analysts can pu
 
 **Change & support**
 - Recipients receive an email; a mail-enabled security group is notified only if it allows external senders, which is set in the Exchange admin center.
-- Feature access policy changes take effect for users within 24 hours, so a change made today does not stop a publish made this afternoon.
+- Feature access policy changes can take up to 24 hours to take effect; do not assume immediate enforcement.
 
 ## Cost and licensing
 
@@ -186,7 +190,6 @@ The [Publish reports page](https://learn.microsoft.com/viva/insights/advanced/an
 
 ### After rollout
 - Search the audit log for the PublishReport and RemovedPublishedReport operations to see who published or withdrew a report.
-- Review the Publish reports page in the Viva Insights web app, which lists all publishes from the past year, and remove any that reached the wrong audience.
 - Tell the service desk that recipients without Viva Insights access see only the Reports and Contact admin tabs.
 
 ## Governance controls
@@ -220,14 +223,4 @@ The [Publish reports page](https://learn.microsoft.com/viva/insights/advanced/an
 risk: Medium. Report data can now reach any individual or security group an analyst picks, on by default, but a feature access policy turns the expansion off and publishing is audited.
 cost: Low. Publishing sits inside Viva Insights advanced analysis licensing the tenant already holds; the cost is admin time to set policies and answer recipients.
 impact: Medium. Insights Analysts and the leaders and groups they publish to notice; most users see nothing unless a report is sent to them.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Change & support / behaviour: A policy change made today does not stop a publish made this afternoon. | Found: Changes to policies can take up to 24 hours to go into effect for most features. | Fix: Replace the Change & support bullet with: 'Feature access policy changes can take up to 24 hours to take effect; do not assume immediate enforcement.' The documented maximum does not guarantee that publishing remains possible for the rest of the day. | Source: https://learn.microsoft.com/viva/feature-access-management
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Risk assessment; rationale: risk / behaviour: Analysts can publish Viva Insights Power BI reports to individuals and security groups across the organisation. | Found: By default this feature is on, meaning analysts can publish them to individuals and security groups in the organization. | Fix: Retain the cited feature description, but add: 'Microsoft's Reports page documentation also says analyst publishing remains within assigned partitions and recipients do not gain access outside existing permissions; its relationship to expanded recipients needs clarification.' Cite https://learn.microsoft.com/viva/insights/advanced/analyst/reports-page alongside the Publish reports page. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports
-- [supported, minor] Governance guidance: After rollout / behaviour: The Publish reports page lists all publishes from the past year. | Found: This page displays all the publishes within the past year from the partition, regardless of their state. | Fix: Replace 'which lists all publishes from the past year' with 'which lists publishes from the past year from the partition, regardless of state'. Do not imply that this landing page is a tenant-wide inventory. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports
-- [supported, minor] Governance guidance: After rollout / behaviour: Administrators can review the Publish reports landing page and remove unwanted publishes, as the checklist instructs. | Found: From this page, you can publish a new custom report, view your publishes, and remove existing publishes. | Fix: The After rollout checklist bullet beginning 'Review the Publish reports page' has no corresponding publish-review/removal control row; the audit-search row is a different control. Remove this checklist bullet rather than adding an unchecked control row. | Source: https://learn.microsoft.com/viva/insights/advanced/analyst/publish-reports
 -->

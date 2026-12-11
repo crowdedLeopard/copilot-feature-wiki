@@ -96,15 +96,17 @@ changes:
     note: "Corrected after the independent check: removed the Before rollout step on agent identity, which had no controls-table row; the roadmap target date now reads January CY2027 as the record gives it."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 92 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 86 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-11"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 92
-  confirmed: 92
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -208,7 +210,7 @@ cost: Variable. The agent consumes Security Compute Units (SCUs) and Learn says 
 impact: Medium. Security analysts and insider risk investigators who work Insider Risk Management alerts in Defender will notice; other users do not.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] Risk assessment: Security & identity / behaviour: The get-started article says agents run in the security context of the last user who saved their configuration. | Found: Agents run in the security context of the last user that saved the agent configuration. | Fix: After the identity discussion, add: "Microsoft's agent catalogue instead describes the IRM agent as running as the administrator who turned it on (https://learn.microsoft.com/purview/copilot-in-purview-agents#available-agents); the get-started article says the last user who saved the configuration." | Source: https://learn.microsoft.com/purview/copilot-in-purview-triage-irm-agent-get-started

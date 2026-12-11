@@ -102,15 +102,17 @@ changes:
     note: "Corrected the anonymisation description: pseudonyms apply in Insider Risk Management subject to documented exceptions, and Triage Agent dashboard alerts show usernames even with the setting on."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 70 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 75 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 70
-  confirmed: 68
+  claims: 75
+  confirmed: 73
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -205,9 +207,9 @@ cost: Low. Insider Risk Management is included in the licences the Microsoft Pur
 impact: Low. Only Insider Risk Management analysts and investigators see the change; end users notice nothing.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: impact / behaviour: Only Insider Risk Management analysts and investigators see the change. | Found: Searched: Insider Risk Management AI interaction messages anonymized users roles enable setting; "Insider Risk Management" "end users" "messages". Read roadmap, permissions, activities and content explorer. None establishes an exclusive audience for this new message view. | Fix: Replace 'Only Insider Risk Management analysts and investigators see the change' with 'The roadmap describes this as an investigation capability for analysts.' The original sentence asserts an exclusive affected audience, not a documented role-group permission.
-- [unsupported, minor] rationale: impact / behaviour: End users notice nothing from this change. | Found: Searched: "Insider Risk Management" "end users" "messages". Read roadmap, permissions, activities, privacy and returned policy-template excerpts. None states that this message-view change has no end-user-visible effects. | Fix: Remove 'end users notice nothing' from the impact rationale. Retain the description of the documented investigation-workflow audience without asserting an undocumented absence of end-user effects.
+- [unsupported, minor] rationale: impact / behaviour: Only Insider Risk Management analysts and investigators see the change. | Found: Searched: Insider Risk Management AI interaction messages anonymized users view prompts responses role setting enable; "Insider Risk Management" "AI" "message" "Investigators". Read roadmap, permissions, activities and content explorer excerpts; none establishes this exclusive affected audience. | Fix: Replace 'Only Insider Risk Management analysts and investigators see the change' with 'The roadmap describes this as an investigation capability for analysts.'
+- [unsupported, minor] rationale: impact / behaviour: End users notice nothing from this change. | Found: Searched: "Insider Risk Management" "end users" "messages". Read roadmap, activities, privacy, permissions and returned policy-template excerpts; none states that this message-view change has no end-user-visible effects. | Fix: Remove 'end users notice nothing' from the impact rationale.
 -->

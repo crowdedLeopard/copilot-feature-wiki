@@ -15,7 +15,7 @@ risk: "low"
 cost: "low"
 impact: "low"
 defaultState: "user-opt-in"
-action: "prepare"
+action: "review"
 licensing:
   model: "included"
   notes: "Microsoft's Copilot overview says users without the Microsoft 365 Copilot add-on can use Copilot in Word (Basic) and add-on holders get the full experience (Premium). Which tier includes audio overview and its voice questions is not yet published."
@@ -59,13 +59,13 @@ controls:
     scope: "user"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
+      path: "Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork"
       docs: "https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about"
     api:
       kind: "powershell"
       call: "New-DLPComplianceRule -Name \"Copilot Rule\" -Policy \"Copilot Policy\" -AdvancedRule $advrule -RestrictAccess @(@{setting=\"ExcludeContentProcessing\";value=\"Block\"})"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps"
-    note: "In the rule, the Content contains > Sensitivity labels condition picks the labels. Microsoft lists Copilot in Word among the experiences covered. Security & Compliance PowerShell."
+    note: "Your tenant must have an E5 license to configure the rule's Content contains > Sensitivity labels condition for this location. Microsoft lists Copilot in Word among the experiences covered. Security & Compliance PowerShell."
   - governs: "A switch for voice questions in Word's audio overview alone"
     scope: "tenant"
     ui: null
@@ -73,7 +73,7 @@ controls:
     note: "Not documented in the Microsoft 365 admin center Copilot settings or the Graph Copilot admin settings at the time of writing (December 2026)."
 confidence: "medium"
 created: "2026-12-04"
-updated: "2026-12-04"
+updated: "2026-12-11"
 roadmapModified: "2026-05-29T22:30:02"
 changes:
   - date: "2026-12-04"
@@ -82,19 +82,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the sensitivity-label DLP control now notes it needs an E5 tenant licence and its Purview path includes the Locations step; action is now review; the risk rationale was narrowed and an unsupported browser checklist item removed."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 41
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "00e6a37a0886db8b3082ab6a842fe8cb"
+  claims: 40
+  confirmed: 39
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "a6aef74463d41bc930fdab37bccec87a"
 ---
 
 ## What's changing
@@ -114,7 +118,7 @@ For compliance teams, the useful question is whether existing Copilot data contr
 ## Risk assessment
 
 **Data exposure**
-- Questions are about the content of the document being summarised, per the release notes. Labelled files can be excluded from Copilot in Word processing with a Purview DLP rule (controls table, row 1); how an audio overview treats an excluded file is not described.
+- Questions are about the content of the document being summarised, per the release notes. Labelled files can be excluded from Copilot in Word processing with a Purview DLP rule, which needs an E5 licence for the tenant (controls table, row 1); how an audio overview treats an excluded file is not described.
 
 **Security & identity**
 - No change to identity or permissions is described in the release notes.
@@ -130,6 +134,7 @@ For compliance teams, the useful question is whether existing Copilot data contr
 
 - **Licence.** Microsoft's [Copilot overview](https://learn.microsoft.com/copilot/plan/copilot-overview) describes three tiers: Copilot Chat (Basic) users don't have access to Copilot in Word; Microsoft 365 Copilot (Basic) users don't have the add-on licence but can use Copilot in Word; Microsoft 365 Copilot (Premium) users have the add-on with the full experience of Copilot in Word. The page notes that some features are subject to fair use limits. Which tier includes audio overview and its voice questions is not yet published.
 - **Meter.** Microsoft publishes no meter or per-use charge for this feature at the time of writing (December 2026).
+- **DLP control prerequisite.** Microsoft's [Purview DLP for Copilot page](https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about) says the tenant must have an E5 licence to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location. This applies to the DLP control in the controls table (row 1).
 - **Indirect costs.** User communication and help desk time for microphone and audio questions.
 
 ## Scope
@@ -144,8 +149,7 @@ For compliance teams, the useful question is whether existing Copilot data contr
 
 ### Before rollout
 - Tell Word for the web users that they can unmute during an audio overview and ask questions aloud, and suggest headphones and a private space for confidential documents.
-- Check which sensitivity labels your Purview DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes from Copilot processing (controls table, row 1).
-- Confirm with your browser team that microphone prompts for Word on the web are allowed where you want users to speak to Copilot.
+- Check which sensitivity labels your Purview DLP policy for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location excludes from Copilot processing (controls table, row 1); configuring that condition needs an E5 licence for the tenant.
 
 ### At rollout
 - Test an audio overview on a document carrying a label your DLP rule excludes, and record what the voice questions return.
@@ -161,7 +165,7 @@ For compliance teams, the useful question is whether existing Copilot data contr
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word</strong><br><small>User</small><br><small class="controls__note">In the rule, the Content contains &gt; Sensitivity labels condition picks the labels. Microsoft lists Copilot in Word among the experiences covered. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether files with chosen sensitivity labels are excluded from processing by Copilot, including Copilot in Word</strong><br><small>User</small><br><small class="controls__note">Your tenant must have an E5 license to configure the rule's Content contains &gt; Sensitivity labels condition for this location. Microsoft lists Copilot in Word among the experiences covered. Security &amp; Compliance PowerShell.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Data Loss Prevention › Policies › Create policy › Custom › Custom policy › Locations › Microsoft Copilot, Copilot Chat, and Copilot Cowork <a href="https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-DLPComplianceRule -Name &quot;Copilot Rule&quot; -Policy &quot;Copilot Policy&quot; -AdvancedRule $advrule -RestrictAccess @(@{setting=&quot;ExcludeContentProcessing&quot;;value=&quot;Block&quot;})</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/new-dlpcompliancepolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>A switch for voice questions in Word's audio overview alone</strong><br><small>Tenant</small><br><small class="controls__note">Not documented in the Microsoft 365 admin center Copilot settings or the Graph Copilot admin settings at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
@@ -179,7 +183,7 @@ For compliance teams, the useful question is whether existing Copilot data contr
 - Which languages do voice questions support, and will the feature reach Word on Windows, Mac or mobile?
 
 <!-- rationale
-risk: Low. Each user chooses to unmute and ask about the document they already have open in Word, so the feature works inside the Copilot in Word experience users already have rather than reaching new data.
+risk: Low. The documented workflow is for a user to generate an audio overview, unmute and ask a question related to the document content.
 cost: Low. Microsoft publishes no separate charge or meter for this feature, and which Copilot licence tier includes it is not yet published; the known cost is telling users about it.
 impact: Low. Only people who generate an audio overview in Word for the web and choose to unmute and speak will notice it.
 -->
@@ -187,10 +191,7 @@ impact: Low. Only people who generate an audio overview in Word for the web and 
 <!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Risk assessment: Data exposure; Governance guidance / applicability: Administrators can use the recommended sensitivity-label DLP rule to exclude labelled files from Copilot in Word processing. | Found: Your tenant must have an E5 license to configure the following DLP controls for the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** policy location: - **Content contains** > **Sensitivity labels**, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Retain the DLP control, but qualify controls[0].note, the rendered note, and the Cost and licensing section with: 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location.' This is a prerequisite for the recommended control, not a stated licence requirement for voice questions. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, blocker] Why it matters: second paragraph; Risk assessment: Data exposure; Open questions: DLP / absence: Microsoft does not describe label-based DLP behaviour for an audio overview of an excluded Word file, leaving whether it stops processing open. | Found: When a file is open in Word, Excel, or PowerPoint and has a sensitivity label for which DLP policy is configured to prevent processing by Microsoft 365 Copilot and Copilot Chat, the skills in these apps are disabled. | Fix: Replace the DLP uncertainty in Why it matters and Risk assessment with: 'Microsoft documents that label-based DLP disables Copilot skills in an open Word file whose label is excluded from processing. The policy is evaluated at file open; a label applied mid-session takes effect the next time the file is opened.' Cite the existing Purview DLP source. Remove the open question asking whether excluded file content is protected in audio overviews; retain testing advice as validation of the user experience, not uncertainty over the policy's documented reach. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: rendered table / admin-path: The printed Purview route reaches the Copilot DLP policy location. | Found: Go to **Data Loss Prevention** > **Policies** and select **+ Create policy**. Select the **Custom** template, then **Custom policy**. On the **Locations** page, set the **Microsoft Copilot, Copilot Chat, and Copilot Cowork** location to on. | Fix: Set controls[0].ui.path and the rendered route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork'. Add to the note: 'This route reaches the policy location; in the rule, use Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [unsupported, minor] rationale: risk / behaviour: The voice feature does not reach new data beyond the document the user already has open. | Found: Searched: Word audio overview questions data sources document only. Read the 523206 release-note entry and Copilot privacy page. Asking a question related to document content does not establish an exclusive data-source boundary. | Fix: Replace the risk rationale with: 'Low. The documented workflow is for a user to generate an audio overview, unmute and ask a question related to the document content.' Remove the assertion that the feature does not reach new data.
-- [contradicted, minor] front matter: action / consistency: The prepare action rating fits this optional voice capability. | Found: action: "prepare"; defaultState: "user-opt-in"; "The user opts in each time"; "Only people who generate an audio overview ... and choose to unmute and speak will notice it." | Fix: Set action to 'review': this optional capability requires the listener to choose it, and no source states that existing document behaviour changes without that choice.
-- [contradicted, minor] Governance guidance: Before rollout, microphone-prompts bullet / consistency: The control the checklist asks the browser team to check appears in the controls table. | Found: "Confirm with your browser team that microphone prompts for Word on the web are allowed"; the controls table contains only a Copilot DLP row and the missing feature-specific switch. | Fix: Remove the Before rollout bullet beginning 'Confirm with your browser team'. It asks readers to check a browser control that has no controls-table row; do not add an unverified control as part of this correction.
+- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The printed Purview route reaches the Copilot policy location used for label-based DLP. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path reaches the correct location but stops before the label control. Extend it to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels', retaining the existing documentation URL. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

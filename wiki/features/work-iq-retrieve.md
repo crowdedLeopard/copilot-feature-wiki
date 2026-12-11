@@ -108,15 +108,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 79 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 76 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 76
-  confirmed: 75
+  claims: 78
+  confirmed: 77
   unconfirmed: 0
   contradicted: 1
   attempts: 0
@@ -223,10 +225,10 @@ cost: Variable. Work IQ API usage consumes Copilot Credits through usage-based b
 impact: Low. The tool is called by developers' agents and apps through the Work IQ MCP endpoint; admins and the people building agents notice first, and end users only through agents that use it.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: Results carry sensitivity-label metadata. | Found: `sensitivityLabel` | object | Sensitivity-label metadata for the source, when available. | Fix: Replace 'Results carry source metadata including sensitivity labels and a `contentProtection` value.' with 'Results can carry sensitivity-label metadata and a `contentProtection` value when available.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve
+- [supported, minor] Risk assessment: Data exposure / behaviour: Results carry source metadata including sensitivity labels. | Found: `sensitivityLabel` | object | Sensitivity-label metadata for the source, when available. | Fix: Replace 'Results carry source metadata including sensitivity labels and a `contentProtection` value.' with 'Results can carry sensitivity-label metadata and a `contentProtection` value when available.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve
 - [supported, minor] Risk assessment: Data exposure / behaviour: Results carry a contentProtection value. | Found: `contentProtection` | string | The content-protection evaluation result, when available. | Fix: Replace 'Results carry source metadata including sensitivity labels and a `contentProtection` value.' with 'Results can carry sensitivity-label metadata and a `contentProtection` value when available.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/retrieve
-- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instructions to check service coverage and Auto-apply new services have corresponding control rows. | Found: Check which spending policies already include Work IQ API, and whether Auto-apply new services is on for them. ... Table: Whether Work IQ MCP tools ... are allowed; Monthly Copilot Credit limits for a spending policy covering Work IQ API. | Fix: Remove the first Before rollout checklist bullet, which instructs readers to check policy service membership and Auto-apply new services; neither has a corresponding control row. Retain the existing explanatory Cost and licensing paragraph. Do not add a control row.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The checklist's instruction to check policy service membership and Auto-apply new services has corresponding control rows. | Found: Check which spending policies already include Work IQ API, and whether Auto-apply new services is on for them. ... Controls: Whether Work IQ MCP tools ... are allowed; Monthly Copilot Credit limits for a spending policy covering Work IQ API. | Fix: Remove the first Before rollout checklist bullet, which tells readers to check policy service membership and Auto-apply new services. Neither has a corresponding control row. Retain the Cost and licensing explanation; do not add a control row.
 -->

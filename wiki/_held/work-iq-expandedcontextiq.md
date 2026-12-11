@@ -108,18 +108,20 @@ changes:
     note: "Corrected after verification: the governance notes now state that blocking restricts an agent's use across the organisation, and the cost rationale now agrees with the cost section on existing agent billing rules."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 80 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 79 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 5
 verification:
-  status: "verified"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 80
+  claims: 79
+  confirmed: 78
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "e3d4ac892c85622b10f5b142300d7317"
 ---
 
@@ -220,4 +222,12 @@ Business Applications in Work IQ has its own tenant setting in the Microsoft 365
 risk: Medium. The roadmap says users will select more agents, skills and content sources in the prompt, but Microsoft has not described which of them appear, the default, or a switch for the menu.
 cost: Low. No separate charge for the new menu interaction is published; the known indirect costs are admin and communication time. Existing agent usage remains subject to published licensing and billing rules.
 impact: Medium. It changes the prompt box in Copilot Chat on the web for users who compose prompts, but the roadmap does not say which licensed or unlicensed users get the new choices.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Governance controls: paragraph beginning 'The agent row is a general control' / applicability: Blocking restricts access to the selected agent across the organisation, preventing users from using it, without qualification by agent type or host. | Found: However, blocking an agent that you created by using SharePoint or Microsoft Foundry only impacts its availability in Microsoft Copilot Chat. | Fix: Replace 'Blocking restricts access to the selected agent across the organisation, preventing users from using it.' with 'Blocking restricts access to the selected agent across the organisation; for agents created using SharePoint or Microsoft Foundry, it only affects availability in Microsoft Copilot Chat.' The qualification is documented at https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions#block-or-unblock-agents. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-actions
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Administrators can take stock of agents through Agents > All agents in the Microsoft 365 admin center. | Found: In the left navigation pane, select **Agents** > **All Agents** > **Registry**. | Fix: In the first Before rollout bullet, replace 'Agents > All agents list' with 'Agents > All agents > Registry list', following https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview. The omitted Registry tab is the inventory view. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/agent-registry-overview
 -->

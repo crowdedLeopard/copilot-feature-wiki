@@ -43,6 +43,9 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
+  - title: "Which apps managed Teams for Android accounts can receive data from (Microsoft Intune admin center)"
+    url: "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection"
+    kind: "learn"
 videos: []
 related: []
 controls:
@@ -64,7 +67,7 @@ controls:
     ui:
       surface: "Microsoft Intune admin center"
       path: "Apps > Protection > Create policy > Android > Data protection > Receive data from other apps"
-      docs: "https://learn.microsoft.com/intune/app-management/protection/create-policy"
+      docs: "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection"
     api:
       kind: "graph"
       call: "PATCH /v1.0/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId}"
@@ -79,19 +82,23 @@ changes:
     note: "New briefing on the unified attach picker in Teams for Android, with the Teams Files policy and Intune app protection controls that govern attachment sources."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 46 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the Intune Receive data from other apps path now links to the Android settings reference that documents it, and the risk text no longer lists picker sources the roadmap does not name."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 43
-  unconfirmed: 3
+  claims: 48
+  confirmed: 48
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "6b548352b0155ad0e6344430e9695a99"
+  attempts: 0
+  hash: "c5009437d12fabe5929c36ddeef948b4"
 ---
 
 ## What's changing
@@ -111,7 +118,7 @@ The data question is which sources the picker reaches. "Any source location" is 
 ## Risk assessment
 
 **Data exposure**
-- The picker brings device files, photos and cloud files into Teams messages. Which sources it offers is not documented; for managed accounts, Intune's **Receive data from other apps** and **Open data into Org documents** settings, which Teams for Android supports, govern what data can come in (see the controls table).
+- The roadmap describes attaching files or media from "any source location". Which sources it offers is not documented; for managed accounts, Intune's **Receive data from other apps** and **Open data into Org documents** settings, which Teams for Android supports, govern what data can come in (see the controls table).
 
 **Security & identity**
 - No change documented: the roadmap describes no new sign-in, permission or connection.
@@ -163,7 +170,7 @@ The data question is which sources the picker reaches. "Any source location" is 
 <tbody>
 <tr><td data-label="Control"><strong>Tenant or per-user switch for the unified attach picker in Teams for Android</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for the picker itself at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether Teams shows the option to upload content from OneDrive or SharePoint to chats and channels</strong><br><small>User</small><br><small class="controls__note">Enabled by default. Can't be changed in the Teams admin center. Changes take up to 12 hours to reach clients. The page does not mention mobile clients.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which apps managed Teams for Android accounts can receive data from</strong><br><small>User</small><br><small class="controls__note">The request body sets allowedInboundDataTransferSources (allApps, managedApps, none). The Graph API for Intune requires an active Intune licence for the tenant.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › Android › Data protection › Receive data from other apps <a href="https://learn.microsoft.com/intune/app-management/protection/create-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId}</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which apps managed Teams for Android accounts can receive data from</strong><br><small>User</small><br><small class="controls__note">The request body sets allowedInboundDataTransferSources (allApps, managedApps, none). The Graph API for Intune requires an active Intune licence for the tenant.</small></td><td data-label="Admin UI"><strong>Microsoft Intune admin center</strong><br>Apps › Protection › Create policy › Android › Data protection › Receive data from other apps <a href="https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /v1.0/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId}</code> <a href="https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-1.0" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -181,16 +188,13 @@ No setting for the picker itself is documented; the rows below are existing cont
 - Will Microsoft offer a policy to keep the previous attach menu? Watch Message center and the Set-CsTeamsMessagingPolicy reference.
 
 <!-- rationale
-risk: Low. The roadmap describes a new way to attach content users could already send, not new data access, and Intune app protection settings that Teams for Android supports still decide which sources managed data can come from.
+risk: Low. The roadmap describes a user-driven attachment picker; Intune app protection settings support Teams for Android. The specific source locations the picker exposes are not documented.
 cost: Low. Chat is part of the Teams licence the user already holds and no separate licence or meter is published for the picker; the cost is updating mobile how-to guides and briefing the service desk.
 impact: Medium. Every Teams user on Android who attaches files or photos meets a changed compose menu; desktop, web and, per the roadmap record, iOS users are not listed.
 -->
 
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] controls[2].ui / admin-path: The linked create-policy reference documents Apps > Protection > Create policy > Android > Data protection > Receive data from other apps in the Microsoft Intune admin center. | Found: Searched: read create-policy and ref-settings-android for the path and 'Receive data from other apps'. The creation page gives the route to Data protection but not the named setting; the Android settings reference documents that final control. | Fix: Keep the path, but replace controls[2].ui.docs with https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection and update the rendered UI Learn link to the same URL. Keep create-policy in sources for the route into the wizard.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The unified picker brings device files, photos and cloud files into Teams messages. | Found: Searched: 'Teams Android attaching device files photos cloud files chat unified picker previous' and 'Teams mobile unified attach flow source locations old menu retained'; read the roadmap and Teams admin release note. Neither enumerates these picker sources. | Fix: Replace 'The picker brings device files, photos and cloud files into Teams messages.' with 'The roadmap describes attaching files or media from "any source location".' Keep the following statement that the offered sources are not documented.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The picker only changes how users attach content they could already send and does not introduce new data access. | Found: Searched: 'Teams Android attaching device files photos cloud files chat unified picker previous'; read the roadmap and Teams admin release note. They describe a new picker but make no before-and-after statement about reachable content or data access. | Fix: Replace the risk rationale with 'Low. The roadmap describes a user-driven attachment picker; Intune app protection settings support Teams for Android. The specific source locations the picker exposes are not documented.'
+- [supported, minor] controls[2].ui; Governance controls table; Scope: Roles / admin-path: In Microsoft Intune admin center, Apps > Protection > Create policy > Android > Data protection > Receive data from other apps reaches the inbound data control. | Found: ## Data protection ### Data Transfer Receive data from other apps | Specify what apps can transfer data to this app | Fix: Expand the path to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Data Transfer > Receive data from other apps'. The cited settings reference gives the final control; the already-cited https://learn.microsoft.com/intune/app-management/protection/create-policy gives the wizard route. The omitted Basics fields and app-target selection do not invalidate the printed steps. | Source: https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection
 -->

@@ -49,7 +49,21 @@ roadmapModified: "2026-05-04T23:00:45"
 changes:
   - date: "2026-12-11"
     note: "New briefing: suggested Copilot prompts in the OneDrive and SharePoint web file preview, launched; no admin setting or licence published."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 39 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-11"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 39
+  confirmed: 35
+  unconfirmed: 1
+  contradicted: 3
+  attempts: 1
+  hash: "1f38d77d9c1bf10e81df0c36e34d0154"
 ---
 
 ## What's changing
@@ -133,4 +147,16 @@ Microsoft Learn documents no admin centre setting and no PowerShell parameter th
 risk: Low. The change adds suggested prompts beside an existing Copilot button; Microsoft describes them summarising, generating FAQs from and extracting key points from the file being previewed.
 cost: Low. The only cost the sources show is time to brief users and the service desk; Microsoft has not published which licence the prompts need.
 impact: Medium. People who preview files in OneDrive or SharePoint on the web and already see the Copilot button notice new prompt suggestions; administrators have nothing new to configure.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Why it matters: first paragraph / behaviour: The prompts put common requests one click away for any file someone can preview. | Found: Searched: OneDrive Copilot file preview any file. Read release notes, Get started with Copilot in OneDrive and its FAQ; none says suggested actions are available for every previewable file. | Fix: Replace 'the prompts put common requests one click away for any file someone can preview' with 'the prompts help users get started without writing their own requests'.
+- [contradicted, blocker] Risk assessment: Data exposure; Open questions: output location / absence: Microsoft has not documented where a generated summary or FAQ is kept. | Found: The stored data includes the user's prompt and Copilot's response, including citations to any information used to ground Copilot's response. | Fix: Replace 'Microsoft has not documented where a generated summary or FAQ is kept' with 'Microsoft documents that prompts and responses are stored as Copilot activity history'. Cite https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy. Keep only the narrower open question about whether these actions also create a new file. | Source: https://learn.microsoft.com/copilot/plan/microsoft-365-copilot-privacy
+- [contradicted, blocker] Scope: Users / licensing: The licence that brings the Copilot button and prompts is not yet published. | Found: Copilot in OneDrive is bundled as a part of Microsoft Copilot and is always on for licensed users. | Fix: Replace 'The licence that brings the button and prompts is not yet published' with 'Microsoft documents a Microsoft 365 Copilot licence for using Copilot in OneDrive and SharePoint; whether unlicensed users see these particular suggestions is not explicitly stated.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. | Source: https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947
+- [contradicted, blocker] Risk assessment: Change & support / applicability: Because no admin setting for the prompts is documented, the service desk cannot offer to hide them for one user or one site. | Found: Copilot in OneDrive can be disabled in your service plan by your administrator by unchecking Microsoft Copilot for SharePoint from the Microsoft 365 admin center > Turn apps and services on or off. | Fix: Replace the bullet with 'No setting specifically for these suggested prompts is documented. Microsoft documents disabling Copilot through the Microsoft Copilot for SharePoint service plan; that disables Copilot in both OneDrive and SharePoint, not just the suggestions.' Cite https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947. Per-user service access is documented at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users under 'Change the apps and services a user has access to'. | Source: https://support.microsoft.com/office/frequently-asked-questions-about-copilot-in-onedrive-1bd55d10-7c46-417c-ab3d-e9c7be346947
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] front matter: licensing.model and notes; changes; Cost and licensing; rationale: cost / licensing: Licensing is unknown because no licence specific to these suggested prompts has been published. | Found: You need a Microsoft 365 Copilot license to use Copilot in OneDrive and SharePoint. | Fix: Set licensing.model to 'included' and replace the notes with 'Microsoft documents a Microsoft 365 Copilot licence as a prerequisite for using Copilot in OneDrive and SharePoint. No separate entitlement for these suggested prompts is documented.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. Use that same distinction in Cost and licensing, the change note and the cost rationale. | Source: https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d
+- [supported, minor] Cost and licensing; Governance guidance: Before rollout; Open questions: licensing / absence: Microsoft has not explicitly published whether users without a Microsoft 365 Copilot licence can see these suggested prompts. | Found: Searched: Copilot in OneDrive license Microsoft 365 Copilot file preview. Read release notes, service description, Copilot licensing, OneDrive getting-started and FAQ pages. They document licensed use, not whether unlicensed users see these particular suggestions. | Fix: After the visibility question, add 'Microsoft does document that using Copilot in OneDrive and SharePoint requires a Microsoft 365 Copilot licence.' Cite https://support.microsoft.com/office/get-started-with-copilot-in-onedrive-7fc81e10-e0cf-4da8-af2e-9876a2770e5d. Keep the question specifically about visibility, not entitlement to use Copilot.
 -->

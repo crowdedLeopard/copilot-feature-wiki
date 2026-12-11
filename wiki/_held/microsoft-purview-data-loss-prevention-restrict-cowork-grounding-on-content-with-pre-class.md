@@ -86,18 +86,20 @@ changes:
     note: "Corrected the default state to Not stated and reworded what happens on arrival, added the Learn page defining sensitive information types, and removed the simulation step from the At rollout checklist."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 69 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 69
-  confirmed: 69
+  claims: 68
+  confirmed: 67
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "6e4f441176dfff59cd81fe77cd85643d"
 ---
 
@@ -193,8 +195,10 @@ cost: Low. DLP that restricts Copilot from processing files and emails is includ
 impact: Low. Compliance and security admins configure it; users notice only where a policy excludes content from their Cowork responses.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing: third paragraph / absence: The shared Microsoft Copilot, Copilot Chat, and Copilot Cowork location documents file and email exclusion only by sensitivity label. | Found: Restrict Microsoft 365 Copilot and Copilot Chat from processing external email (preview). ... Blocking external email isn't yet supported for Cowork. | Fix: Replace 'and documents file and email exclusion only by sensitivity label' with 'and, for Cowork, documents file and email exclusion by sensitivity label'. The cited page also documents the Email is received from > External users condition for Copilot and Copilot Chat, but explicitly excludes Cowork. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; controls[1].note / behaviour: Today's documented SIT condition evaluates text typed into prompts rather than SIT matches in grounding files or emails. | Found: This feature is in preview ... Detects when the text entered directly into a Copilot or Cowork prompt contains chosen sensitive information types. | Fix: In What's changing, replace 'documents the SIT condition only for text typed into a prompt' with 'documents SIT checks on text typed into a prompt, with prompt blocking in preview and a separate action to block external web search'. The cited page's Supported conditions and actions table gives both prompt-text actions. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] What's changing; controls[1].note / behaviour: The documented SIT condition evaluates text typed into prompts rather than SIT matches in grounding files or emails. | Found: This feature is in preview ... Detects when the text entered directly into a Copilot or Cowork prompt contains chosen sensitive information types. | Fix: In What's changing, qualify the prompt-text comparison with: 'Prompt blocking is in preview; a separate action blocks external web search when prompt text matches chosen SITs.' This is documented under Block sensitive information types in prompts and Supported conditions and actions at the cited URL. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

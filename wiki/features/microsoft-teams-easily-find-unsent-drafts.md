@@ -54,19 +54,23 @@ changes:
     note: "New briefing: Drafts quick view in Teams desktop and Mac, launched; no admin setting documented."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 35 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected cost wording: removed the claims that there is nothing to budget for and that user communication is the only cost; no feature-specific price is published."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 34
-  unconfirmed: 1
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "48eea27ad6bd6edd96bcddeb57a0c6fe"
+  attempts: 0
+  hash: "d2472951056a1af046b2d517ba5cc955"
 ---
 
 ## What's changing
@@ -79,7 +83,7 @@ The roadmap record lists the item as **Launched**, with a target of February CY2
 
 ## Why it matters
 
-For a service owner this is a user-experience change, not a governance one. It touches nothing an administrator configures: Microsoft Learn documents no tenant or messaging policy setting for the Drafts quick view at the time of writing (December 2026), so there is nothing to switch on, restrict or budget for.
+For a service owner this is a user-experience change, not a governance one. It touches nothing an administrator configures: Microsoft Learn documents no tenant or messaging policy setting for the Drafts quick view at the time of writing (December 2026), and no feature-specific price is published.
 
 The practical value is for support. Users who believe a chat message was lost, or who forget a half-written reply, now have a documented place to look. Microsoft has not stated what happens on arrival, so if your service desk writes guidance about it, confirm on a Teams desktop or Mac client that the view is there first.
 
@@ -147,12 +151,6 @@ Microsoft Learn documents no setting in Teams messaging policies, and no paramet
 
 <!-- rationale
 risk: Low. The view helps users find, edit and send their own draft messages; Microsoft describes no new data access, sharing or automated action.
-cost: Low. Chat is listed in every Teams Business and Enterprise plan and no separate licence or price for the Drafts quick view is published; the only cost is user communication.
+cost: Low. Chat is listed in every Teams Business and Enterprise plan and no separate licence or price for the Drafts quick view is published; the known indirect cost is user communication.
 impact: Low. It adds one way for Teams desktop and Mac users to reach their own drafts; no Microsoft source says how saving or sending messages changes.
--->
-
-<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters; rationale: cost / cost: There is nothing to budget for and user communication is the only cost. | Found: Searched: '"Teams" "Drafts quick view" licensing price'; opened the Teams service description and teams-admin. General Chat entitlement and silence about a feature-specific price do not state that this feature has no other cost. | Fix: In Why it matters, replace 'so there is nothing to switch on, restrict or budget for' with 'and no feature-specific price is published'. In the cost rationale, replace 'the only cost is user communication' with 'the known indirect cost is user communication'. Keep cost low and the existing general Teams licensing explanation.
 -->

@@ -2,63 +2,66 @@
   "slug": "microsoft-teams-unified-attachment-flow-on-teams-mobile",
   "roadmapId": 488091,
   "title": "Microsoft Teams: one paperclip picker for attaching files and media on Android",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-11",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
-  "notes": [
-    "claim 43: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
-  ],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-11",
-    "reasons": [
-      "1 blocking finding (claim 30)"
-    ]
-  },
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
   "counts": {
-    "claims": 46,
-    "confirmed": 43,
-    "unconfirmed": 3,
+    "claims": 48,
+    "confirmed": 48,
+    "unconfirmed": 0,
     "contradicted": 0,
-    "blocker": 1,
-    "major": 1,
+    "blocker": 0,
+    "major": 0,
     "minor": 1
   },
-  "summary": "Hold until the Intune control links to documentation of the actual setting, rather than only the policy-creation wizard. The roadmap details, licensing background and automation are supported, but the stated source types and assurance that data access is unchanged go beyond the published description.",
+  "summary": "The briefing passes: the roadmap facts, licensing and documented controls are supported. The Intune navigation is correct but should include the intervening wizard pages and Data Transfer heading; the cited settings reference does document the final control.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Risk assessment; rationale: impact",
+      "where": "title; summary; What's changing; rationale: risk",
       "type": "record",
-      "claim": "The change introduces a unified content picker for attaching files and media in Teams mobile.",
+      "claim": "The change introduces a unified content picker for Teams mobile attachments.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Introducing a new content picker for Teams Mobile! Attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu.",
+      "quote": "Introducing a new content picker for Teams Mobile!",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Governance guidance: Before rollout",
+      "where": "summary; What's changing",
       "type": "record",
-      "claim": "Users reach the attachment flow through the paperclip icon in the compose overflow menu.",
+      "claim": "The picker lets users attach files or media.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu.",
+      "quote": "Attach any type of content, whether files or media",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing; Why it matters; Open questions",
+      "where": "title; summary; What's changing; Governance guidance: Before rollout",
       "type": "record",
-      "claim": "The roadmap describes attaching content from any source location without enumerating locations.",
+      "claim": "The picker is reached through the paperclip icon in the compose overflow menu.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "from the paperclip icon in the compose overflow menu",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The roadmap describes attaching content from any source location.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Our unified attach flow makes it easy and intuitive to attach content from any source location.",
@@ -66,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -77,10 +80,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phase is General Availability.",
+      "claim": "The roadmap release phase is General Availability.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\"]",
@@ -88,7 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 7,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is June CY2025.",
@@ -99,7 +102,18 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
@@ -110,8 +124,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: platforms; What's changing; Scope; Open questions; rationale: impact",
+      "n": 10,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
       "type": "record",
       "claim": "Android is the only platform listed in the roadmap record; iOS, desktop and web are not listed.",
       "status": "supported",
@@ -121,7 +135,18 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-05-27T23:15:50.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-05-27T23:15:50\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
       "where": "What's changing; Scope",
       "type": "date",
       "claim": "The Teams admin release notes list the change under July 03, 2025.",
@@ -132,73 +157,84 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 13,
       "where": "What's changing; Open questions",
       "type": "behaviour",
-      "claim": "The release note repeats the roadmap's picker description and says Teams mobile without identifying a platform.",
+      "claim": "The release note describes the same content picker as the roadmap and calls its surface Teams mobile without naming an operating system.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/teams-admin",
-      "quote": "One flow to attach them all: Simplifying content attach on Teams mobile:** This new content picker feature enables users to attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "What's changing; Why it matters; Risk assessment: Data exposure; Scope; Open questions",
-      "type": "absence",
-      "claim": "Beyond the release-note description, Learn does not document the picker's specific source locations.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams mobile unified attach flow source locations old menu retained' and '\"Teams\" \"unified attach\" \"iOS\" \"sources\"'; opened Teams admin release notes and Android app protection settings. No picker source list was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether the earlier attachment menu remains alongside the picker.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams mobile unified attach flow source locations old menu retained'; opened Teams admin release notes. The picker entry does not describe retention or removal of the earlier menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "controls[0]; summary; What's changing; Risk assessment; Scope; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No tenant or per-user UI switch or API for disabling the unified Android picker or retaining the old menu is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: 'Teams mobile unified attachment content picker Android default admin disable previous menu Set-CsTeamsMessagingPolicy'; opened Teams admin release notes and Set-CsTeamsMessagingPolicy, searching its text for picker, attach, Android and mobile.",
+      "quote": "One flow to attach them all: Simplifying content attach on Teams mobile: This new content picker feature enables users to attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: defaultState; What's changing",
+      "where": "What's changing",
       "type": "absence",
-      "claim": "The default state is unknown: the sources do not explicitly state the administrative activation or rollout default.",
+      "claim": "No further Microsoft Learn description of this specific unified attachment picker was found beyond the release note.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"Teams\" \"picker\" \"default\" \"attachment\"' and the Android picker admin-disable query; read the roadmap description and Teams admin release-note entry. Neither states an activation default.",
+      "quote": "Searched: Teams unified attach picker default license; Teams mobile unified content picker attachment source locations iOS old menu licensing meter. Opened learn.microsoft.com/officeupdates/teams-admin; no further feature description found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The included licensing model treats the picker as an option within licensed Teams chat.",
+      "where": "What's changing; Why it matters; Risk assessment; Scope; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft has not documented the specific source locations offered by this picker.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": null,
+      "quote": "Searched: Teams mobile unified content picker attachment source locations iOS old menu licensing meter. Opened learn.microsoft.com/officeupdates/teams-admin: only 'any source location', with no enumerated picker sources.",
       "severity": null,
       "fix": null
     },
     {
       "n": 16,
+      "where": "What's changing; Why it matters",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether the earlier attachment options remain alongside the new picker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams content picker previous; Teams mobile unified content picker attachment source locations iOS old menu licensing meter. Opened learn.microsoft.com/officeupdates/teams-admin; no statement about retaining the old menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing",
+      "type": "default",
+      "claim": "The sources do not state the picker's default rollout or enablement behaviour, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams unified attach default; Teams Android unified attachment flow picker policy disable default Set-CsTeamsMessagingPolicy. Read roadmap, Teams admin release note and searched the messaging-policy reference; no picker default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "No tenant or per-user UI switch or API for disabling the unified picker or retaining the old menu is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Android unified attachment picker admin switch Graph API; Teams Android unified attachment flow picker policy disable default Set-CsTeamsMessagingPolicy. Opened Teams admin release notes and searched Set-CsTeamsMessagingPolicy for attach, picker, NativeFile and Upload; none found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.model; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "As an option within Teams chat, the picker uses the existing Teams product entitlement, represented by the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
@@ -209,10 +245,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 21,
       "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "The service description lists Chat in Teams Business, Teams Enterprise, GCC, GCC High, DoD and Education plans.",
+      "claim": "The Teams service description lists Chat as available in every plan column: Business, Enterprise, GCC, GCC High, DoD and Education.",
       "status": "supported",
       "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
       "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
@@ -220,54 +256,54 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 22,
       "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
       "type": "absence",
-      "claim": "No licence specific to the picker is published.",
+      "claim": "No licence requirement specific to this picker has been published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Microsoft Teams mobile unified attachment picker licensing pricing' and '\"unified attachment\" Teams \"licensing\" \"meter\"'; opened the Teams service description and Teams admin release notes. Neither identifies a picker-specific licence.",
+      "quote": "Searched: Teams unified attach picker default license; Teams mobile unified content picker attachment source locations iOS old menu licensing meter. Read Teams service description and Teams admin release note; no picker-specific licence named.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
+      "n": 23,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "Microsoft documents no meter for the picker.",
+      "claim": "Microsoft documents no separate meter for this picker.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: '\"unified attachment\" Teams \"licensing\" \"meter\"' and 'Microsoft Teams mobile unified attachment picker licensing pricing'; opened the Teams service description and Teams admin release notes. No picker meter was stated.",
+      "quote": "Searched: Teams attachment picker meter; Teams mobile unified content picker attachment source locations iOS old menu licensing meter. Read Teams service description and Teams admin release note; neither names a picker meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 20,
-      "where": "controls[1].api; Governance controls",
+      "n": 24,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled disables the native upload entry points tenant-wide.",
+      "claim": "Set-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled disables the native file entry points tenant-wide.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
-      "quote": "The following sample PowerShell command sets the `NativeFileEntryPoints` parameter to `Disabled` for your entire tenant:\nSet-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled",
+      "quote": "The following sample PowerShell command sets the NativeFileEntryPoints parameter to Disabled for your entire tenant:\nSet-CsTeamsFilesPolicy -Identity Global -NativeFileEntryPoints Disabled",
       "severity": null,
       "fix": null
     },
     {
-      "n": 21,
+      "n": 25,
       "where": "controls[1].ui; controls[1].note; Governance controls",
       "type": "absence",
       "claim": "The Teams Files policy cannot currently be changed in the Teams admin center.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
-      "quote": "Currently, this policy can't be changed in the Teams admin center. Your organization's tenant administrator has to make the changes using the PowerShell cmdlets detailed later in this article.",
+      "quote": "Currently, this policy can't be changed in the Teams admin center.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "controls[1].note",
+      "n": 26,
+      "where": "controls[1].note; Governance controls table",
       "type": "default",
-      "claim": "NativeFileEntryPoints is enabled by default and shows OneDrive or SharePoint upload options in Teams chats and channels.",
+      "claim": "NativeFileEntryPoints is enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
       "quote": "This parameter is enabled by default, which shows the option to upload content from OneDrive or SharePoint to Teams chats or channels.",
@@ -275,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 23,
+      "n": 27,
       "where": "controls[1].note; Governance guidance: After rollout",
       "type": "behaviour",
-      "claim": "Microsoft advises allowing up to 12 hours for Teams Files policy changes to appear in clients.",
+      "claim": "Microsoft advises allowing up to 12 hours for Teams Files policy changes to appear in users' clients.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
       "quote": "Once you've made changes to the policy, allow up to 12 hours for the changes to show in users' Teams clients.",
@@ -286,18 +322,18 @@
       "fix": null
     },
     {
-      "n": 24,
+      "n": 28,
       "where": "controls[1].note; Risk assessment: Change & support",
       "type": "absence",
       "claim": "The cited Teams Files policy page does not mention mobile clients.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: 'Teams Files policy NativeFileEntryPoints Teams admin center UI setting'; opened and read Turn off Teams Native File Upload policy in full. Its text does not name mobile clients or Android.",
+      "quote": "Searched: Teams NativeFileEntryPoints Teams admin center policy. Read learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy in full; it discusses Teams clients without mentioning mobile or Android.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 25,
+      "n": 29,
       "where": "Scope: Roles; Governance controls",
       "type": "role",
       "claim": "The tenant administrator changes the Teams Files policy using Teams PowerShell.",
@@ -308,63 +344,74 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "Governance guidance: Before rollout",
-      "type": "command",
-      "claim": "Get-CsTeamsFilesPolicy -Identity Global reads the current tenant Teams Files policy.",
+      "n": 30,
+      "where": "Governance controls: Teams Files policy",
+      "type": "applicability",
+      "claim": "The Teams Files policy can apply globally or through a named policy assigned to specific users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
-      "quote": "To view the current status of your tenant's Teams Files policy, use the `Get-CsTeamsFilesPolicy` cmdlet.\nGet-CsTeamsFilesPolicy -Identity Global",
+      "quote": "Setting the -Identity parameter to Global applies the policy settings to all users in your organization. You can also update the Teams Files policy for specific users by creating a new Teams Files policy -Identity string and assigning the newly created policy to users.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Governance controls",
+      "n": 31,
+      "where": "Governance controls: Teams Files policy",
       "type": "command",
-      "claim": "A named Teams Files policy can be assigned to specific users with Grant-CsTeamsFilesPolicy.",
+      "claim": "Grant-CsTeamsFilesPolicy assigns a named Teams Files policy to users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
-      "quote": "Once you create the new policy, you can assign that policy to users using the `Grant-CsTeamsFilesPolicy` cmdlet.",
+      "quote": "Once you create the new policy, you can assign that policy to users using the Grant-CsTeamsFilesPolicy cmdlet.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
+      "n": 32,
       "where": "controls[1].governs; Why it matters; Governance controls",
       "type": "applicability",
-      "claim": "Turning off the Teams Files policy hides OneDrive and SharePoint access points in Teams.",
+      "claim": "Disabling the Teams Files policy hides OneDrive and SharePoint access points in Teams, including native upload options in chats and channels.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
-      "quote": "When the Teams Files policy is turned off, users don't see access points for OneDrive and SharePoint in Teams.",
+      "quote": "This parameter is enabled by default, which shows the option to upload content from OneDrive or SharePoint to Teams chats or channels. When the Teams Files policy is turned off, users don't see access points for OneDrive and SharePoint in Teams.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Governance controls",
+      "n": 33,
+      "where": "Governance controls: Teams Files policy",
       "type": "behaviour",
       "claim": "Turning off the Teams Files policy does not affect the OneDrive app in the left navigation pane.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
-      "quote": "The **OneDrive app** in the left navigation pane in Teams isn't affected by the Files policy being turned off.",
+      "quote": "The OneDrive app in the left navigation pane in Teams isn't affected by the Files policy being turned off.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[2].ui",
-      "type": "admin-path",
-      "claim": "The linked create-policy reference documents Apps > Protection > Create policy > Android > Data protection > Receive data from other apps in the Microsoft Intune admin center.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: read create-policy and ref-settings-android for the path and 'Receive data from other apps'. The creation page gives the route to Data protection but not the named setting; the Android settings reference documents that final control.",
-      "severity": "blocker",
-      "fix": "Keep the path, but replace controls[2].ui.docs with https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection and update the rendered UI Learn link to the same URL. Keep create-policy in sources for the route into the wizard."
+      "n": 34,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-CsTeamsFilesPolicy -Identity Global retrieves the current tenant Teams Files policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "To view the current status of your tenant's Teams Files policy, use the Get-CsTeamsFilesPolicy cmdlet.\nGet-CsTeamsFilesPolicy -Identity Global",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[2].api",
+      "n": 35,
+      "where": "controls[2].ui; Governance controls table; Scope: Roles",
+      "type": "admin-path",
+      "claim": "In Microsoft Intune admin center, Apps > Protection > Create policy > Android > Data protection > Receive data from other apps reaches the inbound data control.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection",
+      "quote": "## Data protection\n### Data Transfer\nReceive data from other apps | Specify what apps can transfer data to this app",
+      "severity": "minor",
+      "fix": "Expand the path to 'Apps > Protection > Create policy > Android > Basics > Apps > Data protection > Data Transfer > Receive data from other apps'. The cited settings reference gives the final control; the already-cited https://learn.microsoft.com/intune/app-management/protection/create-policy gives the wizard route. The omitted Basics fields and app-target selection do not invalidate the printed steps."
+    },
+    {
+      "n": 36,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
       "claim": "PATCH /v1.0/deviceAppManagement/androidManagedAppProtections/{androidManagedAppProtectionId} updates an Android managed app protection policy.",
       "status": "supported",
@@ -374,21 +421,21 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[2].note",
+      "n": 37,
+      "where": "controls[2].note; Governance controls table",
       "type": "command",
-      "claim": "The update request sets allowedInboundDataTransferSources to allApps, managedApps or none to control inbound transfer sources.",
+      "claim": "The v1.0 update request body sets allowedInboundDataTransferSources to allApps, managedApps or none to control inbound transfer sources.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-1.0",
-      "quote": "allowedInboundDataTransferSources | managedAppDataTransferLevel | Sources from which data is allowed to be transferred. Inherited from managedAppProtection. The possible values are: `allApps`, `managedApps`, `none`.",
+      "quote": "allowedInboundDataTransferSources | managedAppDataTransferLevel | Sources from which data is allowed to be transferred. Inherited from managedAppProtection. The possible values are: allApps, managedApps, none.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 38,
       "where": "controls[2].note; Cost and licensing",
       "type": "licensing",
-      "claim": "The Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
+      "claim": "Using the Microsoft Graph API for Intune requires an active Intune licence for the tenant.",
       "status": "supported",
       "source": "https://learn.microsoft.com/graph/api/intune-mam-androidmanagedappprotection-update?view=graph-rest-1.0",
       "quote": "The Microsoft Graph API for Intune requires an active Intune license for the tenant.",
@@ -396,76 +443,65 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "controls[2].governs; Why it matters; Risk assessment; Governance guidance; rationale: risk",
-      "type": "applicability",
-      "claim": "Intune's Android app protection settings govern incoming app data and document support for Teams for Android.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
-      "quote": "Receive data from other apps | Specify what apps can transfer data to this app:\nThe following apps support this setting:\nTeams for Android 1416/1.0.0.2021173701 or later.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Data exposure; Governance controls",
-      "type": "behaviour",
-      "claim": "Open data into Org documents can be set to Block to restrict opening or sharing data between accounts in the app.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
-      "quote": "Open data into Org documents | Select **Block** to disable the use of the *Open* option or other options to share data between accounts in this app.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "Open data into Org documents is configurable only when Receive data from other apps is Policy managed apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
-      "quote": "This setting is only configurable when the setting **Receive data from other apps** is set to **Policy managed apps**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "With Open data into Org documents set to Block, selected services determine allowed sources and other services are blocked.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
-      "quote": "When set to **Block** you can configure the **Allow user to open data from selected services** to specify which services are allowed for Org data locations.\nSelect the application storage services that users can open data from. All other services are blocked.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The selected-services setting supports OneDrive, SharePoint Online, Camera and Photo Library.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
-      "quote": "Supported services:\n- OneDrive\n- SharePoint Online\n- Camera\n- Photo Library",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 39,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "The Android settings reference lists Teams for Android 1416/1.0.0.2021173701 or later as supporting Open data into Org documents.",
+      "where": "controls[2].governs; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Intune app protection inbound data settings govern transfers into managed Teams for Android accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
-      "quote": "The following apps support this setting:\n- OneDrive 6.14.1 or later.\n- Outlook for Android 4.2039.2 or later.\n- Teams for Android 1416/1.0.0.2021173701 or later.",
+      "quote": "Receive data from other apps: Specify what apps can transfer data to this app. Open data into Org documents: The following apps support this setting: Teams for Android 1416/1.0.0.2021173701 or later.",
       "severity": null,
       "fix": null
     },
     {
       "n": 40,
-      "where": "Governance controls",
+      "where": "Governance controls: Intune Data protection",
+      "type": "behaviour",
+      "claim": "Open data into Org documents can be set to Block to restrict opening or sharing data between accounts in the app.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+      "quote": "Select Block to disable the use of the Open option or other options to share data between accounts in this app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Governance controls: Intune Data protection",
+      "type": "behaviour",
+      "claim": "When Open data into Org documents is Block, Allow users to open data from selected services restricts sources to selected OneDrive, SharePoint Online, Camera and Photo Library services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+      "quote": "Select the application storage services that users can open data from. All other services are blocked. Selecting no services prevents users from opening data. Supported services: OneDrive; SharePoint Online; Camera; Photo Library",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance controls: Intune Data protection",
       "type": "applicability",
-      "claim": "App protection policy settings apply only in the work context.",
+      "claim": "Teams for Android 1416/1.0.0.2021173701 or later supports Open data into Org documents.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+      "quote": "The following apps support this setting: OneDrive 6.14.1 or later. Outlook for Android 4.2039.2 or later. Teams for Android 1416/1.0.0.2021173701 or later.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Governance controls: Intune Data protection",
+      "type": "behaviour",
+      "claim": "Open data into Org documents is configurable only when Receive data from other apps is Policy managed apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android",
+      "quote": "This setting is only configurable when the setting Receive data from other apps is set to Policy managed apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Governance controls: final bullet",
+      "type": "applicability",
+      "claim": "App protection policy settings apply only when the app is used in the work context.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
       "quote": "These policy settings are enforced only when using apps in the work context. When end users use the app to do a personal task, they aren't affected by these policies.",
@@ -473,57 +509,13 @@
       "fix": null
     },
     {
-      "n": 41,
-      "where": "Governance controls",
+      "n": 45,
+      "where": "Governance controls: final bullet",
       "type": "applicability",
       "claim": "An app protection policy must be assigned to a group of users to take effect.",
       "status": "supported",
       "source": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
-      "quote": "The **Assignments** page allows you to assign the app protection policy to groups of users. You must apply the policy to a group of users to have the policy take effect.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "The unified picker brings device files, photos and cloud files into Teams messages.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams Android attaching device files photos cloud files chat unified picker previous' and 'Teams mobile unified attach flow source locations old menu retained'; read the roadmap and Teams admin release note. Neither enumerates these picker sources.",
-      "severity": "major",
-      "fix": "Replace 'The picker brings device files, photos and cloud files into Teams messages.' with 'The roadmap describes attaching files or media from \"any source location\".' Keep the following statement that the offered sources are not documented."
-    },
-    {
-      "n": 43,
-      "where": "rationale: risk",
-      "type": "behaviour",
-      "claim": "The picker only changes how users attach content they could already send and does not introduce new data access.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: 'Teams Android attaching device files photos cloud files chat unified picker previous'; read the roadmap and Teams admin release note. They describe a new picker but make no before-and-after statement about reachable content or data access.",
-      "severity": "minor",
-      "fix": "Replace the risk rationale with 'Low. The roadmap describes a user-driven attachment picker; Intune app protection settings support Teams for Android. The specific source locations the picker exposes are not documented.'"
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "The described attachment action is user-driven rather than autonomous.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Scope: Not documented; Open questions",
-      "type": "absence",
-      "claim": "Availability of this same picker on iOS is not documented in the checked material.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: '\"Teams\" \"unified attach\" \"iOS\" \"sources\"' and 'Teams unified attachment picker mobile licensing price meter sources iOS Android'; read the Android-only roadmap and the platform-unspecified Teams admin release note. No iOS picker statement was found.",
+      "quote": "The Assignments page allows you to assign the app protection policy to groups of users. You must apply the policy to a group of users to have the policy take effect.",
       "severity": null,
       "fix": null
     },
@@ -537,12 +529,34 @@
       "quote": "Introducing a new content picker for Teams Mobile! Attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu. Our unified attach flow makes it easy and intuitive to attach content from any source location.",
       "severity": null,
       "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Attachment through this picker is a user-driven action rather than an autonomous action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin",
+      "quote": "This new content picker feature enables users to attach any type of content, whether files or media, from the paperclip icon in the compose overflow menu.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Scope: Not documented; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented iOS availability for this specific unified attachment picker.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams content picker iOS; Teams mobile unified content picker attachment source locations iOS old menu licensing meter. Read roadmap and Teams admin release note: Android is the sole roadmap platform and the note says only Teams mobile; no iOS availability statement found.",
+      "severity": null,
+      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-11T07:08:39.057Z",
+    "at": "2026-12-11T14:12:52.508Z",
     "summary": {
-      "links": 7,
+      "links": 8,
       "unreachable": 0,
       "uiPaths": 1,
       "uiPathsWithMissingWords": 1,
@@ -585,6 +599,11 @@
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
         "ok": true,
         "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection",
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -601,7 +620,7 @@
         "index": 2,
         "side": "ui",
         "governs": "Which apps managed Teams for Android accounts can receive data from",
-        "docs": "https://learn.microsoft.com/intune/app-management/protection/create-policy",
+        "docs": "https://learn.microsoft.com/intune/app-management/protection/ref-settings-android#data-protection",
         "reachable": true,
         "segments": [
           "Apps",
@@ -612,7 +631,7 @@
           "Receive data from other apps"
         ],
         "missing": [
-          "Receive data from other apps"
+          "Create policy"
         ]
       },
       {
@@ -627,5 +646,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-11",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

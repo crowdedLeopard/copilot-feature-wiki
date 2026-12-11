@@ -73,15 +73,17 @@ changes:
     note: "New briefing: Satisfaction rate card in the Copilot Dashboard, with its display threshold, licensing and access controls."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 59 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 68 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-04"
+  date: "2026-12-11"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 59
-  confirmed: 58
+  claims: 68
+  confirmed: 67
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -177,11 +179,11 @@ cost: None. Microsoft Learn states the Copilot Dashboard is available with a Mic
 impact: Low. Only people with Copilot Dashboard access, such as leaders enabled automatically and those an admin adds, see the new card.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Data exposure / behaviour: The card displays aggregated counts and percentages of both thumbs up and thumbs down reactions. | Found: Searched: 'Copilot Dashboard satisfaction rate thumbs down count percentage'; read the dashboard's Satisfaction rate definition and interpretation guidance. They specify the positive-reaction percentage and count out of all reactions, not separate negative-reaction figures. | Fix: Replace the first Data exposure sentence with: 'The card shows the aggregated percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down).' This is the definition at https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#impact.
+- [unsupported, major] Risk assessment: Data exposure / behaviour: The card shows aggregated counts and percentages of both thumbs up and thumbs down reactions. | Found: Searched: '"Copilot Dashboard" "satisfaction" "thumbs down" count percentage'; read the dashboard's Satisfaction rate definition and interpretation guidance. They describe the positive-reaction count and percentage, not separate negative-reaction figures. | Fix: Replace the first Data exposure sentence with: 'The card shows the aggregated percentage and count of positive reactions (thumbs up) out of all reactions (thumbs up and thumbs down).' This is the definition at https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#impact.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Scope: Roles / role: The dashboard settings documentation assigns web app access management to the AI Administrator. | Found: ## Enable or disable the Viva Insights web app *Applies to: AI Administrator* | Fix: Add to the controls[0] note: 'The dashboard settings page names AI Administrator; the feature-access table lists Global admin for the Viva Insights web app.' The differing table is at https://learn.microsoft.com/viva/feature-access-management#viva-features-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables web app access tenant-wide. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources and use it as controls[0].api.docs. The current settings page provides the feature identifier and policy values; the reference verifies the cmdlet and its parameters. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
+- [supported, minor] controls[0].api; Governance controls table / command: Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId "Viva Insights web app" -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone disables the web app tenant-wide. | Found: Add-VivaModuleFeaturePolicy -FeatureId <String> -IsFeatureEnabled <Boolean> -ModuleId <String> -Name <String> [-Confirm] [-Everyone] | Fix: Add https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy to sources and set controls[0].api.docs to that URL. Keep the command unchanged: the existing settings source supplies its feature identifier and policy values, and this reference confirms the cmdlet and parameters. | Source: https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy
+- [supported, minor] controls[0].note; Scope: Roles; Governance controls table / role: The dashboard settings documentation assigns web app access management to the AI Administrator. | Found: ## Enable or disable the Viva Insights web app *Applies to: AI Administrator* | Fix: Add to controls[0].note: 'The dashboard settings page names AI Administrator; the feature-access table lists Global admin for the Viva Insights web app.' The differing table is at https://learn.microsoft.com/viva/feature-access-management#viva-features-management. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

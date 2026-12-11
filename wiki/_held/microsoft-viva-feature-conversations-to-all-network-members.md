@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 558438"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=558438"
     kind: "roadmap"
+  - title: "Feature a conversation in Viva Engage"
+    url: "https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4"
+    kind: "docs"
   - title: "Manage administrator roles in Viva Engage"
     url: "https://learn.microsoft.com/viva/engage/eac-key-admin-roles-permissions"
     kind: "learn"
@@ -74,26 +77,30 @@ changes:
     note: "New briefing: option to feature a public community conversation to all network members, with the Corporate Communicator role as the documented control."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the page now gives Microsoft Support's description of where featured conversations appear and both audience choices, and drops an unchecked Graph removal call."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 42 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-11"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 39
+  claims: 42
+  confirmed: 41
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "1b90a03375f545f03f5dbaca835815fb"
+  attempts: 2
+  hash: "27bdaceaf1a4393614884c95a38d9878"
 ---
 
 ## What's changing
 
 When a conversation in a public Viva Engage community is featured, the person featuring it gets a choice of audience: all network members, or only the community's members. The roadmap item describes this as an option added to the existing featured conversation feature in public communities, on the web.
 
-Microsoft Learn does not describe this option yet, so what follows about its behaviour is the roadmap's description. Learn's page on Viva Engage admin roles lists **Feature conversations** among the permissions of the Corporate Communicator role, the role that "creates and manages official campaigns, defines leaders, and manages content across the organization". Microsoft has not described where a conversation featured to all network members appears for people outside the community, or which audience is selected when someone features a conversation.
+Microsoft Support documents both audience choices: **Feature to members of this community** and **Feature to entire network**. Learn's page on Viva Engage admin roles lists **Feature conversations** among the permissions of the Corporate Communicator role, the role that "creates and manages official campaigns, defines leaders, and manages content across the organization". Microsoft Support says featured conversations appear at the top of the Home feed and in discovery email until viewed; Feature to entire network includes non-members. Microsoft has not described which audience is selected when someone features a conversation.
 
 The roadmap item is marked Launched, in General Availability, with a target of April CY2026, for the Worldwide (Standard Multi-Tenant) cloud and the Web platform.
 
@@ -161,11 +168,10 @@ If nobody acts, the option is available to those who feature conversations, and 
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant or network setting that turns off featuring to all network members at the time of writing (December 2026): the Viva Engage conversation settings and the Viva feature access management feature table do not list featured conversations. The practical control is the Corporate Communicator role. Engage admins, network admins, verified admins and other corporate communicators can assign it, so a corporate communicator can add more. In Microsoft Graph, the Viva Engage API is supported only for networks in native mode; the same API removes a role with DELETE /employeeExperience/roles/{roleId}/members/{userId} and lists holders with GET /employeeExperience/roles/{engagementRoleId}/members.
+Microsoft Learn documents no tenant or network setting that turns off featuring to all network members at the time of writing (December 2026): the Viva Engage conversation settings and the Viva feature access management feature table do not list featured conversations. The practical control is the Corporate Communicator role. Engage admins, network admins, verified admins and other corporate communicators can assign it, so a corporate communicator can add more. In Microsoft Graph, the Viva Engage API is supported only for networks in native mode; the same API lists holders with GET /employeeExperience/roles/{engagementRoleId}/members.
 
 ## Open questions
 
-- Where does a conversation featured to all network members appear for people outside the community: home feed, notifications or elsewhere? Watch the Viva Engage support articles and Message center.
 - Which audience is preselected when someone features a conversation in a public community?
 - Can roles other than Corporate Communicator, such as community admins, feature a conversation to all network members?
 - Is featuring a conversation to all network members recorded in the Microsoft Purview audit log, so administrators can see who amplified what?
@@ -179,11 +185,7 @@ impact: Medium. Corporate communicators gain a choice of audience; when they pic
 <!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: second paragraph; Open questions: first bullet / absence: Microsoft has not described where a conversation featured to all network members appears for people outside the community. | Found: Featured conversations will display at the top of everyone's home feed and be included in discovery email. It will not be seen again after it's viewed. ... Feature to entire network will display to everyone, even non-members. | Fix: Replace the placement-absence clause with 'Microsoft Support says featured conversations appear at the top of the Home feed and in discovery email until viewed; Feature to entire network includes non-members.' Retain the separate statement that the preselected audience is not documented. Remove the first Open questions bullet and cite https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4. | Source: https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4
+- [contradicted, blocker] rationale: cost / licensing: Users need the Viva Engage Core licence without qualification. | Found: If you don't enforce Viva Engage licensing, users can still access the Viva Engage Core experience. If you do enforce Viva Engage licensing, users access the Viva Engage Core experience, but each user must have the following: a Microsoft 365 license. a Viva Engage Core Service Plan. | Fix: Replace the cost rationale with: 'Low. The cost shown by the sources is administrator time to review role holders; Viva Engage Core is bundled with Microsoft 365 subscription plans such as Microsoft 365 Enterprise, and no licence specific to this option is published.' | Source: https://learn.microsoft.com/viva/engage/setup
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. ... POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members | Fix: Keep the call unchanged. Add to controls[0].note: 'The request body identifies the assignee through user@odata.bind, as shown in the reference example.' | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
-- [supported, minor] What's changing: second paragraph / absence: Microsoft Learn does not describe the audience option, so the briefing relies on the roadmap for its behaviour. | Found: Searched: 'Viva Engage feature conversation all network members'; 'Viva Engage feature conversation preselected default audience Microsoft Graph API disable featuring'. Learn's roles page links to Support, where the audience option is documented; no Learn explanation found. | Fix: Replace 'Microsoft Learn does not describe this option yet, so what follows about its behaviour is the roadmap's description.' with 'Microsoft Support documents both audience choices: Feature to members of this community and Feature to entire network.' Cite https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4 in sources.
-- [supported, minor] Risk assessment: Data exposure; Why it matters / behaviour: A corporate communicator can amplify a public community conversation beyond that community, including a post written by someone else. | Found: Engage admins, verified admins, and corporate communicators can feature conversations to give relevant content priority treatment in feeds and to promote content discovery. ... Feature to entire network will display to everyone, even non-members. | Fix: Add https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4 to sources as the supporting page for featuring behaviour. | Source: https://support.microsoft.com/office/feature-a-conversation-in-viva-engage-92469ece-8a63-424f-9ad6-802ad90fc5c4
-- [supported, minor] Governance controls: final paragraph / command: DELETE /employeeExperience/roles/{roleId}/members/{userId} removes a Viva Engage role from a user. | Found: Delete a Viva Engage role from a user | DELETE /employeeExperience/roles/{roleId}/members/{userId} | If successful, this method revokes a Viva Engage role from a user. | Fix: The cited overview supports the printed call, but the operation reference disagrees about the member identifier. Replace it with 'DELETE /v1.0/employeeExperience/roles/{engagementRoleId}/members/{engagementRoleMemberId}' and cite https://learn.microsoft.com/graph/api/engagementrole-delete-members?view=graph-rest-1.0, whose HTTP request uses engagementRoleMemberId rather than userId. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
-- [supported, minor] Governance controls: final paragraph; Governance guidance: Before rollout / command: GET /employeeExperience/roles/{engagementRoleId}/members lists users holding a Viva Engage role. | Found: Get a list of users with a specific Viva Engage role | GET /employeeExperience/roles/{engagementRoleId}/members | If successful, this method returns a 200 OK response code and a list of engagement role members in the response body. | Fix: Print the version explicitly: 'GET /v1.0/employeeExperience/roles/{engagementRoleId}/members'. The v1.0 example is at https://learn.microsoft.com/graph/api/engagementrole-list-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-1.0
+- [supported, minor] controls[0].api; Governance controls table / command: POST /v1.0/employeeExperience/roles/{engagementRoleId}/members assigns a Viva Engage role to a user. | Found: Create a new engagementRoleMember object that assigns a Viva Engage role to a user. POST https://graph.microsoft.com/v1.0/employeeExperience/roles/a40473a5-0fb4-a250-e029-f6fe33d07733/members | Fix: Keep the call unchanged and add to controls[0].note: 'The request body identifies the assignee with userId, the user's Microsoft Entra ID.' The property is documented at https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0. | Source: https://learn.microsoft.com/graph/api/engagementrole-post-members?view=graph-rest-1.0
 -->

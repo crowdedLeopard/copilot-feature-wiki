@@ -1,0 +1,525 @@
+{
+  "slug": "outlook-improved-results-when-filtering-your-message-list-557349",
+  "roadmapId": 557349,
+  "title": "Outlook for iOS: run a search from a filtered message list to find older, unsynced messages",
+  "status": "verified-with-gaps",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 40,
+    "confirmed": 40,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The briefing accurately reports the iOS roadmap entry, the app's commercial licensing requirements and the mailbox-level PowerShell control. Independent searches found no documented switch for filtered search; the separate Android roadmap entry should be added to the sources.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The feature belongs to Outlook.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: platforms; title; Scope",
+      "type": "record",
+      "claim": "Roadmap item 557349 covers iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 557349; \"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2026-04-14T23:00:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-14T23:00:25\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Why it matters; Governance guidance",
+      "type": "record",
+      "claim": "Applying a message-list filter in Outlook for iOS offers a search for matching messages.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you apply a filter in the message list, Outlook for iOS now helps you search for all matching messages",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment: Data exposure",
+      "type": "record",
+      "claim": "The search includes older messages not currently synced to the device.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "even older ones that aren’t currently synced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Autonomy & actions; rationale: risk and impact",
+      "type": "record",
+      "claim": "When more results may be available, the user can tap to run a search with the filter already applied.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If more results may be available, you can tap to run a search with the filter already applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, permission, sharing or automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When you apply a filter in the message list, Outlook for iOS now helps you search for all matching messages—even older ones that aren’t currently synced. If more results may be available, you can tap to run a search with the filter already applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "record",
+      "claim": "Microsoft lists the same feature title separately for Android as roadmap item 557350.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Record 557350: \"title\": \"Outlook: Improved results when filtering your message list\"; \"platforms\": [\"Android\"]",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=557350 to sources as the roadmap source for the separate Android listing."
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated the feature's arrival default or whether every iOS user receives the option immediately.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"filter\" \"search\" \"default\"; opened the roadmap record, Outlook mobile release notes and app configuration settings. None states this option's arrival default or universal availability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; front matter: changes; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific filtered-list search feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS filtered message list search older unsynced messages 557349 557350; opened Outlook mobile release notes, the app FAQ and configuration settings. Results cover other search and filter features, not this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing: synchronisation context",
+      "type": "behaviour",
+      "claim": "The FAQ says initial folder synchronisation synchronises 500 items per folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "For initial folder synchronization, Outlook for iOS and Android synchronizes 500 items per folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing: synchronisation context",
+      "type": "behaviour",
+      "claim": "The FAQ says tapping Load more conversations raises the number to up to 1,000 items per folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "with up to 1,000 items per folder if the user taps **Load more conversations**.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing: synchronisation context",
+      "type": "behaviour",
+      "claim": "The FAQ says the app periodically trims folders back to the default item count.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "The app periodically trims the items per folder down to the default number, in order to ensure optimal app performance.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "No source describes this feature changing which mailbox data a user is allowed to open.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"filter\" \"message list\" rollout prerequisites permissions role; read the roadmap, FAQ and release notes. No passage describes a mailbox permission or access-boundary change for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether results from unsynced mail remain on the device after this search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"search\" \"results\" \"stored\"; opened FAQ, configuration settings and release notes. The hybrid-auth search excerpt concerns a cloud cache, not this feature's device-result persistence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature is an included option inside Outlook mobile under the app's commercial licensing requirement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ's main commercial entitlement requires an Office 365 or Microsoft 365 subscription including the Office desktop applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Cost and licensing: desktop-application plans",
+      "type": "licensing",
+      "claim": "The named plans are Apps for Business, Business Standard, Apps for enterprise, Office 365 Enterprise E3/E5 and corresponding Government or Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Cost and licensing: smaller-device plans",
+      "type": "licensing",
+      "claim": "The FAQ's smaller-device entitlement names Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic and Exchange Online without Office.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The smaller-device entitlement is limited to integrated screens measuring 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1\" diagonally or less",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "An Exchange on-premises licence alone does not license Outlook mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "If you only have an Exchange on-premises (Exchange Server) license, you aren't licensed to use the app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence specific to filtered-list search is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"filter\" \"search\" \"license\"; opened the Outlook mobile FAQ licensing answer and release notes. Found the app-level subscription requirement, not a separate feature licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No separate price for this feature is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS filtered message list search older unsynced messages admin switch Intune configuration PowerShell default rollout licensing price cache; opened FAQ licensing and release notes. No feature-specific price found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate billing meter for this feature is published as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS filtered message list search older unsynced messages admin switch Intune configuration PowerShell default rollout licensing price cache; read FAQ licensing and app configuration settings. No feature billing meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Rollout and prerequisites; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published feature-specific rollout mechanics.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"filter\" \"message list\" rollout prerequisites permissions role; opened release notes and roadmap record. Release notes discuss gradual releases generally, but not rollout mechanics for this feature.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Rollout and prerequisites",
+      "type": "absence",
+      "claim": "No prerequisites specific to this feature, beyond the stated app entitlement, are published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"filter\" \"message list\" rollout prerequisites permissions role; opened FAQ, configuration settings and release notes. None lists feature-specific prerequisites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Configuration",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no administrative role specific to configuring filtered-list search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook for iOS\" \"filter\" \"message list\" rollout prerequisites permissions role; opened app configuration settings and Set-CASMailbox. No filtered-search setting or role for that setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].ui and controls[0].api; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific admin UI switch or automation operation is documented for enabling or disabling filtered-list search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook iOS filtered message list search older unsynced messages admin switch Intune configuration PowerShell; \"Outlook\" \"filtered\" \"search\" \"OutlookMobileEnabled\". Read configuration keys and Set-CASMailbox; no feature switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin UI path for the per-mailbox OutlookMobileEnabled control is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OutlookMobileEnabled Exchange admin center UI manage email apps Outlook iOS Android; opened Managing email apps for user mailboxes and Set-CASMailbox. The EAC pane lists other email apps, not this control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].api; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Set-CASMailbox -Identity <MailboxIdParameter> -OutlookMobileEnabled $false disables Outlook mobile access for the identified mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-casmailbox?view=exchange-ps",
+      "quote": "[-Identity] <MailboxIdParameter>; [-OutlookMobileEnabled <Boolean>]; $false: Access to the mailbox using Outlook for iOS and Android is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[1].scope and note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "OutlookMobileEnabled controls access to the whole mailbox through Outlook on both mobile platforms, rather than filtered search alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-casmailbox?view=exchange-ps",
+      "quote": "The OutlookMobileEnabled parameter enables or disables access to the mailbox using Outlook for iOS and Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls",
+      "type": "default",
+      "claim": "The OutlookMobileEnabled access default is $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-casmailbox?view=exchange-ps",
+      "quote": "$true: Access to the mailbox using Outlook for iOS and Android is enabled. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[1].note; Governance controls",
+      "type": "availability",
+      "claim": "OutlookMobileEnabled is available only in the cloud-based Exchange Online service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-casmailbox?view=exchange-ps",
+      "quote": "### -OutlookMobileEnabled\nApplicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Governance controls: Exchange admin center pane",
+      "type": "behaviour",
+      "claim": "The documented Manage settings for email apps pane lists MAPI, Exchange ActiveSync, IMAP, POP3 and Outlook on the web, not Outlook for iOS and Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/managing-email-apps-for-user-mailboxes",
+      "quote": "In the Manage settings for email apps display pane, set Outlook desktop (MAPI), Mobile (Exchange ActiveSync), IMAP, POP3 and Outlook on the web to Enabled or Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Governance controls: app configuration settings",
+      "type": "behaviour",
+      "claim": "The cited Outlook mobile app configuration page documents managed settings for customising app behaviour.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "Outlook for iOS and Android supports app settings that allow unified endpoint management (UEM) administrators (using tools such as Microsoft Intune) and Microsoft 365 or Office 365 administrators to customize the behavior of the app.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T14:12:57.920Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=557349",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-user-mailboxes/managing-email-apps-for-user-mailboxes",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-casmailbox?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a mailbox can be used with Outlook for iOS and Android at all (existing control)",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-casmailbox?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-CASMailbox",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

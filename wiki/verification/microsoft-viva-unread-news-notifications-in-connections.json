@@ -1,0 +1,642 @@
+{
+  "slug": "microsoft-viva-unread-news-notifications-in-connections",
+  "roadmapId": 498323,
+  "title": "Viva Connections: weekly notification in Teams linking users to unread SharePoint news",
+  "status": "verified-with-gaps",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 46,
+    "confirmed": 45,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The roadmap facts, licensing context and documented controls are supported, including the warning about inconsistent PowerShell examples. The assurance that nothing is posted, changed or shared on a user's behalf is not documented and should be narrowed to the roadmap's description of a link.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "Connections sends users a weekly notification.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will receive a weekly notification in the Connections apps in Microsoft Teams on mobile and desktop",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment",
+      "type": "record",
+      "claim": "The notification links to relevant SharePoint news users might have missed in the preceding week.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "linking them to relevant SharePoint news that they might have missed in the preceding week.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The notification is in Connections in Microsoft Teams on mobile and desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "in the Connections apps in Microsoft Teams on mobile and desktop",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "Unread news is available under the unread pill in the Connections News tab.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This unread news will be available in the \"News\" tab in the Connections app under the \"unread\" pill.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), and does not list US Government clouds.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Android, Desktop and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Scope; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "Despite the Launched status, the description says the feature has been delayed to a later date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "After further review, this has been delayed to a later date. We apologize for any inconvenience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The notification reaches users without an administrator enabling it, represented by defaultState on.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will receive a weekly notification in the Connections apps in Microsoft Teams on mobile and desktop linking them to relevant SharePoint news",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Viva Connections is an employee experience app in Microsoft Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+      "quote": "Microsoft Viva Connections provides a personalized gateway to your digital workplace where employees can access internal communications and company resources like policies and benefits and participate in communities like employee resource groups, all from a single customizable app in Microsoft Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Viva admin roles page calls it the SharePoint app in Teams, formerly Viva Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/microsoft-viva-admin-roles",
+      "quote": "The SharePoint app in Teams, formerly Viva Connections, is configured through the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the weekly unread-news notification.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections weekly unread news notifications unread pill notification type relevance settings; \"Viva Connections\" \"unread\" \"weekly\". Opened The news reader in Viva Connections and Disable SharePoint News notifications in Teams; neither describes this weekly notification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope; rationale: impact",
+      "type": "behaviour",
+      "claim": "Microsoft states that Viva Connections is preinstalled for all Teams users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "Because of a recent update, the Viva Connections app is now preinstalled for all Teams users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Connections already notifies users when news is published on sites they follow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "News is published to a SharePoint team site or a communication site that you follow or that someone who works closely with you follows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "Connections already notifies users when news targeted to them is boosted.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "News that's targeted to you is boosted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Connections already notifies users about reactions to their own news posts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "Someone comments on a new News item that you posted.\nSomeone \"Likes\" a News item that you posted.\nSomeone is @mentioned in a comment on a News item that you posted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Viva Connections notifications follow the user's Teams notification settings, including Quiet Hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "Viva Connections notifications follow the Teams notification settings, including the Quiet Hours settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The news reader is a system-driven feed drawn from followed, frequent, trending, home and organisation news sites and posts by people the user works with.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "The news reader is a system driven news feed with SharePoint news posts from the user’s followed sites, frequent sites, trending sites, home site, organization news sites, and news posts published by people they work with.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The news reader filters news posts by the user's audience memberships.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "Yes, news posts are filtered appropriately based on the user’s audience memberships.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Home-site, organisation-news-site and boosted news posts are prioritised in the news reader.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+      "quote": "News posts published on the home site, organizational news sites, and boosted news are prioritized and show at the top of the news reader experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; summary; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "absence",
+      "claim": "Microsoft documents no organisation-wide administrator switch for Viva Connections notifications on either the UI or API surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections notifications tenant administrator disable PowerShell Set-CsTeamsNotificationAndFeedsPolicy. Opened the cmdlet reference and Disable SharePoint News notifications in Teams; the latter explicitly says there is no organization-wide administrator method.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Teams admin center > Teams apps > Manage apps > app > Allow or Block controls app availability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps.\nSelect the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "The MicrosoftTeams command Update-M365TeamsApp -Id <Application ID> -IsBlocked $true changes an app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note",
+      "type": "behaviour",
+      "claim": "The Update-M365TeamsApp reference labels examples using -IsBlocked $true as unblocking, so the briefing warns readers to test the value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "PS C:\\> Update-M365TeamsApp -Id 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b -IsBlocked $true\nUnblocks Bookings app (App ID 4c4ec2e8-4a2c-4bce-8d8f-00fc664a4e5b).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Blocking Connections with the app-availability control blocks the whole app, rather than only its notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "As an admin, you control access to all types of agents and apps that are used across your organization. Teams provides granular controls to configure access for each agent and app and for each user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator can use the Teams admin center to block the app; some higher-privilege administrators can also perform app governance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Tenants not migrated to unified app management must allow or block the app in both Teams admin center and Microsoft 365 admin center's Integrated apps page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "If your organization isn't migrated to unified app management, allow or block the agent or app in Teams admin center and under the Integrated apps page in Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[2].ui; Scope; Governance guidance; Open questions",
+      "type": "admin-path",
+      "claim": "Each user can change Connections notification types in Teams desktop and web at Settings > Notifications and activity > Apps > Viva Connections.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "On Teams desktop and in Teams on the web, you can selectively enable or disable specific notification types under Settings > Notifications and activity > Apps > Viva Connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note",
+      "type": "behaviour",
+      "claim": "Connections notification settings selected on desktop or web are respected on Teams mobile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "These settings are also respected on Teams mobile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].api",
+      "type": "absence",
+      "claim": "An API or PowerShell operation to configure a user's Connections notification types is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Graph Teams user notification settings Viva Connections notifications mobile Apps on Teams API. Read Graph activity-feed notification search excerpts and the SharePoint News troubleshooting article; they document sending notifications and user UI settings, not this settings API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].note; Open questions",
+      "type": "absence",
+      "claim": "Whether the weekly unread-news notification has a separate user-selectable notification type is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections weekly unread news notifications unread pill notification type relevance settings. Opened Disable SharePoint News notifications in Teams and The news reader in Viva Connections; neither names a weekly unread-news notification type.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].ui; Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Teams mobile push-notification control is at Settings > Notifications > General Activity > Apps on Teams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "you can toggle all push notifications (including Viva Connections) in the Teams mobile app under Settings > Notifications > General Activity > Apps on Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[3].note; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The mobile setting turns off push notifications for all Teams apps, not Connections alone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "On mobile, you can turn off push notifications for all Teams apps, but not Viva Connections alone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note; Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "Disabled notifications remain visible in the Teams activity feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "Even after you disable the notifications, they're still visible in the Teams activity feed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[3].api",
+      "type": "absence",
+      "claim": "Automation for the user's Teams mobile Apps on Teams push-notification setting is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Apps on Teams\" \"notifications\" \"API\"; Microsoft Graph Teams user notification settings Viva Connections notifications mobile Apps on Teams API. Read notification API excerpts and opened Disable SharePoint News notifications in Teams; no operation sets this mobile preference.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in Viva Connections, which is available to Microsoft 365 or Office 365 enterprise plan users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+      "quote": "Viva Connections is available to all Microsoft 365 or Office 365 enterprise plan users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licensing requirement specific to the weekly unread-news notification is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections weekly unread news notifications licensing price meter charge. Opened Microsoft Viva service description, The news reader in Viva Connections and Disable SharePoint News notifications in Teams; no separate unread-news notification licence is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter and caps; rationale: cost",
+      "type": "absence",
+      "claim": "No meter or charge specific to the notification is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections weekly unread news notifications licensing price meter charge. Opened Microsoft Viva service description and The news reader in Viva Connections; no notification meter or charge is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described how the unread view selects relevant posts or whether its targeting is identical to the news reader.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections weekly unread news notifications unread pill notification type relevance settings; \"Viva Connections\" \"unread\" \"weekly\". Opened The news reader in Viva Connections; its FAQ describes the general feed, not unread-view selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a link to SharePoint news, not a new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "linking them to relevant SharePoint news that they might have missed in the preceding week.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new permission, sign-in or app consent.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will receive a weekly notification in the Connections apps in Microsoft Teams on mobile and desktop linking them to relevant SharePoint news that they might have missed in the preceding week.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The notification only links to content and nothing is posted, changed or shared on the user's behalf.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Viva Connections weekly unread news notification activity feed automatic posts shares actions; \"Viva Connections\" notification only links nothing posted shared. Opened the news reader and notification troubleshooting pages; neither guarantees no other actions.",
+      "severity": "major",
+      "fix": "Replace the bullet with: 'The roadmap describes a notification linking users to relevant SharePoint news.' The record does not establish that no other action or change occurs."
+    },
+    {
+      "n": 45,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Connections notifications appear in the Teams activity feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+      "quote": "Disabled notifications still appear in the Teams activity feed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Set-CsTeamsNotificationAndFeedsPolicy documents suggested and trending feed parameters but no Connections notification parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Connections notifications tenant administrator disable PowerShell Set-CsTeamsNotificationAndFeedsPolicy. Read the full cmdlet reference: SuggestedFeedsEnabledType and TrendingFeedsEnabledType are listed; no Viva Connections notification parameter is listed.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T14:12:56.517Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498323",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/sharepoint/homesites/news-reader",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/microsoft-viva-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/microsoft-viva-admin-roles",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsnotificationandfeedspolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether the Viva Connections app is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether the Viva Connections app is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which Viva Connections notification types a user receives on Teams desktop and web",
+        "docs": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Notifications and activity",
+          "Apps",
+          "Viva Connections"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether push notifications from all Teams apps, including Viva Connections, reach a user's Teams mobile app",
+        "docs": "https://learn.microsoft.com/troubleshoot/microsoftteams/teams-administration/disable-sharepoint-news-notifications",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Notifications",
+          "General Activity",
+          "Apps on Teams"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

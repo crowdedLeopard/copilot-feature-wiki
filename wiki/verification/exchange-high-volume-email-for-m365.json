@@ -1,0 +1,1032 @@
+{
+  "slug": "exchange-high-volume-email-for-m365",
+  "roadmapId": 382633,
+  "title": "Exchange Online: High Volume Email for internal mail from applications and devices",
+  "status": "verified-with-gaps",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 79,
+    "confirmed": 78,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "The roadmap facts, pricing, account requirements and authentication controls are supported. Minor corrections should acknowledge Microsoft's alternative HVE budget route, finish the account billing instructions and align the checklist with the controls table.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "HVE enables applications and devices to send large volumes of internal email, including operational notifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "High Volume Email (HVE) in Exchange Online enables applications and devices to send large volumes of internal email without affecting user mailboxes or overall service health.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes HVE as sending without affecting user mailboxes or overall service health.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "without affecting user mailboxes or overall service health",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "HVE uses dedicated accounts instead of user or shared mailboxes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "It uses dedicated HVE accounts instead of user or shared mailboxes, ensuring that application and device-generated email is clearly separated from user mailboxes and can be managed independently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "HVE accounts are mail-enabled user objects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "HVE accounts are mail-enabled user objects intended specifically for application or device-generated email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "An HVE account has no mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "HVE account does not have a mailbox and cannot receive email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "What's changing; Risk assessment: Change & support; Scope",
+      "type": "behaviour",
+      "claim": "HVE accounts cannot receive email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "HVE account does not have a mailbox and cannot receive email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "An account's Reply-To setting directs replies to a specified mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "If recipients need to reply to messages sent by an HVE account, configure a Reply-To address for the account. Replies are then delivered to the specified mailbox instead of the HVE account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "The recommended HVE SMTP endpoint is smtp.hve.mx.microsoft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "smtp.hve.mx.microsoft (recommended) or smtp-hve.office365.com (will be deprecated in the future)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft says smtp-hve.office365.com will be deprecated in the future.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "smtp-hve.office365.com (will be deprecated in the future)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "HVE applications connect on port 587.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| Port | 587 |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "HVE requires TLS.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| TLS/StartTLS | Enabled |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "type": "behaviour",
+      "claim": "HVE supports SMTP basic authentication using the HVE account's password, subject to security settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Password - Used for SMTP authentication if you choose to use basic authentication.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "HVE also supports OAuth token authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "High Volume Email supports both modern authentication (OAuth) and basic authentication for SMTP connections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The published HVE recipient rate limit is None.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| Recipient rate limit | None |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Why it matters",
+      "type": "behaviour",
+      "claim": "The published HVE message rate limit is None.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| Message rate limit | None |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Scope",
+      "type": "behaviour",
+      "claim": "A tenant can have up to 100 HVE accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| HVE accounts per tenant | Up to 100 HVE accounts |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The published limit is up to 50 recipients per message.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| Recipients per message | Up to 50 recipients |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The maximum HVE message size is 10 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| Maximum message size | 10 MB |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Risk assessment: Data exposure; Scope",
+      "type": "availability",
+      "claim": "The documented HVE service sends only to internal recipients within the tenant, not external recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Recipient scope | Internal recipients within the tenant only\nHVE accounts cannot be used for external email delivery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "HVE is admin-opt-in: sending requires an administrator-created HVE account with an assigned billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "HVE accounts can be created by using the Exchange admin center or Exchange Online PowerShell.\nWithout an assigned billing policy, an HVE account cannot send email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap general availability target is March CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"March CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: previewDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap preview date is April CY2024.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": \"April CY2024\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: releasePhase",
+      "type": "record",
+      "claim": "The recorded release phases are General Availability and Preview.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Preview\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "front matter: platforms",
+      "type": "record",
+      "claim": "The roadmap record has no listed platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": []",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "External HVE delivery is a separate, later roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"id\": 581778, \"title\": \"Exchange: Enable High Volume Email (HVE) for External Recipients\", \"status\": \"In development\", \"targetDate\": \"March CY2027\", \"previewDate\": \"December CY2026\"",
+      "severity": "minor",
+      "fix": "Add https://www.microsoft.com/microsoft-365/roadmap?id=581778 to sources for the statement about the separate external-sending roadmap item; the linked wiki briefing is not primary evidence."
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "HVE accounts require no Microsoft 365 licences, and Microsoft advises against assigning licences to those accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Do not assign licenses to HVE accounts.\nHVE accounts do not require Microsoft 365 licenses and shouldn't be treated as user mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "front matter: licensing.model; summary; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "HVE uses consumption-based Microsoft 365 pay-as-you-go billing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "High Volume Email uses M365 pay as you go (PAYG) billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "The Azure subscription specified for billing pays for HVE usage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "When you use a Microsoft pay-as-you-go service linked to an Azure subscription, the service gets billed using the Azure subscription that you specify when you set up billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "HVE costs USD $0.000042 per expanded delivered email recipient, equivalent to $42 per million.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "| High Volume Email | Number of expanded delivered email recipients | $0.000042 per one recipient (equivalent to $42 per one million recipients) |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Billable recipients are counted after distribution list expansion.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "However, for billing purposes, recipients are counted after distribution list expansion.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Each HVE account can have one billing policy assigned.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Each High Volume Email account can have one billing policy assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Multiple HVE accounts can share one billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "A single billing policy can be shared by multiple High Volume Email accounts, allowing you to group accounts under the same Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Assigning an HVE billing policy requires tenant pay-as-you-go billing to be set up and connected to an Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Before you assign a billing policy to an HVE account, ensure that Microsoft 365 pay as you go billing is set up for your tenant",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[3].note; Scope: Prerequisites; Governance controls",
+      "type": "applicability",
+      "claim": "The billing policy must be connected to the High Volume Email service in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Once M365 pay-as-you-go billing is configured and you created a billing policy, connect it to the High Volume Email service in the Microsoft 365 admin center.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "An HVE account with a deleted assigned billing policy is Not active and cannot send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "there's an issue with the assigned billing policy (for example, the policy is deleted, disconnected, or linked to an inactive subscription).\nNot active | No billing policy is assigned, or there's an issue with the assigned policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[3].note; Risk assessment: Change & support; Cost and licensing; Governance controls",
+      "type": "behaviour",
+      "claim": "Disconnecting the assigned policy from HVE makes the account Not active and unable to send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "the policy is deleted, disconnected, or linked to an inactive subscription\nThe HVE account will not be able to send email, until a valid policy is assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "An inactive linked Azure subscription prevents an HVE account sending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "the policy is deleted, disconnected, or linked to an inactive subscription\nThe HVE account will not be able to send email, until a valid policy is assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Account creation is reached through Exchange admin center > Mail flow > High Volume Email > Add an HVE account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Go to the Exchange admin center at https://admin.exchange.microsoft.com/.\nIn the left navigation, select Mail flow, and then select High Volume Email.\nSelect Add an HVE account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[0].api; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "New-MailUser -HVEAccount -Name <name> -PrimarySmtpAddress <email address> creates an HVE account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Option 2: Managed domain (enter the password when prompted):\nNew-MailUser -HVEAccount -Name \"HVE account\" -PrimarySmtpAddress \"HVEAccount_01@contoso.com\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[0].note; Governance guidance: After rollout; Governance controls table",
+      "type": "command",
+      "claim": "Remove-MailUser -Identity <HVE account> deletes an HVE account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "To delete an HVE account, run the following command:\nRemove-MailUser -Identity \"HVE account\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Account billing assignment is reached through Exchange admin center > Mail flow > High Volume Email > HVE account > Billing policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "The Billing policies tab shows the current billing policy assignment for the HVE account. From this page, you can:\nReview which billing policy is currently assigned\nUpdate the billing policy by selecting a different policy from the drop-down menu and confirm with \"Update\".",
+      "severity": "minor",
+      "fix": "The path reaches the correct tab but stops before its assignment control. Keep the path and add to controls[1].note: 'On the Billing policies tab, select a different policy from the drop-down menu and confirm with Update.'"
+    },
+    {
+      "n": 44,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-HVEAccountBillingPolicy -Identity <HVE account> -BillingPolicyId <billing policy GUID> assigns or changes its billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "To modify the billing policy mapping for a specified HVE account, run the following command.\nSet-HVEAccountBillingPolicy -Identity HVEAccount_01@contoso.com -BillingPolicyId \"11111111-1111-1111-1111-111111111111\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].note; Cost and licensing; Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "Setting -BillingPolicyId $null removes the account's billing policy and prevents sending.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Set-HVEAccountBillingPolicy -Identity HVEAccount_01@contoso.com -BillingPolicyId $null\nWithout an assigned billing policy, an HVE account cannot send email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[1].note; Governance controls table",
+      "type": "command",
+      "claim": "Get-BillingPolicy -ResourceType HVE lists policies available for HVE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "To list all billing policies available in the tenant, that can be used for High Volume Email, run the following command:\nGet-BillingPolicy -ResourceType HVE",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "absence",
+      "claim": "An admin UI for the HVE OAuth allowed-applications list is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: High Volume Email allowed applications UI Exchange admin center configure. Opened HVE management, OAuth HVE and Add-HVEAppAccess pages; they document account UI and Exchange Online PowerShell allowed-app configuration, but no allowed-app UI.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].api; Governance guidance: Before rollout and At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Add-HVEAppAccess -Identity <HVE account email address> -AppIds <service principal object ID> adds an allowed OAuth application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-hveappaccess?view=exchange-ps",
+      "quote": "Add-HVEAppAccess -Identity HVEAccount01@tailspintoys.com -AppIds \"11111111-1111-1111-1111-111111111111\"\nA valid value for this parameter is the Object ID (GUID) value of the application from the Enterprise applications | All Applications page in the Microsoft Azure Portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[2].note; Governance guidance: At rollout; Governance controls table",
+      "type": "behaviour",
+      "claim": "Each HVE account can have at most ten allowed applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-hveappaccess?view=exchange-ps",
+      "quote": "Each HVE account can have up to ten allowed apps assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[2].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Allowed-app changes can take up to five minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-hveappaccess?view=exchange-ps",
+      "quote": "Changes can take up to 5 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].note; Risk assessment: Security & identity; Governance controls",
+      "type": "applicability",
+      "claim": "Allowed applications restrict OAuth authentication only and do not restrict password-based SMTP basic authentication.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+      "quote": "Allowed applications apply to OAuth authentication only. They do not affect SMTP Basic authentication using passwords.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Risk assessment: Security & identity",
+      "type": "default",
+      "claim": "By default, any application with valid OAuth credentials and the required Exchange Online permissions can authenticate to HVE.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+      "quote": "By default, any application with valid OAuth credentials and the required Exchange Online permissions can authenticate to HVE.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: Allowed applications cover OAuth only",
+      "type": "default",
+      "claim": "No configured allowed applications means no additional application-level restriction is enforced.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+      "quote": "If no allowed applications are configured for an HVE account, no additional application-level restriction is enforced.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "controls[3].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The documented disconnect route is Microsoft 365 admin center > Billing > Pay-as-you-go > Services > service > Billing policies > Connection status > Connected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "go to Billing > Pay-as-you-go.\nOn the Pay-as-you-go page, select the Services tab.\nSelect the service that you want to disconnect.\nIn the side panel, select the Billing policies tab.\nIn the Connection status column, select the Connected toggle to turn it off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[3].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document an API or PowerShell operation to connect or disconnect the HVE service from its Microsoft 365 pay-as-you-go billing policy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 pay-as-you-go billing policy budget Graph API PowerShell connect disconnect service; Microsoft Graph billingPolicy High Volume Email budget service connection API PowerShell. Opened Billing-node and Copilot-node setup pages; neither documents this operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The cited budget page gives Copilot > Billing & usage > Billing policies > policy > Budget > Settings > Set limits for this billing policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
+      "quote": "Go to Copilot > Billing & usage.\nOn the Billing policies tab, select the policy you want to manage.\nIn the policy panel, select the Budget tab.\nTo configure your budget and alert preferences, select Settings",
+      "severity": "minor",
+      "fix": "The cited page supports this path, but https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node explicitly covers HVE and gives a different route and checkbox. Replace controls[4].ui.path with 'Billing > Pay-as-you-go > policy > Budget > Settings > Set a budget for this policy' and its docs URL with that Billing-node page; note that the separate budget article still gives the Copilot route and 'Set limits for this billing policy' label."
+    },
+    {
+      "n": 57,
+      "where": "controls[4].api; Governance controls table; Open questions",
+      "type": "absence",
+      "claim": "An API or PowerShell operation for the Microsoft 365 pay-as-you-go billing-policy budget is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft 365 pay-as-you-go billing policy budget Graph API PowerShell connect disconnect service; Microsoft Graph API billing policy budget connect services Microsoft 365 pay-as-you-go -Azure. Opened budget, Billing-node and Copilot-node setup pages; only UI budget steps were documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "controls[4].note; Why it matters; Cost and licensing; Governance controls; rationale: risk",
+      "type": "cost",
+      "claim": "Reaching the budget threshold raises alerts rather than stopping the service or billing; disconnecting the service is the documented billing stop.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
+      "quote": "Under Send email alerts (optional):\nSet the budget percentage that triggers alerts.\nThe only way to stop billing is to Disconnect a pay-as-you-go service. Reaching 100% of your budget doesn't stop the service or billing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "controls[4].note; Cost and licensing",
+      "type": "applicability",
+      "claim": "Budgets are set at billing-policy level and apply to all services and users under that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
+      "quote": "You can only set budgets at the billing policy level, not for individual users, agents, or sites. This policy means any limits or alerts apply to all services and users under the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risk assessment: Security & identity; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft Entra Security Defaults disable basic authentication, leaving OAuth as HVE's available authentication method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "If Security Defaults are enabled in Microsoft Entra ID, all basic authentication methods (including SMTP) are disabled. In this configuration, HVE can authenticate only by using OAuth.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Why it matters; Risk assessment: Security & identity; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "SMTPClientAuthenticationDisabled=True in TransportConfig does not prevent HVE authentication because HVE uses a dedicated endpoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "HVE accounts can authenticate even when SMTPClientAuthenticationDisabled is set to True in TransportConfig, because HVE uses a dedicated SMTP endpoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Why it matters; Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "HVE mail destined for Microsoft 365 or Office 365 mailboxes bypasses antispam, as SMTP client submission does.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Bypasses antispam | Yes, if the mail is destined for one of your Microsoft 365 or Office 365 mailboxes. | No. Suspicious emails might be filtered. We recommend a custom SPF record. | Yes, if the mail is destined for one of your Microsoft 365 or Office 365 mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance controls: Allowed applications cover OAuth only",
+      "type": "applicability",
+      "claim": "Custom authentication policies can be applied specifically to HVE accounts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "You can apply custom authentication policies specifically to HVE accounts as needed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Scope: Prerequisites",
+      "type": "role",
+      "claim": "The HVE OAuth application-registration instructions start with at least the Cloud Application Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+      "quote": "Sign in to the Microsoft Entra admin center at least as a Cloud Application Administrator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Scope: Prerequisites; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "HVE OAuth configuration uses an Entra application registration with Office 365 Exchange Online Mail.Send permission.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+      "quote": "To use OAuth, an application must be registered with Microsoft Entra.\nNavigate to APIs my organization uses and search for Office 365 Exchange Online.\nUnder Request API permissions, choose Application permissions, select Mail.Send, and select Add permissions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Governance controls: Mail.Send scope",
+      "type": "applicability",
+      "claim": "Mail.Send configured as the OAuth page describes permits sending only from HVE account mail users unless Exchange application access controls authorise other mail users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+      "quote": "Following the described configuration, only HVE Account type mail users will be able to send email, unless the application is explicitly authorized for other mail users through Exchange application access controls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Governance controls: usage report path; Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "The HVE usage report is at Exchange admin center > Reports > Mail flow > Mail flow reports > High Volume Email.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Go to the Exchange admin center at https://admin.exchange.microsoft.com/.\nIn the left navigation, select Reports, and then select Mail flow.\nUnder Mail flow reports, select High Volume Email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The HVE report offers recipient-volume and message-volume views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "You can choose between Recipient volume (default) or Message volume.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The HVE report can show tenant totals or usage for a selected HVE account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "If no account is selected, the tenant's total HVE volume is shown. Select a specific HVE account to view usage data for this account in addition to the tenant total.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The billing policy's Budget tab provides spending information.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "In the billing policy side panel, select the Budget tab. The Spending option displays data for the current month and includes a chart that displays data for the last six months.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft Cost Management for Azure can monitor pay-as-you-go usage and costs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+      "quote": "You can also monitor your pay-as-you-go usage and costs in Microsoft Cost Management for Azure.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "Microsoft Learn documents HVE support in Microsoft 365 Worldwide standard multi-tenant environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "High Volume Email is supported in Microsoft 365 Worldwide (standard multi-tenant) environments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Scope: Clouds; Open questions",
+      "type": "availability",
+      "claim": "The HVE management page says support for additional cloud environments is under evaluation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Support for additional cloud environments is under evaluation and will be communicated as information becomes available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the retirement date for smtp-hve.office365.com.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: smtp-hve.office365.com deprecated date; High Volume Email smtp-hve.office365.com endpoint retirement date. Opened HVE management and troubleshooting pages and read test-HVE search excerpts; they say 'will be deprecated in the future' without a date.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance guidance: At rollout; Risk assessment: Change & support; Scope",
+      "type": "command",
+      "claim": "Set-HVEAccountSettings configures an HVE account's Reply-To address.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Set-HVEAccountSettings -Identity \"HVEAccount_01@contoso.com\" -ReplyTo \"marketing@contoso.com\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Risk assessment: Change & support; Scope",
+      "type": "behaviour",
+      "claim": "HVE accounts cannot be added to distribution lists or mail-enabled security groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "Adding HVE accounts to distribution lists or mail-enabled security groups is not supported.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The feature documentation does not describe changes to existing Exchange Online controls on internal mail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: High Volume Email internal mail security controls transport rules existing controls changes. Opened HVE management and OAuth pages; they describe HVE authentication and antispam bypass, not modifications to existing internal-mail control settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control that the governance checklist asks readers to check or configure appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Checklist: 'Check whether Security Defaults are enabled'; 'Set a Reply-To address'; 'Watch recipient and message volume'. Table rows cover accounts, account billing, OAuth allowed apps, service billing connections and budgets, not these three controls.",
+      "severity": "minor",
+      "fix": "The checklist steps for checking Security Defaults, registering an application and granting Mail.Send, creating a billing policy, setting Reply-To and reviewing the HVE usage report have no corresponding control rows. Flag these checklist/table mismatches; do not add control rows as part of this correction."
+    },
+    {
+      "n": 79,
+      "where": "Risk assessment: Data exposure; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "HVE transports email supplied by the sending application or device rather than independently composing or initiating an agent action.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+      "quote": "HVE is designed for automated, transactional and operational messaging.\nAfter creating an HVE account, configure your application or device (for example, a printer or line-of-business app) to send email by using the High Volume Email SMTP endpoint.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T14:12:43.327Z",
+    "summary": {
+      "links": 6,
+      "unreachable": 0,
+      "uiPaths": 4,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/mail-flow-best-practices/oauth-high-volume-mails-m365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-hveappaccess?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=382633",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which HVE accounts exist and can be used to send high-volume internal mail",
+        "docs": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+        "reachable": true,
+        "segments": [
+          "Mail flow",
+          "High Volume Email",
+          "Add an HVE account"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which HVE accounts exist and can be used to send high-volume internal mail",
+        "docs": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+        "reachable": true,
+        "token": "New-MailUser",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which billing policy an HVE account uses, and so whether it can send",
+        "docs": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+        "reachable": true,
+        "segments": [
+          "Mail flow",
+          "High Volume Email",
+          "HVE account",
+          "Billing policies"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which billing policy an HVE account uses, and so whether it can send",
+        "docs": "https://learn.microsoft.com/exchange/mail-flow-best-practices/high-volume-mails-m365",
+        "reachable": true,
+        "token": "Set-HVEAccountBillingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which Microsoft Entra applications may authenticate to an HVE account with OAuth",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/add-hveappaccess?view=exchange-ps",
+        "reachable": true,
+        "token": "Add-HVEAppAccess",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Whether the High Volume Email service is connected to a pay-as-you-go billing policy",
+        "docs": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-setup-billing-node",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Pay-as-you-go",
+          "Services",
+          "service",
+          "Billing policies",
+          "Connection status",
+          "Connected"
+        ],
+        "missing": []
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Spending budget and alert thresholds on the billing policy that pays for HVE",
+        "docs": "https://learn.microsoft.com/microsoft-365/commerce/services/pay-as-you-go-budget",
+        "reachable": true,
+        "segments": [
+          "Copilot",
+          "Billing & usage",
+          "Billing policies",
+          "Budget",
+          "Settings",
+          "Set limits for this billing policy"
+        ],
+        "missing": []
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -117,18 +117,20 @@ changes:
     note: "Corrected: a Microsoft Copilot licence is required for shared and delegate mailbox items; folder-only delegate permission is not enough; DLP email coverage stated; removed the 'no new identity' claim."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 65 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-04"
+  status: "held"
+  date: "2026-12-11"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 65
-  confirmed: 65
+  claims: 69
+  confirmed: 68
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "8d552f80e3ee16336e7a5ecd4bfc1cbd"
 ---
 
@@ -225,8 +227,10 @@ cost: Low. This change adds a mailbox entry point; review delegation and brief u
 impact: Medium. Shared mailbox members and delegates who use classic Outlook notice it: typically service desks, assistants and team inboxes.
 -->
 
-<!-- verifier-findings (2026-12-04, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure, DLP bullet / applicability: Sensitivity-label DLP can prevent items from being used in Copilot and Copilot Chat responses, with no E5 licensing qualification stated. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Add to the DLP bullet: 'Your tenant must have an E5 licence to configure this sensitivity-label DLP control.' Keep the existing citation to https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
 - [supported, minor] What's changing; Scope / record: Roadmap item 554936 covers the corresponding shared/delegate mailbox capability on the Web platform. | Found: 554936: "title": "Outlook: Copilot Chat available in shared and delegate mailboxes"; "platforms": [ "Web" ] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=554936 to sources, titled 'Outlook: Copilot Chat available in shared and delegate mailboxes', with kind 'roadmap'.
 -->

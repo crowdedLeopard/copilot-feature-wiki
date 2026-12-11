@@ -1,0 +1,494 @@
+{
+  "slug": "microsoft-viva-allow-disable-reactions-in-engage-events",
+  "roadmapId": 492983,
+  "title": "Viva Engage: organisers can turn off reactions in Engage events",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 6)"
+    ]
+  },
+  "counts": {
+    "claims": 37,
+    "confirmed": 36,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 1,
+    "major": 0,
+    "minor": 0
+  },
+  "summary": "The reactions behaviour, roadmap details and qualified licensing statements are supported. Hold because the organiser control links to a roadmap page that does not display the setting or its navigation; the supplied roadmap record supports the description, but not a usable documentation link for the control.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: products; title; What's changing",
+      "type": "record",
+      "claim": "This roadmap change concerns Microsoft Viva and reactions in Engage events.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Microsoft Viva: Allow/disable reactions in Engage events\"; \"products\": [\"Microsoft Viva\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; controls[0]; What's changing; Scope; rationales",
+      "type": "record",
+      "claim": "Organisers can disable reactions for an Engage event.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers can now disable reactions in Engage events.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; controls[0]; What's changing; Risk assessment; Scope",
+      "type": "record",
+      "claim": "When reactions are off, attendees cannot see reactions on questions, discussions or comments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When this setting is turned off, attendees won’t see or be able to use reactions on questions, discussions or comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; controls[0]; What's changing; Scope",
+      "type": "record",
+      "claim": "When reactions are off, attendees cannot use reactions on questions, discussions or comments.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When this setting is turned off, attendees won’t see or be able to use reactions on questions, discussions or comments.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "What's changing; Scope; Governance guidance; Governance controls",
+      "type": "record",
+      "claim": "The roadmap describes the organiser's option as being under additional settings on the event creation/edit page.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Organizers can manage this option under additional settings in the event creation/edit page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[0].ui; Governance controls: first row",
+      "type": "admin-path",
+      "claim": "The linked roadmap page documents the usable organiser route Event creation/edit page > Additional settings.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Organize an Engage event' 'settings' reactions. Opened roadmap?id=492983 in full and Organize an Engage event. The roadmap returns a generic Copilot roadmap without this setting; Support gives Create new > Event but not the reactions control's Additional settings step.",
+      "severity": "blocker",
+      "fix": "Remove controls[0] and its rendered table row: its docs link does not show the control, and no opened live page supplies the complete reactions route. Retain the explicitly roadmap-attributed description of Additional settings in What's changing; do not replace the row with an assertion that the organiser setting is undocumented."
+    },
+    {
+      "n": 7,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android, Desktop, iOS, Mac and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"Desktop\", \"iOS\", \"Mac\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-04-10T21:45:06.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-04-10T21:45:06\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The initial state of reactions for a newly created Engage event is not stated, so defaultState is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Engage' 'reactions' 'default' events. Read the record, cited events blog, Organize an Engage event and Async Engage events. None states the feed-reactions default; Manage reactions in Teams meetings and events states a live-meeting default, not the Engage feed default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model and notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The included licensing model is supported for Microsoft 365 commercial customers with access to Engage and Teams.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "All of these new features will be available to all Microsoft 365 commercial customers with access to Engage and Teams—no “premium” license will be required for events up to 10,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The blog says no premium licence is required for the new event features for events up to 10,000 attendees.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "All of these new features will be available to all Microsoft 365 commercial customers with access to Engage and Teams—no “premium” license will be required for events up to 10,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "Cost none is consistent with the blog's stated inclusion and the briefing's attendee-limit qualification.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "All of these new features will be available to all Microsoft 365 commercial customers with access to Engage and Teams—no “premium” license will be required for events up to 10,000 attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to the reactions option is published separately from the event features' licensing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage event reactions additional settings pricing license meter default reactions enabled disabled. Read the cited events blog, Viva Engage setup requirements and Features service-description search excerpts; none names a separate reactions-option licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No price specific to the reactions option is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage event reactions additional settings pricing license meter default reactions enabled disabled. Read the cited events blog and Viva Engage setup and Features service-description search excerpts; no separate reactions-option price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter specific to the reactions option is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage event reactions additional settings pricing license meter default reactions enabled disabled. Read the cited events blog and Viva Engage setup and Features service-description search excerpts; no reactions-option meter was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Questions can be enabled or disabled in the event feed.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "you can enable or disable questions, comments, reactions, and upvoting; and you can change the settings at any time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Comments can be enabled or disabled in the event feed.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "you can enable or disable questions, comments, reactions, and upvoting; and you can change the settings at any time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Upvoting can be enabled or disabled in the event feed.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "you can enable or disable questions, comments, reactions, and upvoting; and you can change the settings at any time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Organisers can change those event-feed settings at any time.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "you can enable or disable questions, comments, reactions, and upvoting; and you can change the settings at any time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "The event feed appears on the event landing page in Engage.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "The event feed is available before, during and after the event, showing up on the event landing page in Engage and in the “Q&A” panel of Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Scope; Governance guidance; Open questions",
+      "type": "behaviour",
+      "claim": "The event feed appears in the Q&A panel of Teams.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "The event feed is available before, during and after the event, showing up on the event landing page in Engage and in the “Q&A” panel of Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The event feed offers optional moderation.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "The new event feed introduces support for optional anonymous posting and moderation which allows organizers to approve posts before they are made visible to attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The event feed offers optional anonymous posting.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "The new event feed introduces support for optional anonymous posting and moderation which allows organizers to approve posts before they are made visible to attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Cost and licensing; front matter: licensing.notes",
+      "type": "date",
+      "claim": "The cited Microsoft event-features blog was published in April 2026, later than the roadmap modification.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "Apr 20, 2026; Published Apr 18, 2026",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The April 2026 blog says the new event features start rolling out April 27th, differing from the roadmap target.",
+      "status": "supported",
+      "source": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+      "quote": "These new events features start rolling out April 27th.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe the Engage event-feed reactions option yet.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/viva/engage 'events' 'reactions'; 'Organize an Engage event' 'settings' reactions. Read conversation settings and the organiser and async Support pages. Results discuss live reactions, legacy live events or surrounding Engage features, not this toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1]; summary; Why it matters; Risk assessment; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No tenant-wide admin setting, default or API for Engage event-feed reactions was found.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Engage' 'reactions' 'tenant' disable. Read conversation settings, Graph overview and Manage reactions in Teams meetings and events. None documents a tenant control for Engage feed reactions; the Teams setting concerns live meeting reactions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[0].api; Governance controls",
+      "type": "absence",
+      "claim": "No documented API or automation operation sets the organiser's Engage event-feed reactions option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Engage' 'reactions' 'API' event settings; site:learn.microsoft.com/graph 'engagementConversation' 'reactions' settings. Read Viva Engage Graph overview v1.0/beta and onlineMeetingEngagementConversation: no feed-reactions setting; reaction-object operations are not a toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Why it matters; rationale: risk",
+      "type": "absence",
+      "claim": "No source states that existing events change as a result of this rollout.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Viva Engage events reactions default enabled disable additional settings organizer tenant admin API PowerShell licensing. Read the supplied record, cited events blog and Organize an Engage event; none describes a rollout-driven change to existing events' reaction settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The cited network conversation-settings page covers the listed file, GIF, URL, translation, mention, messaging, comment, conversation-moving and reporting settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+      "quote": "File uploads; GIFs; URL metadata; Message translation; Abbreviated mentions; Private messages; Recommended comments; Move conversation; Report conversations",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Viva Engage Graph API overview covers communities, roles and user following rather than event settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview?view=graph-rest-beta",
+      "quote": "The Microsoft Graph API enables apps to manage communities and roles in Viva Engage. ... Viva Engage supports user following functionality that enables employees to connect with colleagues and stay updated on their activities within the platform.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "No source describes this reactions switch reading or sharing new data.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com/viva/engage 'events' 'reactions'. Read the record, cited events blog and data-residency search excerpt. They describe disabling reactions and existing reactions-data boundaries, not new data access or sharing caused by the switch.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T14:12:55.094Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=492983",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://techcommunity.microsoft.com/blog/viva_engage_blog/effective-engaging-events-in-communities-and-storylines/4511727",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/viva/engage/configure-your-viva-engage-network/engage-conversation-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/engagement-api-overview",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether attendees see and use reactions on an event's questions, discussions and comments",
+        "docs": "https://www.microsoft.com/microsoft-365/roadmap?id=492983",
+        "reachable": true,
+        "segments": [
+          "Event creation/edit page",
+          "Additional settings"
+        ],
+        "missing": [
+          "Event creation/edit page",
+          "Additional settings"
+        ]
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -93,15 +93,17 @@ changes:
     note: "Corrected: Learn now documents the GitHub connection in preview, so the default is maker opt-in; replaced the GPT-4.1-only and undocumented data-flow statements with Learn's GitHub terms and AI Credits wording."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-11"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 58
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0
