@@ -4,8 +4,8 @@ title: "Virtual desktop infrastructure (VDI): how Teams media optimisation works
 slug: "vdi"
 summary: "In a virtual desktop, Teams can offload calls and meetings to the user's own device instead of rendering them on the virtual machine. Administrators use the Teams VDI policy to decide who gets the SlimCore-based optimisation and what unoptimised users may do."
 created: "2026-12-10"
-updated: "2026-12-10"
-version: 1
+updated: "2026-12-11"
+version: 2
 tags: ["vdi","azure-virtual-desktop","meeting-policy","ecdn","conditional-access","powershell","monitoring","macos"]
 covers: []
 sources:
@@ -23,6 +23,9 @@ sources:
     kind: "learn"
   - title: "Install Teams for Virtualized Desktop Infrastructure (VDI)"
     url: "https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy"
+    kind: "learn"
+  - title: "Supported Microsoft Teams resources for Tenant Configuration Management"
+    url: "https://learn.microsoft.com/graph/utcm-teams-resources"
     kind: "learn"
 related: ["microsoft-teams-new-slimcore-based-optimization-for-microsoft-teams-in-vdi-support-for-mac","microsoft-teams-vdi-optimization-monitoring-in-best-practice-configurations-dashboard","microsoft-teams-town-hall-media-optimization-for-vdi-attendees","meeting-policy","teams-premium","endpoint-privilege-management"]
 controls:
@@ -73,18 +76,22 @@ changes:
     note: "New page explaining Teams media optimisation in virtual desktops, the Teams VDI policy and the unoptimised VDI dashboard."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 7 of 74 statements contradicted, 0 unconfirmed; taken offline until corrected"
+  - date: "2026-12-11"
+    note: "Corrected MsTeamsVdi.exe networking and VM-side screen sharing; endpoint IDs now include 69 and 184; added the Citrix VDA 2603 exception; dropped 'only' from the PowerShell note and narrowed the Graph question; removed checklist items with no control row."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 1
+  status: "verified-with-gaps"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 74
-  confirmed: 67
+  claims: 88
+  confirmed: 87
   unconfirmed: 0
-  contradicted: 7
-  attempts: 1
-  hash: "02d74a8bc0b6d28257c46a142b2cfe39"
+  contradicted: 1
+  attempts: 0
+  hash: "8d3d4ea70f7bc6f41fb363caceffc56d"
 ---
 
 ## What it is
@@ -99,7 +106,7 @@ Virtual desktop infrastructure (VDI) means the user's Windows desktop runs on a 
 | WebRTC-based optimisation | On the user's device, through the VDI vendor's stack | The VDI vendor's policy engine or registry key |
 | Unoptimised (server-side rendering) | On the virtual machine | Happens when neither mode connects |
 
-Microsoft describes the new VDI solution as "a new architecture for optimizing the delivery of multimedia workloads in virtual desktops". It has three parts: a bridge module bundled with Teams on the virtual machine, a small plugin loaded by the VDI client on the device (Windows App, Citrix Workspace app, Omnissa Horizon Client or Amazon WorkSpaces), and SlimCore, an MSIX media engine the plugin downloads from Microsoft's public content delivery network. On the device, a process called MsTeamsVdi.exe makes all of Teams' network connections for calls and meetings.
+Microsoft describes the new VDI solution as "a new architecture for optimizing the delivery of multimedia workloads in virtual desktops". It has three parts: a bridge module bundled with Teams on the virtual machine, a small plugin loaded by the VDI client on the device (Windows App, Citrix Workspace app, Omnissa Horizon Client or Amazon WorkSpaces), and SlimCore, an MSIX media engine the plugin downloads from Microsoft's public content delivery network. On the device, MsTeamsVdi.exe handles offloaded call and meeting traffic.
 
 The new solution supports Windows devices on Azure Virtual Desktop/Windows 365, Citrix, Omnissa and Amazon; Mac devices are supported on Azure Virtual Desktop/Windows 365 and Citrix. When a user moves between a device that supports SlimCore and one that does not, Teams tries SlimCore first and then WebRTC. Web browsers do not support Teams optimisation.
 
@@ -109,7 +116,7 @@ The tag is also used on briefings where a virtual desktop is only the setting, s
 
 Optimisation decides call quality and where the load falls. Unoptimised users fall back to server-side rendering, where the virtual machine handles all multimedia; for event attendees Microsoft notes this means high CPU, RAM and virtual-channel bandwidth use on the virtual desktop. Several features, including 1080p video, Quality of Service, presenter mode and media bypass, are listed as available only with the new optimisation.
 
-The SlimCore mode is on by default: the `VDI2Optimization` parameter defaults to Enabled and the policy is enabled at the Global org-wide level. Microsoft calls the Teams VDI policy the only configuration point for the new mode, so a Citrix, Omnissa or Azure Virtual Desktop setting that turns off WebRTC optimisation does not turn off SlimCore. The shift also moves networking to the device: media leaves from the user's home or office network, not the data centre.
+The SlimCore mode is on by default: the `VDI2Optimization` parameter defaults to Enabled and the policy is enabled at the Global org-wide level. Microsoft calls the Teams VDI policy the only configuration point for the new mode, so a Citrix, Omnissa or Azure Virtual Desktop setting that turns off WebRTC optimisation does not turn off SlimCore. The shift also moves networking to the device: media leaves from the user's home or office network, not the data centre. Outgoing screen sharing originates on the virtual machine for Omnissa, Amazon and Mac endpoints on Citrix or Azure Virtual Desktop/Windows 365; VM-side screen sharing is also in public preview for Windows endpoints on Citrix and Azure Virtual Desktop/Windows 365.
 
 ## Cost and licensing
 
@@ -120,10 +127,10 @@ One feature inside the optimisation is licensed: organisational custom backgroun
 ## Risks and limits
 
 - **Conditional Access with Continuous Access Evaluation.** With strict location enforcement, SlimCore users may see repeated sign-in prompts or failed calls, because authentication is evaluated against the device's IP, not the virtual machine's. Microsoft calls this by design. See [Conditional Access](/concepts/conditional-access/).
-- **Blocked MSIX or network paths.** Group Policy must not block MSIX installation on the device, and the device needs UDP and TCP to Microsoft 365 endpoint IDs 11, 12, 47 and 127. Microsoft lists both as requirements for the new optimisation.
+- **Blocked MSIX or network paths.** Group Policy must not block MSIX installation on the device, and the device needs connectivity to Microsoft 365 endpoint IDs 11, 12, 47, 69, 127 and 184, using the protocols and ports in Microsoft's current endpoint tables. Microsoft lists both as requirements for the new optimisation.
 - **VPNs and packet shapers.** Microsoft does not recommend VPNs for media traffic, and packet inspection or shaping can degrade quality significantly.
 - **QoS marking on the wrong process.** Endpoint-based QoS marking must be applied to MsTeamsVdi.exe, the process that handles media offloading on the device, or calls are not prioritised.
-- **Citrix allow list.** On Citrix, the Virtual channels allow list must be configured as a prerequisite for the new optimisation.
+- **Citrix allow list.** On Citrix, the Virtual channels allow list must be configured as a prerequisite for the new optimisation. VDA 2603 or higher allows the three Teams virtual channels by default and does not require this specific Citrix Studio policy configuration.
 - **Town halls.** Attendee optimisation for large events is in public preview for Windows devices; outside it, attendees render on the virtual machine and eCDN traffic runs there. See [eCDN](https://learn.microsoft.com/ecdn/technical-documentation/vdi).
 - **Outdated clients.** A Teams version older than 60 days shows in-app alerts; older than 90 days, users see blocking pages.
 - **Misread reports.** In the Call Quality Dashboard, the VdiMode value covers both SlimCore-optimised and unoptimised fallback sessions; use 'Second Client VDI Is Optimized' to tell them apart.
@@ -143,7 +150,7 @@ One feature inside the optimisation is licensed: organisational custom backgroun
 </tbody>
 </table>
 
-Microsoft documents the Teams VDI policy only through the MicrosoftTeams PowerShell module (`New-`, `Set-`, `Grant-`, `Get-` and `Remove-CsTeamsVdiPolicy`); a Teams admin center page for it is not documented. Users with no assigned policy fall back to the organisation's default. `DisableCallsAndMeetings` and `DisableAudioVideoInCallsAndMeetings` both default to False and apply only to users who are not optimised, so they let you insist on optimisation rather than tolerate server-side rendering.
+Microsoft documents the Teams VDI policy through the MicrosoftTeams PowerShell module (`New-`, `Set-`, `Grant-`, `Get-` and `Remove-CsTeamsVdiPolicy`); a Teams admin center page for it is not documented. Users with no assigned policy fall back to the organisation's default. `DisableCallsAndMeetings` and `DisableAudioVideoInCallsAndMeetings` both default to False and apply only to users who are not optimised, so they let you insist on optimisation rather than tolerate server-side rendering.
 
 WebRTC optimisation is switched in the VDI vendor's tools (Citrix Studio, the VMware/Omnissa HTML5 ADMX template, or a registry key for Azure Virtual Desktop and Windows 365), not in Teams policy. Exporting the unoptimised-user list needs a Teams Administrator, Teams Communications Administrator, Teams Communications Support Engineer, Teams Telephony Administrator, Teams Reader, Global Administrator or Global Reader role, and is not supported for administrators scoped to an administrative unit. For per-session detail, `vdi_connection_info.json` on the virtual machine records optimisation status and component versions, and the user sees an optimisation indicator in Teams.
 
@@ -152,26 +159,17 @@ WebRTC optimisation is switched in the VDI vendor's tools (Citrix Studio, the VM
 - Run `Get-CsTeamsVdiPolicy` and confirm `VDI2Optimization` is Enabled in the Global policy and any custom policies.
 - Decide whether to set `DisableCallsAndMeetings` or `DisableAudioVideoInCallsAndMeetings` for users who should not run media on the virtual machine.
 - Review Meetings > Best practice configurations > Optimize for virtual desktop environment in the Teams admin center and export the affected users.
-- Confirm devices can install MSIX packages and reach endpoint IDs 11, 12, 47 and 127.
-- Check Conditional Access policies that use Continuous Access Evaluation with strict location enforcement against your VDI users' networks.
-- Verify the Citrix Virtual channels allow list if you run Citrix.
+- Confirm endpoint connectivity to Microsoft 365 endpoint IDs 11, 12, 47, 69, 127 and 184 using the protocols and ports in Microsoft's current endpoint tables.
 
 ## Open questions
 
-- Will Microsoft add the Teams VDI policy to the Teams admin center, or a Microsoft Graph equivalent?
+- Will Microsoft add the Teams VDI policy to the Teams admin center, and will it document a Microsoft Graph control for VDI2Optimization?
 - When does town hall attendee optimisation leave public preview, and will it need its own setting?
 - Does Microsoft intend any licence requirement for the optimisation beyond the Teams licence a user already has?
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What it is: MsTeamsVdi.exe; Why it matters: networking / behaviour: MsTeamsVdi.exe makes all call and meeting network connections on the device, so media leaves the user's network rather than the data centre. | Found: For Omnissa, Amazon or for MAC (Citrix or AVD/W365), the sharing is done directly between the user's virtual machine -the presenter- and the other peer -viewer- or conference server | Fix: Replace the all-connections statement with 'MsTeamsVdi.exe handles offloaded call and meeting traffic on the device.' Qualify the networking paragraph with 'Outgoing screen sharing originates on the virtual machine for Omnissa, Amazon and Mac endpoints on Citrix or AVD/Windows 365; VM-side screen sharing is also in public preview for Windows endpoints on Citrix and AVD/Windows 365.' Cite https://learn.microsoft.com/microsoftteams/vdi-2#screen-sharing. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#screen-sharing
-- [contradicted, blocker] Risks and limits: network paths; What to check / applicability: The connectivity requirements and checklist identify endpoint IDs 11, 12, 47 and 127 without the additional required endpoints. | Found: ID 184 is also required. | Fix: Replace the connectivity sentence and matching checklist item with 'Confirm endpoint connectivity to Microsoft 365 endpoint IDs 11, 12, 47, 69, 127 and 184 using the protocols and ports in Microsoft's current endpoint tables.' The cited VDI networking table marks 69 and 184 as required as well. | Source: https://learn.microsoft.com/microsoftteams/vdi-2#networking-considerations
-- [contradicted, blocker] Risks and limits: Citrix allow list; What to check / applicability: Citrix administrators must configure the Virtual channels allow list as a prerequisite, without a version exception. | Found: VDA 2603 or higher now allows the three virtual channels by default, without requiring the specific configuration of the Citrix Studio policy ('Allowed'). | Fix: Qualify the Citrix prerequisite with 'VDA 2603 or higher allows the three Teams virtual channels by default and does not require this specific Citrix Studio policy configuration.' Change the checklist item to 'Verify that the Citrix Teams virtual channels are allowed; VDA 2603 or higher allows them by default.' | Source: https://learn.microsoft.com/microsoftteams/vdi-2#citrix-virtual-channel-allow-list
-- [contradicted, blocker] Governance controls: only PowerShell; Open questions: Graph equivalent / absence: Microsoft documents the Teams VDI policy only through PowerShell and has not documented a Microsoft Graph equivalent. | Found: This resource implements Teams VDI Policies. DisableAudioVideoInCallsAndMeetings | Write | Boolean | Disables Audio and Video in Calls and Meeting. DisableCallsAndMeetings | Write | Boolean | Disables Calls and Meetings. | Fix: Remove 'only' from the PowerShell sentence, leaving 'Microsoft documents the Teams VDI policy through the MicrosoftTeams PowerShell module'. Narrow the Graph open question to 'Will Microsoft document a Microsoft Graph control for VDI2Optimization?' The TCM vdiPolicy resource already documents the two call-restriction properties, but does not list VDI2Optimization. Do not change the valid PowerShell calls. | Source: https://learn.microsoft.com/graph/utcm-teams-resources#vdipolicy-resource-type
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] sources: supporting pages not cited / behaviour: The WebRTC processing explanation, EPM applicability example, QoS process-matching consequence, Get-CsTeamsVdiPolicy usage and general Teams licensing premise have Microsoft support outside the cited pages. | Found: Endpoint Privilege Management supports the following virtual platforms: Azure Virtual Desktop (AVD) single-session virtual machines (VMs) | Fix: Add these supporting URLs to sources: https://learn.microsoft.com/azure/virtual-desktop/teams-on-avd ; https://learn.microsoft.com/intune/epm/deployment-planning ; https://learn.microsoft.com/microsoftteams/qos-in-teams-clients ; https://learn.microsoft.com/powershell/module/microsoftteams/get-csteamsvdipolicy?view=teams-ps ; https://learn.microsoft.com/microsoftteams/user-access . | Source: https://learn.microsoft.com/intune/epm/deployment-planning
-- [contradicted, minor] What to check: Conditional Access / consistency: The checklist asks readers to review Conditional Access policies, but the controls table has no corresponding row. | Found: Check Conditional Access policies that use Continuous Access Evaluation with strict location enforcement against your VDI users' networks. The table contains VDI eligibility, policy assignment, two call restrictions and the dashboard only. | Fix: Remove the Conditional Access checklist bullet; the Conditional Access risk explanation can remain. This resolves the unmatched checklist control without adding an unverified table row.
-- [contradicted, minor] What to check: MSIX installation / consistency: The checklist asks readers to check the MSIX installation control, but the table has no corresponding row. | Found: Confirm devices can install MSIX packages and reach endpoint IDs 11, 12, 47 and 127. The controls table has no MSIX installation policy row. | Fix: Remove 'can install MSIX packages and' from this checklist item, retaining the connectivity check as corrected above; keep the MSIX requirement in Risks and limits.
-- [contradicted, minor] What to check: Citrix allow list / consistency: The checklist asks readers to verify the Citrix Virtual channels allow list, but the controls table has no corresponding row. | Found: Verify the Citrix Virtual channels allow list if you run Citrix. The controls table has no Citrix virtual-channel policy row. | Fix: Remove the Citrix allow-list checklist bullet rather than adding an unverified table row. Keep its prerequisite explanation in Risks and limits with the VDA 2603 exception specified above.
+- [supported, minor] What it is: Endpoint Privilege Management example; sources / applicability: Endpoint Privilege Management supports single-session Azure Virtual Desktop virtual machines. | Found: Endpoint Privilege Management is supported with the following virtual devices: ... Azure Virtual Desktop single-session virtual machines (VMs), added in January 2026. | Fix: Add the Microsoft pages supporting the EPM example, VDI definition, WebRTC processing and general Teams entitlement to sources: https://learn.microsoft.com/intune/epm/frequently-asked-questions ; https://learn.microsoft.com/ecdn/technical-documentation/vdi ; https://learn.microsoft.com/azure/virtual-desktop/teams-on-avd ; https://learn.microsoft.com/microsoftteams/user-access . This is the single aggregated missing-sources finding. | Source: https://learn.microsoft.com/intune/epm/frequently-asked-questions
+- [contradicted, minor] What to check: endpoint-connectivity bullet / consistency: Every control that What to check tells the reader to check has a controls-table row. | Found: What to check: "Confirm endpoint connectivity to Microsoft 365 endpoint IDs 11, 12, 47, 69, 127 and 184". The five controls rows cover VDI policy settings, policy assignment and the dashboard, not endpoint network access. | Fix: Remove the final What to check bullet beginning 'Confirm endpoint connectivity'. The connectivity requirement is already explained in Risks and limits; do not add a control row.
 -->

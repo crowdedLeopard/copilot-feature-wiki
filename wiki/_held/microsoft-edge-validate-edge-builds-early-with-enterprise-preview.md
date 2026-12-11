@@ -107,18 +107,20 @@ changes:
     note: "Corrected the cloud availability note: the Edge management service is in public preview for GCC customers. Removed the After rollout step on comparing the flighting population on the Monitoring dashboard."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 66 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 63 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-09"
+  status: "held"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 63
+  confirmed: 62
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "81e8127838ac99731ce482685cee83fd"
 ---
 
@@ -211,4 +213,12 @@ The two policies work as a pair: EdgePreviewEnrollmentType has no effect unless 
 risk: Low. Nothing changes until an administrator sets TargetChannel to Beta or Dev; where it is already set, the new enrolment policy's default lets users leave the preview, so the main exposure is a smaller pilot than planned.
 cost: Low. No price or meter is published for enterprise preview; the Edge management service route requires Intune, and the main cost is admin and helpdesk time for the pilot group.
 impact: Low. Only the devices an administrator places in the pilot notice; Microsoft recommends between 0.1% and 10% of devices depending on estate size.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure / applicability: Enable version monitoring sets the DiagnosticData policy at tenant level. | Found: ForceDiagnosticData is an Edge management service-managed setting used by the monitoring experience. It isn't the same as directly configuring the DiagnosticData browser policy. | Fix: Replace the first Data exposure sentence with: 'Turning on Enable version monitoring creates a read-only Monitoring Policy assigned to All Users in the tenant, setting ForceDiagnosticData to 2 for optional diagnostic data. This monitoring configuration takes precedence even when Intune or Group Policy sets DiagnosticData to 0 (Off); URL sharing is configured separately.' Keep the advice to choose the option without URL data. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support; Governance controls / applicability: Conflicting device GPO or MDM policies override policies set in the Edge management service. | Found: Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device. | Fix: Qualify the general precedence statements in Risk assessment and Governance controls with: 'Monitoring is an exception: its diagnostic data configuration takes precedence even when DiagnosticData is set to Off through Intune or Group Policy.' The configuration-policy page gives the general rule, but https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard now explicitly documents this exception. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

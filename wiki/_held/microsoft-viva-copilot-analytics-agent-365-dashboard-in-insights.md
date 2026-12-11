@@ -4,7 +4,7 @@ slug: "microsoft-viva-copilot-analytics-agent-365-dashboard-in-insights"
 roadmapId: 567667
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "The Agent Dashboard in Viva Insights gains an Agent 365 view of agent adoption and sessions across Microsoft 365 apps. Learn lists the same prerequisites as the Copilot view and says it is on by default; admins decide who sees it."
+summary: "The Agent Dashboard in Viva Insights gains an Agent 365 view of agent adoption and sessions across Microsoft 365 apps. Learn says it is on by default; tenants in some countries also need an Agent 365 trial or licence. Admins decide who sees it."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -17,8 +17,8 @@ impact: "medium"
 defaultState: "on"
 action: "prepare"
 licensing:
-  model: "included"
-  notes: "Learn lists the same requirements as the Copilot Agent Dashboard: at least 50 assigned Microsoft Copilot licences and agent activity. The page publishes no separate dashboard price."
+  model: "mixed"
+  notes: "Both views require at least 50 assigned Microsoft Copilot licences and agent activity. In Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, seeing Agent 365 Dashboard data also requires an Agent 365 trial or valid licence and accepting the Agent 365 Terms of Use. No separate dashboard price is published."
 audiences: ["m365-admin","service-owner","security","finops"]
 tags: ["agent-365","viva-insights","analytics","agents","viva-feature-access-management","m365-admin-center","privacy","adoption"]
 sources:
@@ -38,7 +38,7 @@ sources:
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy?view=exchange-ps"
     kind: "learn"
 videos: []
-related: ["microsoft-viva-copilot-analytics-agent-dashboard","microsoft-viva-copilot-analytics-agent-365-reporting-availability-for-microsoft-platform-a","microsoft-viva-expanded-agent-coverage-in-agent-dashboard","viva-feature-access-management","m365-copilot-agent-365-business-analytics-experience"]
+related: ["viva-feature-access-management","m365-copilot-agent-365-business-analytics-experience"]
 controls:
   - governs: "Whether the Agent Dashboard is available, for the tenant, groups or users"
     scope: "tenant"
@@ -80,7 +80,7 @@ controls:
     note: "Path is for tenants without a Viva Insights licence; the default is 10 and the minimum setting is five. With a Viva Insights licence, a Viva Insights Administrator uses the privacy settings page instead."
 confidence: "high"
 created: "2026-11-24"
-updated: "2026-12-06"
+updated: "2026-12-11"
 roadmapModified: "2026-07-15T22:55:27"
 changes:
   - date: "2026-11-24"
@@ -103,19 +103,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 88 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 82 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 4
+  - date: "2026-12-11"
+    note: "Corrected licensing: tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or licence and the Agent 365 Terms of Use to see Agent 365 Dashboard data; licensing model is now mixed."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 84 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 5
 verification:
   status: "held"
-  date: "2026-12-10"
-  version: 4
+  date: "2026-12-11"
+  version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 82
-  confirmed: 81
+  claims: 84
+  confirmed: 83
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "eafdf3897ae2af00cd9b411e3a3a7898"
+  attempts: 2
+  hash: "7004a13b2634adc50367a58fc6946687"
 ---
 
 ## What's changing
@@ -130,7 +134,7 @@ Learn says the Agent Dashboard is on by default as part of the Viva Insights web
 
 This gives leaders a tenant-wide count of which agents people use, who built them and how many sessions they run, including agents that arrive from outside Copilot Studio. For a service owner, that is both a useful inventory view and a new place where named agents and group-level usage are visible to people outside the admin team.
 
-Learn says the dashboard is on by default, and qualifying senior leaders gain access automatically, so if nobody acts the view can reach them once the tenant meets the prerequisites. Learn lists the same prerequisites for both dashboard views: at least 50 assigned Microsoft Copilot licences and agent activity. Decide who should see it, and confirm the privacy thresholds, before leaders find it themselves.
+Learn says the dashboard is on by default, and qualifying senior leaders gain access automatically, so if nobody acts the view can reach them once the tenant meets the prerequisites. Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, seeing data in the Agent 365 Dashboard additionally requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use. Decide who should see it, and confirm the privacy thresholds, before leaders find it themselves.
 
 ## Risk assessment
 
@@ -153,7 +157,7 @@ Learn says the dashboard is on by default, and qualifying senior leaders gain ac
 
 ## Cost and licensing
 
-Learn's Agent Dashboard page lists the same prerequisites for both dashboard views: at least 50 assigned Microsoft Copilot licences and agent activity. If the organisation does not meet this requirement, the page says the **All agents** toggle does not appear.
+Learn's Agent Dashboard page sets out the licensing requirements for both dashboard views. Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, seeing data in the Agent 365 Dashboard additionally requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use. If the organisation does not meet the licensing requirement, the page says the **All agents** toggle does not appear.
 
 The Agent Dashboard page lists no meter or separate charge for the dashboard, and no price for the dashboard is published there. The indirect cost is admin time to set access policies and to brief leaders on what the dashboard shows.
 
@@ -161,12 +165,12 @@ The Agent Dashboard page lists no meter or separate charge for the dashboard, an
 
 The roadmap record lists Worldwide (Standard Multi-Tenant) and the Web platform. Users reach the dashboard in the Viva Insights web app by selecting **Agent Dashboard** on the left. Learn says the dashboard is not currently available for national or regional clouds, including Microsoft's U.S. Government clouds and Office 365 operated by 21Vianet.
 
-Prerequisites on Learn: at least 50 assigned Microsoft Copilot licences and agent activity, the same for both dashboard views. The AI Administrator manages the Agent Dashboard and Viva Insights web app settings; Microsoft 365 Global Administrators can also manage all of the settings on the page. The feature-access-management overview instead lists Global admin for the Viva Insights web app control. Organisational data comes from Microsoft Entra ID by default; uploading an organisational data file permanently changes the source of the dashboard data to that file.
+Prerequisites on Learn: both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, seeing data in the Agent 365 Dashboard additionally requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use. The AI Administrator manages the Agent Dashboard and Viva Insights web app settings; Microsoft 365 Global Administrators can also manage all of the settings on the page. The feature-access-management overview instead lists Global admin for the Viva Insights web app control. Organisational data comes from Microsoft Entra ID by default; uploading an organisational data file permanently changes the source of the dashboard data to that file.
 
 ## Governance guidance
 
 ### Before rollout
-- Confirm that at least 50 Microsoft Copilot licences are assigned and that there is agent activity, otherwise the **All agents** toggle does not appear.
+- Confirm that at least 50 Microsoft Copilot licences are assigned and that there is agent activity, otherwise the **All agents** toggle does not appear. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard.
 - Decide which leaders, analysts and groups should see agent names and usage, then plan the Agent Dashboard policy and the Viva Insights web app policy to match.
 - Decide whether the Agent 365 view should include non-public agents, and set the visibility policy if it should not.
 - Review the minimum group size against your privacy and works-council commitments.
@@ -206,14 +210,12 @@ The Viva Feature Access Management policies take effect within 24 hours unless a
 
 <!-- rationale
 risk: Medium. Learn says the dashboard is on by default and shows agent names and usage by group to leaders and analysts; existing controls (policy, minimum group size) cover it but need setting.
-cost: Low. The documented prerequisites are the same as the Copilot Agent Dashboard: at least 50 assigned Microsoft Copilot licences and agent activity. The known incremental work is configuring access and briefing leaders; the dashboard page publishes no separate price.
+cost: Low. Both views require at least 50 assigned Microsoft Copilot licences and agent activity; tenants in ten listed countries also need an Agent 365 trial or licence to see Agent 365 Dashboard data. Otherwise the known work is configuring access and briefing leaders; the dashboard page publishes no separate price.
 impact: Medium. Senior leaders, analysts and their delegates see it; Learn says the analysed population includes every employee who has had agent activity.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary; licensing.notes; Why it matters; Cost and licensing; Scope; Before rollout; rationale: cost / licensing: Both dashboard views have the same prerequisites, without any regional qualification to the stated 50 Copilot licences and agent activity. | Found: For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify the same-prerequisites statements, including licensing.notes, the summary, the prerequisite checklist and cost rationale: 'Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, seeing data in the Agent 365 Dashboard additionally requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use.' Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard#licensing-requirements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: historical-export advice / behaviour: Learn advises exporting historical data before January 15, 2027 to keep it. | Found: To keep historical data, export it before January 15, 2027. | Fix: Replace the export-advice sentence with: 'The dashboard overview advises exporting historical data before January 15, 2027. However, the export guide permits exports only from the Agent 365 Dashboard view and requires at least 50 Microsoft Copilot licences, at least one Agent 365 licence, at least one active agent, global dashboard access and exportable data; check export eligibility before relying on this advice.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/export-agent-data, which states 'You can only export data from within the Agent 365 Dashboard view' and lists those prerequisites. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, blocker] front matter: cost; rationale: cost / consistency: The low cost rating classifies the change as indirect cost only despite the documented additional Agent 365 entitlement requirement in ten countries. | Found: cost: "low"; licensing: model: "mixed"; "In Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, seeing Agent 365 Dashboard data also requires an Agent 365 trial or valid licence" | Fix: Set cost to "medium". Replace the cost rationale with: "Medium. Tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan also need an Agent 365 trial or valid licence, so tenants without that entitlement may incur licence costs. The dashboard page publishes no separate dashboard price." Keep the existing licensing prerequisites and country qualification.
 -->

@@ -132,17 +132,19 @@ changes:
     note: "Corrected after the independent check: the Graph create and update calls support delegated work-or-school and application permissions, the create role requirement applies to delegated access, the activation path reaches Activate, and the Consumption tab inconsistency is noted."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 130 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 124 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-07"
+  status: "held"
+  date: "2026-12-11"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 130
-  confirmed: 130
+  claims: 124
+  confirmed: 123
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "07e52ed6d7429b0a1e81c08b9f8e7e7b"
 ---
 
@@ -232,8 +234,10 @@ Microsoft's setup page is inconsistent about License Administrator: it also list
 - When is excess per-user usage billed, given Microsoft's "sole discretion" wording?
 - How soon does a limit change take effect for identity-based policies?
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].api; Governance controls / absence: An API for activating the organisation's default spending policy is not yet documented. | Found: Use the following API to create the default policy. Customer and policy identifiers must be GUIDs. Limits are measured in credits, and `scopeType` accepts `AllUsers`. | Fix: Replace the unqualified API absence with the documented, restricted alternative: kind rest, call 'POST /v1/customers/{customerId}/subscriptions/spendingpolicies', docs https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot. Qualify it in the note and rendered table: 'Preliminary Partner Center API for commercial CSP Microsoft 365 Copilot Business customers only, not Microsoft 365 Copilot Enterprise; Microsoft says this documentation describes unreleased functionality. Creates the default policy asynchronously. The body sets name, cloudSubscriptionId, resourceGroupName, tenantLimit, userLimit, scopeType (AllUsers), and services. This is not a Graph activation operation.' | Source: https://learn.microsoft.com/partner-center/pricing/usage-based-billing-copilot
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].api / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates an identity-based policy with service, limit and billing settings. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies ... Required properties are displayName, periodLimit, perUserLimit, and serviceSettings. You can optionally supply billingMethods and billingInstrument. | Fix: Keep the call. Append to controls[1].note and its rendered counterpart: 'The request body sets a concrete @odata.type, displayName, periodLimit, perUserLimit and serviceSettings; billingMethods selects funding.' These properties are documented at https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
+- [supported, minor] controls[1].api; Governance controls / command: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies creates an identity-based policy with service, limit and billing settings. | Found: POST https://graph.microsoft.com/beta/copilot/costManagement/spendingPolicies ... Required properties are `displayName`, `periodLimit`, `perUserLimit`, and `serviceSettings`. You can optionally supply `billingMethods` and `billingInstrument`. | Fix: Keep the call. Append to controls[1].note and its rendered counterpart: 'The request body sets a concrete @odata.type, displayName, periodLimit, perUserLimit and serviceSettings; billingMethods selects funding.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-create
 -->

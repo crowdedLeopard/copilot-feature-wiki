@@ -44,26 +44,30 @@ controls:
     note: "Messaging policies and the Teams messaging configuration list no setting for these indicators at the time of writing (December 2026)."
 confidence: "low"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 roadmapModified: "2026-06-16T23:00:10"
 changes:
   - date: "2026-12-10"
     note: "New briefing: chat list indicators for the Teams activity badge, launched May CY2026; no admin setting documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 31 statements contradicted, 6 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: removed unsupported statements that the change reads or shares no new data and leaves sign-in, permissions and external access unchanged, and narrowed the note on which chats feed the badge to the roadmap's wording."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 1
+  status: "verified"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 31
-  confirmed: 25
-  unconfirmed: 6
+  claims: 32
+  confirmed: 32
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "1b9440d5eb714ae3d94d58e9871b99a3"
+  attempts: 0
+  hash: "33308065c586d6bacda62b486c869e46"
 ---
 
 ## What's changing
@@ -76,17 +80,17 @@ The roadmap record lists the item as **Launched**, with a target of May CY2026, 
 
 ## Why it matters
 
-This is a change to the screen every Teams chat user works from, not to data or permissions. Its practical effect is on support: users who have learned to ignore a badge number they cannot trace now get purple markers pointing to the chats and threads that make it up, and the first questions will be what the purple dots and numbers mean and why some chats carry one and others do not.
+This is a change to the screen every Teams chat user works from, as described by the roadmap item. Its practical effect is on support: users who have learned to ignore a badge number they cannot trace now get purple markers pointing to the chats and threads that make it up, and the first questions will be what the purple dots and numbers mean and why some chats carry one and others do not.
 
 Microsoft has not stated what happens on arrival or whether the indicators can be switched off. Since the item is already marked Launched, plan on users in the listed clients seeing them, and use this briefing to brief the helpdesk rather than to configure anything.
 
 ## Risk assessment
 
 **Data exposure**
-- No change: the roadmap item describes indicators for unread items in the user's own chat list, and reads or shares nothing new.
+- The roadmap item describes indicators for unread items in the user's own chat list.
 
 **Security & identity**
-- No change: the item does not touch sign-in, permissions or external access.
+- The roadmap item does not describe changes to sign-in, permissions or external access.
 
 **Autonomy & actions**
 - No change: the indicators mark items; the roadmap item describes no action Teams takes on the user's behalf.
@@ -136,7 +140,7 @@ Microsoft has not stated what happens on arrival or whether the indicators can b
 </tbody>
 </table>
 
-Microsoft Learn documents no Teams admin center setting and no Teams PowerShell parameter that turns these indicators on or off at the time of writing (December 2026): the messaging policy settings page and the Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration references name none. Which chats feed the badge is decided by each user muting or unmuting chats, which the roadmap item describes as the condition for the purple indicator.
+Microsoft Learn documents no Teams admin center setting and no Teams PowerShell parameter that turns these indicators on or off at the time of writing (December 2026): the messaging policy settings page and the Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration references name none. The roadmap item states that unmuted chats show a purple indicator when they affect the badge.
 
 ## Open questions
 
@@ -146,18 +150,7 @@ Microsoft Learn documents no Teams admin center setting and no Teams PowerShell 
 - Do channel posts that feed the app bar badge get a similar indicator, or only the chats, mentions, followed threads and tag mentions the roadmap item names?
 
 <!-- rationale
-risk: Low. The roadmap item describes a visual change to the chat list: indicators for unread items users can already see. It reads and shares no new data.
+risk: Low. The roadmap item describes a visual change to the chat list: indicators for unread items users can already see.
 cost: Low. The indicators sit in Teams chat, which the Teams service description lists on Teams Business, Enterprise and Education plans; the only cost is a short note to users and the helpdesk.
 impact: High. The roadmap item lists the change for Teams on desktop, Mac, Android and iOS, so most people who use Teams chat will see the new purple indicators in their chat list.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: The change reads no new data. | Found: Searched: 'Microsoft Teams chat list badging updates data access sharing security sign-in external access'; opened Teams service description, messaging policies and notification help. The roadmap describes indicators but none of these states a data-access guarantee. | Fix: Remove 'and reads or shares nothing new' from Data exposure and 'It reads and shares no new data' from the risk rationale. Replace 'not to data or permissions' in Why it matters with 'as described by the roadmap item'. Keep the low-risk assessment grounded in the documented visual change.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The change shares no new data. | Found: Searched: 'Microsoft Teams chat list badging updates data access sharing security sign-in external access'; opened Teams service description, messaging policies and notification help. No source states that the implementation shares no new data. | Fix: Remove 'and reads or shares nothing new' from Data exposure and 'It reads and shares no new data' from the risk rationale; the roadmap supports describing the indicators, not a categorical data-sharing guarantee.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change does not affect sign-in. | Found: Searched: 'Microsoft Teams chat list badging updates data access sharing security sign-in external access'; opened Teams service description, messaging policies and notification help. No feature-specific statement about unchanged sign-in found. | Fix: Replace the Security & identity bullet with 'The roadmap item does not describe changes to sign-in, permissions or external access.' This reports the record's limits instead of guaranteeing unchanged implementation.
-- [unsupported, major] Why it matters; Risk assessment: Security & identity / behaviour: The change does not affect permissions. | Found: Searched: 'Teams badge permissions', 'Microsoft Teams chat list badging updates data access sharing security sign-in external access'; opened messaging policies, Teams service description and notification help. No feature-specific permission guarantee found. | Fix: Replace the Security & identity bullet with 'The roadmap item does not describe changes to sign-in, permissions or external access.' In Why it matters, replace 'not to data or permissions' with 'as described by the roadmap item'.
-- [unsupported, major] Risk assessment: Security & identity / behaviour: The change does not affect external access. | Found: Searched: 'Microsoft Teams chat list badging updates data access sharing security sign-in external access'; opened Teams service description, messaging policies and notification help. General external-access results do not state this for the indicator update. | Fix: Replace the Security & identity bullet with 'The roadmap item does not describe changes to sign-in, permissions or external access.'
-- [unsupported, major] Governance controls: final sentence / behaviour: Which chats feed the badge is decided by each user muting or unmuting chats. | Found: Searched: 'Teams badge mute', 'Teams chat list badge data permissions mute unread'; opened roadmap and notification help. The record says unmuted chats show an indicator when they affect the badge; it does not establish muting as the complete badge-contribution rule. | Fix: Replace the final sentence with 'The roadmap item states that unmuted chats show a purple indicator when they affect the badge.' Do not extend that conditional statement into a complete explanation of which chats feed the badge.
 -->

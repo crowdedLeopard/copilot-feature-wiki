@@ -112,26 +112,30 @@ controls:
     note: "Use the Copilot app block or availability rows, or mailbox permissions, instead."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 roadmapModified: "2026-06-17T23:15:06"
 changes:
   - date: "2026-12-10"
     note: "New briefing: Copilot Chat in shared and delegate mailboxes in new Outlook on the web (Worldwide), with delegation, Copilot app and audit controls."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the auto-mapping note: Full Access auto-maps the mailbox by default for individual users only; auto-mapping does not work for group grants."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 1
+  status: "verified"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 51
+  claims: 57
+  confirmed: 57
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "4d76fcf2fa0e50730681f77ed9754a02"
+  contradicted: 0
+  attempts: 0
+  hash: "cc79600372ccf8c33a7237ad12fd0f1d"
 ---
 
 ## What's changing
@@ -211,7 +215,7 @@ The feature has launched and reaches users with the right permissions without an
 - Microsoft Learn documents no setting that turns Copilot Chat off for shared or delegate mailboxes alone at the time of writing (December 2026). The documented switches act on the whole Copilot app, or on the mailbox permissions themselves.
 - On the Integrated Apps page, the Copilot app settings apply to both Microsoft Copilot and the Copilot Chat apps. Blocking the Copilot app blocks it tenant-wide across the Microsoft Copilot app, Outlook and the web, including for users assigned a Microsoft 365 Copilot license. The availability setting doesn't affect apps an admin has deployed.
 - Microsoft Graph has a beta `copilotPackage: block` operation that blocks a Copilot package; it requires a Microsoft Agent 365 license, and its reference doesn't say whether the Copilot app is one of those packages.
-- Full Access granted through Add-MailboxPermission auto-maps the mailbox into the delegate's Outlook profile by default; `-AutoMapping $false` stops that.
+- For individual users, Full Access granted through Add-MailboxPermission auto-maps the mailbox into the delegate's Outlook profile by default; `-AutoMapping $false` stops that. Auto-mapping does not work for group grants.
 
 ## Open questions
 
@@ -224,10 +228,4 @@ The feature has launched and reaches users with the right permissions without an
 risk: Medium. Copilot can use content a user is permitted to access in shared and delegate mailboxes, so broad or stale Full Access grants become easier to search and summarise; no new access is granted.
 cost: Low. Copilot Chat needs no Microsoft Copilot licence for eligible users; organisational data through Microsoft Graph needs the licensed experience. The direct cost here is admin time to review delegation.
 impact: Medium. Shared mailbox members and delegates who use new Outlook on the web notice it: service desks, assistants and team inboxes.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: fourth bullet / default: Full Access granted through Add-MailboxPermission auto-maps the mailbox into the delegate's Outlook profile by default. | Found: Auto-mapping will only work for individual users granted the proper permissions and will not work for any kind of group. | Fix: Replace the sentence with: 'For individual users, Full Access granted through Add-MailboxPermission auto-maps the mailbox into the delegate's Outlook profile by default; -AutoMapping $false stops that. Auto-mapping does not work for group grants.' Keep the existing Exchange permissions reference. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients
 -->

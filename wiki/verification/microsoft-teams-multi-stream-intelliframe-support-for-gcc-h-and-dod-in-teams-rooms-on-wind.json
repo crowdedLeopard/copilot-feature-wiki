@@ -1,0 +1,849 @@
+{
+  "slug": "microsoft-teams-multi-stream-intelliframe-support-for-gcc-h-and-dod-in-teams-rooms-on-wind",
+  "roadmapId": 560052,
+  "title": "Microsoft Teams Rooms on Windows: multi-stream IntelliFrame for GCC High and DoD",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 21)"
+    ]
+  },
+  "counts": {
+    "claims": 64,
+    "confirmed": 62,
+    "unconfirmed": 0,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 0,
+    "minor": 3
+  },
+  "summary": "The roadmap supports the GCC High and DoD launch of separate video feeds, but the briefing also presents biometric recognition and enrollment controls as usable in those clouds. Microsoft's enrollment documentation explicitly says voice and face enrollment is unavailable in GCCH and DoD; that restriction must be stated rather than left as an open question.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release covers GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "title; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "This release is for Microsoft Teams Rooms on Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "GCC-H and DoD customers can now experience multi-stream IntelliFrame in Microsoft Teams Rooms on Windows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Scope; rationales",
+      "type": "record",
+      "claim": "Multi-stream IntelliFrame sends separate video feeds of each in-room participant to remote attendees.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "which sends separate video feeds of each in-room participant to improve hybrid meeting visibility and inclusivity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "summary; What's changing; Cost and licensing; Scope; rationale: cost",
+      "type": "record",
+      "claim": "The feature requires a compatible intelligent camera.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Requires a compatible intelligent camera.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "summary; What's changing; Cost and licensing; Scope; rationale: cost",
+      "type": "record",
+      "claim": "The roadmap says the feature is available with Teams Rooms Pro.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Available with Teams Rooms Pro.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap publishes no preview date in this record.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2026-06-01T23:15:29.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-01T23:15:29\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Certified multi-stream devices include an AI camera producing multiple streams and tracking the active speaker.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "an AI camera that can produce multiple video streams and AI-powered active speaker tracking by recognizing facial movements and gestures.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; Scope",
+      "type": "behaviour",
+      "claim": "The general multi-stream feature matches video participants to enrolled face profiles and displays name labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "The multiple video streams from a multi-stream camera enable the Teams service to match the participant captured on video to their enrolled face profile and display a name label below their video frame.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Cost and licensing; Scope",
+      "type": "availability",
+      "claim": "The feature page lists Jabra Panacast 50, Lenovo ThnkSmart Bar 180, Yealink SmartVision 40, Yealink SmartVision 60 and Yealink MVC S90 Bundle as supported devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Jabra Panacast 50\n- Lenovo ThnkSmart Bar 180\n- Yealink SmartVision 40\n- Yealink SmartVision 60\n- Yealink MVC S90 Bundle",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Cost and licensing",
+      "type": "availability",
+      "claim": "Microsoft says additional cameras may be certified and directs readers to their camera manufacturer for details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Additional cameras may become certified over time. Check with your camera manufacturer for additional details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "The Teams Rooms release notes document an end-user IntelliFrame on/off switch in the Stage roster.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "End users can switch IntelliFrame on or off using Stage roster",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not stated whether multi-stream IntelliFrame starts automatically in an already-equipped room when a supported camera is selected.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"multi-stream IntelliFrame\" \"enabled by default\"'. Read multistream-intelliframe, rooms-release-note, device-settings-available and multicamera-view; found Cloud defaults, not a multi-stream arrival default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "Cloud IntelliFrame is distinct from intelligent-camera multi-stream IntelliFrame and makes non-AI cameras smarter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+      "quote": "Cloud IntelliFrame makes non-AI cameras smarter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Governance guidance: Before rollout; rationale: risk",
+      "type": "applicability",
+      "claim": "Microsoft assigns the organization responsibility for local notice, consent and data-retention compliance when installing an AI camera and using face enrollment and people recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "You're responsible for compliance with local laws and regulations when you install an AI intelligent camera and use Face Enrollment and People Recognition in a particular jurisdiction, including with respect to obligations around notice, consent, and data retention.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Cost and licensing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft asks for signage outside rooms where an AI intelligent camera is installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Please install appropriate signage outside any meeting room, where you install an AI intelligent camera, advising people about the people recognition, face enrollment, and voice recognition features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "summary; Why it matters; Scope; controls[1..3]; Governance guidance; Open questions; rationale: risk",
+      "type": "applicability",
+      "claim": "GCC High and DoD administrators can enable biometric name labels for this release by allowing enrollment and configuring recognition.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition",
+      "quote": "Are voice and face enrollments available in GCCH and DOD?\nNo, voice and face enrollments are currently available only up to GCC and aren't available in GCCH or DOD environments.",
+      "severity": "blocker",
+      "fix": "State: 'The roadmap confirms separate video feeds in GCC High and DoD. Microsoft's voice and face enrollment documentation says enrollment is unavailable in GCCH and DoD, so this release must not be presented as enabling biometric name labels there.' Cite https://learn.microsoft.com/microsoftteams/rooms/voice-and-face-recognition. Remove the summary's face-recognition choice and the GCC High/DoD instructions to configure enrollment or Face Recognition. Label controls[1], controls[2] and controls[3] as general Teams Rooms recognition controls, not confirmed controls for biometric recognition in this release. Qualify the general name-label descriptions and risk rationale with the documented cloud restriction. Replace the open question about whether name labels work with that restriction."
+    },
+    {
+      "n": 22,
+      "where": "What's changing; Why it matters; Governance controls",
+      "type": "behaviour",
+      "claim": "In the general feature documentation, people recognition requires device configuration or meeting-policy configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Why it matters; Risk assessment",
+      "type": "default",
+      "claim": "Face Recognition in the general device settings is Off by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "| Face Recognition | Off | Users with enrolled face profile are identified with their face when using this device. Others are distinguished as meeting participants. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[3].note; Risk assessment; Governance guidance: Before rollout",
+      "type": "default",
+      "claim": "The cited Teams Rooms and Copilot overview says voice and face enrollment is enabled for all users by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+      "quote": "By default, voice and face enrollment is enabled for all users in the organization, but admins can change this setting using PowerShell.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[3].ui; controls[3].note; Risk assessment",
+      "type": "absence",
+      "claim": "There is no Teams admin center setting for enabling or disabling voice and face enrollment permissions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"voice and face enrollment\" \"Teams admin center\" \"PowerShell\" \"policy\"'. Read copilot-admin-mtr and voice-and-face-recognition: permission policy is PowerShell-only; admin-center data viewing/deletion is different.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment; Scope; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "The general feature identifies only face-enrolled users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Identification only works for Face-enrolled users, everyone else will be treated as a participant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment; Scope; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "People who want to be identified must be on the meeting invitation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "When you schedule a meeting, the users who wish to be identified must be invited to meeting or meeting forwarded to them before the meeting transcription is started.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Ad hoc and 1:1 meetings without an Outlook appointment and participant list do not have face identifications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Adhoc or 1:1 meetings won't have face identifications, where there's no Outlook appointment with a list of participants.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The known issues include a missing name label in active speaker view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "When the view from the room is an Active speaker view and not IntelliFrame view, the Name label is missing on the participant video.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Room participants intermittently fail to be added to the roster.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Intermittently room participants fail to get added to the Roster.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Change & support; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft's mitigations for roster failures are stopping and starting the camera or restarting the device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Option 1: Stop and Start the camera. Option 2: Restart device",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The documented view and name-label transitions take five to seven seconds.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Time taken to switch from IntelliFrame to Active speaker, after IntelliFrame toggle, and for Name labels to appear/disappear after people recognition toggle is five to seven seconds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "For people identification, the Outlook invitation supports a total of 64 users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "For people Identification, the Outlook invite supports a total of 64 users, which includes both users attending online and up to 12 concurrent users in the room for Name labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Risk assessment: Change & support",
+      "type": "behaviour",
+      "claim": "The identification limit includes up to 12 concurrent in-room users for name labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "up to 12 concurrent users in the room for Name labels.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included with Microsoft Teams Rooms Pro, which is required for IntelliFrame and people recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Microsoft Teams Rooms with Pro license is required to enable IntelliFrame, and people recognition features on Microsoft Teams Rooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Rooms Basic does not support IntelliFrame or people recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "Basic license doesn't support IntelliFrame or people recognition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature page says a Basic-licensed camera shows only active speaker and panoramic views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "If you have Teams Rooms Basic license, the camera shows only active speaker and panoramic views.",
+      "severity": "minor",
+      "fix": "Keep this attributed to the feature page, but append: 'The Teams Rooms licence comparison table, however, lists Panoramic room view only under Pro.' That conflicting table is at https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing."
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams Rooms Pro's segment availability includes GCC, GCC-High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| Segment availability | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The feature page names prerequisites but no feature meter or other charge.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"multi-stream IntelliFrame\" \"charge\" \"meter\"'. Read the full multistream-intelliframe page and rooms-licensing: the feature prerequisites name a Windows room, Pro license and enrollment policy; the feature page names no meter or other charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Scope: Devices",
+      "type": "availability",
+      "claim": "Face recognition is not supported on Teams Rooms on Android.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "| Teams Rooms on Android | Supported | Not supported | Device settings or meeting policy |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Prerequisites",
+      "type": "behaviour",
+      "claim": "The multi-stream feature page says users must enroll their voice before enrolling their face.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "You must first enroll for Voice recognition before you can enroll for Face recognition.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Prerequisites",
+      "type": "licensing",
+      "claim": "The general feature's prerequisites include an end-user policy allowing voice and face enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "End users policy configured to allow Voice and Face Enrollment.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "Changing device settings in the Pro Management portal requires Rooms Management role-based access permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The default camera is selected at Pro Management portal > Rooms > device > Settings > Peripherals > Default Camera.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Peripherals\n| Default Camera | Dropdown | | Set the default camera. Available for Individual setting changes. Not available for bulk setting changes. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[0].api",
+      "type": "absence",
+      "claim": "Microsoft documents no automation call to set this room's default video camera.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams Rooms\" \"Default Camera\" \"PowerShell\" \"Graph\"'. Read xml-config-file, Graph teamworkDeviceConfiguration and teamworkCameraConfiguration; found no default video-camera setter. Content camera is different.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[0].note; Governance controls table",
+      "type": "behaviour",
+      "claim": "Default Camera supports individual changes but not bulk changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Set the default camera. Available for Individual setting changes. Not available for bulk setting changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[1].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The general Face Recognition path is Pro Management portal > Rooms > Settings > Recognition > Configure with device settings > Face Recognition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "Select Rooms.\nSelect Settings followed by the Recognition tab\nEnable Configure with device settings\nModify to the desired configuration",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[1].api",
+      "type": "absence",
+      "claim": "Microsoft documents no API for the per-device Face Recognition setting shown in the Pro Management portal.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams Rooms\" \"Face Recognition\" \"Graph\" \"configuration\"'; '\"Teams Rooms\" \"Face Recognition\" \"XML\"'. Read people-recognition, XML and Graph device configuration; found no per-device recognition API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "controls[1..2].note; Risk assessment; Governance guidance; Governance controls; Open questions",
+      "type": "behaviour",
+      "claim": "Microsoft recommends device settings because meeting-policy recognition configuration will be retired in the future.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "We recommend using device-level settings because meeting policy-based configuration will be retired in the future.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[1].note",
+      "type": "admin-path",
+      "claim": "Recognition can also be configured on the room console.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "On the Teams Room console, go to Settings > Recognition.\nSelect Configure with device settings (Recommended).\nTurn on Voice recognition and/or Face recognition as applicable.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[2].api and note; Risk assessment; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <PolicyName> -roomPeopleNameUserOverride Off is a documented way to disable meeting-policy video identification; the parameter also accepts On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+      "quote": "roomPeopleNameUserOverride | Control the video-based user identification in meeting rooms. | Off - The room won't send video for identification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "controls[2].ui",
+      "type": "absence",
+      "claim": "Microsoft documents no admin UI route to set the meeting-policy roomPeopleNameUserOverride parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"roomPeopleNameUserOverride\" \"Teams admin center\" \"setting\"'. Read people-recognition and Set-CsTeamsMeetingPolicy; found PowerShell, not a meeting-policy UI. Device Recognition UI is a different route.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "controls[3].api and governs; Risk assessment; Governance controls table",
+      "type": "command",
+      "claim": "The cited overview gives Set-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled -EnrollFace Disabled to turn off voice and face enrollment.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+      "quote": "To use PowerShell to turn this off:\nSet-CsTeamsAIPolicy -Identity Global -EnrollVoice Disabled -EnrollFace Disabled",
+      "severity": "minor",
+      "fix": "Narrow controls[3].governs to 'Whether users may actively enrol voice and face profiles used for name labels' and describe this call as disabling active enrollment, not all voice enrollment. The cited overview gives this call, but https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaipolicy says express voice enrollment is controlled independently by PassiveVoiceEnrollment. Cite that reference. This does not resolve the separate GCCH/DoD applicability finding."
+    },
+    {
+      "n": 54,
+      "where": "controls[3].note; Governance controls",
+      "type": "command",
+      "claim": "Grant-CsTeamsAIPolicy assigns a custom Teams AI policy to users rather than configuring a room.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+      "quote": "You can turn on or off voice and face enrollment for specific users, or groups using the Set-CsTeamsAIPolicy policy.\nYou can use PowerShell to apply the setting to a custom policy:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[4]; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft documents no dedicated Pro Management portal setting or API that remotely switches multi-stream IntelliFrame on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"multi-stream\" \"IntelliFrame\" \"Pro Management\" \"toggle\"'. Read device-settings-available, multicamera-view, xml-config-file and Graph camera configuration; found Cloud and on-device toggles, not a dedicated remote multi-stream setting/API.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The remote Peripherals settings list Enable Cloud intelliframe, which makes a composite view from a single room feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "Enable Cloud intelliframe | Toggle | Disabled by default. | Allows Teams Rooms to break up the single video feed of the room into a composite view made up of focused and framed video tiles that feature in-room attendees.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "controls[4].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The multiple-camera page mentions an on-device IntelliFrame toggle that is disabled when Multiple camera view is enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "When Multiple camera view is enabled, IntelliFrame toggle is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "The Pro Management portal Rooms view has a License Type column for checking room licensing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "Go to Rooms and Inventory views.\nIn both views, locate the License Type column to see device licensing status.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Apply Now queues a settings job and restarts the device as soon as possible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Apply Now - Queues a job to apply the setting and restarts the device as soon as possible to apply the setting changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Schedule Later applies settings during the nightly maintenance window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Schedule Later - Schedules the settings change to be applied during the nightly maintenance window to avoid disrupting scheduled meetings during business hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Settings management is available only for signed-in devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Settings management is available only for signed-in devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Settings Job History is under the Activity tab on the Rooms detail panel and shows the settings-change stage.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "there's a Settings Job History activity under the Activity tab on the Rooms detail panel. This indicates the stage of settings change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Governance guidance; Governance controls table",
+      "type": "consistency",
+      "claim": "All controls the governance checklist tells administrators to check or configure are represented in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "check each room's License Type; Adjust the camera's OEM settings to ignore displays or set tracking zones; Check the Settings Job History",
+      "severity": "minor",
+      "fix": "The checklist's License Type check, OEM tracking/display settings and Settings Job History check have no corresponding controls-table rows. Remove those three bullets from the governance checklist; their documented facts can remain in the existing explanatory sections. Do not add control rows as part of this correction."
+    },
+    {
+      "n": 64,
+      "where": "Risk assessment: Data exposure; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Microsoft advises that camera OEM settings may need adjustment to ignore displays or set tracking zones in glass-walled rooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+      "quote": "You may need to adjust OEM specific camera settings to ignore displays or set tracking zones if you have glass walls in your conference room.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T01:01:32.891Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=560052",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/devices/multistream-intelliframe",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which camera a room uses, which must be a supported intelligent camera for multi-stream IntelliFrame",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "device",
+          "Settings",
+          "Peripherals",
+          "Default Camera"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a room identifies enrolled people by face and names them on video",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "Settings",
+          "Recognition",
+          "Configure with device settings",
+          "Face Recognition"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether rooms identify people on video, set through the Teams meeting policy",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition",
+        "reachable": true,
+        "token": "Set-CsTeamsMeetingPolicy",
+        "found": true
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users may enrol voice and face profiles used for name labels",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr",
+        "reachable": true,
+        "token": "Set-CsTeamsAIPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

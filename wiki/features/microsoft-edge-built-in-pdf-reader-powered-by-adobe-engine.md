@@ -113,15 +113,17 @@ changes:
     note: "Corrected: the risk and impact ratings now say the Adobe engine is the Windows enterprise default unless the legacy-reader opt-out is set, and the action is now act-now because the change has launched."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 83 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 86 statements confirmed"
 version: 3
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 83
-  confirmed: 83
+  claims: 86
+  confirmed: 86
   unconfirmed: 0
   contradicted: 0
   attempts: 0

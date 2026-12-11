@@ -4,7 +4,7 @@ slug: "microsoft-viva-expanded-agent-coverage-in-agent-dashboard"
 roadmapId: 573169
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "Microsoft plans to extend the Agent 365 Dashboard in Viva Insights to agents from third-party platforms. Learn does not yet describe it; the view needs 50 Copilot licences and agent activity. No switch specific to it is documented, so review access."
+summary: "Microsoft plans to extend the Agent 365 Dashboard in Viva Insights to agents from third-party platforms. Learn does not yet describe it; regional Agent 365 prerequisites also apply. No switch specific to it is documented, so review access."
 status: "in-development"
 releasePhase: ["General Availability","Preview"]
 clouds: ["Worldwide (Standard Multi-Tenant)"]
@@ -18,7 +18,7 @@ defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
-  notes: "The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. No price or licence specific to the third-party expansion is yet published."
+  notes: "The Agent 365 Dashboard view needs at least 50 Microsoft Copilot licences assigned and agent activity; in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, also an Agent 365 trial or valid licence and acceptance of its Terms of Use. No price or licence specific to the third-party expansion is yet published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["agent-365","viva-insights","analytics","agents","agent-registry","viva-feature-access-management","adoption","monitoring"]
 sources:
@@ -60,6 +60,9 @@ sources:
     kind: "learn"
   - title: "Microsoft Agent 365"
     url: "https://learn.microsoft.com/office365/servicedescriptions/microsoft-agent-365/microsoft-agent-365"
+    kind: "learn"
+  - title: "Connect to the Microsoft Copilot Dashboard"
+    url: "https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard"
     kind: "learn"
 videos: []
 related: ["microsoft-viva-copilot-analytics-agent-dashboard","microsoft-viva-copilot-analytics-agent-365-reporting-availability-for-microsoft-platform-a","microsoft-agent-365-registry-sync","m365-copilot-agent-365-business-analytics-experience","microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard"]
@@ -104,7 +107,7 @@ controls:
     note: "No control specific to third-party coverage is documented at the time of writing (November 2026)."
 confidence: "medium"
 created: "2026-11-20"
-updated: "2026-12-09"
+updated: "2026-12-11"
 roadmapModified: "2026-10-08T23:04:12"
 changes:
   - date: "2026-11-20"
@@ -135,19 +138,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 97 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 86 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 5
+  - date: "2026-12-11"
+    note: "Corrected after the independent check: added the Agent 365 trial or licence and Terms of Use requirement for tenants in ten named countries to the summary, licensing and checklist, and cited the Copilot Dashboard licence table."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 95 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 6
 verification:
   status: "held"
-  date: "2026-12-10"
-  version: 5
+  date: "2026-12-11"
+  version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 86
-  confirmed: 85
+  claims: 95
+  confirmed: 94
   unconfirmed: 0
   contradicted: 1
-  attempts: 1
-  hash: "a6beaa3d738c0552b3b8862e31512ec8"
+  attempts: 2
+  hash: "795ba78f32863b89bafcbe3116ecc0d5"
 ---
 
 ## What's changing
@@ -185,7 +192,7 @@ Microsoft has not stated what the expansion does on arrival. Learn does say the 
 
 ## Cost and licensing
 
-The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. If the organisation does not have at least 50 Microsoft Copilot licences assigned and agent activity, the **All agents** toggle does not appear. The Business Analytics Agents page (Frontier preview) says that seeing agent sessions and registry insights for third-party agents needs Agent 365 licensing.
+The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. If the organisation does not have at least 50 Microsoft Copilot licences assigned and agent activity, the **All agents** toggle does not appear. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, seeing data also requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use. The Business Analytics Agents page (Frontier preview) says that seeing agent sessions and registry insights for third-party agents needs Agent 365 licensing.
 
 Learn says Microsoft Agent 365 is licensed on a per-user basis. The Agent 365 service description says it is available as a stand-alone subscription for use with eligible Microsoft 365 subscriptions and is also included with Microsoft 365 E7.
 
@@ -202,7 +209,7 @@ Prerequisites and data: the Viva Insights web app and the Agent Dashboard contro
 ## Governance guidance
 
 ### Before rollout
-- Confirm with your licensing owner that the tenant has at least 50 Microsoft Copilot licences assigned and agent activity, since the **All agents** toggle does not appear without them.
+- Confirm with your licensing owner that the tenant has at least 50 Microsoft Copilot licences assigned and agent activity, since the **All agents** toggle does not appear without them, and, in the ten countries listed under Cost and licensing, confirm the Agent 365 trial or valid licence and acceptance of its Terms of Use.
 - Decide which leaders and analysts should see third-party agent adoption, using the Agent Dashboard and Viva Insights web app access controls in the table below.
 
 ### At rollout
@@ -248,10 +255,10 @@ cost: Low. The known cost of this expansion is admin time to review access and e
 impact: Medium. Leaders, analysts and admins with Agent Dashboard access would see third-party agent figures.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; summary; Cost and licensing; Governance guidance: Before rollout / licensing: The current Agent 365 Dashboard view has the same licensing requirements as the Copilot Agent Dashboard: at least 50 Microsoft Copilot licences assigned and agent activity. | Found: your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify this requirement in licensing.notes and Cost and licensing with: 'For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain and Taiwan, seeing data also requires beginning an Agent 365 trial or purchasing a valid Agent 365 licence and accepting the Agent 365 Terms of Use.' Replace the summary's 'the view needs 50 Copilot licences and agent activity' with 'regional Agent 365 prerequisites also apply'. In Governance guidance's first bullet, add 'and, in those ten countries, confirm the Agent 365 trial or valid licence and acceptance of its Terms of Use'. Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard#licensing-requirements. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
+- [contradicted, blocker] Governance guidance: After rollout / licensing: The checklist directs dashboard administrators to compare third-party registry Activity without stating the additional licence prerequisite for that reporting surface. | Found: Your organization needs a Microsoft E7 or Agent 365 license to see Activity tab details for third-party agents. | Fix: Replace the comparison bullet with: 'If your organization has Microsoft E7 or Agent 365 licensing, you are an Agent 365 AI administrator, the platform supports observability, and collection and source-platform telemetry are enabled, compare sessions shown in the dashboard with the Activity tab of a synced third-party agent in the Microsoft 365 agent registry.' Cite https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability. | Source: https://learn.microsoft.com/microsoft-agent-365/admin/third-party-agent-observability
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The current dashboard is an included capability under its prerequisite licensing rather than a separately priced dashboard subscription. | Found: 50 or more | N/A | All features included: ... Agent-related insights including Agent Dashboard | Fix: Add https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses to sources for the explicit inclusion statement. State the documentation difference: 'The Copilot Dashboard comparison table also lists at least 50 assigned Viva Insights licences as including Agent Dashboard, whereas the Agent Dashboard page specifies at least 50 assigned Microsoft Copilot licences and agent activity.' Retain the Agent Dashboard page's regional qualification. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard#feature-availability-based-on-licenses
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Governance guidance: Before rollout / licensing: The Agent Dashboard requirements specify at least 50 assigned Microsoft Copilot licences. | Found: Copilot Agent Dashboard: Your organization must have at least 50 Microsoft Copilot licenses assigned and have agent activity. | Fix: After the first licensing sentence, add: 'Microsoft documentation differs: the Copilot Dashboard licensing table also lists Agent Dashboard among the features included for tenants with at least 50 Viva Insights licences, regardless of the number of assigned Copilot licences.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
 -->

@@ -37,6 +37,9 @@ sources:
   - title: "Set-CsTeamsCallingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy"
     kind: "docs"
+  - title: "Transfer a call in Microsoft Teams"
+    url: "https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0"
+    kind: "docs"
   - title: "Which users hold a Teams Phone licence, which transfers to PSTN numbers require (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
@@ -64,33 +67,37 @@ controls:
     note: "Governs PSTN transfer entitlement, not the new workflow. Receiving a transferred call needs no Teams Phone licence, per the Teams Calling features page."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 roadmapModified: "2026-06-18T23:00:06"
 changes:
   - date: "2026-12-10"
     note: "New briefing: shorter call transfer workflow with transfer suggestions in Teams on Windows and Mac, launched; no admin setting is documented."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 32 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: cites Microsoft Support's published desktop transfer steps and its description of suggestions as frequently called contacts; narrowed the cost and impact rationales; completed the licence check route."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 33 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 1
+  status: "verified"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 28
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "57b6c37fabef84bb5596e29328d28831"
+  claims: 33
+  confirmed: 33
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "a1b12732fd03458c03459bd103b88b26"
 ---
 
 ## What's changing
 
 Microsoft Teams on desktop (Windows and Mac) gets a reworked call transfer workflow. The roadmap item states that the changes "reduce the number of steps to initiate a transfer and introduce transfer suggestions to help users find the right transfer target more quickly".
 
-Microsoft Learn does not describe this feature beyond that text, so what follows about its behaviour is the roadmap's description. The Release notes for Microsoft Teams admin features repeat it word for word under July 01, 2026. Microsoft has not published the new steps, said what transfer suggestions are based on, or stated whether the new workflow replaces the old one for everyone on arrival.
+Microsoft Learn does not describe this feature beyond that text, so what follows about its behaviour is the roadmap's description. The Release notes for Microsoft Teams admin features repeat it word for word under July 01, 2026. Microsoft Support publishes the desktop transfer steps in [Transfer a call in Microsoft Teams](https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0), and describes the suggestions as contacts the user frequently calls. Microsoft has not stated whether the new workflow replaces the old one for everyone on arrival.
 
 The roadmap item is **Launched**, with a target of June CY2026, in General Availability and Targeted Release, for the Worldwide (Standard Multi-Tenant) cloud on Desktop and Mac. A separate change to the transfer flow on Teams phone devices has [its own briefing](/features/microsoft-teams-improvements-in-call-transfer-experience-on-teams-phone-devices/).
 
@@ -103,7 +110,7 @@ Microsoft has not stated what happens on arrival, but the item is launched and M
 ## Risk assessment
 
 **Data exposure**
-- Transfer suggestions show users possible transfer targets. Microsoft has not documented what they are drawn from (contacts, recent calls, the directory) or whether they can show people a user would not otherwise find; confirm this in a test client before briefing users.
+- Transfer suggestions show users possible transfer targets. Microsoft Support describes the suggestions as contacts the user frequently calls. Microsoft has not documented whether they can show people a user would not otherwise find; confirm this in a test client before briefing users.
 
 **Security & identity**
 - No change described: Microsoft describes no sign-in, identity or permission change for this item.
@@ -135,7 +142,7 @@ Microsoft has not stated what happens on arrival, but the item is launched and M
 ### Before rollout
 - Rewrite help desk scripts and quick reference cards for desktop call transfer on Windows and Mac, using a launched client to capture the new steps.
 - Confirm in a test client what transfer suggestions show and where they come from, before describing them to users.
-- Check which reception and support staff transfer calls to outside numbers, and confirm they hold a Teams Phone licence (Microsoft 365 admin center > Billing > Licenses).
+- Check which reception and support staff transfer calls to outside numbers, and confirm they hold a Teams Phone licence (Microsoft 365 admin center > Billing > Licenses > product).
 
 ### At rollout
 - Tell reception, front desk and support teams that the transfer steps on desktop have changed, and point them to the updated guidance.
@@ -161,24 +168,13 @@ Microsoft Learn documents no setting for the new transfer workflow or for transf
 
 ## Open questions
 
-- What are transfer suggestions based on (contacts, recent calls, the organisation's directory), and can they surface people outside a user's usual address book? Watch the Release notes for Microsoft Teams admin features.
+- Can transfer suggestions surface people outside a user's usual address book? Watch the Release notes for Microsoft Teams admin features.
 - Does the new workflow replace the earlier one for every desktop user, or can users or admins keep the earlier steps?
 - Will Microsoft add a calling policy setting to turn transfer suggestions off for sensitive roles?
 - Are there plans for the same workflow in Teams on the web or in other clouds, which the roadmap item does not list?
 
 <!-- rationale
-risk: Low. The change redesigns how users start a transfer they can already make; Microsoft describes no new data access or automatic action, though it has not said how transfer suggestions are chosen.
-cost: Low. Call transfer is listed with the Microsoft Teams Enterprise licence and transfers to PSTN numbers need Teams Phone; the only new cost is updating guidance. Nothing specific to the new flow is published.
-impact: Medium. People who transfer calls from Teams on Windows and Mac, such as reception and support staff, see a different workflow; other users are not affected.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft has not published the new desktop transfer steps. | Found: When you're in a call, select **Transfer** in your call controls. 2. Select a suggested contact that you frequently call or start typing the name of the person you want to reach and select them when they appear. | Fix: Replace 'Microsoft has not published the new steps' with 'Microsoft Support publishes the desktop transfer steps in Transfer a call in Microsoft Teams' and cite https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0. | Source: https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0
-- [contradicted, blocker] What's changing; Risk assessment: Data exposure; Open questions; rationale: risk / absence: Microsoft has not said what transfer suggestions are based on. | Found: Select a suggested contact that you frequently call or start typing the name of the person you want to reach and select them when they appear. | Fix: Replace assertions that the basis of suggestions is unpublished with 'Microsoft Support describes the suggestions as contacts the user frequently calls.' Cite https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0. Remove the corresponding question about whether suggestions come from contacts, recent calls or the directory; retain the narrower question about directory visibility. | Source: https://support.microsoft.com/office/transfer-a-call-in-microsoft-teams-b7f40f14-e083-46b9-b739-68038c8f73a0
-- [unsupported, blocker] rationale: cost / cost: Updating guidance is the only new cost. | Found: Searched: Teams "call transfer improvements" licensing pricing meter suggestions; "Teams Phone Call Transfer Improvements" "license". Read Teams Calling features, Teams Phone licensing and teams-admin; none states that this improvement has no additional direct cost. | Fix: Replace 'the only new cost is updating guidance' with 'the known indirect cost is updating guidance'. Keep the existing statement that nothing specific to the new flow is published and retain cost low under the standard's known-cost rule.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout, licence-check bullet / admin-path: Billing > Licenses is where an administrator starts checking which staff hold the relevant licence. | Found: Select a product. Direct user assignments If a license is assigned directly to a user, the user appears individually in the list of assignments for that product. | Fix: Extend the parenthetical route to 'Microsoft 365 admin center > Billing > Licenses > product' so the reader reaches the product's assignment list. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
-- [unsupported, minor] rationale: impact / behaviour: Other users are not affected. | Found: Searched: Teams desktop "transfer suggestions" settings policy disable default workflow; "Teams" "transfer suggestions". Read the roadmap, teams-admin and Microsoft's desktop transfer instructions; they describe transfer users but do not establish that all other users are unaffected. | Fix: Remove '; other users are not affected' from the impact rationale.
+risk: Low. The change redesigns how users start a transfer they can already make; Microsoft describes no new data access or automatic action.
+cost: Low. Call transfer is listed with the Microsoft Teams Enterprise licence and transfers to PSTN numbers need Teams Phone; the known indirect cost is updating guidance. Nothing specific to the new flow is published.
+impact: Medium. People who transfer calls from Teams on Windows and Mac, such as reception and support staff, see a different workflow.
 -->

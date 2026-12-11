@@ -4,8 +4,8 @@ title: "Shared Call History templates: who sees a call queue's or auto attendant
 slug: "shared-call-history"
 summary: "A Shared Call History template is a Teams admin center template, assigned to call queues and auto attendants, that decides which parts of their missed, answered and voicemail history the Queues app shows, and whether authorised users alone or queue staff too see it."
 created: "2026-12-10"
-updated: "2026-12-10"
-version: 2
+updated: "2026-12-11"
+version: 3
 tags: ["shared-call-history","call-queues","auto-attendants","queues-app","shared-voicemail","teams-phone","teams-premium"]
 covers: []
 sources:
@@ -84,7 +84,7 @@ controls:
     scope: "other"
     ui:
       surface: "Teams admin center"
-      path: "Voice > Auto attendants > auto attendant > Business-hours call flow > Redirect call > Voicemail > Shared Call History template"
+      path: "Voice > Auto attendants > auto attendant > Business-hours call flow > Call routing options > Redirect call > Voicemail > Shared Call History template"
       docs: "https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history"
     api:
       kind: "powershell"
@@ -113,18 +113,22 @@ changes:
     note: "Corrected the auto attendant assignment row: full call-flow path to the template and Set-CsAutoAttendant as the command, with the callable entity's private-preview status; the template now 'defines which parts are visible'; dropped the conference-mode checklist item."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 69 statements contradicted, 2 unconfirmed; taken offline until corrected"
+  - date: "2026-12-11"
+    note: "Why it matters no longer calls the template the one place that decides how far a caller list travels, or says what happens to a queue without a template; the auto attendant path now includes Call routing options."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 69 statements contradicted, 0 unconfirmed; taken offline until corrected"
 verification:
   status: "held"
-  date: "2026-12-10"
-  version: 2
+  date: "2026-12-11"
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 69
   confirmed: 67
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 2
-  hash: "0d95ed893be1cd0d54c703b75d10bff9"
+  unconfirmed: 0
+  contradicted: 2
+  attempts: 3
+  hash: "7fc542bc593063ce405cdd35f5610b3d"
 ---
 
 ## What it is
@@ -147,7 +151,7 @@ One template can serve many queues and auto attendants, and editing it changes e
 
 ## Why it matters
 
-The template is the one place that decides how widely a queue's caller list travels. The history includes call participants, call times and shared voicemails, so choosing AuthorizedUsersAndAgents shows every representative on the queue who called and when. That suits a support desk that shares callbacks; it is a poor fit for a queue that takes calls from patients, staff with HR matters or customers whose identity is sensitive. Microsoft presents the template as an optional step in queue setup and as the way to give a queue shared call history, so a queue nobody has assigned a template to is outside this mechanism.
+The template defines which parts of a queue's Shared Call History are visible and who can see them. The history includes call participants, call times and shared voicemails, so choosing AuthorizedUsersAndAgents shows every representative on the queue who called and when. That suits a support desk that shares callbacks; it is a poor fit for a queue that takes calls from patients, staff with HR matters or customers whose identity is sensitive. Microsoft presents assigning a Shared Call History template as an optional step in queue setup.
 
 Templates are also shared objects. An administrator who widens a template for one queue widens it for every queue and auto attendant that uses it, without any of them being opened.
 
@@ -181,7 +185,7 @@ The cost therefore falls on the people who read the history: each representative
 <tr><td data-label="Control"><strong>Who sees a call queue's missed calls and shared voicemails, and its answered and outbound calls</strong><br><small class="controls__note">Answered and outbound calls permission is set on the same page. Each takes None, AuthorizedUsersOnly or AuthorizedUsersAndAgents. Applies to every queue that uses the template.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Templates and resources › Templates › Shared call history › Add › Incoming missed calls permission <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-CsSharedCallHistoryTemplate -Name &lt;String&gt; -Description &lt;String&gt; -IncomingMissedCalls AuthorizedUsersOnly -AnsweredAndOutboundCalls AuthorizedUsersOnly</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who sees an auto attendant's shared voicemail history</strong><br><small class="controls__note">Values: None, AuthorizedUsersOnly or AuthorizedUsersAndGroupMembers. Left undefined, it is none.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Templates and resources › Templates › Shared Call History › Add › Auto attendant and shared voicemails permissions <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-CsSharedCallHistoryTemplate -Name &lt;String&gt; -Description &lt;String&gt; -IncomingRedirectedCalls AuthorizedUsersAndGroupMembers</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/new-cssharedcallhistorytemplate?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which call queues use a Shared Call History template</strong><br><small class="controls__note">The call queue setup page says template assignment has moved to a Templates step in the queue wizard. Conference mode must be on.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › call queue › General info › Shared call history template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -SharedCallQueueHistoryTemplateId &lt;String&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which auto attendant shared voicemail destinations use a Shared Call History template</strong><br><small class="controls__note">Also shown in the after-hours and holiday call flows wherever calls are redirected to Voicemail. The instance must contain the shared-voicemail callable entity with SharedVoicemailHistoryTemplateId set.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Auto attendants › auto attendant › Business-hours call flow › Redirect call › Voicemail › Shared Call History template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsAutoAttendant -Instance &lt;Object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csautoattendant?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which auto attendant shared voicemail destinations use a Shared Call History template</strong><br><small class="controls__note">Also shown in the after-hours and holiday call flows wherever calls are redirected to Voicemail. The instance must contain the shared-voicemail callable entity with SharedVoicemailHistoryTemplateId set.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Auto attendants › auto attendant › Business-hours call flow › Call routing options › Redirect call › Voicemail › Shared Call History template <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsAutoAttendant -Instance &lt;Object&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csautoattendant?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Who the authorised users of a call queue are, the audience for AuthorizedUsersOnly</strong><br><small class="controls__note">Step 8 of the call queue wizard. A maximum of 15 authorised users per call queue.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Voice › Call queues › Add › Authorized users › Add <a href="https://learn.microsoft.com/microsoftteams/aa-cq-setup-call-queue" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsCallQueue -Identity &lt;Guid&gt; -AuthorizedUsers &lt;List&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -207,11 +211,11 @@ The Queues app itself can be switched off (Teams apps > Manage apps > Actions > 
 - What happens to existing history when a queue's template is changed to None or removed: is it hidden or deleted?
 - Which of the two documented places (General info tab or Templates step) does the Teams admin center now use for existing call queues?
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters, first sentence / behaviour: The template is the one place that decides how widely a queue's caller list travels. | Found: Searched: "Shared Call History" "only" "template" access controls. Opened both template setup pages, New-CsSharedCallHistoryTemplate and manage-queues-app; they define template visibility but do not establish this exclusive claim about the caller list. | Fix: Replace the first sentence with: "The template defines which parts of a queue's Shared Call History are visible and who can see them."
-- [unsupported, blocker] Why it matters, first paragraph, last clause / default: A call queue to which nobody has assigned a template is outside the Shared Call History mechanism. | Found: Searched: "Shared Call History" "template" "not assigned"; "SharedCallQueueHistoryTemplateId" "Removing". Read queue setup, history setup and New/Set-CsCallQueue references. They describe optional assignment, not history visibility without a template. | Fix: Replace the sentence beginning "Microsoft presents the template" with: "Microsoft presents assigning a Shared Call History template as an optional step in queue setup." Do not infer the visibility of an unassigned queue from the optional setup step.
+- [contradicted, blocker] controls[2].api / command: Set-CsCallQueue -Identity <Guid> -SharedCallQueueHistoryTemplateId <String> applies the queue's history template, with conference mode as the row's stated prerequisite. | Found: The SharedCallQueueHistoryTemplateId parameter indicates the Shared Call History template to apply to the call queue. ... Shared call history is not availble when using a Teams channel for queue membership - `-ChannelId` and `-ChannelUserObjectId` are set. | Fix: Keep the command, whose cmdlet, parameters and placeholder types are documented. Append to controls[2].note: 'Shared call history is not available when using a Teams channel for queue membership (-ChannelId and -ChannelUserObjectId are set).' This is the additional applicability restriction in https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-cscallqueue?view=teams-ps
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui / admin-path: The auto attendant template can be selected at Voice > Auto attendants > auto attendant > Business-hours call flow > Redirect call > Voicemail > Shared Call History template. | Found: At any location where calls are redirected to Voicemail, the Shared Call History template is shown. | Fix: Include the nonselectable section heading documented at https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant: "Voice > Auto attendants > auto attendant > Business-hours call flow > Call routing options > Redirect call > Voicemail > Shared Call History template". The additional page is already cited. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history
+- [supported, minor] What it is: auto attendant shared voicemail history / behaviour: Authorized users and voicemail group members can see an auto attendant's shared voicemail history. | Found: Authorized users and voicemail group members can see an evolving history of shared voicemails. | Fix: Retain the supported description, but add: 'The Shared Voicemail management page still says shared voicemails sent to an auto attendant will become available in a future update.' Cite and add https://learn.microsoft.com/microsoftteams/manage-shared-voicemail to sources. This reports the additional Microsoft documentation disagreement rather than choosing a side. | Source: https://learn.microsoft.com/microsoftteams/aa-cq-setup-auto-attendant-template-shared-history
+- [contradicted, minor] What to check: licence review / consistency: The checklist's instruction to check Teams Premium and Teams Phone assignments has a corresponding governance control row. | Found: Check that the representatives and supervisors who should see the history hold Teams Premium and Teams Phone. ... The five control rows cover history permissions, template assignments and authorized users, not licence assignment. | Fix: The licence-review checklist step has no corresponding control row. Remove 'Check that the representatives and supervisors who should see the history hold Teams Premium and Teams Phone' from What to check; keep the verified licence requirements in Cost and licensing. Do not add a control row in this correction.
 -->

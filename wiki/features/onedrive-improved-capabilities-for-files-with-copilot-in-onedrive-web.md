@@ -123,15 +123,17 @@ changes:
     note: "Corrected after verification: the DLP bullet now says that configuring the sensitivity-label control for Copilot requires an E5 licence in the tenant, citing Microsoft's DLP page."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 54 statements confirmed"
 version: 5
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-11"
   version: 5
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 54
+  confirmed: 54
   unconfirmed: 0
   contradicted: 0
   attempts: 0

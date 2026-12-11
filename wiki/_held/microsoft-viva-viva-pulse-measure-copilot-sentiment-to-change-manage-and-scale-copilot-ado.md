@@ -85,7 +85,7 @@ controls:
       kind: "powershell"
       call: "Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId CustomizationControl -Name <policy name> -IsFeatureEnabled $false -Everyone"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy"
-    note: "Default on. Group and user policies are also possible. Whether it applies to the new Copilot templates is not stated."
+    note: "Default on. Group and user policies are also possible. Controls whether authors can add their own questions to stock templates or edit stock questions."
   - governs: "Whether leaders and delegates can send Pulse surveys to pre-built audiences from the Copilot Dashboard"
     scope: "tenant"
     ui:
@@ -118,7 +118,7 @@ controls:
     note: "Value from 3 to 25; Viva Pulse admin. Changing it does not affect pulses already deployed."
 confidence: "medium"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-11"
 roadmapModified: "2026-02-26T23:45:10"
 changes:
   - date: "2026-12-09"
@@ -127,19 +127,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 86 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 90 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected manager visibility of survey results, added the Copilot Dashboard's 50-licence threshold for survey data, restated the CSV upload as the roadmap gives it, and removed checklist steps with no matching control."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 96 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
-  date: "2026-12-10"
-  version: 1
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 90
-  confirmed: 86
-  unconfirmed: 1
-  contradicted: 3
-  attempts: 1
-  hash: "1c7ec62c402d160a071858d44ace1b3d"
+  claims: 96
+  confirmed: 95
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 2
+  hash: "37bd79a3b3757aca06a34400e9d771bb"
 ---
 
 ## What's changing
@@ -152,14 +156,14 @@ Sending from the dashboard to pre-built audiences of Copilot users is documented
 
 ## Why it matters
 
-This puts an employee sentiment survey on Copilot one click away from every leader who opens the Copilot Dashboard, and the results flow back into that dashboard beside usage data. Expect more Copilot surveys, sent by more people, to the same pilot users. Viva Pulse's own privacy settings (minimum recipients and minimum responses) and the Copilot Dashboard's minimum group size decide how small a group can be surveyed and reported.
+This puts an employee sentiment survey on Copilot available through dashboard entry points for eligible leaders, and the results flow back into that dashboard beside usage data. Expect more Copilot surveys, sent by more people, to the same pilot users. Viva Pulse's own privacy settings (minimum recipients and minimum responses) and the Copilot Dashboard's minimum group size decide how small a group can be surveyed and reported.
 
-The planned CSV upload of pilot users is the part to watch: it lets someone name a list of people to survey outside directory groups, and Microsoft has not said who can upload or where the list is kept. Microsoft has not stated what happens on arrival. No source says existing Pulse behaviour changes, so the work now is to check the existing Pulse feature access policies and privacy minimums before leaders start using the templates.
+The planned CSV upload of pilot users is the part to watch: the roadmap plans CSV upload of pilot group users into Pulse to target surveys, and Microsoft has not said who can upload or where the list is kept. Microsoft has not stated what happens on arrival. No source says existing Pulse behaviour changes, so the work now is to check the existing Pulse feature access policies and privacy minimums before leaders start using the templates.
 
 ## Risk assessment
 
 **Data exposure**
-- Copilot impact template results are automatically shared to the Copilot Dashboard. Managers see Pulse results only for their own teams, and question results appear only when answered by at least the organisation's minimum group size.
+- Copilot impact template results are automatically shared to the Copilot Dashboard. Managers see team-level Pulse results for their own teams and can also view aggregated tenant-level survey results, and question results appear only when answered by at least the organisation's minimum group size.
 - The planned CSV upload of pilot users is not yet documented: who can upload, whether the list is retained and whether it is visible to other authors are open.
 
 **Security & identity**
@@ -175,7 +179,7 @@ The planned CSV upload of pilot users is the part to watch: it lets someone name
 
 The [Viva Pulse licensing requirements](https://learn.microsoft.com/viva/pulse/get-started/licensing-requirements) page says the premium experience, including all research-backed templates and integration with the Microsoft Copilot Dashboard, needs a Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or Viva Pulse Admin-led Trial licence. The [granular access controls](https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls) page adds that users with a Microsoft Copilot licence have the full functionality of Viva Pulse.
 
-To bring Pulse results into the Copilot Dashboard, the [Measure Microsoft Copilot impact](https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization) page requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or Microsoft Copilot. Admins who reach Viva Pulse through a Microsoft Copilot subscription do not get the in-app customisation, notification or delegation administration tabs.
+To bring Pulse results into the Copilot Dashboard, the [Measure Microsoft Copilot impact](https://learn.microsoft.com/viva/pulse/viva-integrations/measure-copilot-impact-in-your-organization) page requires Viva Suite, Viva Workplace Analytics and Employee Feedback, Viva Glint or Microsoft Copilot. The [Copilot Dashboard](https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard) page additionally requires at least 50 assigned Copilot licences or at least 50 assigned Viva Insights licences in the tenant for survey data. Admins who reach Viva Pulse through a Microsoft Copilot subscription do not get the in-app customisation, notification or delegation administration tabs.
 
 No meter or price specific to the new templates, CSV upload or Copilot authoring is published. Indirect cost is admin time on policies and privacy settings, and change management time coordinating which leader surveys which group.
 
@@ -186,23 +190,20 @@ No meter or price specific to the new templates, CSV upload or Copilot authoring
 - **Clouds:** Worldwide (Standard Multi-Tenant), as the roadmap record lists.
 - **Platforms:** Teams and Surface Devices, and Web.
 - **Release:** preview targeted for March CY2026 and general availability for April CY2026; status In development.
-- **Prerequisites:** a licence named in Cost and licensing; the audience must meet the minimum recipient count set by the Viva Pulse admin.
+- **Prerequisites:** a licence named in Cost and licensing; for survey data in the Copilot Dashboard, at least 50 assigned Copilot licences or at least 50 assigned Viva Insights licences in the tenant; the audience must meet the minimum recipient count set by the Viva Pulse admin.
 
 ## Governance guidance
 
 ### Before rollout
-- Confirm who holds the Viva Pulse admin role, which is assigned in the Microsoft Entra admin center by a Privileged Role Administrator or Global Administrator.
-- Set the Viva Pulse minimum recipients and minimum responses (Viva Pulse > Manage > Privacy) to the smallest group your works council or privacy team accepts for Copilot sentiment.
+- Set the Viva Pulse minimum recipients (Viva Pulse > Manage > Privacy) to the smallest group your works council or privacy team accepts for Copilot sentiment.
 - Decide whether authors may add or edit questions in stock templates, and set the **Customization** feature access policy (CustomizationControl) to match.
 - Decide whether leaders may survey pre-built Copilot user audiences from the dashboard, and set the **Targeted Audience Surveys** policy if not.
 
 ### At rollout
 - Agree with the Copilot adoption lead which leader surveys which pilot group, and how often, before the dashboard entry points are used.
-- Check that Copilot impact results reach the Copilot Dashboard; if exports fail, use Viva Pulse > Manage > Data sharing > Retry.
 - Hold off any CSV upload of pilot users until Microsoft documents who can upload and how the list is kept.
 
 ### After rollout
-- Review feature access policy changes in the Viva Feature Access Management change logs in Microsoft Purview.
 - Revisit the **Copilot in Viva Pulse** policy (CopilotInVivaPulse) when Copilot authoring is documented, to see whether it covers authoring.
 
 ## Governance controls
@@ -213,7 +214,7 @@ No meter or price specific to the new templates, CSV upload or Copilot authoring
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether Viva Pulse is available to users with a Microsoft Copilot licence</strong><br><small>Tenant</small><br><small class="controls__note">Default on for tenants with a Microsoft Copilot licence. Turns off Viva Pulse as a whole for those users, not only the Copilot templates. Viva Pulse admin.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId PulseExpWithM365Copilot -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether authors can add their own questions to stock templates or edit stock questions</strong><br><small>Tenant</small><br><small class="controls__note">Default on. Group and user policies are also possible. Whether it applies to the new Copilot templates is not stated.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId CustomizationControl -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether authors can add their own questions to stock templates or edit stock questions</strong><br><small>Tenant</small><br><small class="controls__note">Default on. Group and user policies are also possible. Controls whether authors can add their own questions to stock templates or edit stock questions.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId CustomizationControl -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether leaders and delegates can send Pulse surveys to pre-built audiences from the Copilot Dashboard</strong><br><small>Tenant</small><br><small class="controls__note">Targeted Audience Surveys, on by default for eligible tenants (Public Preview). The Pulse page gives no feature ID; list it with Get-VivaModuleFeature -ModuleId VivaPulse.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId &lt;featureId&gt; -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether Pulse authors see Copilot-generated report summaries</strong><br><small>Tenant</small><br><small class="controls__note">Documented for report summarisation; Copilot authoring of questions is described as a future capability.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Viva › Settings › Manage feature access › Create a policy › app › feature › Access setting <a href="https://learn.microsoft.com/viva/control-access-admin-center" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaPulse -FeatureId CopilotInVivaPulse -Name &lt;policy name&gt; -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/add-vivamodulefeaturepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Minimum number of recipients required to send a pulse</strong><br><small>Tenant</small><br><small class="controls__note">Value from 3 to 25; Viva Pulse admin. Changing it does not affect pulses already deployed.</small></td><td data-label="Admin UI"><strong>Viva Pulse</strong><br>Manage › Privacy › Minimum number of recipients and responses › Minimum recipients <a href="https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
@@ -230,7 +231,6 @@ The Copilot Dashboard's own minimum group size (default 10) also decides which s
 
 - Will the new readiness, adoption and business value templates appear for authors automatically, and can an admin hide them? Watch Message center and the Measure Microsoft Copilot impact page.
 - Who can upload pilot group users by CSV, where is the list stored, and does a CSV audience get the same identity protection as pre-built audiences?
-- Will the **Customization** policy apply to the new Copilot templates, given that four core questions on the existing Copilot impact template can't be deleted?
 - Will Copilot authoring of questions be governed by the **Copilot in Viva Pulse** policy, which today covers report summarisation?
 - Will results from the new templates be shared to the Copilot Dashboard automatically, as the Copilot impact template's are?
 
@@ -240,15 +240,8 @@ cost: Low. Premium Viva Pulse comes with Viva Suite, Viva Workplace Analytics an
 impact: Medium. Leaders, their delegates and managers send the surveys, and the employees in Copilot pilot or user groups receive them.
 -->
 
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: The planned CSV upload lets someone name people to survey outside directory groups. | Found: Searched: Viva Pulse survey minimum recipients frequency limit directory groups CSV upload; "Viva Pulse" "CSV" "pilot". Read roadmap and Measure Copilot impact; the roadmap promises CSV upload of pilot users but does not state its relationship to directory groups. | Fix: Replace 'it lets someone name a list of people to survey outside directory groups' with 'the roadmap plans CSV upload of pilot group users into Pulse to target surveys'.
-- [contradicted, blocker] Risk assessment: Data exposure / availability: Managers see Pulse results only for their own teams. | Found: Managers only see results from their own teams for Pulse surveys, Glint surveys, and user-level surveys uploaded by Viva Insights admins. Managers can also view aggregated tenant-level survey results. | Fix: Replace 'Managers see Pulse results only for their own teams' with 'Managers see team-level Pulse results for their own teams and can also view aggregated tenant-level survey results'. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-- [contradicted, blocker] Cost and licensing: dashboard integration; Scope: Prerequisites; Why it matters / licensing: The stated prerequisites for bringing Pulse results into the dashboard omit any tenant license-count threshold. | Found: Tenants with at least 50 Copilot licenses or at least 50 Viva Insights licenses also have access to agent-related insights, benchmarks, intelligent summaries, scoped group-level data, delegation support, and survey data (if available). | Fix: Keep the Pulse integration subscription list, but add: 'The Copilot Dashboard page additionally requires at least 50 assigned Copilot licenses or at least 50 assigned Viva Insights licenses in the tenant for survey data.' Cite https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard. Qualify Scope's prerequisites with this threshold and replace 'one click away from every leader who opens the Copilot Dashboard' with 'available through dashboard entry points for eligible leaders'. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/copilot-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance guidance: Before rollout / admin-path: Minimum responses can be set at Viva Pulse > Manage > Privacy. | Found: In the **Manage** tab, go to the **Privacy** tab. ... Under the **Minimum number of responses required to see feedback** section, enter or select a value | Fix: For minimum responses, replace the abbreviated route with 'Viva Pulse > Manage > Privacy > Minimum number of responses required to see feedback'. The current route reaches the correct page but stops before its setting. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience
-- [supported, minor] Governance guidance: At rollout / admin-path: Failed dashboard exports can be retried at Viva Pulse > Manage > Data sharing > Retry. | Found: In the **Manage** tab, go to **Data sharing** tab. ... Under the **Retry data export to Microsoft Copilot Dashboard** section, select the **Retry** button. | Fix: Replace the route with 'Viva Pulse > Manage > Data sharing > Retry data export to Microsoft Copilot Dashboard > Retry'. The omitted step is a section heading. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/set-up-in-app-pulse-experience
-- [supported, minor] controls[1].note; Open questions: Customization; Governance controls table / applicability: The correctly documented Customization control is qualified as not confirmed for the new Copilot templates. | Found: Admins can control whether feedback authors can add their own questions to existing stock templates or edit existing stock questions. Use the FeatureID value **CustomizationControl** to configure customization capability for your tenant. | Fix: Replace 'Whether it applies to the new Copilot templates is not stated' with 'Controls whether authors can add their own questions to stock templates or edit stock questions.' Remove the corresponding Customization open question, retaining the documented four-core-question exception. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/granular-access-controls
-- [contradicted, minor] Governance guidance versus Governance controls table / consistency: Every administrative control or check named in the governance checklist is represented in the controls table. | Found: Checklist: 'Confirm who holds the Viva Pulse admin role'; 'minimum responses'; 'Data sharing > Retry'; 'Review feature access policy changes'. Table: Pulse experience, Customization, Targeted Audience Surveys, Copilot summaries, minimum recipients. | Fix: Unmatched checklist steps are confirming the Viva Pulse admin role, setting minimum responses, retrying failed dashboard exports, and reviewing VFAM change logs. Remove unmatched instructions if reconciling the checklist with its existing table; do not add control rows.
+- [contradicted, blocker] Open questions: first bullet, 'and can an admin hide them?' / absence: Whether administrators can hide the Microsoft-provided survey templates remains an open governance question. | Found: Surveys that were originally provided with the Pulse app and have a source of either Pulse or Pulse (customized) can only be deactivated. When a survey has a state of Deactivated, it's not available for authors to use when sending a new Pulse | Fix: Remove 'and can an admin hide them?' from the first Open questions bullet, leaving 'Will the new readiness, adoption and business value templates appear for authors automatically? Watch Message center and the Measure Microsoft Copilot impact page.' Microsoft already documents deactivation of Pulse-provided templates for admins with premium access at https://learn.microsoft.com/viva/pulse/setup-admin-access/manage-available-surveys-and-questions; do not present the existence of that general control as unknown. | Source: https://learn.microsoft.com/viva/pulse/setup-admin-access/manage-available-surveys-and-questions
 -->

@@ -111,15 +111,17 @@ changes:
     note: "Corrected the Graph permissions: both spending-policy operations support delegated work-or-school and application permissions, not delegated only. Reworded the licence statements to say the roadmap names the Copilot licence for the improved audio."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 78 statements not yet confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 80 statements not yet confirmed"
 version: 3
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-11"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 78
+  claims: 80
+  confirmed: 80
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -223,8 +225,8 @@ cost: Variable. Learn lists Clipchamp: Copilot video creation as a service manag
 impact: Low. People who create Copilot AI videos in Clipchamp (Web and Mac, per the roadmap) notice the audio change; the roadmap describes no change for other users.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Data exposure / behaviour: The generated project's output is stored in the author's own OneDrive. | Found: Video projects are saved to a folder called Clipchamp in your work OneDrive. | Fix: Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot for this sentence and add it to sources as 'How to create video with Copilot'. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
+- [supported, minor] Risk assessment: Data exposure / behaviour: The generated project is saved in the author's own OneDrive storage. | Found: Video projects are saved to a folder called Clipchamp in your work OneDrive. Make sure your OneDrive has available storage. | Fix: Cite https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot for the own-storage statement and add it to sources as 'How to create video with Copilot'. | Source: https://support.microsoft.com/clipchamp/how-to-create-video-with-copilot
 -->

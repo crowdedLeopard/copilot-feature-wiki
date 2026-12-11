@@ -130,15 +130,17 @@ changes:
     note: "Narrowed the third Before rollout step to checking prepaid capacity or pay-as-you-go (the control row it cites), and updated the roadmap target to April CY2027 as the record now gives it."
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 96 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 94 statements confirmed"
 version: 7
 verification:
   status: "verified"
-  date: "2026-12-09"
+  date: "2026-12-11"
   version: 7
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 96
-  confirmed: 96
+  claims: 94
+  confirmed: 94
   unconfirmed: 0
   contradicted: 0
   attempts: 0

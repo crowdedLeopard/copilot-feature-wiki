@@ -58,7 +58,7 @@ controls:
     scope: "user"
     ui:
       surface: "Exchange admin center"
-      path: "Roles > Outlook web app policies > policy > Features > Manage features > Communication management > Contacts"
+      path: "Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Communication management > Contacts"
       docs: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     api:
       kind: "powershell"
@@ -78,26 +78,30 @@ controls:
     note: "A mailbox has one Outlook on the web mailbox policy; OwaMailboxPolicy-Default applies to all user mailboxes unless another is assigned."
 confidence: "medium"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 roadmapModified: "2026-06-16T23:00:10"
 changes:
   - date: "2026-12-10"
     note: "New briefing: redesigned People Hub in Outlook on the web, with the existing Contacts policy control and its conflicting Exchange Online documentation."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 48 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected the launch wording to the roadmap's current status and target, narrowed the risk rationale, and gave the full Exchange admin center path to the Contacts policy setting."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 1
+  status: "verified"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 48
-  confirmed: 46
-  unconfirmed: 2
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "23dab6da796479ae8dba2dc26faf0e35"
+  attempts: 0
+  hash: "e019e7317a8747dbe532e8e060d0ed9b"
 ---
 
 ## What's changing
@@ -112,7 +116,7 @@ Microsoft has not stated whether the new People Hub replaces the existing People
 
 This is a change to a page users already rely on, so the main effect is on support rather than on data or spend. Users who keep personal contacts will see duplicates linked into one entry and contact cards carrying organisational profile details. Expect questions such as "where did my second contact for this person go?" and "why does this contact show a job title I never entered?".
 
-Microsoft has not stated what happens on arrival or whether users can return to the previous view. With the item listed as Launched since its May CY2026 target, users in the Worldwide cloud may already have it. The practical step is to brief the helpdesk on duplicate linking and profile enrichment, and to know where the existing Contacts control in Outlook on the web mailbox policies sits and what its documentation says about Exchange Online.
+Microsoft has not stated what happens on arrival or whether users can return to the previous view. The roadmap currently lists the item as Launched, with a target of May CY2026, so users in the Worldwide cloud may already have it. The practical step is to brief the helpdesk on duplicate linking and profile enrichment, and to know where the existing Contacts control in Outlook on the web mailbox policies sits and what its documentation says about Exchange Online.
 
 ## Risk assessment
 
@@ -169,7 +173,7 @@ Microsoft has not stated what happens on arrival or whether users can return to 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Tenant-wide switch for the new People Hub in Outlook on the web</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no setting for the new design, duplicate linking or profile enrichment at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Contacts is available in Outlook on the web (existing control, not specific to the People Hub)</strong><br><small>User</small><br><small class="controls__note">Removes Contacts entirely, not just the new design. The cmdlet reference says ContactsEnabled is functional only in on-premises Exchange.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Communication management › Contacts <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;MailboxPolicyIdParameter&gt; -ContactsEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Contacts is available in Outlook on the web (existing control, not specific to the People Hub)</strong><br><small>User</small><br><small class="controls__note">Removes Contacts entirely, not just the new design. The cmdlet reference says ContactsEnabled is functional only in on-premises Exchange.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Details › Features › Manage features › Edit features › Communication management › Contacts <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;MailboxPolicyIdParameter&gt; -ContactsEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which Outlook on the web mailbox policy a mailbox gets</strong><br><small>User</small><br><small class="controls__note">A mailbox has one Outlook on the web mailbox policy; OwaMailboxPolicy-Default applies to all user mailboxes unless another is assigned.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Details › Email apps &amp; mobile devices › Manage email apps settings › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -184,16 +188,7 @@ Microsoft Learn documents no setting that switches the new People Hub on or off,
 - Does the Contacts option in Outlook on the web mailbox policies take effect in Exchange Online, given that the ContactsEnabled reference says it is functional only on premises?
 
 <!-- rationale
-risk: Low. The roadmap describes a redesign of the existing contacts page; it shows people and organisational profile details users already reach in Outlook, and no source describes new data access.
+risk: Low. The roadmap describes a redesign of the existing contacts page, and no source describes new data access.
 cost: Low. Outlook on the web comes with Exchange Online, which is included in Microsoft 365 Business and enterprise subscriptions; the only cost the sources show is helpdesk and communication time.
 impact: Medium. Users who open People in Outlook on the web to find or manage contacts see a new layout with duplicates linked; mail and calendar are not part of this change.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters: second paragraph / date: The item has been listed as Launched since its May CY2026 target. | Found: Searched: roadmap status, targetDate and modified fields; 'People hub Outlook on the web'. The record gives current status Launched and target May CY2026, not a launch date or status-change date. Windows release notes do not establish the web feature's launch date. | Fix: Replace the sentence with: 'The roadmap currently lists the item as Launched, with a target of May CY2026, so users in the Worldwide cloud may already have it.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: Contacts is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Communication management > Contacts. | Found: In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout ... Features: Select Manage features. ... Edit features ... Communication management | Fix: Use 'Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Communication management > Contacts' in controls[1].ui.path and the rendered table. The modify-policy source supplies the route; the existing create-policy docs link supplies its Contacts setting. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
-- [unsupported, minor] rationale: risk / behaviour: The enriched organisational profile details are information users already reach in Outlook. | Found: Searched: 'People Hub Outlook web contact duplicate stored items profile fields'; opened Windows People Hub training and Enriching and customizing your organization's profile cards. Neither states this web redesign's enrichment data was already accessible to its users. | Fix: Replace the risk rationale with: 'Low. The roadmap describes a redesign of the existing contacts page, and no source describes new data access.'
 -->

@@ -4,7 +4,7 @@ slug: "microsoft-viva-copilot-analytics-agent-365-dashboard-for-managers"
 roadmapId: 567893
 topic: "modern-work"
 products: ["Microsoft Viva"]
-summary: "The roadmap says managers will see Agent 365 agent activity in the Agent Dashboard in Viva Insights. Learn requires at least 50 assigned Microsoft Copilot licences; administrators should check who already has access and set group sizes."
+summary: "The roadmap says managers will see Agent 365 agent activity in the Agent Dashboard in Viva Insights. Learn requires 50 assigned Microsoft Copilot licences, plus Agent 365 in ten countries; admins should check access and set group sizes."
 status: "in-development"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC"]
@@ -18,7 +18,7 @@ defaultState: "on"
 action: "prepare"
 licensing:
   model: "included"
-  notes: "The current Learn page gives the Agent 365 Dashboard the same requirements as the Copilot Agent Dashboard: at least 50 assigned Microsoft Copilot licences and agent activity."
+  notes: "Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, the organisation must also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use to see Agent 365 Dashboard data."
 audiences: ["m365-admin","compliance","change-adoption"]
 tags: ["agent-365","viva-insights","agents","analytics","adoption","viva-feature-access-management","copilot","privacy","gcc"]
 sources:
@@ -40,11 +40,14 @@ sources:
   - title: "Add-VivaModuleFeaturePolicy"
     url: "https://learn.microsoft.com/powershell/module/exchange/add-vivamodulefeaturepolicy?view=exchange-ps"
     kind: "learn"
+  - title: "Microsoft Viva Feature access management"
+    url: "https://learn.microsoft.com/viva/feature-access-management"
+    kind: "learn"
   - title: "Microsoft 365 Roadmap item 567893"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=567893"
     kind: "roadmap"
 videos: []
-related: ["microsoft-viva-copilot-analytics-agent-dashboard","microsoft-viva-copilot-analytics-agent-365-reporting-availability-for-microsoft-platform-a","viva-feature-access-management","microsoft-viva-expanded-agent-coverage-in-agent-dashboard","microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard"]
+related: ["viva-feature-access-management","microsoft-viva-copilot-analytics-export-metrics-from-agent-dashboard"]
 controls:
   - governs: "Whether the Agent Dashboard is available, for the tenant, groups or users"
     scope: "tenant"
@@ -61,7 +64,7 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add"
+      path: "Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Add"
       docs: "https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard"
     api:
       kind: "powershell"
@@ -86,7 +89,7 @@ controls:
     note: "This path is for tenants without a Viva Insights licence; with one, a Viva Insights Administrator uses the privacy settings page. Default is 10 employees; the value must be at least five."
 confidence: "medium"
 created: "2026-11-24"
-updated: "2026-12-06"
+updated: "2026-12-11"
 roadmapModified: "2026-07-17T22:12:56"
 changes:
   - date: "2026-11-24"
@@ -107,19 +110,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 85 statements not yet confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 85 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 3
+  - date: "2026-12-11"
+    note: "Corrected licensing: Learn also requires tenants in ten listed countries to begin an Agent 365 trial or buy a licence and accept its Terms of Use to see Agent 365 Dashboard data; web app path and role notes refined."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 81 statements confirmed"
+version: 4
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 3
+  status: "verified"
+  date: "2026-12-11"
+  version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 84
+  claims: 81
+  confirmed: 81
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "97ddb27906ee5a4a92f822c7a7f8cbd2"
+  contradicted: 0
+  attempts: 0
+  hash: "43c61d564bea152fd24cc79287da9aeb"
 ---
 
 ## What's changing
@@ -161,19 +168,19 @@ The Agent Dashboard is on by default within the Viva Insights web app; enabled m
 
 ## Cost and licensing
 
-The current Learn page gives both dashboard views the same requirements: at least 50 assigned Microsoft Copilot licences and agent activity. If the organisation does not meet them, the **All agents** toggle does not appear. Source: the Agent Dashboard page on Microsoft Learn.
+The current Learn page gives both dashboard views the same requirements: at least 50 assigned Microsoft Copilot licences and agent activity. If the organisation does not meet them, the **All agents** toggle does not appear. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, the organisation must also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use to see Agent 365 Dashboard data. Source: the Agent Dashboard page on Microsoft Learn.
 
-The roadmap item describes the view for customers with Agent 365 and Copilot; that wording differs from the current Learn requirements, which name the Copilot licences and agent activity. The Agent 365 overview page on Learn states that Agent 365 is licensed on a per-user basis and that at least one user must hold a qualifying Agent 365 licence to enable it. It points to Microsoft's Agent 365 plans and pricing page for prices; no price is quoted here.
+The roadmap item describes the view for customers with Agent 365 and Copilot. The Agent 365 overview page on Learn states that Agent 365 is licensed on a per-user basis and that at least one user must hold a qualifying Agent 365 licence to enable it. It points to Microsoft's Agent 365 plans and pricing page for prices; no price is quoted here.
 
 The Agent 365 view does not show Copilot Credit metrics, according to the Agent Dashboard page. Indirect costs are administrator time to set manager access and group sizes, and the communication to managers.
 
 ## Scope
 
-**Users and licences.** The current Learn page gives both dashboard views the same requirements: at least 50 assigned Microsoft Copilot licences and agent activity. Learn says the analysed population includes all employees who have had agent activity.
+**Users and licences.** The current Learn page gives both dashboard views the same requirements: at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, the organisation must also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use to see Agent 365 Dashboard data. Learn says the analysed population includes all employees who have had agent activity.
 
 **Who sees it.** Senior leaders in qualifying tenants (a single main reporting line and at least 2,500 Microsoft Entra ID users), global administrators, Viva Insights analysts with global partition access, users with delegate access, and enabled managers with team-level Copilot Analytics access.
 
-**Roles.** The AI Administrator manages the Agent Dashboard and Viva Insights web app controls; Learn says Microsoft 365 Global Administrators can also manage all settings.
+**Roles.** The AI Administrator manages the Agent Dashboard and Viva Insights web app controls; Learn says Microsoft 365 Global Administrators can also manage all settings. The general VFAM feature table instead lists Global admin for the Viva Insights web app control.
 
 **Clouds and platform.** The roadmap record lists Worldwide (Standard Multi-Tenant) and GCC, and Web. The Learn Agent Dashboard page says the dashboard isn't currently available for national/regional cloud deployments including Microsoft's U.S. Government clouds. The two sources disagree on GCC, and both are reported.
 
@@ -183,7 +190,7 @@ The Agent 365 view does not show Copilot Credit metrics, according to the Agent 
 
 ### Before rollout
 
-- Check licensing in the Microsoft 365 admin center: confirm at least 50 Microsoft Copilot licences are assigned and that there is agent activity, or the **All agents** toggle will not appear.
+- Check licensing in the Microsoft 365 admin center: confirm at least 50 Microsoft Copilot licences are assigned and that there is agent activity, or the **All agents** toggle will not appear. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use, which Learn requires to see Agent 365 Dashboard data.
 - Check who already has access through the Viva Insights web app and Agent Dashboard controls (rows 1 and 2 below), and note that both must be enabled for anyone to reach the dashboard.
 
 ### At rollout
@@ -194,7 +201,7 @@ The Agent 365 view does not show Copilot Credit metrics, according to the Agent 
 
 ### After rollout
 
-- Confirm, when managers cannot see the **All agents** toggle, that the organisation meets the documented dashboard requirements (at least 50 assigned Microsoft Copilot licences and agent activity) before raising a ticket.
+- Confirm, when managers cannot see the **All agents** toggle, that the organisation meets the documented dashboard requirements (at least 50 assigned Microsoft Copilot licences and agent activity) before raising a ticket. For tenants in the ten countries listed under Cost and licensing, also confirm the Agent 365 trial or licence and the Terms of Use acceptance that Learn requires to see Agent 365 Dashboard data.
 - Re-read the Learn Agent Dashboard page and Message center for changes to preview status and cloud availability.
 
 ## Governance controls
@@ -205,13 +212,13 @@ The Agent 365 view does not show Copilot Credit metrics, according to the Agent 
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether the Agent Dashboard is available, for the tenant, groups or users</strong><br><small>Tenant</small><br><small class="controls__note">AI Administrator (Global Administrators can also manage). Learn marks the Agent Dashboard as preview; the dashboard needs this control and the web app control both enabled.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Access Management › Turn Advanced Insights on or off › Feature access management › Agent Dashboard › Add policy <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId AgentDashboard -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether the Viva Insights web app that hosts the dashboard is available</strong><br><small>Tenant</small><br><small class="controls__note">The path adds individual users to the app; the cmdlet sets the tenant, group or user policy. Turning the control off disables the entire app. AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether the Viva Insights web app that hosts the dashboard is available</strong><br><small>Tenant</small><br><small class="controls__note">The path adds individual users to the app; the cmdlet sets the tenant, group or user policy. Turning the control off disables the entire app. AI Administrator.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Viva Insights › Set up and management › Microsoft Copilot Dashboard › Manage access settings for Microsoft Copilot Dashboard › Users › user › Add <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-VivaModuleFeaturePolicy -ModuleId VivaInsights -FeatureId &quot;Viva Insights web app&quot; -Name DisableFeatureForAll -IsFeatureEnabled $false -Everyone</code> <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which managers get team-scoped access to Copilot Analytics insights</strong><br><small>User</small><br><small class="controls__note">Viva Insights Administrator or AI admin. The Agent Dashboard page links here for enabled managers; the manager settings page itself names the Copilot Dashboard, Copilot Analytics reports and Consumption Dashboard.</small></td><td data-label="Admin UI"><strong>Viva Insights admin portal</strong><br>Settings › Manager settings › Grant managers scoped access to Copilot insights <a href="https://learn.microsoft.com/viva/insights/advanced/setup-maint/manager-settings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Minimum group size for group-level Copilot Dashboard and Agent Dashboard metrics</strong><br><small>Tenant</small><br><small class="controls__note">This path is for tenants without a Viva Insights licence; with one, a Viva Insights Administrator uses the privacy settings page. Default is 10 employees; the value must be at least five.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Settings › Microsoft Viva › Microsoft Viva Insights › Copilot Dashboard in Microsoft 365 › Manage minimum group size <a href="https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The Agent Dashboard and Viva Insights web app controls are separate: Learn says both must be enabled to reach the Agent Dashboard. Turning off the web app control disables the entire app, including the Copilot Dashboard and Copilot Analytics reports. The AI Administrator applies both; Learn says Global Administrators can also manage all settings. Web app access changes take effect in 24 hours.
+The Agent Dashboard and Viva Insights web app controls are separate: Learn says both must be enabled to reach the Agent Dashboard. Turning off the web app control disables the entire app, including the Copilot Dashboard and Copilot Analytics reports. The AI Administrator applies both; Learn says Global Administrators can also manage all settings. The general VFAM feature table instead lists Global admin for the Viva Insights web app control. Web app access changes take effect in 24 hours.
 
 Manager settings are available to a Viva Insights Administrator or AI admin. The manager settings page names the Copilot Dashboard, Copilot Analytics reports and the Consumption Dashboard; the Agent Dashboard page says enabled managers can also access the Agent Dashboard. Minimum group size is set by the AI Administrator or a Viva Insights Administrator; tenants with a Viva Insights licence use the Viva Insights privacy settings page instead.
 
@@ -225,16 +232,6 @@ The settings page also documents a Viva Feature Access Management control for wh
 
 <!-- rationale
 risk: Medium. Managers see per-agent adoption and session data for their teams, including non-public agents by default. A default minimum group size protects group metrics; administrators can further restrict dashboard access and reporting.
-cost: Low. The current Learn page gives the Agent 365 Dashboard the same requirements as the Copilot Agent Dashboard: at least 50 assigned Microsoft Copilot licences and agent activity. No separate charge for the dashboard is quoted on the pages cited; the cost shown is admin time.
+cost: Low. Learn gives the Agent 365 Dashboard the same requirements as the Copilot Agent Dashboard: 50 assigned Microsoft Copilot licences and agent activity. For tenants already meeting the applicable licensing prerequisites, the cost shown is admin time; tenants in ten countries Learn lists may also need an Agent 365 trial or licence and to accept its terms.
 impact: Medium. Managers and senior leaders notice it; Learn describes managers with team-level Copilot Analytics access and some senior leaders as the audience, not all users.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] licensing.notes; Cost and licensing; Scope; Governance guidance; rationale: cost / licensing: The Agent 365 Dashboard has the same requirements as the Copilot Agent Dashboard, without a regional Agent 365 licensing qualification. | Found: For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, your organization still needs to begin an Agent 365 trial or purchase a valid Agent 365 license and accept the Agent 365 Terms of Use to see data in the Agent 365 Dashboard. | Fix: Qualify the requirements wherever repeated, including licensing.notes, Cost and licensing, Scope, the before/after-rollout licence checks and the cost rationale: 'Both views require at least 50 assigned Microsoft Copilot licences and agent activity. For tenants in Austria, Chile, Denmark, Indonesia, Israel, Malaysia, Mexico, Qatar, Spain, and Taiwan, the organisation must also begin an Agent 365 trial or purchase a valid Agent 365 licence and accept the Agent 365 Terms of Use to see Agent 365 Dashboard data.' Remove the claim that current Learn requirements name only Copilot licences and agent activity. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: cost; rationale: cost / cost: The low cost rating represents administrator time for tenants meeting the product licensing prerequisites. | Found: **Agent 365 Dashboard**: The same licensing requirements as the Copilot Agent Dashboard view. | Fix: Retain the low rating for a tenant already meeting the prerequisites, but replace 'the cost shown is admin time' in the rationale with 'For tenants already meeting the applicable licensing prerequisites, the cost shown is admin time; tenants in the ten countries listed above may also need to obtain an Agent 365 trial or licence and accept its terms.' Include the regional requirement in the rationale as specified in the licensing correction. | Source: https://learn.microsoft.com/viva/insights/org-team-insights/agent-dashboard
-- [supported, minor] controls[1].ui; controls[1].note; Governance controls table / admin-path: The web app access route is Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > Add. | Found: At the top, select **Users**. Search for the people you'd like to add, and select them from the list. 2. At the bottom, select **Add**. | Fix: Use 'Settings > Microsoft Viva > Viva Insights > Set up and management > Microsoft Copilot Dashboard > Manage access settings for Microsoft Copilot Dashboard > Users > user > Add' in controls[1].ui.path and the corresponding table cell. The omitted selection chooses whom access applies to. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
-- [supported, minor] controls[1].note; Scope: Roles; Governance controls / role: The AI Administrator manages the Viva Insights web app control. | Found: The AI admin can turn the Viva Insights web app on or off at the tenant, group, or user level | Fix: Retain the role stated by the settings page, but append: 'The general VFAM feature table instead lists Global admin for the Viva Insights web app control.' Cite https://learn.microsoft.com/viva/feature-access-management#viva-features-management, whose web app row lists Global admin. | Source: https://learn.microsoft.com/viva/insights/advanced/admin/manage-settings-copilot-dashboard
 -->

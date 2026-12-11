@@ -1,0 +1,595 @@
+{
+  "slug": "exchange-dynamic-distribution-groups-now-populate-membership-faster-on-creation-and-modifi",
+  "roadmapId": 560550,
+  "title": "Exchange Online: dynamic distribution groups of up to 5,000 members get their membership on creation or rule change",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "1 blocking finding (claim 31)"
+    ]
+  },
+  "counts": {
+    "claims": 42,
+    "confirmed": 39,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The timing, commands and admin paths are supported, but the permissions guidance incorrectly restricts management to two built-in role groups. Microsoft also permits equivalent custom role groups or management roles. The assertion that most groups benefit has no supporting size-distribution evidence.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant), leaving government-cloud availability unstated.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: platforms; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Desktop as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-05T22:00:28.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-05T22:00:28\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "A DDG's membership is determined by rules on recipient attributes, such as department.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "A DDG includes any recipient with attribute values that match its membership rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing; Why it matters; Scope; Governance guidance; rationale: impact",
+      "type": "behaviour",
+      "claim": "Creation immediately populates membership and makes a DDG usable when its rules return 5,000 members or fewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "5,000 members or fewer: For new DDGs, the creation operation populates the membership list immediately, and the DDG is available for use right away.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Changing membership rules immediately recalculates membership for DDGs returning 5,000 members or fewer.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "For modifications to membership rules of existing DDGs, the modification operation recalculates the membership list immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; Why it matters",
+      "type": "record",
+      "claim": "The change removes the previous wait of up to two hours for the qualifying groups.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "For DDGs with 5,000 members or fewer, membership is now populated as part of the creation or modification operation — no more waiting up to 2 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Scope; front matter: changes",
+      "type": "date",
+      "claim": "Learn dates the changed population behaviour to late May 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Starting in late May 2026, the timing of initial membership population (on creation) and recalculation (on rule modification) depends on how many members the membership rules return",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Risk assessment: Change & support; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "For more than 5,000 members, background population and recalculation can take up to two hours.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "More than 5,000 members: A background process completes initial population (after creation) and recalculation (after rule modification) within up to 2 hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A larger existing DDG continues using its previous membership list during recalculation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "The DDG continues to use the previous membership list during recalculation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "A new DDG over 5,000 members has no members and is not ready for use while initial calculation runs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "The calculation can take up to 2 hours to complete for DDGs with more than 5,000 members. During this time, the DDG has no members and isn't ready for use.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "The EAC warns about delayed population or recalculation when creating or modifying a DDG over 5,000 members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "A warning also appears at creation or modification time in both Exchange Admin Center (EAC) and Exchange Online PowerShell to indicate delayed population or recalculation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "behaviour",
+      "claim": "Exchange Online PowerShell also emits the delayed-population or recalculation warning for groups over 5,000 members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "A warning also appears at creation or modification time in both Exchange Admin Center (EAC) and Exchange Online PowerShell to indicate delayed population or recalculation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Why it matters; Risk assessment; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "Routine membership refresh remains at least once every 24 hours, regardless of group size.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "After initial population, the system refreshes every DDG's membership list at least once every 24 hours, regardless of group size.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Recipient attribute changes do not immediately alter stored membership or delivery; they are picked up at the next refresh.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Recipient attribute changes don't affect DDG mail delivery until the next refresh",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; controls[2].note; Governance guidance: After rollout",
+      "type": "applicability",
+      "claim": "Mail flow rules and delivery use the same stored DDG membership list.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "When an email message is sent to a DDG, it's delivered to all the recipients present in the membership list at that time. ... Mail flow rules use the same membership list, so they're subject to the same staleness.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Membership rules are reached in the EAC at Recipients > Groups > Dynamic distribution list > group > Members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "In the EAC, select Recipients > Groups > Dynamic distribution list. ... select the DDG that you want to view or change. ... Use Members section to change the conditions used to determine membership of the group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-DynamicDistributionGroup -Identity <DDGIdentity> -RecipientFilter <custom recipient filter> changes custom membership rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Set-DynamicDistributionGroup -Identity \"Full Time Employees\" -RecipientFilter \"(RecipientTypeDetails -eq 'UserMailbox') -and (CustomAttribute1 -eq 'FullTimeEmployee')\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "DDGs with pre-canned filters can be created and their membership rules edited in the EAC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "You can create DDGs with pre-canned filters using either the Exchange Admin Center (EAC) or the Exchange Online PowerShell. ... You can change the types of recipients for the group, delete or change existing membership rules, and add new rules.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Custom recipient membership filters cannot be changed in the EAC and must be managed with Exchange Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "You aren't able to make changes to DDG membership rules with custom recipient filters in EAC. Use Exchange Online PowerShell to change membership rules for groups with custom recipient filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "There is no EAC surface for previewing recipients matching a DDG filter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online dynamic distribution group preview membership Exchange admin center RecipientPreviewFilter. Opened Create and manage dynamic distribution groups: \"You can't preview DDG membership in the Exchange admin center (EAC).\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Risk assessment: Data exposure; Governance guidance",
+      "type": "command",
+      "claim": "Get-Recipient -RecipientPreviewFilter <custom recipient filter> -ResultSize 100 previews matching recipients before applying a filter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Get-Recipient -RecipientPreviewFilter \"(RecipientTypeDetails -eq 'UserMailbox') -and (CustomAttribute1 -eq 'FullTimeEmployee')\" -ResultSize 100",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Filter preview reflects recipient state at the time the command runs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Adjust -ResultSize as needed. Preview results reflect the state of recipients at the time the command runs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[2].ui; Governance guidance: At rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "Stored DDG membership is shown at EAC > Recipients > Groups > Dynamic distribution list > group > Members > View all members.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Select Recipients > Groups > Dynamic distribution list. ... Select the desired group from the group list. ... Navigate to the Members tab. ... Under the Members section, select View all members.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2].api; Governance guidance: At rollout; Governance controls table",
+      "type": "command",
+      "claim": "Get-DynamicDistributionGroupMember -Identity <DDGIdentity> reads a DDG's calculated membership.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "To view the members of a DDG using Exchange Online PowerShell, use the Get-DynamicDistributionGroupMember command. ... Get-DynamicDistributionGroupMember -Identity <DDGIdentity>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "The Recipients permissions entry lists Organization Management and Recipient Management.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+      "quote": "| Recipients | Organization Management <br> Recipient Management |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[0].note; Risk assessment: Security & identity; Governance guidance: After rollout",
+      "type": "role",
+      "claim": "Managing DDGs requires Organization Management or Recipient Management membership, and only holders of those role groups should edit rules.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+      "quote": "You must be assigned one of those role groups, an equivalent custom role group, or an equivalent management role.",
+      "severity": "blocker",
+      "fix": "Replace the requirement wherever repeated with: 'Requires Organization Management, Recipient Management, an equivalent custom role group, or an equivalent management role.' Replace the After rollout bullet with: 'Confirm that DDG rule editors have Organization Management, Recipient Management, an equivalent custom role group, or an equivalent management role.' See https://learn.microsoft.com/exchange/permissions-exo/feature-permissions."
+    },
+    {
+      "n": 32,
+      "where": "front matter: defaultState; summary; Why it matters",
+      "type": "default",
+      "claim": "The faster population is on as service behaviour in the listed cloud, without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "Starting in late May 2026, the timing of initial membership population (on creation) and recalculation (on rule modification) depends on how many members the membership rules return",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "DDGs are included within Exchange Online rather than a separately licensed product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Features available to all plans ... Exchange Online plans (1, 2 and Kiosk) ... Distribution Groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing; front matter: licensing.notes",
+      "type": "behaviour",
+      "claim": "Exchange Online supports four types of message-distribution groups, including DDGs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-distribution-groups/manage-distribution-groups",
+      "quote": "Exchange Online supports four types of groups that can be used to distribute messages: ... Dynamic distribution groups that can be used to distribute messages to recipients matching the membership rules that you define.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Cost and licensing; front matter: licensing.notes",
+      "type": "licensing",
+      "claim": "The Exchange Online service description lists Distribution Groups under Recipients in its feature availability table, including standalone plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Feature availability (including standalone plans) ... Recipients ... Distribution Groups, External contacts (global)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: cost; rationale: cost",
+      "type": "cost",
+      "claim": "The cost rating is none because this improves a group capability included in existing Exchange Online plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "These features are available for all Business (basic, standard, and premium), Enterprise (E1, E3, E5 and F3) and Exchange Online plans (1, 2 and Kiosk) ... Distribution Groups",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence, meter or charge is published for faster DDG population.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online dynamic distribution group faster membership population licensing charge meter 5000. Opened the DDG management page, Exchange Online service description and distribution-list management page; none specifies a separate charge for faster population.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no setting to switch faster membership population on or off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online dynamic distribution group membership faster population disable enable setting 5000. Opened DDG management, Modern dynamic distribution groups, and Set-DynamicDistributionGroup; no faster-population toggle was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Most groups no longer experience the wait after creation or rule modification.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Exchange Online dynamic distribution groups faster membership 5000 May 2026. Opened DDG management and Modern dynamic distribution groups; they specify the size threshold, not what proportion of groups falls below it.",
+      "severity": "major",
+      "fix": "Replace 'For most groups the wait of up to 2 hours after creating a DDG or editing its rules is gone' with 'For groups whose membership rules return 5,000 members or fewer, the wait of up to 2 hours after creating a DDG or editing its rules is gone'."
+    },
+    {
+      "n": 40,
+      "where": "Open questions: exactly 5,000 members",
+      "type": "behaviour",
+      "claim": "The cited Learn page inconsistently includes exactly 5,000 members in both the immediate and delayed rule-change descriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+      "quote": "The recalculation can take up to 2 hours (for DDGs with 5,000 or more members) to complete. ... 5,000 members or fewer: ... the modification operation recalculates the membership list immediately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Open questions: warning text",
+      "type": "absence",
+      "claim": "The exact warning text for delayed membership calculation remains unspecified in the documentation checked.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Exchange Online dynamic distribution groups faster membership warning message text 5000. Opened DDG management, Modern dynamic distribution groups and membership troubleshooting; the management page describes the warning without quoting its text.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Governance guidance: After rollout; Governance controls",
+      "type": "consistency",
+      "claim": "The checklist asks administrators to check who may edit DDG rules, but the table has no permissions-assignment control row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Confirm that only holders of the Organization Management or Recipient Management role groups edit DDG rules ... Table rows cover membership rules, filter preview and stored membership, not permission assignments.",
+      "severity": "minor",
+      "fix": "Remove the final After rollout bullet: its permissions-assignment check has no corresponding control row. Do not add a row as part of this correction."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T01:01:28.085Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 3,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=560550",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/permissions-exo/feature-permissions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-distribution-groups/manage-distribution-groups",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Membership rules that decide who is in a dynamic distribution group",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Groups",
+          "Dynamic distribution list",
+          "Members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Membership rules that decide who is in a dynamic distribution group",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+        "reachable": true,
+        "token": "Set-DynamicDistributionGroup",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Previewing which recipients a filter matches before applying it",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+        "reachable": true,
+        "token": "Get-Recipient",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Checking a group's stored membership list after creation or a rule change",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Groups",
+          "Dynamic distribution list",
+          "Members",
+          "View all members"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Checking a group's stored membership list after creation or a rule change",
+        "docs": "https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-dynamic-distribution-groups/create-manage-dynamic-distribution-groups",
+        "reachable": true,
+        "token": "Get-DynamicDistributionGroupMember",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

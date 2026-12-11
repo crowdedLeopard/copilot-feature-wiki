@@ -145,18 +145,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 95 statements confirmed"
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 85 statements confirmed"
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 92 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 6
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-11"
   version: 6
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 85
-  confirmed: 85
-  unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  claims: 92
+  confirmed: 88
+  unconfirmed: 2
+  contradicted: 2
+  attempts: 1
   hash: "d61e846b0ce59e053f1e6d827dfcce0a"
 ---
 
@@ -256,4 +258,15 @@ EdgeManagementExtensionsFeedbackEnabled (rows 2 and 5) controls whether Edge let
 risk: Low. Nothing is collected until an administrator turns on two toggles; turning them on sends extension reports to the Edge management service.
 cost: Low. No licence or meter specific to extensions monitoring is published; the known cost is administrator time to review the inventory and the request queue.
 impact: Low. Edge administrators see the new page; users notice only if administrators let them request blocked extensions or block extensions they already use.
+-->
+
+<!-- verifier-findings (2026-12-11, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].governs; Why it matters; Risk assessment: Data exposure; Governance guidance: Before rollout / behaviour: Enable version monitoring sets the DiagnosticData browser policy to optional across the tenant. | Found: ForceDiagnosticData is an Edge management service-managed setting used by the monitoring experience. It isn't the same as directly configuring the DiagnosticData browser policy. | Fix: Replace this statement wherever repeated with: 'Enable version monitoring creates a service-managed Monitoring Policy for All Users with ForceDiagnosticData set to 2 (optional diagnostic data); this is not the DiagnosticData browser policy.' In controls[3].governs use 'Optional diagnostic data and URL data sent by version monitoring'. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
+- [unsupported, blocker] Risk assessment: Data exposure / applicability: Selecting Send optional diagnostic data with URL data enables UrlDiagnosticDataEnabled. | Found: Searched: site:learn.microsoft.com/deployedge "Enable version monitoring" "UrlDiagnosticDataEnabled"; opened Monitoring dashboard and read the UrlDiagnosticDataEnabled search excerpt. Neither maps the monitoring option to that browser policy. | Fix: Replace the policy-name mapping with: 'Send optional diagnostic data with URL data enables optional diagnostic data and allows data about page URLs and per-page usage to be sent.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard.
+- [unsupported, blocker] Risk assessment: Data exposure / applicability: Selecting the option without URL data disables UrlDiagnosticDataEnabled. | Found: Searched: "Enable version monitoring" "UrlDiagnosticDataEnabled" configuration; opened Monitoring dashboard and read the UrlDiagnosticDataEnabled search excerpt. The current text describes the result, not this policy mapping. | Fix: Replace the policy-name mapping with: 'Send optional diagnostic data without URL data enables the optional diagnostic data required for monitoring without sending data about page URLs and per-page usage.' Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard.
+- [contradicted, blocker] controls[3].api; Risk assessment: Data exposure; Governance controls / command: Setting the DiagnosticData REG_DWORD value under SOFTWARE\Policies\Microsoft\Edge is the automation equivalent of the version-monitoring toggle. | Found: if DiagnosticData is set to 0 (Off) through Microsoft Intune or Group Policy, the monitoring configuration takes precedence and enables the diagnostic data required for monitoring. | Fix: Set controls[3].api to null and remove its note's 'Registry values: 0 Off, 1 RequiredData, 2 OptionalData.' sentence from both front matter and the rendered table. Replace 'Control: the toggle's option, or the DiagnosticData policy (row 4)' in Data exposure with 'Control: the version-monitoring toggle and its URL-data option; the service-managed monitoring configuration takes precedence even when the separate DiagnosticData browser policy is Off.' DiagnosticData exists, but does not configure the same monitoring control. Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Change & support; Governance controls / behaviour: By default, conflicting GPO or MDM settings override management-service settings. | Found: Any policies you apply with Microsoft Edge management service will be overridden if they conflict with an existing Group Policy Object (GPO) or Mobile Device Management (MDM) policy that's set on the device. | Fix: Keep this general rule but add: 'Version monitoring is an exception: its monitoring configuration takes precedence even when DiagnosticData is set to 0 (Off) through Intune or Group Policy.' Cite https://learn.microsoft.com/deployedge/microsoft-edge-management-service-monitoring-dashboard#policy-precedence, whose specific monitoring guidance differs from the general service page. | Source: https://learn.microsoft.com/deployedge/microsoft-edge-management-service
 -->

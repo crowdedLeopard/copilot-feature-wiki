@@ -14,11 +14,11 @@ previewDate: null
 risk: "low"
 cost: "none"
 impact: "low"
-defaultState: "on"
+defaultState: "user-opt-in"
 action: "none"
 licensing:
   model: "included"
-  notes: "Included with Outlook for iOS. Microsoft's FAQ states commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications; nothing specific to font search is published."
+  notes: "Included with Outlook for iOS under the commercial-use subscriptions listed in Microsoft's FAQ, including eligible subscriptions for devices with integrated screens of 10.1 inches diagonally or less; nothing specific to font search is published."
 audiences: ["m365-admin","change-adoption"]
 tags: ["outlook","ios","mobile","intune"]
 sources:
@@ -61,26 +61,30 @@ controls:
     note: "Key com.microsoft.outlook.Settings.defaultFontName; the request body sets customSettings. Sets the starting font only: users can still change the font while composing."
 confidence: "low"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-11"
 roadmapModified: "2026-06-09T23:15:32"
 changes:
   - date: "2026-12-10"
     note: "New briefing: font search in Outlook for iOS, launched with a January CY2026 target, and the Intune default font setting that sits beside it."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-11"
+    note: "Corrected: the default state is now user-opt-in rather than on, and the licensing notes and cost rationale now reflect the FAQ's small-screen subscriptions."
+  - date: "2026-12-11"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 46 statements confirmed"
+version: 2
 verification:
-  status: "held"
-  date: "2026-12-10"
-  version: 1
+  status: "verified"
+  date: "2026-12-11"
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "2406a603717c52c6f585c18de59873aa"
+  claims: 46
+  confirmed: 46
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "dd6cc3e5d9f26fa3905e88071b928527"
 ---
 
 ## What's changing
@@ -95,7 +99,7 @@ The roadmap item lists the status as Launched, with a target of January CY2026, 
 
 For most tenants this is a small usability change in the compose screen with no new data, identity or spend exposure. The question it raises for a service owner is font consistency. Organisations that set a house font for Outlook mobile through Intune app configuration should know that Microsoft's configuration page says the Default Font setting updates the default for reading and composing, and that "Users can still change the font from the default while composing". Font search sits on the user's side of that line: it makes picking another font easier, and the default font setting does not govern it.
 
-The roadmap record says users can now search for fonts and gives no setting to turn the search off, so no administrator action is needed for it to be available. Help desk staff who support Outlook for iOS are the people most likely to hear about it.
+The roadmap describes a font search users can choose while composing; no feature-specific admin switch is documented at the time of writing (December 2026). Help desk staff who support Outlook for iOS are the people most likely to hear about it.
 
 ## Risk assessment
 
@@ -164,13 +168,6 @@ General app configuration is offered for enrolled devices through any UEM (unifi
 
 <!-- rationale
 risk: Low. The roadmap describes a change to how users pick a font in the compose screen, with no new data access, identity or automated action.
-cost: None. Font search is part of Outlook for iOS, which commercial users use under an Office 365 or Microsoft 365 subscription that includes the Office desktop applications; Microsoft publishes no separate charge for it.
+cost: None. Font search is part of Outlook for iOS under the app's existing licensing; Microsoft publishes no separate charge for it.
 impact: Low. Only Outlook for iOS users who change the font of a message notice it, and the change is to how a font is found, not to what is sent.
--->
-
-<!-- verifier-findings (2026-12-10, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters: no administrator action needed / default: Font search is on by default and requires no administrator action to become available. | Found: Searched: 'Outlook iOS font search automatically enabled default no administrator action'; read roadmap, Outlook app configuration documentation and mobile release notes. The roadmap says users 'can now search' but states no automatic rollout or default. | Fix: Set defaultState to 'user-opt-in', reflecting the roadmap's user-chosen search capability after the search found no admin switch. Replace the second paragraph's first sentence in Why it matters with: 'The roadmap describes a font search users can choose while composing; no feature-specific admin switch is documented at the time of writing (December 2026).'
-- [contradicted, blocker] front matter: licensing.notes; rationale: cost / licensing: Commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications, without an exception in the notes or rationale. | Found: Commercial users with the following subscriptions are allowed to use the Outlook mobile app on devices with integrated screens 10.1" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic | Fix: Replace licensing.notes with: 'Included with Outlook for iOS under the commercial-use subscriptions listed in Microsoft's FAQ, including eligible subscriptions for devices with integrated screens of 10.1 inches diagonally or less; nothing specific to font search is published.' Replace the cost rationale with: 'None. Font search is part of Outlook for iOS under the app's existing licensing; Microsoft publishes no separate charge for it.' The FAQ also allows Exchange Online-only licences on those small-screen devices: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq
 -->

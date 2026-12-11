@@ -1,0 +1,875 @@
+{
+  "slug": "microsoft-teams-multi-camera-view-support-for-gcc-h-and-dod-in-teams-rooms-on-windows",
+  "roadmapId": 560049,
+  "title": "Microsoft Teams Rooms on Windows: multiple camera view for GCC High and DoD",
+  "status": "held",
+  "date": "2026-12-11",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [
+    "claim 64: severity major on a rationale: risk rating lowered to minor; ratings are judgements and cannot hold a page"
+  ],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-11",
+    "reasons": [
+      "3 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 65,
+    "confirmed": 60,
+    "unconfirmed": 4,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 3,
+    "minor": 4
+  },
+  "summary": "Hold: the briefing makes unsupported assurances about unchanged identity, data sources and autonomous behaviour, and overstates the documented interaction with IntelliFrame. The roadmap details, licensing and administrative controls are supported; conflicting Microsoft documentation about event support also needs acknowledging.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap item is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2026.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2026\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; What's changing",
+      "type": "record",
+      "claim": "The roadmap platform is Teams and Surface Devices.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Teams and Surface Devices\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap product is Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-06-01T23:15:29.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-06-01T23:15:29\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "This roadmap item brings multi-camera view to GCC High and DoD Teams Rooms on Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "GCC-H and DoD cloud customers can now experience multi-camera views in Microsoft Teams Rooms on Windows, allowing remote participants to switch between multiple in-room camera feeds",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Teams Rooms on Windows can send up to four single-stream camera feeds for simultaneous remote viewing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Teams Rooms on Windows can send up to four single stream cameras feeds to render on the receiver-side for remote meeting participants to view simultaneously.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Microsoft describes the feature as capturing in-room participants in large, complex spaces such as multi-purpose rooms and classrooms.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Multiple camera view activates multiple cameras in Microsoft Teams Rooms on Windows capture in room participants in large and complex spaces such as multi-purpose rooms and classrooms.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "Microsoft documents remote viewing on Teams desktop for Windows and Mac.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Remote participants can experience multiple camera view in Teams meetings on Microsoft Teams Desktop (Windows and Mac) and Teams Rooms on Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Scope; Open questions",
+      "type": "availability",
+      "claim": "Microsoft also documents remote viewing from Teams Rooms on Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Remote participants can experience multiple camera view in Teams meetings on Microsoft Teams Desktop (Windows and Mac) and Teams Rooms on Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; rationale: impact",
+      "type": "behaviour",
+      "claim": "Teams desktop presents a multi-camera room as a single composite video tile.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Teams desktop (Windows and Mac): In a Teams meeting, the room’s video appears as a single composite tile showing multiple camera feeds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "Desktop participants use the tile's arrows to choose all cameras or a particular camera feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "For example, a remote participant can choose to see all cameras at once or switch to focus on a specific camera feed by clicking these arrows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "A remote participant's camera-view selection does not change other participants' views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Remote participants also have the flexibility to switch between different camera angles for their view only – changing their own view does not affect what others see.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "During content sharing the room tile shows one feed at a time.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "If meeting content is being shared, the room’s tile will show only one camera feed at a time, but participants can still use the arrow controls to switch between feeds.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Another Teams Rooms on Windows console can select Switch camera view from the sending room's participant menu to cycle its displayed feed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "On the console, in-room participants can locate the room that has multiple cameras, and select Switch camera view from that participant’s contextual menu. Each time this option is selected, the other room will cycle to the next camera feed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing; Scope",
+      "type": "availability",
+      "claim": "The feature page describes availability in scheduled and Meet Now Teams meetings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "it's available in scheduled and Meet Now Teams meetings only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Why it matters; Scope",
+      "type": "availability",
+      "claim": "Multiple camera view is not supported in peer-to-peer calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Why it matters; Scope; Governance guidance",
+      "type": "availability",
+      "claim": "Multiple camera view is not supported in Teams Events.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events; it's available in scheduled and Meet Now Teams meetings only.",
+      "severity": "minor",
+      "fix": "Replace the categorical Teams Events exclusion with: 'The feature page excludes Teams Events, but the Teams Rooms on Windows 5.4.210.0 release notes document multiple camera views in webinars and structured meetings with \"Manage what attendees see\" enabled; the pages disagree.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note alongside the feature page, and qualify the repeated Events exclusions consistently."
+    },
+    {
+      "n": 22,
+      "where": "front matter: defaultState; summary; What's changing; Why it matters; rationale: risk",
+      "type": "default",
+      "claim": "The default is admin-opt-in: multiple camera view is disabled until an administrator enables and configures it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "This feature requires admins to enable the Multiple camera view toggle and map cameras to the desired order that are displayed on the receiver-side.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included within Microsoft Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "The following tables compare the Teams Rooms Basic and Teams Rooms Pro licenses and show what features are available with each.\n| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Multi-camera support** |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "summary; front matter: licensing.notes; controls[2].note; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The feature requires a Teams Rooms resource account assigned Microsoft Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Teams Rooms resource account with an assigned Microsoft Teams Rooms Pro license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licence comparison lists Multi-camera support for Pro but not Basic.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| - | Microsoft Teams Rooms Basic | Microsoft Teams Rooms Pro |\n| **Multi-camera support** |  | ✔ |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "A feature unavailable for a licence cannot be used on Teams Rooms devices assigned that licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "If a feature isn't available for a license, that feature can't be used on Teams Rooms devices that have been assigned that license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "Teams Rooms Pro segment availability includes GCC-High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+      "quote": "| **Segment availability** | Commercial, Education, Non-Pro | Commercial, Education, Non-Profit, GCC, GCC-High, DoD |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "The feature and licensing pages publish no meter for multiple camera view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Teams Rooms \"multiple camera\" billing meter pricing. Opened Microsoft Learn rooms/multicamera-view and rooms/rooms-licensing in full; neither specifies a multiple-camera-view meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Scope; Governance guidance: Before rollout; Open questions",
+      "type": "availability",
+      "claim": "The feature page specifies Teams Rooms on Windows version 5.2 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Teams Rooms on Windows version 5.2 or later installed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; Scope; Governance guidance",
+      "type": "behaviour",
+      "claim": "The supported configuration connects at most four Teams-certified single-stream USB cameras.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Connect a maximum of four Teams certified single stream USB camera peripherals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope; Governance guidance: Before rollout",
+      "type": "availability",
+      "claim": "Multi-stream intelligent cameras are unsupported in the multiple-camera configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Multi-stream intelligent cameras aren't supported in multiple camera configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a minimum Intel ninth-generation CPU for two or three cameras.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "For two or three camera setup, minimum Intel 9th Generation CPU",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends a minimum Intel twelfth-generation CPU for four cameras.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "For four camera setup, minimum Intel 12th Generation CPU",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing",
+      "type": "behaviour",
+      "claim": "Microsoft recommends cameras supporting MJPEG.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Cameras should support MJPEG video format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Risk assessment; Governance guidance: Before rollout and After rollout",
+      "type": "behaviour",
+      "claim": "Microsoft recommends connecting each camera directly to a device USB port.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Each camera should be connected to the Microsoft Teams Rooms device USB port directly. If there are insufficient USB ports for all peripheral devices, a USB hub can be used to but it should have only one camera connected to it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Risk assessment; Cost and licensing; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Older Teams Rooms models can lack sufficient compute, causing frozen or missing video streams.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Older Microsoft Teams Rooms models might not have sufficient capacity to process multiple simultaneous videos. Video freeze or missing video streams might occur.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Enabling Multiple camera view disables the IntelliFrame toggle.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "When Multiple camera view is enabled, IntelliFrame toggle is disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Enabling IntelliFrame also disables the Multiple camera view toggle.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"IntelliFrame\" \"multiple camera view\" \"enabling\" \"disables\". Read rooms/multicamera-view, rooms/camera-controls and Cloud IntelliFrame search excerpts; they do not document this reverse toggle interaction.",
+      "severity": "major",
+      "fix": "Replace 'Decide per room between IntelliFrame and multiple camera view, since enabling one disables the other's toggle.' with 'Decide per room whether to enable multiple camera view, since doing so disables the IntelliFrame toggle.'"
+    },
+    {
+      "n": 39,
+      "where": "Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "Local pan, tilt and zoom controls are unavailable while multiple camera view is active.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/camera-controls",
+      "quote": "Multiple camera view requires a Teams Rooms Pro license and a supported configuration. Local PTZ controls aren’t available while it is active.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Pro Management portal path is Rooms > device > Settings > Peripherals > Multiple Camera views.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "### Peripherals\n| Multiple Camera views | Toggle | Disabled by default. | Enable to set up multiple cameras.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The on-device admin path is Settings > Peripherals > Multiple camera view.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "In admin settings on-device, go to Settings > Peripherals, and ensure Default Video Camera has been selected.\n2. Enable Multiple camera view toggle.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
+      "type": "admin-path",
+      "claim": "Room-account licence assignment uses Microsoft 365 admin center > Billing > Licenses > product > Assign licenses.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "In the admin center, go to the Billing > Licenses page.\n2. Select a product.\n3. On the product details page, select Assign licenses.",
+      "severity": "minor",
+      "fix": "Keep controls[2].ui unchanged. Extend the shortened route in Governance guidance's first Before rollout bullet to 'Microsoft 365 admin center > Billing > Licenses > product > Assign licenses', matching the complete route already in the table."
+    },
+    {
+      "n": 43,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense with UserId, AddLicenses containing SkuId, and an empty RemoveLicenses array assigns the selected licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+      "quote": "To assign a license to a user, use the following command in PowerShell.\nSet-MgUserLicense -UserId $userUPN -AddLicenses @{SkuId = \"<SkuId>\"} -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[0].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation equivalent was found for the portal's multiple-camera sending control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms \"multiple camera\" XML PowerShell Graph; \"multiple camera view\" \"Set-CsTeams\". Read XML camera entries, teamworkCameraConfiguration and Update-MgBetaTeamworkDeviceConfiguration camera properties; no multiple-camera-view setting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[1].api; Governance controls table",
+      "type": "absence",
+      "claim": "No documented automation equivalent was found for enabling and ordering on-device multiple camera view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams Rooms \"multiple camera\" XML PowerShell Graph; \"multiple camera\" \"teamworkCameraConfiguration\" Graph update. Read rooms/xml-config-file and Graph camera configuration references; no enablement or feed-order property.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[3]; Governance controls table and prose; Open questions",
+      "type": "absence",
+      "claim": "No receiving-side UI or automation setting specific to viewing and switching multiple-camera feeds is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Teams Rooms \"multiple camera view\" receiving policy disable. Read rooms/multicamera-view and camera-controls; reviewed meeting-policies-audio-and-video excerpt, whose VideoMode excludes GCC High/DoD. No specific receiving control found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[0].note; Risk assessment; Scope; Governance controls",
+      "type": "role",
+      "claim": "Remote settings configuration requires Rooms Management RBAC permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "you can configure settings for Microsoft Teams devices (Teams Rooms on Windows, Teams Rooms on Android, Teams Panels and Teams Phones), provided you have the necessary role-based access control permissions for Rooms Management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "controls[2].note; Scope",
+      "type": "role",
+      "claim": "Assigning licences requires at least License or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Scope",
+      "type": "availability",
+      "claim": "The Teams Rooms Pro Management portal is available in GCC-High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
+      "quote": "This feature is only available in the commercial, GCC, GCC-High and DoD clouds as of now.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "controls[0].note; Cost and licensing; Governance controls",
+      "type": "behaviour",
+      "claim": "The Multiple Camera views portal setting supports individual, not bulk, setting changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+      "quote": "| Multiple Camera views | Toggle | Disabled by default. | Enable to set up multiple cameras. For more information, see Multi Camera. Available for Individual setting changes. Not available for bulk setting changes. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "controls[0].note; Governance controls",
+      "type": "applicability",
+      "claim": "Portal settings management applies only to signed-in devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Settings management is available only for signed-in devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Settings changed directly on a device synchronize back to the Pro Management portal.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Any setting changes made directly on the device are synchronized back to the Teams Rooms Pro Management portal and reflected in the Settings tab of the device panel",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Schedule Later applies the settings change during nightly maintenance.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Schedule Later - Schedules the settings change to be applied during the nightly maintenance window to avoid disrupting scheduled meetings during business hours.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Applying settings immediately queues a change and restarts the device as soon as possible.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "Apply Now - Queues a job to apply the setting and restarts the device as soon as possible to apply the setting changes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "controls[1].note; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "On-device camera configuration uses Video Camera 2, Preview and Add Camera.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "When Multiple camera view is enabled, Video Camera 2 dropdown selection appears. Select a camera.\n5. Check Preview to see and verify the camera view.\n6. Continue to select Add Camera until you complete the configuration as desired.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Governance guidance: At rollout",
+      "type": "admin-path",
+      "claim": "The Pro Management portal's Remote Access can be used to perform the on-device multiple-camera setup.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Using Remote Access in the Teams Rooms Pro Management portal\nChoose Rooms and select the room device to remotely administer. Under the Rooms tab, select Remote Access, then Start Session.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Governance guidance: After rollout",
+      "type": "admin-path",
+      "claim": "Settings Job History under the room device's Activity tab reports the stage of settings changes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+      "quote": "there's a Settings Job History activity under the Activity tab on the Rooms detail panel. This indicates the stage of settings change.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no XML configuration element for multiple camera view.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: site:learn.microsoft.com Teams Rooms \"multiple camera\" \"XML\" PowerShell Graph. Opened rooms/xml-config-file and searched camera, multiple and IntelliFrame entries; no multiple-camera-view element is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Graph documents no multiple-camera-view property.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"multiple camera\" \"teamworkCameraConfiguration\" Graph update. Read teamworkCameraConfiguration, teamworkDeviceConfiguration and Update-MgBetaTeamworkDeviceConfiguration camera properties; no multiple-camera-view property found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The Graph camera configuration resource describes content-camera configuration and connected cameras.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/graph/api/resources/teamworkcameraconfiguration?view=graph-rest-beta",
+      "quote": "| contentCameraConfiguration | teamworkContentCameraConfiguration | The configuration for the content camera. |\n| cameras | teamworkPeripheral collection | The list of connected cameras. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "behaviour",
+      "claim": "Multiple camera view makes no change to identity.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"multiple camera view\" \"identity\" \"account\"; \"multiple camera view\" \"data source\" identity autonomy. Read rooms/multicamera-view and camera-controls. They state the resource-account prerequisite, not that identity is unchanged.",
+      "severity": "major",
+      "fix": "Remove 'No change to identity:' from Risk assessment, retaining the narrower sentence about the account requirement named by the feature page. Remove 'or identity' from the risk rationale."
+    },
+    {
+      "n": 62,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature page's only account prerequisite is a Teams Rooms resource account assigned Teams Rooms Pro.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+      "quote": "Prerequisites\n- Teams Rooms resource account with an assigned Microsoft Teams Rooms Pro license.\n- Teams Rooms on Windows version 5.2 or later installed.\n- Connect a maximum of four Teams certified single stream USB camera peripherals.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "Multiple camera view has no autonomous behaviour.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"multiple camera view\" \"autonomous\"; \"multiple camera view\" \"data source\" identity autonomy. Read rooms/multicamera-view and camera-controls. They document manual view selection, not a categorical absence of autonomous behaviour.",
+      "severity": "major",
+      "fix": "Remove 'No autonomous behaviour.' Retain the supported description beginning 'People choose views'."
+    },
+    {
+      "n": 64,
+      "where": "rationale: risk",
+      "type": "behaviour",
+      "claim": "Multiple camera view introduces no new data source.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"multiple camera view\" \"data source\" identity autonomy. Read rooms/multicamera-view and camera-controls. These describe connected-camera feeds but do not state that no new data source is introduced.",
+      "severity": "minor",
+      "fix": "Remove 'with no new data source or identity' from the risk rationale, leaving 'it changes how a room's own video reaches people in the meeting'. This also resolves the rationale's unsupported identity assurance."
+    },
+    {
+      "n": 65,
+      "where": "Governance guidance: After rollout; Governance controls table",
+      "type": "consistency",
+      "claim": "Every control the governance checklist asks readers to check appears in the controls table.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check Settings Job History on the device's Activity tab to confirm each change completed. The table covers sending-room configuration, camera order, licence assignment and receiving-side controls, but not settings-job monitoring.",
+      "severity": "minor",
+      "fix": "The After rollout step 'Check Settings Job History on the device's Activity tab to confirm each change completed' has no corresponding controls-table row. Remove this checklist step; no additional control row is requested."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-11T01:01:32.574Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 3,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=560049",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/rooms-licensing",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/pro-portal-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/camera-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/managed-meeting-rooms-portal",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/rooms/xml-config-file",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/graph/api/resources/teamworkcameraconfiguration?view=graph-rest-beta",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether a room sends multiple camera feeds to the meeting",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/device-settings-available",
+        "reachable": true,
+        "segments": [
+          "Rooms",
+          "device",
+          "Settings",
+          "Peripherals",
+          "Multiple Camera views"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a room sends multiple camera feeds, set on the device, and the camera order",
+        "docs": "https://learn.microsoft.com/microsoftteams/rooms/multicamera-view",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Peripherals",
+          "Multiple camera view"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which room resource accounts hold Microsoft Teams Rooms Pro, which the feature requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "product",
+          "Assign licenses"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which room resource accounts hold Microsoft Teams Rooms Pro, which the feature requires",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}
