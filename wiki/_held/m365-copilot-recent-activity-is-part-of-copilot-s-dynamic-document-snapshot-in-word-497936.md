@@ -68,18 +68,20 @@ changes:
     note: "New briefing: planned Activity tab in the Copilot summary at the top of Word for the web documents, with the DLP label exclusion as today's control."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 55 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 46
-  confirmed: 46
+  claims: 55
+  confirmed: 54
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "a98ec76b5663fe60b310096d9f1f5e48"
 ---
 
@@ -176,8 +178,10 @@ cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Micro
 impact: Medium. Users of Copilot in Word for the web who work on shared, commented documents will notice it; admins have nothing new to configure.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[0].governs/note; Why it matters; Risk assessment; Cost and licensing; Governance guidance / applicability: A sensitivity-label DLP policy on the Copilot location can stop Copilot in Word processing chosen labelled files, without a stated tenant licence prerequisite. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels, to prevent files and emails with selected sensitivity labels from being processed. | Fix: Append to controls[0].note and the Cost and licensing indirect-costs paragraph: 'Your tenant must have an E5 licence to configure this sensitivity-label DLP control.' Qualify the rollout instruction with 'If your tenant has an E5 licence'. Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The control's applicability to Copilot in Word itself is supported. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls: first table row / admin-path: The Purview route reaches the Copilot policy location through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the documented route, but append to controls[0].note: 'The UI route stops at location selection; configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action to block labelled content.' The cited DLP page documents the condition and action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[0].ui; Governance controls: first table row; Governance guidance: At rollout / admin-path: The Purview route reaches the Copilot location through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the route. Append to controls[0].note: 'The UI route stops at location selection; configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action to block labelled content.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 489831"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=489831"
     kind: "roadmap"
+  - title: "Release notes for Outlook mobile"
+    url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile"
+    kind: "learn"
   - title: "Outlook for iOS and Android in Exchange Online: FAQ"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq"
     kind: "learn"
@@ -65,24 +68,28 @@ changes:
     note: "New briefing: folder editing in Outlook for iOS and Android, with deleted-folder recovery rules and the retention control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 62 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: cited the Outlook mobile release notes for Android folder management (build 5.2642.0, 30 October 2026); narrowed the folder-tree claim to the roadmap's wording; removed the mailbox-plan checklist step."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 57 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 56
-  unconfirmed: 3
-  contradicted: 3
-  attempts: 1
-  hash: "01f0700179b5f3a4dbe3423b9e5defb1"
+  claims: 57
+  confirmed: 57
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "b354d6f2d904c01240b2c34d0dfe0e29"
 ---
 
 ## What's changing
 
-Outlook for iOS and Android gains a folder editor: users can create, delete, rename and move mail folders from the mobile app. Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description.
+Outlook for iOS and Android gains a folder editor: users can create, delete, rename and move mail folders from the mobile app. Microsoft Learn's 30 October 2026 release notes document Android folder management in build 5.2642.0: long-press a folder in the mail drawer for options such as renaming or moving it. Rollout is gradual and it may not be available yet. The Edit-icon workflow below is the roadmap's description.
 
 The roadmap item states that from the inbox, users tap the **Edit** icon in the sidebar, then tap any folder to create a subfolder, or to rename, move or delete that folder. Users can also rearrange and nest folders by dragging and dropping them. The roadmap presents this as something users "will now be able to" do, and Microsoft Learn documents no admin setting for it, so each user decides whether to use it.
 
@@ -103,7 +110,7 @@ The recovery rules matter here. Microsoft's Recoverable Items page says that whe
 - No change: the roadmap describes no new sign-in, permission or account behaviour.
 
 **Autonomy & actions**
-- A user can delete or move a whole folder tree in a few taps. Where a user-created folder ends up hard deleted (deleted from inside Deleted Items, or with Shift+Delete), Microsoft's Recoverable Items page says the folder cannot be recovered, though its contents can be within the deleted item retention period. The retention period is the control (see the table).
+- The roadmap says users can delete or move a folder from the editor. Where a user-created folder ends up hard deleted (deleted from inside Deleted Items, or with Shift+Delete), Microsoft's Recoverable Items page says the folder cannot be recovered, though its contents can be within the deleted item retention period. The retention period is the control (see the table).
 - Mailbox auditing logs the message actions **MoveToDeletedItems** and **SoftDelete** for owners by default; the mailbox actions table on Learn lists no action for creating, renaming or deleting a folder at the time of writing (December 2026).
 
 **Change & support**
@@ -122,9 +129,9 @@ The recovery rules matter here. Microsoft's Recoverable Items page says that whe
 - **Users:** users of Outlook for iOS and Android with a licence the app accepts (see Cost and licensing).
 - **Platforms:** Android and iOS, as the roadmap record lists them.
 - **Clouds:** Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD, as the roadmap record lists them.
-- **Rollout:** status Rolling out, target June CY2025, General Availability.
+- **Rollout:** status Rolling out, target June CY2025, General Availability. The Android release notes list folder management under build 5.2642.0 on 30 October 2026, with gradual rollout that may not yet be available.
 - **Admin roles:** none for the feature itself. Changing deleted item retention needs the permissions listed under "Recipients" in Feature permissions in Exchange Online.
-- **Not stated:** whether the editor works on shared or delegate mailboxes, and the app version that brings it.
+- **Not stated:** whether the editor works on shared or delegate mailboxes.
 
 ## Governance guidance
 
@@ -139,7 +146,6 @@ The recovery rules matter here. Microsoft's Recoverable Items page says that whe
 
 ### After rollout
 - Track helpdesk tickets about missing folders after users adopt the editor.
-- Apply any new retention setting to new mailboxes through a mailbox plan, because Set-Mailbox changes existing mailboxes only.
 
 ## Governance controls
 
@@ -165,19 +171,7 @@ The recovery rules matter here. Microsoft's Recoverable Items page says that whe
 - Will mailbox auditing gain actions for folder creation, renaming and deletion? Watch the Manage mailbox auditing page.
 
 <!-- rationale
-risk: Low. Users reorganise folders in their own mailbox; the change reads no new data and existing Exchange Online deleted-item retention covers mistaken deletions of folder contents.
+risk: Low. Users reorganise folders in their own mailbox; the roadmap describes folder reorganisation, not new data access, and existing Exchange Online deleted-item retention covers mistaken deletions of folder contents.
 cost: Low. The app's existing Microsoft 365 or Office 365 licence covers it; the only cost is helpdesk time for questions about moved or deleted folders.
 impact: Medium. Users of Outlook for iOS and Android see a new Edit option in the sidebar; administrators see no change.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing / absence: Microsoft Learn does not describe this feature yet. | Found: Manage mail folders: Long-press a folder in the mail drawer to see options such as renaming or moving it. This feature is rolling out gradually and may not be available yet. | Fix: Replace the documentation-absence sentence with: 'Microsoft Learn's 30 October 2026 release notes document Android folder management in build 5.2642.0: long-press a folder in the mail drawer for options such as renaming or moving it. Rollout is gradual and it may not be available yet. The Edit-icon workflow below is the roadmap's description.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
-- [contradicted, blocker] Scope: Not stated / absence: The app version bringing folder editing is not stated. | Found: October 30, 2026. Build 5.2642.0. Android. Manage mail folders: Long-press a folder in the mail drawer to see options such as renaming or moving it. This feature is rolling out gradually and may not be available yet. | Fix: Remove 'and the app version that brings it' from the Not stated bullet. Replace it with a separate sentence: 'The Android release notes list folder management under build 5.2642.0 on 30 October 2026, with gradual rollout that may not yet be available.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A user can delete a whole folder tree in a few taps using the mobile editor. | Found: Searched: Outlook mobile folder editing sidebar Edit create delete rename move folder subfolders entire folder tree. Read roadmap, mobile release notes and Outlook folder-reference excerpts; none states recursive mobile-editor deletion or its steps. | Fix: Replace 'A user can delete or move a whole folder tree in a few taps.' with 'The roadmap says users can delete or move a folder from the editor.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A user can move a whole folder tree in a few taps using the mobile editor. | Found: Searched: Outlook mobile folder editing sidebar Edit create delete rename move folder subfolders entire folder tree. Read roadmap, mobile release notes and Outlook folder-reference excerpts; generic folder APIs do not establish recursive mobile-editor movement or its steps. | Fix: Replace 'A user can delete or move a whole folder tree in a few taps.' with 'The roadmap says users can delete or move a folder from the editor.'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The change reads no new data. | Found: Searched: Outlook mobile create delete rename move folders sidebar Edit iOS Android. Read roadmap, FAQ and release notes; they describe folder operations but do not state that the editor reads no new data. | Fix: Replace 'the change reads no new data' with 'the roadmap describes folder reorganisation, not new data access'.
-- [contradicted, minor] Governance guidance: After rollout / consistency: The checklist tells administrators to change a mailbox plan, but the controls table has no row for that control. | Found: Apply any new retention setting to new mailboxes through a mailbox plan, because Set-Mailbox changes existing mailboxes only. Controls table: Set-Mailbox -Identity <MailboxIdentity> -RetainDeletedItemsFor 30; Applies to existing mailboxes only. | Fix: Remove the After rollout bullet beginning 'Apply any new retention setting to new mailboxes through a mailbox plan'; it directs readers to a control absent from the table. Do not add a new control row as part of this correction.
 -->

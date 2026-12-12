@@ -107,15 +107,17 @@ changes:
     note: "Corrected: the default that face enrolment is enabled for all users now carries Microsoft's exception that voice and face enrollment is disabled for all tenants with Education licenses."
   - date: "2026-12-04"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 68 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-04"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 68
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0

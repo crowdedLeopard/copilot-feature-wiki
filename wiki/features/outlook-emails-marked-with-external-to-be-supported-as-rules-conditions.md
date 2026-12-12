@@ -113,15 +113,17 @@ changes:
     note: "Corrected after the independent check: default state now user-opt-in, citing the new Outlook release notes on automatic rollout; allow-list rule outcome reworded as something to test; inbox rules policy path gains the Details and Edit features steps."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 39 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
+  claims: 39
+  confirmed: 39
   unconfirmed: 0
   contradicted: 0
   attempts: 0

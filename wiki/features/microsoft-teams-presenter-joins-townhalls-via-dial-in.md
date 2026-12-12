@@ -52,6 +52,9 @@ sources:
   - title: "Set-CsTeamsEventsPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy"
     kind: "learn"
+  - title: "Manage join verification for external presenters in Teams events"
+    url: "https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification"
+    kind: "learn"
   - title: "Whether toll-free numbers appear in invites created by users of an Audio Conferencing policy (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy"
     kind: "learn"
@@ -104,7 +107,7 @@ controls:
       kind: "powershell"
       call: "Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()"
       docs: "https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses"
-    note: "The Audio Conferencing SKU part name is MCOMEETADV. Requires the User management admin role."
+    note: "The Audio Conferencing SKU part name is MCOMEETADV. You must be at least a License or User Administrator to assign licenses."
 confidence: "medium"
 created: "2026-12-12"
 updated: "2026-12-12"
@@ -118,19 +121,23 @@ changes:
     note: "Corrected: cost now variable (toll-free calls billed per minute from Communications Credits); removed the claim that Audio Conferencing is a confirmed prerequisite; corrected how a new Audio Conferencing policy affects existing invites."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected: Communications Credits now qualified for MCA billing accounts; licence role now 'at least a License or User Administrator'; added the external presenter join verification page as a source."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 57
+  claims: 64
+  confirmed: 64
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "eea887a8a653c9212f63f83a01907704"
+  contradicted: 0
+  attempts: 0
+  hash: "328a8fce98e8825cb7656e392fb9c963"
 ---
 
 ## What's changing
@@ -167,7 +174,7 @@ The roadmap describes this as something organisers can do and presenters choose 
 
 **Licence.** The Plan Audio Conferencing page says Audio Conferencing needs an extra Teams add-on licence for each person in the organisation who will schedule or host an Audio Conferencing meeting, and that attendees who dial in need no extra licence. Audio Conferencing licences come with Microsoft 365 or Office 365 E5 and are an add-on for Microsoft 365 Business Standard, E1 or E3. A prerequisite specific to town hall presenter dial-in is not yet published.
 
-**Meter.** The same page says toll-free conference bridge numbers need Communications Credits set up for the organisation. Microsoft's Communication Credits page says toll-free calls are billed per minute and require a positive Communication Credits balance. With toll numbers, the caller pays for the call.
+**Meter.** Where Communications Credits apply, toll-free Audio Conferencing calls are billed per minute and require a positive Communications Credits balance. Microsoft Customer Agreement (MCA) billing supports post-usage billing; Communications Credits cannot be purchased when the Calling and Audio Conferencing subscriptions, or the default billing account, use MCA. With toll numbers, the caller pays for the call.
 
 **Spend control.** The Audio Conferencing policy decides whether toll-free numbers appear in invites created by users of that policy (row 3 of the controls table). Its page describes meeting invites and does not mention town halls.
 
@@ -177,7 +184,7 @@ The roadmap describes this as something organisers can do and presenters choose 
 
 - **Who:** organisers of events optimised for a large audience (town halls), and the presenters they share the code with. The roadmap lists Desktop and Mac.
 - **Prerequisites:** an events policy that lets the organiser create town halls.
-- **Roles:** Teams events and Audio Conferencing policies are set in the Teams admin center; Microsoft says a User management admin manages licences.
+- **Roles:** Teams events and Audio Conferencing policies are set in the Teams admin center; Microsoft's licence assignment page says: "You must be at least a License or User Administrator to assign licenses."
 - **Clouds:** Worldwide, GCC and GCC High, as the roadmap record lists them.
 - **Rollout:** General Availability and Targeted Release, status Rolling out, target May CY2025.
 
@@ -205,11 +212,11 @@ The roadmap describes this as something organisers can do and presenters choose 
 <tr><td data-label="Control"><strong>Whether organisers can create events optimised for a large audience (town halls)</strong><br><small>User</small><br><small class="controls__note">Stops town halls altogether for users with the policy, not dial-in alone.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Events policies › policy › Events optimized for a large audience <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsEventsPolicy -Identity &lt;policy name&gt; -AllowTownhalls Disabled</code> <a href="https://learn.microsoft.com/microsoftteams/set-up-events" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Presenter dial-in to town halls, as a setting of its own</strong><br><small>Tenant</small><br><small class="controls__note">The Teams events policy lists no dial-in or PSTN setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether toll-free numbers appear in invites created by users of an Audio Conferencing policy</strong><br><small>User</small><br><small class="controls__note">The Global policy can't be changed in the Teams admin center. The page describes meeting invites and does not mention town halls.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Audio Conferencing › policy › Edit › Include toll-free numbers in meetings created by users of this policy <a href="https://learn.microsoft.com/microsoftteams/audio-conferencing-toll-free-numbers-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsAudioConferencingPolicy -Identity &lt;policy name&gt; -AllowTollFreeDialin $False</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsaudioconferencingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which organisers hold an Audio Conferencing licence</strong><br><small>User</small><br><small class="controls__note">The Audio Conferencing SKU part name is MCOMEETADV. Requires the User management admin role.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which organisers hold an Audio Conferencing licence</strong><br><small>User</small><br><small class="controls__note">The Audio Conferencing SKU part name is MCOMEETADV. You must be at least a License or User Administrator to assign licenses.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Billing › Licenses › product › Assign licenses <a href="https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MgUserLicense -UserId $user -AddLicenses $addLicenses -RemoveLicenses @()</code> <a href="https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that turns presenter dial-in for town halls on or off at the time of writing (December 2026); the controls above act on town halls as a whole or on Audio Conferencing in general. Turning **Events optimized for a large audience** off stops users with that policy creating town halls, and Microsoft notes that if it is changed to Off after an event is scheduled, the organiser can't run or start it. Numbers defined in a newly applied Audio Conferencing policy appear in new meeting invitations; existing and recurring invitations retain their numbers, but calls to an old toll-free number fail if the new policy disables toll-free dial-in. A User management admin is needed to assign licences.
+Microsoft Learn documents no setting that turns presenter dial-in for town halls on or off at the time of writing (December 2026); the controls above act on town halls as a whole or on Audio Conferencing in general. Turning **Events optimized for a large audience** off stops users with that policy creating town halls, and Microsoft notes that if it is changed to Off after an event is scheduled, the organiser can't run or start it. Numbers defined in a newly applied Audio Conferencing policy appear in new meeting invitations; existing and recurring invitations retain their numbers, but calls to an old toll-free number fail if the new policy disables toll-free dial-in. Microsoft's licence assignment page says: "You must be at least a License or User Administrator to assign licenses."
 
 ## Open questions
 
@@ -224,11 +231,9 @@ cost: Variable. Where Communications Credits apply, toll-free Audio Conferencing
 impact: Low. Town hall organisers and the presenters they give a code to notice.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Cost and licensing: Meter / cost: Toll-free Audio Conferencing requires Communications Credits setup and a positive Communications Credits balance, without a billing-account qualification. | Found: they're not available to purchase for customers with an MCA billing account for their Calling and Audio Conferencing subscriptions or with an MCA billing account as their default billing account. | Fix: Replace the first two sentences under Meter with: 'Where Communications Credits apply, toll-free Audio Conferencing calls are billed per minute and require a positive Communications Credits balance. Microsoft Customer Agreement (MCA) billing supports post-usage billing; Communications Credits cannot be purchased when the Calling and Audio Conferencing subscriptions, or the default billing account, use MCA.' The qualification is documented at https://learn.microsoft.com/microsoftteams/what-are-communications-credits. | Source: https://learn.microsoft.com/microsoftteams/what-are-communications-credits
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].note; Scope: Roles; Governance controls / role: A User management admin is required to manage or assign licences. | Found: You must be a User management admin to manage licenses. | Fix: Replace the exclusive role requirement wherever repeated with 'You must be at least a License or User Administrator to assign licenses.' This is the wording of the already-cited assignment procedure at https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users; the Teams add-on article gives the narrower User management admin wording. | Source: https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses
-- [supported, minor] Open questions: external presenter verification / behaviour: There is an admin setting for join verification of anonymous and unverified external event presenters. | Found: As an admin, you can control whether anonymous and unverified external presenters must verify their identity before joining events. | Fix: Add https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification to sources for the verification setting named in Open questions. | Source: https://learn.microsoft.com/microsoftteams/events-external-presenter-join-verification
+- [supported, minor] controls[0].api; Governance controls / command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents users with the policy creating events optimised for large audiences. | Found: To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled | Fix: Append to controls[0].note: "The Set-CsTeamsEventsPolicy reference still labels this policy preview." The reference at https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamseventspolicy says: "Note that this policy is currently still in preview." Keep the roadmap release phases unchanged. | Source: https://learn.microsoft.com/microsoftteams/set-up-events
+- [supported, minor] controls[3].note; Scope: Roles; Governance controls / role: Microsoft's general licence-assignment page requires at least a License or User Administrator to assign licences. | Found: You must be at least a License or User Administrator to assign licenses. | Fix: Qualify the role statements with: "The general licence-assignment page says at least a License or User Administrator; the Teams add-on assignment page instead says 'You must be a User management admin to manage licenses.'" The differing statement is at https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses. | Source: https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users
 -->

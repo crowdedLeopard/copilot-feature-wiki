@@ -1,0 +1,1028 @@
+{
+  "slug": "outlook-data-files",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Outlook Data Files (.pst): who can open, import and export them, and where is that set?",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "2 blocking findings (claims 12, 63)"
+    ]
+  },
+  "counts": {
+    "claims": 78,
+    "confirmed": 75,
+    "unconfirmed": 0,
+    "contradicted": 3,
+    "blocker": 2,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "Hold: Microsoft documents a Microsoft 365 subscription requirement for opening PST files in new Outlook, contrary to the licensing paragraph. The supported network-file scenario also requires a high-bandwidth, low-latency connection, which the page omits.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -OutlookDataFile <value> configures new Outlook PST permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Use the Set-OwaMailboxPolicy cmdlet to configure existing Outlook on the web mailbox policies.\n    [-OutlookDataFile <OutlookDataFileFeatureState>]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The Exchange admin center mailbox-policy assignment path goes through Recipients, Mailboxes and Manage email apps settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section.",
+      "severity": "minor",
+      "fix": "Include the omitted page and flyout headings: Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy. The missing phrase 'select mailbox' in the pre-check is only a placeholder difference, not a wrong step."
+    },
+    {
+      "n": 3,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\" assigns the mailbox policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "Set-CasMailbox -Identity <MailboxIdentity> -OwaMailboxPolicy \"<Policy Name>\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The primary-account match policy is in Microsoft Intune admin center under Apps > Policies for Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Select Apps > Policies for Microsoft 365 apps.\n- Select the Require the Primary Account to match the Windows signed-in account policy and configure it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Setting outlookforwindowsprimaryaccountmustmatchdevicesigninaccount to 1 under HKCU\\Software\\Policies\\Microsoft\\office\\16.0\\outlook enforces the primary-account match policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Navigate to HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\outlook.\n- Set the value of the outlookforwindowsprimaryaccountmustmatchdevicesigninaccount parameter to 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "DisablePST at HKCU\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook controls connecting PST files and accepts 0, 1 or 2.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "GPO | HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "PSTDisableGrow = 1 at HKCU\\Software\\Policies\\Microsoft\\Office\\16.0\\Outlook\\PST prevents additions to existing PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "To prevent users from adding new data or content to an existing PST file, add the PSTDisableGrow registry entry, and then set the value to 1.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[0].ui; Governance controls: How the controls interact",
+      "type": "absence",
+      "claim": "An Exchange admin center setting for OutlookDataFile is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: OutlookDataFile Exchange admin center configure PST user interface. Opened policy-management, control-pst-use and Set-OwaMailboxPolicy; they document Exchange PowerShell, not an EAC setting for OutlookDataFile.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[3].ui",
+      "type": "absence",
+      "claim": "No admin-center path is documented for configuring classic Outlook's DisablePST control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DisablePST PSTDisableGrow Group Policy editor user configuration administrative templates PST settings; DisablePST User Configuration. Opened control-pst-use and Plan for compliance and archiving in Outlook 2010; found registry procedures, not an admin-center path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[4].ui",
+      "type": "absence",
+      "claim": "No admin-center path is documented for configuring classic Outlook's PSTDisableGrow control.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: DisablePST PSTDisableGrow Group Policy editor user configuration administrative templates PST settings; PSTDisableGrow User Configuration. Opened control-pst-use and Plan for compliance and archiving in Outlook 2010; found registry procedures, not an admin-center path.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[1]; summary; What it is",
+      "type": "applicability",
+      "claim": "The assigned Outlook on the web mailbox policy governs the user's new Outlook experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "The Outlook on the web mailbox policy (formerly known as an Outlook Web App mailbox policy) that's assigned to a mailbox controls the Outlook on the web and new Outlook for Windows experience for the user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Cost and licensing: Client-side .pst use",
+      "type": "absence",
+      "claim": "A licence or charge specific to opening or creating PST files in Outlook is not documented.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/open-and-find-items-in-an-outlook-data-file-pst-2e2b55a4-f681-4b93-90cb-31d39349fb95",
+      "quote": "The account you're using in new Outlook must have a Microsoft 365 subscription.",
+      "severity": "blocker",
+      "fix": "Replace the first sentence of the Client-side .pst use bullet with: 'To open .pst files in new Outlook, the account being used must have a Microsoft 365 subscription.' Add https://support.microsoft.com/office/open-and-find-items-in-an-outlook-data-file-pst-2e2b55a4-f681-4b93-90cb-31d39349fb95 to sources."
+    },
+    {
+      "n": 13,
+      "where": "controls[0].note; What it is; Cost and licensing",
+      "type": "availability",
+      "claim": "OutlookDataFile is available only in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "### -OutlookDataFile\n\nApplicable: Exchange Online\n\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What it is; Why it matters; What to check",
+      "type": "default",
+      "claim": "Allow is the default OutlookDataFile value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What it is: How it works",
+      "type": "command",
+      "claim": "OutlookDataFile accepts Allow, NoExport, NoExportNoGrow, NoExportNoOpen, NoExportNoOpenNoGrow and Deny.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value. ... NoExport: Users can't export from a mailbox to a .pst file. ... NoExportNoGrow: ... NoExportNoOpen: ... NoExportNoOpenNoGrow: ... Deny:",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What it is: How it works; Why it matters",
+      "type": "behaviour",
+      "claim": "Allow permits opening, importing, exporting and copying PST content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Allow: The default value. Users can open .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, and copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: How it works; Why it matters",
+      "type": "behaviour",
+      "claim": "Deny prohibits opening new PST files, importing, exporting and copying.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Deny: Users can't open new .pst files, import from a .pst file to a mailbox, export from a mailbox to a .pst file, or copy items to and from .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "NoExport and its variants restrict export without specifying a prohibition on importing PST data into a mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "NoExportNoOpenNoGrow: Users can't export from a mailbox to a .pst file, copy items from a mailbox to a .pst file, or open new .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[0].note; Risks and limits: Policy changes are not instant",
+      "type": "behaviour",
+      "claim": "Mailbox-policy changes can take up to 60 minutes to take effect.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "Changes to Outlook on the web mailbox policies might take up to 60 minutes to take effect.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risks and limits: Only the primary account's policy counts",
+      "type": "applicability",
+      "claim": "New Outlook enforces only the primary account's OutlookDataFile policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "The new Outlook for Windows only enforces the OutlookDataFile mailbox policy of the primary account.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Risks and limits: Only the primary account's policy counts",
+      "type": "applicability",
+      "claim": "Microsoft requires the primary-account match policy to ensure the organization's mailbox policy is respected on managed devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "To ensure that your organization’s OwaMailboxPolicy is being respected in new Outlook on managed devices, administrators must set the policy to require that new Outlook’s primary account matches the account used to sign in to Windows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note",
+      "type": "applicability",
+      "claim": "The primary-account feature uses OneAuth and requires Entra ID, Workplace join or Office activation on Local AD Join environments.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "This feature uses OneAuth. Therefore, Microsoft Entra ID, Workplace join, or Office activation on Local Active Directory Join environments is required.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: client table; Governance controls: How the controls interact",
+      "type": "applicability",
+      "claim": "The documented legacy registry keys are intended for classic Outlook, not as the supported control for new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "The only supported way to control or restrict access to PST files in new Outlook is to set the OwaMailboxPolicy OutlookDataFile parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "New Outlook relies on classic Outlook's MAPI components to interact with PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "This is because new Outlook for Windows currently relies on classic Outlook's MAPI components to interact with PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[4].note; Risks and limits: Classic registry keys leak into new Outlook",
+      "type": "behaviour",
+      "claim": "PSTDisableGrow = 1 can override OutlookDataFile = Allow in new Outlook in some situations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "However, if the PSTDisableGrow registry entry is set to 1, it might override the Exchange Online policy for PST file actions in new Outlook clients, in some situations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risks and limits: Classic registry keys leak into new Outlook",
+      "type": "behaviour",
+      "claim": "The registry override can stop users moving mailbox items to a PST.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "Users can't move mailbox items to a PST.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risks and limits: Classic registry keys leak into new Outlook",
+      "type": "behaviour",
+      "claim": "The registry override can stop users removing PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "Users can't remove PSTs from the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risks and limits: Classic registry keys leak into new Outlook",
+      "type": "behaviour",
+      "claim": "The registry override can stop users checking PST content.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "Users can't check PST content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: How the controls interact",
+      "type": "command",
+      "claim": "For full PST management with Allow, PSTDisableGrow and PSTDisableGrowAllowAuthenticodeOverrides should be unset or 0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "ensure that the legacy registry keys, PSTDisableGrow and PSTDisableGrowAllowAuthenticodeOverrides, are either not configured, or are set to their default value (0).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[3].note",
+      "type": "default",
+      "claim": "DisablePST defaults to 0, permitting PST files to be added.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "0: Users can add PST files (default value).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[3].note; Risks and limits: DisablePST does not disconnect existing files",
+      "type": "behaviour",
+      "claim": "DisablePST = 1 prevents new connections but leaves already-connected files connected.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "1: Users can't add PST files. However, in scenarios in which a PST file was connected to Outlook before this registry value was added, the existing PST file will remain connected. No new PST files can be added.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[3].note",
+      "type": "behaviour",
+      "claim": "DisablePST = 2 allows only sharing-exclusive files such as SharePoint PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "2: Users can only add PST files that are exclusively for sharing, such as SharePoint PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[4].note",
+      "type": "default",
+      "claim": "PSTDisableGrow defaults to 0, allowing additions to existing files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "0: Users can add new items to an existing PST file (default value).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[3].note; controls[4].note; Risks and limits: DisableCrossAccountCopy",
+      "type": "behaviour",
+      "claim": "DisableCrossAccountCopy causes Outlook to ignore DisablePST and PSTDisableGrow by design.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/installation/disablepst-and-pstdisablegrow-policies-are-ignored",
+      "quote": "When you use the DisableCrossAccountCopy policy in Outlook, the DisablePST and PSTDisableGrow policies are ignored by Outlook. This is intentional",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "summary; What it is: first paragraph",
+      "type": "behaviour",
+      "claim": "PST files store Outlook data on local computers or network shares rather than inside the Exchange mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "Outlook uses .pst files to store data locally on users' computers or network shares.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: first paragraph",
+      "type": "behaviour",
+      "claim": "Cached Exchange Mode uses an OST to store an offline copy of the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "offline store (.ost) files (which are used by Outlook in Cached Exchange Mode to store a copy of the mailbox for offline access)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: first paragraph",
+      "type": "behaviour",
+      "claim": "PST files are not synchronized with the user's Exchange mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": ".pst files aren't synchronized with the user's Exchange mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: first paragraph",
+      "type": "behaviour",
+      "claim": "Moving messages into a PST removes them from the mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "If a user moves messages to a .pst file, those messages are removed from the mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Outlook users can create PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "In Microsoft Outlook, users can create PST files or add new items to existing PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Outlook users can add items to existing PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "In Microsoft Outlook, users can create PST files or add new items to existing PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "Outlook supports connecting existing PST files and controls import and export operations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "Exchange Online policy normally allows users to open, import, export, and copy items to and from PST files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Microsoft's Exchange 2013 guidance identifies PST files as unmanaged by the organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "They aren't managed by your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Users can duplicate PST content across multiple locations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "users can create several .pst files containing the same or different messages and store them in different locations, with no organizational control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "Locating PST content for discovery can be costly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "Locating messaging data that resides in .pst files on users' computers can be a costly manual effort.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters: first and second paragraphs",
+      "type": "applicability",
+      "claim": "Messaging retention policies cannot be applied to messages stored in PST files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "Messaging retention policies can't be applied to messages located in .pst files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters: first paragraph",
+      "type": "behaviour",
+      "claim": "PST data on portable devices is vulnerable to theft.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "Messaging data stored in .pst files is vulnerable to data theft. For example, .pst files are often stored in portable devices such as laptops, removable hard drives, and portable media such as USB drives, CDs, and DVDs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Why it matters: second paragraph",
+      "type": "behaviour",
+      "claim": "Unmanaged PST data may be undiscoverable.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+      "quote": "Because tracking unmanaged .pst files can be difficult, .pst data may be undiscoverable in many cases.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "Administrators can bulk-import PST files to Exchange Online mailboxes using the Import service in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Use the Import service in the Microsoft Purview portal to quickly bulk-import PST files to Exchange Online mailboxes in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "Network upload is a supported Purview PST import method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Network upload: Upload the PST files over the network to a temporary Azure Storage location in the Microsoft cloud.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "What it is: final paragraph",
+      "type": "behaviour",
+      "claim": "Drive shipping is a supported Purview PST import method.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Drive shipping: Copy the PST files to a BitLocker-encrypted hard drive and then physically ship the drive to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "Importing data into Microsoft 365 mailboxes brings it within reach of retention policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Use retention policies in the Microsoft Purview portal to control how long mailbox content is retained, and then delete content after the retention period expires.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "Imported mailbox content can be retained using Litigation Hold.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Place mailboxes on Litigation Hold to retain content.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Why it matters: second paragraph",
+      "type": "applicability",
+      "claim": "Imported mailbox content can be searched and investigated using eDiscovery.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Use the Content Search tool to search for mailbox content.\n- Use eDiscovery cases to manage your organization's legal investigations.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Cost and licensing: Purview bulk import, network upload",
+      "type": "cost",
+      "claim": "Purview PST network upload is free.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "| Factor | Network upload | Drive shipping |\n| Cost | Free | Costs apply",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Cost and licensing: Purview bulk import, network upload",
+      "type": "licensing",
+      "claim": "Network upload is available under all commercial licensing agreements.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "| Licensing | All commercial licensing agreements | Microsoft Enterprise Agreement (EA) only.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Cost and licensing: Purview bulk import, network upload",
+      "type": "licensing",
+      "claim": "PST import does not require a separate Azure subscription.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Importing PST files to Microsoft 365 doesn't require your organization to have a separate Azure subscription.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Cost and licensing: Purview bulk import, drive shipping",
+      "type": "cost",
+      "claim": "Drive shipping incurs costs documented in the Microsoft Purview service description.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Costs apply - see Microsoft Purview service description for details",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Cost and licensing: Purview bulk import, drive shipping",
+      "type": "licensing",
+      "claim": "Drive shipping is Enterprise Agreement only and is not available through MPSA.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Microsoft Enterprise Agreement (EA) only. Not available through Microsoft Products and Services Agreement (MPSA).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Cost and licensing: Purview bulk import, drive shipping",
+      "type": "behaviour",
+      "claim": "The drive-shipping limit is 10 TB per drive.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "10 TB per drive, maximum 10 drives per import job",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Cost and licensing: Purview bulk import, drive shipping",
+      "type": "behaviour",
+      "claim": "The drive-shipping limit is 10 drives per import job.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "10 TB per drive, maximum 10 drives per import job",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: Networked .pst files",
+      "type": "behaviour",
+      "claim": "PST files are not intended as an enterprise network solution.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan",
+      "quote": "However, .pst files aren't intended as an enterprise network solution.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: Networked .pst files",
+      "type": "behaviour",
+      "claim": "A degrading or failing network connection can corrupt a networked PST.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan",
+      "quote": "the use of a .pst file over a network connection may result in a corrupted .pst file if the connection degrades or fails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: Networked .pst files",
+      "type": "applicability",
+      "claim": "The supported networked-PST exception is Outlook on an RDSH or VDI host with one client per file.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan",
+      "quote": "Outlook 2010 or later versions functionality is supported when networked .pst or .ost files are used under the following conditions:\n\n- A high bandwidth/low latency network connection is used.",
+      "severity": "blocker",
+      "fix": "Replace the final clause with: 'the supported exception requires Outlook 2010 or later running remotely on Windows Server 2008 R2 or later RDSH or VDI, a high-bandwidth/low-latency network connection, and one Outlook client per file.' These are the conditions at https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan."
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: Purview import limits",
+      "type": "behaviour",
+      "claim": "Purview PST import skips mailbox items larger than 150 MB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "If a PST file contains a mailbox item that's larger than 150 MB, the import process skips the item and doesn't import it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits: Purview import limits",
+      "type": "behaviour",
+      "claim": "PST files with 300 or more levels of nested folders cannot be imported.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "You can't import a PST file that has 300 or more levels of nested folders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits: Purview import limits",
+      "type": "behaviour",
+      "claim": "Microsoft recommends importing PST files no larger than 20 GB.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Upload or copy PST files that are no larger than 20 GB. Large PST files can affect the performance of the import process.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: Purview import limits",
+      "type": "behaviour",
+      "claim": "The approximate import rate is 24 GB per mailbox per day and is not guaranteed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "A Microsoft 365 mailbox imports a PST file at a rate of about 24 GB per day. This rate isn't guaranteed",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits: Import turns on retention hold",
+      "type": "behaviour",
+      "claim": "PST import turns on the mailbox retention hold indefinitely.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "After you import PST files to a Microsoft 365 mailbox, the retention hold setting for the mailbox is turned on indefinitely.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits: Import turns on retention hold",
+      "type": "behaviour",
+      "claim": "The assigned mailbox retention policy is not processed while retention hold remains enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "the retention policy assigned to the mailbox isn't processed until you turn off the retention hold or set a date to turn off the hold.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "The Exchange Online Mailbox Import Export role is required for the delegated-role route to creating import jobs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "To create import jobs and import PST files, you need the following roles:\n\n- Mailbox Import Export role in Exchange Online.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "No role group has Mailbox Import Export assigned by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "By default, no role group has this role assigned.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Import jobs require Mail Recipients in addition to Mailbox Import Export, or Global Administrator instead.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Mail Recipients role in Exchange Online. By default, the Organization Management and Recipient Management role groups have this role assigned.\n\nOr\n- You're a global administrator in your organization.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: Roles",
+      "type": "role",
+      "claim": "Mailbox-policy permissions are documented in the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+      "quote": "For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: Watching it",
+      "type": "behaviour",
+      "claim": "Import job status, including per-file information, is shown on the Import PST files page in Microsoft Purview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+      "quote": "Status information about the import job (including information about each PST file being imported) is displayed on the Import PST files page in the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls: Watching it; Open questions",
+      "type": "absence",
+      "claim": "A specific audit event or report for users opening, importing or exporting PST files in Outlook is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook PST export import open audit event Purview audit log. Opened https://learn.microsoft.com/purview/audit-log-activities and searched its text for .pst, PST file, mailbox import/export and Outlook export; no matching activity found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "What to check: final two bullets",
+      "type": "consistency",
+      "claim": "The checklist asks readers to review DisableCrossAccountCopy and Mailbox Import Export role-group assignments without corresponding control rows.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Review Group Policy for DisablePST, PSTDisableGrow and DisableCrossAccountCopy; Check which role groups hold the Mailbox Import Export role. The table contains neither DisableCrossAccountCopy nor role-group assignment controls.",
+      "severity": "minor",
+      "fix": "Remove 'and DisableCrossAccountCopy' from the Group Policy checklist bullet and remove the final checklist bullet, 'Check which role groups hold the Mailbox Import Export role.' Keep the existing explanatory risk and roles notes; no new control rows are needed."
+    },
+    {
+      "n": 77,
+      "where": "Why it matters: first sentence",
+      "type": "default",
+      "claim": "PST support in new Outlook is enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Outlook Data File (.pst) support is enabled by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 78,
+      "where": "What it is: client table",
+      "type": "applicability",
+      "claim": "Classic Outlook's registry controls can be deployed through Group Policy or the Office Customization Tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+      "quote": "Select either of the following registry subkeys depending on whether you want to deploy the setting through Group Policy (GPO) or the Office Customization Tool (OCT).",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T19:54:47.834Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 5,
+      "apiCallsNotOnPage": 3,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/importing-pst-files-to-office-365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/outlook/installation/disablepst-and-pstdisablegrow-policies-are-ignored",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/outlook/data-files/limits-using-pst-files-over-lan-wan",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/in-place-archiving-in-exchange-2013-exchange-2013-help",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "What users can do with .pst files in new Outlook: open, import, export and copy",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Which Outlook on the web mailbox policy, and so which .pst setting, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "select mailbox",
+          "Details",
+          "Email apps & mobile devices",
+          "Manage email apps settings",
+          "Outlook web app mailbox policy"
+        ],
+        "missing": [
+          "select mailbox"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Which Outlook on the web mailbox policy, and so which .pst setting, applies to a mailbox",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy",
+        "reachable": true,
+        "token": "Set-CasMailbox",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether new Outlook's primary account must match the Windows signed-in account",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "segments": [
+          "Apps",
+          "Policies for Microsoft 365 apps",
+          "Require the Primary Account to match the Windows signed-in account"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether new Outlook's primary account must match the Windows signed-in account",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "token": "Registry: HKEY_CURRENT_USER\\Software\\Policies\\Microsoft\\office\\16.0\\outlook,",
+        "found": false
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Whether users of classic Outlook can connect new .pst files",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+        "reachable": true,
+        "token": "Registry (GPO):",
+        "found": false
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Whether users of classic Outlook can add content to existing .pst files",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/configuration/control-pst-use",
+        "reachable": true,
+        "token": "Registry (GPO):",
+        "found": false
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

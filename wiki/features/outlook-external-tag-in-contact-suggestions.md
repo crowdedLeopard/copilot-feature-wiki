@@ -102,15 +102,17 @@ changes:
     note: "Corrected after the independent check: replaced the claim that communication is the only cost with the known indirect cost, in Cost and licensing and the cost rationale."
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-05"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 55
+  claims: 49
+  confirmed: 49
   unconfirmed: 0
   contradicted: 0
   attempts: 0

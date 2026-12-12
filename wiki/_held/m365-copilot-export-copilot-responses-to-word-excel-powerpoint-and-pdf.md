@@ -83,10 +83,12 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 42 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 51 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -94,7 +96,7 @@ verification:
   confirmed: 50
   unconfirmed: 0
   contradicted: 1
-  attempts: 0
+  attempts: 1
   hash: "197b529b3cdadf76dd89f482ca962f4b"
 ---
 
@@ -187,9 +189,10 @@ cost: Low. The only cost the sources show is admin and support time; Microsoft h
 impact: Medium. Copilot chat users who export responses notice new formats and model-written files; administrators and compliance teams notice more Copilot-generated documents.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[1].note; Cost and licensing; Governance guidance: Before rollout / licensing: The recommended sensitivity-label DLP control is presented as configurable without stating its tenant E5 licensing qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add to controls[1].note, its rendered note and the Licence paragraph: 'Your tenant must have an E5 license to configure the Content contains > Sensitivity labels DLP control for the Microsoft Copilot, Copilot Chat, and Copilot Cowork location.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. Qualify the Before rollout DLP checklist item with 'If your tenant has the required E5 license'. Keep the new export formats' own licence-tier coverage as not yet published. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui; Governance controls: rendered table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the path, which reaches the correct location. Add to controls[1].note and the rendered note: 'Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
-- [contradicted, minor] front matter: action / consistency: The act-now action rating fits the briefing's description of an optional user-chosen export capability. | Found: action: "act-now"; "this briefing treats it as a user choice". The assessment scale assigns review to an optional capability with no sourced change to existing behaviour. | Fix: Set action to 'review': this is a new optional capability, and neither the roadmap nor a supplied notice requires an administrator deadline or states that existing behaviour changes automatically.
+- [supported, minor] controls[1].ui; Governance controls: rendered table / admin-path: The Purview route is Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the route, which reaches the correct location, and append to controls[1].note and the rendered note: 'Add a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' The cited page's Supported conditions and actions table gives this condition and action. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

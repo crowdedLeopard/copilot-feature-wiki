@@ -97,15 +97,17 @@ changes:
     note: "New briefing: planned referencing of files, emails and meetings when drafting on a selection in Word for the web, with licence and DLP controls."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 45 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 54 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 43
+  claims: 54
+  confirmed: 52
   unconfirmed: 2
   contradicted: 0
   attempts: 0
@@ -200,11 +202,11 @@ cost: Low. The cost the sources show is admin and user-communication time. A lic
 impact: Medium. People who draft with Copilot in Word for the web notice it, and only when they choose to add a source to a selection-based prompt.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Governance guidance: At rollout / behaviour: Typing / to add a source is the documented workflow for feeding references into a redraft of selected text in Word for the web. | Found: Searched: Word selection references / Copilot draft; Copilot Word selection reference files. Read Word drafting support and Learn release-note excerpts. They document / for drafting generally, not its use in this selection-specific workflow. | Fix: Replace 'Tell Word for the web users that a source added with **/** feeds into the redraft of a selection' with 'Tell Word for the web users that the roadmap plans to let references provide context alongside selected text'. Keep the existing slash instructions in What's changing explicitly scoped to the existing drafting pattern.
-- [unsupported, major] Governance guidance: At rollout / behaviour: The result keeps the document's sharing, not the source's. | Found: Searched: Copilot Word referenced source content generated document sharing permissions sensitivity label inherit. Opened Word drafting support, Copilot data-protection architecture and Purview ai-m365-copilot. None states this selection-specific sharing behavior. | Fix: Remove 'and that the result keeps the document's sharing, not the source's'. Replace that clause with a separate advice sentence: 'Review the resulting document's sharing and sensitivity label before sharing Copilot-generated content.' The sources describe label inheritance, not this selection-specific sharing guarantee.
+- [unsupported, major] Governance guidance: At rollout / behaviour: A source added with / feeds into the redraft of a selection in Word for the web. | Found: Searched: "Copilot" "selection" "reference files"; "Copilot" "selected text" "references" "Word". Read Word drafting support and release notes. They document slash references for drafting generally, not this selection-specific workflow. | Fix: Replace 'Tell Word for the web users that a source added with **/** feeds into the redraft of a selection' with 'Tell Word for the web users that the roadmap plans to let references provide context alongside selected text'.
+- [unsupported, major] Governance guidance: At rollout / behaviour: The generated result keeps the destination document's sharing rather than the source's. | Found: Searched: Copilot Word generated content sharing permissions reference source document sensitivity labels inheritance. Read Word drafting support, Copilot privacy and Purview ai-m365-copilot; no selection-specific sharing guarantee. Purview documents label and protection inheritance. | Fix: Remove 'and that the result keeps the document's sharing, not the source's'. Add the advice sentence: 'Review the resulting document's sharing and sensitivity label before sharing Copilot-generated content.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].ui / admin-path: The printed Purview path reaches the Copilot policy location through Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The path correctly reaches the policy location but not the label-blocking rule. Keep the path and add to the note: 'This path selects the policy location; configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These condition and action labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[1].ui; Governance controls: DLP row / admin-path: The printed Purview route correctly selects the Copilot policy location but stops before configuring the sensitivity-label blocking rule. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the printed path and add to controls[1].note and the rendered row: 'This path selects the policy location; configure a rule with Content contains > Sensitivity labels and the Prevent Copilot and Cowork from processing content action.' These labels are documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

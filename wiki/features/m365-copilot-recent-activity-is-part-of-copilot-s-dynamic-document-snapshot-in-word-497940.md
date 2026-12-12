@@ -89,15 +89,17 @@ changes:
     note: "Corrected after the independent check: the Mac preference row now gives the defaults write command and links the page naming the Cloud Policy setting; unsupported statements about sign-in, connections, sharing, editing and tab visibility were narrowed."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 53 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 56
+  confirmed: 56
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Micro
 impact: Low. The roadmap describes a recap accessed by selecting the Activity tab in Word for Mac; Microsoft has not stated whether the tab appears automatically.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Apps admin center route selects a policy configuration under Customization > Policy Management, then Choose the scope > Configure Settings and the named content-analysis policy. | Found: Select **Policy Management**. 6. Create a new policy configuration or edit an existing one. 7. From the **Choose the scope** dropdown list, choose either **All users** or select the group for which you want to apply the policy. | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources for the existing-configuration route through Choose the scope and Configure Settings. Retain the current path: overview-cloud-policy supplies the navigation and mac-privacy-preferences supplies its exact final policy label. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide#settings-management-in-cloud-policy
-- [supported, minor] controls[0].api; Governance controls table / command: defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false sets the documented Mac content-analysis preference to disabled. | Found: | **Preference Domain** | `com.microsoft.office` | | **Key** | `OfficeExperiencesAnalyzingContentPreference` | | **Data Type** | Boolean | | **Possible values** | `TRUE`*(enabled)*`FALSE`*(disabled)* | | Fix: Add https://learn.microsoft.com/office/dev/add-ins/testing/debug-office-add-ins-on-ipad-and-mac to sources for the documented defaults write ... -bool syntax already identified in the writer's evidence. Keep the command unchanged: mac-privacy-preferences documents this domain, key, Boolean type and disabled value; deploy-preferences-for-office-for-mac documents defaults write. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
+- [supported, minor] controls[0].ui; Governance controls table; Governance guidance: Before rollout / admin-path: The Apps admin center route is Customization > Policy Management > policy configuration > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. | Found: Select **Customization** from the left pane. 3. Select **Policy Management**. 4. Create a new policy configuration or edit an existing one. 5. From the **Choose the scope** dropdown list, choose either **All users** | Fix: Add https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide to sources for the existing-policy route through Choose the scope and Configure Settings. Keep the path unchanged: the cited Cloud Policy overview supplies the navigation, and mac-privacy-preferences supplies the exact final policy label. | Source: https://learn.microsoft.com/microsoft-365/loop/cpcn-admin-configuration?view=o365-worldwide#settings-management-in-cloud-policy
+- [supported, minor] controls[0].api; Governance controls table; Governance guidance: Before rollout / command: defaults write com.microsoft.office OfficeExperiencesAnalyzingContentPreference -bool false disables the documented Mac content-analysis preference. | Found: | **Preference Domain** | `com.microsoft.office` | | **Key** | `OfficeExperiencesAnalyzingContentPreference` | | **Data Type** | Boolean | | **Possible values** | `TRUE`*(enabled)*`FALSE`*(disabled)* | | Fix: Add https://learn.microsoft.com/office/dev/add-ins/testing/debug-office-add-ins-on-ipad-and-mac to sources for the documented defaults write ... -bool syntax. Keep the command unchanged: mac-privacy-preferences documents its domain, key, Boolean type and disabled value; deploy-preferences-for-office-for-mac documents defaults write. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
 -->

@@ -97,18 +97,20 @@ changes:
     note: "New briefing: personalised Copilot document snapshot in Word on the web; in development, September CY2025 target now past."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 55 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 55
-  confirmed: 54
+  confirmed: 52
   unconfirmed: 1
-  contradicted: 0
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "997bac6b4b4d5297aa8216a67eff6bab"
 ---
 
@@ -206,8 +208,13 @@ cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) and, in full
 impact: Medium. Copilot users who open documents in Word on the web would see a different snapshot from their colleagues for the same file, which changes how reviewers compare notes.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] Risk assessment: Data exposure; controls[0].note; Governance guidance: Before rollout / applicability: The briefing presents sensitivity-label DLP protection for Copilot in Word without its tenant licensing qualification. | Found: Your tenant must have an E5 license to configure the following DLP controls for the Microsoft Copilot, Copilot Chat, and Copilot Cowork policy location: Content contains > Sensitivity labels | Fix: Add 'Your tenant must have an E5 licence to configure this sensitivity-label DLP control.' to controls[0].note, its rendered table note and the DLP bullet under Governance controls, citing https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [contradicted, blocker] Scope: Prerequisites / absence: Prerequisites have not been published beyond the Copilot licence tiers. | Found: For Copilot to work in Word for the web, Excel for the web, and PowerPoint for the web, third-party cookies must be enabled. | Fix: Replace the Scope bullet with 'Prerequisites specific to snapshot personalisation: Not yet published.' The existing broad absence incorrectly includes published product requirements; narrow it rather than implying those requirements are unknown. | Source: https://learn.microsoft.com/copilot/plan/microsoft-copilot-requirements
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The personalised snapshot is shown only to the user who opens the document. | Found: Searched: Word Copilot snapshot summary visible only user opens document not shared personal. Read roadmap, 2025 release notes and Copilot privacy page. They establish personal context, a summary in the Word window and source-data permissions, not this exclusive visibility guarantee. | Fix: Replace the risk rationale with: "Low. Microsoft Copilot surfaces only organisational data the user can already view; what 'personal context' draws on for this snapshot is not yet described."
+- [supported, minor] Risk assessment: Data exposure / behaviour: Copilot skills in Word are disabled when a file open in the app has a sensitivity label covered by a policy preventing processing. | Found: the skills in these apps are disabled. Certain experiences that don't reference file content or that aren't using any large language models aren't currently blocked on the user experience. | Fix: Append 'Certain experiences that do not reference file content or do not use large language models are not currently blocked.' to the sentence describing disabled skills, preserving the qualification on the cited DLP page. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [supported, minor] controls[0].ui / admin-path: The Purview route through Data Loss Prevention, Policies, Create policy, Custom, Custom policy and Locations reaches the Copilot policy location. | Found: Go to Data Loss Prevention > Policies and select + Create policy. Select the Custom template, then Custom policy. On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: The printed route is correct but stops at the location rather than the label-processing rule. Extend controls[0].ui.path and the rendered route to 'Data Loss Prevention > Policies > Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork > rule > Content contains > Sensitivity labels > Prevent Copilot and Cowork from processing content', using 'rule' as the rule placeholder. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [unsupported, minor] rationale: risk / behaviour: The snapshot is shown only to the user who opens the document. | Found: Searched: Word Copilot summary visible only user opens document sharing personalized snapshot. Read roadmap, 2025 release notes, Word summary support and Copilot privacy. They describe a summary and source-access permissions, not an exclusive-visibility guarantee for this snapshot. | Fix: Replace the risk rationale with 'Low. Microsoft Copilot surfaces only organisational data the user can already view; what personal context draws on for this snapshot is not yet described.'
 -->

@@ -11,7 +11,7 @@ clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High","DoD"]
 platforms: ["Desktop","Mac"]
 targetDate: "February CY2025"
 previewDate: null
-risk: "low"
+risk: "medium"
 cost: "low"
 impact: "low"
 defaultState: "user-opt-in"
@@ -40,7 +40,13 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
-  - title: "Whether an individual app, and so its cards, is allowed or blocked for the organisation (PowerShell)"
+  - title: "Cards"
+    url: "https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/what-are-cards"
+    kind: "learn"
+  - title: "Up to date cards"
+    url: "https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views"
+    kind: "learn"
+  - title: "Whether an individual app is allowed or blocked for the organisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp"
     kind: "learn"
 videos: []
@@ -51,7 +57,7 @@ controls:
     ui: null
     api: null
     note: "Teams messaging policies and the tenant messaging configuration list no forwarding setting at the time of writing (December 2026)."
-  - governs: "Whether an individual app, and so its cards, is allowed or blocked for the organisation"
+  - governs: "Whether an individual app is allowed or blocked for the organisation"
     scope: "app"
     ui:
       surface: "Teams admin center"
@@ -71,19 +77,23 @@ changes:
     note: "New briefing: forwarding of app card messages in Teams, with the app allow or block control and the absence of a forwarding setting in messaging policies."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 40 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: allowing or blocking an app is now described as controlling access to the app, not whether its cards are posted; forwarding reach narrowed; risk raised to medium; card reference pages added."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 39 statements contradicted, 2 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
-  confirmed: 37
+  claims: 39
+  confirmed: 36
   unconfirmed: 2
   contradicted: 1
-  attempts: 1
-  hash: "c8a0e7a94866b468e6256fe7812ea0a8"
+  attempts: 2
+  hash: "4463f9eb043698747d14e87da80a1f1b"
 ---
 
 ## What's changing
@@ -96,14 +106,14 @@ The roadmap item is **Rolling out**, with a target of February CY2025, for Gener
 
 ## Why it matters
 
-App cards often carry content from line-of-business systems: approval requests, ticket details, alerts from workflows. Forwarding lets that content travel beyond the conversation the app posted it in, to any chat or channel the user picks. For most cards this is a convenience. For cards from apps that post sensitive data, it widens who can see it.
+App cards often carry content from line-of-business systems: approval requests, ticket details, alerts from workflows. Forwarding creates a risk that card content is shared beyond its original conversation. For most cards this is a convenience. For cards from apps that post sensitive data, it widens who can see it.
 
-The roadmap item describes the option as one each user chooses from the message menu, and Microsoft Learn documents no Teams messaging policy setting that turns forwarding off at the time of writing (December 2026). The control an administrator has is over the apps themselves: which apps are allowed, and so which cards appear in chats at all.
+The roadmap item describes the option as one each user chooses from the message menu, and Microsoft Learn documents no Teams messaging policy setting that turns forwarding off at the time of writing (December 2026). The control an administrator has is over the apps themselves: allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
 
 ## Risk assessment
 
 **Data exposure**
-- A card's content can be forwarded to people who were not in the original chat or channel. Microsoft Learn documents no forwarding-specific control; allowing or blocking the app in the Teams admin center decides whether its cards are posted at all.
+- A card's content can be forwarded to people who were not in the original chat or channel. Microsoft Learn documents no forwarding-specific control. Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.
 - Whether a forwarded card re-fetches data for the recipient or shows a copy is not described, so the reach of a forwarded card for an app that personalises its content is unclear.
 
 **Security & identity**
@@ -135,7 +145,7 @@ Forwarding app cards is part of Teams chat and channels. The [Microsoft Teams se
 
 ### At rollout
 - Test forwarding a card from a high-value app, such as an approval or ticketing app, in a pilot chat before telling users it is supported.
-- Block an app in Teams apps > Manage apps if its cards should not circulate and no other control fits.
+- Block an app in Teams apps > Manage apps if users should not have access to it and no other control fits.
 
 ### After rollout
 - Watch the support queue for reports of forwarded cards that fail or show the wrong data.
@@ -149,11 +159,11 @@ Forwarding app cards is part of Teams chat and channels. The [Microsoft Teams se
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users can forward messages that contain app cards</strong><br><small>User</small><br><small class="controls__note">Teams messaging policies and the tenant messaging configuration list no forwarding setting at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether an individual app, and so its cards, is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Governs the app, not forwarding. Teams Administrator role. Third-party apps are blocked by default in GCC, GCC High and DoD.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether an individual app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Governs the app, not forwarding. Teams Administrator role. Third-party apps are blocked by default in GCC, GCC High and DoD.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting in Teams messaging policies, and no parameter on `Set-CsTeamsMessagingPolicy` or `Set-CsTeamsMessagingConfiguration`, that turns forwarding off at the time of writing (December 2026). Allowing or blocking an app governs the app and its cards, not forwarding: it decides whether an app's cards are posted at all. Managing apps in the Teams admin center needs the Teams Administrator role. Until your tenant is migrated to unified app management, Microsoft asks that blocked apps are kept in step between the Teams admin center and the Integrated apps page in the Microsoft 365 admin center.
+Microsoft Learn documents no setting in Teams messaging policies, and no parameter on `Set-CsTeamsMessagingPolicy` or `Set-CsTeamsMessagingConfiguration`, that turns forwarding off at the time of writing (December 2026). Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control. Managing apps in the Teams admin center needs the Teams Administrator role. Until your tenant is migrated to unified app management, Microsoft asks that blocked apps are kept in step between the Teams admin center and the Integrated apps page in the Microsoft 365 admin center.
 
 ## Open questions
 
@@ -164,7 +174,7 @@ Microsoft Learn documents no setting in Teams messaging policies, and no paramet
 - When will web and mobile clients get it? The roadmap item lists Desktop and Mac only.
 
 <!-- rationale
-risk: Low. A user can now pass an app card's content to a chat or channel the original audience was not in, but only when that user chooses Forward on the message.
+risk: Medium. Forwarding can share app-card content beyond its original conversation, so owners of apps that post sensitive content should review the change.
 cost: Low. Chat and channels are listed in every Teams plan in the Teams service description, and nothing is published for this feature; the only cost is telling users and app owners.
 impact: Low. Users see one more option, Forward, in the more actions menu of messages with app cards, and notice it only when they use it.
 -->
@@ -172,10 +182,7 @@ impact: Low. Users see one more option, Forward, in the more actions menu of mes
 <!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters: to any chat or channel the user picks / behaviour: An app-card message can be forwarded to any chat or channel the user picks. | Found: Searched: 'Microsoft Teams forwardToChat message app cards forward channel destination'. Read Graph chatMessage: forwardToChat, which documents chat destinations. The roadmap identifies source chats and channels but does not state unrestricted destinations. | Fix: Replace 'Forwarding lets that content travel beyond the conversation the app posted it in, to any chat or channel the user picks.' with 'Forwarding creates a risk that card content is shared beyond its original conversation.'
-- [unsupported, blocker] Why it matters; Risk assessment: Data exposure; Governance controls; controls[1].governs / applicability: Allowing or blocking an app decides whether its cards are posted at all. | Found: Searched: 'Teams app blocked bot proactive messages cards block app prevents sending'; 'Microsoft Teams blocking app existing cards messages remain visible'. Opened Manage apps and Business Central integration; neither establishes this blanket guarantee for cards. | Fix: Replace statements that app allow/block decides whether cards appear or are posted at all with 'Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.' Set controls[1].governs and its rendered label to 'Whether an individual app is allowed or blocked for the organisation'. Keep the existing path and call. The documented reach is app access at https://learn.microsoft.com/microsoftteams/manage-apps.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing: definition of app cards / behaviour: Cards are formatted blocks of information within a conversation. | Found: A card is a user interface (UI) container for short or related pieces of information. | Fix: Add https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/what-are-cards to sources for the explanation of cards. | Source: https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/what-are-cards
-- [supported, minor] Why it matters: line-of-business examples / behaviour: Cards can carry business-process content such as approvals, ticket details and workflow alerts. | Found: For example, for project management or ticketing cards, update comments and the task status. For approvals, the latest state is reflected while also providing differentiated information and actions. | Fix: Add https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views to sources for the business-process card examples. | Source: https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views
-- [contradicted, minor] front matter: risk; rationale: risk / consistency: Low risk is justified by requiring a user's Forward action even though card content can reach a different audience. | Found: risk: "low" ... A card's content can be forwarded to people who were not in the original chat or channel. ... Low. A user can now pass an app card's content to a chat or channel the original audience was not in, but only when that user chooses Forward on the message. | Fix: Set risk to 'medium' and replace the risk rationale with 'Medium. Forwarding can share app-card content beyond its original conversation, so owners of apps that post sensitive content should review the change.' The low-risk scale requires existing data boundaries or administrator opt-in, not merely a user action.
+- [unsupported, major] Risk assessment: Data exposure; Why it matters; rationale: risk / behaviour: A forwarded app card's content can be seen by people outside its original chat or channel. | Found: Searched: forward messages Teams another chat channel; forward app cards Teams recipient; chatMessage forwardToChat app cards attachments. Read roadmap, Cards, Up to date views and Graph forwardToChat; none states what an outside recipient can see in a forwarded app card. | Fix: Replace the factual assertion in Data exposure with: 'Forwarding app-card messages creates a risk of wider sharing; confirm what recipients can see for each app.' In Why it matters, replace 'it widens who can see it' with 'it creates a risk of wider sharing'. Keep the risk rationale as analysis of possible exposure, not a confirmed recipient-access rule.
+- [contradicted, blocker] controls[0] (both sides null); summary; Risk assessment: Data exposure / absence: Microsoft Learn documents no administrator control over forwarding messages containing app cards. | Found: The setting is enforced for all channel chats, even outside channel meetings. For non-channel meetings, it's enforced only for meetings. The methods supported to prevent these actions: - Select the text and then right-click > Copy or Ctrl+C - Forward messages | Fix: Narrow controls[0].governs to 'Dedicated app-card forwarding setting in Teams messaging policies', retaining its null sides and existing note. Replace the summary's no-admin-switch clause and the Data exposure no-control sentence with 'Microsoft Learn documents no dedicated app-card forwarding setting in Teams messaging policies.' Replace 'The control an administrator has is over the apps themselves' with 'Allowing or blocking an app controls access to the app'. Add the qualification: 'Sensitivity labels can restrict forwarding in channel chats, including outside channel meetings, and in non-channel meeting chats; this is not a tenant-wide app-card switch. The setting cannot prevent screen captures and does not apply to developer tools or third-party apps.' Cite https://learn.microsoft.com/purview/sensitivity-labels-meetings. Do not add a control row. | Source: https://learn.microsoft.com/purview/sensitivity-labels-meetings
+- [unsupported, blocker] rationale: cost / cost: Communication to users and app owners is the only cost of the feature. | Found: Searched: Teams forward messages app cards license pricing charge. Read Teams service description; it establishes product entitlement but does not say app-card forwarding has no additional charge. | Fix: Replace the cost rationale's final clause with: 'the known indirect cost is telling users and app owners; Microsoft publishes no feature-specific licence or charge.' Keep cost: low.
 -->

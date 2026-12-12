@@ -122,15 +122,17 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
   - date: "2026-12-09"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 66 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
 version: 4
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-09"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 66
-  confirmed: 66
+  claims: 70
+  confirmed: 70
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -233,8 +235,8 @@ cost: Low. Recognition is exclusive to rooms with a Teams Rooms Pro licence; bey
 impact: Low. Room administrators see the new settings; enrolled meeting participants can notice speaker attribution in rooms configured for recognition.
 -->
 
-<!-- verifier-findings (2026-12-09, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Risk assessment: Change & support; Governance controls; rationale: risk / behaviour: Device settings and the existing meeting policy are alternative configuration routes that Microsoft still documents. | Found: Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy. | Fix: After the paragraph describing the older route, add: 'Microsoft's voice recognition page still describes roomAttributeUserOverride as required for room accounts, whereas the people recognition page documents device settings and meeting policy as alternatives.' Cite https://learn.microsoft.com/microsoftteams/rooms/voice-recognition, whose table says 'This setting is required for Rooms accounts, and BYOD user accounts.' Both pages are already in sources. | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
+- [supported, minor] What's changing; Risk assessment: Change & support; Governance controls; rationale: risk / behaviour: Device settings and the existing meeting policy are alternative configuration routes that Microsoft still documents. | Found: Recognition in Teams Rooms can be configured through either device-level settings or a Teams Meeting policy. | Fix: After the paragraph describing the older route, add: "Microsoft's voice recognition page still describes roomAttributeUserOverride as required for room accounts, whereas the people recognition page documents device settings and meeting policy as alternatives." Cite https://learn.microsoft.com/microsoftteams/rooms/voice-recognition, whose table says "This setting is required for Rooms accounts, and BYOD user accounts." | Source: https://learn.microsoft.com/microsoftteams/rooms/teams-rooms-people-recognition
 -->

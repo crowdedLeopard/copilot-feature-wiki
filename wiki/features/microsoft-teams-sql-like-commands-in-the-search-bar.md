@@ -25,6 +25,9 @@ sources:
   - title: "Microsoft 365 Roadmap 496590"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=496590"
     kind: "roadmap"
+  - title: "Release notes for Microsoft Teams"
+    url: "https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025"
+    kind: "learn"
   - title: "Limit who users can see when searching the directory in Teams"
     url: "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search"
     kind: "learn"
@@ -56,7 +59,7 @@ controls:
       call: "Set-CsTeamsClientConfiguration -Identity Global -AllowScopedPeopleSearchandAccess $true"
       docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration"
     note: "Existing control over people search, not over the filter commands. Microsoft does not say whether names in from: or with: filters are resolved through it."
-confidence: "low"
+confidence: "medium"
 created: "2026-12-12"
 updated: "2026-12-12"
 roadmapModified: "2025-08-11T23:00:11"
@@ -65,26 +68,30 @@ changes:
     note: "New briefing: search filter commands in the Teams desktop and Mac search bar, with the existing directory search scoping control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 34 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: Microsoft Learn release notes of 28 August 2025 now cited, documenting from:, with:, in: and is:; removed the claims that Learn did not describe the feature or its command list."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 38 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 32
+  claims: 38
+  confirmed: 37
   unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "97d2ce6aa9d48a2bd15f124e9c7206c6"
+  contradicted: 0
+  attempts: 0
+  hash: "a8d0eafd46c55fdb388fa1d028242434"
 ---
 
 ## What's changing
 
 The search bar in Microsoft Teams accepts short commands that filter results. The roadmap item gives three examples, `from:username`, `with:username` and `in:channel`, and says users can use them to filter messages, files or conversations.
 
-Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. Microsoft has not published the full list of supported commands, and the record does not say how a command interacts with the existing search filters in Teams.
+Microsoft Learn release notes dated 28 August 2025 describe the query language as available, while the roadmap record still lists Rolling out. The Learn release notes document `from:`, `with:`, `in:` and `is:`; `is:` recalls a specific content type (message, file, group chat or channel). The record does not say how a command interacts with the existing search filters in Teams.
 
 The roadmap item lists the change as **Rolling out**, with a target of August CY2025, for General Availability and Targeted Release, on the Desktop and Mac platforms, in the Worldwide (Standard Multi-Tenant) cloud. The record was last modified on 11 August 2025.
 
@@ -152,7 +159,7 @@ The point to check is people lookup. `from:` and `with:` take a person's name. T
 
 ## Open questions
 
-- Which commands does the Teams search bar accept beyond `from:`, `with:` and `in:`? Watch for a Microsoft Learn or support article on Teams search.
+- Are any commands supported beyond the four documented in the Learn release notes?
 - Are names in `from:` and `with:` resolved through Teams people search, so that address book policies and information barriers apply to them?
 - Will the commands reach Teams on the web and mobile, which the roadmap record does not list?
 - Has the rollout finished? The record still shows Rolling out against an August CY2025 target; watch the roadmap item and Message center.
@@ -163,11 +170,8 @@ cost: Low. No licence or meter specific to search filters is published; the filt
 impact: Low. Only users who type a filter command see different results; the roadmap describes an addition to the search bar, not a change to ordinary searches.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing; Open questions; front matter: confidence / absence: Microsoft Learn does not describe this feature yet. | Found: Express search intent better with rich query language:Users can now use query language when formulating search terms, to easily express their intent and scope search. | Fix: Replace the documentation-gap sentence with 'Microsoft Learn release notes dated 28 August 2025 describe the query language as available, while the supplied roadmap record still lists Rolling out.' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025 in sources. Remove the open question's suggestion that no Learn article describes these commands. Set confidence to medium. | Source: https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025
-- [unsupported, major] What's changing; Open questions / absence: Microsoft has not published the full list of supported commands. | Found: Searched: Microsoft Teams rich query language search supported commands list; opened Learn Teams release notes, August 28, 2025. They list from:, with:, in: and is:, but do not establish whether that list is exhaustive. | Fix: Replace the full-list absence with 'The Learn release notes document from:, with:, in: and is:; is: recalls a specific content type (message, file, group chat or channel).' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025. Change the open question to 'Are any commands supported beyond the four documented in the Learn release notes?'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters; Risk assessment / behaviour: from: and with: refer to a person. | Found: from: to find content from a person, with: to find content around a person, | Fix: Add https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025 to sources; it documents the person-related meanings of from: and with:. | Source: https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The commands take no action. | Found: Searched: Microsoft Teams search query language filter commands perform actions modify content. Opened the feature release notes and read the roadmap description; both describe filtering and retrieval, but neither explicitly states the broader absence of actions. | Fix: Replace 'No change: the commands filter search results and take no action.' with 'The roadmap describes commands that filter search results.'
 -->

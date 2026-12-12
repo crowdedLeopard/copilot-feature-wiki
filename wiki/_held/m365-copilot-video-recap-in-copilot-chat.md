@@ -132,18 +132,20 @@ changes:
     note: "Corrected the intelligent recap control: added its Teams admin center path, pointed the cmdlet to the management page, and narrowed -AllowIntelligentRecap $false to newly created meetings, leaving existing saved-transcript recaps unaffected."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 51 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 54 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "held"
+  date: "2026-12-12"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 51
-  confirmed: 51
+  claims: 54
+  confirmed: 53
   unconfirmed: 0
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "dd3f6eaeb74a421e4ec299a3bc535679"
 ---
 
@@ -235,4 +237,12 @@ None of these controls is specific to video recap or to Copilot Chat: Microsoft 
 risk: Medium. It replays clips of recorded meetings with AI-written narration, and Microsoft documents no switch for video recap itself; the levers are recording, transcription, intelligent recap and the Copilot licence.
 cost: Low. Microsoft states video recap requires a Microsoft Copilot licence, which tenants using it already hold; no separate meter is published, and the extra cost is a small amount of OneDrive or SharePoint storage per recording.
 impact: Medium. Copilot-licensed users who attend recorded and transcribed meetings notice it; meeting organisers and presenters appear in the clips others watch.
+-->
+
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] controls[3].note; Governance guidance: Before rollout; Governance controls prose and rendered row / applicability: The Set-CsTeamsMeetingPolicy reference says intelligent recap is not fully released and AllowIntelligentRecap has no effect yet. | Found: For newly created meetings that save a transcript, Teams honors the configured value of this policy. This behavior doesn't apply retroactively to meetings created earlier. | Fix: Remove every assertion that the reference says the feature is not fully released or the setting has no effect, including controls[3].note and the rendered row. Replace that caveat in the guidance and controls prose with: 'The Set-CsTeamsMeetingPolicy reference says Teams honours this policy for newly created meetings that save a transcript; it does not apply retroactively to meetings created earlier.' Keep the separate Copilot Chat uncertainty. Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy#-allowintelligentrecap. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Risk assessment: Data exposure / availability: Microsoft's Teams Rooms page says people invited to a meeting have permissions to its recording. | Found: People invited to the meeting have permissions to the recording (guests and external attendees can view the recording only if the recording is explicitly shared with them). | Fix: Add after the recording-access sentence: 'For non-channel meetings with more than 2,000 participants, some participants may not automatically receive permissions to the recording file.' Cite https://learn.microsoft.com/microsoftteams/tmr-meeting-recording-change#viewing-permissions, which states this exception to the broader Teams Rooms wording. | Source: https://learn.microsoft.com/microsoftteams/rooms/copilot-admin-mtr
 -->

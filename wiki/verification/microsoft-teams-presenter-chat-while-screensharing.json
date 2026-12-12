@@ -2,39 +2,33 @@
   "slug": "microsoft-teams-presenter-chat-while-screensharing",
   "roadmapId": 467445,
   "title": "Microsoft Teams: open the meeting chat from the presenter toolbar while screen sharing",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-12",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-12",
-    "reasons": [
-      "1 blocking finding (claim 32)"
-    ]
-  },
+  "hold": null,
   "counts": {
     "claims": 42,
-    "confirmed": 40,
-    "unconfirmed": 1,
-    "contradicted": 1,
-    "blocker": 1,
-    "major": 1,
-    "minor": 5
+    "confirmed": 42,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 0
   },
-  "summary": "Hold: Microsoft documents that the presenter toolbar's chat window is not visible to the audience, contrary to the briefing's claim that this is undocumented. The roadmap details and existing policy controls are supported, but the presentation-risk guidance needs to distinguish this compact chat window from other windows.",
+  "summary": "The briefing passes: its rollout facts match the supplied roadmap record, and Microsoft's documentation supports the presenter chat behaviour, policy paths and PowerShell commands. The licensing description follows the published Teams service description; the remaining feature-specific gaps are appropriately identified as undocumented.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope: Users; rationale: risk",
+      "where": "title; summary; What's changing; rationale: impact",
       "type": "record",
-      "claim": "The roadmap describes a meeting-chat entry point in the presenter toolbar for presenters sharing their screen.",
+      "claim": "Microsoft plans a meeting-chat entry point in the presenter toolbar to make chat easier to access while screen sharing.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
@@ -43,20 +37,20 @@
     },
     {
       "n": 2,
-      "where": "summary; Why it matters; Risk assessment: Change & support; rationale: impact",
-      "type": "availability",
-      "claim": "The desktop platforms described in the briefing are Teams on Windows and Mac.",
+      "where": "Scope: Users; Change & support",
+      "type": "record",
+      "claim": "The change is aimed at meeting presenters who share their screen.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/teams-client-desktop-admin#what-is-the-teams-desktop-client",
-      "quote": "Teams client availability\nTeams is available on the following platforms:\nWindows | 64-bit and 32-bit installers available.\nmacOS | Universal installer supports Intel and Apple silicon.",
-      "severity": "minor",
-      "fix": "Add https://learn.microsoft.com/microsoftteams/teams-client-desktop-admin to sources for the Windows desktop terminology; keep the roadmap platform names Desktop and Mac in Scope."
+      "source": "roadmap record",
+      "quote": "Enable presenters to more easily access the meeting chat while screensharing",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 3,
       "where": "front matter: status; What's changing; Why it matters",
       "type": "record",
-      "claim": "The roadmap status is Rolling out.",
+      "claim": "The roadmap record still lists the feature as Rolling out.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
@@ -78,7 +72,7 @@
       "n": 5,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
-      "claim": "The release phases are General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -89,7 +83,7 @@
       "n": 6,
       "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The listed clouds are Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -98,9 +92,9 @@
     },
     {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope; Open questions",
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Mac, and does not list web or mobile.",
+      "claim": "The roadmap lists Desktop and Mac platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
@@ -109,12 +103,12 @@
     },
     {
       "n": 8,
-      "where": "front matter: previewDate",
+      "where": "Scope: Platforms; Open questions",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "Web and mobile are not listed on this roadmap item.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
       "severity": null,
       "fix": null
     },
@@ -122,7 +116,7 @@
       "n": 9,
       "where": "front matter: roadmapModified; What's changing",
       "type": "record",
-      "claim": "The record was last modified on 16 May 2025.",
+      "claim": "The roadmap record was last modified on 16 May 2025.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"modified\": \"2025-05-16T22:15:06\"",
@@ -131,139 +125,62 @@
     },
     {
       "n": 10,
-      "where": "What's changing: second paragraph",
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap does not describe the entry point's default appearance, visual design or visibility in the shared image.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "What's changing: second paragraph",
-      "type": "absence",
-      "claim": "Microsoft Learn does not describe this feature yet, so the briefing presents its behaviour as the roadmap's description.",
+      "where": "What's changing; Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "The documented presenter-toolbar Chat control opens a compact meeting-chat view in which the presenter can view and participate.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"presenter toolbar\" \"chat\"; Teams presenter chat screensharing toolbar admin policy setting PowerShell. Opened meeting-chat and content-sharing Learn pages; no feature explanation there. Microsoft's Present content support page does document it.",
-      "severity": "minor",
-      "fix": "Replace the sentence with 'Microsoft's Present content in Microsoft Teams meetings support page documents the Chat control in the presenter toolbar, while the roadmap record still lists Rolling out.' Cite https://support.microsoft.com/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8."
+      "source": "https://support.microsoft.com/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8",
+      "quote": "to view and participate in a compact view of the meeting chat while you're presenting content.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: defaultState; What's changing; Why it matters",
-      "type": "absence",
-      "claim": "Microsoft has not stated the entry point's default state on arrival.",
+      "where": "What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "behaviour",
+      "claim": "The audience does not see the presenter-toolbar chat window in the shared screen.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"presenter\" \"toolbar\" \"chat\" default. Read roadmap, Manage chat, Present content and Chat in Microsoft Teams meetings. They describe current user controls, not an explicit rollout default or enablement requirement for this entry point.",
+      "source": "https://support.microsoft.com/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8",
+      "quote": "Your audience won't see the chat window in your shared screen.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "front matter: licensing.model and licensing.notes",
-      "type": "licensing",
-      "claim": "The entry point is an option inside the existing licensed Teams meeting, chat and screen-sharing capabilities.",
+      "where": "summary; Why it matters; Change & support; rationale: impact",
+      "type": "availability",
+      "claim": "Teams has Windows and macOS desktop clients, grounding the briefing's Windows desktop and Mac terminology.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-client-desktop-admin",
+      "quote": "Windows | ✅ | 64-bit and 32-bit installers available. |\n| macOS | ✅ | Universal installer supports Intel and Apple silicon.",
       "severity": null,
       "fix": null
     },
     {
       "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "licensing",
-      "claim": "The Teams service description lists chat, meetings and screen sharing as available across Business, Enterprise, GCC, GCC High, DoD and Education plans.",
+      "where": "summary; Why it matters; Risk assessment; controls[0]; rationale: risk",
+      "type": "applicability",
+      "claim": "The existing Meeting chat policy governs whether participants can read and send the meeting-chat messages reached by this entry point.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
-      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |\n| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |\n| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
+      "quote": "The Meeting chat setting controls whether participants in your users' meetings can read and send chat messages.",
       "severity": null,
       "fix": null
     },
     {
       "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence specific to this presenter-toolbar chat entry point.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams presenter toolbar chat feature separate license premium licensing; Teams presenter toolbar chat licensing price meter. Read Teams service description and Present content support page; neither names a separate licence for this control.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "Cost and licensing: Meter",
-      "type": "absence",
-      "claim": "No meter is documented for this feature.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams presenter toolbar chat licensing price meter. Read Teams service description and Present content support page; results on Teams interoperability pricing concern APIs or describe licensed built-in clients, not a meter for this toolbar entry point.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Meeting chat is reached at Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Meeting chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy you want to edit. Go to the Meeting engagement section. Set Meeting chat to your chosen value",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "controls[0].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled turns off meeting chat.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "To turn off meeting chat for users with this assigned policy, run the following command:\nSet-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled",
-      "severity": "minor",
-      "fix": "The cited page supports this call, but the cited cmdlet reference requires LobbyChat Disabled too. Replace the table and controls[0].api call with 'Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled -LobbyChat Disabled' and use https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps as its docs link. Retain the existing note explaining the documentation discrepancy."
-    },
-    {
-      "n": 19,
-      "where": "controls[1].ui; Governance controls table",
-      "type": "admin-path",
-      "claim": "Screen sharing mode is reached at Teams admin center > Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "go to Meetings > Meeting policies. Select the policy that you want to edit. Go to the Content sharing section. Select the settings you want to use. These settings are described in the Screen sharing mode",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "controls[1].api; Governance controls table",
-      "type": "command",
-      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode SingleApplication limits the user to application sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
-      "quote": "[[-Identity] <XdsIdentity>]\n[-ScreenSharingMode <String>]\nSet this to SingleApplication to allow the user to share an application at a given point in time.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[2].ui and controls[2].api; summary; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI setting or automation parameter is documented specifically to show or hide the presenter toolbar's chat entry point.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams presenter toolbar Chat hide disable admin Set-CsTeamsMeetingPolicy button. Read Manage chat, Present content and the cmdlet reference; searched reference text for toolbar and presenter chat. No dedicated entry-point switch or parameter appeared.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 22,
-      "where": "controls[0].note; Scope: Policy dependency; Governance controls",
+      "where": "controls[0].scope; controls[0].note; Scope; Governance controls",
       "type": "applicability",
       "claim": "Meeting chat is a per-user policy.",
       "status": "supported",
@@ -273,8 +190,8 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "controls[0].note; Scope: Policy dependency; Governance controls",
+      "n": 16,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
       "claim": "Meeting chat is also a per-organizer policy.",
       "status": "supported",
@@ -284,8 +201,8 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "controls[0].note; Scope: Policy dependency; Governance controls",
+      "n": 17,
+      "where": "controls[0].note; Scope; Governance controls",
       "type": "applicability",
       "claim": "The Meeting chat policy does not apply to channel meetings.",
       "status": "supported",
@@ -295,32 +212,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "summary; Why it matters; Risk assessment; controls[0].governs; rationale: risk",
-      "type": "applicability",
-      "claim": "The existing Meeting chat setting governs whether participants can read and send messages in the meeting chat opened by the toolbar.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "The Meeting chat setting controls whether participants in your users' meetings can read and send chat messages.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
-      "where": "controls[0].note; Governance controls",
-      "type": "applicability",
-      "claim": "The Meeting chat setting controls chat availability rather than documenting a separate toolbar-button control.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "You can use the -MeetingChatEnabledType parameter in the Set-CsTeamsMeetingPolicy cmdlet to control the availability of meeting chat.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
+      "n": 18,
       "where": "Risk assessment: Data exposure; Governance guidance: Before rollout",
       "type": "behaviour",
-      "claim": "Meeting chat offers On, Off and In-meeting only settings, including variants excluding anonymous users.",
+      "claim": "Meeting chat has on, off and in-meeting-only policy values, including values that exclude anonymous users.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
       "quote": "Set Meeting chat to your chosen value of On for everyone, On for everyone but anonymous users, Off, In-meeting only for everyone, or In-meeting only for everyone but anonymous users.",
@@ -328,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 28,
+      "n": 19,
       "where": "Governance controls: first bullet",
       "type": "behaviour",
-      "claim": "When the Meeting chat policy is Off, organizers cannot override it to turn chat on.",
+      "claim": "When the Meeting chat policy is Off, organizers cannot override it to turn meeting chat on.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
       "quote": "Meeting chat is turned off for all participants; organizers can't use their Allow meeting chat to turn on chat in their meetings. Organizers can't override this setting.",
@@ -339,98 +234,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[1].scope; Governance controls",
-      "type": "applicability",
-      "claim": "Screen sharing mode is a per-user policy.",
+      "n": 20,
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Meeting chat control is in Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Meeting chat.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "This setting is a per-user policy.",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
+      "quote": "go to Meetings > Meeting policies.\n2. Select the policy you want to edit.\n3. Go to the Meeting engagement section.\n4. Set Meeting chat to your chosen value",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[1].governs and note; Risk assessment; Governance guidance",
-      "type": "applicability",
-      "claim": "Screen sharing mode governs desktop and application sharing, allowing administrators to restrict presenters to a single application or disable sharing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "Entire screen | Full desktop sharing and application sharing are allowed in the meeting.\nSingle application | Application sharing is allowed in the meeting.\nNot enabled | Screen sharing and application sharing turned off in the meeting.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "Governance controls: Screen sharing mode bullet",
-      "type": "behaviour",
-      "claim": "Single application functions as Not enabled for users using Teams in a web browser.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
-      "quote": "If your users are using Teams in a web browser and are assigned this value, this setting functions as Not enabled.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
-      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; Open questions",
-      "type": "absence",
-      "claim": "Microsoft has not documented whether chat opened from the presenter toolbar is visible to attendees in an entire-screen share.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8",
-      "quote": "Select Chat to view and participate in a compact view of the meeting chat while you're presenting content. Your audience won't see the chat window in your shared screen.",
-      "severity": "blocker",
-      "fix": "Replace this absence in Why it matters and Risk assessment with 'Microsoft documents that the compact meeting-chat window opened from the presenter toolbar is not visible to the audience in the shared screen.' Cite https://support.microsoft.com/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8. Remove the first Open question. Keep any pilot testing as tenant validation, not as an undocumented product question, and qualify the single-application advice as protection against sharing other windows rather than this compact chat window."
-    },
-    {
-      "n": 33,
-      "where": "Risk assessment: Data exposure",
-      "type": "record",
-      "claim": "The roadmap describes no new data source.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap names no new identity, permission or external access.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The feature takes no action on its own.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Teams presenter toolbar chat while screen sharing chat panel visible shared screen default admin setting licensing. Read roadmap, Present content and Chat in Microsoft Teams meetings; they describe selecting Chat, not an unrestricted absence of autonomous action.",
-      "severity": "major",
-      "fix": "Replace the bullet with 'No autonomous action is described in the roadmap item: it describes a user interface entry point to the meeting chat.'"
-    },
-    {
-      "n": 36,
-      "where": "Governance controls: first bullet; Open questions: second question",
-      "type": "absence",
-      "claim": "Microsoft has not documented how the toolbar entry point itself behaves when the Meeting chat policy is Off.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Teams\" \"presenter toolbar\" \"chat\" \"off\"; \"presenter toolbar\" \"chat\" \"disabled\". Read Manage chat, Present content and Chat in Microsoft Teams meetings; they explain chat access restrictions but not whether this toolbar button disappears.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Governance controls: cmdlet-reference bullet",
+      "n": 21,
+      "where": "controls[0].api; Governance controls table",
       "type": "command",
-      "claim": "The cmdlet reference says MeetingChatEnabledType Disabled also requires LobbyChat disabled due to a feature rollout.",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -MeetingChatEnabledType Disabled -LobbyChat Disabled is a documented command for disabling meeting chat.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Set-CsTeamsMeetingPolicy -Identity Global -MeetingChatEnabledType Disabled -LobbyChat Disabled",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Governance controls: second bullet",
+      "type": "command",
+      "claim": "The cmdlet reference says disabling MeetingChatEnabledType also requires LobbyChat to be disabled because of a feature rollout.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
       "quote": "Due to a new feature rollout, in order to set the value of MeetingChatEnabledType to Disabled, you will need to also set the value of LobbyChat to disabled.",
@@ -438,37 +267,202 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "Governance controls: cmdlet-reference bullet",
+      "n": 23,
+      "where": "controls[1].governs; Risk assessment; Governance guidance",
+      "type": "applicability",
+      "claim": "Screen sharing mode controls whether users can share their entire screen, a single application or neither.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "With this policy, you can control if meeting attendees can share their entire screen or only a single application. ... You can also turn off screen sharing entirely with this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].scope; Governance controls: third bullet",
+      "type": "applicability",
+      "claim": "Screen sharing mode is a per-user policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "This setting is a per-user policy. The setting controls whether a user can share a desktop and window in a Teams meeting.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Governance controls: third bullet",
+      "type": "behaviour",
+      "claim": "For Teams in a web browser, Single application functions as Not enabled.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "If your users are using Teams in a web browser and are assigned this value, this setting functions as Not enabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "Screen sharing mode is in Teams admin center > Meetings > Meeting policies > policy > Content sharing > Screen sharing mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/meeting-policies-content-sharing",
+      "quote": "go to Meetings > Meeting policies.\n2. Select the policy that you want to edit.\n3. Go to the Content sharing section.\n4. Select the settings you want to use. These settings are described in the Screen sharing mode",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsMeetingPolicy -Identity <policy name> -ScreenSharingMode SingleApplication restricts sharing to an application.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
+      "quote": "Determines the mode in which a user can share a screen in calls or meetings. Set this to SingleApplication to allow the user to share an application at a given point in time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Why it matters; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Sharing an entire screen can accidentally expose other content such as an email or open document.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+      "quote": "Sharing the entire screen can be convenient, but it can increase the chances of accidentally sharing inappropriate information such as an email or open document.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[2]; summary; controls[0-1].note; Governance controls; Open questions",
       "type": "absence",
-      "claim": "The meeting-chat management page does not mention the additional LobbyChat Disabled requirement.",
+      "claim": "No admin UI setting or cmdlet parameter is documented for showing or hiding the presenter-toolbar chat entry point as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: MeetingChatEnabledType and LobbyChat in the opened Manage chat in Microsoft Teams meetings page. Its disable example contains only -Identity and -MeetingChatEnabledType Disabled; its lobby section does not state the cmdlet reference's dependency.",
+      "quote": "Searched: \"Teams\" \"presenter toolbar\" \"chat\" policy disable hide; \"presenter\" \"toolbar\" \"Chat\" \"Set-CsTeamsMeetingPolicy\". Read presenter controls, Manage meeting chat, content-sharing policies and the full meeting-policy reference; no entry-point switch found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "The feature's default state is unknown: neither the record nor the documentation explicitly states what happens on arrival.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"presenter toolbar\" \"chat\" \"default\"; Teams presenter toolbar chat entry point policy disable default enabled screen sharing. Read the roadmap, presenter controls and meeting-policy reference; no rollout default for this entry point was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls: first bullet; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not document specifically how the presenter-toolbar entry point behaves when meeting chat is Off.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"presenter toolbar\" \"chat\" disabled meeting chat. Read presenter controls, Manage meeting chat and Chat issues in Teams meeting; the latter discusses meeting Chat icons generally, not this presenter-toolbar entry point.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in the existing Teams entitlement, rather than a separately documented licence for this toolbar option.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists Meetings as available in its Business, Enterprise, GCC, GCC High, DoD and Education plan columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Meetings | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists Chat as available in its Business, Enterprise, GCC, GCC High, DoD and Education plan columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Teams service description lists screen sharing as available in its Business, Enterprise, GCC, GCC High, DoD and Education plan columns.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Screen sharing PowerPoint Audio/Video Desktop | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to presenter chat while screen sharing.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"presenter chat\" license meter pricing; Teams presenter chat while screensharing licensing price meter 467445. Read presenter controls and Teams service description; searched Premium licensing results. No feature-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter is documented specifically for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams\" \"presenter chat\" license meter pricing; Teams presenter chat while screensharing licensing price meter 467445. Read presenter controls, Teams service description and Teams interoperability pricing search excerpts; no feature-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a new route into existing meeting chat, not a new data source.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
       "severity": null,
       "fix": null
     },
     {
       "n": 39,
-      "where": "Why it matters; Governance guidance: single-window advice",
-      "type": "behaviour",
-      "claim": "Sharing an entire screen can accidentally expose other open content, so single-application sharing can reduce that general presentation risk.",
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item names no new identity, permission or external access.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience#manage-which-content-and-video-is-shared-with-attendees",
-      "quote": "Sharing the entire screen can be convenient, but it can increase the chances of accidentally sharing inappropriate information such as an email or open document.",
-      "severity": "minor",
-      "fix": "Cite https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience for the general entire-screen risk, and narrow the advice to other open windows. Do not apply that risk to the toolbar's compact chat window, which Microsoft's support page says is not shared."
+      "source": "roadmap record",
+      "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 40,
-      "where": "Governance guidance: Before rollout, first bullet",
-      "type": "admin-path",
-      "claim": "Teams admin center > Meetings > Meeting policies is the starting page for checking Meeting chat policy values.",
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "No autonomous action is described in the roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "In the left navigation of the Teams admin center, go to Meetings > Meeting policies. Select the policy you want to edit. Go to the Meeting engagement section. Set Meeting chat to your chosen value",
-      "severity": "minor",
-      "fix": "Expand the parenthetical route to 'Teams admin center > Meetings > Meeting policies > policy > Meeting engagement > Meeting chat', matching the existing control row."
+      "source": "roadmap record",
+      "quote": "Enable presenters to more easily access the meeting chat while screensharing by adding an entry point in the presenter toolbar.",
+      "severity": null,
+      "fix": null
     },
     {
       "n": 41,
@@ -483,20 +477,20 @@
     },
     {
       "n": 42,
-      "where": "Why it matters: first sentence",
-      "type": "applicability",
-      "claim": "Opening the same meeting chat through the toolbar does not replace the existing restrictions on who can read it.",
+      "where": "Governance controls: second bullet",
+      "type": "absence",
+      "claim": "Unlike the cmdlet reference, the meeting-chat management page does not mention the requirement to disable LobbyChat when disabling MeetingChatEnabledType.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
-      "quote": "Your policy determines the chat experience during meetings and events, regardless of what's shown and selected in Meeting options.",
+      "source": null,
+      "quote": "Searched: Set-CsTeamsMeetingPolicy MeetingChatEnabledType LobbyChat Disabled ScreenSharingMode SingleApplication. Read Manage chat in Microsoft Teams meetings and the cmdlet's MeetingChatEnabledType section; only the reference states the joint-disable requirement.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-12T14:13:18.446Z",
+    "at": "2026-12-12T19:54:48.394Z",
     "summary": {
-      "links": 5,
+      "links": 8,
       "unreachable": 0,
       "uiPaths": 2,
       "uiPathsWithMissingWords": 0,
@@ -511,6 +505,11 @@
         "status": 200
       },
       {
+        "url": "https://support.microsoft.com/office/share-content-in-microsoft-teams-meetings-fcc2bf59-aecd-4481-8f99-ce55dd836ce8",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
         "ok": true,
         "status": 200
@@ -521,12 +520,22 @@
         "status": 200
       },
       {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-meeting-presentation-experience",
+        "ok": true,
+        "status": 200
+      },
+      {
         "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
         "ok": true,
         "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-client-desktop-admin",
         "ok": true,
         "status": 200
       }
@@ -550,7 +559,7 @@
         "index": 0,
         "side": "api",
         "governs": "Whether participants can read and send meeting chat messages, and when",
-        "docs": "https://learn.microsoft.com/microsoftteams/manage-meeting-chat",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps",
         "reachable": true,
         "token": "Set-CsTeamsMeetingPolicy",
         "found": true
@@ -581,5 +590,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

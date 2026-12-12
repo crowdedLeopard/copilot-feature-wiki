@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "unknown"
 action: "prepare"
 licensing:
   model: "unknown"
@@ -59,19 +59,23 @@ changes:
     note: "New briefing: Teams file open preference extends to classic Outlook, Word, Excel and PowerPoint on Windows, with the Open in Desktop Group Policy setting and its override rule."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: default state is now Not stated; data exposure, autonomy and risk rationale reworded to what the roadmap describes; removed the claim that the change needs no admin action."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 42
-  unconfirmed: 5
+  claims: 50
+  confirmed: 50
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "2b82e32b03a932c2a2d21a2555b4c0ec"
+  attempts: 0
+  hash: "dda6d82390134de6136335769e6bf31b"
 ---
 
 ## What's changing
@@ -84,23 +88,23 @@ The roadmap record lists the item as **Rolling out**, for General Availability a
 
 ## Why it matters
 
-This changes where files open for people who never touched a setting in Outlook or Word. A user who once chose "Teams" or "Browser" for files in Teams may find that a SharePoint link in a classic Outlook email now opens the same way, and the first anyone hears of it is a helpdesk call. Expect the most questions from people who work in the desktop apps and chose a different option in Teams for convenience.
+The roadmap plans to carry the Teams preference into classic Outlook, Word, Excel and PowerPoint, but does not state what happens on arrival. A user who once chose "Teams" or "Browser" for files in Teams may find that a SharePoint link in a classic Outlook email now opens the same way, and the first anyone hears of it is a helpdesk call. Expect the most questions from people who work in the desktop apps and chose a different option in Teams for convenience.
 
 It also matters where the organisation already steers file opening. Microsoft documents an **Open in Desktop** Group Policy setting that makes these links open in the desktop apps by default, and states that a preference the user sets inside the application overrides that policy. Microsoft has not said whether a preference carried over from Teams counts as such a user preference, so organisations that rely on the policy should check behaviour on a test device rather than assume the policy still wins.
 
 ## Risk assessment
 
 **Data exposure**
-- No change to who can reach a file: the preference decides which app opens a OneDrive or SharePoint link, and the file's own permissions still apply.
+- The roadmap describes a change to which app opens cloud-hosted Word, Excel and PowerPoint links; it does not describe changes to file access.
 
 **Security & identity**
 - No new sign-in or permission is described. Organisations that set the Open in Desktop policy to Disabled so that links open in a browser should confirm whether a Teams preference of Desktop app now moves users to the desktop apps.
 
 **Autonomy & actions**
-- No change: the feature acts on a preference the user already set and takes no action of its own.
+- The roadmap describes carrying the user's file open preference into other apps; it does not describe autonomous actions.
 
 **Change & support**
-- Links in classic Outlook, Word, Excel and PowerPoint may open in a different place from before, with no admin action. Microsoft Learn documents no tenant setting to stop the preference carrying over at the time of writing (December 2026), so communication is the main lever.
+- Links in classic Outlook, Word, Excel and PowerPoint may open in a different place from before. Microsoft Learn documents no tenant setting to stop the preference carrying over at the time of writing (December 2026), so communication is the main lever.
 - The **Open in Desktop** Group Policy setting is overridden by a preference the user sets in the application; whether the carried-over Teams preference has the same effect is not documented.
 
 ## Cost and licensing
@@ -159,19 +163,13 @@ The Teams files policy (Set-CsTeamsFilesPolicy) governs file entry points, the c
 - Why does the roadmap record still show Rolling out against a May CY2025 target, and has the rollout reached all Worldwide tenants?
 
 <!-- rationale
-risk: Low. The change alters which app opens a OneDrive or SharePoint file link, not who can open it; file permissions and storage are unchanged.
+risk: Low. The documented change concerns which app opens a cloud-hosted Office file link.
 cost: Low. The only cost the sources show is communication and helpdesk time; licensing specific to this change is not yet published.
 impact: Medium. Windows users who have set a Teams file open preference may see links in classic Outlook, Word, Excel and PowerPoint open somewhere other than before.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters; Risk assessment: Change & support / default: The extension is on by default and changes file opening without administrator action, including for users who never changed an Outlook or Word setting. | Found: Searched: '471000 Teams file open preference extends classic Outlook Word Excel PowerPoint automatically default'. Read roadmap, Open in Desktop and Teams file troubleshooting; none states the extension's rollout default. | Fix: Set defaultState to 'unknown'. Replace the first sentence of Why it matters with 'The roadmap plans to carry the Teams preference into classic Outlook, Word, Excel and PowerPoint, but does not state what happens on arrival.' Remove 'with no admin action' from Change & support.
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The preference extension does not change who can reach or open a file. | Found: Searched: 'Teams file open preference Office desktop browser file permissions storage unchanged'. Read roadmap, Open in Desktop, Teams troubleshooting and Overview of Teams and SharePoint integration; none states that this extension leaves access unchanged. | Fix: Replace the Data exposure bullet with 'The roadmap describes a change to which app opens cloud-hosted Word, Excel and PowerPoint links; it does not describe changes to file access.' Replace the risk rationale with 'Low. The documented change concerns which app opens a cloud-hosted Office file link.'
-- [unsupported, major] Risk assessment: Data exposure; rationale: risk / behaviour: The file's existing permissions remain unchanged and still apply to the extended preference. | Found: Searched: 'Teams file open preference permissions'; 'Teams file open preference Office desktop browser file permissions storage unchanged'. Read Overview of Teams and SharePoint integration, Open in Desktop and Teams file troubleshooting; none states permission preservation for this extension. | Fix: Remove 'and the file's own permissions still apply' from Data exposure and 'file permissions ... are unchanged' from the risk rationale. Use the replacement bullet and rationale given for the unchanged-access claim.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature takes no action of its own. | Found: Searched: 'Teams file open preference extension permissions storage autonomy default on automatically rollout'. Read roadmap, Open in Desktop, Desktop app option missing and relevant TeamsJS excerpts; none states that the extension takes no action of its own. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes carrying the user's file open preference into other apps; it does not describe autonomous actions.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.model / licensing: The licensing model is unknown. | Found: To use Microsoft 365 Apps, your users need the appropriate license. | Fix: Set licensing.model to 'included'. Add to its notes: 'Microsoft 365 Apps requires the appropriate Microsoft 365 Apps licence; no licence specific to the preference extension is published.' Cite https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps and retain the separately documented E3/E5 prerequisite for the Teams Desktop app option. | Source: https://learn.microsoft.com/microsoft-365-apps/licensing-activation/overview-licensing-activation-microsoft-365-apps
-- [unsupported, minor] rationale: risk / behaviour: File storage is unchanged by the preference extension. | Found: Searched: 'Teams file open preference Office desktop browser file permissions storage unchanged'. Read roadmap and Overview of Teams and SharePoint integration; neither states that this extension leaves storage unchanged. | Fix: Remove 'storage are unchanged' from the risk rationale. Replace the rationale with 'Low. The documented change concerns which app opens a cloud-hosted Office file link.'
+- [supported, minor] front matter: licensing.model / licensing: Licensing specific to the extension is unpublished, represented by the unknown licensing model. | Found: Except for joining Teams meetings anonymously, each user in your organization must have a Teams license before they can use Teams. | Fix: Set licensing.model to included. Add 'Teams users require a Teams licence' to licensing.notes and Cost and licensing, citing https://learn.microsoft.com/microsoftteams/user-access and adding that page to sources. Retain the narrower statement that no licence specific to this extension is published and the separately documented Desktop app prerequisites. | Source: https://learn.microsoft.com/microsoftteams/user-access
 -->

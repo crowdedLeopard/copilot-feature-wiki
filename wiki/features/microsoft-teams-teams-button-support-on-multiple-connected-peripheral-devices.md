@@ -4,7 +4,7 @@ slug: "microsoft-teams-teams-button-support-on-multiple-connected-peripheral-dev
 roadmapId: 485714
 topic: "modern-work"
 products: ["Microsoft Teams"]
-summary: "In the Teams desktop app, the Teams button on any connected certified USB headset or speakerphone now responds, with no device to pick in settings. No admin action or licence is documented; tell support staff."
+summary: "In Teams desktop, the Teams button on any connected certified USB headset or speakerphone now responds, with no device to pick in settings. No admin action is documented, and no additional licences are required for certified peripherals; tell support staff."
 status: "rolling-out"
 releasePhase: ["General Availability","Targeted Release"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
@@ -15,7 +15,7 @@ risk: "low"
 cost: "none"
 impact: "low"
 defaultState: "on"
-action: "none"
+action: "prepare"
 licensing:
   model: "included"
   notes: "Comes with Microsoft Teams: the personal peripherals page says no additional licences are required to use certified for Microsoft Teams personal peripherals. Nothing specific to this feature is published."
@@ -51,19 +51,23 @@ changes:
     note: "New briefing: Teams button support across several connected certified USB peripherals, with Bluetooth and VDI limits."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 32 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the summary: Microsoft says no additional licences are required for certified peripherals. Action changed to prepare, as the change arrives and needs service desk and user communication."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 30
+  claims: 35
+  confirmed: 35
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "9e263df5e0b04821362a61ba36f2b7cc"
+  contradicted: 0
+  attempts: 0
+  hash: "d1efd96c0a288f29b842da74047363e4"
 ---
 
 ## What's changing
@@ -145,12 +149,4 @@ Microsoft Learn documents no admin centre setting and no Teams PowerShell parame
 risk: Low. The change only lets a button on hardware users already have act on their own Teams notifications and meetings; Microsoft describes no new data access.
 cost: None. Microsoft's personal peripherals page says no additional licences are required to use certified for Microsoft Teams personal peripherals.
 impact: Low. Only desktop users with more than one certified USB peripheral plugged in at the same time notice a difference.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] summary / licensing: No licence is documented for this feature. | Found: No additional licenses are required to use certified for Microsoft Teams personal peripherals. | Fix: Replace 'No admin action or licence is documented; tell support staff.' with 'No admin action is documented, and no additional licences are required for certified peripherals; tell support staff.' The cited Personal Peripherals page publishes this licensing statement. | Source: https://learn.microsoft.com/microsoftteams/devices/personal-peripherals
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] front matter: action; summary; Governance guidance / consistency: The none action rating fits an arriving change for which the briefing recommends service-desk and user communication. | Found: action: "none"; defaultState: "on"; summary: "tell support staff"; Before rollout: "Tell the service desk"; At rollout: "Add a line to user guidance". | Fix: Set action to 'prepare': the Assessment scales definition uses prepare for an arriving, low-risk and low-cost change needing communication, whereas none means awareness only with nothing to configure or decide.
 -->

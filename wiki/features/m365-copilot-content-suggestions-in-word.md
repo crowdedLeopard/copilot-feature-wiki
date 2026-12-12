@@ -98,16 +98,18 @@ changes:
     note: "Corrected: Microsoft documents that users can hide the Copilot summary; narrowed the missing control and open question to the Suggestions tab, and completed two admin paths."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 36 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 41 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 36
-  confirmed: 36
-  unconfirmed: 0
+  claims: 41
+  confirmed: 40
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "4a52536fa3f959b28988d4507a096b8f"
@@ -198,4 +200,12 @@ No tenant or user setting specifically for the Suggestions tab is documented, an
 risk: Low. The tab works on the document the user already has open and only proposes changes; Purview DLP can stop Copilot processing labelled files in Word.
 cost: Low. Copilot in Word is offered to users without the Microsoft 365 Copilot add-on and in full with it; which tier includes the Suggestions tab is not published.
 impact: Medium. Word on the web users who see the Copilot summary at the top of a document will notice a new tab, but they have to select it to see suggestions.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Cost and licensing / licensing: The DLP control to restrict processing labelled files is included in Microsoft 365 E5/A5 and some Purview and Information Protection plans. | Found: Microsoft 365 E5/A5, Microsoft Purview Suite/EDU/FLW and Microsoft Defender + Purview Suite FLW, Microsoft 365 E5/A5/F5 Information Protection and Governance ... Purview Data Loss Prevention (DLP) to restrict Copilot from processing files and emails ... Included | Fix: After the DLP licensing sentence, add: 'The DLP setup page now also states that the tenant must have an E5 licence to configure the sensitivity-label condition; verify that requirement before relying on the service-description plan table.' Cite https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. The cited service description supports the listed plans, but the changed setup page gives a narrower requirement. | Source: https://learn.microsoft.com/office365/servicedescriptions/microsoft-365-service-descriptions/microsoft-365-tenantlevel-services-licensing-guidance/microsoft-purview-service-description
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Microsoft Purview path is Data Loss Prevention > Policies > + Create policy > Custom > Custom policy > Locations > Microsoft Copilot, Copilot Chat, and Copilot Cowork. | Found: Go to Data Loss Prevention > Policies and select + Create policy. ... Select the Custom template, then Custom policy. ... On the Locations page, set the Microsoft Copilot, Copilot Chat, and Copilot Cowork location to on. | Fix: Keep the printed path and extend controls[1].note with: 'This path enables the policy location; in the policy rule, use Content contains > Sensitivity labels and Prevent Copilot and Cowork from processing content.' The path reaches the correct wizard page but stops before the rule that sets the labelled-file restriction, as documented at https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
+- [unsupported, minor] rationale: risk / behaviour: The tab only proposes changes. | Found: Searched: Copilot Word Suggestions tab default apply suggestions; "Word" "Suggestions tab" "summary". Read roadmap and cited release notes; suggestions are described, but no passage establishes that proposing changes is the tab's only behavior. | Fix: Replace the risk rationale sentence with: 'Low. The roadmap describes content-improvement suggestions for the document the user has open; Purview DLP can stop Copilot processing labelled files in Word.' This preserves the supported facts without asserting undocumented editing behavior.
 -->

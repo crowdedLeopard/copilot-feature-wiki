@@ -83,15 +83,17 @@ changes:
     note: "Corrected the Cloud Policy row's documentation link to the Office for Mac privacy preferences page that lists the setting, and noted that the Copilot effect applies to the most current app versions."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 48 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-02"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -188,4 +190,11 @@ Where both are set, Microsoft says policy settings implemented by using Cloud Po
 risk: Low. The roadmap describes statistics taken from the Word document the user already has open, so no new data source or action is described.
 cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) or the Microsoft 365 Copilot add-on; no licence or meter specific to this feature is published, so the known cost is user communication.
 impact: Medium. Word for Mac users who use Copilot see a new element at the top of their documents; Windows and web users are covered by other roadmap items or release notes.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[0].ui; Governance controls / admin-path: The named content-analysis policy is reached through Customization, Policy Management, a policy configuration, Choose the scope and Configure Settings in the Microsoft 365 Apps admin center. | Found: Under Customization, select Policy Management. On the Policy configurations page, select Create. On the Choose the scope page On the Configure Settings page, select the policies that you want to include in the policy configuration. | Fix: Expand the route in controls[0].ui.path and the rendered table to 'Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content'. The navigation is documented at https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy, already cited; the existing docs link documents the setting's own label and its availability through Cloud Policy. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[1].scope / applicability: Mac preferences have user scope. | Found: Because preferences are user-specific, you need to run the script in the user's context. | Fix: Add https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac to sources to support the Mac preference row's user scope. | Source: https://learn.microsoft.com/microsoft-365-apps/mac/deploy-preferences-for-office-for-mac
 -->

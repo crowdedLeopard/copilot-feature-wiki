@@ -89,15 +89,17 @@ changes:
     note: "Corrected the Cloud Policy path to the documented creation route, qualified when Cloud Policy settings apply, and removed an unsupported checklist step and rationale clause."
   - date: "2026-12-02"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 39 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-02"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
-  confirmed: 39
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,9 +194,9 @@ cost: Low. Copilot in Word comes with Microsoft 365 Copilot (Basic) and, in full
 impact: Medium. Only people using Copilot in Word on Mac would notice.
 -->
 
-<!-- verifier-findings (2026-12-02, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].ui; Governance controls table / admin-path: The printed Cloud Policy creation route reaches Allow the use of connected experiences in Office that analyze content. | Found: You can also use Cloud Policy and these five policy settings: ... Allow the use of connected experiences in Office that analyze content | Fix: Insert 'Start with the basics' after 'Create' in controls[0].ui.path and the rendered table. Full route: Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. The cited overview-cloud-policy page documents the route; the existing Mac privacy docs link correctly documents the final control. | Source: https://learn.microsoft.com/microsoft-365-apps/privacy/mac-privacy-preferences
-- [supported, minor] summary; controls[2]; Governance controls / absence: Microsoft does not document a feature-specific tenant UI switch or automation operation for updating document sections from other files. | Found: Searched: Copilot Word update document sections other files feature admin switch Graph policy; "Word" "sections" "Copilot" "Graph" policy refresh. Opened Configure Microsoft Copilot settings, Mac privacy preferences and Cloud Policy overview; no feature-specific UI or API. | Fix: In the summary, replace 'No Learn page or admin switch for it exists yet' with 'Microsoft Learn does not yet document the feature or a feature-specific admin switch'. Keep controls[2] null: the search confirms a documentation gap, not proof that no switch exists.
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The Microsoft 365 Apps admin center Cloud Policy route reaches Allow the use of connected experiences in Office that analyze content. | Found: On the Start with the basics page, enter a name (required) and a description (optional), then select Next. | Fix: Insert 'Start with the basics' after 'Create' in controls[0].ui.path and the rendered table: Customization > Policy Management > Policy configurations > Create > Start with the basics > Choose the scope > Configure Settings > Allow the use of connected experiences in Office that analyze content. The cited Cloud Policy overview supplies the wizard route; the existing Mac privacy reference supplies the final policy label and remains a valid docs link. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/overview-cloud-policy
+- [supported, minor] controls[2]; summary; Governance controls / absence: Microsoft Learn documents no tenant-wide UI switch or automation operation specifically for updating document sections from other files. | Found: Searched: "Copilot" "Word" "sections" "sources" admin policy Graph settings. Opened Configure Microsoft Copilot settings, Mac privacy preferences, Cloud Policy overview and copilotAdminSetting reference; no feature-specific switch or operation found. | Fix: In the summary, replace 'No Learn page or admin switch for it exists yet' with 'Microsoft Learn does not yet document the feature or a feature-specific admin switch'. Keep controls[2].ui and controls[2].api null; the check establishes a documentation gap, not that no switch exists.
 -->

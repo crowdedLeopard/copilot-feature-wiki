@@ -69,18 +69,20 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 39 statements not yet confirmed"
   - date: "2026-12-05"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 2 of 40 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 2 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-05"
+  status: "held"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 40
+  claims: 41
   confirmed: 38
   unconfirmed: 2
-  contradicted: 0
-  attempts: 0
+  contradicted: 1
+  attempts: 1
   hash: "06af607b062b00af291ab1c656ac7a50"
 ---
 
@@ -164,9 +166,12 @@ cost: Low. No licence or meter specific to this feature is published; it comes w
 impact: Low. The roadmap describes message-list sorting and does not state that existing views change; administrators have no setting to change.
 -->
 
-<!-- verifier-findings (2026-12-05, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring flagged mail to the top of a folder's list alongside other messages. | Found: Searched: Outlook "sort by flag"; "Outlook" "flag due date" "sort". Read roadmap, updated release notes, Flag and Setting Items for Follow-up; no product documentation states the new options' placement of flagged versus unflagged messages. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. In Why it matters, replace the sentence beginning 'People who manage follow-ups' with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
-- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring mail due soonest to the top of a folder's list. | Found: Searched: Outlook "sort by flag"; "Outlook" "flag due date" "sort". Read roadmap, updated release notes, Flag and Setting Items for Follow-up; none states ascending order, earliest-due placement or the handling of messages without due dates for this change. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. In Why it matters, replace the sentence beginning 'People who manage follow-ups' with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
+- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring flagged mail to the top of a folder's list alongside other messages. | Found: Searched: Outlook "sort by flag"; Outlook "flag due date" "sort"; "Change how the message list is displayed in Outlook" flag sort due date earliest. Read roadmap, Outlook and Copilot release notes, Flag and Setting Items for Follow-up; none establishes flagged-versus-unflagged placement. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. Replace the sentence beginning 'People who manage follow-ups' in Why it matters with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
+- [unsupported, major] What's changing: first paragraph; Why it matters / behaviour: The new sort options can bring mail due soonest to the top of a folder's list. | Found: Searched: Outlook "flag due date" "flag start date" sorting; "Change how the message list is displayed in Outlook" flag sort due date earliest. Read roadmap, Outlook and Copilot release notes, Flag and Setting Items for Follow-up; none states earliest-due placement for these options. | Fix: Remove the clause beginning ', so these options let a user' from the first paragraph of What's changing. Replace the sentence beginning 'People who manage follow-ups' in Why it matters with 'Tell users who manage follow-ups with flags about the new sort options once the pilot confirms their client offers them.'
+- [contradicted, blocker] What's changing: second paragraph / absence: Microsoft Learn does not describe this feature yet. | Found: We will also support sorting by Flag Due Date. 1. Open Outlook for Web or Windows. 2. Click the Sort By dropdown above your message list. 3. Select a field like Size or Flag Due Date to see the new column appear. | Fix: Replace 'Microsoft Learn does not describe this feature yet, so what follows is the roadmap's description.' with 'The roadmap item describes these three sort options.' Learn's November 17, 2026 Copilot release notes describe Flag Due Date sorting under related roadmap item 564803, not all three options together. | Source: https://learn.microsoft.com/copilot/improve/release-notes
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters: first paragraph / behaviour: Outlook has an existing search-folder mechanism for its flagged-item To-Do view. | Found: Flagged items don't appear in the To-Do list. For the To-Do issue, right-click the To-Do Search folder, and then select Edit Search Criteria. | Fix: Add https://learn.microsoft.com/troubleshoot/outlook/user-interface/outlook-search-folders-issue-online-mode to sources for the existing flagged-item search-folder mechanism. | Source: https://learn.microsoft.com/troubleshoot/outlook/user-interface/outlook-search-folders-issue-online-mode
 -->
