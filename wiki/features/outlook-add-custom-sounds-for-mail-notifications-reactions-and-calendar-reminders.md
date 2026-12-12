@@ -43,7 +43,7 @@ sources:
   - title: "Create a mailbox policy in Exchange Online for Outlook on the web and the new Outlook for Windows"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy"
     kind: "learn"
-  - title: "Whether a sound plays when a calendar reminder is due, per mailbox (existing setting) (PowerShell)"
+  - title: "Set-MailboxCalendarConfiguration"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps"
     kind: "learn"
 videos: []
@@ -61,7 +61,7 @@ controls:
       kind: "powershell"
       call: "Set-MailboxCalendarConfiguration -Identity <MailboxIdParameter> -ReminderSoundEnabled $false"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps"
-    note: "Organization Management or Recipient Management role group. Users can also change it themselves; Microsoft does not say whether it silences a custom reminder sound."
+    note: "Organization Management or Recipient Management role group. Users can also change it themselves; $false means no sound is played with the reminder."
 confidence: "medium"
 created: "2026-12-12"
 updated: "2026-12-12"
@@ -71,19 +71,23 @@ changes:
     note: "New briefing: custom notification sounds in new Outlook for Windows, with the per-mailbox reminder-sound setting and the absence of an admin switch."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 37 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the reminder-sound statements: Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook, and $false means no sound is played; removed the open question on it."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 36
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "be83e6c445a2685e2a92e39a09e89297"
+  contradicted: 0
+  attempts: 0
+  hash: "0fe33342f6b3bbb140d88b877c600b92"
 ---
 
 ## What's changing
@@ -98,7 +102,7 @@ The roadmap item lists the feature as Rolling out, General Availability, for Des
 
 For a service owner this is a personalisation change, not a governance one. The sound is each user's own choice in Notification settings, and the release note describes no new permission or connection. The practical effect is on the service desk: users who change their sounds and then miss a reminder, or who hear an unfamiliar sound on a colleague's machine, will ask why.
 
-The one interaction worth knowing about is with reminder sounds that administrators already set by script. Exchange Online keeps a per-mailbox reminder-sound preference (ReminderSoundEnabled), and Microsoft Learn does not say whether turning it off also silences a custom reminder sound. If your organisation relies on that setting, test it before assuming it still applies.
+The one interaction worth knowing about is with reminder sounds that administrators already set by script. Exchange Online keeps a per-mailbox reminder-sound preference (ReminderSoundEnabled). Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook for Windows. The parameter controls whether a sound plays with the reminder; $false means no sound is played.
 
 ## Risk assessment
 
@@ -113,7 +117,7 @@ The one interaction worth knowing about is with reminder sounds that administrat
 
 **Change & support**
 - Users who change sounds may miss reminders or not recognise them, and the service desk will need to know the setting exists to help. Microsoft Learn documents no administrator switch for custom sounds at the time of writing (December 2026), so support is by guidance, not by policy.
-- An administrator-set ReminderSoundEnabled value of $false on a mailbox may or may not silence a custom reminder sound; Microsoft has not said.
+- Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook for Windows. The parameter controls whether a sound plays with the reminder; $false means no sound is played.
 
 ## Cost and licensing
 
@@ -149,16 +153,15 @@ The one interaction worth knowing about is with reminder sounds that administrat
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Whether users may add custom notification sounds in new Outlook for Windows</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft Learn documents no admin setting for this at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether a sound plays when a calendar reminder is due, per mailbox (existing setting)</strong><br><small>User</small><br><small class="controls__note">Organization Management or Recipient Management role group. Users can also change it themselves; Microsoft does not say whether it silences a custom reminder sound.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxCalendarConfiguration -Identity &lt;MailboxIdParameter&gt; -ReminderSoundEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a sound plays when a calendar reminder is due, per mailbox (existing setting)</strong><br><small>User</small><br><small class="controls__note">Organization Management or Recipient Management role group. Users can also change it themselves; $false means no sound is played with the reminder.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-MailboxCalendarConfiguration -Identity &lt;MailboxIdParameter&gt; -ReminderSoundEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no tenant or mailbox policy setting for custom notification sounds at the time of writing (December 2026); the Policy Management page for new Outlook for Windows lists none. The per-mailbox ReminderSoundEnabled setting is an existing calendar preference, which users can also change in their own settings, and Microsoft does not say how it interacts with a custom sound. The broader Reminders and notifications feature of an Outlook on the web mailbox policy (see [Create a mailbox policy](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy)) decides whether users receive new email notifications and task and calendar reminders at all; it is not a control over sounds. See [/concepts/outlook-mailbox-policies/](/concepts/outlook-mailbox-policies/).
+Microsoft Learn documents no tenant or mailbox policy setting for custom notification sounds at the time of writing (December 2026); the Policy Management page for new Outlook for Windows lists none. The per-mailbox ReminderSoundEnabled setting is an existing calendar preference, which users can also change in their own settings. Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook for Windows. The parameter controls whether a sound plays with the reminder; $false means no sound is played. The broader Reminders and notifications feature of an Outlook on the web mailbox policy (see [Create a mailbox policy](https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy)) decides whether users receive new email notifications and task and calendar reminders at all; it is not a control over sounds. See [/concepts/outlook-mailbox-policies/](/concepts/outlook-mailbox-policies/).
 
 ## Open questions
 
 - Which audio file types and sizes can users add, and where is the chosen file kept: on the device or with the mailbox? Watch the new Outlook for Windows release notes and Microsoft Support articles.
-- Does setting ReminderSoundEnabled to $false on a mailbox silence a custom reminder sound in new Outlook for Windows?
 - Will Microsoft add an Outlook on the web mailbox policy setting to allow or block custom notification sounds? Watch the Set-OwaMailboxPolicy reference.
 - Does the feature reach Outlook on the web as well as new Outlook for Windows? The roadmap item lists Desktop only.
 
@@ -166,10 +169,4 @@ Microsoft Learn documents no tenant or mailbox policy setting for custom notific
 risk: Low. It is a personal sound choice in each user's Notification settings; Microsoft describes no new data access, permission or action on mail or calendar items.
 cost: Low. New Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps; no separate licence or meter is published for custom sounds, so the only known cost is service desk time.
 impact: Low. Only users who choose to add a custom sound hear any difference; administrators and the service desk may field questions about it.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment; Governance controls; Open questions; controls[1].note / absence: Microsoft has not said whether the existing ReminderSoundEnabled setting silences a custom calendar reminder sound in new Outlook. | Found: The ReminderSoundEnabled parameter specifies whether a sound is played along with the reminder. Valid values are: $true: A sound is played with the reminder. This value is the default. $false: No sound is played with the reminder. | Fix: Replace the repeated claims that reminder-sound control may not apply with: 'Microsoft maps ReminderSoundEnabled to calendar reminders in new Outlook for Windows. The parameter controls whether a sound plays with the reminder; $false means no sound is played.' The mapping is at https://learn.microsoft.com/troubleshoot/outlook/installation/map-classic-outlook-policies-to-new-outlook and the value is documented at https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps. Remove the corresponding Open questions bullet. In controls[1].note and the rendered table note, retain the role and user-setting statements but replace the final uncertainty clause with '$false means no sound is played with the reminder.' Pilot advice may remain as advice, not as a claim that the documented control's reach is unknown. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxcalendarconfiguration?view=exchange-ps
 -->

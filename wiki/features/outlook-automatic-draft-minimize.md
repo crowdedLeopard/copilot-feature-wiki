@@ -54,19 +54,23 @@ changes:
     note: "New briefing: automatic draft minimising in Outlook for iOS and Android, with licensing from the app FAQ and no documented admin setting."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 41 statements contradicted, 5 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected unsupported statements: the admin setting, meter and separate licence are now described as not documented, and the sending and sharing assurance is removed."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 36
-  unconfirmed: 5
-  contradicted: 0
-  attempts: 1
-  hash: "1f78ad928e2608663085d81d2f80118a"
+  claims: 38
+  confirmed: 37
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "b65d64259b204a8b7fcb30edf8416aa5"
 ---
 
 ## What's changing
@@ -81,7 +85,7 @@ The roadmap item is **Rolling out**, release phase General Availability, with a 
 
 This is a small change to a habit. Users who expect a closed draft to be gone will instead see it waiting behind a button in the message list. Expect a few helpdesk questions along the lines of "where did my draft go" or "what is this button", mostly from people who do not read app update notes.
 
-If nobody acts, the behaviour arrives with the app update: the release notes say features roll out over a period of time and "it will roll out to you eventually". There is nothing to configure, so the work is a short note to users and a line in the helpdesk knowledge base.
+If nobody acts, the behaviour arrives with the app update: the release notes say features roll out over a period of time and "it will roll out to you eventually". No admin setting for automatic draft minimising is documented at the time of writing (December 2026), so the work is a short note to users and a line in the helpdesk knowledge base.
 
 ## Risk assessment
 
@@ -92,7 +96,7 @@ If nobody acts, the behaviour arrives with the app update: the release notes say
 - No change: the roadmap item describes no new sign-in, permission or connection.
 
 **Autonomy & actions**
-- No change: the app minimises the draft; nothing is sent or shared without the user.
+- No change described: the roadmap item describes minimising and reopening a draft, not sending or sharing it.
 
 **Change & support**
 - A draft that seems to vanish on close, and a new button in the message list, are the likely sources of user questions. Microsoft Learn documents no setting to turn the behaviour off (see Governance controls), so the response is communication, not configuration.
@@ -101,7 +105,7 @@ If nobody acts, the behaviour arrives with the app update: the release notes say
 
 No separate licence is described for this feature; it is part of the Outlook for iOS and Android app. According to the Outlook for iOS and Android in Exchange Online FAQ, the app is free for consumer use, while commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications (Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3 or E5, or the Government and Education versions). Users with Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic or an Exchange Online licence alone may use the app on devices with integrated screens of 10.1 inches diagonally or less. Microsoft publishes nothing on licensing specific to this feature.
 
-There is no meter. The indirect cost is the time to brief users and the helpdesk.
+No meter is documented for this feature at the time of writing (December 2026). The indirect cost is the time to brief users and the helpdesk.
 
 ## Scope
 
@@ -145,16 +149,12 @@ Microsoft Learn documents no admin setting and no Outlook for iOS and Android ap
 
 <!-- rationale
 risk: Low. The change is to how the app closes and reopens a draft the user is already writing; the roadmap item describes no new data access, sharing or automated action.
-cost: Low. No separate licence: commercial use of Outlook for iOS and Android already requires a qualifying Microsoft 365 or Office 365 subscription. The only cost is telling users and the helpdesk.
+cost: Low. No separate licence is documented for this feature at the time of writing (December 2026); commercial use of Outlook for iOS and Android already requires a qualifying Microsoft 365 or Office 365 subscription. Plan for time to brief users and the helpdesk.
 impact: Medium. Everyone who writes email in Outlook for iOS or Android sees closing a draft behave differently and a new button in the message list; desktop and web Outlook are not part of this roadmap item.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] Why it matters / absence: There is nothing to configure for automatic draft minimising. | Found: Searched: Outlook iOS Android automatic draft minimize close admin setting configuration key Set-AppConfigPolicy Exchange PowerShell. Opened Outlook app configuration and Set-OrganizationConfig references; silence establishes no documented control, not that none exists. | Fix: Replace 'There is nothing to configure' with 'No admin setting for automatic draft minimising is documented at the time of writing (December 2026)'.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is sent without the user. | Found: Searched: Outlook mobile automatic draft minimize sending sharing without user action. Opened mobile release notes, FAQ and architecture overview; none explicitly states the claimed sending guarantee for automatic draft minimising. | Fix: Replace the Autonomy & actions bullet with 'No change described: the roadmap item describes minimising and reopening a draft, not sending or sharing it.' This also removes the unsupported sharing guarantee.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing is shared without the user. | Found: Searched: Outlook mobile automatic draft minimize sending sharing without user action. Opened mobile release notes, FAQ and architecture overview; none explicitly states the claimed sharing guarantee for automatic draft minimising. | Fix: Replace the Autonomy & actions bullet with 'No change described: the roadmap item describes minimising and reopening a draft, not sending or sharing it.' This also removes the unsupported sending guarantee.
-- [unsupported, blocker] Cost and licensing: 'There is no meter'; rationale: cost: 'The only cost' / cost: There is no meter, so the feature's only cost is briefing users and the helpdesk. | Found: Searched: Outlook mobile automatic draft minimize licensing price meter automatic close draft build; "Outlook" "Automatic Draft Minimize" "license" "meter". Opened Outlook mobile FAQ and release notes; neither states that this feature is unmetered. | Fix: Replace 'There is no meter' with 'No meter is documented for this feature at the time of writing (December 2026)'. Replace 'The only cost is telling users and the helpdesk' in the cost rationale with 'Plan for time to brief users and the helpdesk'.
-- [unsupported, blocker] rationale: cost / licensing: No separate licence is required for automatic draft minimising. | Found: Searched: Outlook mobile automatic draft minimize licensing price meter automatic close draft build; "Outlook" "Automatic Draft Minimize" "license" "meter". Opened Outlook mobile FAQ and release notes; general app licensing is stated, but no express no-additional-licence assurance. | Fix: Replace 'No separate licence:' in the cost rationale with 'No separate licence is documented for this feature at the time of writing (December 2026);'. Keep licensing.model as included under the FAQ's general product requirements.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: The medium impact rating fits a change that automatically alters how mobile users close drafts. | Found: impact: "medium"; defaultState: "on"; "Everyone who writes email in Outlook for iOS or Android sees closing a draft behave differently". The assessment scale defines high impact as "most users, or a change to default behaviour". | Fix: Set impact to high and replace the impact rationale with: "High. Automatic minimising changes the default behaviour when Outlook for iOS or Android users close a draft; desktop and web Outlook are not part of this roadmap item."
 -->

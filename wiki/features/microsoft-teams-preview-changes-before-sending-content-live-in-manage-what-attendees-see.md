@@ -79,19 +79,23 @@ changes:
     note: "New briefing: the On with preview mode for Manage what attendees see in town halls, its licensing category and the absence of an admin control."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 45 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Removed the open question asking whether attendees can hear unmuted off-screen presenters; Microsoft's support article says they can until the presenter mutes."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 52 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 52
+  confirmed: 52
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "cd0a815a8b018b7d1e2ff939e2df2afc"
+  contradicted: 0
+  attempts: 0
+  hash: "d5c74edd7a28c73a67d3ef3c9e27d124"
 ---
 
 ## What's changing
@@ -173,7 +177,6 @@ Microsoft documents no tenant or policy setting for Manage what attendees see or
 
 ## Open questions
 
-- Does audio from an unmuted presenter in **Preview** reach attendees, or only other producers? The support article says it can be heard without saying by whom.
 - Which US Government plans in GCC High and DoD include Manage what attendees see? Watch the Teams events licensing overview.
 - Is **On with preview** available in Teams on the web, given the roadmap lists Desktop only? Watch the support article.
 - Will Microsoft add an events policy setting for Manage what attendees see or its preview mode? Watch Plan for Teams events and Message center.
@@ -182,10 +185,4 @@ Microsoft documents no tenant or policy setting for Manage what attendees see or
 risk: Low. The preview mode applies only when an organiser picks On with preview for a town hall, and nothing reaches attendees until a producer selects Send live; the one caveat is that unmuted presenters in Preview can be heard while off screen.
 cost: Low. Manage what attendees see sits in Microsoft's Advanced event features licence category (Office 365 E1, E3, E5; Microsoft 365 E3, E5, E7 among others); no separate price for the preview mode is published, so the known cost is producer briefing time.
 impact: Low. Only town hall organisers, co-organisers and presenters with control of production tools notice it, and only when they choose On with preview; attendees see fewer on-screen transitions.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Open questions: presenter audio / absence: The support article does not say whether attendees can hear an unmuted off-screen presenter. | Found: When you bring presenters off screen, their mics won't be muted automatically. Attendees will still be able to hear them until they mute themselves manually. | Fix: Remove the first Open questions bullet about who can hear unmuted presenters. The cited article explicitly states that attendees can still hear off-screen presenters until they mute themselves; retain the existing instruction to keep queued presenters muted. | Source: https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16
 -->

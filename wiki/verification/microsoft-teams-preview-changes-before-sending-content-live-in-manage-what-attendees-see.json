@@ -2,39 +2,44 @@
   "slug": "microsoft-teams-preview-changes-before-sending-content-live-in-manage-what-attendees-see",
   "roadmapId": 500871,
   "title": "Microsoft Teams: preview attendee view changes before sending them live in town halls",
-  "status": "held",
+  "status": "verified",
   "date": "2026-12-12",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-12",
-    "reasons": [
-      "1 blocking finding (claim 43)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 44,
+    "claims": 52,
+    "confirmed": 52,
     "unconfirmed": 0,
-    "contradicted": 1,
-    "blocker": 1,
+    "contradicted": 0,
+    "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The controls, licensing descriptions and roadmap facts are supported. The audio open question needs correction: Microsoft's cited article explicitly says attendees can still hear off-screen presenters until they mute themselves, so the page should not leave that exposure unresolved.",
+  "summary": "The briefing passes: its roadmap facts, preview workflow, licensing category and events policy controls are supported by the sources checked. It correctly warns that unmuted off-screen presenters remain audible and distinguishes the organiser's preview option from administrative controls over town halls.",
   "claims": [
     {
       "n": 1,
-      "where": "What's changing; title",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The roadmap describes an enhancement allowing organisers and presenters to preview screen changes before sending them live.",
+      "claim": "This roadmap item concerns Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap describes an enhancement letting organisers and presenters preview on-screen and off-screen changes before sending them live.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "An enhancement to the 'Manage what attendees see' feature allows organizers and presenters to preview changes to what is going to be displayed on or off the screen before sending the changes live to attendees.",
@@ -42,10 +47,10 @@
       "fix": null
     },
     {
-      "n": 2,
-      "where": "What's changing; Scope: Out of scope; Risk assessment",
+      "n": 3,
+      "where": "What's changing; Risk assessment; Scope: Out of scope",
       "type": "record",
-      "claim": "The roadmap states that this capability is only available for town halls, not meetings or webinars.",
+      "claim": "The roadmap limits this capability to town halls, rather than meetings or webinars.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "This capability is only available for Town hall.",
@@ -53,7 +58,7 @@
       "fix": null
     },
     {
-      "n": 3,
+      "n": 4,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -64,7 +69,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 5,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -75,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2025.",
@@ -86,18 +91,18 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope; Cost and licensing",
+      "n": 7,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap lists GCC High and DoD.",
+      "claim": "The roadmap record supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 7,
+      "n": 8,
       "where": "front matter: platforms; What's changing; Scope; Open questions",
       "type": "record",
       "claim": "Desktop is the only platform listed in the roadmap record.",
@@ -108,40 +113,51 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: previewDate",
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Cost and licensing; Scope",
       "type": "record",
-      "claim": "The roadmap gives no preview date.",
+      "claim": "The roadmap lists GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "summary; What's changing; rationale: impact",
-      "type": "behaviour",
-      "claim": "Preview lets producers arrange presenter videos and shared content without showing attendees each intermediate change.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. This allows for smoother, more polished transitions from attendees' perspectives.",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 10,
-      "where": "summary; What's changing; Risk assessment: Autonomy; rationale: risk",
-      "type": "behaviour",
-      "claim": "Selecting Send live moves the queued visual arrangement to the live feed.",
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-09-22T23:00:43.",
       "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "When the preview is ready, select Send live. ... The arrangement moves to Live.",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-09-22T23:00:43\"",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
+      "where": "summary; What's changing; Risk assessment",
+      "type": "behaviour",
+      "claim": "The Preview feed lets producers privately arrange presenter videos and shared content without showing attendees each change.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "behaviour",
+      "claim": "Selecting Send live sends the queued visual arrangement to attendees together.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "When the preview is ready, select Send live. ... The arrangement moves to Live. The Live feed shows what attendees are currently seeing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "The Live feed shows what attendees are currently seeing.",
@@ -152,7 +168,18 @@
       "fix": null
     },
     {
-      "n": 12,
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "On with preview is the third documented choice for a town hall's Manage what attendees see option.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Under Manage what attendees see, choose: ... Off ... On (default) ... On with preview to queue up presenters to go on and off screen, before attendees see the changes live.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing; Why it matters; Governance guidance",
       "type": "default",
       "claim": "On, rather than On with preview, is the default town hall mode.",
@@ -163,7 +190,7 @@
       "fix": null
     },
     {
-      "n": 13,
+      "n": 16,
       "where": "What's changing",
       "type": "behaviour",
       "claim": "In On mode, attendees see Manage screen changes live.",
@@ -174,21 +201,10 @@
       "fix": null
     },
     {
-      "n": 14,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "On with preview is the third town hall Manage what attendees see option.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "1. Off to turn this setting off completely. 2. On (default) ... 3. On with preview to queue up presenters to go on and off screen, before attendees see the changes live.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
+      "n": 17,
       "where": "What's changing; controls[0].note; Governance guidance",
       "type": "admin-path",
-      "claim": "When creating or editing a town hall, the organiser selects All options > Production tools > Manage what attendees see > On with preview.",
+      "claim": "When creating or editing a town hall, the organiser selects On with preview under All options > Production tools in Manage what attendees see.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "When you create or edit a town hall meeting, under Set up experience and options, select All options > Production tools. ... Under Manage what attendees see, select On with preview.",
@@ -196,10 +212,10 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope: Who uses it; Risk assessment: Security & identity",
+      "n": 18,
+      "where": "What's changing; Risk assessment: Security & identity; Scope; rationale: impact",
       "type": "role",
-      "claim": "Only organisers, co-organisers or presenters with control of production tools can manage attendee view with preview.",
+      "claim": "Only organisers, co-organisers or presenters with control of production tools can manage what attendees see with preview.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
       "quote": "Only specific organizers, co-organizers, or presenters with control of production tools can manage what attendees see. ... Only people with control of production tools can manage what attendees see with preview.",
@@ -207,10 +223,10 @@
       "fix": null
     },
     {
-      "n": 17,
+      "n": 19,
       "where": "Risk assessment: Security & identity",
       "type": "role",
-      "claim": "Organisers choose which eligible people have control of production tools.",
+      "claim": "The organiser chooses which organisers, co-organisers or presenters control production tools.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/plan-events",
       "quote": "Organizers can choose specific organizers, co-organizers, or presenters who can control production tools can start the event, manage what attendees see, and end the event.",
@@ -218,7 +234,40 @@
       "fix": null
     },
     {
-      "n": 18,
+      "n": 20,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "Plan for Teams events lists No control for admins over who has control of production tools.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
+      "quote": "Who has control of production tools | No control. | Organizers can choose specific organizers, co-organizers, or presenters",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance guidance; rationale: risk",
+      "type": "behaviour",
+      "claim": "Audio from unmuted presenters in Preview can be heard while they are off screen.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Audio from unmuted presenters in Preview can be heard even while they're off screen.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure; Governance guidance: After rollout",
+      "type": "behaviour",
+      "claim": "Taking presenters off screen does not mute them; they remain audible until they mute manually.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "When you bring presenters off screen, their mics won't be muted automatically. Attendees will still be able to hear them until they mute themselves manually.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
       "where": "Why it matters; Risk assessment: Change & support; Governance guidance",
       "type": "behaviour",
       "claim": "Producers cannot see what other producers are queueing in Preview.",
@@ -229,7 +278,7 @@
       "fix": null
     },
     {
-      "n": 19,
+      "n": 24,
       "where": "Risk assessment: Change & support",
       "type": "behaviour",
       "claim": "Microsoft advises producers to communicate about who is arranging which scenes.",
@@ -240,54 +289,21 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "Unmuted presenters in Preview can be heard even while off screen.",
-      "status": "supported",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "Audio from unmuted presenters in Preview can be heard even while they're off screen.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
-      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "n": 25,
+      "where": "controls[0]; summary; Why it matters; Risk assessment: Data exposure; Governance controls",
       "type": "absence",
-      "claim": "Microsoft documents no admin UI or policy/API switch for Manage what attendees see or its town hall preview mode.",
+      "claim": "Microsoft documents no tenant admin UI or policy API control specifically for Manage what attendees see or its town hall preview mode.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Teams Manage what attendees see preview admin policy Set-CsTeamsMeetingPolicy control; opened plan-events, set-up-events, Set-CsTeamsEventsPolicy and the support article. Plan-events says No control.; no preview policy parameter was found.",
+      "quote": "Searched: \"Manage what attendees see\" \"preview\" \"policy\"; Teams town hall \"Preview\" \"mute\" admin policy. Opened plan-events (Admins: No control.), set-up-events, Set-CsTeamsEventsPolicy syntax and the support article; no preview-specific admin switch found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "Plan for Teams events lists no admin control over who has control of production tools.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/plan-events",
-      "quote": "Who has control of production tools | No control. | Organizers can choose specific organizers, co-organizers, or presenters",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Governance controls",
-      "type": "absence",
-      "claim": "The Set-CsTeamsEventsPolicy syntax has no parameter for Manage what attendees see or preview mode.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Set-CsTeamsEventsPolicy reference syntax and parameters for preview, production and Manage what attendees see; read the complete syntax. It lists AllowTownhalls and TownhallEventAttendeeAccess but no control for the preview mode.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[1].ui; Governance guidance: Before rollout",
+      "n": 26,
+      "where": "controls[1].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
-      "claim": "The creation control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
+      "claim": "The scheduling control is at Teams admin center > Meetings > Events policies > policy > Events optimized for a large audience.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "In the left navigation of the Teams admin center, go to Meetings > Events policies. ... Select an existing policy or create a new one. ... turn the Events optimized for a large audience toggle On or Off.",
@@ -295,10 +311,10 @@
       "fix": null
     },
     {
-      "n": 25,
-      "where": "controls[1].api",
+      "n": 27,
+      "where": "controls[1].api; Governance controls table",
       "type": "command",
-      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy from creating large-audience events.",
+      "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled prevents organisers with that policy from creating events optimised for large audiences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "To prevent organizers with this policy from creating events optimized for large audiences, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -AllowTownhalls Disabled",
@@ -306,19 +322,41 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "controls[1].note; Scope: Prerequisite",
+      "n": 28,
+      "where": "controls[1].note; Scope: Prerequisite; Governance controls table",
       "type": "default",
-      "claim": "Events optimized for a large audience is On/Enabled by default.",
+      "claim": "Events optimized for a large audience is On or Enabled by default.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Events up to 1k attendees setting | Events optimized for a large audience setting ... On/Enabled(Default) | On/Enabled(Default)",
+      "quote": "Events optimized for a large audience setting ... On/Enabled(Default)",
       "severity": null,
       "fix": null
     },
     {
-      "n": 27,
-      "where": "controls[2].ui; Governance guidance: Before rollout",
+      "n": 29,
+      "where": "controls[1].scope; controls[2].scope; Scope: Prerequisite; Governance guidance",
+      "type": "applicability",
+      "claim": "Events policies apply to users and govern the events those organisers create.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Controls whether users with this policy can create events optimized for large audiences, such as town halls. ... Controls who can attend events optimized for large audiences (such as town halls) created by organizers with this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "AllowTownhalls governs large-audience events such as town halls as a whole, not their preview mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
+      "quote": "Events optimized for a large audience (On,Off) | -AllowTownhalls (Enabled,Disabled) | Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].ui; Governance controls table; Governance guidance: Before rollout",
       "type": "admin-path",
       "claim": "The attendance control is at Teams admin center > Meetings > Events policies > policy > Who can attend events optimized for a large audience.",
       "status": "supported",
@@ -328,21 +366,21 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "controls[2].api",
+      "n": 32,
+      "where": "controls[2].api; Governance controls table",
       "type": "command",
       "claim": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests restricts attendance to the organisation and guests.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
+      "quote": "To only allow users in your organization and guests to attend events optimized for large audiences created by organizers with this policy, run the following command: Set-CsTeamsEventsPolicy -Identity <policy name> -TownhallEventAttendeeAccess EveryoneInOrganizationAndGuests",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "controls[2].note; Risk assessment: Data exposure",
+      "n": 33,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
       "type": "default",
-      "claim": "The large-audience attendance setting defaults to Everyone.",
+      "claim": "Who can attend events optimized for a large audience defaults to Everyone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "By default, both settings are set to Everyone. When users with this policy create events with up to 1,000 attendees or events optimized for large audiences, any user can attend.",
@@ -350,32 +388,21 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "controls[2].note; Risk assessment: Data exposure",
+      "n": 34,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance guidance",
       "type": "applicability",
-      "claim": "The attendance policy governs who can attend town halls created by organisers assigned that policy.",
+      "claim": "Who can attend events optimized for a large audience governs who may attend the town hall receiving the live feed.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Controls who can attend events optimized for large audiences (such as town halls) created by organizers with this policy.",
+      "quote": "Who can attend events optimized for a large audience ... Controls who can attend events optimized for large audiences (such as town halls) created by organizers with this policy.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
-      "where": "controls[1].note; Scope: Prerequisite; Governance controls",
-      "type": "applicability",
-      "claim": "AllowTownhalls governs whether assigned organisers can create town halls as a whole, not their preview mode.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
-      "quote": "Events optimized for a large audience (On,Off) | -AllowTownhalls (Enabled,Disabled) | Controls whether users with this policy can create events optimized for large audiences, such as town halls.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 32,
+      "n": 35,
       "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Turning the creation setting Off after scheduling prevents the user from running or starting the event.",
+      "claim": "Turning the scheduling control Off after an event is scheduled prevents the user from running or starting it.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/set-up-events",
       "quote": "If you change the value to Off after a user schedules an event, they can't run or start the event.",
@@ -383,7 +410,7 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 36,
       "where": "Governance controls",
       "type": "behaviour",
       "claim": "The Set-CsTeamsEventsPolicy reference says the policy is still in preview.",
@@ -394,10 +421,21 @@
       "fix": null
     },
     {
-      "n": 34,
-      "where": "front matter: licensing.model; Cost and licensing; Scope: Licence; rationale: cost",
+      "n": 37,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The Set-CsTeamsEventsPolicy syntax has no parameter for Manage what attendees see or its preview mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Manage what attendees see\" \"preview\" \"policy\". Read the full Default syntax on learn.microsoft.com/powershell/module/teams/set-csteamseventspolicy; no attendee-view or preview-mode parameter is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; Scope",
       "type": "licensing",
-      "claim": "Manage what attendees see is included in the Advanced event features licence category.",
+      "claim": "Manage what attendees see is included in the documented Advanced event features licences.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. ... Manage what attendees see",
@@ -405,8 +443,8 @@
       "fix": null
     },
     {
-      "n": 35,
-      "where": "Cost and licensing",
+      "n": 39,
+      "where": "Cost and licensing: Licence; Scope: Licence",
       "type": "licensing",
       "claim": "Event capabilities depend on the organiser's licence.",
       "status": "supported",
@@ -416,10 +454,21 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 40,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
       "type": "licensing",
-      "claim": "The Advanced event features category lists Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7 as Enterprise licences.",
+      "claim": "The licensing overview classifies Manage what attendees see as an Advanced event feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Advanced event features ... Manage what attendees see | Organizers can decide who to spotlight during an event while others are hidden from view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The Enterprise licences in the Advanced event features category are Office 365 E1, E3, E5 and Microsoft 365 E3, E5, E7.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Enterprise | Not applicable | Office 365 E1, E3, E5Microsoft 365 E3, E5, E7",
@@ -427,10 +476,10 @@
       "fix": null
     },
     {
-      "n": 37,
-      "where": "Cost and licensing",
+      "n": 42,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "The category also lists Office 365 and Microsoft 365 A3 and A5 for Faculty.",
+      "claim": "The EDU licences in the Advanced category are Office 365 and Microsoft 365 A3 and A5 for Faculty.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Office 365 A3 for Faculty, A5 for FacultyMicrosoft 365 A3 for Faculty, A5 for Faculty",
@@ -438,10 +487,10 @@
       "fix": null
     },
     {
-      "n": 38,
-      "where": "front matter: licensing.notes; Cost and licensing",
+      "n": 43,
+      "where": "Cost and licensing: Licence; front matter: licensing.notes",
       "type": "licensing",
-      "claim": "Teams Premium Legacy is listed in the Advanced event features category.",
+      "claim": "Teams Premium Legacy is also listed in the Advanced event features category.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Other | Microsoft Teams ExploratoryMicrosoft Teams TrialMicrosoft Teams Essentials | Teams Premium Legacy",
@@ -449,10 +498,10 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "Cost and licensing",
+      "n": 44,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Teams Premium licences purchased before April 1, 2026 retain previously included features until those licences expire.",
+      "claim": "Teams Premium licences purchased before April 1, 2026 retain their previously included features until those licences expire.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
       "quote": "Customers who purchased Teams Premium licenses before April 1, 2026 will continue to have access to all the previously included Teams Premium features and product experiences included with these licenses until they expire.",
@@ -460,74 +509,96 @@
       "fix": null
     },
     {
-      "n": 40,
-      "where": "Cost and licensing",
+      "n": 45,
+      "where": "Cost and licensing: Licence",
       "type": "licensing",
       "claim": "Teams Premium licences purchased after April 2026 do not directly provide these event capabilities.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
-      "quote": "Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities.",
+      "quote": "Teams Premium licenses purchased after April 2026 don't directly provide access to these capabilities. To access the full set of Teams events features, users must have a license from the Advanced event features category.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "n": 46,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "absence",
-      "claim": "Microsoft publishes no licence or price specific to preview mode, separate from Manage what attendees see.",
+      "claim": "Microsoft publishes no licence requirement specific to On with preview separately from Manage what attendees see.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"town hall\" \"preview\" \"license\" \"Send live\"; Teams town hall preview mode licensing GCC High DoD Advanced event features government plans. Opened events-licensing and the feature support article; neither names a preview-specific licence or price.",
+      "quote": "Searched: \"On with preview\" licensing price; Teams town hall preview Send live separate license pricing. Opened the support article and events-licensing; licensing names Manage what attendees see but no separate preview-mode entitlement.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
+      "n": 47,
+      "where": "Cost and licensing: US Government clouds",
+      "type": "absence",
+      "claim": "The Teams events licensing overview's category table names no US Government plans.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Advanced event features\" \"Government\" licenses. Read the complete category table at learn.microsoft.com/microsoftteams/events-licensing: SMB, Frontline, Enterprise, EDU and Other; no Government plan names appear.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
       "where": "Cost and licensing: US Government clouds; Open questions",
       "type": "absence",
-      "claim": "The licensing overview does not name US Government plans, and which GCC High and DoD plans carry Advanced event features remains unpublished.",
+      "claim": "Which GCC High and DoD government plans carry Advanced event features is not yet published in the documentation found.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"Manage what attendees see\" \"GCC High\" license; Teams town hall preview mode licensing GCC High DoD Advanced event features government plans. Opened events-licensing and Teams service description; neither maps government plans to Advanced event features.",
+      "quote": "Searched: \"Manage what attendees see\" \"GCC High\" license; \"Advanced event features\" \"Government\" licenses. Read events-licensing and government service-description search excerpts; none maps GCC High or DoD plans to this feature category.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
-      "where": "Open questions: presenter audio",
+      "n": 49,
+      "where": "rationale: cost",
       "type": "absence",
-      "claim": "The support article does not say whether attendees can hear an unmuted off-screen presenter.",
-      "status": "contradicted",
-      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "When you bring presenters off screen, their mics won't be muted automatically. Attendees will still be able to hear them until they mute themselves manually.",
-      "severity": "blocker",
-      "fix": "Remove the first Open questions bullet about who can hear unmuted presenters. The cited article explicitly states that attendees can still hear off-screen presenters until they mute themselves; retain the existing instruction to keep queued presenters muted."
+      "claim": "Microsoft publishes no separate price for the preview mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"On with preview\" licensing price; Teams town hall preview Send live separate license pricing. Opened the support article and events-licensing and read eCDN pricing search excerpts; none states a separate preview-mode price.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 44,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: risk",
+      "n": 50,
+      "where": "front matter: defaultState; Why it matters; summary; rationale: risk",
       "type": "default",
-      "claim": "Preview mode is user-opt-in: the organiser chooses it per event rather than it replacing the default automatically.",
+      "claim": "The preview enhancement is user-opt-in: the event organiser chooses On with preview rather than receiving it as the default mode.",
       "status": "supported",
       "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
-      "quote": "On (default) to bring presenters on and off screen during the event. ... Under Manage what attendees see, select On with preview.",
+      "quote": "On (default) ... On with preview to queue up presenters ... When you create or edit a town hall meeting ... Under Manage what attendees see, select On with preview.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 45,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "Microsoft documents no admin control specifically isolating audio from off-screen Preview presenters.",
+      "n": 51,
+      "where": "rationale: impact",
+      "type": "behaviour",
+      "claim": "Preview avoids showing attendees each staging change and enables smoother on-screen transitions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Teams town hall preview admin mute presenters policy production tools preview. Opened plan-events, meeting-policies-audio-and-video and the feature support article; no preview-audio isolation setting is documented. Mode for IP audio is unavailable in GCC High and DoD.",
+      "source": "https://support.microsoft.com/office/manage-what-attendees-see-in-teams-meetings-19bfd690-8122-49f4-bc04-c2c5f69b4e16",
+      "quote": "Use Preview to arrange presenter videos and shared content without showing attendees each change as you make it. This allows for smoother, more polished transitions from attendees' perspectives.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "front matter: cost; Cost and licensing: Indirect costs; rationale: cost",
+      "type": "cost",
+      "claim": "The low cost rating reflects briefing and rehearsal time for an option within the documented licensed feature, rather than a documented separate preview-mode purchase.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/events-licensing",
+      "quote": "Organizers with a license in the Advanced event features category have all foundational event capabilities plus the following advanced event features. ... Manage what attendees see",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-12T10:49:50.595Z",
+    "at": "2026-12-12T14:13:19.152Z",
     "summary": {
       "links": 6,
       "unreachable": 0,
@@ -617,5 +688,12 @@
     ],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

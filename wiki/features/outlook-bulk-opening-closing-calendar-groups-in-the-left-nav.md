@@ -38,7 +38,7 @@ sources:
     url: "https://learn.microsoft.com/officeupdates/release-notes-outlook-new"
     kind: "learn"
 videos: []
-related: ["outlook-teammates-calendars-in-left-nav-in-calendar","outlook-automatically-display-auto-mapped-calendars","outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows"]
+related: ["outlook-teammates-calendars-in-left-nav-in-calendar","outlook-support-for-enhanced-calendar-sharing-architecture-in-the-new-outlook-for-windows"]
 controls:
   - governs: "Organisation or policy switch for selecting or clearing all calendars in a calendar group"
     scope: "tenant"
@@ -47,7 +47,7 @@ controls:
     note: "Microsoft Learn documents no such setting at the time of writing (December 2026). The Outlook web app policy features list has no calendar group option."
 confidence: "low"
 created: "2026-12-09"
-updated: "2026-12-09"
+updated: "2026-12-12"
 roadmapModified: "2026-06-19T22:15:36"
 changes:
   - date: "2026-12-09"
@@ -56,19 +56,23 @@ changes:
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 34 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the release-notes date: the new Outlook for Windows release notes run through 11 December 2026 and still do not list the feature."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 34
-  confirmed: 33
+  claims: 44
+  confirmed: 44
   unconfirmed: 0
-  contradicted: 1
-  attempts: 1
-  hash: "e3faf9e96039ee182f8f3dac674c7102"
+  contradicted: 0
+  attempts: 0
+  hash: "f4567ebcae5e3695b2a859034e79918f"
 ---
 
 ## What's changing
@@ -77,7 +81,7 @@ Microsoft plans to let users select or deselect all the calendars inside a calen
 
 Microsoft Learn does not describe this feature yet, so what follows about its behaviour is the roadmap's description. The item describes a quicker way to do that for a whole group, rather than ticking each calendar in turn. It describes no change to which calendars a user can add or open.
 
-The roadmap item is **In development**, with a target of **May CY2026** and a General Availability release phase. That target has passed and the status has not moved. The new Outlook for Windows release notes, updated to 4 December 2026, do not list the feature at the time of writing (December 2026). No Message center post was supplied for this item.
+The roadmap item is **In development**, with a target of **May CY2026** and a General Availability release phase. That target has passed and the status has not moved. The new Outlook for Windows release notes, updated through 11 December 2026, do not list the feature as of 12 December 2026. No Message center post was supplied for this item.
 
 ## Why it matters
 
@@ -155,12 +159,4 @@ Microsoft Learn documents no organisation or per-policy setting for this option 
 risk: Low. The roadmap item describes a display option for calendars already in a user's calendar list; it describes no change to calendar sharing, permissions or data.
 cost: None. The option sits inside Outlook on the web, which the Exchange Online service description lists for every Exchange Online plan, and Microsoft publishes no separate licence or meter for it.
 impact: Low. Only users who keep several calendars in a calendar group and choose to use the new select or clear action will notice it.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] What's changing: release-notes date / date: The new Outlook release notes are updated to 4 December 2026. | Found: ## December 11, 2026 - You can now view email from multiple accounts together in a unified inbox. | Fix: Replace the sentence with: 'The new Outlook for Windows release notes, updated through 11 December 2026, do not list the feature as of 12 December 2026.' | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: paragraph after table / applicability: The EAC policy guide documents Calendar as controlling calendar access as a whole in Outlook on the web and new Outlook for Windows, rather than calendar-group selection. | Found: Calendar: If set to Enabled, users can use the Calendar in Outlook on the web and the new Outlook for Windows. The Set-OwaMailboxPolicy reference, however, says: 'This parameter is functional only in on-premises Exchange.' | Fix: Replace the final sentence with: 'The EAC policy creation guide lists Calendar as controlling calendar access in Outlook on the web and new Outlook for Windows, not calendar-group selection. However, the Set-OwaMailboxPolicy reference says CalendarEnabled is functional only in on-premises Exchange.' Cite https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps for the qualification. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
 -->

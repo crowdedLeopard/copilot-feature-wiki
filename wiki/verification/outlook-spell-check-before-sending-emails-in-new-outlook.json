@@ -3,7 +3,7 @@
   "roadmapId": 571310,
   "title": "Outlook: option to check spelling every time before sending in new Outlook",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-12",
   "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -12,47 +12,36 @@
   "writerStandard": "09a7e0bf2292",
   "verifierVerdict": "pass",
   "notes": [
-    "claim 45: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
+    "claim 43: severity major on a rationale: impact rating lowered to minor; ratings are judgements and cannot hold a page"
   ],
   "hold": null,
   "counts": {
-    "claims": 45,
-    "confirmed": 44,
+    "claims": 43,
+    "confirmed": 42,
     "unconfirmed": 1,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 2
   },
-  "summary": "The briefing passes: the roadmap facts, mailbox command and licensing requirements are supported, and it distinguishes the existing web setting from the planned new Outlook option. The impact rationale should not promise an extra user step, and the shorter licensing statements should retain the organisational-account qualification.",
+  "summary": "The briefing passes: its roadmap facts, mailbox command and carefully qualified governance gaps are supported. The December 11 release notes still do not announce this option. Remove the unsupported assertion that enabling it adds an extra user step, and retain the organisational-account qualification in the shortened licensing statements.",
   "claims": [
     {
       "n": 1,
-      "where": "front matter: title, products; What's changing",
+      "where": "title; summary; What's changing; Risk assessment: Autonomy & actions",
       "type": "record",
-      "claim": "The planned feature is a spelling-before-send option in new Outlook.",
+      "claim": "Microsoft plans an option in new Outlook to check spelling automatically before sending every email.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "Outlook: Spell check before sending emails in new Outlook",
+      "quote": "Outlook: Spell check before sending emails in new Outlook. If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "summary; What's changing; Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "Microsoft plans automatic spelling checks of each email before the user sends it, replacing the need to remember a manual check.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 3,
-      "where": "summary; What's changing; Why it matters; Scope: Who configures it; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes this as an option each user sets.",
+      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "The change is user-opt-in: users choose the check, and the roadmap describes no change for users who do not choose it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "you can set Outlook to check spelling for you every time before sending emails.",
@@ -60,7 +49,7 @@
       "fix": null
     },
     {
-      "n": 4,
+      "n": 3,
       "where": "front matter: status; What's changing; Open questions",
       "type": "record",
       "claim": "The roadmap status is In development.",
@@ -71,10 +60,10 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 4,
       "where": "front matter: targetDate; What's changing; Governance guidance; Open questions",
       "type": "record",
-      "claim": "The roadmap target is October CY2026.",
+      "claim": "The roadmap target is October CY2026, which has passed by the run date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"targetDate\": \"October CY2026\"",
@@ -82,10 +71,10 @@
       "fix": null
     },
     {
-      "n": 6,
+      "n": 5,
       "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The record supplies no preview date.",
+      "claim": "The roadmap supplies no preview date.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"previewDate\": null",
@@ -93,10 +82,10 @@
       "fix": null
     },
     {
-      "n": 7,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing; Scope: Rollout",
       "type": "record",
-      "claim": "The record lists General Availability and Targeted Release.",
+      "claim": "The roadmap lists General Availability and Targeted Release.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
@@ -104,10 +93,10 @@
       "fix": null
     },
     {
-      "n": 8,
+      "n": 7,
       "where": "front matter: platforms; What's changing; Scope: Platforms",
       "type": "record",
-      "claim": "The record lists Desktop and Web.",
+      "claim": "The roadmap lists Desktop and Web platforms.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -115,10 +104,10 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: clouds; What's changing; Scope: Clouds; Open questions",
       "type": "record",
-      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
@@ -126,7 +115,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap modification timestamp is 2026-09-15T23:00:36.",
@@ -137,43 +126,43 @@
       "fix": null
     },
     {
-      "n": 11,
-      "where": "front matter: defaultState; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The planned check is user-opt-in, with no described change for users who do not choose it.",
+      "n": 10,
+      "where": "front matter: products",
+      "type": "record",
+      "claim": "The roadmap identifies Outlook as the product.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "you can set Outlook to check spelling for you every time before sending emails. Searched: new Outlook always check spelling before sending policy enforcement Exchange PowerShell Graph Cloud Policy; opened policy mapping and Set-OwaMailboxPolicy.",
+      "quote": "\"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing: first paragraph",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe the specific planned new Outlook spelling-before-send option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"check spelling\" \"before sending\". Read release notes through December 11, policy mapping and spelling cmdlet reference; results describe classic Outlook, existing Editor proofing or Outlook on the web, not this planned option.",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "What's changing",
+      "where": "controls[0].ui; Governance controls: first row, Admin UI",
       "type": "absence",
-      "claim": "Microsoft Learn does not yet describe this planned new Outlook option.",
+      "claim": "No admin UI route is documented for setting a mailbox's Outlook on the web CheckBeforeSend value.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook spell check before sending emails 571310 CheckBeforeSend settings default; \"new Outlook\" \"spelling\" \"before sending\". Opened release notes, policy mapping and spelling cmdlet reference; no description of the planned option found.",
+      "quote": "Searched: \"CheckBeforeSend\" admin center spelling mailbox. Read Set-MailboxSpellingConfiguration, Get-MailboxSpellingConfiguration search excerpts and the Exchange Online policy-properties page; no admin UI route for CheckBeforeSend was found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 13,
-      "where": "What's changing; controls[0].governs, scope; Governance controls",
-      "type": "behaviour",
-      "claim": "Outlook on the web has a per-mailbox setting that checks every message when the user selects Send.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration",
-      "quote": "The CheckBeforeSend parameter specifies whether Outlook on the web checks the spelling for every message when the user clicks Send in the new message form.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "controls[0].api; Governance controls table; Governance guidance: Before rollout",
+      "where": "controls[0].api; Governance controls: first row; Governance guidance: Before rollout",
       "type": "command",
-      "claim": "Exchange PowerShell supports Set-MailboxSpellingConfiguration -Identity <mailbox> -CheckBeforeSend $true to enable the web mailbox check.",
+      "claim": "Exchange PowerShell supports Set-MailboxSpellingConfiguration -Identity <mailbox> -CheckBeforeSend $true.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration",
       "quote": "Set-MailboxSpellingConfiguration\n    [-Identity] <MailboxIdParameter>\n    [-CheckBeforeSend <Boolean>]\nThe Identity parameter specifies the mailbox that you want to modify.\nValid values are$true or $false.",
@@ -181,10 +170,32 @@
       "fix": null
     },
     {
+      "n": 14,
+      "where": "controls[0].governs; What's changing; Scope; Governance controls",
+      "type": "behaviour",
+      "claim": "CheckBeforeSend controls whether Outlook on the web checks every message's spelling when the user clicks Send.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration",
+      "quote": "The CheckBeforeSend parameter specifies whether Outlook on the web checks the spelling for every message when the user clicks Send in the new message form.",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 15,
-      "where": "controls[0].note; What's changing; Governance controls table",
+      "where": "controls[0].scope; What's changing; Scope; Governance controls",
+      "type": "applicability",
+      "claim": "The documented Outlook on the web spelling configuration is per user mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration",
+      "quote": "Use the Set-MailboxSpellingConfiguration cmdlet to modify Outlook on the web spelling checker options for a specified user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Governance controls",
       "type": "default",
-      "claim": "The documented Outlook on the web CheckBeforeSend default is $false.",
+      "claim": "The documented CheckBeforeSend default is $false.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration",
       "quote": "Valid values are$true or $false. The default value is $false.",
@@ -192,57 +203,46 @@
       "fix": null
     },
     {
-      "n": 16,
+      "n": 17,
       "where": "controls[0].note; What's changing; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft has not stated whether the planned new Outlook option uses the existing CheckBeforeSend mailbox setting.",
+      "claim": "Microsoft has not stated whether the planned new Outlook option uses the same CheckBeforeSend mailbox setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"new Outlook\" \"CheckBeforeSend\" Microsoft Graph; new Outlook spell check before sending emails 571310 CheckBeforeSend settings default. Opened spelling reference, policy mapping and policy-management; no linkage stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "The new Outlook release notes through the 4 December 2026 entry do not list this option.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: fetched release-notes-outlook-new text for spell, Spell, spelling, December and 571310. Latest entry is December 4, 2026; spelling matches describe the personal dictionary, not a before-send check.",
+      "quote": "Searched: \"new Outlook\" \"CheckBeforeSend\"; new Outlook spell check before sending CheckBeforeSend setting admin policy licensing 571310. Read spelling reference, policy mapping and release notes; no statement connects this planned option to the mailbox setting.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Governance guidance: Before rollout; Open questions",
-      "type": "date",
-      "claim": "The October CY2026 target has passed as of the supplied 6 December 2026 run date.",
+      "where": "controls[1].ui; controls[1].api; summary; Why it matters; Scope; Governance guidance",
+      "type": "absence",
+      "claim": "No tenant-wide or policy-wide UI or API enforcement of the planned new Outlook send-time spelling check is documented.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"October CY2026\"",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"spelling\" policy enforce before sending. Read policy mapping, Set-OwaMailboxPolicy and Exchange Online policy properties; the mapping names SpellCheckerEnabled, but its reference limits functionality to Exchange Server 2010 and describes spell-checker availability.",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "Why it matters",
+      "where": "Why it matters; Risk assessment: Change & support",
       "type": "behaviour",
-      "claim": "Classic Outlook already has a spelling-before-send option.",
+      "claim": "Classic Outlook already has an option to check spelling before sending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/installation/map-classic-outlook-policies-to-new-outlook",
-      "quote": "Policy IDs for classic Outlook ... L_Alwayscheckspellingbeforesending ... Configures spell checker settings.",
+      "quote": "Policy IDs for classic Outlook: L_Alwayscheckspellingbeforesending. Configures spell checker settings.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
       "where": "Why it matters; Risk assessment: Change & support; Governance controls",
-      "type": "applicability",
-      "claim": "The classic spell-check policy is identified as L_Alwayscheckspellingbeforesending.",
+      "type": "behaviour",
+      "claim": "The classic spelling-before-send policy is identified as L_Alwayscheckspellingbeforesending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/installation/map-classic-outlook-policies-to-new-outlook",
-      "quote": "L_Alwayscheckspellingbeforesending ... check ... Configures spell checker settings.",
+      "quote": "L_Alwayscheckspellingbeforesending | check | Configures spell checker settings.",
       "severity": null,
       "fix": null
     },
@@ -250,7 +250,7 @@
       "n": 21,
       "where": "Why it matters",
       "type": "applicability",
-      "claim": "Microsoft's mapping guide says all ADMX policies apply only to classic Outlook.",
+      "claim": "All ADMX policies and most Cloud Policy settings apply only to classic Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/installation/map-classic-outlook-policies-to-new-outlook",
       "quote": "All ADMX policies and most policies from Cloud Policy service for Microsoft 365 (Cloud policies) apply only to classic Outlook.",
@@ -259,53 +259,20 @@
     },
     {
       "n": 22,
-      "where": "Why it matters",
+      "where": "Why it matters; Governance guidance: Before rollout and After rollout",
       "type": "applicability",
-      "claim": "Microsoft's mapping guide says most Cloud Policy settings apply only to classic Outlook.",
+      "claim": "Enforcement through the classic Outlook spelling policy does not itself carry into new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/installation/map-classic-outlook-policies-to-new-outlook",
-      "quote": "All ADMX policies and most policies from Cloud Policy service for Microsoft 365 (Cloud policies) apply only to classic Outlook.",
+      "quote": "All ADMX policies and most policies from Cloud Policy service for Microsoft 365 (Cloud policies) apply only to classic Outlook. This article discusses how you can map ADMX and Cloud policies for classic Outlook to the following policies for new Outlook",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Governance guidance: Before rollout, After rollout",
-      "type": "applicability",
-      "claim": "Enforcement through the existing classic Outlook spelling policy does not automatically carry into new Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/outlook/troubleshoot/installation/map-classic-outlook-policies-to-new-outlook",
-      "quote": "All ADMX policies and most policies from Cloud Policy service for Microsoft 365 (Cloud policies) apply only to classic Outlook. ... Use the Set-OwaMailboxPolicy cmdlet together with the SpellCheckerEnabled parameter.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "controls[0].ui; Governance controls table",
-      "type": "absence",
-      "claim": "No admin UI for the per-mailbox Outlook on the web CheckBeforeSend setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook on the web CheckBeforeSend spelling Exchange admin center UI mailbox spelling configuration; \"Outlook\" \"CheckBeforeSend\" \"admin\" \"settings\". Opened spelling reference and EAC policy properties; no admin UI found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "controls[1].ui, api; summary; Governance guidance: Before rollout; Governance controls",
-      "type": "absence",
-      "claim": "Organisation-wide or policy-wide enforcement of the planned new Outlook spelling-before-send check is not documented on the admin UI or automation surfaces.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook always check spelling before sending policy enforcement Exchange PowerShell Graph Cloud Policy. Opened policy mapping, Set-OwaMailboxPolicy, EAC policy properties and policy-management; no before-send enforcement documented.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "Risk assessment: Change & support; Governance controls",
       "type": "behaviour",
-      "claim": "Microsoft's mapping guide points L_Alwayscheckspellingbeforesending to Set-OwaMailboxPolicy -SpellCheckerEnabled.",
+      "claim": "The mapping guide directs the classic spelling-before-send policy to Set-OwaMailboxPolicy -SpellCheckerEnabled.",
       "status": "supported",
       "source": "https://learn.microsoft.com/outlook/troubleshoot/installation/map-classic-outlook-policies-to-new-outlook",
       "quote": "L_Alwayscheckspellingbeforesending ... Configures spell checker settings. ... Use the Set-OwaMailboxPolicy cmdlet together with the SpellCheckerEnabled parameter.",
@@ -313,7 +280,7 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "controls[1].note; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
       "claim": "The Set-OwaMailboxPolicy reference says SpellCheckerEnabled is functional only in Exchange Server 2010.",
@@ -324,10 +291,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Governance controls",
+      "n": 25,
+      "where": "Governance controls: closing explanation",
       "type": "behaviour",
-      "claim": "SpellCheckerEnabled governs the availability of the built-in Outlook Web App spell checker, rather than forcing a check at send time.",
+      "claim": "SpellCheckerEnabled governs availability of the built-in spell checker rather than forcing a check when sending.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy",
       "quote": "The SpellCheckerEnabled parameter specifies whether to enable or disable the built-in Outlook Web App spell checker in the full version of Outlook Web App.",
@@ -335,32 +302,32 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Governance controls",
+      "n": 26,
+      "where": "Governance controls: final sentence",
       "type": "role",
-      "claim": "The Exchange references require assigned permissions before running the cmdlets.",
+      "claim": "The Exchange cmdlet references require assigned permissions before running the cmdlets.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration",
-      "quote": "You need to be assigned permissions before you can run this cmdlet. ... you might not have access to some parameters if they aren't included in the permissions assigned to you.",
+      "quote": "You need to be assigned permissions before you can run this cmdlet. Although this article lists all parameters for the cmdlet, you might not have access to some parameters if they aren't included in the permissions assigned to you.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
+      "n": 27,
       "where": "Cost and licensing: Licence; front matter: licensing.notes; rationale: cost",
       "type": "licensing",
-      "claim": "Single-account use of Outlook for Windows with a Microsoft 365 organisational email address requires a plan that includes the desktop Microsoft 365 apps.",
+      "claim": "Single-account use of new Outlook for Windows with a Microsoft 365 organisational email address needs a plan including desktop Microsoft 365 apps.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": "minor",
-      "fix": "Retain the account qualification in the shorter statements. In licensing.notes, replace the first clause with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. In rationale: cost, use 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.'"
+      "fix": "Keep the qualification already present in the body. In licensing.notes, replace the first clause with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. In rationale: cost, use 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.'"
     },
     {
-      "n": 31,
+      "n": 28,
       "where": "front matter: licensing.notes; Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "After adding an account with a qualifying desktop-app licence, new Outlook permits secondary accounts licensed for products such as Business Basic or E1.",
+      "claim": "Once a qualifying desktop-app licensed account is added, secondary Business Basic or E1 accounts can be added to new Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
@@ -368,8 +335,8 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence; Scope: Users",
       "type": "licensing",
       "claim": "Business Basic provides web and mobile Outlook.",
       "status": "supported",
@@ -379,10 +346,10 @@
       "fix": null
     },
     {
-      "n": 33,
+      "n": 30,
       "where": "Cost and licensing: Licence",
       "type": "licensing",
-      "claim": "Frontline licence holders must use web and mobile Outlook.",
+      "claim": "Frontline licence holders are required to use web and mobile Outlook rather than adding these accounts to new Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
@@ -390,76 +357,54 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 31,
       "where": "front matter: licensing.model",
       "type": "licensing",
-      "claim": "The licensing model is included under the surrounding Outlook product entitlement, with no published feature-specific requirement.",
+      "claim": "The licensing model is included under the existing Outlook product entitlement, with no feature-specific licensing published.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing: This option; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence for this specific spelling-before-send option is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"spell check\" license price meter. Read licensing-options, spelling reference and release notes; licensing is documented for the Outlook client, not separately for this option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: This option",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate price for this spelling-before-send option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"spell check\" license price meter. Read licensing-options and release notes; no feature-specific price was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Cost and licensing: This option; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no consumption meter for this spelling-before-send option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"spell check\" license price meter. Read licensing-options, release notes and spelling reference; no feature-specific meter was found. Returned Azure billing-meter results do not concern Outlook spelling.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "front matter: licensing.notes; Cost and licensing: This option; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate licence requirement for this option as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook spell check before sending license price meter; \"new Outlook\" licensing spelling Editor free. Opened licensing-options, spelling cmdlet reference and release notes; no separate licence for this planned option is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Cost and licensing: This option",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate price for this option as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook spell check before sending license price meter. Opened licensing-options, spelling cmdlet reference and release notes; no price for the planned spelling-before-send option is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Cost and licensing: This option; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no separate meter for this option as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook spell check before sending license price meter. Opened licensing-options, spelling cmdlet reference and release notes; no billing meter for the planned spelling-before-send option is stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Scope: Users",
-      "type": "availability",
-      "claim": "The stated user scope is users of the listed Outlook clients with entitlement to the client they use.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Scope: Who configures it",
-      "type": "absence",
-      "claim": "The only documented admin-side setting identified for checking spelling at send time is the per-mailbox Outlook on the web CheckBeforeSend parameter.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook always check spelling before sending policy enforcement Exchange PowerShell Graph Cloud Policy; Outlook on the web CheckBeforeSend spelling Exchange admin center UI mailbox spelling configuration. Opened spelling reference and policy mapping.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
       "where": "Scope: Clouds; Open questions",
       "type": "availability",
-      "claim": "The release notes state that new Outlook for Windows is currently unavailable in Azure Government.",
+      "claim": "The new Outlook for Windows release notes say it is currently unavailable in Azure Government.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
       "quote": "Outlook for Windows (new) is currently not available in Azure Government. Please check the roadmap for any future announcements.",
@@ -467,10 +412,21 @@
       "fix": null
     },
     {
-      "n": 41,
+      "n": 36,
+      "where": "What's changing: third paragraph",
+      "type": "absence",
+      "claim": "The release notes through the December 4, 2026 entry do not announce the planned spelling-before-send option.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"check spelling\" \"before sending\". Read the full cited release notes, including the newly added December 11 entry; spelling-related entries concern Editor dictionaries, not this planned send-time option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
       "where": "Scope: Rollout",
-      "type": "date",
-      "claim": "Microsoft's general update guidance gives new Outlook features 30 days in Targeted Release before rollout to Standard Release.",
+      "type": "behaviour",
+      "claim": "Microsoft's new Outlook update guidance gives Targeted Release a 30-day lead before Standard Release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows",
       "quote": "In new Outlook, new features become available first in Targeted Release for 30 days and then are rolled out to Standard Release (General Availability).",
@@ -478,10 +434,54 @@
       "fix": null
     },
     {
-      "n": 42,
+      "n": 38,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes checking the outgoing message and names no new data source or destination.",
+      "claim": "The roadmap specifies no new data source for the spelling check.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap specifies no new data destination for the spelling check.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap specifies no authentication requirements for the planned spelling check.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap specifies no permission requirements for the planned spelling check.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Autonomy & actions; Open questions",
+      "type": "record",
+      "claim": "The roadmap does not specify whether a user can send despite flagged spelling errors.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
@@ -490,40 +490,18 @@
     },
     {
       "n": 43,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap does not specify authentication or permission requirements.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Autonomy & actions; Open questions",
-      "type": "record",
-      "claim": "The roadmap does not state whether a user can send despite flagged spelling errors.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "If you don’t want to check spelling manually for every message—or you’re worried you might forget!—you can set Outlook to check spelling for you every time before sending emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
       "where": "rationale: impact",
       "type": "behaviour",
-      "claim": "Users who enable the new option encounter an extra step when they select Send.",
+      "claim": "Enabling the planned option adds an extra user step when Send is selected.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: new Outlook spell check before sending emails 571310 CheckBeforeSend settings default; \"new Outlook\" \"spelling\" \"before sending\". Read roadmap, release notes and spelling reference; no extra user interaction is specified.",
+      "quote": "Searched: \"new Outlook\" \"check spelling\" \"before sending\"; \"new Outlook\" \"spelling\" \"send anyway\". Read roadmap, release notes and spelling reference; none specifies extra user interaction for the planned check.",
       "severity": "minor",
       "fix": "Replace 'Only users who turn the check on notice it, as an extra step when they select Send.' with 'The roadmap describes a spelling check that users choose to run before sending.'"
     }
   ],
   "precheck": {
-    "at": "2026-12-06T02:10:53.682Z",
+    "at": "2026-12-12T14:13:27.954Z",
     "summary": {
       "links": 8,
       "unreachable": 0,
@@ -593,6 +571,12 @@
       "date": "2026-12-05",
       "status": "held",
       "version": 1,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 2,
       "model": "gpt-6.1-sol"
     }
   ]

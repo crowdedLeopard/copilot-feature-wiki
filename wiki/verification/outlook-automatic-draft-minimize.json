@@ -2,39 +2,33 @@
   "slug": "outlook-automatic-draft-minimize",
   "roadmapId": 499901,
   "title": "Outlook for iOS and Android: drafts minimise automatically when closed",
-  "status": "held",
+  "status": "verified-with-gaps",
   "date": "2026-12-12",
-  "version": 1,
+  "version": 2,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
-  "attempts": 1,
+  "attempts": 0,
   "standard": "8d9ea11d6387",
   "writerStandard": "09a7e0bf2292",
-  "verifierVerdict": "hold",
+  "verifierVerdict": "pass",
   "notes": [],
-  "hold": {
-    "reason": "failed",
-    "since": "2026-12-12",
-    "reasons": [
-      "3 blocking findings (claims 24, 34, 40)"
-    ]
-  },
+  "hold": null,
   "counts": {
-    "claims": 41,
-    "confirmed": 36,
-    "unconfirmed": 5,
-    "contradicted": 0,
-    "blocker": 3,
-    "major": 2,
-    "minor": 0
+    "claims": 38,
+    "confirmed": 37,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
   },
-  "summary": "Hold: the briefing turns missing documentation into assurances that there is no meter, no separate licence and nothing to configure. The roadmap facts and general Outlook mobile licensing are supported, but those assurances must be narrowed to what Microsoft documents.",
+  "summary": "The briefing passes: its roadmap facts, Outlook mobile licensing and narrowly stated documentation gaps are supported. The impact rating needs a minor correction because automatic minimising changes default behaviour, which the wiki's scale rates high.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale",
+      "where": "title; summary; What's changing; Why it matters; Governance guidance; rationale: risk and impact",
       "type": "record",
-      "claim": "Closing a draft in progress automatically minimises it instead of closing it completely.",
+      "claim": "Closing an unfinished draft in Outlook for iOS and Android automatically minimises it instead of closing it completely.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely.",
@@ -45,7 +39,7 @@
       "n": 2,
       "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "The minimised draft can be reopened through a button in the message list.",
+      "claim": "A button in the message list reopens the minimised draft.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "The minimized draft can now be quickly accessed via a button that appears in the message list.",
@@ -54,17 +48,28 @@
     },
     {
       "n": 3,
-      "where": "summary; Why it matters; Scope: Rollout",
-      "type": "behaviour",
-      "claim": "Outlook mobile delivers updates through the app stores.",
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "The change is on when it arrives, without an administrator enabling it.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "Updates are available from Microsoft on a weekly basis. You can check for updates by visiting the app store and searching for Microsoft Outlook.",
+      "source": "roadmap record",
+      "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely.",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The feature takes the Outlook mobile app's existing licensing model, recorded as included.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
       "where": "front matter: status; What's changing",
       "type": "record",
       "claim": "The roadmap status is Rolling out.",
@@ -75,7 +80,7 @@
       "fix": null
     },
     {
-      "n": 5,
+      "n": 6,
       "where": "front matter: releasePhase; What's changing",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -86,29 +91,7 @@
       "fix": null
     },
     {
-      "n": 6,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
       "n": 7,
-      "where": "front matter: platforms; What's changing; Scope: Platforms; rationale: impact",
-      "type": "record",
-      "claim": "This roadmap item covers Android and iOS, not Windows, Mac or web Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Android\", \"iOS\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is September CY2025.",
@@ -119,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: previewDate",
       "type": "record",
       "claim": "The roadmap supplies no preview date.",
@@ -130,128 +113,40 @@
       "fix": null
     },
     {
-      "n": 10,
-      "where": "front matter: defaultState; What's changing; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "The default state is on: closing an in-progress draft triggers minimising automatically.",
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Android and iOS as the platforms.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely.",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 11,
-      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The licensing model is included under Outlook mobile's general commercial subscription requirements.",
+      "where": "Scope: Platforms; rationale: impact",
+      "type": "record",
+      "claim": "Outlook for Windows, Mac and the web are not platforms covered by this roadmap item.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
-      "type": "licensing",
-      "claim": "Qualifying commercial subscriptions include the listed Microsoft 365 Apps, Business Standard and Office 365 E3/E5 plans and their Government or Education counterparts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "E1, F1, A1, Business Basic and Exchange Online-only subscribers may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
-      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: roadmapModified",
-      "type": "record",
-      "claim": "The roadmap record was modified on 8 October 2025 at 23:15:04.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"modified\": \"2025-10-08T23:15:04\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "controls[0] (ui and api null); summary; Risk assessment: Change & support; Governance controls",
-      "type": "absence",
-      "claim": "No admin UI setting, app configuration key or automation for automatic draft minimising is documented as of December 2026.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook iOS Android automatic draft minimize close admin setting configuration key Set-AppConfigPolicy Exchange PowerShell; Set-OrganizationConfig draft Outlook mobile. Opened Outlook app configuration and Set-OrganizationConfig references; no draft/minimize/dock setting found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn does not yet describe the automatic-on-close feature specifically.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: \"Outlook\" \"draft\" \"minimize\" \"automatically\"; Outlook mobile automatic draft minimize licensing price meter automatic close draft build. Opened mobile release notes, FAQ and configuration documentation; found Draft Docking, not automatic-on-close documentation.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 17,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap names no admin or user step to enable the behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely. The minimized draft can now be quickly accessed via a button that appears in the message list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "What's changing; Open questions",
-      "type": "date",
-      "claim": "Draft Docking appears in the Outlook mobile release notes dated 12 March 2025.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "## March 12, 2025\n\n*Build v4.2510.0*\n\n### Feature updates\n\n### iOS\n\n- **Draft Docking:** You can now minimize drafts of messages and return to it without having to save or search for it in the draft folder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The 12 March 2025 Draft Docking entry is labelled build v4.2510.0.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "## March 12, 2025\n\n*Build v4.2510.0*",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
-      "where": "What's changing",
-      "type": "behaviour",
-      "claim": "Draft Docking lets users minimise message drafts and return without saving or searching the Drafts folder.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "**Draft Docking:** You can now minimize drafts of messages and return to it without having to save or search for it in the draft folder.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 21,
       "where": "What's changing",
       "type": "record",
       "claim": "The roadmap item was created in August 2025.",
@@ -262,51 +157,117 @@
       "fix": null
     },
     {
-      "n": 22,
+      "n": 13,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2025-10-08T23:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-10-08T23:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap description names no administrator or user step to enable the automatic behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely. The minimized draft can now be quickly accessed via a button that appears in the message list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
       "where": "What's changing",
       "type": "absence",
-      "claim": "The release notes do not identify a build for automatic minimising on close.",
+      "claim": "Microsoft Learn does not yet describe the automatic-on-close feature beyond the roadmap description.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook mobile automatic draft minimize licensing price meter automatic close draft build. Opened Release notes for Outlook mobile and searched draft, minimi and dock; Draft Docking is listed, but no build entry describes automatic minimising on close.",
+      "quote": "Searched: \"Outlook\" \"automatic\" \"draft\" \"minimize\" setting disable; Outlook mobile automatic draft minimize licensing price meter Draft Docking. Opened Outlook mobile release notes and app configuration documentation; found Draft Docking, not an automatic-on-close description.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions",
+      "type": "date",
+      "claim": "The Outlook mobile release notes list Draft Docking on 12 March 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "March 12, 2025\nBuild v4.2510.0\nFeature updates\niOS\nDraft Docking: You can now minimize drafts of messages and return to it without having to save or search for it in the draft folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The 12 March 2025 Draft Docking entry is under build v4.2510.0.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "March 12, 2025\nBuild v4.2510.0",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The earlier Draft Docking entry for iOS and Android says users can minimise drafts and return without saving or searching the Drafts folder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Draft Docking: You can now minimize drafts of messages and return to it without having to save or search for it in the draft folder.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The release notes do not identify a build for automatic draft minimising on close as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"automatic\" \"draft\" \"minimize\" setting disable; Outlook mobile automatic draft minimize licensing price meter Draft Docking. Read release notes from December 2026 through March 2025; only the earlier Draft Docking entry describes minimising.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "summary; Why it matters; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Outlook mobile delivers new features through app updates available weekly from the app stores.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Outlook for iOS and Outlook for Android are updated regularly to provide new features, security updates, and nonsecurity updates. Updates are available from Microsoft on a weekly basis. You can check for updates by visiting the app store and searching for Microsoft Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Outlook mobile features often roll out over time rather than reaching every user at once.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "We often roll out features (and sometimes fixes) over a period of time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "The Outlook mobile architecture documentation says mailbox data stays in its current Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android",
+      "quote": "Data simply stays in its current Exchange Online mailbox",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters; Scope: Rollout",
-      "type": "behaviour",
-      "claim": "Outlook mobile features often roll out over time rather than reaching everyone immediately.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "We often roll out features (and sometimes fixes) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Why it matters",
-      "type": "absence",
-      "claim": "There is nothing to configure for automatic draft minimising.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook iOS Android automatic draft minimize close admin setting configuration key Set-AppConfigPolicy Exchange PowerShell. Opened Outlook app configuration and Set-OrganizationConfig references; silence establishes no documented control, not that none exists.",
-      "severity": "blocker",
-      "fix": "Replace 'There is nothing to configure' with 'No admin setting for automatic draft minimising is documented at the time of writing (December 2026)'."
-    },
-    {
-      "n": 25,
-      "where": "Risk assessment: Data exposure",
-      "type": "behaviour",
-      "claim": "For the Microsoft 365 accounts in scope, Outlook mobile keeps mailbox data in the existing Exchange Online mailbox.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android",
-      "quote": "All Office 365 Enterprise, Government, Business, and Education accounts are supported natively, which means there's no mailbox data cached outside of Microsoft 365 or Office 365. Data simply stays in its current Exchange Online mailbox",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 26,
       "where": "Risk assessment: Data exposure; rationale: risk",
       "type": "record",
       "claim": "The roadmap description does not describe new data access.",
@@ -317,10 +278,10 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 24,
       "where": "Risk assessment: Security & identity",
       "type": "record",
-      "claim": "The roadmap description does not describe a new sign-in requirement.",
+      "claim": "The roadmap description names no new sign-in, permission or connection.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely. The minimized draft can now be quickly accessed via a button that appears in the message list.",
@@ -328,10 +289,10 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Risk assessment: Security & identity",
+      "n": 25,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap description does not describe a new permission.",
+      "claim": "The roadmap describes minimising and reopening a draft, not sending or sharing it.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely. The minimized draft can now be quickly accessed via a button that appears in the message list.",
@@ -339,40 +300,7 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap description does not describe a new connection.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "When users close a draft in progress, it automatically minimizes instead of closing completely. The minimized draft can now be quickly accessed via a button that appears in the message list.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 30,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Nothing is sent without the user.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook mobile automatic draft minimize sending sharing without user action. Opened mobile release notes, FAQ and architecture overview; none explicitly states the claimed sending guarantee for automatic draft minimising.",
-      "severity": "major",
-      "fix": "Replace the Autonomy & actions bullet with 'No change described: the roadmap item describes minimising and reopening a draft, not sending or sharing it.' This also removes the unsupported sharing guarantee."
-    },
-    {
-      "n": 31,
-      "where": "Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "Nothing is shared without the user.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook mobile automatic draft minimize sending sharing without user action. Opened mobile release notes, FAQ and architecture overview; none explicitly states the claimed sharing guarantee for automatic draft minimising.",
-      "severity": "major",
-      "fix": "Replace the Autonomy & actions bullet with 'No change described: the roadmap item describes minimising and reopening a draft, not sending or sharing it.' This also removes the unsupported sending guarantee."
-    },
-    {
-      "n": 32,
+      "n": 26,
       "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Outlook for iOS and Android is free for consumer use.",
@@ -383,32 +311,76 @@
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes no licence requirement specific to automatic draft minimising.",
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope: Users; rationale: cost",
+      "type": "licensing",
+      "claim": "The FAQ generally requires commercial users to have an Office 365 or Microsoft 365 subscription including desktop applications, subject to the stated small-screen exceptions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: Outlook mobile automatic draft minimize licensing price meter automatic close draft build; \"Outlook\" \"Automatic Draft Minimize\" \"license\" \"meter\". Opened Outlook mobile FAQ and release notes; found general app licensing, not a feature-specific requirement.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
-      "where": "Cost and licensing: 'There is no meter'; rationale: cost: 'The only cost'",
-      "type": "cost",
-      "claim": "There is no meter, so the feature's only cost is briefing users and the helpdesk.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook mobile automatic draft minimize licensing price meter automatic close draft build; \"Outlook\" \"Automatic Draft Minimize\" \"license\" \"meter\". Opened Outlook mobile FAQ and release notes; neither states that this feature is unmetered.",
-      "severity": "blocker",
-      "fix": "Replace 'There is no meter' with 'No meter is documented for this feature at the time of writing (December 2026)'. Replace 'The only cost is telling users and the helpdesk' in the cost rationale with 'Plan for time to brief users and the helpdesk'."
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The FAQ names Apps for Business, Business Standard, Apps for enterprise, Enterprise E3 and E5, and corresponding Government or Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5, or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
     },
     {
-      "n": 35,
-      "where": "Governance controls: closing paragraph",
+      "n": 29,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Enterprise E1, F1, A1, Business Basic and Exchange Online-only users may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft has published no separate or feature-specific licence for automatic draft minimising as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"Automatic Draft Minimize\" licensing meter; Outlook mobile automatic draft minimize licensing price meter Draft Docking. Opened Outlook mobile FAQ and release notes; the FAQ documents general app licensing, not a separate draft-minimising licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "No meter is documented specifically for automatic draft minimising as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"Automatic Draft Minimize\" licensing meter; Outlook mobile automatic draft minimize licensing price meter Draft Docking. Opened Outlook mobile FAQ and release notes; neither documents a feature meter, and search results identify none.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0] (ui and api null); summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no administrator setting or app configuration key to control automatic draft minimising as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Outlook\" \"automatic\" \"draft\" \"minimize\" setting disable; site:learn.microsoft.com/powershell/module/exchangepowershell \"draft\" \"minimize\" Outlook mobile. Read the Outlook mobile app configuration page, including its configuration keys; no matching setting or operation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Administrators can preset several Outlook mobile in-app settings using Microsoft Intune or another UEM tool.",
+      "claim": "Administrators can preset supported Outlook mobile in-app settings using Microsoft Intune or another UEM provider.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
       "quote": "Outlook for iOS and Android offers administrators the ability to customize the default configuration for several in-app settings. This capability is offered for both enrolled devices via any UEM provider",
@@ -416,74 +388,63 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Governance controls: closing paragraph",
+      "n": 34,
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Focused Inbox is a documented configurable setting.",
+      "claim": "Focused Inbox is among the app's documented configurable settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "com.microsoft.outlook.Mail.FocusedInbox | This key specifies whether **Focused Inbox** is enabled. Setting the value to *false* will disable **Focused Inbox**.",
+      "quote": "com.microsoft.outlook.Mail.FocusedInbox | This key specifies whether Focused Inbox is enabled. Setting the value to false will disable Focused Inbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Suggested replies is among the app's documented configurable settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "com.microsoft.outlook.Mail.SuggestedRepliesEnabled | This key specifies whether the app enables Suggested Replies. Setting the value to false will disable the app's ability to suggest replies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Text Predictions is among the app's documented configurable settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "For Text Predictions, choose from the available options: Not configured (default), Yes (app default), and No.",
       "severity": null,
       "fix": null
     },
     {
       "n": 37,
-      "where": "Governance controls: closing paragraph",
+      "where": "Governance controls",
       "type": "behaviour",
-      "claim": "Suggested replies is a documented configurable setting.",
+      "claim": "Default Font is among the app's documented configurable settings.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "com.microsoft.outlook.Mail.SuggestedRepliesEnabled | This key specifies whether the app enables **Suggested Replies**. Setting the value to *false* will disable the app's ability to suggest replies.",
+      "quote": "Default Font | Off | Default font ensures that users have the default font and size that is standard for your organization. When configured, this updates the default font for both the reading pane and for composing.",
       "severity": null,
       "fix": null
     },
     {
       "n": 38,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Text Predictions is a documented configurable setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "For **Text Predictions**, choose from the available options: **Not configured** (default), **On** (app default), and **Off**.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Governance controls: closing paragraph",
-      "type": "behaviour",
-      "claim": "Default Font is a documented configurable setting.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
-      "quote": "com.microsoft.outlook.Settings.defaultFontName | This key configures the default font name. Users will not be able to change their default font name if this key is configured.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "rationale: cost",
-      "type": "licensing",
-      "claim": "No separate licence is required for automatic draft minimising.",
-      "status": "unsupported",
-      "source": null,
-      "quote": "Searched: Outlook mobile automatic draft minimize licensing price meter automatic close draft build; \"Outlook\" \"Automatic Draft Minimize\" \"license\" \"meter\". Opened Outlook mobile FAQ and release notes; general app licensing is stated, but no express no-additional-licence assurance.",
-      "severity": "blocker",
-      "fix": "Replace 'No separate licence:' in the cost rationale with 'No separate licence is documented for this feature at the time of writing (December 2026);'. Keep licensing.model as included under the FAQ's general product requirements."
-    },
-    {
-      "n": 41,
-      "where": "Scope: Rollout",
-      "type": "behaviour",
-      "claim": "Microsoft makes Outlook mobile updates available weekly.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
-      "quote": "Updates are available from Microsoft on a weekly basis.",
-      "severity": null,
-      "fix": null
+      "where": "front matter: impact; rationale: impact",
+      "type": "consistency",
+      "claim": "The medium impact rating fits a change that automatically alters how mobile users close drafts.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "impact: \"medium\"; defaultState: \"on\"; \"Everyone who writes email in Outlook for iOS or Android sees closing a draft behave differently\". The assessment scale defines high impact as \"most users, or a change to default behaviour\".",
+      "severity": "minor",
+      "fix": "Set impact to high and replace the impact rationale with: \"High. Automatic minimising changes the default behaviour when Outlook for iOS or Android users close a draft; desktop and web Outlook are not part of this roadmap item.\""
     }
   ],
   "precheck": {
-    "at": "2026-12-12T10:49:52.370Z",
+    "at": "2026-12-12T14:13:21.891Z",
     "summary": {
       "links": 5,
       "unreachable": 0,
@@ -523,5 +484,12 @@
     "controlChecks": [],
     "roadmapDrift": []
   },
-  "history": []
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 1,
+      "model": "gpt-6.1-sol"
+    }
+  ]
 }

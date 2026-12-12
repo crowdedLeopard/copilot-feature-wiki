@@ -40,6 +40,9 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
+  - title: "chatMessage: forwardToChat"
+    url: "https://learn.microsoft.com/graph/api/chatmessage-forwardtochat?view=graph-rest-beta"
+    kind: "learn"
   - title: "Whether meeting organisers can restrict participants from copying or forwarding meeting chat messages (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy"
     kind: "learn"
@@ -71,19 +74,23 @@ changes:
     note: "New briefing: multi-message forwarding in Teams, with the meeting chat forwarding restriction and the absence of a messaging policy switch."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 41 statements contradicted, 4 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: channel sensitivity label enforcement now states the container label and Teams client requirements; forwarding destinations narrowed to recipients; unsupported claims dropped from the risk and impact rationales."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 41
-  confirmed: 36
-  unconfirmed: 4
-  contradicted: 1
-  attempts: 1
-  hash: "0afaba342621ab91ec58df11f5ad618a"
+  claims: 43
+  confirmed: 43
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "204a5d116f7197853f585ba9368ba094"
 ---
 
 ## What's changing
@@ -96,16 +103,16 @@ The roadmap item is marked **Rolling out**, with a target of January CY2026, for
 
 ## Why it matters
 
-Forwarding copies message content out of the conversation where it was written into another chat or channel, whose members may never have been in the original. Selecting five messages at once makes it easier to pass on a whole exchange, including the context around a decision or a sensitive remark. The roadmap describes this as something users can now do, and Microsoft Learn's messaging policy settings include no forwarding setting at the time of writing (December 2026), so users who receive the update can use it without an administrator acting.
+Forwarding copies message content out of the conversation where it was written to recipients who may never have been in the original. Selecting five messages at once makes it easier to pass on a whole exchange, including the context around a decision or a sensitive remark. The roadmap describes this as something users can now do, and Microsoft Learn's messaging policy settings include no forwarding setting at the time of writing (December 2026), so users who receive the update can use it without an administrator acting.
 
 The forwarding control Microsoft documents is narrower: a meeting policy setting that lets organisers restrict copying and forwarding of meeting chat messages, and a sensitivity label setting that enforces the same restriction. Organisations that rely on that restriction for sensitive meetings or labelled teams should test that it also applies to the multi-select forward before telling users it is covered.
 
 ## Risk assessment
 
 **Data exposure**
-- Up to five messages can be forwarded in one action into another chat or channel, so a sequence of messages can reach people who were not in the original conversation. Microsoft Learn's messaging policy settings include no setting that turns forwarding off at the time of writing (December 2026).
+- Up to five messages can be forwarded in one action to recipients, so a sequence of messages can reach people who were not in the original conversation. Microsoft Learn's messaging policy settings include no setting that turns forwarding off at the time of writing (December 2026).
 - For meeting chats, the meeting policy setting **Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts** lets organisers restrict forwarding. Its PowerShell parameter, `-CopyRestriction`, is described as covering "Forward message" for meeting chat messages.
-- A sensitivity label with **Prevent copying and forwarding of meeting chat, live caption, and transcripts** lists "Forward messages" among the actions it prevents, and Microsoft Purview documents it as enforced for all channel chats, even outside channel meetings.
+- A sensitivity label with **Prevent copying and forwarding of meeting chat, live caption, and transcripts** lists "Forward messages" among the actions it prevents. For channel meetings and chats, the meeting sensitivity label must be associated with a container label for the channel; then all channel meetings and chats inherit it, including chats outside meetings. Label meeting options cannot be enforced for users whose Teams clients do not meet the documented requirements.
 
 **Security & identity**
 - No change: the roadmap describes no new sign-in, permission or identity.
@@ -133,7 +140,7 @@ The forwarding control Microsoft documents is narrower: a meeting policy setting
 ## Governance guidance
 
 ### Before rollout
-- Tell users they can select up to five messages and forward them together, and that everyone in the destination chat or channel will see the forwarded messages.
+- Tell users they can select up to five messages and forward them together.
 - Check the setting **Organizer can restrict participants from copying or forwarding meeting chat messages, live captions, and transcripts** in the meeting policies assigned to people who run sensitive meetings (Teams admin center > Meetings > Meeting policies); it is On by default.
 - Test, in a meeting where the organiser has restricted copying and forwarding, whether the multi-select forward is still offered for that meeting's chat.
 
@@ -158,7 +165,7 @@ The forwarding control Microsoft documents is narrower: a meeting policy setting
 </table>
 
 - The meeting policy setting decides whether organisers may restrict copying and forwarding; the Teams page says the admin policy can "allow or prevent meeting organizers from using" the feature "but can't enforce the use of the feature". To require it, use a meeting template or a sensitivity label, both of which need Teams Premium.
-- Meetings with a sensitivity label that prevents copying chat content to the clipboard override the Teams admin policy. The label setting **Prevent copying and forwarding of meeting chat, live caption, and transcripts** is enforced for all channel chats, even outside channel meetings, and for non-channel meetings only in meetings; see [Use sensitivity labels to protect calendar items, Teams meetings, and chat](https://learn.microsoft.com/purview/sensitivity-labels-meetings).
+- Meetings with a sensitivity label that prevents copying chat content to the clipboard override the Teams admin policy. For channel meetings and chats, the meeting sensitivity label must be associated with a container label for the channel; then all channel meetings and chats inherit it, including chats outside meetings. For non-channel meetings, the label setting **Prevent copying and forwarding of meeting chat, live caption, and transcripts** is enforced only for meetings. Label meeting options cannot be enforced for users whose Teams clients do not meet the documented requirements; see [Use sensitivity labels to protect calendar items, Teams meetings, and chat](https://learn.microsoft.com/purview/sensitivity-labels-meetings).
 - Neither control is described as covering 1:1 or group chats outside meetings. See [/concepts/meeting-policy/](/concepts/meeting-policy/) and [/concepts/teams-premium/](/concepts/teams-premium/).
 
 ## Open questions
@@ -170,20 +177,7 @@ The forwarding control Microsoft documents is narrower: a meeting policy setting
 - Will the Teams mobile apps get multi-message forwarding? The record lists Desktop, Mac and Web only.
 
 <!-- rationale
-risk: Low. It bundles up to five messages into one forward, an action users already have; it adds no new data access, and meeting chats can still be restricted by the meeting policy setting.
+risk: Low. It bundles up to five messages into one forward, an action users already have, and meeting chats can still be restricted by the meeting policy setting.
 cost: Low. No licence or meter specific to this feature is published; it is part of Microsoft Teams, and the only cost shown is user communication and helpdesk time.
-impact: Medium. Users who forward messages on Teams desktop, Mac and web see a new multi-select option; nothing changes for people who do not use it.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Data exposure; Governance controls / applicability: A sensitivity label with this restriction is enforced for all channel chats, even outside channel meetings, without further qualification. | Found: the sensitivity label must be associated with a container label for the channel. ... If meeting participants or organizers don't use a Teams client that meets these requirements, the configured label meeting options can't be enforced for these users. | Fix: Replace the unconditional channel-enforcement statements with: 'For channel meetings and chats, the meeting sensitivity label must be associated with a container label for the channel; then all channel meetings and chats inherit it, including chats outside meetings. Label meeting options cannot be enforced for users whose Teams clients do not meet the documented requirements.' Cite https://learn.microsoft.com/purview/sensitivity-labels-meetings. | Source: https://learn.microsoft.com/purview/sensitivity-labels-meetings
-- [unsupported, major] Why it matters; Risk assessment: Data exposure / behaviour: The five-message bundle can be forwarded into another chat or channel. | Found: Searched: Forward a message Microsoft Teams destination chat channel everyone forwarded multiple five messages. Read Graph chatMessage: forwardToChat, which documents forwarding one message to a chat; neither that page nor the roadmap establishes destinations for the five-message bundle. | Fix: Replace 'into another chat or channel' with 'to recipients' in these passages. Retain the Open questions item asking which destinations support a multi-message forward.
-- [unsupported, major] Governance guidance: Before rollout / behaviour: Everyone in the destination chat or channel will see the forwarded messages. | Found: Searched: Forward a message Microsoft Teams destination chat channel everyone forwarded multiple five messages. Read the roadmap and Graph forwardToChat; neither establishes universal recipient visibility for the five-message bundle. | Fix: Replace the bullet with: 'Tell users they can select up to five messages and forward them together.' Remove the clause asserting that everyone in the destination will see them.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[0].note; Cost and licensing: Related controls; Governance controls / licensing: Enforcement through sensitivity labels and custom meeting templates requires Teams Premium. | Found: Meeting options in sensitivity labels and custom meeting templates require Teams Premium. | Fix: Keep the Teams Premium requirement, and add: 'For assigning Microsoft Purview Information Protection sensitivity labels for meetings, the Teams Premium licensing page also requires a Microsoft 365 E5, E5 Compliance, F5 Compliance, or F5 Security + Compliance subscription.' Cite https://learn.microsoft.com/microsoftteams/teams-add-on-licensing/licensing-enhance-teams. | Source: https://learn.microsoft.com/microsoftteams/manage-chat-sensitive-meetings
-- [supported, minor] rationale: risk / behaviour: Forwarding a message is an existing Teams action. | Found: Forward a chat message, a channel message, or a channel message reply to a chat. | Fix: Cite https://learn.microsoft.com/graph/api/chatmessage-forwardtochat?view=graph-rest-beta for the existing single-message forwarding action; this beta API documents only one message ID and is not evidence for the multi-select UI. | Source: https://learn.microsoft.com/graph/api/chatmessage-forwardtochat?view=graph-rest-beta
-- [unsupported, minor] rationale: risk / behaviour: Multi-message forwarding adds no new data access. | Found: Searched: Teams select multiple messages forward five admin switch forwarding policy licensing prerequisites; Teams forward messages chat channel multi select five original order destination. Read the roadmap and Graph forwardToChat; neither states the new feature's data-access boundaries. | Fix: Remove 'it adds no new data access' from the risk rationale. The roadmap documents the bundle size and order, not its data-access boundaries.
-- [unsupported, minor] rationale: impact / behaviour: Nothing changes for people who do not use multi-message forwarding. | Found: Searched: Teams forward messages chat channel multi select five original order destination. Read the roadmap and Graph forwardToChat; neither establishes that non-users, including recipients of a forwarded bundle, experience no change. | Fix: Remove 'nothing changes for people who do not use it' from the impact rationale; retain the statement that users who forward messages see a new multi-select option.
+impact: Medium. Users who forward messages on Teams desktop, Mac and web see a new multi-select option.
 -->

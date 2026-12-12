@@ -1,0 +1,479 @@
+{
+  "slug": "microsoft-teams-set-new-ringtones-in-teams-mobile",
+  "roadmapId": 491438,
+  "title": "Microsoft Teams mobile: choose different ringtones for normal, forwarded and delegated calls",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 33,
+    "confirmed": 32,
+    "unconfirmed": 0,
+    "contradicted": 1,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The briefing passes: its roadmap facts, ringtone licensing and calling policy controls are supported. Minor corrections should acknowledge conflicting Microsoft guidance on delegate licensing and remove a checklist instruction that has no corresponding control row.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; rationale: risk",
+      "type": "record",
+      "claim": "The feature lets users customise sounds for different types of incoming call.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This feature allows you to customize and select different sounds for various types of calls, helping you better manage your alerts and distinguish between different incoming communications.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Cost and licensing; Scope",
+      "type": "record",
+      "claim": "The roadmap includes forwarded and delegated calls for users with Microsoft Teams Phone.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "For users with Microsoft Teams Phone, this also includes calls for forwarded and delegated calls.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The feature's platforms are Android and iOS.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Android\", \"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-06-13T22:15:41.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-06-13T22:15:41\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "title; What's changing; controls[0].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Distinctive ring alerts lets users choose separate ringtones for normal, forwarded and delegated calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Lets users choose separate ringtones for normal calls, forwarded calls, and delegated calls so they can distinguish the type of call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Cost and licensing",
+      "type": "behaviour",
+      "claim": "The Teams Calling features page covers clients generally and does not give a separate mobile release or platform breakdown for distinctive ring alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Clients are available for PC, Mac, and mobile, which provides features on devices from tablets and mobile phones to PCs and desktop IP phones.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: defaultState; summary; Why it matters; Scope; rationale: impact",
+      "type": "default",
+      "claim": "Ringtone selection is user-opt-in: each user chooses it without a documented administrator enablement step.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Lets users choose separate ringtones for normal calls, forwarded calls, and delegated calls so they can distinguish the type of call.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Distinctive ring alerts is included with Microsoft Teams Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Lets users choose separate ringtones for normal calls, forwarded calls, and delegated calls so they can distinguish the type of call. | ![Image of a checkmark for yes](/en-us/office/media/icons/success-teams.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.notes; controls[1].note; Cost and licensing",
+      "type": "licensing",
+      "claim": "Call delegation is a Teams Phone feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "Call delegation and is included with Teams Phone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing table marks call forwarding options and simultaneous ring as requiring Teams Phone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Delayed simultaneous ring is supported. | ![Image of a x for no](/en-us/office/media/icons/cancel-teams.png) | ![Image of a checkmark for yes](/en-us/office/media/icons/success-teams.png)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Cost and licensing: Member of call group or call delegation",
+      "type": "licensing",
+      "claim": "The feature table marks answering a colleague's calls as a call group member or delegate as available with Microsoft Teams Enterprise.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "Lets users answer incoming calls for a colleague if they are designated as a member of that colleague's call group, or designated as a call delegate. | ![Image of a checkmark for yes](/en-us/office/media/icons/success-teams.png)",
+      "severity": "minor",
+      "fix": "After this sentence add: 'Microsoft's Configure call forwarding and delegation settings page gives different guidance: in its manager-and-assistant example, both must have a Teams Phone licence (https://learn.microsoft.com/microsoftteams/user-call-settings).'"
+    },
+    {
+      "n": 17,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "The delegation control is at Teams admin center > Voice > Calling policies > policy > Delegation for inbound and outbound calls.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "select Voice > Calling policies. Choose the policy you would like to update or select Add to create a new policy. Toggle Delegation for inbound and outbound calls on.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowDelegation $false disables delegation in the named calling policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "[-Identity] <string>; [-AllowDelegation <boolean>]. Enables the user to configure delegation in the Microsoft Teams client and that inbound calls to be routed to delegates",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "controls[1].note; Scope: Prerequisites for delegated calls",
+      "type": "default",
+      "claim": "The AllowDelegation calling policy setting is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "You enable delegation by using the TeamsCallingPolicy AllowDelegation setting. You can use Teams admin center or Teams PowerShell. This setting is turned on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "The internal forwarding control is at Teams admin center > Voice > Calling policies > policy > Edit > Call forwarding and simultaneous ringing to people in your organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "select Voice > Calling policies. Select the policy or policies that you want to modify, and then select Edit. ... Call forwarding and simultaneous ringing to people in your organization",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Set-CsTeamsCallingPolicy -Identity <policy name> -AllowCallForwardingToUser $false disables forwarding or simultaneous ringing to other tenant users in that policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+      "quote": "[-Identity] <string>; [-AllowCallForwardingToUser <boolean>]. Enables the user to configure in the Microsoft Teams client call forwarding or simultaneous ringing of inbound calls to other users in your tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[2].note",
+      "type": "default",
+      "claim": "The calling policy setting for forwarding and simultaneous ringing to people in the organisation is on by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "Call forwarding and simultaneous ringing to people in organization or Call forwarding and simultaneous ringing to external phone numbers ... These settings are on by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0]; Why it matters; Scope; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or calling policy control, including Teams PowerShell automation, for choosing or locking Teams mobile ringtones.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams mobile ringtone admin policy ringtone Set-CsTeamsCallingPolicy Graph; \"Teams\" \"ringtone\" \"policy\"; \"Teams\" \"ringtone\" \"PowerShell\". Read Calling policies in Teams and the full Set-CsTeamsCallingPolicy reference; neither lists a ringtone control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Call delegation is shared line appearance and allows another user to receive calls on the delegator's behalf.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "The call delegation feature in Teams Phone is sometimes referred to in the industry as shared line appearance. ... a delegate can make or receive calls on behalf of the delegator.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The roadmap and Teams Calling features page describe no new data access or sharing for ringtone selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams mobile\" \"ringtones\". Read the roadmap description and Teams Calling features, including Distinctive ring alerts; these describe choosing call sounds, not new data access or sharing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The sources describe no new sign-in, permission or delegation mechanism introduced by ringtone selection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams mobile\" \"ringtones\"; Teams mobile ringtone selection tenant administrator policy PowerShell ringtone iOS Android. Read roadmap, Teams Calling features and Configure call forwarding and delegation settings; none describes new identity permissions for ringtone choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "absence",
+      "claim": "The sources describe a choice of incoming call sound, not additional autonomous actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Teams mobile\" \"ringtones\". Read the roadmap and the Distinctive ring alerts entry in Teams Calling features; the described change is choosing sounds to distinguish incoming call types.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "command",
+      "claim": "Get-CsUserCallingSettings can identify a user's delegates and delegators.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "Get-CsUserCallingSettings - shows call forwarding settings, delegates, and delegator information for a user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "admin-path",
+      "claim": "A licensed user's Voice tab in the Teams admin center contains call forwarding and delegation settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "In the Teams admin center, go to Users > Manage users and select a licensed user. On the user details page, go to the Voice tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Governance controls: final paragraph",
+      "type": "behaviour",
+      "claim": "Turning off delegation also requires cleaning up the user's delegation relationships in the Teams admin center to avoid incorrect call routing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+      "quote": "When you turn off delegation for a user, you also need to clean up delegation relationships for that user in the Teams admin center to avoid incorrect call routing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Security & identity; controls[1].note; controls[2].note; Governance controls",
+      "type": "applicability",
+      "claim": "The listed policy settings govern delegation and forwarding availability, rather than ringtone selection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+      "quote": "Calling policies determine whether a user can make private calls, use call forwarding or simultaneous ringing to other users or external phone numbers, route calls to voicemail, send calls to call groups, use delegation for inbound and outbound calls",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Change & support; Scope; Open questions",
+      "type": "availability",
+      "claim": "Teams Calling features lists call settings for secondary ringer, voicemail and enhanced delegation as not yet available in GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+      "quote": "The following capabilities aren't yet available in GCC High and DoD Clouds. - Call settings for secondary ringer, voicemail, and enhanced delegation",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance guidance: Before rollout, first bullet",
+      "type": "consistency",
+      "claim": "The checklist instructs readers to inventory user delegation relationships through the Voice tab or Get-CsUserCallingSettings, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Identify managers and assistants who use call delegation on mobile, using the user's Voice tab in the Teams admin center or Get-CsUserCallingSettings, so that support staff know who will benefit.",
+      "severity": "minor",
+      "fix": "Remove the first Before rollout bullet, which asks readers to inventory delegation relationships using a control not represented in the table."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T14:13:20.164Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=491438",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/here-s-what-you-get-with-phone-system",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether users can set up call delegation, which produces delegated calls",
+        "docs": "https://learn.microsoft.com/microsoftteams/user-call-settings",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Calling policies",
+          "Delegation for inbound and outbound calls"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users can set up call delegation, which produces delegated calls",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can forward or simultaneously ring calls to people in the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-calling-policy",
+        "reachable": true,
+        "segments": [
+          "Voice",
+          "Calling policies",
+          "Edit",
+          "Call forwarding and simultaneous ringing to people in your organization"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can forward or simultaneously ring calls to people in the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamscallingpolicy",
+        "reachable": true,
+        "token": "Set-CsTeamsCallingPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

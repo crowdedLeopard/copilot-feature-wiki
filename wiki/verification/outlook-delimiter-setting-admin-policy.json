@@ -3,7 +3,7 @@
   "roadmapId": 557676,
   "title": "Outlook on the web: tenant default for using commas to separate recipients",
   "status": "verified-with-gaps",
-  "date": "2026-12-06",
+  "date": "2026-12-12",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -25,13 +25,13 @@
     "major": 0,
     "minor": 1
   },
-  "summary": "The PowerShell control, licensing background and roadmap facts are supported. However, the risk rationale still says the comma-separator value applies when nothing is set; Microsoft describes a parameter default without explaining whether the tenant policy enforces on arrival.",
+  "summary": "The risk rationale claims that the documented parameter default applies when nothing has been configured, but Microsoft does not establish the tenant policy's unconfigured behaviour. The PowerShell control, licensing model and roadmap details are supported, and the updated Government Cloud release notes retain the cited delimiter entry.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; controls[0].governs; Scope; Governance controls",
+      "where": "summary; What's changing; controls[0].governs; Scope; rationale: impact",
       "type": "record",
-      "claim": "Administrators can define a tenant-wide default for the Mail Compose and Reply setting controlling comma recipient separators.",
+      "claim": "Administrators can define a tenant-wide default for the Mail Compose and Reply setting controlling commas as recipient separators.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Admins will be able to define a tenant-wide default value for the Mail Compose and Reply setting that controls whether commas are used to separate recipients.",
@@ -40,171 +40,28 @@
     },
     {
       "n": 2,
-      "where": "controls[0].api; summary; What's changing; Risk assessment; Governance guidance; Governance controls",
-      "type": "command",
-      "claim": "Exchange Online PowerShell supports Set-OrganizationConfig -RecipientDelimiters $false to stop commas separating recipients by default.",
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The roadmap feature belongs to Outlook.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "The RecipientDelimiters parameter specifies the organization-wide default for the Mail Compose and Reply setting that controls whether commas are used to separate recipients. Valid values are:\n$false: Commas aren't used to separate recipients by default.",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "controls[0].ui; Governance controls; Open questions",
-      "type": "absence",
-      "claim": "No Exchange admin center path or other administrative control surface for this recipient-delimiter default is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: RecipientDelimiters Exchange admin center UI Graph Set-MailboxMessageConfiguration override user; Outlook comma recipient delimiter tenant policy admin center; RecipientDelimiters. Opened Set-OrganizationConfig, Outlook on the web in Exchange Online and Policy Management in new Outlook.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "controls[0].note; What's changing; Scope",
-      "type": "availability",
-      "claim": "The RecipientDelimiters parameter is available only in Exchange Online, the cloud-based service.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "Applicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "controls[0].note; What's changing; Why it matters",
-      "type": "default",
-      "claim": "Microsoft describes $true, which uses commas as recipient separators by default, as the parameter's default value.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "$true: Commas are used to separate recipients by default. This value is the default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "What's changing; Risk assessment; Governance guidance",
-      "type": "behaviour",
-      "claim": "With RecipientDelimiters set to $false, commas are not used to separate recipients by default.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "$false: Commas aren't used to separate recipients by default.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 7,
-      "where": "What's changing",
-      "type": "default",
-      "claim": "The same reference lists None in the RecipientDelimiters parameter properties table's Default value field.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "Type: Boolean\nDefault value: None\nSupports wildcards: False",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
-      "where": "controls[0].note; Cost and licensing; Governance guidance; Governance controls",
-      "type": "role",
-      "claim": "Running Set-OrganizationConfig and using its parameters requires assigned Exchange permissions that include the operation and parameter.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "You need to be assigned permissions before you can run this cmdlet. Although this article lists all parameters for the cmdlet, you might not have access to some parameters if they aren't included in the permissions assigned to you.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The tenant policy's enforcement state on arrival is not stated, so defaultState is unknown.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: RecipientDelimiters default tenant policy automatically enforcement; RecipientDelimiters; Outlook delimiter tenant default existing user preference override. Read the roadmap, Set-OrganizationConfig RecipientDelimiters, Government Cloud release notes and new Outlook policy management.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: licensing.model and notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "This Exchange Online option has licensing model included under the product's existing subscription requirement.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "Each user accessing Exchange Online must be assigned a subscription plan.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "The Exchange Online service description lists Outlook on the web across its service plans.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-      "quote": "Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "Cost and licensing",
-      "type": "absence",
-      "claim": "The Set-OrganizationConfig reference names no licence for RecipientDelimiters.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: RecipientDelimiters license pricing charge meter. Read the complete RecipientDelimiters section of Set-OrganizationConfig: it states applicability, Boolean values and parameter properties, but no licence requirement.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No licence specific to RecipientDelimiters is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: Exchange Online service description subscription plan each user Outlook on the web RecipientDelimiters licensing meter; RecipientDelimiters license pricing charge meter. Opened Exchange Online service description and Set-OrganizationConfig; neither names a setting-specific licence.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
-      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
-      "type": "absence",
-      "claim": "No meter or charge specific to this setting is documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: RecipientDelimiters license pricing charge meter; Exchange Online service description subscription plan each user Outlook on the web RecipientDelimiters licensing meter. Read Exchange Online service description and Set-OrganizationConfig; no setting-specific meter or charge was stated.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 16,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "quote": "\"status\": \"Launched\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
+      "n": 4,
       "where": "front matter: targetDate; What's changing",
       "type": "record",
       "claim": "The roadmap target is June CY2026.",
@@ -215,29 +72,18 @@
       "fix": null
     },
     {
-      "n": 18,
-      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "n": 5,
+      "where": "front matter: previewDate",
       "type": "record",
-      "claim": "The roadmap lists Web as the platform.",
+      "claim": "The roadmap gives no preview date.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Web\"]",
+      "quote": "\"previewDate\": null",
       "severity": null,
       "fix": null
     },
     {
-      "n": 19,
-      "where": "front matter: clouds; What's changing; Scope",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 20,
+      "n": 6,
       "where": "front matter: releasePhase; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
@@ -248,18 +94,29 @@
       "fix": null
     },
     {
-      "n": 21,
-      "where": "front matter: previewDate",
+      "n": 7,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap supplies no preview date.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"previewDate\": null",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 22,
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap lists Web as the platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
       "where": "Scope",
       "type": "record",
       "claim": "The roadmap record does not list US Government clouds.",
@@ -270,10 +127,10 @@
       "fix": null
     },
     {
-      "n": 23,
-      "where": "What's changing; Open questions",
+      "n": 10,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "record",
-      "claim": "The roadmap description contains an update dated June 2, 2026.",
+      "claim": "The June 2, 2026 roadmap update says Microsoft was correcting an issue with setting the policy.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updated June 2, 2026: We are in the process of correcting an issue with setting the policy.",
@@ -281,21 +138,10 @@
       "fix": null
     },
     {
-      "n": 24,
-      "where": "What's changing; Risk assessment",
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
       "type": "record",
-      "claim": "That update says Microsoft was correcting an issue with setting the policy.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "We are in the process of correcting an issue with setting the policy.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "What's changing; Risk assessment; Open questions",
-      "type": "record",
-      "claim": "The June 2026 update expected the correction to complete in mid-June.",
+      "claim": "That update expected the correction to complete in mid-June 2026.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Updated June 2, 2026: We are in the process of correcting an issue with setting the policy. We expect to complete in mid-June.",
@@ -303,10 +149,10 @@
       "fix": null
     },
     {
-      "n": 26,
+      "n": 12,
       "where": "What's changing; Open questions",
       "type": "record",
-      "claim": "The record does not explicitly confirm completion of that correction.",
+      "claim": "The record does not confirm whether the correction finished.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "We are in the process of correcting an issue with setting the policy. We expect to complete in mid-June. Thank you for your patience.",
@@ -314,54 +160,153 @@
       "fix": null
     },
     {
-      "n": 27,
+      "n": 13,
+      "where": "controls[0].api; summary; What's changing; Governance guidance; Governance controls",
+      "type": "command",
+      "claim": "Exchange Online PowerShell supports Set-OrganizationConfig -RecipientDelimiters $false to default to commas not separating recipients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "The RecipientDelimiters parameter specifies the organization-wide default for the Mail Compose and Reply setting that controls whether commas are used to separate recipients. Valid values are:\n$false: Commas aren't used to separate recipients by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].note; What's changing; Scope; Governance controls",
+      "type": "availability",
+      "claim": "RecipientDelimiters is available only in the cloud-based Exchange Online service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "### -RecipientDelimiters\nApplicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[0].note; What's changing; Governance controls",
+      "type": "behaviour",
+      "claim": "The $true value means commas separate recipients by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "$true: Commas are used to separate recipients by default. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[0].note; What's changing; Why it matters; Governance controls",
+      "type": "default",
+      "claim": "The reference description calls $true the parameter's default value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "$true: Commas are used to separate recipients by default. This value is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
       "where": "What's changing",
-      "type": "behaviour",
-      "claim": "The cited release notes say Outlook Web and New Outlook support both semicolon and comma recipient separators by default.",
+      "type": "default",
+      "claim": "The same reference lists None in the parameter properties Default value field.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "By default, Outlook Web and the New Outlook support separating recipients by using either a semicolon or a comma.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "### -RecipientDelimiters\n#### Parameter properties\n| Type: | Boolean |\n| Default value: | None |",
       "severity": null,
       "fix": null
     },
     {
-      "n": 28,
-      "where": "What's changing; Why it matters; Risk assessment; Governance controls",
-      "type": "behaviour",
-      "claim": "The user-facing setting lets users choose whether a comma separates recipients or is part of a contact name.",
+      "n": 18,
+      "where": "controls[0].note; Cost and licensing; Governance guidance; Governance controls",
+      "type": "role",
+      "claim": "Running the cmdlet requires assigned Exchange permissions, and Learn refers readers to Find the permissions required to run any Exchange cmdlet.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "This new setting allows users to choose if the comma should be used as a recipient separator or instead allowed as part of the contact name.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
+      "quote": "You need to be assigned permissions before you can run this cmdlet. Although this article lists all parameters for the cmdlet, you might not have access to some parameters if they aren't included in the permissions assigned to you.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 29,
-      "where": "Why it matters; Governance guidance",
-      "type": "behaviour",
-      "claim": "Microsoft identifies the Family name, First name contact format as a use case helped by this setting.",
+      "n": 19,
+      "where": "controls[0].ui; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No Exchange admin center path for the organisation-wide RecipientDelimiters default is documented.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "This is helpful for organizations where contacts follow the \"Family name, First name\" format.",
+      "source": null,
+      "quote": "Searched: \"RecipientDelimiters\" \"admin center\"; Outlook comma recipient delimiter tenant default policy Exchange admin center. Read Set-OrganizationConfig and Outlook on the web in Exchange Online; no tenant-default UI path found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 30,
-      "where": "What's changing",
-      "type": "date",
-      "claim": "The user-setting description is in the June 13, 2025 release-note entry.",
+      "n": 20,
+      "where": "front matter: defaultState; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated whether the tenant policy starts enforcing on arrival, so defaultState is unknown.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-      "quote": "June 13, 2025\nVersion: 20250606009.12\n[GCC] Setting to toggle comma as recipient delimiter",
+      "source": null,
+      "quote": "Searched: RecipientDelimiters; \"RecipientDelimiters\" \"override\" \"default\". Read roadmap, Set-OrganizationConfig and Government Cloud release notes; no statement establishes whether the tenant policy enforces on arrival.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 31,
+      "n": 21,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Included is the licensing model for this new setting inside the already licensed Exchange Online service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Each user accessing Exchange Online must be assigned a subscription plan.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Each user who accesses the Exchange Online service must be assigned to a subscription plan, and each user subscription has its own mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The service description lists Outlook on the web across its service plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "| **[Clients and mobile devices](/en-us/exchange/clients-and-mobile-in-exchange-online/clients-and-mobile-in-exchange-online)** | Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence, meter or charge specific to RecipientDelimiters is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: RecipientDelimiters licensing price meter subscription Exchange Online; \"RecipientDelimiters\" \"license\" \"meter\". Read Exchange Online service description and Set-OrganizationConfig; found no setting-specific licence, meter or price.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Set-OrganizationConfig reference names no licence for RecipientDelimiters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"RecipientDelimiters\" \"license\" \"meter\"; RecipientDelimiters. Read the RecipientDelimiters section of Set-OrganizationConfig: cloud applicability, Boolean values and parameter properties, with no licence requirement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
       "where": "What's changing",
       "type": "availability",
-      "claim": "The cited release notes describe Government Cloud channels rather than Worldwide rollout.",
+      "claim": "The cited new Outlook release notes describe Government Cloud channels rather than a Worldwide release.",
       "status": "supported",
       "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
       "quote": "These release notes provide more information about those changes in Government Cloud Channels.\nOutlook for Windows (new) is currently scoped to GCC.",
@@ -369,18 +314,62 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The documented change concerns recipient text delimiters and describes no new data access.",
+      "n": 27,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The recipient-delimiter user-setting entry is dated June 13, 2025.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-      "quote": "The RecipientDelimiters parameter specifies the organization-wide default for the Mail Compose and Reply setting that controls whether commas are used to separate recipients.",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "## June 13, 2025\n*Version: 20250606009.12*\n- **[GCC] Setting to toggle comma as recipient delimiter:**",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 28,
+      "where": "What's changing; Scope",
+      "type": "behaviour",
+      "claim": "Those release notes say Outlook Web and the New Outlook support semicolons or commas as recipient separators by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "By default, Outlook Web and the New Outlook support separating recipients by using either a semicolon or a comma.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Governance controls",
+      "type": "behaviour",
+      "claim": "The user setting lets individuals choose whether commas separate recipients or form part of contact names.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "This new setting allows users to choose if the comma should be used as a recipient separator or instead allowed as part of the contact name.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Microsoft identifies contacts named Family name, First name as a case helped by the user setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "This is helpful for organizations where contacts follow the \"Family name, First name\" format.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "absence",
+      "claim": "The cited sources describe no new data access associated with this recipient-composition preference.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: RecipientDelimiters data access autonomous action tenant policy not configured enforcement. Read roadmap description, Set-OrganizationConfig RecipientDelimiters section and Government Cloud delimiter release note; none describes new data access.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
       "where": "Risk assessment: Autonomy & actions",
       "type": "behaviour",
       "claim": "The cited documentation describes a recipient-delimiter preference rather than an autonomous action.",
@@ -391,24 +380,35 @@
       "fix": null
     },
     {
-      "n": 34,
+      "n": 33,
       "where": "Risk assessment: Change & support; Governance controls; Open questions",
       "type": "absence",
-      "claim": "Microsoft Learn does not state how the tenant default interacts with an existing user choice.",
+      "claim": "Microsoft Learn does not state whether the tenant default replaces a user's existing delimiter choice.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: RecipientDelimiters new Outlook override existing user setting; Outlook delimiter tenant default existing user preference override. Read Set-OrganizationConfig, Government Cloud release notes and Policy Management in new Outlook; no RecipientDelimiters override rule was stated.",
+      "quote": "Searched: \"RecipientDelimiters\" \"override\" \"default\"; Outlook recipient delimiter default policy user choice existing setting. Read Set-OrganizationConfig and Government Cloud release notes; no precedence rule for this tenant default and an existing user choice.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope; Open questions; rationale: impact",
+      "type": "absence",
+      "claim": "Applicability of the tenant-level RecipientDelimiters parameter to new Outlook for Windows is not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"RecipientDelimiters\" \"Outlook for Windows\"; RecipientDelimiters. Read Set-OrganizationConfig, Government Cloud release notes and Outlook on the web overview; no cross-client scope stated for this organization parameter. The overview's rule covers mailbox policies.",
       "severity": null,
       "fix": null
     },
     {
       "n": 35,
-      "where": "Scope; Open questions; rationale: impact",
+      "where": "Governance controls",
       "type": "absence",
-      "claim": "The RecipientDelimiters parameter's applicability to new Outlook for Windows is not explicitly stated.",
+      "claim": "PowerShell is the only documented administrative control for this organisation-wide delimiter default.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: RecipientDelimiters new Outlook override existing user setting; RecipientDelimiters. Read Set-OrganizationConfig, Government Cloud release notes, Outlook on the web in Exchange Online and new Outlook policy management; none explicitly applies this organization parameter to new Outlook.",
+      "quote": "Searched: \"RecipientDelimiters\" \"admin center\"; RecipientDelimiters Microsoft Graph REST API Set-MailboxMessageConfiguration. Read Set-OrganizationConfig, Outlook on the web overview and Set-MailboxMessageConfiguration search excerpts; no alternative tenant-default control found.",
       "severity": null,
       "fix": null
     },
@@ -416,23 +416,23 @@
       "n": 36,
       "where": "rationale: risk",
       "type": "default",
-      "claim": "Learn lists $true as the recipient-delimiter value that applies when nothing is set.",
+      "claim": "Learn establishes that $true is the recipient-delimiter value that applies when nothing is set.",
       "status": "unsupported",
       "source": null,
-      "quote": "Searched: RecipientDelimiters default tenant policy automatically enforcement; RecipientDelimiters. Read Set-OrganizationConfig: prose calls $true the default, properties list None, and neither explains enforcement when the tenant policy has never been set.",
+      "quote": "Searched: RecipientDelimiters; \"RecipientDelimiters\" \"override\" \"default\". Read roadmap, Set-OrganizationConfig and Government Cloud release notes. The reference calls $true the default and lists Default value: None, but does not explain an unconfigured tenant policy's enforcement.",
       "severity": "minor",
-      "fix": "Replace the risk rationale with: \"Low. The policy sets a mail-composition preference, and the cited sources describe no new data access. Microsoft has not stated whether the tenant policy starts enforcing on arrival.\" This removes the unverified no-configuration behaviour without changing the rating."
+      "fix": "Replace the risk rationale with: \"Low. The policy sets a mail-composition preference, and the cited sources describe no new data access. Microsoft has not stated whether the tenant policy starts enforcing on arrival, so this assessment assumes today's behaviour continues.\" Keep defaultState as unknown."
     }
   ],
   "precheck": {
-    "at": "2026-12-06T09:30:07.742Z",
+    "at": "2026-12-12T14:13:26.631Z",
     "summary": {
       "links": 5,
-      "unreachable": 4,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -443,23 +443,23 @@
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -468,9 +468,9 @@
         "side": "api",
         "governs": "Organisation-wide default for whether commas separate recipients in Mail Compose and Reply",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-organizationconfig",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OrganizationConfig",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -498,6 +498,12 @@
       "date": "2026-12-06",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "verified-with-gaps",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

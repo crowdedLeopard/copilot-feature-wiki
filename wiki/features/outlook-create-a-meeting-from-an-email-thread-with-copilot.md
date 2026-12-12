@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "medium"
-defaultState: "on"
+defaultState: "user-opt-in"
 action: "prepare"
 licensing:
   model: "add-on"
@@ -40,14 +40,14 @@ sources:
   - title: "Deploying Outlook for iOS and Android app configuration settings in Exchange Online"
     url: "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune"
     kind: "learn"
-  - title: "Audit logs for Copilot and AI applications"
-    url: "https://learn.microsoft.com/purview/audit-copilot"
-    kind: "learn"
   - title: "Which users hold a Microsoft Copilot licence (Microsoft 365 admin center)"
     url: "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users"
     kind: "learn"
   - title: "Which users hold a Microsoft Copilot licence (PowerShell)"
     url: "https://learn.microsoft.com/microsoft-365/enterprise/assign-licenses-to-user-accounts-with-microsoft-365-powershell"
+    kind: "learn"
+  - title: "Audit search for Copilot interactions in Outlook (Microsoft Purview portal)"
+    url: "https://learn.microsoft.com/purview/audit-copilot"
     kind: "learn"
   - title: "Audit search for Copilot interactions in Outlook (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/search-unifiedauditlog?view=exchange-ps"
@@ -91,19 +91,23 @@ changes:
     note: "New briefing: Schedule with Copilot in Outlook for iOS and Android, its licence note, the missing per-feature switch and Copilot audit search."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 45 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the default state to user opt-in: each user chooses Schedule with Copilot from More options in an email conversation; Microsoft does not state the option is on by default."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 49 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
-  unconfirmed: 1
+  claims: 49
+  confirmed: 49
+  unconfirmed: 0
   contradicted: 0
-  attempts: 1
-  hash: "ec6e5976bc41d407e622c23ef0542e9d"
+  attempts: 0
+  hash: "f514228f861e96ab1d83952d7b5cc085"
 ---
 
 ## What's changing
@@ -118,7 +122,7 @@ The roadmap item is **Rolling out** for General Availability, with a target of J
 
 This is a new route for Copilot-drafted content to leave a user's mailbox: the invitation carries a Copilot-written title and agenda, and the whole email thread as an attachment. Nothing goes out until the user selects **Send**, so the exposure rests on the user's review of that screen rather than on any automatic action.
 
-Microsoft documents no admin step to enable the option: the support article's steps begin with the user opening an email conversation, and Microsoft's release notes say Copilot features roll out gradually to users within a tenant before expanding across the organisation. If nobody acts, expect Copilot users on Outlook mobile to find the option in the toolbar, and expect help desk questions when an agenda comes back empty. The work for administrators is a short note to users and to the help desk.
+Microsoft documents no admin step to enable the option: the support article's steps begin with the user opening an email conversation, and Microsoft's release notes say Copilot features roll out gradually to users within a tenant before expanding across the organisation. Users invoke the option from More options in an open email conversation; expect help desk questions when an agenda comes back empty. The work for administrators is a short note to users and to the help desk.
 
 ## Risk assessment
 
@@ -192,10 +196,4 @@ Licence assignment governs the Microsoft Copilot licence as a whole, not this op
 risk: Low. Copilot only drafts: the user reviews the invitation and selects Send, and the attendees it adds are the people already on the thread. The remaining exposure is the attached thread reaching anyone the user adds before sending.
 cost: Low. Microsoft's support article ties the option to the Microsoft Copilot (Work) licence and publishes no separate price or meter for it, so the cost of this change is time spent briefing users and the help desk.
 impact: Medium. Copilot users on Outlook for iOS and Android see a new option, and the people they invite receive Copilot-drafted invitations with the email thread attached.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState; Why it matters / default: Schedule with Copilot in Outlook mobile is on by default and reaches users without an administrator enabling it. | Found: Searched: '"Schedule with Copilot" "default"'. Read roadmap, support article, Copilot release notes and Outlook mobile configuration reference. They describe user-invoked steps and general Copilot deployment, not this feature being on by default. | Fix: Set defaultState to "user-opt-in": the support article documents each user choosing More options > Schedule with Copilot, accepting with Keep it and selecting Send, and the targeted admin-switch search found none. In Why it matters replace the entire sentence beginning 'If nobody acts' with 'Users invoke the option from More options in an open email conversation; expect help desk questions when an agenda comes back empty.' Keep the separate general statement about gradual Copilot deployment; it does not establish a feature-specific default.
 -->

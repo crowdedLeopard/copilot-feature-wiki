@@ -2,8 +2,8 @@
   "slug": "outlook-clear-and-flag-actions-in-new-outlook",
   "roadmapId": 543425,
   "title": "Outlook: inbox rules that clear categories and set, clear or complete flags in new Outlook",
-  "status": "verified",
-  "date": "2026-12-06",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,76 +14,76 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 62,
-    "confirmed": 62,
+    "claims": 63,
+    "confirmed": 63,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
-    "minor": 0
+    "minor": 1
   },
-  "summary": "The briefing passes: the roadmap facts, mailbox policy control and qualified desktop licensing requirements are supported. The documentation searches found no separate switch, licence or meter for these actions; the page correctly leaves their detailed behavior and classic Outlook compatibility open.",
+  "summary": "The roadmap facts, release-note dates, Inbox Rules control and PowerShell command are supported. One licensing qualification merits correction: Microsoft's general policy documentation describes rules as available when enabled, but its kiosk troubleshooting article says kiosk plans do not support inbox rules.",
   "claims": [
     {
       "n": 1,
-      "where": "title; summary; What's changing; Scope",
+      "where": "front matter: products; title",
       "type": "record",
-      "claim": "The new rule actions are for new Outlook for Windows and Outlook on the web.",
+      "claim": "This roadmap change is an Outlook feature.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "We’re introducing new rule actions in the new Outlook for Web and Windows to give users greater flexibility and control.",
+      "quote": "\"products\": [\"Outlook\"]",
       "severity": null,
       "fix": null
     },
     {
       "n": 2,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "The new actions include Clear Categories.",
+      "claim": "New Outlook for Web and Windows gains the Clear Categories inbox-rule action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
+      "quote": "We’re introducing new rule actions in the new Outlook for Web and Windows to give users greater flexibility and control. This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "The new actions include Clear Flag.",
+      "claim": "New Outlook for Web and Windows gains the Clear Flag inbox-rule action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
+      "quote": "We’re introducing new rule actions in the new Outlook for Web and Windows to give users greater flexibility and control. This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
       "severity": null,
       "fix": null
     },
     {
       "n": 4,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "The new actions include Complete Flag.",
+      "claim": "New Outlook for Web and Windows gains the Complete Flag inbox-rule action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
+      "quote": "We’re introducing new rule actions in the new Outlook for Web and Windows to give users greater flexibility and control. This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
       "severity": null,
       "fix": null
     },
     {
       "n": 5,
-      "where": "title; summary; What's changing; Governance guidance",
+      "where": "What's changing; title; summary",
       "type": "record",
-      "claim": "The new actions include Flag Message.",
+      "claim": "New Outlook for Web and Windows gains the Flag Message inbox-rule action.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
+      "quote": "We’re introducing new rule actions in the new Outlook for Web and Windows to give users greater flexibility and control. This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message",
       "severity": null,
       "fix": null
     },
     {
       "n": 6,
-      "where": "What's changing; Why it matters",
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap presents the actions as automation of message organization and follow-up workflows.",
+      "claim": "The roadmap presents the additional rule actions as automation for message organization and follow-up.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "enabling more precise automation of message organization and follow‑up workflows.",
@@ -92,17 +92,6 @@
     },
     {
       "n": 7,
-      "where": "What's changing; Why it matters",
-      "type": "behaviour",
-      "claim": "These actions supplement existing inbox rule actions.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 8,
       "where": "front matter: status; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap status is Launched.",
@@ -113,7 +102,7 @@
       "fix": null
     },
     {
-      "n": 9,
+      "n": 8,
       "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap release phase is General Availability.",
@@ -124,7 +113,7 @@
       "fix": null
     },
     {
-      "n": 10,
+      "n": 9,
       "where": "front matter: targetDate; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap target is February CY2026.",
@@ -135,10 +124,21 @@
       "fix": null
     },
     {
+      "n": 10,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap provides no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
       "n": 11,
       "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap lists Desktop and Web platforms.",
+      "claim": "The platforms listed on the roadmap are Desktop and Web.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
@@ -158,28 +158,6 @@
     },
     {
       "n": 13,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: products",
-      "type": "record",
-      "claim": "The roadmap product is Outlook.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 15,
       "where": "front matter: roadmapModified",
       "type": "record",
       "claim": "The roadmap record was modified on 2026-07-30T23:01:43.",
@@ -190,153 +168,153 @@
       "fix": null
     },
     {
-      "n": 16,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The Targeted Release notes list the additional actions on 27 March 2026.",
+      "n": 14,
+      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The new rule actions are user-opt-in: users choose to use them when creating rules.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
-      "quote": "## March 27, 2026\n- Inbox rules now support additional actions including permanent delete, clear categories, and flag management.",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "The licensing model is included in the licensing of the Outlook product, rather than a separately documented add-on.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "In a single-account scenario, using new Outlook for Windows with an organizational Microsoft 365 address requires a plan with desktop-app rights.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 17,
-      "where": "What's changing; Scope",
-      "type": "date",
-      "claim": "The general release notes list the additional actions on 29 May 2026.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "After adding an account with qualifying desktop-app rights, users can add secondary accounts such as Business Basic or E1 without those rights.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "## May 29, 2026\n- You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
       "severity": null,
       "fix": null
     },
     {
       "n": 18,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "behaviour",
-      "claim": "The release notes bundle a permanent-delete rule action with the category and flag actions.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The desktop-app licensing table includes Microsoft 365 E3 and E5 and Office 365 E3 and E5.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "These Microsoft 365 and Office 365 subscriptions include the desktop apps. ... Office 365 E3Office 365 E5Microsoft 365 E3Microsoft 365 E5Microsoft 365 Apps for enterprise",
       "severity": null,
       "fix": null
     },
     {
       "n": 19,
-      "where": "What's changing; Risk assessment: Autonomy & actions",
-      "type": "record",
-      "claim": "This roadmap item does not mention permanent deletion.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing page says Microsoft 365 accounts with a Frontline license cannot be added to new Outlook.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message, enabling more precise automation of message organization and follow‑up workflows.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook? No.",
       "severity": null,
       "fix": null
     },
     {
       "n": 20,
-      "where": "What's changing",
-      "type": "absence",
-      "claim": "Microsoft Learn has no dedicated article explaining these new Outlook actions at the time of writing.",
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing page directs Frontline-licensed users to the web and mobile versions.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Clear Categories Clear Flag Complete Flag Flag Message inbox rules documentation licensing policy; new Outlook clear categories complete flag rules action description behavior documentation. Opened both release notes and New-InboxRule; no dedicated article found.",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
       "n": 21,
-      "where": "What's changing; Open questions",
-      "type": "absence",
-      "claim": "Detailed behavior beyond the new actions' names, including Flag Message due dates and reminders, is not yet documented.",
+      "where": "Cost and licensing",
+      "type": "default",
+      "claim": "Outlook on the web is enabled by default in Exchange Online.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox rules Clear Flag Complete Flag Flag Message due date reminder licensing price meter; new Outlook clear categories complete flag rules action description behavior documentation. Opened release notes and New-InboxRule; no new-rule due-date or reminder description found.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
+      "quote": "By default, Outlook on the web (formerly known as Outlook Web App) is enabled in Exchange Online",
       "severity": null,
       "fix": null
     },
     {
       "n": 22,
-      "where": "Why it matters",
-      "type": "behaviour",
-      "claim": "Classic Outlook supports rules built around categories and flags.",
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft has not published a licensing requirement specific to these four new rule actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/office/vba/outlook/how-to/rules/specifying-rule-actions",
-      "quote": "The following table lists all the rule actions supported by the Rules and Alerts Wizard\nClear all categories for the message.\nClear the message flag\nFlag the message for action in days specified",
+      "source": null,
+      "quote": "Searched: new Outlook inbox rules Clear Categories Clear Flag Complete Flag Flag Message licensing policy RulesEnabled; opened licensing-options, both new Outlook release-note pages and New-InboxRule. No action-specific license requirement found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 23,
-      "where": "Why it matters",
+      "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
-      "claim": "The release notes do not state whether this addition changes existing rules or defaults.",
+      "claim": "Microsoft publishes no meter or charge specific to these actions as of December 2026.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook clear categories flag rules classic Outlook Rules Alerts existing rules default changes. Read March 27 Targeted Release and May 29 general entries; searched general release notes for existing rules and default. Neither entry specifies existing-rule or default changes.",
+      "quote": "Searched: \"new Outlook\" \"inbox rules\" \"flag\" \"price\" license charge; \"inbox rules\" \"flag management\" \"licensing\". Opened Outlook licensing-options, Exchange Online service description and both release-note pages; no action-specific charge or meter found.",
       "severity": null,
       "fix": null
     },
     {
       "n": 24,
-      "where": "front matter: defaultState; summary; Why it matters; rationale: impact",
-      "type": "default",
-      "claim": "These available rule actions are user-opt-in: each user chooses whether to add them to a rule.",
+      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
+      "type": "admin-path",
+      "claim": "Inbox Rules is reached in the Exchange admin center at Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-      "quote": "You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "go to Roles > Outlook web app policies. ... Features: Select Manage features. In the Edit features flyout that opens, the available settings are visible in the following expandable sections: ... Information management",
       "severity": null,
       "fix": null
     },
     {
       "n": 25,
-      "where": "controls[0].ui; Governance guidance: Before rollout; Governance controls",
-      "type": "admin-path",
-      "claim": "The Inbox Rules control is at Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules.",
+      "where": "controls[0].api; Governance controls",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables user rule management for that mailbox policy.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-      "quote": "go to Roles > Outlook web app policies\nselect the policy\nFeatures: Select Manage features\nInformation management",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
       "n": 26,
-      "where": "controls[0].ui; Governance guidance: Before rollout",
-      "type": "admin-path",
-      "claim": "Inbox Rules is the feature label under Information management.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
-      "quote": "Information management:\nInbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 27,
-      "where": "controls[0].api; Governance controls",
-      "type": "command",
-      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -RulesEnabled $false disables users' ability to create and modify rules.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify.\n- Name\n$false: Users can't view, create, or modify server-side rules in Outlook on the web.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 28,
-      "where": "controls[0].governs; Risk assessment; Scope; Governance guidance; Governance controls",
+      "where": "Why it matters; controls[0].governs; Scope: Prerequisite",
       "type": "applicability",
-      "claim": "Inbox Rules controls creation and editing of rules in both Outlook on the web and new Outlook for Windows.",
+      "claim": "Users can create and edit inbox rules in new Outlook and Outlook on the web wherever their mailbox policy enables Inbox Rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
       "quote": "Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows.",
-      "severity": null,
-      "fix": null
+      "severity": "minor",
+      "fix": "In Why it matters, replace 'and can do so wherever their Outlook on the web mailbox policy allows inbox rules, which is the default' with 'subject to their account entitlement and Outlook on the web mailbox policy'. Add: 'Microsoft documentation differs on kiosk-plan entitlement: its kiosk troubleshooting article says inbox rules are unavailable in Microsoft 365 kiosk plans, while the Exchange Online service description lists Inbox rules among features available to all plans, including Kiosk.' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error and https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description."
     },
     {
-      "n": 29,
-      "where": "controls[0].scope; controls[0].note; Governance guidance",
+      "n": 27,
+      "where": "controls[0].scope; controls[0].note; Governance controls",
       "type": "applicability",
-      "claim": "The mailbox policy's settings apply to the users whose mailboxes have that policy assigned.",
+      "claim": "Mailbox policies govern the users and mailboxes to which they are assigned.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
       "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization.",
@@ -344,7 +322,7 @@
       "fix": null
     },
     {
-      "n": 30,
+      "n": 28,
       "where": "controls[0].note; Why it matters; Governance controls",
       "type": "default",
       "claim": "RulesEnabled defaults to $true.",
@@ -355,241 +333,32 @@
       "fix": null
     },
     {
-      "n": 31,
+      "n": 29,
       "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
       "type": "applicability",
-      "claim": "Turning Inbox Rules off removes rule creation and editing generally rather than disabling only these actions.",
+      "claim": "Disabling Inbox Rules removes rule creation and editing generally, rather than targeting only the new flag and category actions.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-      "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web.\n$false: Users can't view, create, or modify server-side rules in Outlook on the web.",
+      "quote": "The RulesEnabled parameter specifies whether a user can view, create, or modify server-side rules in Outlook on the web. ... $false: Users can't view, create, or modify server-side rules in Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 32,
-      "where": "controls[1].ui; controls[1].api; controls[1].note; Governance controls",
+      "n": 30,
+      "where": "controls[1]; Governance controls; summary",
       "type": "absence",
-      "claim": "Microsoft Learn documents no separate admin UI or API switch to allow or block just the clear-categories and flag rule actions.",
+      "claim": "Microsoft Learn documents no separate admin UI or API switch for the flag and clear-categories actions alone.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Set-OwaMailboxPolicy disable ClearCategories ClearFlag CompleteFlag FlagMessage individual rule actions admin setting; Outlook mailbox policy Information management Inbox Rules clear categories flag individual actions disable. Opened policy pages; searched full Set-OwaMailboxPolicy reference.",
+      "quote": "Searched: new Outlook Clear Flag Complete Flag Clear Categories rule actions disable administrator policy switch; \"new Outlook\" \"clear categories\" \"policy\". Opened policy-management, create/modify mailbox-policy pages; searched Set-OwaMailboxPolicy parameters. Only general RulesEnabled found.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
-      "where": "Risk assessment: Data exposure; rationale: risk",
-      "type": "behaviour",
-      "claim": "The actions concern flags and categories of messages in the user's mailbox.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Clear Categories, Clear Flag, Complete Flag, and Flag Message, enabling more precise automation of message organization and follow‑up workflows.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 34,
-      "where": "Risk assessment: Data exposure",
-      "type": "absence",
-      "claim": "The cited descriptions name no new destination for mail as part of these flag and category actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook clear categories complete flag rules action description behavior documentation. Read roadmap description, March 27 Targeted Release and May 29 general release entries; these describe category and flag management, not a new mail destination.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 35,
-      "where": "Risk assessment: Security & identity",
-      "type": "absence",
-      "claim": "The roadmap and release-note descriptions of these actions name no new permission, sign-in or account.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Clear Categories Clear Flag Complete Flag Flag Message inbox rules documentation licensing policy. Read roadmap and both action-specific release entries; searched general release notes for permission. No new permission, sign-in or account is specified for these actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 36,
-      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Rules automate changes to matching messages without requiring the user to inspect each message.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "Inbox rules process messages in the Inbox based on conditions and take actions such as moving a message to a specified folder or deleting a message.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 37,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Some rules created or modified in Outlook on the web or new Outlook do not appear in classic Outlook's Rules and Alerts dialog.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
-      "quote": "This behavior is by design. The behavior occurs if you use Outlook on the web or the new Outlook for Windows to create or modify a rule, and the new or updated rule has one of the following conditions or actions:",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 38,
-      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Such rules still run on incoming email despite not appearing in classic Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
-      "quote": "Even though the rule doesn't appear in the Rules and Alerts dialog box of the classic Outlook for Windows, the rule still runs on incoming email.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 39,
-      "where": "Risk assessment: Change & support",
-      "type": "absence",
-      "claim": "The troubleshooting article does not list the new clear-categories or flag actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook clear categories flag rules classic Outlook Rules Alerts existing rules default changes. Opened inbox-rule-does-not-appear-in-outlook-client; its actions list is Assign the message a category, Mark the message as Read, Assign the message an importance level.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 40,
-      "where": "Risk assessment: Change & support; Open questions",
-      "type": "absence",
-      "claim": "How classic Outlook displays or edits rules using the new flag and clear-categories actions is not yet documented.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook clear categories flag rules classic Outlook Rules Alerts existing rules default changes. Opened the troubleshooting article and both release notes; no passage states classic Outlook display or editing behavior for these specific new actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 41,
-      "where": "front matter: licensing.model; rationale: cost",
-      "type": "licensing",
-      "claim": "The licensing model is included as a new option inside Outlook under its product-level licensing.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 42,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "In single-account scenarios, using classic or new Outlook for Windows with a Microsoft 365 organizational email address requires a plan including the desktop apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Single account scenarios in new Outlook\nTo use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 43,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "licensing",
-      "claim": "After adding a qualifying account, users can add secondary Business Basic or E1 accounts without desktop-app licences for those secondary accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 E3 and E5 are listed among plans including the desktop apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "These Microsoft 365 and Office 365 subscriptions include the desktop apps.\nEnterprise | Office 365 E3Office 365 E5Microsoft 365 E3Microsoft 365 E5Microsoft 365 Apps for enterprise",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 45,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Office 365 E3 and E5 are listed among plans including the desktop apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "These Microsoft 365 and Office 365 subscriptions include the desktop apps.\nEnterprise | Office 365 E3Office 365 E5Microsoft 365 E3Microsoft 365 E5Microsoft 365 Apps for enterprise",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 46,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Microsoft 365 accounts with a Frontline licence cannot be added to new Outlook.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\nNo.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 47,
-      "where": "Cost and licensing",
-      "type": "licensing",
-      "claim": "Users with Frontline licences are required to use web and mobile Outlook and Microsoft 365 apps.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 48,
-      "where": "Cost and licensing",
-      "type": "default",
-      "claim": "Outlook on the web is enabled by default in Exchange Online.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
-      "quote": "By default, Outlook on the web (formerly known as Outlook Web App) is enabled in Exchange Online, and lets users access their mailbox from almost any web browser.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 49,
-      "where": "front matter: licensing.notes; Cost and licensing",
-      "type": "absence",
-      "claim": "Microsoft publishes nothing specific about licensing these rule actions.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox rules clear categories flag actions separate license billing price. Opened licensing-options and both release-note action entries; the licensing page gives general desktop requirements and no separate entitlement for these actions.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 50,
-      "where": "Cost and licensing: Meter; rationale: cost",
-      "type": "absence",
-      "claim": "Microsoft publishes no meter or charge for these actions at the time of writing.",
-      "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook inbox rules clear categories flag actions separate license billing price; new Outlook inbox rules Clear Flag Complete Flag Flag Message due date reminder licensing price meter. Opened licensing-options and both release notes; no action-specific charge or meter found.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 51,
-      "where": "Governance guidance: At rollout",
-      "type": "behaviour",
-      "claim": "Users can review their rules in new Outlook or Outlook on the web.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
-      "quote": "Use Outlook on the web or the new Outlook for Windows to view, edit, run, or delete your rule.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 52,
+      "n": 31,
       "where": "Governance controls",
       "type": "applicability",
-      "claim": "Most mailbox policies apply to both Outlook on the web and new Outlook for Windows and cannot be enabled on one client but not the other.",
+      "claim": "Microsoft says most mailbox policies apply to both Outlook on the web and new Outlook for Windows and cannot be enabled on one of those clients alone.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
       "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
@@ -597,10 +366,10 @@
       "fix": null
     },
     {
-      "n": 53,
+      "n": 32,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Changing mailbox policy properties requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "claim": "Changing a mailbox policy requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
       "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
@@ -608,76 +377,307 @@
       "fix": null
     },
     {
-      "n": 54,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "New-InboxRule has a ClearCategories Boolean parameter.",
+      "n": 33,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The Targeted Release notes dated March 27, 2026 list the permanent-delete, clear-categories and flag-management rule actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "March 27, 2026 ... Inbox rules now support additional actions including permanent delete, clear categories, and flag management.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The general release notes dated May 29, 2026 list clearing categories, permanently deleting messages and managing flags in inbox rules.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "May 29, 2026 ... You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "The release notes bundle a permanently-delete rule action with the clear-category and flag-management actions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "You can now create inbox rules with more actions, including clearing categories, permanently deleting messages, and managing flags.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What's changing; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap item does not mention permanent deletion.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message, enabling more precise automation of message organization and follow‑up workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "There is no dedicated Microsoft Learn explanation of the new actions beyond release notes and reference parameter listings.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new inbox rules Clear Categories Clear Flag Complete Flag Flag Message licensing policy RulesEnabled; \"new Outlook\" \"ClearCategories\" \"ClearFlag\" \"FlagMessage\". Opened both release-note pages and New-InboxRule; results supplied no dedicated new-action explanation.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "The detailed behavior of each new action beyond its name is not documented in the identified sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"ClearCategories\" \"ClearFlag\" \"FlagMessage\"; Outlook new clear categories flag actions classic Rules Alerts due date reminder documented. Opened both release-note pages and New-InboxRule; its four parameter descriptions remain placeholders.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The release notes do not state whether existing rules or defaults change with these new actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new inbox rules Clear Categories Clear Flag Complete Flag Flag Message licensing policy RulesEnabled. Read both release-note pages and their action entries; they describe additional rule actions, not changes to existing rules or defaults.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Classic Outlook already supports rules involving categories and follow-up flags.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/vba/outlook/how-to/rules/specifying-rule-actions",
+      "quote": "The following table lists all the rule actions supported by the Rules and Alerts Wizard ... Clear all categories for the message. ... Clear the message flag ... Flag the message for action in days specified",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Risk assessment: Autonomy & actions; Why it matters",
+      "type": "behaviour",
+      "claim": "Inbox rules process messages that match conditions and apply actions automatically rather than requiring users to handle each message individually.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "### -ClearCategories\nType: | Boolean",
+      "quote": "Inbox rules process messages in the Inbox based on conditions and take actions such as moving a message to a specified folder or deleting a message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "The sources describe no new destination to which these flag and category actions send mail.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook clear categories clear flag complete flag inbox rule actions additional permissions sign-in data. Read the roadmap description, both release-note action entries and New-InboxRule; no new mail destination described for these four actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap and release notes name no new permission for these four rule actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook clear categories clear flag complete flag inbox rule actions additional permissions sign-in data. Read the roadmap and both release-note entries for these actions; neither names a new permission.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "The roadmap and release notes name no new sign-in or account for these four rule actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook clear categories clear flag complete flag inbox rule actions additional permissions sign-in data. Read the roadmap and both release-note entries for these actions; no new sign-in or account is specified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Risk assessment: Data exposure; Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The four actions concern categories and follow-up flags on messages, rather than moving mail to another service.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This includes Clear Categories, Clear Flag, Complete Flag, and Flag Message, enabling more precise automation of message organization and follow‑up workflows.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Rules made in Outlook on the web or new Outlook with certain conditions or actions do not appear in classic Outlook's Rules and Alerts dialog.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
+      "quote": "You create or modify an Inbox rule in Outlook on the web or the new Outlook for Windows. ... the rule doesn't appear in the Rules and Alerts dialog box. ... This behavior is by design.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Such rules still run on incoming email even when classic Outlook does not display them.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
+      "quote": "Even though the rule doesn't appear in the Rules and Alerts dialog box of the classic Outlook for Windows, the rule still runs on incoming email.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented how classic Outlook displays or edits rules containing the new flag or clear-category actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new clear categories flag actions classic Rules Alerts due date reminder documented. Opened inbox-rule-does-not-appear-in-outlook-client and both release-note pages; the troubleshooting action list omits the new flag and clear-category actions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "Users can review and edit their rules in new Outlook or Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
+      "quote": "Use Outlook on the web or the new Outlook for Windows to view, edit, run, or delete your rule.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Governance controls: New-InboxRule",
+      "type": "command",
+      "claim": "New-InboxRule lists ClearCategories as a Boolean parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -ClearCategories ... | Type: | Boolean |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Governance controls: New-InboxRule",
+      "type": "command",
+      "claim": "New-InboxRule lists ClearFlag as a Boolean parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -ClearFlag ... | Type: | Boolean |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Governance controls: New-InboxRule",
+      "type": "command",
+      "claim": "New-InboxRule lists CompleteFlag as a Boolean parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -CompleteFlag ... | Type: | Boolean |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Governance controls: New-InboxRule",
+      "type": "command",
+      "claim": "New-InboxRule lists FlagMessage as a String parameter.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -FlagMessage ... | Type: | String |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Governance controls: New-InboxRule",
+      "type": "availability",
+      "claim": "The ClearCategories parameter is available only in the cloud-based service.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "### -ClearCategories ... This parameter is available only in the cloud-based service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 55,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "New-InboxRule has a ClearFlag Boolean parameter.",
+      "where": "Governance controls: New-InboxRule",
+      "type": "availability",
+      "claim": "The ClearFlag parameter is available only in the cloud-based service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "### -ClearFlag\nType: | Boolean",
+      "quote": "### -ClearFlag ... This parameter is available only in the cloud-based service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 56,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "New-InboxRule has a CompleteFlag Boolean parameter.",
+      "where": "Governance controls: New-InboxRule",
+      "type": "availability",
+      "claim": "The CompleteFlag parameter is available only in the cloud-based service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "### -CompleteFlag\nType: | Boolean",
+      "quote": "### -CompleteFlag ... This parameter is available only in the cloud-based service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 57,
-      "where": "Governance controls; Open questions",
-      "type": "command",
-      "claim": "New-InboxRule has a FlagMessage String parameter.",
+      "where": "Governance controls: New-InboxRule",
+      "type": "availability",
+      "claim": "The FlagMessage parameter is available only in the cloud-based service.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "### -FlagMessage\nType: | String",
+      "quote": "### -FlagMessage ... This parameter is available only in the cloud-based service.",
       "severity": null,
       "fix": null
     },
     {
       "n": 58,
-      "where": "Governance controls",
-      "type": "availability",
-      "claim": "ClearCategories, ClearFlag, CompleteFlag and FlagMessage are each available only in the cloud-based service.",
+      "where": "Governance controls: New-InboxRule; Governance guidance: After rollout",
+      "type": "absence",
+      "claim": "The New-InboxRule reference supplies no substantive descriptions for ClearCategories, ClearFlag, CompleteFlag or FlagMessage.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "Applicable: Exchange Online\nThis parameter is available only in the cloud-based service.",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"ClearCategories\" \"ClearFlag\" \"FlagMessage\". Opened New-InboxRule and searched all four parameter sections; each contains only a Fill Description placeholder rather than a behavioral description.",
       "severity": null,
       "fix": null
     },
     {
       "n": 59,
-      "where": "Governance controls; Open questions",
-      "type": "absence",
-      "claim": "The New-InboxRule reference supplies no descriptions for these four parameters or allowed values for FlagMessage at the time of writing.",
+      "where": "Governance controls: New-InboxRule",
+      "type": "behaviour",
+      "claim": "The New-InboxRule reference warns that creating, modifying, removing, enabling or disabling inbox rules in Exchange PowerShell removes client-side rules disabled by Outlook.",
       "status": "supported",
-      "source": null,
-      "quote": "Searched: new Outlook Clear Categories Clear Flag Complete Flag Flag Message inbox rules documentation licensing policy. Opened New-InboxRule and read all four parameter sections; each has a Fill Description placeholder, with no FlagMessage value list.",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
+      "quote": "When you create, modify, remove, enable, or disable an Inbox rule in Exchange PowerShell, any client-side rules disabled by Microsoft Outlook and outbound rules are removed.",
       "severity": null,
       "fix": null
     },
     {
       "n": 60,
-      "where": "Governance controls",
+      "where": "Governance controls: New-InboxRule",
       "type": "behaviour",
-      "claim": "New-InboxRule warns that creating, modifying, removing, enabling or disabling an inbox rule in Exchange PowerShell removes client-side rules disabled by Outlook.",
+      "claim": "The same warning says those Exchange PowerShell inbox-rule operations remove outbound rules.",
       "status": "supported",
       "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
       "quote": "When you create, modify, remove, enable, or disable an Inbox rule in Exchange PowerShell, any client-side rules disabled by Microsoft Outlook and outbound rules are removed.",
@@ -686,36 +686,47 @@
     },
     {
       "n": 61,
-      "where": "Governance controls",
-      "type": "behaviour",
-      "claim": "The same warning says these Exchange PowerShell inbox-rule operations remove outbound rules.",
+      "where": "Open questions: parameter correspondence",
+      "type": "absence",
+      "claim": "Microsoft has not explicitly explained the correspondence between these New-InboxRule parameters and the new Outlook UI actions.",
       "status": "supported",
-      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-      "quote": "When you create, modify, remove, enable, or disable an Inbox rule in Exchange PowerShell, any client-side rules disabled by Microsoft Outlook and outbound rules are removed.",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"ClearCategories\" \"ClearFlag\" \"FlagMessage\". Opened New-InboxRule and both release-note pages; parameter descriptions are placeholders and release notes do not map the UI actions to PowerShell parameters.",
       "severity": null,
       "fix": null
     },
     {
       "n": 62,
-      "where": "Open questions",
+      "where": "Open questions: FlagMessage values",
       "type": "absence",
-      "claim": "The documentation does not explicitly connect the four New-InboxRule parameters to these newly released Outlook actions.",
+      "claim": "The accepted values for the String parameter FlagMessage are not documented.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: new Outlook Clear Categories Clear Flag Complete Flag Flag Message inbox rules documentation licensing policy; new Outlook clear categories complete flag rules action description behavior documentation. Opened New-InboxRule and both release notes; no explicit mapping passage found.",
+      "quote": "Searched: \"new Outlook\" \"ClearCategories\" \"ClearFlag\" \"FlagMessage\". Opened New-InboxRule and searched FlagMessage; its description is {{ Fill FlagMessage Description }} and its type is String, with no accepted-value list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 63,
+      "where": "Open questions: Flag Message due date or reminder",
+      "type": "absence",
+      "claim": "The identified Microsoft documentation does not establish whether the new Flag Message rule action can set a due date or reminder.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook new clear categories flag actions classic Rules Alerts due date reminder documented. Opened both new Outlook release-note pages, New-InboxRule and Specifying Rule Actions; no due-date or reminder behavior specified for the new action.",
       "severity": null,
       "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-06T09:30:07.631Z",
+    "at": "2026-12-12T14:13:26.273Z",
     "summary": {
       "links": 12,
-      "unreachable": 11,
+      "unreachable": 0,
       "uiPaths": 1,
-      "uiPathsWithMissingWords": 1,
+      "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -726,58 +737,58 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-inboxrule?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-on-the-web",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/troubleshoot/outlook/email-management/inbox-rule-does-not-appear-in-outlook-client",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/office/vba/outlook/how-to/rules/specifying-rule-actions",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -786,7 +797,7 @@
         "side": "ui",
         "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-        "reachable": false,
+        "reachable": true,
         "segments": [
           "Roles",
           "Outlook web app policies",
@@ -795,23 +806,16 @@
           "Information management",
           "Inbox Rules"
         ],
-        "missing": [
-          "Roles",
-          "Outlook web app policies",
-          "Features",
-          "Manage features",
-          "Information management",
-          "Inbox Rules"
-        ]
+        "missing": []
       },
       {
         "index": 0,
         "side": "api",
         "governs": "Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows",
         "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OwaMailboxPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -827,6 +831,12 @@
       "date": "2026-12-06",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-06",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

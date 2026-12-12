@@ -94,15 +94,17 @@ changes:
     note: "Corrected: the desktop-app licence requirement is now given as the single-account rule, with Microsoft's note that secondary accounts such as Business Basic or E1 can be added once a qualifying account is in new Outlook."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 62 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 63 statements not yet confirmed"
 version: 3
 verification:
-  status: "verified"
-  date: "2026-12-06"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 62
-  confirmed: 62
+  claims: 63
+  confirmed: 63
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,4 +197,10 @@ The [New-InboxRule](https://learn.microsoft.com/powershell/module/exchangepowers
 risk: Low. The actions only change categories and follow-up flags on mail already in the user's mailbox, and rules as a whole stay under the existing Inbox Rules mailbox policy setting.
 cost: Low. The actions come with the Outlook the user already has. Microsoft publishes no meter; the cost is user communication and helpdesk time.
 impact: Low. Only users who add the new actions to their own rules notice a change.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; controls[0].governs; Scope: Prerequisite / applicability: Users can create and edit inbox rules in new Outlook and Outlook on the web wherever their mailbox policy enables Inbox Rules. | Found: Inbox Rules: If set to Enabled, a user can create and edit custom rules in Outlook on the web and the new Outlook for Windows. | Fix: In Why it matters, replace 'and can do so wherever their Outlook on the web mailbox policy allows inbox rules, which is the default' with 'subject to their account entitlement and Outlook on the web mailbox policy'. Add: 'Microsoft documentation differs on kiosk-plan entitlement: its kiosk troubleshooting article says inbox rules are unavailable in Microsoft 365 kiosk plans, while the Exchange Online service description lists Inbox rules among features available to all plans, including Kiosk.' Cite https://learn.microsoft.com/troubleshoot/exchange/administration/you-dont-have-permissions-to-update-the-options-you-specified-error and https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/create-outlook-web-app-mailbox-policy
 -->

@@ -3,7 +3,7 @@
   "roadmapId": 497418,
   "title": "Outlook: expand and collapse folders in the move or copy email dialog",
   "status": "verified",
-  "date": "2026-12-07",
+  "date": "2026-12-12",
   "version": 3,
   "model": "gpt-6.1-sol",
   "engine": "copilot",
@@ -14,21 +14,21 @@
   "notes": [],
   "hold": null,
   "counts": {
-    "claims": 44,
-    "confirmed": 44,
+    "claims": 39,
+    "confirmed": 39,
     "unconfirmed": 0,
     "contradicted": 0,
     "blocker": 0,
     "major": 0,
     "minor": 0
   },
-  "summary": "The briefing passes: the roadmap facts, automatic rollout statement, Outlook licensing and mailbox-policy command are supported. Independent searches found no documented switch, separate meter or prerequisites specific to this dialog change; all cited Microsoft Learn pages were accessible during this check.",
+  "summary": "The briefing passes: the updated release notes still list the folder change under 23 January 2026 and state that features roll out automatically. The roadmap facts, Outlook licensing qualifications and mailbox-policy command are supported; no separate switch for this dialog behaviour was found.",
   "claims": [
     {
       "n": 1,
       "where": "title; summary; What's changing; Risk assessment; Governance guidance; rationale: impact",
       "type": "record",
-      "claim": "Users can now expand and collapse folder trees in Outlook's move/copy email dialog.",
+      "claim": "Users can now expand and collapse folder trees in the move/copy email dialog.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now expand and collapse folder trees in the move/copy email dialog.",
@@ -39,49 +39,16 @@
       "n": 2,
       "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap says this makes large folder structures easier to navigate.",
+      "claim": "The roadmap says this helps users navigate large folder structures and find destination folders faster.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "This makes it easier to navigate large folder structures",
+      "quote": "This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage.",
       "severity": null,
       "fix": null
     },
     {
       "n": 3,
-      "where": "What's changing",
-      "type": "record",
-      "claim": "The roadmap says this helps users find the destination faster during email triage.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "find the right destination faster, improving efficiency and control during email triage.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 4,
-      "where": "summary; What's changing; Scope; rationale: impact",
-      "type": "record",
-      "claim": "The item concerns new Outlook for Windows.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "#newoutlookforwindows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 5,
-      "where": "summary; Scope: Users; Governance guidance; rationale: impact",
-      "type": "availability",
-      "claim": "The Outlook change also covers the web surface.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 6,
-      "where": "front matter: status; summary; What's changing; Scope: Rollout",
+      "where": "front matter: status; summary; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap marks the item Launched.",
       "status": "supported",
@@ -91,8 +58,30 @@
       "fix": null
     },
     {
-      "n": 7,
-      "where": "front matter: releasePhase; What's changing; Scope: Rollout",
+      "n": 4,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is November CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"November CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap gives no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: releasePhase; What's changing; Scope",
       "type": "record",
       "claim": "The release phase is General Availability.",
       "status": "supported",
@@ -102,74 +91,8 @@
       "fix": null
     },
     {
-      "n": 8,
-      "where": "front matter: targetDate; summary; What's changing; Scope: Rollout",
-      "type": "record",
-      "claim": "The roadmap target is November CY2025, distinct from the release-notes entry date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"targetDate\": \"November CY2025\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 9,
-      "where": "front matter: previewDate",
-      "type": "record",
-      "claim": "The roadmap record supplies no preview date.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"previewDate\": null",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 10,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 11,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists GCC.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 12,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists GCC High.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"GCC High\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 13,
-      "where": "front matter: clouds; What's changing; Scope: Clouds",
-      "type": "record",
-      "claim": "The roadmap lists DoD.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "\"DoD\"",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 14,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
       "type": "record",
       "claim": "The roadmap lists Desktop as a platform.",
       "status": "supported",
@@ -179,54 +102,76 @@
       "fix": null
     },
     {
-      "n": 15,
-      "where": "front matter: platforms; What's changing; Scope: Platforms",
+      "n": 8,
+      "where": "front matter: platforms; summary; What's changing; Scope; rationale: impact",
       "type": "record",
-      "claim": "The roadmap lists Web as a platform.",
+      "claim": "The roadmap lists Web as a platform for the Outlook dialog change.",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"Desktop\", \"Web\"]",
       "severity": null,
       "fix": null
     },
     {
-      "n": 16,
-      "where": "front matter: roadmapModified",
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap modification timestamp is 2026-04-10T21:45:06.",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
       "status": "supported",
       "source": "roadmap record",
-      "quote": "\"modified\": \"2026-04-10T21:45:06\"",
+      "quote": "\"Worldwide (Standard Multi-Tenant)\"",
       "severity": null,
       "fix": null
     },
     {
-      "n": 17,
-      "where": "What's changing; Why it matters",
-      "type": "date",
-      "claim": "The new Outlook Targeted Release notes list this feature under 23 January 2026.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
-      "quote": "## January 23, 2026\n\n- **Rules:** Improvements to user experience of the progress bar while rules are running.\n- When you share a folder, there's now a check to verify if the recipient has or needs access to the parent folder.\n- Expand and collapse folders when moving emails.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 18,
-      "where": "front matter: defaultState; Why it matters",
-      "type": "default",
-      "claim": "The default state is on, based on the release notes stating that their features roll out to all versions automatically.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
-      "quote": "Features in these notes roll out to all versions automatically.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 19,
-      "where": "What's changing",
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
       "type": "record",
-      "claim": "The roadmap description does not name a setting an administrator or user must enable first.",
+      "claim": "The roadmap lists GCC.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC High.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; What's changing; Why it matters; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap item is tagged for new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "#newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap item does not mention classic Outlook for Windows.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
@@ -234,10 +179,65 @@
       "fix": null
     },
     {
-      "n": 20,
-      "where": "Why it matters; rationale: impact",
+      "n": 15,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "The new Outlook Targeted Release notes list the feature under 23 January 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "## January 23, 2026\n- Expand and collapse folders when moving emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "Microsoft says features in these release notes roll out to all versions automatically.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Version numbers are no longer included in release notes. Features in these notes roll out to all versions automatically.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The change is on without an administrator enabling it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Features in these notes roll out to all versions automatically.\n## January 23, 2026\n- Expand and collapse folders when moving emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing",
       "type": "record",
-      "claim": "The roadmap description does not mention classic Outlook for Windows.",
+      "claim": "The roadmap describes no setting that an administrator or user must turn on first.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a folder-display change rather than a change to what can be moved or which folders and mailboxes users can reach.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Security & identity; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no new sign-in, permission or sharing behaviour.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
@@ -246,9 +246,9 @@
     },
     {
       "n": 21,
-      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
       "type": "record",
-      "claim": "The roadmap describes folder presentation rather than a change to accessible folders, mailboxes or move destinations.",
+      "claim": "The roadmap describes users expanding and collapsing folders and no new automated action.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
@@ -257,42 +257,9 @@
     },
     {
       "n": 22,
-      "where": "Risk assessment: Security & identity",
-      "type": "record",
-      "claim": "The roadmap describes no new sign-in behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 23,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new permission behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 24,
-      "where": "Risk assessment: Autonomy & actions; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new automated action.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 25,
-      "where": "front matter: licensing.model; Cost and licensing: Licence; rationale: cost",
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
       "type": "licensing",
-      "claim": "The included licensing model uses the existing Outlook app entitlement for this new dialog option.",
+      "claim": "The licensing model is included under the Outlook app entitlement described in the briefing.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
@@ -300,8 +267,8 @@
       "fix": null
     },
     {
-      "n": 26,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Single-account use of new Outlook for Windows with a Microsoft 365 organisational email address requires a plan including desktop Microsoft 365 apps.",
       "status": "supported",
@@ -311,8 +278,8 @@
       "fix": null
     },
     {
-      "n": 27,
-      "where": "Cost and licensing: Licence",
+      "n": 24,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Business Standard is an example of a qualifying desktop-app plan.",
       "status": "supported",
@@ -322,8 +289,8 @@
       "fix": null
     },
     {
-      "n": 28,
-      "where": "Cost and licensing: Licence",
+      "n": 25,
+      "where": "Cost and licensing",
       "type": "licensing",
       "claim": "Business Premium is an example of a qualifying desktop-app plan.",
       "status": "supported",
@@ -333,10 +300,10 @@
       "fix": null
     },
     {
-      "n": 29,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 26,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
-      "claim": "After adding an account with a qualifying desktop-app licence, users can add secondary Business Basic accounts.",
+      "claim": "After adding an account with a qualifying desktop-app licence, users can add secondary Business Basic or E1 accounts.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
       "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
@@ -344,19 +311,8 @@
       "fix": null
     },
     {
-      "n": 30,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
-      "type": "licensing",
-      "claim": "After adding an account with a qualifying desktop-app licence, users can add secondary E1 accounts.",
-      "status": "supported",
-      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1.",
-      "severity": null,
-      "fix": null
-    },
-    {
-      "n": 31,
-      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "n": 27,
+      "where": "front matter: licensing.notes; Cost and licensing",
       "type": "licensing",
       "claim": "Business Basic provides web and mobile Outlook access.",
       "status": "supported",
@@ -366,43 +322,43 @@
       "fix": null
     },
     {
-      "n": 32,
-      "where": "Cost and licensing: Licence",
+      "n": 28,
+      "where": "Cost and licensing",
       "type": "licensing",
-      "claim": "Users with Frontline licences must use web and mobile Outlook.",
+      "claim": "Users with Frontline licences are required to use web and mobile Outlook.",
       "status": "supported",
       "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-      "quote": "### Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\n\nNo.\n\nUsers with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "quote": "Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 33,
+      "n": 29,
       "where": "front matter: licensing.notes",
       "type": "absence",
-      "claim": "No licensing requirement specific to this dialog feature is published.",
+      "claim": "No licensing requirement specific to this folder-dialog feature is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook expand collapse folders moving emails licensing pricing meter prerequisites; \"expand and collapse folders\" Outlook prerequisites price license. Opened Understand licensing in new Outlook for Windows and Targeted Release notes; neither names feature-specific licensing.",
+      "quote": "Searched: Outlook expand collapse folders moving emails licensing prerequisites meter price; \"expand and collapse folders when moving emails\" license prerequisites billing. Opened Outlook licensing-options and new Outlook Targeted Release notes; only product-level licensing is stated.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 34,
+      "n": 30,
       "where": "Cost and licensing: Meter; rationale: cost",
       "type": "absence",
       "claim": "No meter specific to this dialog change is published.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook expand collapse folders moving emails licensing pricing meter prerequisites; \"expand and collapse folders\" Outlook prerequisites price license. Opened Outlook licensing and Targeted Release notes; no feature-specific meter was documented.",
+      "quote": "Searched: Outlook expand collapse folders moving emails licensing prerequisites meter price; \"expand and collapse folders when moving emails\" license prerequisites billing. Opened Outlook licensing-options and new Outlook Targeted Release notes; neither documents a dialog-specific meter.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 35,
+      "n": 31,
       "where": "Cost and licensing: Meter",
       "type": "record",
-      "claim": "The roadmap item names no licence of its own.",
+      "claim": "The roadmap item names no licence or charge of its own.",
       "status": "supported",
       "source": "roadmap record",
       "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
@@ -410,32 +366,32 @@
       "fix": null
     },
     {
-      "n": 36,
-      "where": "Cost and licensing: Meter",
-      "type": "record",
-      "claim": "The roadmap item names no charge of its own.",
+      "n": 32,
+      "where": "Scope: Users",
+      "type": "availability",
+      "claim": "Work or school mailbox users of new Outlook or Outlook on the web are in the briefing's scope under the stated app licences.",
       "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "By default, users in Microsoft 365 or Office 365 can access their work or school mailboxes using Outlook for Windows (formerly known as the new Outlook for Windows).\nBy default, all users can access their mailboxes using Outlook on the web.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 37,
+      "n": 33,
       "where": "Scope: Prerequisites",
       "type": "absence",
       "claim": "Microsoft has not published prerequisites specific to this dialog change.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"expand and collapse folders\" Outlook prerequisites price license. Opened Targeted Release notes, Outlook licensing and Enable or disable user access to Outlook; no dialog-specific prerequisites were stated.",
+      "quote": "Searched: Outlook expand collapse folders moving emails licensing prerequisites meter price; \"expand and collapse folders when moving emails\" license prerequisites billing. Opened new Outlook Targeted Release notes and licensing-options; neither lists feature-specific prerequisites.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 38,
+      "n": 34,
       "where": "Scope: Prerequisites",
       "type": "default",
-      "claim": "By default, Microsoft 365 users can open their work or school mailboxes using Outlook for Windows.",
+      "claim": "By default, Microsoft 365 users can open their work or school mailboxes in Outlook for Windows.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
       "quote": "By default, users in Microsoft 365 or Office 365 can access their work or school mailboxes using Outlook for Windows (formerly known as the new Outlook for Windows).",
@@ -443,81 +399,70 @@
       "fix": null
     },
     {
-      "n": 39,
-      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "n": 35,
+      "where": "controls[0].ui and api; summary; Risk assessment; Governance controls",
       "type": "absence",
-      "claim": "No UI or automation setting is documented to enable or disable this dialog's expand/collapse behaviour in new Outlook or Outlook on the web.",
+      "claim": "Microsoft Learn documents no UI or API setting to turn folder expansion and collapse in the move/copy dialog on or off.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: Outlook expand collapse folders move copy dialog disable setting policy Set-OwaMailboxPolicy; \"move\" \"dialog\" \"collapse\" \"Outlook\" policy setting. Opened Policy Management, View or modify policy properties and Set-OwaMailboxPolicy; searched the reference for expand, collapse and folder.",
+      "quote": "Searched: Outlook move copy dialog expand collapse folders setting policy Set-OwaMailboxPolicy disable. Opened policy-management, configure-outlook-web-app-mailbox-policy-properties and Set-OwaMailboxPolicy; searched the reference for expand, collapse and folder. No dialog switch was documented.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 40,
-      "where": "controls[1].ui",
+      "n": 36,
+      "where": "controls[1].ui; Governance controls table",
       "type": "absence",
-      "claim": "An admin UI setting for the policy's new Outlook mailbox-access control is not documented.",
+      "claim": "No admin UI is documented for the mailbox policy's new Outlook access setting.",
       "status": "supported",
       "source": null,
-      "quote": "Searched: \"OneWinNativeOutlookEnabled\" \"admin center\" \"setting\". Opened Enable or disable user access, View or modify policy properties and Policy Management; results documented PowerShell, not this UI setting.",
+      "quote": "Searched: Outlook OneWinNativeOutlookEnabled Exchange admin center UI mailbox policy; \"OneWinNativeOutlookEnabled\" \"admin center\" setting UI. Opened enable-disable-employee-access-new-outlook and configure-outlook-web-app-mailbox-policy-properties; the setting is documented through PowerShell.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 41,
+      "n": 37,
       "where": "controls[1].api; Governance controls table",
       "type": "command",
       "claim": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled $false disables new Outlook access for mailboxes using the identified policy.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>\n\nThe value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.",
+      "quote": "Set-OwaMailboxPolicy -Identity <PolicyIdentity> -OneWinNativeOutlookEnabled <$true | $false | $null>\nThe value False for the OneWinNativeOutlookEnabled property means access is disabled.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 42,
-      "where": "controls[1].note; Governance controls",
+      "n": 38,
+      "where": "controls[1].note and scope; Governance controls",
       "type": "applicability",
-      "claim": "The second row controls work or school mailbox access to new Outlook generally, rather than this dialog's presentation.",
+      "claim": "The second control governs mailbox access to new Outlook as a whole, not folder-dialog behaviour.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-      "quote": "The cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
+      "quote": "The value you specify in the Outlook on the web mailbox policy affects all current and future mailboxes that have the policy applied to them.\nThe cmdlets determine whether users can open their work or school mailboxes in Outlook for Windows.",
       "severity": null,
       "fix": null
     },
     {
-      "n": 43,
+      "n": 39,
       "where": "Governance controls",
       "type": "role",
-      "claim": "Changing an Outlook on the web mailbox policy requires the permissions referenced under Outlook on the web mailbox policies in Feature permissions in Exchange Online.",
+      "claim": "Modifying an Outlook on the web mailbox policy requires the permissions identified by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
       "status": "supported",
       "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
       "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
       "severity": null,
       "fix": null
-    },
-    {
-      "n": 44,
-      "where": "Risk assessment: Security & identity; rationale: risk",
-      "type": "record",
-      "claim": "The roadmap describes no new sharing behaviour.",
-      "status": "supported",
-      "source": "roadmap record",
-      "quote": "Users can now expand and collapse folder trees in the move/copy email dialog. This makes it easier to navigate large folder structures and find the right destination faster, improving efficiency and control during email triage. #newoutlookforwindows",
-      "severity": null,
-      "fix": null
     }
   ],
   "precheck": {
-    "at": "2026-12-07T05:42:45.611Z",
+    "at": "2026-12-12T14:13:23.804Z",
     "summary": {
       "links": 6,
-      "unreachable": 5,
+      "unreachable": 0,
       "uiPaths": 0,
       "uiPathsWithMissingWords": 0,
       "apiCalls": 1,
-      "apiCallsNotOnPage": 1,
+      "apiCallsNotOnPage": 0,
       "roadmapDrift": 0
     },
     "linkChecks": [
@@ -528,28 +473,28 @@
       },
       {
         "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       },
       {
         "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-        "ok": false,
-        "status": 429
+        "ok": true,
+        "status": 200
       }
     ],
     "controlChecks": [
@@ -558,9 +503,9 @@
         "side": "api",
         "governs": "Whether mailboxes under an Outlook on the web mailbox policy can be opened in new Outlook for Windows",
         "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
-        "reachable": false,
+        "reachable": true,
         "token": "Set-OwaMailboxPolicy",
-        "found": false
+        "found": true
       }
     ],
     "roadmapDrift": []
@@ -576,6 +521,12 @@
       "date": "2026-12-07",
       "status": "held",
       "version": 2,
+      "model": "gpt-6.1-sol"
+    },
+    {
+      "date": "2026-12-07",
+      "status": "verified",
+      "version": 3,
       "model": "gpt-6.1-sol"
     }
   ]

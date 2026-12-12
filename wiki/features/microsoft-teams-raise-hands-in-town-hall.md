@@ -12,13 +12,13 @@ platforms: ["Desktop","Mac"]
 targetDate: "October CY2025"
 previewDate: null
 risk: "low"
-cost: "low"
+cost: "medium"
 impact: "medium"
 defaultState: "user-opt-in"
 action: "prepare"
 licensing:
   model: "mixed"
-  notes: "The roadmap ties the feature to organisers with Teams Premium. Since 1 April 2026 Learn lists raise hand among event features of the organiser's licence category (Advanced includes Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7 and Teams Premium Legacy); engagement above 3,000 attendees needs an Attendee Capacity Pack."
+  notes: "The roadmap ties the feature to organisers with Teams Premium. Since 1 April 2026 Learn lists raise hand among event features of the organiser's licence category (Advanced includes Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7 and Teams Premium Legacy); engagement above 3,000 attendees needs an Attendee Capacity Pack unless an organiser's pre-April 2026 Teams Premium term is active."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["teams","teams-events","events-policy","teams-premium","attendee-capacity-pack","meeting-controls","licensing","gcc","gcc-high"]
 sources:
@@ -49,6 +49,9 @@ sources:
   - title: "Set-CsTeamsMeetingPolicy"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy?view=teams-ps"
     kind: "docs"
+  - title: "Manage Q&A in Teams meetings and events"
+    url: "https://learn.microsoft.com/microsoftteams/manage-qna-for-teams"
+    kind: "learn"
 videos: []
 related: ["microsoft-teams-raise-your-hand-to-speak-up-at-large-events-with-up-to-100-000-attendees","events-policy","attendee-capacity-pack","teams-premium","microsoft-teams-customize-the-screen-in-teams-town-halls-through-manage-what-attendees-see"]
 controls:
@@ -88,19 +91,23 @@ changes:
     note: "New briefing: raise hand and bring attendees on screen in town halls, with the April 2026 events licensing change and the events policy controls."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: the Attendee Capacity Pack requirement now carries the exception for active Teams Premium terms bought before 1 April 2026, and cost is rated medium for the add-on licences."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 50
+  claims: 61
+  confirmed: 61
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "7cb33b550cfe1dc94ccf7fe0ef6c2cb6"
+  contradicted: 0
+  attempts: 0
+  hash: "958928da0ca7a6d5873eb0ff56477708"
 ---
 
 ## What's changing
@@ -115,7 +122,7 @@ The roadmap item is **Rolling out**, with a target of October CY2025, for Genera
 
 ## Why it matters
 
-A town hall has been a broadcast: attendees watched and took part through Q&A, which organisers can moderate. This change lets an organiser put a member of the audience live, in voice and video, in front of everyone watching. The safeguard is the producer's decision in the moment, not a tenant setting: Microsoft Learn documents no admin setting for raise hand or for bringing attendees on screen in town halls at the time of writing (December 2026).
+A town hall has been a broadcast: attendees watched and took part through Q&A, which [organisers can moderate](https://learn.microsoft.com/microsoftteams/manage-qna-for-teams). This change lets an organiser put a member of the audience live, in voice and video, in front of everyone watching. The safeguard is the producer's decision in the moment, not a tenant setting: Microsoft Learn documents no admin setting for raise hand or for bringing attendees on screen in town halls at the time of writing (December 2026).
 
 If nobody acts, organisers whose town halls are covered by the feature get the option; whether attendees can raise a hand in a given town hall is described as the organiser's choice, and Microsoft has not stated the default in the scheduling form. Service owners who run executive or all-company town halls should decide how producers vet an attendee before bringing them on screen, and should look at who their events policy lets attend, because the default is anyone with the link.
 
@@ -137,7 +144,7 @@ If nobody acts, organisers whose town halls are covered by the feature get the o
 
 **Licence.** The roadmap item and the November 2025 release note tie the feature to town halls organised by users with Teams Premium. Microsoft has since changed events licensing: the [Teams events licensing overview](https://learn.microsoft.com/microsoftteams/events-licensing) says that as of 1 April 2026 event features previously part of Teams Premium moved to Teams Enterprise, and that Teams Premium licences purchased after April 2026 don't directly provide access to them. The same page lists raise hand among the event features of both licence categories. The Advanced event features category includes Office 365 E1, E3, E5, Microsoft 365 E3, E5, E7, the faculty A3 and A5 plans and Teams Premium Legacy. Teams Premium licences bought before 1 April 2026 keep the previously included features until they expire. The page does not name the licence needed to bring an attendee on screen in a town hall.
 
-**Add-on.** To host events with more than 3,000 attendees with engagement capabilities, including raise hand, "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers" (same page). See [Teams Attendee Capacity Pack](/concepts/attendee-capacity-pack/).
+**Add-on.** To host events with more than 3,000 attendees with engagement capabilities, including raise hand, "organizations must purchase Attendee Capacity Pack add-on licenses and assign them to organizers" (same page). The exception is organisers with an active Teams Premium licence purchased before 1 April 2026, who "can continue to host events for up to 100,000 attendees until their current Teams Premium term ends". See [Teams Attendee Capacity Pack](/concepts/attendee-capacity-pack/).
 
 **Meter.** No meter is documented for this feature.
 
@@ -194,15 +201,12 @@ If **Events optimized for a large audience** is turned off after a user schedule
 
 <!-- rationale
 risk: Low. An attendee is heard and seen only after an organiser or presenter brings them on screen, so exposure stays inside events the organiser already runs; the risk is a producer's judgement during a live broadcast.
-cost: Low. Learn's Teams events licensing overview lists raise hand among event features of the organiser's licence category; the cost known is producer briefing time, plus Attendee Capacity Packs only for engagement above 3,000 attendees.
+cost: Medium. Costs include producer briefing time and Attendee Capacity Pack add-on licences for organisers needing engagement above 3,000 attendees, unless an active qualifying legacy Teams Premium term still covers that capacity.
 impact: Medium. Town hall organisers, presenters and producers get a new way to run audience participation, and attendees of their town halls see the raise hand option.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Add-on; rationale: cost / licensing: Engagement above 3,000 attendees requires Attendee Capacity Pack add-on licences assigned to organisers, without a legacy-term exception. | Found: Organizers with an active Teams Premium license purchased before April 1, 2026, can continue to host events for up to 100,000 attendees until their current Teams Premium term ends. | Fix: Qualify the capacity-pack requirement in licensing.notes, the Add-on paragraph and the cost rationale: 'Engagement above 3,000 attendees requires Attendee Capacity Pack add-on licences assigned to organisers, except that organisers with an active Teams Premium licence purchased before 1 April 2026 retain their existing capacity until their current term ends.' Cite https://learn.microsoft.com/microsoftteams/events-licensing. | Source: https://learn.microsoft.com/microsoftteams/events-licensing
-- [contradicted, blocker] front matter: cost; rationale: cost; Cost and licensing / consistency: The low cost rating describes indirect costs only despite the briefing also counting Attendee Capacity Pack add-ons as a cost. | Found: cost: "low"; "Low. ... the cost known is producer briefing time, plus Attendee Capacity Packs only for engagement above 3,000 attendees." The assessment scale defines low as indirect cost only and medium as add-on licences for a subset of users. | Fix: Set cost to 'medium' and replace the cost rationale with: 'Medium. Costs include producer briefing time and Attendee Capacity Pack add-on licences for organisers needing engagement above 3,000 attendees, unless an active qualifying legacy Teams Premium term still covers that capacity.'
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Organisers can moderate Q&A. | Found: Organizers can turn on moderation in Q&A settings so that questions and discussions are reviewed before they're published. | Fix: Add https://learn.microsoft.com/microsoftteams/manage-qna-for-teams to sources and cite it for 'Q&A, which organisers can moderate'. | Source: https://learn.microsoft.com/microsoftteams/manage-qna-for-teams
+- [supported, minor] summary; What's changing; Scope; Risk assessment; Governance guidance; rationale: risk / role: Organisers and presenters can bring attendees on screen. | Found: Organizers and presenters can then bring attendees on screen to allow them to share their camera and microphone. | Fix: Add to What's changing: 'The November 2025 release note names organisers and presenters; current Microsoft Support guidance says only specific organisers, co-organisers or presenters with control of production tools can manage what attendees see.' Cite https://support.microsoft.com/teams/meetings/manage-what-attendees-see-in-microsoft-teams, which states that qualification. | Source: https://learn.microsoft.com/officeupdates/teams-admin
 -->

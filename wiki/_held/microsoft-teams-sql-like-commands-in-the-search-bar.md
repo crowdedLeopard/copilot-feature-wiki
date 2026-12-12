@@ -63,7 +63,21 @@ roadmapModified: "2025-08-11T23:00:11"
 changes:
   - date: "2026-12-12"
     note: "New briefing: search filter commands in the Teams desktop and Mac search bar, with the existing directory search scoping control."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 34 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-12"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 34
+  confirmed: 32
+  unconfirmed: 1
+  contradicted: 1
+  attempts: 1
+  hash: "97d2ce6aa9d48a2bd15f124e9c7206c6"
 ---
 
 ## What's changing
@@ -147,4 +161,13 @@ The point to check is people lookup. `from:` and `with:` take a person's name. T
 risk: Low. The roadmap describes commands that narrow search results; nothing in the record says they let a user search content beyond what Teams search already covers.
 cost: Low. No licence or meter specific to search filters is published; the filters sit in the Teams desktop client, and the only cost the sources show is time to brief users and the help desk.
 impact: Low. Only users who type a filter command see different results; the roadmap describes an addition to the search bar, not a change to ordinary searches.
+-->
+
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] What's changing; Open questions; front matter: confidence / absence: Microsoft Learn does not describe this feature yet. | Found: Express search intent better with rich query language:Users can now use query language when formulating search terms, to easily express their intent and scope search. | Fix: Replace the documentation-gap sentence with 'Microsoft Learn release notes dated 28 August 2025 describe the query language as available, while the supplied roadmap record still lists Rolling out.' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025 in sources. Remove the open question's suggestion that no Learn article describes these commands. Set confidence to medium. | Source: https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025
+- [unsupported, major] What's changing; Open questions / absence: Microsoft has not published the full list of supported commands. | Found: Searched: Microsoft Teams rich query language search supported commands list; opened Learn Teams release notes, August 28, 2025. They list from:, with:, in: and is:, but do not establish whether that list is exhaustive. | Fix: Replace the full-list absence with 'The Learn release notes document from:, with:, in: and is:; is: recalls a specific content type (message, file, group chat or channel).' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025. Change the open question to 'Are any commands supported beyond the four documented in the Learn release notes?'
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] Why it matters; Risk assessment / behaviour: from: and with: refer to a person. | Found: from: to find content from a person, with: to find content around a person, | Fix: Add https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025 to sources; it documents the person-related meanings of from: and with:. | Source: https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025
 -->

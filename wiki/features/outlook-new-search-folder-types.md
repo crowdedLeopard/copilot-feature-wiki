@@ -87,15 +87,17 @@ changes:
     note: "Corrected the statement that Microsoft Learn does not describe this change: the new Outlook release notes for January 23, 2026 document new search folder options, including scoping to specific folders. Added roadmap item 549286 as a source."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 46 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 46
+  confirmed: 46
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -195,9 +197,9 @@ cost: Low. Search folders come with the Outlook licence users already need, and 
 impact: Medium. Users who rely on search folders in new Outlook for Windows or Outlook on the web find them managed from Settings and gain new types; other users notice little.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] title; summary; front matter: clouds; What's changing; Scope / availability: The item covers GCC, GCC High and DoD, with new Outlook for Windows and the web presented together. | Found: "clouds": ["GCC", "GCC High", "DoD"]; "platforms": ["Desktop", "Web"] | Fix: Keep the record's clouds and platforms, but qualify the summary to say 'The roadmap lists new search folder options for GCC, GCC High and DoD; Microsoft's government release notes currently scope new Outlook for Windows to GCC. Search Folders remain visible unless a mailbox policy hides them.' Add in Scope: 'The roadmap lists Desktop and Web for GCC, GCC High and DoD. Microsoft's government release notes currently scope new Outlook for Windows to GCC and say GCC-High and DoD labels may describe Outlook on the web.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc, which states that qualification.
-- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Exchange admin center policy-assignment path is Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: go to Recipients > Mailboxes ... In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices ... In the Manage settings for email apps flyout ... Outlook web app mailbox policy box. | Fix: Include the omitted page and flyout headings in controls[1].ui.path and its rendered row: 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy'. These are the headings in https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy; the existing selectable steps are correct. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
+- [supported, minor] title; summary; front matter: clouds; What's changing; Scope: Clouds / availability: The roadmap lists this change for GCC, GCC High and DoD, presenting new Outlook for Windows and the web together. | Found: "clouds": ["GCC", "GCC High", "DoD"]; "platforms": ["Desktop", "Web"] | Fix: Keep the roadmap clouds and platforms. Replace the summary's opening sentence with 'The roadmap lists new search folder options for GCC, GCC High and DoD; Microsoft's government release notes currently scope new Outlook for Windows to GCC.' Add to Scope: 'Microsoft's government release notes currently scope new Outlook for Windows to GCC and say GCC-High and DoD labels may describe Outlook on the web.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc, which states: 'Outlook for Windows (new) is currently scoped to GCC. However, many of the documented items may apply to the Outlook Web application as well, which explains the presence of GCC-High and DoD labels.'
+- [supported, minor] controls[1].ui; Governance controls table / admin-path: The Exchange admin center assignment path is Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: In the **Details** flyout that opens, select **Manage email apps settings** under **Email apps & mobile devices** section. | Fix: Set controls[1].ui.path and the rendered table path to 'Recipients > Mailboxes > Manage mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy'. The cited page supplies these omitted page and flyout headings; the existing selectable steps are correct. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

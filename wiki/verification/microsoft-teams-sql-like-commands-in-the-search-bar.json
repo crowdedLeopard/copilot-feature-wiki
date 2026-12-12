@@ -5,27 +5,477 @@
   "status": "held",
   "date": "2026-12-12",
   "version": 1,
-  "model": "none",
-  "engine": "manual",
-  "attempts": 0,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
   "hold": {
-    "reason": "unverified",
+    "reason": "failed",
     "since": "2026-12-12",
     "reasons": [
-      "Written but not yet checked against Microsoft Learn."
+      "1 blocking finding (claim 14)"
     ]
   },
   "counts": {
-    "claims": 0,
-    "confirmed": 0,
-    "unconfirmed": 0,
-    "contradicted": 0,
-    "blocker": 0,
-    "major": 0,
-    "minor": 0
+    "claims": 34,
+    "confirmed": 32,
+    "unconfirmed": 1,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 1
   },
-  "summary": "Written but not yet checked against Microsoft Learn.",
-  "claims": [],
-  "precheck": null,
-  "history": []
+  "summary": "Hold: Microsoft Learn already describes the search query language, contrary to the briefing's statement that it is not documented. The August 2025 release notes also document is: alongside from:, with: and in:. The roadmap fields, directory-search control and product-level licensing are supported.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The Teams search bar accepts commands that narrow search results.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Efficiently narrow down your search results by using SQL-like commands in the search bar.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap gives from:username, with:username and in:channel as examples.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "precise queries such as from:username, with:username or in:channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap says users can filter messages, files or conversations.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can quickly filter messages, files, or conversations with precise queries",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Governance guidance; Open questions",
+      "type": "record",
+      "claim": "The supplied roadmap record lists the feature as Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Open questions",
+      "type": "record",
+      "claim": "The roadmap target is August CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"August CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "General Availability is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "Targeted Release is a listed release phase.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\", \"Targeted Release\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac as the platforms.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant) as the cloud.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: roadmapModified; What's changing",
+      "type": "record",
+      "claim": "The record was last modified on 11 August 2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-08-11T23:00:11\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Scope; Open questions",
+      "type": "record",
+      "claim": "The roadmap record does not list web or mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\", \"Mac\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "Scope",
+      "type": "record",
+      "claim": "GCC, GCC High and DoD are not listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this feature yet.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025",
+      "quote": "Express search intent better with rich query language:Users can now use query language when formulating search terms, to easily express their intent and scope search.",
+      "severity": "blocker",
+      "fix": "Replace the documentation-gap sentence with 'Microsoft Learn release notes dated 28 August 2025 describe the query language as available, while the supplied roadmap record still lists Rolling out.' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025 in sources. Remove the open question's suggestion that no Learn article describes these commands. Set confidence to medium."
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the full list of supported commands.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams rich query language search supported commands list; opened Learn Teams release notes, August 28, 2025. They list from:, with:, in: and is:, but do not establish whether that list is exhaustive.",
+      "severity": "major",
+      "fix": "Replace the full-list absence with 'The Learn release notes document from:, with:, in: and is:; is: recalls a specific content type (message, file, group chat or channel).' Cite https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025. Change the open question to 'Are any commands supported beyond the four documented in the Learn release notes?'"
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap record does not say how a command interacts with existing Teams search filters.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users can quickly filter messages, files, or conversations with precise queries such as from:username, with:username or in:channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "controls[0].ui; controls[0].api; summary; Why it matters; Risk assessment; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft documents no tenant or per-user admin switch for the search filter commands on either surface.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams SQL-like search bar from: with: in: commands filters admin disable policy PowerShell; Teams search commands disable admin policy. Opened Teams settings and policies reference, Set-CsTeamsClientConfiguration and Teams release notes; no command-specific switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The feature is user-opt-in: each user chooses whether to use the commands.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams search commands disable admin policy; opened Teams settings and policies reference and Set-CsTeamsClientConfiguration; no command-specific switch. Roadmap: Users can quickly filter messages, files, or conversations with precise queries such as from:username.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "from: and with: refer to a person.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025",
+      "quote": "from: to find content from a person, with: to find content around a person,",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/officeupdates/teams-admin#august-28-2025 to sources; it documents the person-related meanings of from: and with:."
+    },
+    {
+      "n": 20,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Address book policies or information barriers can limit who users see in Teams directory search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+      "quote": "There are two options for limiting who users can see when they search the directory in Teams: Information barriers in Microsoft Teams; Address book policies in Exchange Online",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[1].ui; Governance guidance; Governance controls",
+      "type": "admin-path",
+      "claim": "The control is at Teams admin center > Teams > Teams settings > Search by name > Scope directory search using an Exchange address book policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+      "quote": "In the Microsoft Teams admin center, select Teams > Teams settings. Under Search by name, next to Scope directory search using an Exchange address book policy, turn the toggle On.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[1].api; Governance controls",
+      "type": "command",
+      "claim": "Set-CsTeamsClientConfiguration -Identity Global -AllowScopedPeopleSearchandAccess $true configures tenant-wide address-book-policy scoped people search.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "-AllowScopedPeopleSearchandAccess: If set to $true, the Exchange address book policy (ABP) will be used to provide customized view of the global address book for each user. -Identity: The only valid input is Global - the tenant wide configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "Microsoft does not say whether names in from: or with: are resolved through Teams people search.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams search bar from: with: filters people search address book policy information barriers. Opened scoped directory search, Set-CsTeamsClientConfiguration and Teams release notes; none identifies the name-resolution mechanism for filter commands.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Row 2 describes an existing people-directory-search control, not a switch for the filter commands.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "If set to $true, the Exchange address book policy (ABP) will be used to provide customized view of the global address book for each user.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "Configured information barriers V1 and address book policies are respected for people search in all Teams client people-search entry points without enabling this setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+      "quote": "Information barriers V1 and address book policies are automatically respected for people search in all people search entry points in the Teams client when configured. There's no need to enable this setting to hide users in search.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning on search by name hides the Search teams box in Join or create a team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+      "quote": "Turning on search by name hides the Search teams box and public teams listing in Join or create a team in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning on search by name hides the public teams listing in Join or create a team.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+      "quote": "Turning on search by name hides the Search teams box and public teams listing in Join or create a team in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Turning on search by name disables joining a team by typing /join.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+      "quote": "It will also disable joining a team by typing /join in the command box at the top of Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].scope; Governance controls",
+      "type": "command",
+      "claim": "The cmdlet accepts only Global for Identity and the configuration is tenant-wide.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+      "quote": "The only valid input is Global - the tenant wide configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "The licensing model is included as an option inside the licensed Teams desktop client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "All supported subscription plans are eligible for access to the Teams web client, desktop clients, and mobile apps. Teams is available as part of qualifying Microsoft 365 offerings and as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence specific to these search filters.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams search filter commands from username with username in channel licensing premium meter prerequisites; Teams search filters licensing. Opened Teams service description and Teams release notes; read Teams Premium licensing search excerpts; no filter-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for the search filter commands at the time of writing in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Teams search filter commands pricing metering; Microsoft Teams search filter commands from username with username in channel licensing premium meter prerequisites. Opened Teams service description and Teams release notes; no meter for these filters.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Scope",
+      "type": "absence",
+      "claim": "Microsoft documents no admin setting or prerequisite specific to the commands at the time of writing in December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams search commands disable admin policy; Microsoft Teams search filter commands from username with username in channel licensing premium meter prerequisites. Opened Teams settings and policies reference, Set-CsTeamsClientConfiguration and Teams release notes; no specific prerequisite.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T14:13:15.173Z",
+    "summary": {
+      "links": 5,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=496590",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/settings-policies-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether Teams directory search is scoped by Exchange address book policies",
+        "docs": "https://learn.microsoft.com/microsoftteams/teams-scoped-directory-search",
+        "reachable": true,
+        "segments": [
+          "Teams",
+          "Teams settings",
+          "Search by name",
+          "Scope directory search using an Exchange address book policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Teams directory search is scoped by Exchange address book policies",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsclientconfiguration",
+        "reachable": true,
+        "token": "Set-CsTeamsClientConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": [
+    {
+      "date": "2026-12-12",
+      "status": "held",
+      "version": 1,
+      "model": "none"
+    }
+  ]
 }

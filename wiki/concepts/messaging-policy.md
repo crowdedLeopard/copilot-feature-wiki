@@ -5,7 +5,7 @@ slug: "messaging-policy"
 summary: "A Teams messaging policy is a named set of Teams admin centre settings that turns chat and channel messaging features, such as chat itself, deleting and editing sent messages, custom emojis and Viva Engage experiences, on or off for the users and groups it is assigned to."
 created: "2026-12-12"
 updated: "2026-12-12"
-version: 1
+version: 2
 tags: ["messaging-policy","teams","policy","admin-controls","powershell","emoji","viva-engage"]
 covers: []
 sources:
@@ -126,30 +126,31 @@ controls:
       surface: "Teams admin center"
       path: "Settings & policies > Global (Org-wide default) settings > Messaging > Viva Engage > communities in Teams"
       docs: "https://learn.microsoft.com/microsoftteams/teams-viva-experiences"
-    api:
-      kind: "powershell"
-      call: "Set-CsTeamsMessagingConfiguration -Communities Disabled"
-      docs: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration"
-    note: "Messaging settings, not policy. The reference says the parameter is not fully released and has no effect yet. Storylines in Teams has its own toggle in the same section."
+    api: null
+    note: "Messaging settings, not policy. The -Communities parameter of Set-CsTeamsMessagingConfiguration has no effect yet, so the admin centre toggle is the control. Storylines in Teams has its own toggle."
 confidence: "high"
-dependents: 7
+dependents: 9
 changes:
   - date: "2026-12-12"
     note: "New concept page explaining Teams messaging policies, how they are assigned, and how they differ from tenant-wide Messaging settings."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 4 of 80 statements contradicted, 1 unconfirmed; taken offline until corrected"
+  - date: "2026-12-12"
+    note: "Corrected after the independent check: the communities automation is now shown as not yet documented, and the Set-CsTeamsMessagingPolicy, nested-group, team-owner and two checklist statements are narrowed."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 84 statements confirmed"
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 80
-  confirmed: 75
-  unconfirmed: 1
-  contradicted: 4
-  attempts: 1
-  hash: "f8f513be9ebcbbce0e7692a6b2e2bd6d"
+  claims: 84
+  confirmed: 84
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "10b05405de4ffe28e7b9c91d389f3db9"
 ---
 
 ## What it is
@@ -158,7 +159,7 @@ A Teams messaging policy decides which chat and channel messaging features a use
 
 ### How it works
 
-Teams creates a **Global (Org-wide default)** policy automatically, and every user gets it unless an administrator assigns a custom policy. Administrators edit the global policy or create custom ones under **Messaging policies** in the Teams admin center, or with `Set-CsTeamsMessagingPolicy` in the Teams PowerShell module.
+Teams creates a **Global (Org-wide default)** policy automatically, and every user gets it unless an administrator assigns a custom policy. Administrators edit the global policy or create custom ones under **Messaging policies** in the Teams admin center. `Set-CsTeamsMessagingPolicy` in the Teams PowerShell module updates an existing messaging policy.
 
 A custom policy reaches users in one of three ways:
 
@@ -190,14 +191,14 @@ Microsoft documents no separate licence or charge for messaging policies themsel
 ## Risks and limits
 
 - **One policy per user.** A user can hold only one messaging policy, so a setting cannot be layered on from a second policy; a direct assignment also blocks any group assignment until it is removed.
-- **Nested groups are ignored.** Group assignments reach direct members only, so users in nested groups silently keep the global policy.
+- **Nested groups are ignored.** Group assignments reach direct members only, not members of nested groups.
 - **Unranked group assignments come last.** An assignment made without a rank gets the lowest ranking.
 - **Changes may not show at once.** Microsoft notes a reboot may be necessary for a policy change to sync.
 - **Policies in use cannot be deleted.** Every assigned user must be moved to another policy first.
 - **Read receipts "on for everyone" needs uniform policies.** It holds tenant-wide only if there is one policy or all policies use the same read receipts setting.
 - **eDiscovery gaps.** Read receipts and audio messages are not captured in eDiscovery reporting, so allowing voice messages creates content that eDiscovery does not report.
 - **Giphys and URL previews also need Optional Connected Experiences**; turning on the policy setting alone does not enable them.
-- **Team and channel owners can override some settings**, such as Giphys, at team or channel level.
+- Some settings, such as using Giphys, can also be configured at the team level by team owners and at the private or shared channel level by channel owners.
 - **Custom emojis** are capped at 5,000 per tenant, are not available to EDU tenants, can take up to 24 hours to disappear after deletion, and can be opened by any Entra-authenticated user who has the content URL and image ID.
 - **Viva Engage experiences in Teams** are not available for EDU tenants, GCC or GCC-H, or for organisations using Engage segmentation.
 
@@ -216,7 +217,7 @@ Microsoft documents no separate licence or charge for messaging policies themsel
 <tr><td data-label="Control"><strong>Which users can upload (create) custom emojis</strong><br><small>User</small><br><small class="controls__note">On by default. Delete custom emojis (-DeleteCustomEmojis) is off by default except for admins.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Edit › Upload custom emojis <a href="https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingPolicy -Identity &lt;policy name&gt; -CreateCustomEmojis $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether custom emojis and reactions can be used across the tenant</strong><br><small>Tenant</small><br><small class="controls__note">A Messaging settings switch, not a policy setting. On by default.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging Settings › Custom emojis › use custom emojis <a href="https://learn.microsoft.com/microsoftteams/teams-custom-emojis" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -CustomEmojis $false</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can use Viva Engage experiences in their chats</strong><br><small>User</small><br><small class="controls__note">No parameter for this setting is listed in the Set-CsTeamsMessagingPolicy reference.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging policies › policy › Edit › Viva Engage experiences in Teams <a href="https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Whether Viva Engage communities appear in Teams for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Messaging settings, not policy. The reference says the parameter is not fully released and has no effect yet. Storylines in Teams has its own toggle in the same section.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -Communities Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether Viva Engage communities appear in Teams for the organisation</strong><br><small>Tenant</small><br><small class="controls__note">Messaging settings, not policy. The -Communities parameter of Set-CsTeamsMessagingConfiguration has no effect yet, so the admin centre toggle is the control. Storylines in Teams has its own toggle.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Settings &amp; policies › Global (Org-wide default) settings › Messaging › Viva Engage › communities in Teams <a href="https://learn.microsoft.com/microsoftteams/teams-viva-experiences" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
@@ -231,23 +232,12 @@ See [Teams meeting policy](/concepts/meeting-policy/) and [Teams calling policy]
 - Review the Global (Org-wide default) messaging policy, because it applies to every user without another assignment.
 - List direct assignments that stop group assignments from taking effect, and remove those that are not intended.
 - Confirm group assignment ranks and that target users are direct members of the assigned groups.
-- Decide whether Delete sent messages, Edit sent messages and Owners can delete sent messages suit your record-keeping needs.
+- Decide whether Delete sent messages suits your record-keeping needs.
 - Check who can upload custom emojis, and whether custom emojis should be on for the tenant at all.
-- Check the Viva Engage communities and storylines toggles in Messaging settings, and the Viva Engage experiences in Teams policy setting.
+- Check the Viva Engage communities toggle in Messaging settings, and the Viva Engage experiences in Teams policy setting.
 
 ## Open questions
 
 - The admin centre says turning off Chat disables new one-on-one and group chats, while the PowerShell reference says `-AllowUserChat $false` prohibits all chat. Which describes existing chats and meeting chat?
 - When will the `-Communities` parameter take effect, and will the Viva Engage experiences policy setting get a PowerShell parameter?
 - How long does a messaging policy change take to reach clients when no reboot is done?
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[8].api; Governance controls table / command: Set-CsTeamsMessagingConfiguration -Communities Disabled is the automation operation that controls whether communities appear in Teams. | Found: This feature has not been fully released yet, so the setting will have no effect. | Fix: Set controls[8].api to null and render that side as Not yet documented. Retain the note that the documented -Communities parameter has no effect yet and that the admin-centre toggle is the available control; a no-effect parameter is not working automation for this setting. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration
-- [contradicted, blocker] What it is, How it works, second sentence / command: Administrators can create custom messaging policies with Set-CsTeamsMessagingPolicy. | Found: This cmdlet updates a Teams messaging policy. | Fix: Replace the sentence with: 'Administrators edit the global policy or create custom ones under Messaging policies in the Teams admin center. Set-CsTeamsMessagingPolicy in the Teams PowerShell module updates an existing messaging policy.' | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy
-- [contradicted, blocker] Risks and limits, Nested groups are ignored / behaviour: Users in nested groups necessarily keep the global policy when a parent-group assignment does not propagate to them. | Found: A policy that's directly assigned to a user takes precedence over any other policy of the same type that's assigned to a group. | Fix: Replace the bullet with: 'Nested groups are ignored. Group assignments reach direct members only, not members of nested groups.' Remove the unconditional statement that nested-group members keep the global policy; their effective policy still follows direct-assignment and other qualifying group-assignment precedence. | Source: https://learn.microsoft.com/microsoftteams/assign-policies-users-and-groups
-- [unsupported, blocker] Risks and limits, Team and channel owners / role: Team and channel owners can override messaging-policy settings such as Giphys. | Found: Searched: "Giphy" "override" "messaging policy". Read messaging-policies-in-teams and Set-CsTeamsMessagingPolicy. Microsoft says owners can also configure some settings, not that they can override the administrator's messaging policy. | Fix: Replace the bullet with: 'Some settings, such as using Giphys, can also be configured at the team level by team owners and at the private or shared channel level by channel owners.' This is the narrower statement at https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] What to check, fourth and sixth bullets; Governance controls table / consistency: Every control the checklist asks readers to review has its own controls-table row. | Found: What to check names 'Edit sent messages', 'Owners can delete sent messages' and 'storylines toggles'. The table mentions these only in other rows' notes, not as their own control rows. | Fix: Narrow the fourth checklist bullet to 'Decide whether Delete sent messages suits your record-keeping needs.' Narrow the final bullet to 'Check the Viva Engage communities toggle in Messaging settings, and the Viva Engage experiences in Teams policy setting.' Do not add control rows as part of this correction.
--->

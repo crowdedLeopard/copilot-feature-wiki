@@ -72,15 +72,17 @@ changes:
     note: "Corrected after the independent check: qualified the new Outlook licence rule for secondary accounts, named example plans, narrowed meter and cost statements, replaced unsupported risk and impact assertions, and noted the GCC High and DoD Public Preview guidance."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 37 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 41 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-07"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 37
-  confirmed: 37
+  claims: 41
+  confirmed: 41
   unconfirmed: 0
   contradicted: 0
   attempts: 0

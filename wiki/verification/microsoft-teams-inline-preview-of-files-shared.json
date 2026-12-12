@@ -1,0 +1,486 @@
+{
+  "slug": "microsoft-teams-inline-preview-of-files-shared",
+  "roadmapId": 421188,
+  "title": "Microsoft Teams: preview files shared in chats and channels without leaving the conversation",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 36,
+    "confirmed": 35,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 1
+  },
+  "summary": "The briefing passes: its rollout facts, licensing model and documented attachment-policy command are supported, and searches confirmed no documented switch for inline preview. Remove the unsupported assurance that previewing does not move files, and cite the documentation supporting the encrypted-file test.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes previewing and scrolling through files shared in chats and channels without leaving the conversation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can review a file shared in chat and channels in your flow of work. Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "What's changing; Why it matters; Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The preview is an option the user selects.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: products; title",
+      "type": "record",
+      "claim": "The feature belongs to Microsoft Teams.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Microsoft Teams\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope; changes",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is February CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap lists Desktop and Mac, but does not list web or mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified on 2025-02-04T00:15:04.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-02-04T00:15:04\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Microsoft Learn does not yet describe this specific user-selected inline preview feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams inline preview; 421188; Teams preview file content chat channel select Preview scroll permissions file types. Opened Teams/SharePoint integration and messaging policies. Results concerned other previews or automatic link cards, not this selected inline viewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].ui; controls[0].api; summary; What's changing; Governance controls",
+      "type": "absence",
+      "claim": "As of December 2026, no admin UI or PowerShell control for this inline file preview is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams file preview policy; Teams inline file preview SharePoint OneDrive admin disable Set-CsTeamsFilesPolicy. Opened messaging policies, Native File Upload policy, Set-CsTeamsFilesPolicy and Set-CsTeamsMessagingPolicy; none documents an inline-preview switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The default state is user-opt-in: the user chooses Preview, with no documented admin enablement switch.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The included licensing model uses the Teams entitlement for this new option within Teams chat and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Chat is listed as available across Teams Business, Enterprise, GCC, GCC - High, DOD and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Standard channels are listed as available across Teams Business, Enterprise, GCC, GCC - High, DOD and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education |\n| Channels - Standard | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licensing requirement specific to inline preview is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams inline preview license; Teams inline file preview pricing billing separate charge. Opened Teams service description; searched results included Teams Premium licensing but no entitlement specific to this inline viewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No meter is documented for this inline preview feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams inline preview meter; Teams inline file preview pricing billing separate charge. Opened Teams service description; billing results described other services, not an inline file-preview meter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "The Teams service description lists no separate charge for previewing files.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams inline file preview pricing billing separate charge. Read Teams service description, including Available plans, Feature availability, Additional Services and Licensing terms; it names no separate file-preview charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "A file shared in a Teams chat is stored on the sender's OneDrive site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/troubleshoot/microsoftteams/files/do-not-have-access-to-this-file-teams",
+      "quote": "In Microsoft Teams, you share a file with another user in a chat window. Then, the file is automatically stored on your OneDrive site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "Why it matters; Scope",
+      "type": "behaviour",
+      "claim": "Channel files are stored in the team's SharePoint site or the private or shared channel's own site.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/sharepoint-onedrive-interact",
+      "quote": "In Teams, the Files tab on each standard channel is connected to a folder in the parent site's default document library. The Files tab on each private and shared channel is connected to the default document library in the corresponding channel site.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters; rationale: risk",
+      "type": "behaviour",
+      "claim": "Using the inline preview does not move files, which stay in OneDrive and SharePoint.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: Teams inline preview shared files storage location move files OneDrive SharePoint. Read the roadmap, Teams/SharePoint integration and Teams file-access troubleshooting; these state general storage locations but not what this preview does to files.",
+      "severity": "major",
+      "fix": "Remove 'The files themselves do not move.' In the risk rationale, remove 'those files stay in OneDrive and SharePoint, and'. Keep the separately sourced statements about normal chat and channel storage."
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not described whether this inline viewer performs the same permission check as opening the file.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams file preview permissions; Teams preview file content chat channel select Preview scroll permissions file types. Read Teams/SharePoint integration and file-access troubleshooting; neither explains this viewer's checks. Automatic-link-card Q&A concerns a different preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes viewing an already shared file and does not describe reaching other content.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can review a file shared in chat and channels in your flow of work. Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap names no new sign-in, consent or app.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can review a file shared in chat and channels in your flow of work. Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes no automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "rationale: impact",
+      "type": "record",
+      "claim": "The roadmap does not describe changing the existing way of opening files.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Now you can review a file shared in chat and channels in your flow of work. Select ‘preview’ and scroll through the file’s content without leaving the chat or channel.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui; controls[1].note; Governance controls",
+      "type": "absence",
+      "claim": "The NativeFileEntryPoints policy cannot be changed in the Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "Currently, this policy can't be changed in the Teams admin center. Your organization's tenant administrator has to make the changes using the PowerShell cmdlets detailed later in this article.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-CsTeamsFilesPolicy -Identity <policy name> -NativeFileEntryPoints Disabled changes the named policy's native attachment entry points.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+      "quote": "Set-CsTeamsFilesPolicy -Identity \"CustomOnlineVoicemailPolicy\" -NativeFileEntryPoints Disabled/Enabled\nWhen this parameter is disabled, users won't see access points for OneDrive and SharePoint in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].scope; controls[1].governs",
+      "type": "applicability",
+      "claim": "The Teams Files policy can govern attachment entry points for assigned users.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+      "quote": "When a user is assigned the CsTeamsFilesPolicy with -Identity UserPolicy, their native file entry points are turned off.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "The OneDrive app in the Teams left navigation pane is not affected by this policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+      "quote": "Please note that OneDrive app in the left navigation pane in Teams isn't affected by this policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].note; Governance guidance: After rollout; Governance controls",
+      "type": "applicability",
+      "claim": "NativeFileEntryPoints governs OneDrive and SharePoint attachment entry points rather than an inline-preview setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+      "quote": "This parameter is enabled by default, which shows option to attach OneDrive / SharePoint content from Teams chats or channels. When this parameter is disabled, users won't see access points for OneDrive and SharePoint in Teams.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The URL previews messaging setting turns automatic URL previewing on or off in messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+      "quote": "URL previews - Use this setting to turn automatic URL previewing on or off in messages.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "Microsoft does not describe URL previews as a control for this selected inline file preview.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Teams file preview policy; Set-CsTeamsMessagingPolicy preview. Read Manage messaging policies and the Set-CsTeamsMessagingPolicy preview parameter; both describe automatic URL previewing, not the user-selected file viewer.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: At rollout",
+      "type": "behaviour",
+      "claim": "A sensitivity label can apply encryption to a file, providing the premise for the proposed pilot test.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/encryption-sensitivity-labels",
+      "quote": "When a document, email, or meeting invite is encrypted, access to the content is restricted, so that it:\n- Can be decrypted only by users authorized by the label's encryption settings.",
+      "severity": "minor",
+      "fix": "Cite https://learn.microsoft.com/purview/encryption-sensitivity-labels for the encrypted-file pilot test and add it to sources. Keep the preview's handling of encrypted files as a question, not an asserted outcome."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T14:13:17.766Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=421188",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/sharepoint-onedrive-interact",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/troubleshoot/microsoftteams/files/do-not-have-access-to-this-file-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/turn-off-teams-native-file-upload-policy",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether users see OneDrive and SharePoint options to attach files in Teams chats and channels",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsfilespolicy?view=teams-ps",
+        "reachable": true,
+        "token": "Set-CsTeamsFilesPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

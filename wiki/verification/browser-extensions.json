@@ -1,0 +1,1357 @@
+{
+  "slug": "browser-extensions",
+  "kind": "concept",
+  "roadmapId": null,
+  "title": "Browser extensions in Microsoft Edge: which extensions can users install, and what can they reach?",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "4 blocking findings (claims 31, 62, 65, 77)"
+    ]
+  },
+  "counts": {
+    "claims": 95,
+    "confirmed": 91,
+    "unconfirmed": 0,
+    "contradicted": 4,
+    "blocker": 4,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "Hold: the page overstates when permission blocking prevents installation and when developer tools policy prevents extension developer mode. It also omits the management-service precedence override and incorrectly makes ExtensionSettings the only blocking policy that can support extension requests. The pre-check's missing path labels and registry-key wording are not defects: Microsoft's cited documentation supports those controls.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "controls[0].ui",
+      "type": "admin-path",
+      "claim": "Default extension blocking is at Settings > Microsoft Edge > Configuration policies > policy > Extensions > Manage extensions > Block all extensions in the Microsoft 365 admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Select Manage extensions to configure any of the settings in the following table.\nBlock all extensions | Users can't install any extensions (unless the extension is on the allow list).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "controls[0].api",
+      "type": "command",
+      "claim": "The ExtensionSettings REG_SZ value under SOFTWARE\\Policies\\Microsoft\\Edge configures the default through installation_mode in the '*' entry.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ExtensionSettings\nValue type: REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "controls[1].ui",
+      "type": "admin-path",
+      "claim": "Per-extension installation policy is at Settings > Microsoft Edge > Configuration policies > policy > Extensions > extension > Manage installation policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "select the configuration policy you want to work with, and then select the Extensions tab.\nSelect an extension.\nSelect Manage installation policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "controls[1].api",
+      "type": "command",
+      "claim": "Per-extension installation_mode is configured in the ExtensionSettings REG_SZ value under SOFTWARE\\Policies\\Microsoft\\Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "\"installation_mode\": \"force_installed\"\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ExtensionSettings\nValue type: REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "controls[2].ui",
+      "type": "admin-path",
+      "claim": "Group Policy Management Editor exposes the blocklist at Administrative Templates > Microsoft Edge > Extensions > Control which extensions cannot be installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-policies",
+      "quote": "Open the group policy management editor and go to Administrative Templates > Microsoft Edge > Extensions > and then select Control which extensions cannot be installed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "controls[2].api",
+      "type": "command",
+      "claim": "Numbered REG_SZ values in SOFTWARE\\Policies\\Microsoft\\Edge\\ExtensionInstallBlocklist accept extension IDs or '*'.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\ExtensionInstallBlocklist\nValue name: 1, 2, 3, ...\nValue type: List of REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "controls[3].ui",
+      "type": "admin-path",
+      "claim": "Silent extension installation is at Administrative Templates > Microsoft Edge > Extensions > Control which extensions are installed silently in Group Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-policies",
+      "quote": "In the Group Policy Editor, go to Administrative Templates> Microsoft Edge > Extensions > and then select Control which extensions are installed silently.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "controls[3].api",
+      "type": "command",
+      "claim": "Numbered REG_SZ values under SOFTWARE\\Policies\\Microsoft\\Edge\\ExtensionInstallForcelist can contain an extension ID and update URL separated by a semicolon.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\\ExtensionInstallForcelist\nValue name: 1, 2, 3, ...\nValue type: List of REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "controls[4].ui",
+      "type": "admin-path",
+      "claim": "The management-service permissions control is at Settings > Microsoft Edge > Configuration policies > policy > Extensions > Manage extensions > Block extensions that require these permissions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Select Manage extensions to configure any of the settings in the following table.\nBlock extensions that require these permissions | Prevent users from installing/running extensions that need the permissions you select.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "controls[4].api",
+      "type": "command",
+      "claim": "blocked_permissions can be configured in the default or per-extension entry of the ExtensionSettings REG_SZ registry value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "\"*\": {\"allowed_types\": [\"hosted_app\"], \"blocked_install_message\": \"Custom error message.\", \"blocked_permissions\": [\"downloads\", \"bookmarks\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[5].ui",
+      "type": "admin-path",
+      "claim": "Default blocked hosts are at Settings > Microsoft Edge > Configuration policies > policy > Extensions > Manage extensions > Blocked hosts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Select Manage extensions to configure any of the settings in the following table.\nBlocked hosts | Prevent extensions from interacting with or modifying websites that you specify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[5].api",
+      "type": "command",
+      "claim": "runtime_blocked_hosts in the ExtensionSettings REG_SZ value configures blocked websites.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "\"runtime_blocked_hosts\": [\"*://*.contoso.com\"]\nValue name: ExtensionSettings\nValue type: REG_SZ",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "controls[6].ui",
+      "type": "admin-path",
+      "claim": "The developer-mode policy is at Administrative Templates > Microsoft Edge > Extensions > Control the availability of developer mode on extensions page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings",
+      "quote": "GP name: Control the availability of developer mode on extensions page\nGP path (Mandatory): Administrative Templates/Microsoft Edge/Extensions",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[6].api",
+      "type": "command",
+      "claim": "ExtensionDeveloperModeSettings is a REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge, with 1 meaning Disallow.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings",
+      "quote": "Disallow (1) = Do not allow the usage of developer mode on extensions page\nPath (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: ExtensionDeveloperModeSettings\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "controls[7].ui",
+      "type": "admin-path",
+      "claim": "Extension requests are configured at Settings > Microsoft Edge > Configuration policies > policy > Extensions > Requests > Manage request settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "go to a configuration policy and navigate to the Requests tab in the Extensions pivot. Select Manage request settings and set the value to Enabled to allow users to request blocked extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "controls[7].api",
+      "type": "command",
+      "claim": "The EdgeManagementExtensionsFeedbackEnabled REG_DWORD value under SOFTWARE\\Policies\\Microsoft\\Edge controls sending extension requests.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Path (Mandatory): SOFTWARE\\Policies\\Microsoft\\Edge\nValue name: EdgeManagementExtensionsFeedbackEnabled\nValue type: REG_DWORD",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What it is: definition",
+      "type": "behaviour",
+      "claim": "A browser extension is an add-on that adds to Microsoft Edge.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/extensions/",
+      "quote": "A Microsoft Edge extension is a small app that a developer creates to add or modify features of Microsoft Edge, to extend the user experience (UX) for end-users in a specialized way.",
+      "severity": "minor",
+      "fix": "Add the Microsoft pages used for otherwise uncited facts to sources: https://learn.microsoft.com/microsoft-edge/extensions/ (definition); https://learn.microsoft.com/deployedge/configure-edge-with-intune (Intune configuration); https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel (Edge 145 malicious-sideload detection); https://learn.microsoft.com/deployedge/configure-microsoft-edge (edge://policy inspection); https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading (Developer mode and Load unpacked)."
+    },
+    {
+      "n": 18,
+      "where": "What it is: extension sources",
+      "type": "availability",
+      "claim": "Edge extensions can come from Microsoft Edge Add-ons, the Chrome Web Store or a self-hosted location.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "If the extension you're downloading is hosted on the Chrome Web Store, use the location in the following JSON example:\nIf you're hosting the extension on your own server, use the URL where Microsoft Edge can download the packed extension (.crx file).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What it is: How it works; controls[0].note",
+      "type": "behaviour",
+      "claim": "ExtensionSettings has the Group Policy name Configure extension management settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "GP unique name: ExtensionSettings\nGP name: Configure extension management settings",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "ExtensionSettings holds extension settings as JSON.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "A common way is to set multiple policies in one place with a JSON string in the Windows Group Policy Editor or in the Windows Registry using the ExtensionSettings policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "ExtensionSettings maps extension IDs or update URLs to configurations and uses '*' for the default configuration.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "This policy maps an extension ID or update URL to a specific configuration. You can define a default configuration using the special ID \"*\", which applies to extensions without a custom configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What it is: How it works",
+      "type": "behaviour",
+      "claim": "An extension uses its individual scope when present and otherwise the default scope, subject to the inheritance exception described under Risks and limits.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "If there's an individual extension scope for that extension, those will be the settings that apply to that extension. If no individual extension scope exists, then the extension will use the default scope.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What it is: installation modes; Why it matters",
+      "type": "default",
+      "claim": "allowed permits user installation and is the default when no installation_mode is defined.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "allowed: Users can install the extension. If no installation mode is defined, this setting is the default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "What it is: installation modes",
+      "type": "behaviour",
+      "claim": "blocked prevents users from installing the extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "blocked: Users can't install the extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What it is: installation modes; Risks and limits: Blocking",
+      "type": "behaviour",
+      "claim": "removed prevents installation and removes an extension that the user previously installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "removed: Users can't install the extension. If users installed the extension previously, Microsoft Edge removes it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What it is: installation modes",
+      "type": "behaviour",
+      "claim": "force_installed installs the extension without user interaction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "force_installed: Automatically install the extension without user interaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What it is: installation modes; controls[3].governs",
+      "type": "behaviour",
+      "claim": "Users cannot remove a force-installed extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "When using installation_mode as \"force_installed\", the extension is automatically installed without user interaction. A user can't disable or remove the extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What it is: installation modes",
+      "type": "behaviour",
+      "claim": "normal_installed installs the extension without user interaction.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "normal_installed: Automatically install the extension without user interaction.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What it is: installation modes",
+      "type": "behaviour",
+      "claim": "Users can disable a normal_installed extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "normal_installed: Automatically install the extension without user interaction. Users can disable it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].note",
+      "type": "command",
+      "claim": "force_installed and normal_installed require update_url in ExtensionSettings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "If an extension is \"normal\" or \"force\" installed, the update_url field must also be defined.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "What it is: blocked_permissions; controls[4].governs",
+      "type": "behaviour",
+      "claim": "blocked_permissions blocks extensions that request the named API permissions from installing or running, without distinguishing optional permissions.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "If an extension contains a blocked permission as an optional requirement, it installs as usual. Then, while the extension is running, blocked permissions are automatically declined.",
+      "severity": "blocker",
+      "fix": "Replace the blocked_permissions description with 'blocked_permissions prevents installation or loading when an extension requires a blocked API permission. If the permission is optional, the extension installs as usual and the blocked permission is declined at runtime.' Change controls[4].governs, including the rendered table, to 'Which required API permissions prevent extension installation or loading; blocked optional permissions are declined at runtime'."
+    },
+    {
+      "n": 32,
+      "where": "What it is; Why it matters; controls[5].governs",
+      "type": "behaviour",
+      "claim": "Runtime blocked hosts can prevent extensions reading or changing specified websites without blocking extension installation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-policies",
+      "quote": "This setting prevents extensions from reading and changing data from sensitive websites and domains.\nThis setting doesn't prevent your users from installing or removing extensions, it only prevents extensions from altering the specified websites.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "What it is: other fields",
+      "type": "behaviour",
+      "claim": "ExtensionSettings can specify a minimum extension version.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "minimum_version_required | Microsoft Edge disables extensions, including force-installed extensions, with a version older than the specified minimum version.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "What it is: older policies; Risks and limits: ExtensionSettings; controls[2].note",
+      "type": "behaviour",
+      "claim": "ExtensionSettings can supersede ExtensionInstallBlocklist, ExtensionInstallAllowlist and ExtensionInstallForcelist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "Setting this policy controls extension management settings for Microsoft Edge, including those configured by other extension-related policies. This policy supersedes any legacy policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "What it is: management surfaces; Risks and limits: Government clouds",
+      "type": "applicability",
+      "claim": "Windows Group Policy and the Windows registry provide documented routes for configuring these extension policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "A common way is to set multiple policies in one place with a JSON string in the Windows Group Policy Editor or in the Windows Registry using the ExtensionSettings policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "What it is: management surfaces",
+      "type": "applicability",
+      "claim": "Microsoft Intune can configure Microsoft Edge browser policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-edge-with-intune",
+      "quote": "You can configure Microsoft Edge policies and settings by adding a device configuration profile to Microsoft Intune. Using Intune to manage and enforce policies is equivalent to using Active Directory Group Policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "What it is: management service; controls[0].ui through controls[7].ui",
+      "type": "admin-path",
+      "claim": "The Microsoft Edge management service is reached through Settings > Microsoft Edge in the Microsoft 365 admin center, with a Configuration policies tab.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Go to the Microsoft 365 admin center and sign in.\nIn the main left navigation bar, go to Settings > Microsoft Edge.\nNavigate to the Configuration policies tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "What it is: management service",
+      "type": "admin-path",
+      "claim": "A configuration policy's Extensions tab provides extension settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "To manage extension settings for a profile, go to the Microsoft Edge management service, select the configuration policy you want to work with, and then select the Extensions tab.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "What it is: management service; controls: group scopes",
+      "type": "applicability",
+      "claim": "Configuration policies can be assigned to Microsoft Entra groups.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Each configuration policy can be assigned to multiple Microsoft Entra groups, and a group can be assigned to multiple configuration policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "What it is: management service",
+      "type": "behaviour",
+      "claim": "Users must be signed in to Edge to retrieve management-service settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Users must be logged into Microsoft Edge to retrieve these settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "What it is: compliance extensions",
+      "type": "applicability",
+      "claim": "Microsoft Purview Insider Risk Management uses the Microsoft Compliance Extension for Google Chrome browser signals.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-browser-support",
+      "quote": "Insider Risk Management browser signal detection support for Google Chrome is enabled through the Microsoft Compliance Extension.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "What it is: compliance extensions",
+      "type": "applicability",
+      "claim": "The Microsoft Compliance Extension also supports Endpoint DLP on Chrome.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/insider-risk-management-browser-support",
+      "quote": "This extension also supports Endpoint DLP on Chrome.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "Why it matters: access to mail, files and Copilot pages",
+      "type": "behaviour",
+      "claim": "Extensions with the relevant website access can read and change data on the pages users visit.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-policies",
+      "quote": "Runtime_allowed_hosts. This setting allows extensions to make changes or read data from the websites you specify.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Why it matters: unconfigured policy",
+      "type": "default",
+      "claim": "The blocklist reference says that without ExtensionInstallBlocklist the user can install any extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "If this policy isn't set, the user can install any extension in Microsoft Edge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters: allowlist; controls[0].governs",
+      "type": "behaviour",
+      "claim": "An organization can block extensions by default and allow named extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "A blocklist value of '*' means all extensions are blocked by default. Extensions that are explicitly listed in the allowlist are allowed if they are signed (packed).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "Why it matters: Edge 145 linked example",
+      "type": "behaviour",
+      "claim": "Microsoft documented malicious-sideloaded-extension detection and revocation as an Edge 145 feature.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-relnote-beta-channel",
+      "quote": "Version 145.0.3800.22: January 26, 2026\nAdding protection against malicious sideloaded extensions. Microsoft Edge will detect and revoke malicious sideloaded extensions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "Cost and licensing: policy reference pages",
+      "type": "absence",
+      "claim": "The cited extension-policy reference pages publish no licence or price for setting those policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge extension policies ExtensionSettings licensing price license. Read all five cited extension-policy references: ExtensionSettings, blocklist, forcelist, developer mode and management feedback. None publishes a licence or price for setting the policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Cost and licensing: browser prerequisite",
+      "type": "availability",
+      "claim": "The management-service getting-started page requires Edge 115.0.1901.7 or later.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must have Microsoft Edge 115.0.1901.7 or greater installed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Cost and licensing; Governance controls: access role",
+      "type": "role",
+      "claim": "Accessing the management-service experience requires the Microsoft Edge Administrator role.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be a Microsoft Edge Administrator to access the experience in Microsoft 365 Admin Center",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 50,
+      "where": "Cost and licensing: operating system",
+      "type": "availability",
+      "claim": "The management-service prerequisite list requires a supported operating system.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "You must be using one of the following supported operating systems: Windows, macOS, iOS, or Android.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 51,
+      "where": "Cost and licensing: prerequisite list",
+      "type": "absence",
+      "claim": "The getting-started page's prerequisite list names no licence, distinct from its explicit Intune-policy licence requirement.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge extension policies ExtensionSettings licensing price license. Read Get started with configuration policies: prerequisites name browser, role and OS, not a licence; the policy-creation section separately requires an Intune licence for Intune-type policies.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 52,
+      "where": "Cost and licensing: Intune-type policy",
+      "type": "licensing",
+      "claim": "Creating an Intune-type configuration policy in the management service requires an Intune licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Choose whether you would like to create an Intune type policy or Cloud (you must have an Intune license to be able to create an Intune policy).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 53,
+      "where": "Risks and limits: Per-extension entries; What to check: per-extension restrictions",
+      "type": "behaviour",
+      "claim": "Per-ID entries inherit only installation_mode and update_url from '*', not its permission or host restrictions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "will only inherit 'installation_mode' and 'update_url' from the \"*\" defaults. It will not inherit any other properties.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 54,
+      "where": "Risks and limits: Force-installed extensions",
+      "type": "behaviour",
+      "claim": "ExtensionInstallForcelist grants extension permissions implicitly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+      "quote": "Permissions are granted implicitly",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 55,
+      "where": "Risks and limits: Force-installed extensions; What to check: force-installed APIs",
+      "type": "behaviour",
+      "claim": "Those implicit permissions include the enterprise.deviceAttributes and enterprise.platformKeys APIs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+      "quote": "Permissions are granted implicitly, including the enterprise.deviceAttributes and enterprise.platformKeys extension APIs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 56,
+      "where": "Risks and limits: Force-installed extensions; controls[3].note",
+      "type": "behaviour",
+      "claim": "ExtensionInstallForcelist supersedes ExtensionInstallBlocklist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+      "quote": "This policy supersedes ExtensionInstallBlocklist policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 57,
+      "where": "Risks and limits: Force-installed extensions; controls[3].note",
+      "type": "applicability",
+      "claim": "ExtensionInstallForcelist does not apply to InPrivate mode.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+      "quote": "Note: This policy doesn't apply to InPrivate mode.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 58,
+      "where": "Risks and limits: Blocking; controls[2].note",
+      "type": "behaviour",
+      "claim": "Blocking an already installed extension disables it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "Extensions already installed will be disabled if blocked",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 59,
+      "where": "Risks and limits: Blocking",
+      "type": "behaviour",
+      "claim": "Users cannot re-enable an extension while it remains blocked by the blocklist.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "Extensions already installed will be disabled if blocked, without a way for the user to enable them.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 60,
+      "where": "Risks and limits: Blocking; controls[2].note",
+      "type": "behaviour",
+      "claim": "Blocklisting does not uninstall an already installed extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-policies",
+      "quote": "It won't be uninstalled, just disabled.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 61,
+      "where": "Risks and limits: Sideloading; controls[2].governs",
+      "type": "behaviour",
+      "claim": "A blocklist of '*' blocks all unpacked extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "A blocklist value of '*' means all extensions are blocked by default. Extensions that are explicitly listed in the allowlist are allowed if they are signed (packed). All unpacked extensions are blocked.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 62,
+      "where": "Risks and limits: Sideloading",
+      "type": "default",
+      "claim": "Users can enable developer mode unless ExtensionDeveloperModeSettings is Disallow or DeveloperToolsAvailability is DeveloperToolsDisallowed, without qualification.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings",
+      "quote": "If the policy is set to Allow (0), users can turn on developer mode on the extensions page.\nIf this policy is set, DeveloperToolsAvailability can no longer control extensions developer mode.",
+      "severity": "blocker",
+      "fix": "Replace the developer-mode sentence with 'If ExtensionDeveloperModeSettings is not set, users can enable developer mode unless DeveloperToolsAvailability is DeveloperToolsDisallowed (2). When ExtensionDeveloperModeSettings is set, Allow (0) permits and Disallow (1) prevents developer mode; DeveloperToolsAvailability no longer controls it.'"
+    },
+    {
+      "n": 63,
+      "where": "Risks and limits: Microsoft account profiles",
+      "type": "applicability",
+      "claim": "ExtensionSettings does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 64,
+      "where": "Risks and limits: Microsoft account profiles",
+      "type": "applicability",
+      "claim": "ExtensionInstallBlocklist does not apply to a profile signed in with a Microsoft account.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+      "quote": "Applies to a profile that is signed in with a Microsoft account: No",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 65,
+      "where": "Risks and limits: Precedence",
+      "type": "behaviour",
+      "claim": "Conflicting device GPO or MDM policies override management-service policies without exception.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "If you want the Microsoft Edge management service policy to override MDM/GPM policy you can set the override in the EdgeManagementPolicyOverridesPlatformPolicy policy.",
+      "severity": "blocker",
+      "fix": "Narrow the first part of the Precedence bullet to 'By default, conflicting GPO or MDM policies on the device override management-service policies.' Retain the separately supported restart statement."
+    },
+    {
+      "n": 66,
+      "where": "Risks and limits: Precedence",
+      "type": "behaviour",
+      "claim": "Cloud management-service policies take effect after Edge restarts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "Policies from Cloud Policy are only applied when Microsoft Edge is restarted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 67,
+      "where": "Risks and limits: Host lists; controls[5].note",
+      "type": "behaviour",
+      "claim": "runtime_blocked_hosts accepts up to 100 entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "runtime_blocked_hosts | Prevent extensions from interacting with or modifying websites that you specify. Modifications include blocking JavaScript injection, cookie access, and web-request modifications.You can specify up to 100 entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 68,
+      "where": "Risks and limits: Host lists",
+      "type": "behaviour",
+      "claim": "runtime_allowed_hosts accepts up to 100 entries.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "runtime_allowed_hosts | Allows extensions to interact with specified websites, even if they're also defined in runtime_blocked_hosts. You can specify up to 100 entries.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 69,
+      "where": "Risks and limits: Host lists",
+      "type": "behaviour",
+      "claim": "Entries exceeding the host-list limits are discarded.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+      "quote": "You can specify up to 100 entries. Extra entries are discarded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 70,
+      "where": "Risks and limits: Government clouds",
+      "type": "availability",
+      "claim": "The management service is available in public preview for GCC.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "The Microsoft Edge management service is available in public preview for Government Community Cloud (GCC) customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 71,
+      "where": "Risks and limits: Government clouds",
+      "type": "availability",
+      "claim": "The management service is unavailable for GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "It is currently not available for GCC High or Department of Defense (DoD) customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 72,
+      "where": "Risks and limits: Government clouds",
+      "type": "availability",
+      "claim": "The management service is unavailable for DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "It is currently not available for GCC High or Department of Defense (DoD) customers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 73,
+      "where": "Governance controls: access roles",
+      "type": "role",
+      "claim": "GDAP roles are not fully supported for management-service access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "GDAP roles are currently not fully supported",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 74,
+      "where": "Governance controls: access roles",
+      "type": "role",
+      "claim": "Unlike Intune RBAC, the Edge management service has no additional role restrictions within the experience.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "In Intune, RBAC controls which users can perform actions and make changes to configuration policies. There are no role restrictions in the Edge management service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 75,
+      "where": "Governance controls: per-extension settings",
+      "type": "behaviour",
+      "claim": "Specific settings on an individual extension override profile-level extension settings.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "If you configure specific settings on an individual extension, then those settings override the profile settings.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 76,
+      "where": "Governance controls: requests; controls[7].note",
+      "type": "applicability",
+      "claim": "Extension requests are available only with a Cloud-type configuration policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+      "quote": "The following features are currently only available using a Cloud policy:\nExtension requests: Admins will be able to view the extensions that users have requested and take action to approve or deny these requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 77,
+      "where": "Governance controls: requests; controls[7].note; What to check: requests",
+      "type": "applicability",
+      "claim": "Extension requests require ExtensionSettings specifically to be configured through the management service.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "'ExtensionSettings' or 'BlockExternalExtensions' must also be configured through the Microsoft Edge management service.",
+      "severity": "blocker",
+      "fix": "Replace controls[7].note and its rendered note with 'Cloud policies only. Configure ExtensionSettings or BlockExternalExtensions through the management service; requests are not sent if either policy is set through Group Policy or Intune.' Replace the prose requirement with 'Extension requests work only in a Cloud-type configuration policy, with ExtensionSettings or BlockExternalExtensions configured through the management service; requests are not sent if either policy is set through Group Policy or Intune.' In the final checklist bullet, replace 'confirm ExtensionSettings is delivered by the management service' with 'confirm ExtensionSettings or BlockExternalExtensions is delivered by the management service'."
+    },
+    {
+      "n": 78,
+      "where": "Governance controls: requests; controls[7].note",
+      "type": "behaviour",
+      "claim": "Requests are not sent when ExtensionSettings is set through Group Policy or Intune.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+      "quote": "Requests aren't sent if either policy is set through Group Policy or Microsoft Intune, even if also configured in the management service (platform policy takes precedence) or merged with 'PolicyDictionaryMultipleSourceMergeList'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 79,
+      "where": "Governance controls: requests",
+      "type": "behaviour",
+      "claim": "Starting with Edge 160, extensions explicitly blocked by ID cannot be requested.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "Starting in Microsoft Edge version 160, users can request extensions blocked by the default block-all setting or store-level blocking rules. Extensions explicitly blocked by extension ID can't be requested",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 80,
+      "where": "Governance controls: requests",
+      "type": "behaviour",
+      "claim": "New extension requests can take up to 24 hours to appear.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+      "quote": "It might take up to 24 hours to see new requests.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 81,
+      "where": "Governance controls: Watching",
+      "type": "default",
+      "claim": "Extensions monitoring is opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Extensions monitoring is an opt-in capability in the Microsoft Edge management service.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 82,
+      "where": "Governance controls: Watching",
+      "type": "admin-path",
+      "claim": "Enabling monitoring requires Enable monitoring dashboard first and Extensions monitoring second.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "you must first turn on the toggle to Enable monitoring dashboard.\nThen, turn on the toggle for Extensions monitoring.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 83,
+      "where": "Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "Enabling Extensions monitoring configures CloudProfileReportingEnabled across the tenant in a configuration policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "This configures the CloudProfileReportingEnabled setting across your tenant in a configuration policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 84,
+      "where": "Governance controls: Watching; Why it matters: monitoring example",
+      "type": "behaviour",
+      "claim": "Monitoring lists installed and requested extensions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Once extensions monitoring is enabled, you will be able to see all extensions that have been installed across your managed browsers, as well as all extensions that have been requested by your users.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 85,
+      "where": "Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "Monitoring reports how many users have an extension installed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "View an inventory of the extensions in your organization and how many users have each one.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 86,
+      "where": "Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "Monitoring risk scores come from Akamai Security and Spin.AI.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Risk assessment scores are provided by Akamai Security and Spin.AI, and are available at the extension version level.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 87,
+      "where": "Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "Microsoft does not guarantee the third-party risk data.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Microsoft doesn't guarantee the accuracy or completeness of third-party data.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 88,
+      "where": "Governance controls: Watching; Open questions: macOS and mobile",
+      "type": "availability",
+      "claim": "Extensions-monitoring data is currently available only for Windows devices.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Extensions data is currently only available for Windows devices.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 89,
+      "where": "Governance controls: Watching",
+      "type": "behaviour",
+      "claim": "If a user signs in to multiple devices, the report is received only from the most recently signed-in device.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "If a user signs in to multiple devices, the extensions report is only received from the most recently signed-in device.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 90,
+      "where": "Open questions: third-party risk scores",
+      "type": "availability",
+      "claim": "The third-party risk scores are in public preview.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+      "quote": "Third-party risk scores are currently in public preview.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 91,
+      "where": "What to check: edge://policy",
+      "type": "admin-path",
+      "claim": "Administrators can inspect applied Edge policies at edge://policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/deployedge/configure-microsoft-edge",
+      "quote": "On a target client device, open Microsoft Edge and go to edge://policy to see all policies that are applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 92,
+      "where": "summary; controls[6].governs; What to check: sideloading",
+      "type": "behaviour",
+      "claim": "Developer mode exposes the Load unpacked route for locally sideloading an extension.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-edge/extensions/getting-started/extension-sideloading",
+      "quote": "Turn on the Developer mode toggle.\nWhen installing your extension for the first time, click the Load unpacked",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 93,
+      "where": "Open questions: configuration-policy API",
+      "type": "absence",
+      "claim": "An Edge-management-service-specific API for extension configuration remains an open documentation question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge management service extensions configuration policies Microsoft Graph API. Read management-service and extensions documentation plus Edge API overviews for v1.0 and beta; those overviews cover IE site lists, sites and shared cookies, not service extension configuration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 94,
+      "where": "Open questions: future risk-score licensing",
+      "type": "absence",
+      "claim": "Post-preview licensing or charges for the monitoring service's third-party risk scores are not specified.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Edge extensions monitoring risk scores licensing pricing Akamai Spin.AI preview. Read Extensions monitoring, including its preview note and third-party risk assessment sections; it states no post-preview licence, price or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 95,
+      "where": "Open questions: malicious-sideloaded-extension protection",
+      "type": "absence",
+      "claim": "An administrator setting or exemption list specifically for malicious-sideloaded-extension detection and revocation remains an open documentation question.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Edge 145 malicious sideloaded extensions detection revocation administrator policy exemption; malicious sideloaded extensions administrator. Read Edge 145 Beta release-note excerpt and Edge extension-policy listings; no detector-specific setting or exemption list was identified.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T14:13:16.186Z",
+    "summary": {
+      "links": 11,
+      "unreachable": 0,
+      "uiPaths": 8,
+      "uiPathsWithMissingWords": 5,
+      "apiCalls": 8,
+      "apiCallsNotOnPage": 2,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-ref-guide",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-manage-extensions-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-extensions-monitoring",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/insider-risk-management-browser-support",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether users can install extensions by default, or only those explicitly allowed",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "Manage extensions",
+          "Block all extensions"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether users can install extensions by default, or only those explicitly allowed",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a specific extension is allowed, blocked, force-installed or installed normally",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "extension",
+          "Manage installation policy"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a specific extension is allowed, blocked, force-installed or installed normally",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which extensions users cannot install; '*' blocks all and all unpacked extensions",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Extensions",
+          "Control which extensions cannot be installed"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which extensions users cannot install; '*' blocks all and all unpacked extensions",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallblocklist",
+        "reachable": true,
+        "token": "Registry key",
+        "found": false
+      },
+      {
+        "index": 3,
+        "side": "ui",
+        "governs": "Which extensions are installed silently and cannot be removed",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Extensions",
+          "Control which extensions are installed silently"
+        ],
+        "missing": []
+      },
+      {
+        "index": 3,
+        "side": "api",
+        "governs": "Which extensions are installed silently and cannot be removed",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensioninstallforcelist",
+        "reachable": true,
+        "token": "Registry key",
+        "found": false
+      },
+      {
+        "index": 4,
+        "side": "ui",
+        "governs": "Which API permissions an extension may request before it is blocked from installing or running",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "Manage extensions",
+          "Block extensions that require these permissions"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 4,
+        "side": "api",
+        "governs": "Which API permissions an extension may request before it is blocked from installing or running",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 5,
+        "side": "ui",
+        "governs": "Which websites extensions may not read or modify",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "Manage extensions",
+          "Blocked hosts"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 5,
+        "side": "api",
+        "governs": "Which websites extensions may not read or modify",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensionsettings",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 6,
+        "side": "ui",
+        "governs": "Whether users can turn on developer mode on edge://extensions, the route for loading unpacked extensions",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings",
+        "reachable": true,
+        "segments": [
+          "Administrative Templates",
+          "Microsoft Edge",
+          "Extensions",
+          "Control the availability of developer mode on extensions page"
+        ],
+        "missing": []
+      },
+      {
+        "index": 6,
+        "side": "api",
+        "governs": "Whether users can turn on developer mode on edge://extensions, the route for loading unpacked extensions",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/extensiondevelopermodesettings",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      },
+      {
+        "index": 7,
+        "side": "ui",
+        "governs": "Whether users can request blocked extensions from administrators",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-management-service-extensions",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Microsoft Edge",
+          "Configuration policies",
+          "Extensions",
+          "Requests",
+          "Manage request settings"
+        ],
+        "missing": [
+          "Configuration policies"
+        ]
+      },
+      {
+        "index": 7,
+        "side": "api",
+        "governs": "Whether users can request blocked extensions from administrators",
+        "docs": "https://learn.microsoft.com/deployedge/microsoft-edge-policies/edgemanagementextensionsfeedbackenabled",
+        "reachable": true,
+        "token": "Registry value",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

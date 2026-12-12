@@ -4,7 +4,7 @@ slug: "outlook-updated-compose-actions-in-outlook-mobile"
 roadmapId: 525364
 topic: "modern-work"
 products: ["Outlook"]
-summary: "Outlook for iOS and Android gets an updated compose toolbar whose actions each user can reorder and place. No licence or setting changes; administrators only need to update user guidance and brief the service desk."
+summary: "Outlook for iOS and Android gets an updated compose toolbar whose actions each user can reorder and place. No feature-specific licence or admin control is documented; update user guidance and brief the service desk."
 status: "launched"
 releasePhase: ["General Availability"]
 clouds: ["Worldwide (Standard Multi-Tenant)","GCC","GCC High"]
@@ -55,19 +55,23 @@ changes:
     note: "Corrected the after-rollout checklist: it no longer calls the earlier compose toolbar fixed, since the release notes show toolbar rearranging since 2024; it now advises replacing screenshots that no longer match."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 39 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected the summary and cost rationale: they now say no feature-specific licence, admin control, price or meter is published, rather than that no licence changes or other costs apply."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 38 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 39
+  claims: 38
   confirmed: 37
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 2
-  hash: "5c8e5f1ede07f1c962e31dd543f0d9e3"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "11d111ca75c7401892f2018c4f8179c0"
 ---
 
 ## What's changing
@@ -150,13 +154,12 @@ Outlook for iOS and Android accepts app configuration settings delivered through
 
 <!-- rationale
 risk: Low. Microsoft describes a change to the order and placement of compose toolbar actions each user already sees; no new data access or new action is described.
-cost: Low. The feature is part of the Outlook mobile app, which commercial users need an eligible Microsoft 365 or Office 365 subscription to use; the only extra cost is updating guides and service desk scripts.
+cost: Low. The feature is part of the Outlook mobile app, which commercial users need an eligible Microsoft 365 or Office 365 subscription to use; plan for time to update guides and service desk scripts; no separate feature price or meter is published.
 impact: Medium. Everyone who writes email in Outlook for iOS or Android sees the updated toolbar; administrators and desktop-only users see nothing.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] summary / licensing: The updated compose toolbar requires no licence changes. | Found: Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened Outlook mobile release notes and the Exchange Online Outlook mobile FAQ; the FAQ states app-level eligibility, not a no-licence-change guarantee for this feature. | Fix: Replace 'No licence or setting changes; administrators only need to update user guidance and brief the service desk.' with 'No feature-specific licence or admin control is documented; update user guidance and brief the service desk.'
-- [unsupported, blocker] rationale: cost / cost: Updating guides and service desk scripts is the only extra cost of this feature. | Found: Searched: Outlook mobile updated compose actions toolbar license pricing meter charge. Opened the Outlook mobile FAQ and release notes; no passage states that this feature has no other extra cost. Absence of a published separate charge does not establish that guarantee. | Fix: Replace 'the only extra cost is updating guides and service desk scripts' with 'plan for time to update guides and service desk scripts; no separate feature price or meter is published'. Keep the low cost rating.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [contradicted, minor] front matter: impact; rationale: impact / consistency: A medium impact rating fits a default toolbar change that the briefing says every mobile email composer sees. | Found: impact: "medium" impact: Medium. Everyone who writes email in Outlook for iOS or Android sees the updated toolbar; administrators and desktop-only users see nothing. | Fix: Set impact to "high" under the standard's definition for a change to default behaviour. Replace its rationale with: "High. The updated toolbar reaches people composing email in Outlook for iOS or Android without an administrator enabling it."
 -->

@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Included with new Outlook for Windows, which needs a plan that includes the desktop versions of the Microsoft 365 apps (Understand licensing in new Outlook for Windows). Nothing specific to the Reply to field is published."
+  notes: "Included with new Outlook for Windows. For single-account use with a Microsoft 365 organisational address, a plan including desktop Microsoft 365 apps is required. With a qualifying licence on any account in the app, secondary accounts such as Business Basic or E1 can also be added. Nothing specific to the Reply to field is published."
 audiences: ["m365-admin","security","end-user"]
 tags: ["outlook","new-outlook","exchange","mail-flow-rules"]
 sources:
@@ -39,6 +39,9 @@ sources:
     kind: "learn"
   - title: "Mail flow rule conditions and exceptions (predicates) in Exchange Online"
     url: "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions"
+    kind: "learn"
+  - title: "Mail flow rule actions in Exchange Online"
+    url: "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions"
     kind: "learn"
   - title: "Detecting or acting on outgoing messages by the value of a message header, such as a reply address (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps"
@@ -75,19 +78,23 @@ changes:
     note: "Corrected: removed unsupported statements about collecting replies in a shared mailbox, external reply addresses, read access, sign-in, permissions and the sending mailbox; these are now things to test or consider."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 33 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected: licensing now gives the multiple-account rule (a qualifying licence on any account lets Business Basic or E1 accounts be added); mail flow rules are described as an option for oversight, not a requirement."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 35 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 33
-  confirmed: 31
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 2
-  hash: "faf3215370a3b0c602a5da1a7744086a"
+  claims: 35
+  confirmed: 35
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "bcfe2d9c7a6f2c722901102030936885"
 ---
 
 ## What's changing
@@ -102,7 +109,7 @@ The roadmap item is **Launched**, with a target of May CY2025, for General Avail
 
 The field lets the sender choose where replies to a message go. Test whether replies can be collected in your shared mailbox before recommending this workflow to sales or support teams.
 
-Test whether the field accepts external reply addresses in your tenant. Microsoft documents no admin setting that limits which addresses can be entered, so a tenant that wants oversight has to inspect messages in transit with a mail flow rule. The field changes nothing until a user adds it to a message.
+Test whether the field accepts external reply addresses in your tenant. Microsoft documents no admin setting that limits which addresses can be entered, so a tenant that wants oversight can use a mail flow rule to inspect message headers. The field changes nothing until a user adds it to a message.
 
 ## Risk assessment
 
@@ -120,13 +127,13 @@ Test whether the field accepts external reply addresses in your tenant. Microsof
 
 ## Cost and licensing
 
-- **Licence**: the field is part of new Outlook for Windows. Microsoft's page *Understand licensing in new Outlook for Windows* states that using the Outlook for Windows desktop app, classic or new, with a Microsoft 365 organisational email address needs a plan that includes the desktop versions of the Microsoft 365 apps.
+- **Licence**: the field is part of new Outlook for Windows. Microsoft's page *Understand licensing in new Outlook for Windows* sets out the licence rules. For single-account use with a Microsoft 365 organisational address, a plan including desktop Microsoft 365 apps is required. With a qualifying licence on any account in the app, secondary accounts such as Business Basic or E1 can also be added.
 - **Meter**: Microsoft publishes no meter or separate charge for the Reply to field.
 - **Indirect costs**: user communication, and admin time if you decide to build a mail flow rule (see the controls table).
 
 ## Scope
 
-- **Users**: users of new Outlook for Windows with a plan that includes the desktop Microsoft 365 apps. Microsoft's licensing page says users with Microsoft 365 frontline (F plan) licences are required to use the web and mobile versions of Outlook.
+- **Users**: users of licensed new Outlook for Windows, including secondary accounts permitted by its multiple-account licensing rules. Microsoft's licensing page says users with Microsoft 365 frontline (F plan) licences are required to use the web and mobile versions of Outlook.
 - **Clouds**: Worldwide (Standard Multi-Tenant), as the roadmap record lists it.
 - **Platforms**: Desktop (new Outlook for Windows).
 - **Rollout**: launched; the release notes list it under August 22, 2025.
@@ -171,13 +178,4 @@ Microsoft Learn documents no per-tenant or per-mailbox-policy setting for the Re
 risk: Low. The user chooses the reply address message by message, and the field sends nothing new on its own; a mail flow rule can act on messages by header if a tenant wants oversight.
 cost: None. The field is part of new Outlook for Windows, which Microsoft's licensing page ties to plans that include the desktop Microsoft 365 apps; no separate charge is published.
 impact: Low. Only users who open the field and add an address change anything, and the people who notice are the recipients whose replies go to that address.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] front matter: licensing.notes; Cost and licensing: Licence; Scope: Users / licensing: Using new Outlook with a Microsoft 365 organisational address requires that address's user to have a desktop-app plan, without a multiple-account qualification. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Qualify the desktop-app requirement in licensing.notes and the Licence bullet with: 'For single-account use with a Microsoft 365 organisational address, a plan including desktop Microsoft 365 apps is required. With a qualifying licence on any account in the app, secondary accounts such as Business Basic or E1 can also be added.' Replace the Scope Users opening with 'Users of licensed new Outlook for Windows, including secondary accounts permitted by its multiple-account licensing rules.' Keep the frontline qualification. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-- [unsupported, blocker] Why it matters / applicability: A tenant that wants oversight of reply addresses has to inspect messages in transit with a mail flow rule. | Found: Searched: new Outlook Reply to field oversight monitoring controls alternatives mail flow rules. Opened Manage mail flow rules, conditions-and-exceptions and Policy Management. They document mail flow rules as an option, not a mandatory or exclusive oversight mechanism. | Fix: Replace 'so a tenant that wants oversight has to inspect messages in transit with a mail flow rule' with 'a tenant that wants oversight can use a mail flow rule to inspect message headers'. The documented option is supported by https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules and https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions.
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[1].note; Governance guidance: Before rollout / behaviour: Mail flow rule actions include blocking messages and notifying recipients. | Found: **Block the message** > **reject the message and include an explanation** ... The recipient doesn't receive the original message or notification. ... **Notify the recipient with a message** ... notification message | Fix: Cite 'Mail flow rule actions in Exchange Online' at https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions for the blocking and notifying examples. | Source: https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/mail-flow-rule-actions
 -->

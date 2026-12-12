@@ -75,15 +75,17 @@ changes:
     note: "Corrected the licence statement to cover new Outlook's multi-account rule, replaced the unsupported Security & identity bullet, and narrowed the risk rationale to what the roadmap names."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 45 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 43 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 45
-  confirmed: 44
+  claims: 43
+  confirmed: 42
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -176,9 +178,9 @@ cost: Low. Microsoft publishes no separate licence or meter for this option; the
 impact: Low. Only users who turn the check on notice it, as an extra step when they select Send. Helpdesk may field questions from users who relied on the classic Outlook option.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes; rationale: cost / licensing: Single-account use of Outlook for Windows with a Microsoft 365 organisational email address requires a plan that includes the desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Retain the account qualification in the shorter statements. In licensing.notes, replace the first clause with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. In rationale: cost, use 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-- [unsupported, minor] rationale: impact / behaviour: Users who enable the new option encounter an extra step when they select Send. | Found: Searched: new Outlook spell check before sending emails 571310 CheckBeforeSend settings default; "new Outlook" "spelling" "before sending". Read roadmap, release notes and spelling reference; no extra user interaction is specified. | Fix: Replace 'Only users who turn the check on notice it, as an extra step when they select Send.' with 'The roadmap describes a spelling check that users choose to run before sending.'
+- [supported, minor] Cost and licensing: Licence; front matter: licensing.notes; rationale: cost / licensing: Single-account use of new Outlook for Windows with a Microsoft 365 organisational email address needs a plan including desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Keep the qualification already present in the body. In licensing.notes, replace the first clause with 'Single-account use with a Microsoft 365 organisational address needs a plan with the desktop Microsoft 365 apps'. In rationale: cost, use 'For single-account use with a Microsoft 365 organisational address, new Outlook for Windows itself needs a plan that includes the desktop apps.' | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [unsupported, minor] rationale: impact / behaviour: Enabling the planned option adds an extra user step when Send is selected. | Found: Searched: "new Outlook" "check spelling" "before sending"; "new Outlook" "spelling" "send anyway". Read roadmap, release notes and spelling reference; none specifies extra user interaction for the planned check. | Fix: Replace 'Only users who turn the check on notice it, as an extra step when they select Send.' with 'The roadmap describes a spelling check that users choose to run before sending.'
 -->

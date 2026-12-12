@@ -81,10 +81,12 @@ changes:
     note: "Corrected: removed unsupported statements that Search Folders reach no new data and that the change adds no sign-in, permission or sharing mechanism; added two sources."
   - date: "2026-12-07"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 44 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-07"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -184,8 +186,8 @@ cost: Low. New Outlook for Windows needs a plan that includes the Microsoft 365 
 impact: Low. Users who build Search Folders in new Outlook or Outlook on the web notice the new types and the move to Settings; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-07, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost / licensing: Using classic or new Outlook for Windows with a Microsoft 365 organisational address needs a plan including the desktop Microsoft 365 apps. | Found: To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps. | Fix: Clarify the licence wording in the notes, body, Scope and cost rationale: 'For a single-account setup, classic or new Outlook for Windows with a Microsoft 365 organisational address needs a plan including the desktop Microsoft 365 apps. In a multiple-account setup, once an account with a qualifying desktop-app licence is added, secondary accounts such as Business Basic or E1 can also be added.' Retain the citation to https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
+- [supported, minor] front matter: licensing.notes; Cost and licensing; Scope: Licences; rationale: cost / licensing: Using classic or new Outlook for Windows with an organisational address needs a plan including the desktop Microsoft 365 apps. | Found: Once you add an account with a qualifying license to Outlook, you can add secondary accounts with licenses for products that don't include the desktop apps such as Business Basic or E1. | Fix: Clarify the licence statements in licensing.notes, Cost and licensing, Scope and the cost rationale: 'For single-account use, classic or new Outlook for Windows with a Microsoft 365 organisational address needs a plan including the desktop Microsoft 365 apps. Once a qualifying account is added, secondary accounts such as Business Basic or E1 can also be added.' Retain https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
 -->

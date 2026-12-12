@@ -57,15 +57,17 @@ changes:
     note: "New briefing: Go to Folder (Ctrl+Y) lets users find a mail folder by name; launched, listed in the August 14, 2026 new Outlook release notes, with no documented admin setting."
   - date: "2026-12-08"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 32 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 34 statements confirmed"
 version: 1
 verification:
   status: "verified"
-  date: "2026-12-08"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 32
-  confirmed: 32
+  claims: 34
+  confirmed: 34
   unconfirmed: 0
   contradicted: 0
   attempts: 0

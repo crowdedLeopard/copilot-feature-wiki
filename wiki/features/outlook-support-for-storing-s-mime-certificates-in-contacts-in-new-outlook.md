@@ -77,10 +77,12 @@ changes:
     note: "Corrected: added the desktop-apps licensing condition for E1, Business Basic and Exchange Online Plan 1 or 2; replaced claims that contact certificates bypass directory publishing; restated what the virtual certificate collection validates."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 40 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
@@ -176,10 +178,10 @@ cost: Low. The Exchange Online service description lists S/MIME for every plan i
 impact: Low. Only users who send S/MIME-encrypted email notice it, and only when they choose to save a certificate on a contact.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts only when a user saves a certificate or sends an encrypted message. | Found: Searched: new Outlook Windows contacts S/MIME certificates store save feature documentation; new Outlook Windows certificates contacts S/MIME revocation validation OWACheckCRLOnSend. Read roadmap, release notes and Configure S/MIME; none states these are the only triggers. | Fix: Replace the bullet with: 'The roadmap describes users saving certificates on contacts and using them to send S/MIME-encrypted messages.'
+- [unsupported, major] Risk assessment: Autonomy & actions; rationale: impact / behaviour: The feature acts only through a user's deliberate saving of a contact certificate or sending an encrypted message. | Found: Searched: new Outlook Windows S/MIME certificates contacts save automatically user sends encrypted messages documentation; new Outlook contacts S/MIME certificates revocation validation. Read roadmap, release notes and Configure S/MIME; none gives an exhaustive list of triggers. | Fix: Replace the Autonomy & actions bullet with 'The roadmap describes users saving certificates on contacts and using them to send S/MIME-encrypted messages.' In the impact rationale, remove ', and only when they choose to save a certificate on a contact'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Scope: Prerequisites / behaviour: The February 28, 2025 new Outlook release notes say S/MIME signing and encryption is supported. | Found: February 28, 2025: S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported. | Fix: Add to Scope: 'The security and compliance page still describes S/MIME encryption as "Coming soon to new Outlook", whereas the February 28, 2025 release notes say it is supported.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages, whose text was returned by Learn search. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
+- [supported, minor] Scope: Prerequisites / behaviour: The February 28, 2025 release notes say new Outlook supports S/MIME signing and encryption. | Found: **S/MIME:** S/MIME (Secure/Multipurpose Internet Mail extensions) signing and encryption is now supported. | Fix: Add to Scope: 'The security and compliance page still describes S/MIME encryption as "Coming soon to new Outlook", whereas the February 28, 2025 release notes say it is supported.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/security/security-compliance#encrypt-messages. | Source: https://learn.microsoft.com/officeupdates/release-notes-outlook-new
 -->

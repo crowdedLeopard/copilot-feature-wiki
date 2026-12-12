@@ -1,0 +1,549 @@
+{
+  "slug": "microsoft-teams-forward-messages-with-app-cards",
+  "roadmapId": 469506,
+  "title": "Microsoft Teams: forward messages that contain app cards",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 38)"
+    ]
+  },
+  "counts": {
+    "claims": 40,
+    "confirmed": 37,
+    "unconfirmed": 2,
+    "contradicted": 1,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The roadmap details, licensing model and app-management path and command are supported. Hold the briefing because it presents app blocking as deciding whether cards can be posted at all, a stronger guarantee than the documentation provides. The claim that forwarding can target any chat or channel also needs narrowing.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "Teams messages containing app cards in chats and channels can be forwarded.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Messages containing app cards in chats and channels can now be forwarded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: platforms; summary; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists Desktop and Mac, and does not list web or mobile.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Mac\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The record lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\", \"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Rolling out.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Rolling out\", \"statusKey\": \"rolling-out\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is February CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"February CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phases are General Availability and Targeted Release.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap record was modified at 2025-02-21T00:15:07.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2025-02-21T00:15:07\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Why it matters; Governance guidance; rationale: impact",
+      "type": "record",
+      "claim": "The user opens the message's more actions menu and selects Forward.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To use, navigate to the more actions menu of any message containing an app card, and select \"Forward\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing: definition of app cards",
+      "type": "behaviour",
+      "claim": "Cards are formatted blocks of information within a conversation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/what-are-cards",
+      "quote": "A card is a user interface (UI) container for short or related pieces of information.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/what-are-cards to sources for the explanation of cards."
+    },
+    {
+      "n": 11,
+      "where": "What's changing: apps, bots and workflows",
+      "type": "behaviour",
+      "claim": "Apps, bots and workflows can post cards into Teams conversations.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/what-are-cards",
+      "quote": "Bots in Teams can use simple cards, connector cards, or Adaptive Cards. ... Workflows webhooks support Adaptive Card and MessageCard payloads.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "Why it matters: line-of-business examples",
+      "type": "behaviour",
+      "claim": "Cards can carry business-process content such as approvals, ticket details and workflow alerts.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views",
+      "quote": "For example, for project management or ticketing cards, update comments and the task status. For approvals, the latest state is reflected while also providing differentiated information and actions.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoftteams/platform/task-modules-and-cards/cards/universal-actions-for-adaptive-cards/up-to-date-views to sources for the business-process card examples."
+    },
+    {
+      "n": 13,
+      "where": "What's changing: Microsoft Learn does not describe this feature yet",
+      "type": "absence",
+      "claim": "Microsoft Learn has no feature-specific description of forwarding app cards.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Teams\" \"forward\" \"app cards\"'; '\"Teams\" \"forwarded\" \"card\"'. Opened Cards and Graph chatMessage: forwardToChat; found general cards and forwarding documentation, not a feature-specific account of forwarding app cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions: forwarded-card interactivity",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether forwarded app cards remain interactive.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams forwarded adaptive cards interactive buttons recipient identity refresh app installed'; '\"Teams\" \"forwarded\" \"card\"'. Read Cards and Universal Actions search excerpts; none describes forwarded-card interactivity.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Risk assessment: Security & identity; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented whose identity a forwarded card's button uses.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams forwarded adaptive cards interactive buttons recipient identity refresh app installed'. Read Cards and User Specific Views search excerpts; they do not establish the identity used by buttons on forwarded cards.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing; Open questions: recipient app requirement",
+      "type": "absence",
+      "claim": "A recipient's app requirement for forwarded cards is not documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams forwarded adaptive cards interactive buttons recipient identity refresh app installed'; '\"Teams\" \"forwarded\" \"card\"'. Read Cards and Business Central integration; ordinary-card viewing rules do not specify forwarded-card requirements.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Data exposure; Open questions: refresh or static copy",
+      "type": "absence",
+      "claim": "Microsoft has not documented whether a forwarded card refreshes or shows a static copy.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams forwarded adaptive cards interactive buttons recipient identity refresh app installed'; '\"Teams\" \"forwarded\" \"card\"'. Read Cards, Business Central integration and User Specific Views excerpts; no forwarded-card refresh rule was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Why it matters: to any chat or channel the user picks",
+      "type": "behaviour",
+      "claim": "An app-card message can be forwarded to any chat or channel the user picks.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams forwardToChat message app cards forward channel destination'. Read Graph chatMessage: forwardToChat, which documents chat destinations. The roadmap identifies source chats and channels but does not state unrestricted destinations.",
+      "severity": "major",
+      "fix": "Replace 'Forwarding lets that content travel beyond the conversation the app posted it in, to any chat or channel the user picks.' with 'Forwarding creates a risk that card content is shared beyond its original conversation.'"
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "Forwarding allows an app-card message to be shared beyond its original conversation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Messages containing app cards in chats and channels can now be forwarded.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState",
+      "type": "default",
+      "claim": "The capability is user-opt-in: each user chooses to use Forward.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To use, navigate to the more actions menu of any message containing an app card, and select \"Forward\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Why it matters; Governance controls",
+      "type": "absence",
+      "claim": "No dedicated app-card forwarding switch is documented in Teams messaging policies or tenant messaging configuration.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams forward messages app cards forwarding policy disable interactive recipient license'. Opened Manage messaging policies, Set-CsTeamsMessagingPolicy and Set-CsTeamsMessagingConfiguration; no app-card forwarding switch appears.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "controls[0].note; Governance controls: Set-CsTeamsMessagingPolicy",
+      "type": "absence",
+      "claim": "Set-CsTeamsMessagingPolicy has no forwarding-specific parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: forwarding and card names in the fetched Set-CsTeamsMessagingPolicy reference, including both syntax sets; no forwarding parameter. Also searched 'Teams forwarding app cards licensing pricing forward messages disable forwarding messaging policy'.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Governance controls: Set-CsTeamsMessagingConfiguration",
+      "type": "absence",
+      "claim": "Set-CsTeamsMessagingConfiguration has no forwarding-specific parameter.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Teams forwarding app cards licensing pricing forward messages disable forwarding messaging policy'. Opened Set-CsTeamsMessagingConfiguration and read its syntax and parameters; no forwarding parameter is listed.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "controls[1].ui; Governance guidance; rendered controls table",
+      "type": "admin-path",
+      "claim": "An administrator can allow or block an app at Teams admin center > Teams apps > Manage apps > app > Allow or Block.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Sign in to the Teams admin center and access Teams apps > Manage apps. ... Select the app on the Manage apps page and select Allow or Block option.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "Update-M365TeamsApp -Id <app-id> -IsBlocked <Boolean> changes the app's tenant state.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+      "quote": "Update-M365TeamsApp ... -Id <String> ... [-IsBlocked <Boolean>] ... -Id: Application ID of Microsoft Teams app. ... -IsBlocked: The state of the app in the tenant.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].note; Scope: Admin role; Governance controls",
+      "type": "role",
+      "claim": "Teams Administrator is the documented role for managing apps in Teams admin center.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "To use Teams admin center, you must have a Teams Administrator role. Some admins with a higher privilege role can accomplish agent and app governance tasks but we recommend using the lower privilege role where possible.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "controls[1].note; Scope: Clouds",
+      "type": "default",
+      "claim": "Third-party agents and apps are blocked by default in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "In a Microsoft 365 Government - GCC, GCCH and DoD deployment of Teams, all third-party agents and apps are blocked by default.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Scope: Clouds",
+      "type": "availability",
+      "claim": "The service description says third-party applications are not currently available in GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes | ... ^1^ Third-party applications and application publishing aren't available in these clouds at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Governance controls: unified app management",
+      "type": "behaviour",
+      "claim": "Before unified app management migration, Microsoft asks administrators to synchronize blocked-app settings across the Teams and Microsoft 365 admin centers.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "Until your tenant is migrated to unified app management, ensure that the settings in both admin centers, such as blocked apps or org-wide app settings, remain synchronized.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Cost and licensing: available plans",
+      "type": "licensing",
+      "claim": "Teams can be licensed through qualifying Microsoft 365 offerings or a standalone SKU.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Chat is listed in Teams Business, Enterprise, GCC, GCC High, DoD and Education plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Feature | Teams Business plans | Teams Enterprise plans | GCC | GCC - High | DOD | Education | ... | Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Standard channels are listed across the six Teams plan categories named in the briefing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Channels - Standard | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Cost and licensing: Teams Apps availability; Scope: qualification",
+      "type": "licensing",
+      "claim": "Teams Apps is listed across those plan categories, subject to the GCC High and DoD third-party-app qualification stated in Scope.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "| Teams Apps | Yes | Yes | Yes | Yes^1^ | Yes^1^ | Yes | ... ^1^ Third-party applications and application publishing aren't available in these clouds at this time.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included as an option inside licensed Teams chat and channels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+      "quote": "Microsoft Teams can be licensed as part of qualifying Microsoft 365 offerings or as a standalone SKU. ... | Chat | Yes | Yes | Yes | Yes | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licence specific to forwarding app cards is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams app cards forwarding separate license charge pricing'. Opened Teams service description; reviewed purchase-third-party-apps search excerpts. No entitlement specific to the forwarding option was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No charge specific to forwarding app cards is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Microsoft Teams app cards forwarding separate license charge pricing'. Opened Teams service description; reviewed Teams interoperability pricing excerpts. No separate forwarding-app-cards charge was found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[1].note; Governance controls",
+      "type": "applicability",
+      "claim": "Allowing or blocking governs access to the app rather than acting as a dedicated forwarding setting.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoftteams/manage-apps",
+      "quote": "As an admin, you control access to all types of agents and apps that are used across your organization. ... You can allow or block specific agents and apps on either the Manage apps page or in the app details page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls; controls[1].governs",
+      "type": "applicability",
+      "claim": "Allowing or blocking an app decides whether its cards are posted at all.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Teams app blocked bot proactive messages cards block app prevents sending'; 'Microsoft Teams blocking app existing cards messages remain visible'. Opened Manage apps and Business Central integration; neither establishes this blanket guarantee for cards.",
+      "severity": "blocker",
+      "fix": "Replace statements that app allow/block decides whether cards appear or are posted at all with 'Allowing or blocking an app controls access to the app; it is not a dedicated forwarding control.' Set controls[1].governs and its rendered label to 'Whether an individual app is allowed or blocked for the organisation'. Keep the existing path and call. The documented reach is app access at https://learn.microsoft.com/microsoftteams/manage-apps."
+    },
+    {
+      "n": 39,
+      "where": "Risk assessment: Autonomy & actions; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a user-initiated Forward action rather than autonomous forwarding.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "To use, navigate to the more actions menu of any message containing an app card, and select \"Forward\".",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "front matter: risk; rationale: risk",
+      "type": "consistency",
+      "claim": "Low risk is justified by requiring a user's Forward action even though card content can reach a different audience.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "risk: \"low\" ... A card's content can be forwarded to people who were not in the original chat or channel. ... Low. A user can now pass an app card's content to a chat or channel the original audience was not in, but only when that user chooses Forward on the message.",
+      "severity": "minor",
+      "fix": "Set risk to 'medium' and replace the risk rationale with 'Medium. Forwarding can share app-card content beyond its original conversation, so owners of apps that post sensitive content should review the change.' The low-risk scale requires existing data boundaries or administrator opt-in, not merely a user action."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T14:13:16.657Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=469506",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/messaging-policies-in-teams",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingpolicy?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration?view=teams-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether an individual app, and so its cards, is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/microsoftteams/manage-apps",
+        "reachable": true,
+        "segments": [
+          "Teams apps",
+          "Manage apps",
+          "Allow or Block"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether an individual app, and so its cards, is allowed or blocked for the organisation",
+        "docs": "https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp",
+        "reachable": true,
+        "token": "Update-M365TeamsApp",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -95,15 +95,17 @@ changes:
     note: "Corrected: licensing now notes that secondary accounts without desktop apps (such as Business Basic or E1) can be added once a qualifying account is present; narrowed the data-exposure and autonomy statements to what Microsoft documents."
   - date: "2026-12-06"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 52 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 50 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-06"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 52
+  claims: 50
+  confirmed: 50
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -202,9 +204,9 @@ cost: Low. New Outlook for Windows needs at least one account with a plan that i
 impact: Low. Only people who send S/MIME encrypted mail from new Outlook for Windows and choose to add an LDAP directory will notice.
 -->
 
-<!-- verifier-findings (2026-12-06, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Governance controls: Set-OwaMailboxPolicy -SMimeEnabled / applicability: The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010, so it is not a usable switch for this Exchange Online feature. | Found: ### -SMimeEnabled Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE This parameter is functional only in Exchange Server 2010. | Fix: Replace the bullet with: 'The Set-OwaMailboxPolicy reference says -SMimeEnabled is functional only in Exchange Server 2010. Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends that parameter for new Outlook S/MIME; these sources disagree, so do not treat it as a confirmed LDAP-directory switch.' Add https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook to sources. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
-- [supported, minor] Governance guidance: Before rollout, CRL-check bullet / command: Set-SmimeConfig -OWACheckCRLOnSend $true blocks signed or encrypted sends when the CRL distribution point cannot be reached. | Found: $true: When the CRL distribution point is inaccessible, Outlook on the web displays a warning dialog box and prevents signed or encrypted messages from being sent. | Fix: Replace the bullet with: 'Decide whether to set Set-SmimeConfig -OWACheckCRLOnSend $true in Exchange Online PowerShell. The reference documents blocked signed or encrypted sends in Outlook on the web when the CRL distribution point is inaccessible; confirm its behaviour for LDAP-fetched certificates in new Outlook before relying on it.' | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps
+- [supported, minor] Risk assessment: Security & identity; Governance guidance: Before rollout, CRL bullet / behaviour: With OWACheckCRLOnSend set to $true, an inaccessible CRL distribution point prevents signed or encrypted sends. | Found: $true: When the CRL distribution point is inaccessible, Outlook on the web displays a warning dialog box and prevents signed or encrypted messages from being sent. | Fix: Replace the Before rollout CRL bullet with: 'Decide whether to set Set-SmimeConfig -OWACheckCRLOnSend $true in Exchange Online PowerShell. The reference documents blocked signed or encrypted sends in Outlook on the web when the CRL distribution point is inaccessible; confirm its behaviour for LDAP-fetched certificates in new Outlook before relying on it.' The body already gives this limitation; retain it. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-smimeconfig?view=exchange-ps
+- [supported, minor] Governance controls, Set-OwaMailboxPolicy -SMimeEnabled bullet / applicability: The Set-OwaMailboxPolicy reference says SMimeEnabled is functional only in Exchange Server 2010. | Found: ### -SMimeEnabled Applicable: Exchange Server 2010, Exchange Server 2013, Exchange Server 2016, Exchange Server 2019, Exchange Server SE This parameter is functional only in Exchange Server 2010. | Fix: Replace the bullet with: 'The Set-OwaMailboxPolicy reference says -SMimeEnabled is functional only in Exchange Server 2010. Microsoft's Map classic Outlook policies to new Outlook page nevertheless recommends that parameter for new Outlook S/MIME; these sources disagree, so do not treat it as a confirmed LDAP-directory switch.' Add https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook to sources; its Security configuration policies table says to use Set-OwaMailboxPolicy with SMimeEnabled for S/MIME. | Source: https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps
 -->
