@@ -108,15 +108,17 @@ changes:
     note: "Removed the unsupported claim that a phased rollout by room cannot yet be planned; the page now says only that Microsoft Learn documents no room-level or tenant-level setting for this feature."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 53 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 55 statements confirmed"
 version: 4
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-12"
   version: 4
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 53
-  confirmed: 53
+  claims: 55
+  confirmed: 55
   unconfirmed: 0
   contradicted: 0
   attempts: 0

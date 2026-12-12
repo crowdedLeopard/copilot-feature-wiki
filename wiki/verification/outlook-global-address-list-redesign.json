@@ -1,0 +1,659 @@
+{
+  "slug": "outlook-global-address-list-redesign",
+  "roadmapId": 498897,
+  "title": "Outlook: redesigned Global Address List window in new Outlook for Windows and Outlook on the web",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "1 blocking finding (claim 21)"
+    ]
+  },
+  "counts": {
+    "claims": 47,
+    "confirmed": 44,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 1,
+    "major": 1,
+    "minor": 3
+  },
+  "summary": "The default-state description needs correction: Microsoft's Outlook release notes say listed features roll out automatically, rather than leaving delivery unstated. The Exchange control paths and PowerShell calls check out, but the assurance that every previously findable recipient remains findable is not documented.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "front matter: title, products; What's changing",
+      "type": "record",
+      "claim": "This roadmap item is an Outlook Global Address List redesign.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Global Address List Redesign\"; \"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "Worldwide (Standard Multi-Tenant) is the only cloud listed on the roadmap item.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platforms are Desktop and Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-19T00:15:25.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-19T00:15:25\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "summary; What's changing; Risk assessment; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The GAL or Address Book window is accessible through To, Cc and Bcc in the email compose form.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This window is accessible via the To/Cc/Bcc buttons in the email compose form.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The roadmap says the redesign makes the window easier to navigate.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "getting a major visual redesign to make it easier to navigate",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary; What's changing; Why it matters; Risk assessment; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap says the redesigned search results list shows more contact information.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "show more contact information in the search results list",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Risk assessment",
+      "type": "record",
+      "claim": "The roadmap describes accessibility improvements.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "improve its accessibility",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap describes a visual refresh of the existing address book window.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Global Address List, or Address Book, is getting a major visual redesign",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "title; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The item targets new Outlook for Windows and the web platform.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "#newoutlookforwindows; \"platforms\": [\"Desktop\", \"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The Targeted Release notes list Address book experience updates on 10 October 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "October 10, 2025\nVersion: 20251002060.13\nAddress book experience updates: Click To while adding recipients to an email for easier searching and viewing contact details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The Targeted Release notes describe clicking To for easier searching and viewing contact details.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+      "quote": "Address book experience updates: Click To while adding recipients to an email for easier searching and viewing contact details.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "What's changing; Scope: Rollout",
+      "type": "date",
+      "claim": "The Standard Release notes list the GAL user-experience refresh on 12 December 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "December 12, 2025\nVersion: 20251205004.10\nSensitivity labels: Labels now invoke appropriate add-ins when an add-in event is triggered.\nGlobal Address List: Refresh of the user experience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "The Standard Release entry containing the GAL refresh is version 20251205004.10.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "December 12, 2025\nVersion: 20251205004.10",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Learn supplies only brief release-note descriptions of the redesigned window rather than a detailed design description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"address book\" \"redesign\" \"fields\"; \"Global Address List\" \"redesign\" \"contact information\". Opened Standard and Targeted Release notes and Exchange Online Address lists; found no detailed redesign specification.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "What's changing; Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not specified the contact fields shown in the redesigned search results.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"address book\" \"redesign\" \"fields\"; \"Global Address List\" \"redesign\" \"contact information\". Opened both new Outlook release-note pages and Exchange Online Address lists; no redesigned-results field list found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: defaultState; What's changing; Why it matters",
+      "type": "default",
+      "claim": "Microsoft has not stated what happens on arrival, so the default state is unknown.",
+      "status": "contradicted",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Version numbers will no longer be included in release notes. Features in these notes roll out to all versions automatically.",
+      "severity": "blocker",
+      "fix": "Set defaultState to on. Replace the assertions that arrival is unstated with: 'For new Outlook for Windows, Microsoft says features listed in its release notes roll out to all versions automatically; no redesign-specific control to restore the previous address book is documented.' Cite https://learn.microsoft.com/officeupdates/release-notes-outlook-new. Keep the separate uncertainty about a fallback design, without saying automatic delivery is unstated."
+    },
+    {
+      "n": 22,
+      "where": "controls[0]; summary; Risk assessment; Governance controls; rationale: impact",
+      "type": "absence",
+      "claim": "No redesign-specific UI or API setting to retain or restore the previous address book design is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"address book\" \"redesign\" \"disable\"; Set-OwaMailboxPolicy GlobalAddressListEnabled address book design. Read EAC mailbox-policy properties and searched Set-OwaMailboxPolicy for address book, redesign and design; GAL availability is not a design selector.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "absence",
+      "claim": "The sources do not describe the redesign as changing address-list membership.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Global Address List redesign recipient search unchanged visibility. Read roadmap, both Outlook release notes, Exchange Online Address lists and address book policies; no redesign-specific membership change was stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "Any recipient a user could previously find in the GAL stays findable after the redesign.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: new Outlook Global Address List redesign recipient search unchanged visibility. Read roadmap, Standard and Targeted Release notes, Exchange Online Address lists and ABP documentation; none guarantees unchanged findability across this redesign.",
+      "severity": "major",
+      "fix": "Remove 'Any recipient a user can already find in the GAL stays findable;' and retain the independently documented sentence about hiding recipients."
+    },
+    {
+      "n": 25,
+      "where": "controls[1].ui; Governance controls: rendered table",
+      "type": "admin-path",
+      "claim": "A user mailbox's hide-from-GAL control is reached in EAC through Recipients > Mailboxes > mailbox > General > Hide from global address list (GAL) > Manage hide from GAL.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+      "quote": "Recipients > Mailboxes: User mailboxes.\nSelect the recipient that you want to hide from address lists.\nUser mailboxes: On the General tab, select Manage hide from GAL in the Hide from global address list (GAL) section.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "controls[1].api; Governance controls: rendered table",
+      "type": "command",
+      "claim": "Exchange Online PowerShell can hide a mailbox with Set-Mailbox -Identity <RecipientIdentity> -HiddenFromAddressListsEnabled $true.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+      "quote": "Use Exchange Online PowerShell to hide recipients from address lists\nSet-<RecipientType> -Identity <RecipientIdentity> -HiddenFromAddressListsEnabled $true\nSet-Mailbox -Identity michelle@contoso.com -HiddenFromAddressListsEnabled $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "Hiding a recipient removes that recipient from all address lists and GALs.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+      "quote": "The recipient is hidden from all address lists and GALs (effectively, they're exceptions to the recipient filters in all address lists).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "controls[1].note; Governance controls",
+      "type": "behaviour",
+      "claim": "Hiding a recipient from address lists does not prevent that recipient from receiving mail.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+      "quote": "Hiding a recipient from address lists doesn't prevent the recipient from receiving email messages; it prevents users from finding the recipient in address lists.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "controls[1].note",
+      "type": "admin-path",
+      "claim": "The cited procedure gives separate EAC locations for groups, resources and contacts, and tells admins to turn the user-mailbox hide toggle On.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+      "quote": "Recipients > Groups\nRecipients > Resources: Room and equipment mailboxes.\nRecipients > Contacts: Mail users and mail contacts.\nIn the Hide from address list flyout that opens, slide the toggle to On, and then select Save.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment; controls[2].governs; rationale: risk",
+      "type": "applicability",
+      "claim": "Address book policies segment users into groups with customized GALs in Outlook and Outlook on the web.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+      "quote": "Address book policies (ABPs) allow you to segment users into specific groups to give them customized global address lists (GALs) in Outlook and Outlook on the web",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[2].note; Risk assessment: Data exposure",
+      "type": "behaviour",
+      "claim": "A mailbox user without an assigned address book policy sees the GAL for the entire organization.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+      "quote": "If you don't assign an ABP to a mailbox, the GAL for your entire organization is visible to the user in Outlook and Outlook on the web.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[2].ui; Governance controls: rendered table",
+      "type": "admin-path",
+      "claim": "An individual mailbox's ABP is selected in EAC through Recipients > Mailboxes > mailbox > Mailbox > Manage mailbox policies > Address book policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+      "quote": "In the EAC, click Recipients > Mailboxes.\nOn the User mailbox page that opens, click Mailbox > Manage mailbox policies.\nIn the Manage mailbox policies page, click the drop-down arrow in Address book policy",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[2].api; Governance controls: rendered table",
+      "type": "command",
+      "claim": "Exchange Online PowerShell assigns an ABP with Set-Mailbox -Identity <MailboxIdentity> -AddressBookPolicy <ABPIdentity>.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+      "quote": "Use Exchange Online PowerShell to assign an ABP to mailbox users\nIndividual mailboxes: Use the following syntax:\nSet-Mailbox -Identity <MailboxIdentity> -AddressBookPolicy <ABPIdentity>",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "A changed ABP takes effect when the user restarts or reconnects the email client.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/address-book-policies",
+      "quote": "If you change an ABP, the updated ABP takes effect when a user restarts or reconnects their email client app.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "The Address List role has no default role-group assignment and must be added to a role group for operations that require it.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+      "quote": "By default, the Address List role isn't assigned to any role groups in Exchange Online. To use any cmdlets or features that require the Address List role, you need to add the role to a role group.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Using Outlook with a work or school mailbox requires the correct Microsoft 365 or Office 365 licence.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "The licensing model is included as an option inside the already licensed Outlook product.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+      "quote": "To use any version of Outlook with a work or school mailbox, you need the correct Microsoft 365 or Office 365 license.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No licence specific to the address book redesign is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook \"address book\" \"redesign\" \"license\". Opened Understand licensing in new Outlook for Windows and Enable or disable user access to Outlook for Windows; neither names a redesign-specific licence.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No charge specific to the address book redesign is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Global Address List\" \"redesign\" pricing meter; Outlook \"address book\" \"redesign\" \"license\". Opened Understand licensing in new Outlook for Windows and both release-note pages; no redesign-specific charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "Cost and licensing: Meter",
+      "type": "absence",
+      "claim": "No meter for this feature is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"Global Address List\" \"redesign\" pricing meter. Read new Outlook licensing and both release-note pages; found no consumption meter for the address book redesign.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "Scope: Prerequisites",
+      "type": "applicability",
+      "claim": "The Exchange Online address-book functionality described here is used with an Exchange Online mailbox.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/address-book-policies",
+      "quote": "ABPs take effect when a user connects to their Exchange Online Mailbox.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "Scope: Roles; summary; rationale: impact",
+      "type": "role",
+      "claim": "The redesign does not require an administrator to perform an enabling operation.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows",
+      "quote": "Updates to new Outlook aren't managed in Software Center nor do they require IT admins to enforce.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/microsoft-365-apps/outlook/manage/manage-updates-new-outlook-windows to sources for the automatic, service-delivered feature model behind the no-admin-enabling-action statement."
+    },
+    {
+      "n": 43,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "The existing hide-from-GAL and ABP controls govern recipient visibility, not selection of the redesigned window.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/address-books/address-book-policies/address-book-policies",
+      "quote": "When the ABP is created and assigned to the user, the ABP becomes the scope of the address lists that the user is able to view.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap describes navigation, accessibility and appearance improvements without mentioning new sign-in or permission requirements.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "The Global Address List, or Address Book, is getting a major visual redesign to make it easier to navigate, show more contact information in the search results list, improve its accessibility, and improve its appearance overall.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Job titles are directory address-book attributes worth reviewing for accuracy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/win32/ad/address-book-properties",
+      "quote": "title | The user's job title. This attribute is commonly used to indicate the formal job title",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/windows/win32/ad/address-book-properties to sources for the general job-title and telephone address-book attributes. Do not present this as identifying the redesigned results-list fields."
+    },
+    {
+      "n": 46,
+      "where": "Why it matters; Governance guidance: Before rollout",
+      "type": "behaviour",
+      "claim": "Phone numbers are directory address-book attributes worth reviewing for accuracy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/windows/win32/ad/address-book-properties",
+      "quote": "telephoneNumber | The primary telephone number of the user's place of business.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "front matter: impact; rationale: impact",
+      "type": "consistency",
+      "claim": "Medium impact fits a rationale describing a visible change for anyone who picks recipients in new Outlook or Outlook on the web.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "impact: \"medium\"; impact: Medium. Noticed by anyone who picks recipients from the address book in new Outlook for Windows or Outlook on the web; administrators see no new setting.",
+      "severity": "minor",
+      "fix": "Set impact to high and change the rationale's opening to 'High.' The assessment scale assigns high to most-user or default-behaviour changes; the stated audience is not a specific role or business unit."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T07:51:52.361Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=498897",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/address-books/address-book-policies/address-book-policies",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Whether a user mailbox appears in the Global Address List and other address lists",
+        "docs": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "General",
+          "Hide from global address list",
+          "Manage hide from GAL"
+        ],
+        "missing": []
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether a user mailbox appears in the Global Address List and other address lists",
+        "docs": "https://learn.microsoft.com/exchange/address-books/address-lists/manage-address-lists",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Which GAL and address lists a mailbox user sees (address book policy)",
+        "docs": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+        "reachable": true,
+        "segments": [
+          "Recipients",
+          "Mailboxes",
+          "mailbox",
+          "Mailbox",
+          "Manage mailbox policies",
+          "Address book policy"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Which GAL and address lists a mailbox user sees (address book policy)",
+        "docs": "https://learn.microsoft.com/exchange/address-books/address-book-policies/assign-an-address-book-policy-to-mail-users",
+        "reachable": true,
+        "token": "Set-Mailbox",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

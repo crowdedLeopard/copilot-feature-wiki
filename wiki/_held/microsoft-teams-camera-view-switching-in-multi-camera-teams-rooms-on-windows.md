@@ -109,18 +109,20 @@ changes:
     note: "Corrected: Microsoft says switching changes only the viewer's own view, so that open question is removed; noted that the release notes list multiple camera views in webinars and structured meetings."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 64 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 73 statements contradicted, 0 unconfirmed; taken offline until corrected"
 version: 2
 verification:
-  status: "verified-with-gaps"
-  date: "2026-12-10"
+  status: "held"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 64
-  confirmed: 63
+  claims: 73
+  confirmed: 71
   unconfirmed: 0
-  contradicted: 1
-  attempts: 0
+  contradicted: 2
+  attempts: 1
   hash: "3c1edf6fd2b512dc6a4062090299f9ee"
 ---
 
@@ -211,8 +213,10 @@ cost: Low. The feature is marked as Teams Rooms Pro only, and multiple camera vi
 impact: Low. Only people in Teams Rooms on Windows that meet with another Windows room sending multiple camera feeds see the new Switch camera view option.
 -->
 
-<!-- verifier-findings (2026-12-10, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [contradicted, blocker] front matter: cost; Cost and licensing; rationale: cost / consistency: The low cost rating represents indirect costs only while the briefing identifies new Pro licenses and extra cameras as costs. | Found: cost: "low"; "Indirect costs are Pro licences for any room still on Basic, extra certified cameras"; "the new cost is Pro licences for rooms that lack one, extra cameras and setup time." | Fix: Set cost to "medium". Replace "Indirect costs are" with "Potential direct costs are". Replace the cost rationale with "Medium. Switching is included in Teams Rooms Pro, but rooms still on Basic need Pro licences; extra cameras and suitable compute can add direct costs, alongside setup time."
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: The monitoring control the governance checklist tells readers to check is represented in the controls table. | Found: After rollout: Check Settings Job History on each room's Activity tab in the portal for failed setting changes. The controls table lists sending-room configuration, camera order, Pro licensing and receiving-room switching, but no settings-job monitoring row. | Fix: The After rollout checklist step 'Check Settings Job History on each room's Activity tab in the portal for failed setting changes' has no corresponding controls-table row.
+- [contradicted, minor] Governance guidance: After rollout; Governance controls / consistency: Every monitoring control that the checklist tells readers to check appears in the controls table. | Found: After rollout: "Check Settings Job History on each room's Activity tab in the portal for failed setting changes." The table covers sending-room configuration, camera order, Pro licensing and receiving-room switching, but not settings-job history. | Fix: The After rollout checklist step "Check Settings Job History on each room's Activity tab in the portal for failed setting changes" has no corresponding controls-table row.
 -->

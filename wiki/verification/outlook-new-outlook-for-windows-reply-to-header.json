@@ -1,0 +1,503 @@
+{
+  "slug": "outlook-new-outlook-for-windows-reply-to-header",
+  "roadmapId": 483487,
+  "title": "Outlook: Reply to field for choosing where replies go in new Outlook for Windows",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "6 major findings"
+    ]
+  },
+  "counts": {
+    "claims": 35,
+    "confirmed": 29,
+    "unconfirmed": 6,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 6,
+    "minor": 0
+  },
+  "summary": "The roadmap facts, release-note dates, optional default and mail flow rule controls are supported. The briefing is held because its assertions about external and shared-mailbox reply destinations and unchanged access, identity and permissions go beyond the Microsoft documentation found.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "New Outlook for Windows lets users toggle a Reply to field in the email compose form.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Users will be able to toggle a \"Reply to\" field in the email compose form",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Users can enter one or multiple reply addresses.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "which will allow them to add one or multiple addresses",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Risk assessment; rationale: impact",
+      "type": "record",
+      "claim": "The addresses entered become the recipients of replies to that message.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "one or multiple addresses which will be used as the recipients for any replies to that message",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: defaultState; summary; Why it matters; Risk assessment; Scope; rationales",
+      "type": "default",
+      "claim": "The field is an optional, per-message capability that users choose to use, consistent with user-opt-in.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Send Replies To header: Customize which email address receives replies using this optional header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is May CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"May CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The roadmap release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [ \"General Availability\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists only Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [ \"Worldwide (Standard Multi-Tenant)\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [ \"Desktop\" ]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "The release notes call the feature Send Replies To header.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Send Replies To header: Customize which email address receives replies using this optional header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Scope",
+      "type": "date",
+      "claim": "The commercial release notes list the feature under August 22, 2025, later than the roadmap target.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "August 22, 2025\n\nVersion: 20250815005.12\n\n- Send Replies To header: Customize which email address receives replies using this optional header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "availability",
+      "claim": "The commercial release-note entry is in version 20250815005.12.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "Version: 20250815005.12\n\n- Send Replies To header: Customize which email address receives replies using this optional header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "date",
+      "claim": "The Government Cloud Channels release notes also list the feature under August 22, 2025.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "August 22, 2025\n\nVersion: 20250815005.12\n\n- Send Replies To header: Customize which email address replies go to using this optional header.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "front matter: licensing.model; licensing.notes; rationale: cost",
+      "type": "licensing",
+      "claim": "The field is an option within new Outlook, whose general desktop-app licensing supports the included licensing model.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "For example, a Business Standard or Business Premium plan provides access to a Microsoft 365 email address and the desktop versions of Outlook and other Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Using Outlook for Windows with a Microsoft 365 organisational email address needs a plan including desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Scope",
+      "type": "licensing",
+      "claim": "Microsoft says Frontline licence holders must use web and mobile Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Can Microsoft 365 accounts with a Frontline license be added to new Outlook?\n\nNo. ... Users with these licenses are required to use the web and mobile versions of Outlook and Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.notes",
+      "type": "absence",
+      "claim": "Microsoft publishes no licence requirement specific to the Reply to field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" \"price\" license; new Outlook \"Send Replies To\" licensing price meter shared delegate mailbox. Opened licensing-options and both new Outlook release-note pages; no field-specific licence found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Cost and licensing",
+      "type": "absence",
+      "claim": "Microsoft publishes no meter for the Reply to field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook \"Send Replies To\" licensing price meter shared delegate mailbox; \"new Outlook\" \"Reply to\" \"price\" license. Opened licensing-options and both release-note pages; no field-specific meter found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "Microsoft publishes no separate charge for the Reply to field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" \"price\" license; new Outlook \"Send Replies To\" licensing price meter shared delegate mailbox. Opened licensing-options and both release-note pages; no separate field charge found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "controls[0]; summary; Scope; Governance controls",
+      "type": "absence",
+      "claim": "No feature-specific tenant UI or automation setting to hide or disable the field is documented, including in Outlook mailbox policies.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Windows \"Reply to\" header disable policy admin Set-OwaMailboxPolicy; \"new Outlook\" \"Reply to\" \"disable\" \"policy\". Opened policy-management and searched Set-OwaMailboxPolicy for ReplyTo, Reply-To, Reply to, reply address and header; no matching control.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "Why it matters; Risk assessment; Open questions",
+      "type": "absence",
+      "claim": "No setting restricting the field to internal or accepted-domain addresses is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: new Outlook Windows \"Reply to\" header disable policy admin Set-OwaMailboxPolicy; \"new Outlook\" \"Reply to\" \"disable\" \"policy\". Read policy-management and searched Set-OwaMailboxPolicy, including domain parameters; account-domain controls do not govern reply addresses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "No further Microsoft Learn product documentation explaining this field's behaviour was found beyond the release-note description.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" external addresses shared mailbox header compose; \"new Outlook\" \"Reply to\" \"shared mailbox\". Read both release notes and Compose email training. Results added community Q&A, not further product documentation about this field.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "A team can send from a personal mailbox and have this feature collect replies in a shared mailbox.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" \"shared mailbox\"; new Outlook \"Send Replies To\" licensing price meter shared delegate mailbox. Read both release notes, Compose email and shared-mailbox search excerpts; none states this feature's shared reply-destination behaviour.",
+      "severity": "major",
+      "fix": "Replace the shared-mailbox assertion with: 'Test whether replies can be collected in your shared mailbox before recommending this workflow to sales or support teams.'"
+    },
+    {
+      "n": 24,
+      "where": "Why it matters; Risk assessment",
+      "type": "behaviour",
+      "claim": "Any user can set an external address as the reply destination.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" \"external\" \"address\" -site:learn.microsoft.com/answers. Read both release notes and Compose email; the field accepts addresses, but no product passage found explicitly establishes unrestricted external destinations.",
+      "severity": "major",
+      "fix": "Replace 'The same field lets any user point replies at an external address' with 'Test whether the field accepts external reply addresses in your tenant.' In Data exposure, replace the external-routing assertion with 'Assess the risk of replies leaving the organisation when testing external reply addresses.'"
+    },
+    {
+      "n": 25,
+      "where": "Why it matters",
+      "type": "behaviour",
+      "claim": "The field does not change who can read a message.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Send Replies To\" permissions sign-in sender. Read release-notes-outlook-new, policy-management and Compose email; no passage establishes unchanged message-read access for this feature.",
+      "severity": "major",
+      "fix": "Replace 'The field changes where conversations land, not who can read a message' with 'The field lets the sender choose where replies to a message go.'"
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature makes no change to sign-in.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Send Replies To\" permissions sign-in sender. Read release-notes-outlook-new, policy-management and Compose email; no feature-specific statement about sign-in was found.",
+      "severity": "major",
+      "fix": "Remove 'No change to sign-in' from Security & identity; Microsoft does not state that for this feature."
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "The feature makes no change to permissions.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Send Replies To\" permissions sign-in sender. Read release-notes-outlook-new, policy-management and Compose email; no feature-specific statement establishing unchanged permissions was found.",
+      "severity": "major",
+      "fix": "Remove 'or permissions' from Security & identity; do not infer a feature-specific permissions guarantee from the optional-header description."
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Security & identity",
+      "type": "behaviour",
+      "claim": "A message using the field is still sent from the user's own mailbox.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Send Replies To\" permissions sign-in sender; \"new Outlook\" \"Reply to\" \"shared mailbox\". Read release notes and Compose email; no passage specifies this field's sending-mailbox or displayed-sender behaviour.",
+      "severity": "major",
+      "fix": "Remove 'the message is still sent from the user's own mailbox' and replace the Security & identity bullet with: 'Consider whether recipients could overlook a reply destination that differs from the sender.'"
+    },
+    {
+      "n": 29,
+      "where": "controls[1].ui; Governance guidance: At rollout; rendered controls table",
+      "type": "admin-path",
+      "claim": "The Exchange admin center path reaches the A message header > matches these text patterns condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions",
+      "quote": "A message header > matches these text patterns. Manage mail flow rules: Mail flow > Rules; Add a rule > Create a new rule; On the Set rule conditions page ... Apply this rule if...",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "controls[1].api; rendered controls table",
+      "type": "command",
+      "claim": "New-TransportRule -Name <rule name> -HeaderMatchesMessageHeader <header name> -HeaderMatchesPatterns <regular expressions> configures a header-pattern condition.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+      "quote": "The HeaderMatchesPatterns parameter specifies a condition that looks for text patterns in a header field by using regular expressions. ... You specify the header field to search by using the HeaderMatchesMessageHeader parameter.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "controls[1].note; Why it matters; Risk assessment; Governance controls; rationale: risk",
+      "type": "applicability",
+      "claim": "The general Exchange header condition can inspect a message containing a specified header and match its value, once the feature's actual header is confirmed.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions",
+      "quote": "Messages that contain the specified header field, and the value of that header field contains the specified regular expressions. The name of the header field and the value of the header field are always used together.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[1].note; rendered controls table",
+      "type": "behaviour",
+      "claim": "The header condition needs a rule action to take action on matching messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules",
+      "quote": "On the Set rule conditions page ... select the conditions, exceptions, and actions for the rule: ... Do the following...: Select an action from the list.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "date",
+      "claim": "A newly created mail flow rule might take 30 minutes or more to apply to emails.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules",
+      "quote": "After you create or copy a mail flow rule, it might take 30 minutes or more for the new rule to be applied to emails.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not establish how the field behaves when sending from shared or delegate mailboxes.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" \"shared mailbox\"; new Outlook \"Send Replies To\" licensing price meter shared delegate mailbox. Read release notes, Compose email and shared-mailbox excerpts; none establishes this field's behaviour when sending from delegated mailboxes.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "Governance controls",
+      "type": "absence",
+      "claim": "The documented general mail flow condition is not a documented client control that removes this compose field.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: \"new Outlook\" \"Reply to\" \"disable\" \"policy\"; new Outlook Windows \"Reply to\" header disable policy admin Set-OwaMailboxPolicy. Read manage-mail-flow-rules, conditions-and-exceptions and policy-management; no client-field suppression mechanism found.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T07:51:52.511Z",
+    "summary": {
+      "links": 7,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 1,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=483487",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/manage-mail-flow-rules",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "ui",
+        "governs": "Detecting or acting on outgoing messages by the value of a message header, such as a reply address",
+        "docs": "https://learn.microsoft.com/exchange/security-and-compliance/mail-flow-rules/conditions-and-exceptions",
+        "reachable": true,
+        "segments": [
+          "Mail flow",
+          "Rules",
+          "Add a rule",
+          "Create a new rule",
+          "Set rule conditions",
+          "Apply this rule if",
+          "A message header",
+          "matches these text patterns"
+        ],
+        "missing": [
+          "Add a rule",
+          "Create a new rule",
+          "Set rule conditions"
+        ]
+      },
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Detecting or acting on outgoing messages by the value of a message header, such as a reply address",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/new-transportrule?view=exchange-ps",
+        "reachable": true,
+        "token": "New-TransportRule",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

@@ -103,15 +103,17 @@ changes:
     note: "Corrected: the IntelliFrame checklist step now says only that enabling multiple camera view disables the IntelliFrame toggle; removed unsupported identity, autonomy and data-source assurances and the Settings Job History step; full licence path in the checklist."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 55 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 58 statements not yet confirmed"
 version: 2
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 55
-  confirmed: 54
+  claims: 58
+  confirmed: 57
   unconfirmed: 1
   contradicted: 0
   attempts: 0
@@ -211,10 +213,10 @@ cost: Low. The feature comes with Microsoft Teams Rooms Pro, so rooms already on
 impact: Low. Only rooms an admin configures send multiple feeds; remote participants in those meetings notice a composite room tile they can cycle through.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, major] Why it matters / behaviour: IntelliFrame itself is switched off when multiple camera view is on. | Found: Searched: Teams Rooms "multiple camera view" "IntelliFrame" off. Read multicamera-view, camera-controls and Cloud IntelliFrame search excerpts; they state that the IntelliFrame toggle is disabled, not that enabling multiple camera view switches off IntelliFrame itself. | Fix: Replace 'in a room with multiple camera view on, IntelliFrame is switched off and local pan, tilt and zoom is unavailable' with 'in a room with multiple camera view on, the IntelliFrame toggle is disabled and local pan, tilt and zoom is unavailable'.
+- [unsupported, major] Why it matters / behaviour: IntelliFrame itself is switched off in a room with multiple camera view on. | Found: Searched: Teams Rooms "multiple camera view" "IntelliFrame" off. Read multicamera-view, camera-controls and Cloud IntelliFrame search excerpts; they say the IntelliFrame toggle is disabled, not that multiple camera view switches IntelliFrame itself off. | Fix: Replace 'in a room with multiple camera view on, IntelliFrame is switched off and local pan, tilt and zoom is unavailable' with 'in a room with multiple camera view on, the IntelliFrame toggle is disabled and local pan, tilt and zoom is unavailable'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Why it matters; Scope: Meetings; Governance guidance: At rollout / availability: Multiple camera view is limited to scheduled and Meet Now meetings and is not supported in Teams Events. | Found: Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events; it's available in scheduled and Meet Now Teams meetings only. | Fix: Replace the categorical Teams Events exclusions with: 'The multiple camera view setup page excludes Teams Events, but the Teams Rooms 5.4.210.0 release notes document support in Teams webinars and structured meetings with "Manage what attendees see" enabled; confirm the government-cloud scenario before relying on either statement.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note. In the rollout checklist, replace 'it does not apply to Teams Events' with 'Microsoft guidance conflicts on Teams Events support'. | Source: https://learn.microsoft.com/microsoftteams/rooms/multicamera-view
+- [supported, minor] What's changing; Why it matters; Scope: Meetings; Governance guidance: At rollout / availability: Multiple camera view is limited to scheduled and Meet Now meetings and is not supported in Teams Events. | Found: Multiple camera view isn't supported in peer-to-peer (P2P) calls or Teams Events; it's available in scheduled and Meet Now Teams meetings only. | Fix: Replace the categorical Teams Events exclusions with: 'The multiple camera view setup page excludes Teams Events, but the Teams Rooms 5.4.210.0 release notes document multiple camera view in Teams webinars and structured meetings with "Manage what attendees see" enabled.' Cite https://learn.microsoft.com/microsoftteams/rooms/rooms-release-note. In the rollout checklist, replace 'it does not apply to Teams Events' with 'Microsoft documentation differs on Teams Events support'. | Source: https://learn.microsoft.com/microsoftteams/rooms/multicamera-view
 -->

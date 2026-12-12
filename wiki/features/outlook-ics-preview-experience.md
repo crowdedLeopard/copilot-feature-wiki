@@ -88,15 +88,17 @@ changes:
     note: "Corrected: removed the CalendarEnabled command, which Microsoft's reference says works only in on-premises Exchange, and noted the conflict; dropped the claim that the preview shows event dates and the Azure Government sentence."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 44 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 43 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 44
-  confirmed: 44
+  claims: 43
+  confirmed: 43
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -192,4 +194,11 @@ The **Calendar** feature of an Outlook on the web mailbox policy decides whether
 risk: Low. Users preview events from a file before adding them to their calendar; Microsoft already documents .ics import in Outlook on the web, limited to 10 MB files and not supported for shared or delegated calendars.
 cost: Low. Microsoft publishes no separate licence or meter for the preview; new Outlook for Windows needs a plan with the desktop Microsoft 365 apps, so the only cost is updating user guidance.
 impact: Low. Only users who import .ics files meet the preview, and only when they choose to import one.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[1].ui; Governance controls / admin-path: The Calendar setting is reached in Exchange admin center through Roles > Outlook web app policies > policy > Features > Manage features > Time management > Calendar. | Found: In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout ... Features: Select Manage features. In the Edit features flyout ... Time management | Fix: Include the omitted flyout headings: Roles > Outlook web app policies > policy > Details > Features > Manage features > Edit features > Time management > Calendar. The cited create-outlook-web-app-mailbox-policy page supplies the Calendar setting under Time management. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
+- [supported, minor] controls[2].ui; Governance controls / admin-path: Mailbox policy assignment is reached through Exchange admin center > Recipients > Mailboxes > mailbox > Email apps & mobile devices > Manage email apps settings > Outlook web app mailbox policy. | Found: In the Details flyout that opens, select Manage email apps settings under Email apps & mobile devices section. ... In the Manage settings for email apps flyout ... Outlook web app mailbox policy | Fix: Include the omitted flyout headings: Recipients > Mailboxes > mailbox > Details > Email apps & mobile devices > Manage email apps settings > Manage settings for email apps > Outlook web app mailbox policy. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy
 -->

@@ -44,7 +44,7 @@ controls:
       kind: "powershell"
       call: "Set-CsTeamsMeetingPolicy -Identity <policy name> -AllowMeetNow $False"
       docs: "https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings"
-    note: "Per-user policy setting; governs channel meetings existing at all, not the indicator itself."
+    note: "Per-user policy setting; controls whether assigned users can start instant meetings in a channel."
   - governs: "Whether users can schedule meetings in a channel"
     scope: "user"
     ui:
@@ -65,19 +65,23 @@ changes:
     note: "New briefing: live meetings indicator in Teams channels, with the meeting policy settings that decide who can start or schedule channel meetings."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 35 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the Meet now in channel meetings note to say it controls instant channel meetings, and removed unsupported statements about channel access and autonomous actions."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 40 statements confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 35
-  confirmed: 31
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 1
-  hash: "63c3dfa95ffeb818cef5f0f492d86eb5"
+  claims: 40
+  confirmed: 40
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "e851467c7a57e5b41bb03699073f143e"
 ---
 
 ## What's changing
@@ -97,13 +101,13 @@ Microsoft has not stated what happens on arrival. The indicator only has somethi
 ## Risk assessment
 
 **Data exposure**
-- No new data access is described: the roadmap item points users to meetings within a channel they are already in. Who can reach a channel is unchanged.
+- No new data access is described: the roadmap item points users to meetings within a channel they are already in.
 
 **Security & identity**
 - No change described: the roadmap item describes a way to find and join meetings, not a change to who may join them.
 
 **Autonomy & actions**
-- No change: the indicator helps a person find and join a meeting; nothing acts on its own.
+- The roadmap describes a person finding and joining a live channel meeting; it does not describe autonomous actions.
 
 **Change & support**
 - Users may join meetings they would previously have missed, including ones the organiser meant for a few channel members. Brief channel owners that, once the indicator arrives, a live meeting in a channel is signposted in that channel.
@@ -143,7 +147,7 @@ No meter or add-on is mentioned on the roadmap item. The cost the sources show i
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether users can start instant meetings in a channel</strong><br><small>User</small><br><small class="controls__note">Per-user policy setting; governs channel meetings existing at all, not the indicator itself.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting scheduling › Meet now in channel meetings <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMeetNow $False</code> <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether users can start instant meetings in a channel</strong><br><small>User</small><br><small class="controls__note">Per-user policy setting; controls whether assigned users can start instant meetings in a channel.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting scheduling › Meet now in channel meetings <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowMeetNow $False</code> <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether users can schedule meetings in a channel</strong><br><small>User</small><br><small class="controls__note">When off, users can't create new channel meetings, but the organiser can edit existing ones.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Meetings › Meeting policies › policy › Meeting scheduling › Channel meeting scheduling <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMeetingPolicy -Identity &lt;policy name&gt; -AllowChannelMeetingScheduling $False</code> <a href="https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -158,17 +162,7 @@ The two settings below are existing per-user meeting policy settings. Microsoft 
 - Will the indicator come to Teams on the web and mobile, which the roadmap item does not list?
 
 <!-- rationale
-risk: Low. The roadmap describes a visual cue for meetings already happening in a channel; it surfaces meetings to people who can already see the channel and adds no new data access.
+risk: Low. The roadmap describes an indicator for finding and joining live meetings within a channel; it describes no new data access.
 cost: Low. Meetings and standard channels are listed in Teams Business and Enterprise plans; the only cost the sources show is communication to users. Nothing specific to the indicator is published.
 impact: Medium. Members of channels where meetings are held on Teams desktop and Mac notice it; it may draw more people into live channel meetings.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; Governance controls: first table row note / applicability: The Meet now in channel meetings setting governs channel meetings existing at all. | Found: Channel meeting scheduling: Controls whether a user can schedule a meeting in a channel. Meet now in channel meetings: Controls whether a user can start an instant meeting in a channel. | Fix: Replace the note in controls[0] and its rendered table row with: "Per-user policy setting; controls whether assigned users can start instant meetings in a channel." The cited page documents scheduling separately; this setting is not a switch for whether channel meetings exist at all. | Source: https://learn.microsoft.com/microsoftteams/manage-who-can-schedule-meetings
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Who can reach a channel is unchanged by the indicator. | Found: Searched: Teams "live meetings" "indicator" "permissions"; "live meetings indicator" "channels". Read the roadmap, meeting scheduling guidance and returned permission excerpts; none states that this indicator leaves channel access unchanged. | Fix: Remove "Who can reach a channel is unchanged." Keep the narrower statement that the roadmap describes no new data access.
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing associated with the indicator acts on its own. | Found: Searched: "live meetings indicator" "channels"; Teams "live meetings indicator" "automatically". Read the roadmap and meeting scheduling guidance; neither states the categorical absence of autonomous actions. | Fix: Replace the bullet with: "The roadmap describes a person finding and joining a live channel meeting; it does not describe autonomous actions."
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [unsupported, minor] rationale: risk / behaviour: The indicator adds no new data access. | Found: Searched: Teams "live meetings" "indicator" "permissions"; "live meetings indicator" "channels". Read the roadmap and permission search results; none states that the indicator adds no new data access. | Fix: Replace the risk rationale with: "Low. The roadmap describes an indicator for finding and joining live meetings within a channel; it describes no new data access."
 -->

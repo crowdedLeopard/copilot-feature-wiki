@@ -75,7 +75,21 @@ roadmapModified: "2026-02-20T23:15:06"
 changes:
   - date: "2026-12-12"
     note: "New briefing: the channel Files tab is renamed Shared, with In Post and In library views. No admin switch specific to the tab is documented."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 47 statements contradicted, 1 unconfirmed; taken offline until corrected"
 version: 1
+verification:
+  status: "held"
+  date: "2026-12-12"
+  version: 1
+  model: "gpt-6.1-sol"
+  engine: "copilot"
+  claims: 47
+  confirmed: 46
+  unconfirmed: 1
+  contradicted: 0
+  attempts: 1
+  hash: "1796c1d36cec95aa32f26cd1db03b479"
 ---
 
 ## What's changing
@@ -161,4 +175,10 @@ Microsoft Learn documents no setting that turns off the Shared tab, its In Post 
 risk: Low. The Shared tab gathers files and links that were already shared in the channel's posts and shows them beside the channel's existing SharePoint library. The roadmap and support pages describe no new storage, sharing permission or identity.
 cost: Low. The Shared tab is part of channels in Microsoft Teams, which the Teams service description lists in every Teams plan. The cost is help-desk time and user communication. Microsoft publishes no licensing that applies to the tab alone.
 impact: High. Every Teams desktop and Mac user who opens a channel sees the renamed tab, and the channel's library now sits behind an In library view.
+-->
+
+<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, blocker] summary / date: The feature launched in November CY2025. | Found: Searched: Microsoft Teams Shared tab channels 470597 launched November 2025. Read the roadmap record and the cited Share files, Use a tab and Collaborate on files support pages. The record gives a targetDate, not an actual launch date; no passage read establishes this launch month. | Fix: Replace 'It launched in November CY2025' with 'The roadmap marks it Launched and lists November CY2025 as its target date'.
 -->

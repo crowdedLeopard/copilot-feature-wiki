@@ -78,15 +78,17 @@ changes:
     note: "Corrected the licensing statement: with several accounts in new Outlook, only one needs a desktop-app licence, and secondary accounts can use plans such as Business Basic or E1."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 43 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 48 statements confirmed"
 version: 2
 verification:
   status: "verified"
-  date: "2026-12-10"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 43
-  confirmed: 43
+  claims: 48
+  confirmed: 48
   unconfirmed: 0
   contradicted: 0
   attempts: 0

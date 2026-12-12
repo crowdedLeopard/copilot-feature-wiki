@@ -1,0 +1,486 @@
+{
+  "slug": "outlook-offline-support-for-calendar-create-edit-and-delete-event-support",
+  "roadmapId": 490059,
+  "title": "Outlook: create, edit and delete calendar events offline in new Outlook for Windows",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 34,
+    "confirmed": 34,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 2
+  },
+  "summary": "The roadmap facts, documented offline policy and product-level licensing are supported. Add the conflicting Microsoft Support availability statement and a citation for mailbox-policy assignment; neither correction changes the documented control.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes creating calendar events offline in new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will now be able to create, edit, and delete events in your calendar when not connected to the internet.",
+      "severity": "minor",
+      "fix": "Add to What's changing: 'Microsoft Support also differs from the launched roadmap record: its How to work offline in Outlook for Windows page still lists \"Create, update, and delete calendar events (single event) (Targeted Release)\" under capabilities not currently available offline.' Cite https://support.microsoft.com/office/2460e4a8-16c7-47fc-b204-b1549275aac9 in sources. Preserve the existing attribution to the roadmap and the release-note discrepancy."
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes editing calendar events offline in new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will now be able to create, edit, and delete events in your calendar when not connected to the internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing; Scope; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap describes deleting calendar events offline in new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "You will now be able to create, edit, and delete events in your calendar when not connected to the internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is September CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"September CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists General Availability and Targeted Release phases.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\", \"Targeted Release\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists Worldwide (Standard Multi-Tenant).",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap platform is Desktop.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Desktop\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap was modified at 2026-02-18T00:00:38.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-18T00:00:38\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "controls[0].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "The EAC route to the Offline access section is Roles > Outlook web app policies > policy > Details > Access > Manage access > Edit access > Offline access.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "In the EAC, go to Roles > Outlook web app policies. ... In the Details flyout ... Access: Select Manage access. In the Edit access flyout ... File access ... Offline access",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-OwaMailboxPolicy -Identity <policy name> -OfflineEnabledWin $false blocks offline capabilities for new Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "The Identity parameter specifies the Outlook on the web mailbox policy that you want to modify. ... - $false: Users can't manage offline capabilities in Outlook. No items are saved to the user's device. Previously save items are deleted.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "summary; controls[0].note; Scope; Risk assessment; rationale: risk",
+      "type": "applicability",
+      "claim": "OfflineEnabledWin governs offline use of new Outlook as a whole rather than just calendar editing.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "The OfflineEnabledWin parameter on the Set-OwaMailboxPolicy cmdlet allows or blocks the new Outlook for Windows from being used offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "controls[0].scope; controls[0].note",
+      "type": "applicability",
+      "claim": "An Outlook on the web mailbox policy governs the mailboxes to which it is assigned, allowing different groups of users to have different policies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies",
+      "quote": "A mailbox can only have one Outlook on the web mailbox policy applied to it. You can create different policies for different types of users in your Exchange Online organization.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/outlook-web-app-mailbox-policies to sources to support the assignment scope stated in controls[0].note."
+    },
+    {
+      "n": 15,
+      "where": "controls[1].ui; controls[1].api; summary; Governance controls",
+      "type": "absence",
+      "claim": "No separate admin UI or automation switch for offline calendar create, edit and delete is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline calendar\" \"policy\"'; '\"Set-OwaMailboxPolicy\" \"offline\" \"calendar\" \"editing\"'. Read Policy Management, EAC policy properties and Set-OwaMailboxPolicy; found the whole-client OfflineEnabledWin control, not a calendar-editing switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "absence",
+      "claim": "The arrival or enablement conditions for the complete create, edit and delete calendar capability are not stated.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"default\"'. Read roadmap, both release notes, OfflineEnabledWin reference and Work offline support page. Offline mode is on by default, but these disagree on calendar capability availability and do not settle the full feature's enablement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model",
+      "type": "licensing",
+      "claim": "Included is the applicable product-level licensing model for this new Outlook capability.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "For the single-account scenario described in the licensing section, organizational use of new or classic Outlook desktop requires a plan including desktop Microsoft 365 apps.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+      "quote": "Single account scenarios in new Outlook ... To use the Outlook for Windows desktop app (either the classic or new version) with a Microsoft 365 organizational email address, you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "absence",
+      "claim": "No licensing requirement specific to offline calendar editing is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline calendar\" \"license\"'; 'new Outlook offline calendar editing separate policy setting license pricing meter identity authentication'. Read Understand licensing in new Outlook for Windows; it gives app-level licensing, not an offline-calendar entitlement.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No feature-specific meter is documented as of December 2026.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"meter\"'; 'new Outlook offline calendar editing separate policy setting license pricing meter identity authentication'. Read Outlook licensing and release notes; no offline-calendar billing meter was identified.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "What's changing; Risk assessment: Data exposure; Scope",
+      "type": "behaviour",
+      "claim": "The offline setting lets new Outlook users continue accessing email and calendar without an internet connection.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/one-outlook",
+      "quote": "When you turn on the offline setting in the new Outlook on Windows, you can continue to access your emails and calendar if you lose internet connection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Outlook add-ins are unavailable offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/one-outlook",
+      "quote": "While some functionalities remain available, Outlook add-ins and the Microsoft 365 and Copilot store aren't available when offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "behaviour",
+      "claim": "When Outlook launches without an internet connection, event-based add-ins cannot activate when their events occur.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/one-outlook",
+      "quote": "No internet connection when Outlook is launched ... Because Outlook can't determine which add-ins are installed while offline, event-based add-ins can't activate when the event they handle occurs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "applicability",
+      "claim": "The cited add-in documentation describes OnSendAddinsEnabled as a safeguard for outgoing messages.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office/dev/add-ins/outlook/one-outlook",
+      "quote": "administrators can configure the OnSendAddinsEnabled mailbox policy in Exchange Online PowerShell. When configured, outgoing messages are saved to the Drafts folder instead of the Outbox folder",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Why it matters",
+      "type": "date",
+      "claim": "The standard release notes announce offline deletion and cancellation of calendar events on 13 February 2026.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+      "quote": "February 13, 2026 ... We have added the ability to delete and cancel calendar events while you are offline.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "What's changing; Governance guidance: After rollout; Open questions",
+      "type": "absence",
+      "claim": "Neither the standard nor Targeted Release notes contains an announcement of creating or editing calendar events offline.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"create\"'. Opened both release-note pages and inspected offline entries; the calendar-offline announcement covers deleting and cancelling, not creating or editing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no dedicated page describing this calendar-offline feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"create\"'; 'new Outlook offline calendar create edit delete synchronization conflicts reconnect enabled default license meter'. Found release notes and surrounding product documentation, not a dedicated Learn feature page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "What's changing; Why it matters; Risk assessment: Change & support",
+      "type": "absence",
+      "claim": "Microsoft has not described how or when offline calendar edits reach the mailbox and attendees.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline calendar\" \"sync\"'; 'new Outlook offline calendar create edit delete synchronization conflicts reconnect enabled default license meter'. Read add-in, release-note and offline support pages; local-cache refresh and message sending do not specify calendar-edit delivery.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "What's changing; Risk assessment: Change & support; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not documented conflict resolution for calendar events edited offline and elsewhere before reconnection.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"conflict\"'. Read release notes, add-in offline behavior and Work offline support page; the support page's conflict discussion is under Classic Outlook, not this new Outlook calendar capability.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; rationale: impact",
+      "type": "absence",
+      "claim": "No source identifies an existing-behavior change for people who do not use offline mode.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"create\"'; '\"new Outlook\" \"offline\" \"calendar\" \"default\"'. Read roadmap and both release-note pages; the identified change is explicitly for offline operation, with no associated change to online-only operation described.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Risk assessment: Data exposure",
+      "type": "absence",
+      "claim": "Microsoft documents no new category of data stored or accessed specifically by this calendar-editing change.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"create\"'. Read roadmap, release notes, add-in offline behavior and Work offline support page; the latter describes the existing email/calendar/people cache, not a new data category for calendar editing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Risk assessment: Security & identity",
+      "type": "absence",
+      "claim": "No identity or authentication change is documented for this feature.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"new Outlook\" \"offline\" \"calendar\" \"authentication\"'. Read roadmap, release notes and add-in offline behavior; results did not identify an authentication or identity change for offline calendar editing.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Governance controls",
+      "type": "applicability",
+      "claim": "Microsoft says most mailbox policies apply to both Outlook on the web and new Outlook for Windows.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+      "quote": "Most of the mailbox policies apply to both Outlook on the web and new Outlook for Windows, so you can't enable them on one client but not the other.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "Governance controls",
+      "type": "role",
+      "claim": "Modifying these policies requires the permissions identified by the Outlook on the web mailbox policies entry in Feature permissions in Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+      "quote": "You need to be assigned permissions before you can perform this procedure or procedures. For information on the permissions you need, see the \"Outlook on the web mailbox policies\" entry in the Feature permissions in Exchange Online article.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T07:51:52.660Z",
+    "summary": {
+      "links": 8,
+      "unreachable": 0,
+      "uiPaths": 1,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=490059",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-targeted",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office/dev/add-ins/outlook/one-outlook",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Whether new Outlook for Windows can be used offline at all (existing control)",
+        "docs": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties",
+        "reachable": true,
+        "segments": [
+          "Roles",
+          "Outlook web app policies",
+          "Details",
+          "Access",
+          "Manage access",
+          "Edit access",
+          "Offline access"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Whether new Outlook for Windows can be used offline at all (existing control)",
+        "docs": "https://learn.microsoft.com/microsoft-365-apps/outlook/manage/policy-management",
+        "reachable": true,
+        "token": "Set-OwaMailboxPolicy",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

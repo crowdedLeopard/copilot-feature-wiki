@@ -18,7 +18,7 @@ defaultState: "user-opt-in"
 action: "review"
 licensing:
   model: "included"
-  notes: "Part of Outlook: new Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps, and web-only plans such as Business Basic use Outlook on the web. No licence or charge specific to this feature is published."
+  notes: "Part of Outlook: new Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps. Business Basic includes web and mobile Outlook; Business Basic or E1 accounts can also be added as secondary accounts in new Outlook when another signed-in account has a qualifying desktop-app licence. No licence or charge specific to this feature is published."
 audiences: ["m365-admin","service-owner","end-user"]
 tags: ["outlook","new-outlook","inbox-rules","outlook-mailbox-policies","exchange","defender-for-office-365","gcc","gcc-high","dod"]
 sources:
@@ -30,6 +30,9 @@ sources:
     kind: "learn"
   - title: "Understand licensing in new Outlook for Windows"
     url: "https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options"
+    kind: "learn"
+  - title: "messageRuleActions resource type"
+    url: "https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0"
     kind: "learn"
   - title: "Microsoft 365 Roadmap item 523215"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=523215"
@@ -89,7 +92,7 @@ controls:
       kind: "powershell"
       call: "Set-HostedOutboundSpamFilterPolicy -Identity <policy> -AutoForwardingMode Off"
       docs: "https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps"
-    note: "Existing control; does not affect internal forwarding. Whether a forward from running a rule over a folder counts as automatic forwarding is not documented."
+    note: "Existing control; does not affect internal forwarding. Microsoft states that disabling automatic forwarding disables any Inbox rules that redirect messages to external addresses. Which actions a folder run executes is not yet documented."
 confidence: "medium"
 created: "2026-12-12"
 updated: "2026-12-12"
@@ -99,19 +102,23 @@ changes:
     note: "New briefing: running a rule over a chosen folder in new Outlook, with the mailbox policy Inbox Rules control and the external forwarding policy."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 47 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the external forwarding note: Microsoft states that disabling automatic forwarding disables Inbox rules that redirect to external addresses. Added the Business Basic secondary-account qualification and removed an unsupported checklist step."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 51 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 47
-  confirmed: 45
+  claims: 51
+  confirmed: 51
   unconfirmed: 0
-  contradicted: 2
-  attempts: 1
-  hash: "0ba27b82545f6eeb0dafed90fb21d3b8"
+  contradicted: 0
+  attempts: 0
+  hash: "46dfbf964ba8f967792b48e8797154a0"
 ---
 
 ## What's changing
@@ -146,14 +153,14 @@ If nobody acts, the option reaches users through normal new Outlook updates, and
 
 ## Cost and licensing
 
-The feature is part of Outlook and takes Outlook's licence. *Understand licensing in new Outlook for Windows* says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address "you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps", and that the Business Basic plan gives access through the web and mobile versions of Outlook. Users with Frontline licences "are required to use the web and mobile versions of Outlook and Microsoft 365 apps".
+The feature is part of Outlook and takes Outlook's licence. *Understand licensing in new Outlook for Windows* says that to use the Outlook for Windows desktop app (classic or new) with a Microsoft 365 organisational email address "you need to purchase a plan that includes the desktop versions of the Microsoft 365 apps", and that the Business Basic plan gives access through the web and mobile versions of Outlook. Business Basic or E1 accounts can also be added as secondary accounts in new Outlook when another signed-in account has a qualifying desktop-app licence. Users with Frontline licences "are required to use the web and mobile versions of Outlook and Microsoft 365 apps".
 
 No licence, price or meter specific to running a rule over a folder is published. The indirect cost is user communication and helpdesk time for mail moved or deleted by a rule run over the wrong folder.
 
 ## Scope
 
 - **Users:** people who use new Outlook for Windows or Outlook on the web (the roadmap's Desktop and Web platforms).
-- **Licences:** new Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps; web-only plans such as Business Basic use Outlook on the web.
+- **Licences:** new Outlook for Windows needs a plan that includes the desktop Microsoft 365 apps; Business Basic includes web and mobile Outlook; Business Basic or E1 accounts can also be added as secondary accounts in new Outlook when another signed-in account has a qualifying desktop-app licence.
 - **Roles:** changing or assigning Outlook on the web mailbox policies needs the permissions listed under "Outlook on the web mailbox policies" in *Feature permissions in Exchange Online*.
 - **Clouds:** the roadmap lists Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD. The new Outlook release notes state that "Outlook for Windows (new) is currently not available in Azure Government"; government tenants should confirm which client brings the feature to them.
 - **Rollout:** delivered with new Outlook updates, which the release notes say roll out to all versions automatically.
@@ -167,7 +174,6 @@ No licence, price or meter specific to running a rule over a folder is published
 
 ### At rollout
 - Tell users that running a rule over Sent Items, Archive or a custom folder applies that rule's actions to mail already stored there, and to check a rule's actions before running it.
-- Brief the helpdesk on the **Recover deleted items** setting in each mailbox policy and what users can restore themselves.
 
 ### After rollout
 - Assign a mailbox policy with **Inbox Rules** turned off to mailboxes where users should not create or edit rules, using Set-CasMailbox or the mailbox's **Manage email apps settings** flyout.
@@ -183,17 +189,16 @@ No licence, price or meter specific to running a rule over a folder is published
 <tr><td data-label="Control"><strong>Whether users can create and edit inbox rules in Outlook on the web and new Outlook for Windows</strong><br><small>User</small><br><small class="controls__note">Existing control over rules in general. Its effect on running existing rules over a folder is not documented.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Roles › Outlook web app policies › policy › Features › Manage features › Information management › Inbox Rules <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;policy name&gt; -RulesEnabled $false</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which mailbox policy, and so which feature settings, a mailbox gets</strong><br><small>User</small><br><small class="controls__note">Use to give a subset of mailboxes a policy with Inbox Rules turned off.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Email apps &amp; mobile devices › Manage email apps settings › Outlook web app mailbox policy <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CasMailbox -Identity &lt;MailboxIdentity&gt; -OwaMailboxPolicy &quot;&lt;Policy Name&gt;&quot;</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/apply-or-remove-outlook-web-app-mailbox-policy" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Switch for running a rule over a chosen folder, separate from inbox rules</strong><br><small>Tenant</small><br><small class="controls__note">No such setting is documented in Set-OwaMailboxPolicy or the mailbox policy feature list at the time of writing (December 2026).</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Automatic forwarding to external recipients by Inbox rules</strong><br><small>Tenant</small><br><small class="controls__note">Existing control; does not affect internal forwarding. Whether a forward from running a rule over a folder counts as automatic forwarding is not documented.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Policies › Anti-spam › policy › Edit › Forwarding rules › Automatic forwarding rules <a href="https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-HostedOutboundSpamFilterPolicy -Identity &lt;policy&gt; -AutoForwardingMode Off</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Automatic forwarding to external recipients by Inbox rules</strong><br><small>Tenant</small><br><small class="controls__note">Existing control; does not affect internal forwarding. Microsoft states that disabling automatic forwarding disables any Inbox rules that redirect messages to external addresses. Which actions a folder run executes is not yet documented.</small></td><td data-label="Admin UI"><strong>Microsoft Defender portal</strong><br>Email &amp; collaboration › Policies &amp; rules › Threat policies › Policies › Anti-spam › policy › Edit › Forwarding rules › Automatic forwarding rules <a href="https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-HostedOutboundSpamFilterPolicy -Identity &lt;policy&gt; -AutoForwardingMode Off</code> <a href="https://learn.microsoft.com/powershell/module/exchangepowershell/set-hostedoutboundspamfilterpolicy?view=exchange-ps" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
-Microsoft Learn documents no setting that decides whether users can run a rule over a folder separately from inbox rules in general (row 3). The **Inbox Rules** feature (RulesEnabled) governs creating and editing rules: the Set-OwaMailboxPolicy reference describes RulesEnabled in terms of Outlook on the web, while the Exchange admin center pages say mailbox policies control features in both Outlook on the web and new Outlook for Windows. A mailbox policy reaches a user through the policy assigned to their mailbox (row 2); in Exchange Online the default policy is named OwaMailboxPolicy-Default. The outbound spam policy (row 4) covers Inbox rules that redirect messages to external addresses; whether a forward made by running a rule over a folder counts as automatic forwarding is not documented.
+Microsoft Learn documents no setting that decides whether users can run a rule over a folder separately from inbox rules in general (row 3). The **Inbox Rules** feature (RulesEnabled) governs creating and editing rules: the Set-OwaMailboxPolicy reference describes RulesEnabled in terms of Outlook on the web, while the Exchange admin center pages say mailbox policies control features in both Outlook on the web and new Outlook for Windows. A mailbox policy reaches a user through the policy assigned to their mailbox (row 2); in Exchange Online the default policy is named OwaMailboxPolicy-Default. For the outbound spam policy (row 4), Microsoft states that disabling automatic forwarding disables any Inbox rules that redirect messages to external addresses. Which actions the folder-run feature executes is not yet documented.
 
 ## Open questions
 
 - Which rule actions take effect when a rule is run over a folder, forwarding, redirecting and permanent deletion included? Watch the new Outlook release notes.
 - Does turning off **Inbox Rules** (RulesEnabled $false) in a mailbox policy also remove the option to run existing rules over a folder?
-- Is a forward made by running a rule over a folder stopped by an outbound spam policy set to **Off - Forwarding is disabled**?
 - Can a rule be run over folders in a shared mailbox, a delegated mailbox or the online archive?
 - Which client brings the feature to GCC High and DoD tenants, given the release notes say new Outlook for Windows is not available in Azure Government?
 
@@ -203,14 +208,8 @@ cost: Low. The feature comes with Outlook's existing licence and no separate lic
 impact: Low. Nothing runs until a user chooses to run a rule over a folder; users who never do so see only a new option in Outlook.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[3].note; Governance controls; Open questions / absence: Microsoft has not documented whether the external-forwarding control covers forwarding produced by running an existing Inbox rule over a folder. | Found: Disabling automatic forwarding disables any Inbox rules or mailbox forwarding (also known as SMTP forwarding) that redirects messages to external addresses. | Fix: Replace the applicability caveat in controls[3].note and Governance controls with: 'Microsoft states that disabling automatic forwarding disables any Inbox rules that redirect messages to external addresses. Which actions the folder-run feature executes is not yet documented.' Remove the Open questions bullet asking whether the outbound policy stops such forwarding. Keep the separate question about which actions execute; the documented general coverage does not establish that the folder-run feature executes a forwarding action. | Source: https://learn.microsoft.com/defender-office-365/outbound-spam-policies-configure
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Why it matters / behaviour: Inbox rules can move messages. | Found: moveToFolder | String | The ID of the folder that a message will be moved to. | Fix: Add https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0 to sources for the general rule-action descriptions; it does not establish which actions the folder-run feature executes. | Source: https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0
-- [supported, minor] Why it matters / behaviour: Inbox rules can categorise messages. | Found: assignCategories | String collection | A list of categories to be assigned to a message. | Fix: Cite https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0 for the general categorisation action. | Source: https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0
-- [supported, minor] Why it matters; rationale: risk / behaviour: Inbox rules can delete messages. | Found: delete | Boolean | Indicates whether a message should be moved to the Deleted Items folder. | Fix: Cite https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0 for the general deletion action. | Source: https://learn.microsoft.com/graph/api/resources/messageruleactions?view=graph-rest-1.0
-- [supported, minor] front matter: licensing.notes; Scope: Licences; Cost and licensing / licensing: Business Basic provides access through Outlook on the web. | Found: The Business Basic plan provides access to productivity tools through the web and mobile versions of Outlook and Microsoft 365. | Fix: Replace 'web-only plans such as Business Basic use Outlook on the web' in licensing.notes and Scope with: 'Business Basic includes web and mobile Outlook; Business Basic or E1 accounts can also be added as secondary accounts in new Outlook when another signed-in account has a qualifying desktop-app licence.' Add that same qualification after the Business Basic sentence in Cost and licensing. Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options. | Source: https://learn.microsoft.com/microsoft-365-apps/outlook/get-started/licensing-options
-- [contradicted, minor] Governance guidance: At rollout; Governance controls / consistency: The checklist directs readers to review Recover deleted items, but the controls table contains no row for it. | Found: Brief the helpdesk on the Recover deleted items setting in each mailbox policy and what users can restore themselves. The four control rows cover Inbox Rules, policy assignment, the separate folder-run switch and external forwarding. | Fix: Remove the At rollout checklist bullet beginning 'Brief the helpdesk on the Recover deleted items setting': it directs readers to review a control that has no row in the controls table. The factual description in Risk assessment can remain.
+- [supported, minor] Governance guidance: Before rollout, first bullet / admin-path: Exchange admin center > Roles > Outlook web app policies is the starting place to check policies with Inbox Rules turned off. | Found: go to Roles > Outlook web app policies. select the policy that you want to view or configure Features: Select Manage features. | Fix: Expand the first Before rollout bullet's parenthetical path to 'Exchange admin center > Roles > Outlook web app policies > policy > Features > Manage features > Information management > Inbox Rules', matching controls[0].ui. | Source: https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/configure-outlook-web-app-mailbox-policy-properties
 -->

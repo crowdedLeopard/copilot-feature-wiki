@@ -105,15 +105,17 @@ changes:
     note: "Corrected: voice and face enrolment isn't available in GCC High or DoD, so name labels and recognition controls are no longer presented as part of this release; removed checklist steps without control rows; noted the licence table's panoramic row."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 73 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 72 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-11"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 73
-  confirmed: 73
+  claims: 72
+  confirmed: 72
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -218,4 +220,10 @@ Microsoft Learn documents no Pro Management portal setting or API that switches 
 risk: Medium. Each person in the room is framed and sent as a separate feed, and Learn makes the organisation responsible for notice and signage. Name labels from face profiles depend on enrolment, which Microsoft says isn't available in GCC High or DoD.
 cost: Medium. Each room needs a Teams Rooms Pro licence and one of the supported intelligent cameras; Learn says a room on Teams Rooms Basic shows only active speaker and panoramic views.
 impact: Medium. Noticed by people meeting in rooms fitted with a supported camera and by remote attendees who see them, not by the whole organisation.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] controls[2].scope / applicability: The Teams meeting-policy control is a user policy. | Found: The CsTeamsMeetingPolicy cmdlets enable administrators to control the type of meetings that users can create or the features that they can access while in a meeting. | Fix: Add https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy to sources to substantiate the meeting policy's user scope. | Source: https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmeetingpolicy
 -->

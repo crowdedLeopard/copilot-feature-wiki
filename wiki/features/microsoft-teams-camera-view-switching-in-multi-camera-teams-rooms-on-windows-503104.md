@@ -105,15 +105,17 @@ changes:
     note: "New briefing for the Worldwide and GCC roadmap item: Pro licensing, sending-room settings, and no documented switch for the receiving room."
   - date: "2026-12-11"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 61 statements not yet confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
 version: 1
 verification:
   status: "verified-with-gaps"
-  date: "2026-12-11"
+  date: "2026-12-12"
   version: 1
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
+  claims: 62
+  confirmed: 62
   unconfirmed: 0
   contradicted: 0
   attempts: 0
@@ -207,8 +209,8 @@ cost: Low. Microsoft marks the feature as Teams Rooms Pro only, and multiple cam
 impact: Low. Only people in a Teams Rooms on Windows meeting with another Windows room that sends multiple camera feeds see the new Switch camera view option.
 -->
 
-<!-- verifier-findings (2026-12-11, verified-with-gaps; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing; Scope: Clouds / record: Separate roadmap item 555855 describes the same switching feature for GCC High and DoD. | Found: "id": 555855, "title": "Microsoft Teams: Camera view switching in multi-camera Teams Rooms on Windows" "clouds": ["GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555855 to sources with title 'Microsoft 365 Roadmap 555855' and kind 'roadmap'; it supports the separate GCC High and DoD facts.
+- [supported, minor] What's changing; Scope: Clouds / record: Roadmap item 555855 covers the same switching feature for GCC High and DoD. | Found: "id": 555855, "title": "Microsoft Teams: Camera view switching in multi-camera Teams Rooms on Windows"; "clouds": ["GCC High", "DoD"] | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=555855 to sources with title 'Microsoft 365 Roadmap 555855' and kind 'roadmap' to support the separate GCC High and DoD facts.
 -->

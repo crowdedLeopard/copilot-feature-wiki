@@ -14,7 +14,7 @@ previewDate: null
 risk: "low"
 cost: "low"
 impact: "low"
-defaultState: "admin-opt-in"
+defaultState: "unknown"
 action: "review"
 licensing:
   model: "included"
@@ -39,6 +39,12 @@ sources:
     kind: "learn"
   - title: "Why it's important to keep Teams updated."
     url: "https://learn.microsoft.com/microsoftteams/teams-client-update"
+    kind: "learn"
+  - title: "Use Microsoft Teams administrator roles to manage Teams"
+    url: "https://learn.microsoft.com/microsoftteams/using-admin-roles"
+    kind: "learn"
+  - title: "Manage meeting policies in Microsoft Teams"
+    url: "https://learn.microsoft.com/microsoftteams/meeting-policies-overview"
     kind: "learn"
   - title: "Microsoft 365 Roadmap 532724"
     url: "https://www.microsoft.com/microsoft-365/roadmap?id=532724"
@@ -71,19 +77,23 @@ changes:
     note: "First briefing for this item: Mac auto-install of NDI is launched; NDI use still rests on the broadcast production meeting policy, Off by default."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 0 of 42 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the default state to Not stated: Microsoft has not said what triggers the automatic NDI installation on Mac. Added role and meeting-policy sources."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 41 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 42
+  claims: 41
   confirmed: 40
-  unconfirmed: 2
-  contradicted: 0
-  attempts: 1
-  hash: "d95051b9c180da3cee5ea5f681de578b"
+  unconfirmed: 0
+  contradicted: 1
+  attempts: 0
+  hash: "bd7e80b0474e672bdbfdefb2aa41de37"
 ---
 
 ## What's changing
@@ -92,7 +102,7 @@ Teams on Mac now installs and updates Network Device Interface (NDI) automatical
 
 The roadmap item states that the update lets users install and update NDI "automatically in Microsoft Teams on MAC devices without any manual process", so that organisations can broadcast audio and video streams from Teams to a user's local network. Microsoft Learn does not yet describe the Mac version, so what follows about its behaviour is the roadmap's description. Learn's Teams admin release notes record the Windows equivalent on February 27, 2025, saying it was "currently available only on Windows devices".
 
-The automatic installation does not change who may use NDI. Use is still governed by the **Broadcast production with NDI and SDI hardware** setting in a Teams meeting policy, which the settings reference lists as Off by default, and users with an enabled policy must then turn on **Production capabilities** under **Settings** > **App Permissions** in their client.
+The automatic installation does not change who may use NDI. Use is still governed by the **Broadcast production with NDI and SDI hardware** setting in a Teams meeting policy, which the settings reference lists as Off by default, and users with an enabled policy must then turn on **Production capabilities** under **Settings** > **App Permissions** in their client. Microsoft has not stated what triggers automatic NDI installation on Mac or whether it installs for users without the broadcast-production policy. The existing policy is Off by default and governs broadcast use, not a documented installer setting.
 
 The roadmap item is marked Launched, as General Availability, with a target of January CY2026, for Mac, in Worldwide, GCC, GCC High and DoD.
 
@@ -111,7 +121,7 @@ The point to check is the policy's reach. Microsoft's guidance is not to turn it
 - The change installs and updates an NDI component on Mac devices through Teams. Microsoft has not described where that component is downloaded from or whether it installs on Macs whose users lack the policy, so confirm both with your Mac management team before relying on device allow lists.
 
 **Autonomy & actions**
-- No change: the feature acts only when a user with the policy uses production capabilities.
+- Microsoft has not stated what triggers automatic NDI installation on Mac; broadcast use requires an enabled policy and Production capabilities.
 
 **Change & support**
 - Requests to install NDI manually on Mac should drop for users who already have the policy. Microsoft Learn documents no separate admin switch for the automatic installation at the time of writing (December 2026).
@@ -173,14 +183,8 @@ cost: Low. NDI broadcast production is a Teams meeting policy setting; Microsoft
 impact: Low. Only Mac users whose meeting policy allows NDI and SDI broadcast production, typically event producers, notice the change.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [unsupported, blocker] front matter: defaultState / default: The automatic NDI installation and update change on Mac is admin-opt-in. | Found: Searched: Teams NDI Mac automatic installation users without AllowNDIStreaming policy Production capabilities download source; read roadmap, use-ndi-in-meetings, teams-admin and teams-client-update. The enabled policy gates broadcast use; no text gates automatic Mac installation on admin opt-in. | Fix: Set defaultState to 'unknown' for the installer change and add: 'Microsoft has not stated what triggers automatic NDI installation on Mac or whether it installs for users without the broadcast-production policy. The existing policy is Off by default and governs broadcast use, not a documented installer setting.'
-- [unsupported, blocker] Risk assessment: Autonomy & actions / default: The feature acts only when a user with the policy uses production capabilities. | Found: Searched: Teams NDI Mac automatic installation users without AllowNDIStreaming policy Production capabilities download source. Read roadmap, use-ndi-in-meetings and teams-client-update. No Mac installation trigger is stated; the briefing itself says installation scope is not described. | Fix: Replace the Autonomy & actions sentence with: 'Microsoft has not stated what triggers automatic NDI installation on Mac; broadcast use requires an enabled policy and Production capabilities.' Do not present the broadcast-use requirements as the installer's execution trigger.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] summary; What's changing; Why it matters; Governance guidance: At rollout / record: Mac producers no longer need to install NDI manually. | Found: This update now enables users to install and update the Network Device Interface (NDI) automatically in Microsoft Teams on MAC devices without any manual process. | Fix: Keep the roadmap claim, but add: 'The Microsoft Support article still describes selecting Download Link to install NDI binaries and repeating setup after every Teams update; it does not distinguish the launched Mac change.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3.
-- [supported, minor] What's changing; Scope: Users; Governance guidance: At rollout; Governance controls / admin-path: Users with an enabled policy must turn on Production capabilities at Settings > App Permissions in their client. | Found: Users with an enabled Broadcast production with NDI and SDI hardware policy must turn on Production capabilities from Settings > App Permissions in their specific client. | Fix: Keep the Learn path, but add: 'Microsoft Support calls the NDI toggle Production tools, whereas Learn calls it Production capabilities.' Cite https://support.microsoft.com/office/broadcasting-audio-and-video-from-teams-with-ndi-technology-e91a0adb-96b9-4dca-a2cd-07181276afa3. | Source: https://learn.microsoft.com/microsoftteams/use-ndi-in-meetings
-- [supported, minor] Scope: Configures it / role: A Teams Administrator can configure meeting policies in the Teams admin center and associated PowerShell controls. | Found: Teams Administrator ... Everything in the Microsoft Teams admin center and associated PowerShell controls, including: Manage meetings, including meeting policies, configurations, and conference bridges. | Fix: Add https://learn.microsoft.com/microsoftteams/using-admin-roles to sources to support the Teams administrator role. | Source: https://learn.microsoft.com/microsoftteams/using-admin-roles
-- [supported, minor] Governance controls; Governance guidance: After rollout / applicability: Meeting policies are assigned to users. | Found: You can assign a policy directly to users, either individually or at scale through a batch assignment (if supported for the policy type), or to a group that the users are members of (if supported for the policy type). | Fix: Add https://learn.microsoft.com/microsoftteams/meeting-policies-overview to sources to support meeting-policy assignments. | Source: https://learn.microsoft.com/microsoftteams/meeting-policies-overview
+- [contradicted, minor] front matter: action; Why it matters / consistency: The review action rating fits a change that replaces manual NDI installation for existing Mac producers. | Found: action: "review" For tenants that already allow NDI, this removes a support task: Mac producers no longer need a separate NDI install, and keeping NDI current moves into Teams. | Fix: Set action to "prepare": the standard puts an arriving replacement of an existing workflow in prepare, even when risk and cost are low and the installation trigger is unknown. The existing producer communication guidance can remain.
 -->

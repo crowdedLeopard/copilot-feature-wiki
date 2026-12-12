@@ -34,6 +34,12 @@ sources:
   - title: "Microsoft Teams service description"
     url: "https://learn.microsoft.com/office365/servicedescriptions/teams-service-description"
     kind: "learn"
+  - title: "Microsoft 365 Roadmap 580870"
+    url: "https://www.microsoft.com/microsoft-365/roadmap?id=580870"
+    kind: "roadmap"
+  - title: "Conditional Access: Network assignment"
+    url: "https://learn.microsoft.com/entra/identity/conditional-access/concept-assignment-network"
+    kind: "learn"
   - title: "Whether users can be optimised with the new SlimCore-based VDI optimisation (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsvdipolicy"
     kind: "learn"
@@ -87,19 +93,23 @@ changes:
     note: "New briefing: SlimCore-based Teams VDI optimisation for Windows devices on Omnissa Horizon, with the Teams VDI policy and endpoint install controls."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 78 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the Autonomy & actions bullet (Teams starts MsTeamsVdi.exe, which can recreate its profile and download configuration) and reworded the risk rationale and network-boundary sentence; noted guests cannot use uploaded backgrounds; added sources."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 89 statements contradicted, 0 unconfirmed; taken offline until corrected"
+version: 2
 verification:
   status: "held"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 78
-  confirmed: 75
-  unconfirmed: 1
+  claims: 89
+  confirmed: 87
+  unconfirmed: 0
   contradicted: 2
-  attempts: 1
-  hash: "bc094aea26a1443dd4bf07b663fddbb2"
+  attempts: 2
+  hash: "14a18331e998ebb1aa070031cecd9650"
 ---
 
 ## What's changing
@@ -108,13 +118,13 @@ Teams running in an Omnissa Horizon virtual desktop can now be optimised with th
 
 The [New VDI solution for Teams](https://learn.microsoft.com/microsoftteams/vdi-2) page says that for Omnissa Horizon "optimization is now generally available". The plugin (MsTeamsPluginOmnissa.dll) is bundled with Horizon Client for Windows 8.17 (2512) or higher, and the plugin downloads and installs the SlimCore media engine on the device silently, without admin privileges or reboots. The Teams VDI policy setting that allows the new optimisation is enabled by default at the Global level, and once minimum requirements are met Teams "will attempt to load in SlimCore optimized mode, by default". The page gives two different Teams minimums for Omnissa: 26072.521.4595.7966 in the system requirements table and 26032.206.4355.6508 in its prerequisite steps.
 
-The new optimisation adds features the WebRTC-based one lacks, including 1080p video, Gallery View 3x3 and 7x7, Quality of Service and user-uploaded backgrounds. Separately, the [Install Teams for VDI](https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy) page gives Omnissa timelines for Windows-based endpoints, communicated in Message Center post 1465766: End of Support July 1st, 2027 and End of Availability October 1st, 2027.
+The new optimisation adds features the WebRTC-based one lacks, including 1080p video, Gallery View 3x3 and 7x7, Quality of Service and user-uploaded backgrounds (not supported when joining a meeting as a guest). Separately, the [Install Teams for VDI](https://learn.microsoft.com/microsoftteams/teams-client-vdi-requirements-deploy) page gives Omnissa timelines for Windows-based endpoints, communicated in Message Center post 1465766: End of Support July 1st, 2027 and End of Availability October 1st, 2027.
 
 The roadmap item is Rolling out, with a target of February CY2026, for General Availability and Targeted Release on Desktop, in Worldwide (Standard Multi-Tenant), GCC, GCC High and DoD.
 
 ## Why it matters
 
-This moves the network and security boundary for Teams calls. With SlimCore, MsTeamsVdi.exe on the user's device makes all the TCP and UDP connections for signalling and media, while outgoing screen sharing on Omnissa is sent from the virtual machine. Firewall, DNS and proxy rules on both the endpoint network and the virtual-machine network now matter, and locked-down Windows devices must allow a Microsoft MSIX package to install.
+This changes which endpoint media engine and associated network and security rules Teams calls depend on. With SlimCore, MsTeamsVdi.exe on the user's device makes all the TCP and UDP connections for signalling and media, while outgoing screen sharing on Omnissa is sent from the virtual machine. Firewall, DNS and proxy rules on both the endpoint network and the virtual-machine network now matter, and locked-down Windows devices must allow a Microsoft MSIX package to install.
 
 Because the policy allows the new optimisation by default and the plugin ships with current Horizon clients, expect users to move to SlimCore as their Horizon client and Teams versions reach the minimums, without anyone opting them in. Tenants that want a pilot first need a Teams VDI policy with the setting disabled, applied with PowerShell, before clients are upgraded.
 
@@ -129,7 +139,7 @@ Because the policy allows the new optimisation by default and the plugin ships w
 - The SlimCore MSIX packages install without admin rights. Policies such as BlockNonAdminUserInstall, AppLocker or App Control for Business can block them; Learn documents an allow-list policy for the packages (see the controls table).
 
 **Autonomy & actions**
-- No change: the media engine acts only when a user makes or joins a call or meeting.
+- Teams starts the endpoint media engine during optimisation; MsTeamsVdi.exe can recreate its profile folders and download user-specific configuration.
 
 **Change & support**
 - Horizon's own Teams optimisation settings do not govern the new mode: Learn says "the VDI Partner's policy engines don't control the new optimization mode". The Teams VDI policy does.
@@ -195,7 +205,7 @@ The allow-list policy for the SlimCore packages needs the Windows updates Learn 
 - Will Microsoft add the Teams VDI policy to the Teams admin center?
 
 <!-- rationale
-risk: Medium. Call media and signalling move from the virtual machine to a media engine installed silently on the user's Windows device, so endpoint firewalls, app-install policies and Conditional Access location rules now decide whether calls work.
+risk: Medium. SlimCore handles call media and signalling on the user endpoint, while Omnissa outgoing screen sharing runs on the virtual machine, so network, app-install and Conditional Access rules need review.
 cost: Low. The optimisation is part of the Teams desktop client, which the Teams service description makes available on all supported plans; the cost is admin time for clients, network rules and testing.
 impact: Medium. Users who run Teams in Omnissa Horizon desktops from Windows devices notice it: a different media engine, new features and new failure modes. Other Teams users are unaffected.
 -->
@@ -203,11 +213,7 @@ impact: Medium. Users who run Teams in Omnissa Horizon desktops from Windows dev
 <!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
 Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Risk assessment: Autonomy & actions / behaviour: The media engine acts only when a user makes or joins a call or meeting. | Found: Start Teams.; The VDI Client app spawns a new process called MsTeamsVdi.exe; If these AppData folders are purged after a user signs out ... MsTeamsVdi.exe recreates them and downloads the user-specific configuration | Fix: Remove 'No change: the media engine acts only when a user makes or joins a call or meeting.' Alternatively replace it with 'Teams starts the endpoint media engine during optimisation; MsTeamsVdi.exe can recreate its profile folders and download user-specific configuration.' Source: https://learn.microsoft.com/microsoftteams/vdi-2#network-architecture and #slimcore-user-profile-on-the-endpoint. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-- [unsupported, major] rationale: risk; Why it matters / behaviour: This change moves call media and signalling from the virtual machine to the user's device, implying both previously ran in the VM. | Found: Searched: 'Teams VDI WebRTC optimization media processed local endpoint not virtual machine'; 'Teams WebRTC signaling virtual machine'. Read vdi-2, Teams VDI requirements and teams-on-avd excerpts; no Omnissa passage establishes both previously ran in the VM. | Fix: Replace the risk rationale with 'Medium. SlimCore handles call media and signalling on the user endpoint, while Omnissa outgoing screen sharing runs on the virtual machine, so network, app-install and Conditional Access rules need review.' Replace 'This moves the network and security boundary for Teams calls' with 'This changes which endpoint media engine and associated network and security rules Teams calls depend on.' Source: https://learn.microsoft.com/microsoftteams/vdi-2.
+- [contradicted, blocker] Governance controls / applicability: AppLocker and App Control for Business need their own exception for the Host and Framework packages. | Found: For App Control for Business and AppLocker, make sure there's no blocking configuration or policy, or add an exception for SlimCore MSIX packages (Host and Framework) | Fix: Replace 'AppLocker and App Control for Business need their own exception for the Host and Framework packages' with 'Ensure AppLocker and App Control for Business do not block the SlimCore Host and Framework packages; add an exception if a blocking policy requires one.' Microsoft gives the alternatives at https://learn.microsoft.com/microsoftteams/vdi-2. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] What's changing / behaviour: The new optimisation adds user-uploaded backgrounds that WebRTC optimisation lacks. | Found: | User-uploaded background effect | Yes ^2^ | No |; If you join a meeting as a guest, this feature isn't supported. | Fix: Qualify 'user-uploaded backgrounds' with '(not supported when joining a meeting as a guest)', as stated at https://learn.microsoft.com/microsoftteams/vdi-2#feature-list-with-the-new-optimization. | Source: https://learn.microsoft.com/microsoftteams/vdi-2
-- [supported, minor] Scope: Platforms / record: Omnissa Mac support is a separate roadmap item. | Found: 580870: Microsoft Teams: New VDI solution for Omnissa on Mac. This feature allows Mac endpoints to optimize Microsoft Teams in VDI environments with the new SlimCore-based media engine | Fix: Add https://www.microsoft.com/microsoft-365/roadmap?id=580870 to sources for the sentence about the separate Omnissa Mac roadmap item.
-- [supported, minor] Governance controls / applicability: Conditional Access location rules are configured in Microsoft Entra, not Teams. | Found: Locations are in the Microsoft Entra admin center under Entra ID > Conditional Access > Named locations. | Fix: Add https://learn.microsoft.com/entra/identity/conditional-access/concept-assignment-network to sources for the statement that Conditional Access location rules are configured in Microsoft Entra. | Source: https://learn.microsoft.com/entra/identity/conditional-access/concept-assignment-network
-- [contradicted, minor] Governance guidance; Governance controls / consistency: All controls the governance checklist asks administrators to configure, review or monitor are represented in the controls table. | Found: Checklist: 'Ask network teams to allow ... endpoint IDs'; 'Conditional Access uses strict location enforcement'; 'Watch outgoing screen sharing ... Teams admin center ... Call Quality Dashboard'. Table: VDI optimisation, assignment, non-optimised calls and package installs only. | Fix: The checklist's network/firewall rules, Conditional Access location review and Teams admin center/CQD monitoring have no corresponding control rows. Record this as a checklist/table coverage gap; do not add unverified rows during correction.
+- [contradicted, minor] Governance guidance: Before rollout; Governance controls / consistency: The network access controls the checklist asks administrators to change are represented in the controls table. | Found: Ask network teams to allow Microsoft 365 endpoint IDs 11, 12, 47, 127 and 184 from user devices, and IDs 11 and 12 from the Horizon virtual machines for screen sharing. The table contains VDI policy and package-installation controls, but no network-access row. | Fix: The Before rollout step asking network teams to allow endpoint IDs has no corresponding controls-table row. Remove that checklist bullet; keep the verified endpoint requirements in Risk assessment: Change & support. Do not add a control row.
 -->

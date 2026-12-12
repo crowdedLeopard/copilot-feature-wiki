@@ -40,11 +40,11 @@ sources:
   - title: "Create and configure retention policies"
     url: "https://learn.microsoft.com/purview/create-retention-policies"
     kind: "learn"
+  - title: "New-RetentionComplianceRule"
+    url: "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancerule"
+    kind: "learn"
   - title: "Whether Chat Notes is available in Teams chats for the tenant (PowerShell)"
     url: "https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration"
-    kind: "learn"
-  - title: "How long Chat Notes content is retained or deleted (PowerShell)"
-    url: "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy"
     kind: "learn"
 videos: []
 related: ["microsoft-teams-loop-meeting-notes-stored-in-the-meeting-organizer-s-onedrive","ediscovery","microsoft-teams-meeting-notes-now-available-for-instant-meetings"]
@@ -69,13 +69,13 @@ controls:
     scope: "tenant"
     ui:
       surface: "Microsoft Purview portal"
-      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Choose locations > SharePoint classic and communication sites"
+      path: "Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both"
       docs: "https://learn.microsoft.com/purview/create-retention-policies"
     api:
       kind: "powershell"
-      call: "New-RetentionCompliancePolicy -Name <policy name> -SharePointLocation All"
-      docs: "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy"
-    note: "Chat Notes are included in SharePoint classic and communication sites. A policy also needs a rule from New-RetentionComplianceRule. Scope to container URLs with include or exclude."
+      call: "New-RetentionComplianceRule -Name <rule name> -Policy <policy name> -RetentionDuration <days> -RetentionComplianceAction <action>"
+      docs: "https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancerule"
+    note: "Chat Notes are included in SharePoint classic and communication sites. Add the rule to an existing policy covering the Chat Notes containers. RetentionDuration is in days; RetentionComplianceAction accepts Delete, Keep or KeepAndDelete."
 confidence: "high"
 created: "2026-12-12"
 updated: "2026-12-12"
@@ -85,19 +85,23 @@ changes:
     note: "New briefing: Chat Notes is on by default; covers the tenant-wide Messaging Notes switch, SharePoint Embedded storage, retention and eDiscovery."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 3 of 68 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the retention row: the command is now New-RetentionComplianceRule, which sets duration and action, and the Purview path reaches the retain-or-delete page; removed checklist steps for controls not in the table."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 73 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 68
-  confirmed: 65
+  claims: 73
+  confirmed: 73
   unconfirmed: 0
-  contradicted: 3
-  attempts: 1
-  hash: "a7afb20a804284f88a48b1ab32a2fb4a"
+  contradicted: 0
+  attempts: 0
+  hash: "3195d5a75b70594977232a337795a8d4"
 ---
 
 ## What's changing
@@ -156,12 +160,9 @@ If nobody acts, the feature is already on for every chat. The decision to take i
 
 ### At rollout
 - Set **Messaging Notes** in the Teams admin center, or run `Set-CsTeamsMessagingConfiguration -MessagingNotes Disabled` if the decision is to turn it off.
-- Record the `IC3_TeamsContainerType_` container URLs from **Active containers** in the SharePoint admin center, for use in retention includes or excludes and in eDiscovery searches.
 - Brief users that people added to a chat can read its whole note, and that the note is deleted when everyone leaves the chat.
 
 ### After rollout
-- Review the number of `IC3_TeamsContainerType_` containers in **Active containers** as an indicator of uptake and storage growth.
-- Add Chat Notes container URLs to eDiscovery holds where a chat is part of a matter.
 - Watch Message center and the Chat Notes admin page for per-user controls or changes to guest access.
 
 ## Governance controls
@@ -173,7 +174,7 @@ If nobody acts, the feature is already on for every chat. The decision to take i
 <tbody>
 <tr><td data-label="Control"><strong>Whether Chat Notes is available in Teams chats for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">On by default. Applies to the whole tenant; possible values are Enabled and Disabled.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Messaging › Messaging Settings › Notes › Messaging Notes <a href="https://learn.microsoft.com/microsoft-365/loop/chat-notes-in-microsoft-teams-for-admins" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-CsTeamsMessagingConfiguration -MessagingNotes Disabled</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/set-csteamsmessagingconfiguration" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users or groups can use Chat Notes</strong><br><small>User</small><br><small class="controls__note">Microsoft states Chat Notes can't be turned on for only a subset of users.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>How long Chat Notes content is retained or deleted</strong><br><small>Tenant</small><br><small class="controls__note">Chat Notes are included in SharePoint classic and communication sites. A policy also needs a rule from New-RetentionComplianceRule. Scope to container URLs with include or exclude.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Static › Choose locations › SharePoint classic and communication sites <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionCompliancePolicy -Name &lt;policy name&gt; -SharePointLocation All</code> <a href="https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>How long Chat Notes content is retained or deleted</strong><br><small>Tenant</small><br><small class="controls__note">Chat Notes are included in SharePoint classic and communication sites. Add the rule to an existing policy covering the Chat Notes containers. RetentionDuration is in days; RetentionComplianceAction accepts Delete, Keep or KeepAndDelete.</small></td><td data-label="Admin UI"><strong>Microsoft Purview portal</strong><br>Solutions › Data Lifecycle Management › Policies › Retention policies › New retention policy › Static › Choose locations › SharePoint classic and communication sites › Decide if you want to retain content, delete it, or both <a href="https://learn.microsoft.com/purview/create-retention-policies" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>New-RetentionComplianceRule -Name &lt;rule name&gt; -Policy &lt;policy name&gt; -RetentionDuration &lt;days&gt; -RetentionComplianceAction &lt;action&gt;</code> <a href="https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancerule" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -197,12 +198,8 @@ cost: Low. Microsoft's Loop requirements page lists a OneDrive or SharePoint lic
 impact: High. It is on by default for the tenant and appears in every 1:1 and group chat in Teams on desktop.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[2].api; Governance controls table / command: New-RetentionCompliancePolicy -Name <policy name> -SharePointLocation All sets how long Chat Notes content is retained or deleted. | Found: Policies are not valid until a rule is added (for retention policies) or a label is added (for retention label policies). | Fix: Replace controls[2].api.call and the rendered call with 'New-RetentionComplianceRule -Policy <policy name> -RetentionDuration <days> -RetentionComplianceAction <action>' and its docs URL with https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancerule. Replace the rule sentence in the note with 'Add the rule to an existing policy covering the Chat Notes containers. RetentionDuration is in days; RetentionComplianceAction accepts Delete, Keep or KeepAndDelete.' The rule reference documents these parameters; the current command only creates the policy and its location scope. | Source: https://learn.microsoft.com/powershell/module/exchange/new-retentioncompliancepolicy
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview route opens a static retention policy wizard and selects SharePoint classic and communication sites. | Found: If you chose Static: On the Choose locations page, toggle on or off any of the locations except the locations for Teams and Viva Engage. | Fix: The route correctly reaches the location selection but stops before the row's duration/action settings. Extend controls[2].ui.path and the rendered route to 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both'. The cited page documents that next wizard page. | Source: https://learn.microsoft.com/purview/create-retention-policies
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist instructs administrators to add Chat Notes containers to eDiscovery holds, but the controls table has no eDiscovery row. | Found: Add Chat Notes container URLs to eDiscovery holds where a chat is part of a matter. / The table covers tenant availability, user/group availability and retention only. | Fix: Remove the checklist bullet 'Add Chat Notes container URLs to eDiscovery holds where a chat is part of a matter.' It directs the reader to configure a control absent from the table; the supported eDiscovery explanation elsewhere can remain.
-- [contradicted, minor] Governance guidance: At rollout, After rollout; Governance controls table / consistency: The checklist instructs administrators to inventory and monitor Active containers, but the controls table has no container-inventory row. | Found: Record the IC3_TeamsContainerType_ container URLs from Active containers / Review the number of IC3_TeamsContainerType_ containers in Active containers / The table has no container-inventory row. | Fix: Remove the two checklist bullets beginning 'Record the IC3_TeamsContainerType_ container URLs' and 'Review the number of IC3_TeamsContainerType_ containers'. They instruct inventory and monitoring of a surface absent from the controls table; the supported container-location explanation in Scope can remain.
+- [supported, minor] controls[2].ui; Governance controls table / admin-path: The printed Purview route reaches a static SharePoint retention policy's retain-or-delete configuration. | Found: For the Choose the type of retention policy to create page, select Adaptive or Static If you chose Static: On the Choose locations page For Decide if you want to retain content, delete it, or both page, specify the configuration options | Fix: In controls[2].ui.path and the rendered table, expand the omitted wizard page headings: 'Solutions > Data Lifecycle Management > Policies > Retention policies > New retention policy > Assign admin units > Full directory > Choose the type of retention policy to create > Static > Choose locations > SharePoint classic and communication sites > Decide if you want to retain content, delete it, or both'. The Assign admin units page keeps the default Full directory. See https://learn.microsoft.com/purview/create-retention-policies. | Source: https://learn.microsoft.com/purview/create-retention-policies
 -->

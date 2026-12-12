@@ -40,6 +40,9 @@ sources:
   - title: "Overview of AI in Microsoft Teams for IT admins"
     url: "https://learn.microsoft.com/microsoftteams/copilot-ai-agents-overview"
     kind: "learn"
+  - title: "Share a cloud flow"
+    url: "https://learn.microsoft.com/power-automate/create-team-flows"
+    kind: "learn"
   - title: "Whether the Workflows app is allowed or blocked for the organisation (Teams admin center)"
     url: "https://learn.microsoft.com/microsoftteams/manage-apps"
     kind: "learn"
@@ -89,7 +92,7 @@ controls:
     scope: "environment"
     ui:
       surface: "Power Platform admin center"
-      path: "Security > Settings > Data and privacy > Data policy > + New Policy > Pre-built connectors > connectors > Move to Business"
+      path: "Security > Settings > Data and privacy > Data policy > + New Policy > Policy name > Pre-built connectors > Assign connectors > connectors > Move to Business"
       docs: "https://learn.microsoft.com/power-platform/admin/prevent-data-loss"
     api:
       kind: "powershell"
@@ -109,19 +112,23 @@ changes:
     note: "Corrected the app availability timing (up to six days in rare cases), the roles needed for tenant- and environment-level data policies, and the data policy admin path."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 60 statements contradicted, 3 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected connection statements to 'configured connections', removed unsupported claims about saving and runtime behaviour, reworded the spending-control absence, and added the data policy wizard pages to the admin path."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 58 statements confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 60
-  confirmed: 56
-  unconfirmed: 3
-  contradicted: 1
-  attempts: 2
-  hash: "8af10464698d51aead913c1de9a86434"
+  claims: 58
+  confirmed: 58
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "c3076d568331e3d69df880b9ff7a650a"
 ---
 
 ## What's changing
@@ -136,21 +143,21 @@ The roadmap record lists the item as **In development**, with a target of Februa
 
 ## Why it matters
 
-Describing a workflow in plain language lowers the bar for building one, so expect more workflows in the default environment, built by people who are not Power Platform makers and who may accept steps they did not write. Each workflow acts through the connections its builder signs in with, so the data policy on the default environment decides which services one workflow may join together. Makers whose own path to natural-language flow building in the Power Automate portal was retired in November 2026 may move to the Workflows app for it.
+Describing a workflow in plain language lowers the bar for building one, so expect more workflows in the default environment, built by people who are not Power Platform makers and who may accept steps they did not write. Workflows act through their configured connections, so the data policy on the default environment decides which services one workflow may join together. Makers whose own path to natural-language flow building in the Power Automate portal was retired in November 2026 may move to the Workflows app for it.
 
 Microsoft has not stated whether the capability will be on for all Workflows app users on arrival. No source says existing workflows change. Tenants that already govern the Workflows app and the default environment's data policy have the controls that apply to what gets built; what they cannot yet govern separately is the AI drafting itself.
 
 ## Risk assessment
 
 **Data exposure**
-- A drafted workflow can read from one service and write to another under the builder's connections. The data policy on the default environment decides which connectors can share data in one flow; connectors in the Business group cannot share data with connectors in other groups.
+- A drafted workflow can read from one service and write to another under configured connections. The data policy on the default environment decides which connectors can share data in one flow; connectors in the Business group cannot share data with connectors in other groups.
 - Where the plain-language description is processed, and whether it is stored, is not yet documented for this feature.
 
 **Security & identity**
 - Teams exchanges a token with the Power Automate service when users open flows. Microsoft's page says Conditional Access requirements must be consistent between Teams and Power Automate, or users see an authentication error when they view or run flows from Teams.
 
 **Autonomy & actions**
-- The roadmap says users review and refine the AI-drafted steps, so a person still decides what is saved. Once saved, the workflow runs like any other flow. Microsoft has not documented whether the drafting can propose premium connectors or actions the builder is not licensed for.
+- The roadmap says users review and refine the AI-drafted steps. Microsoft has not documented whether the drafting can propose premium connectors or actions the builder is not licensed for.
 
 **Change & support**
 - Expect questions from users whose drafted workflow fails a data policy check or needs a premium connector, and from users who relied on the retired **Describe it to design it** option in Power Automate.
@@ -159,7 +166,7 @@ Microsoft has not stated whether the capability will be on for all Workflows app
 
 Microsoft's page [Use flows in Microsoft Teams](https://learn.microsoft.com/power-automate/teams/overview) states: "There are no additional licensing requirements when you use Power Automate with Microsoft Teams." The [Power Automate licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs) says Office 365 licences include automated, scheduled and button cloud flows and standard connectors, with premium connectors "Only in Dataverse for Teams environments"; workflows built in the Workflows app are created in the default environment, so the Office 365 rights do not extend to a premium connector in a drafted workflow.
 
-With no meter documented for the drafting, there is no spending setting to configure for it. Indirect costs are support time and any premium licences users request for the workflows they build. A licence, meter or AI credit consumption specific to natural-language building is not yet published.
+No meter or spending control specific to this drafting experience is documented at the time of writing (December 2026). Indirect costs are support time and any premium licences users request for the workflows they build. A licence, meter or AI credit consumption specific to natural-language building is not yet published.
 
 ## Scope
 
@@ -195,7 +202,7 @@ With no meter documented for the drafting, there is no spending setting to confi
 <tr><td data-label="Control"><strong>Separate switch for natural-language building in the Workflows app</strong><br><small>Tenant</small><br><small class="controls__note">Not documented as of December 2026. Use the Workflows app and data policy controls below.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 <tr><td data-label="Control"><strong>Whether the Workflows app is allowed or blocked for the organisation</strong><br><small>App</small><br><small class="controls__note">Requires the Teams Administrator role. Acts on the whole Workflows app, not on natural-language building.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Allow or Block <a href="https://learn.microsoft.com/microsoftteams/manage-apps" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app-id&gt; -IsBlocked &lt;Boolean&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Which users and groups can use the Workflows app (Everyone, Specific users or groups, No one)</strong><br><small>User</small><br><small class="controls__note">Availability changes take up to 24 hours to take effect; in rare cases, they might take up to six days to appear in the client.</small></td><td data-label="Admin UI"><strong>Teams admin center</strong><br>Teams apps › Manage apps › app › Users and groups › Select to manage who this app is installed for or available to in your organization › Availability › Edit availability › Available to <a href="https://learn.microsoft.com/microsoftteams/app-centric-management" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Update-M365TeamsApp -Id &lt;app id&gt; -AppAssignmentType Everyone</code> <a href="https://learn.microsoft.com/powershell/module/microsoftteams/update-m365teamsapp" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Which connectors workflows in the default environment may use and combine (data policy groups)</strong><br><small>Environment</small><br><small class="controls__note">Applies to Power Automate makers in the environments in the policy's scope, including the default environment where Workflows app flows are created.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Pre-built connectors › connectors › Move to Business <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorToBusinessDataGroup -PolicyName &lt;policy name&gt; -ConnectorName &lt;connector name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Which connectors workflows in the default environment may use and combine (data policy groups)</strong><br><small>Environment</small><br><small class="controls__note">Applies to Power Automate makers in the environments in the policy's scope, including the default environment where Workflows app flows are created.</small></td><td data-label="Admin UI"><strong>Power Platform admin center</strong><br>Security › Settings › Data and privacy › Data policy › + New Policy › Policy name › Pre-built connectors › Assign connectors › connectors › Move to Business <a href="https://learn.microsoft.com/power-platform/admin/prevent-data-loss" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-ConnectorToBusinessDataGroup -PolicyName &lt;policy name&gt; -ConnectorName &lt;connector name&gt;</code> <a href="https://learn.microsoft.com/powershell/module/microsoft.powerapps.administration.powershell/add-connectortobusinessdatagroup" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
 
@@ -209,18 +216,7 @@ Microsoft Learn documents no setting, in the Teams admin center or in PowerShell
 - Can the drafting propose premium connectors, and does it warn when a step would break the default environment's data policy?
 
 <!-- rationale
-risk: Medium. AI will draft steps that run under the builder's own connections in the default environment; the data policy on that environment and the Workflows app controls cover the result, but how the AI drafting is processed and governed is not yet documented.
+risk: Medium. AI will draft steps that run under configured connections in the default environment; the data policy on that environment and the Workflows app controls cover the result, but how the AI drafting is processed and governed is not yet documented.
 cost: Low. Microsoft Learn states there are no additional licensing requirements when you use Power Automate with Teams; whether the AI drafting carries any licence or meter of its own is not yet published.
 impact: Medium. Noticed by people who build their own workflows in the Teams Workflows app, and by the admins and help desk who support the flows they create.
--->
-
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
-The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters; Risk assessment: Data exposure; rationale: risk / behaviour: Each workflow acts through the connections its builder signs in with. | Found: As an owner, you can specify whether run-only users need to provide their own connections or you can use a connection already defined in the flow. | Fix: Replace the universal builder-identity statement with 'Workflows act through their configured connections.' In Data exposure and the risk rationale, replace 'the builder's connections' and 'the builder's own connections' with 'configured connections'. Cite https://learn.microsoft.com/power-automate/create-team-flows. | Source: https://learn.microsoft.com/power-automate/create-team-flows
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: A person decides what is saved in the new AI-drafting experience. | Found: Searched: "Teams Workflows" "natural language" "save" "review". Read roadmap, Create flows in Microsoft Teams and Workflows agent FAQ. The roadmap promises review and refinement, but does not specify a saving or approval mechanism for this feature. | Fix: Remove ', so a person still decides what is saved'; retain 'The roadmap says users review and refine the AI-drafted steps.'
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The created workflow is an ordinary Power Automate flow at runtime. | Found: Searched: Teams Workflows natural language describe workflow from scratch AI premium connectors designer existing workflows. Read roadmap, Create flows in Microsoft Teams and Use flows in Microsoft Teams; no runtime behaviour is stated for this new drafting experience. | Fix: Remove 'Once saved, the workflow runs like any other flow.' The roadmap describes drafting, review and refinement, not the resulting workflow's runtime behaviour.
-- [unsupported, blocker] Cost and licensing / absence: Because no drafting meter is documented, there is no spending setting to configure for it. | Found: Searched: "Teams Workflows" "natural language" "spending" "meter". Read Power Automate licensing FAQ, Use flows in Microsoft Teams and Teams AI overview. None states that this feature has no spending setting; an unpublished meter does not establish that. | Fix: Replace 'With no meter documented for the drafting, there is no spending setting to configure for it' with 'No meter or spending control specific to this drafting experience is documented at the time of writing (December 2026).'
-These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].ui; Governance controls table / admin-path: The printed Power Platform Security > Settings > Data and privacy > Data policy > + New Policy route reaches connector classification and Move to Business. | Found: In the Pre-built connectors page, review the various attributes and settings you can make on the Assign connectors screen. Select one or more pre-built connectors. | Fix: Include the passed-through wizard page and screen headings: Power Platform admin center > Security > Settings > Data and privacy > Data policy > + New Policy > Policy name > Pre-built connectors > Assign connectors > connectors > Move to Business. Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss. | Source: https://learn.microsoft.com/power-platform/admin/prevent-data-loss
 -->

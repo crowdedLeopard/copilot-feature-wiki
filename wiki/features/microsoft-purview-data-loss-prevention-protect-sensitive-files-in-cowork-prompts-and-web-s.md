@@ -89,19 +89,23 @@ changes:
     note: "Corrected: no longer says the planned web-search protection for files relies on today's E5 Performing Web Searches action; licensing model set to per-user; checklist steps without a control row removed."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 71 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected: Why it matters no longer says tenants without a Copilot DLP policy have no file protection at all; it now says not to assume the planned file checks cover users outside a policy's scope."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 75 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 71
-  confirmed: 70
+  claims: 75
+  confirmed: 75
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "bd4a79c2e67e0867fa2000744d4e30de"
+  contradicted: 0
+  attempts: 0
+  hash: "6a747723187255f82c8d0d840f7aca53"
 ---
 
 ## What's changing
@@ -118,7 +122,7 @@ The roadmap status is In development, with preview targeted for January CY2027 a
 
 Today a user can drop a spreadsheet of customer card numbers into a Cowork prompt and no DLP policy reads it, even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant. This change closes that gap with the SITs already chosen for Copilot policies, so the quality of those policies decides what gets blocked: a broad SIT that is tolerable on short prompts may block many everyday files.
 
-Microsoft has not stated whether existing Copilot DLP policies start evaluating files automatically when this arrives, or whether an administrator must opt in. The roadmap's wording that existing setup is reused suggests existing rules will matter, so expect user-facing blocks and help desk questions if broad rules are in place, and expect no file protection at all in tenants with no Copilot DLP policy.
+Microsoft has not stated whether existing Copilot DLP policies start evaluating files automatically when this arrives, or whether an administrator must opt in. The roadmap's wording that existing setup is reused suggests existing rules will matter, so expect user-facing blocks and help desk questions if broad rules are in place, and do not assume the planned Copilot DLP file checks protect users outside the scope of a Copilot DLP policy.
 
 ## Risk assessment
 
@@ -198,8 +202,8 @@ cost: Low. The known cost is admin time to review Copilot DLP policies and their
 impact: Medium. Cowork users in tenants with Copilot DLP policies notice when a file they upload or attach is blocked; compliance teams see new matches in audit and Activity explorer.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: second paragraph / applicability: Tenants with no Copilot DLP policy have no file protection at all. | Found: AI apps that Microsoft Purview support use existing controls to ensure that data stored in your tenant is never returned to the user or used by a large language model (LLM) if the user doesn't have access to that data. | Fix: Replace 'and expect no file protection at all in tenants with no Copilot DLP policy' with 'and do not assume the planned Copilot DLP file checks protect users outside the scope of a Copilot DLP policy'. This narrows the warning to this feature without denying the existing access and encryption protections documented at https://learn.microsoft.com/purview/ai-copilot-cowork. | Source: https://learn.microsoft.com/purview/ai-copilot-cowork
+These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
+- [supported, minor] What's changing; Why it matters: first sentence; Risk assessment: Data exposure; rationale: risk / behaviour: Today's Copilot DLP documentation says uploaded prompt file contents are not scanned; Why it matters describes this as no DLP policy reading the spreadsheet. | Found: DLP can't scan the contents of files that you upload directly into prompts, so evaluation of the uploaded file for sensitive data doesn't occur. | Fix: Replace the first sentence of Why it matters with: "Today, Copilot-location DLP does not scan a spreadsheet of customer card numbers uploaded into a Cowork prompt, even where the same numbers typed into the prompt would be blocked by the prompt-text protection, which Learn marks as preview and rolling out; check availability in the tenant." This limits the claim to the documented prompt-processing gap rather than suggesting that no other DLP protection can inspect an upload. | Source: https://learn.microsoft.com/purview/dlp-microsoft365-copilot-location-learn-about
 -->

@@ -67,6 +67,9 @@ sources:
   - title: "Microsoft Work IQ general availability: release details and features (June 16, 2026)"
     url: "https://www.microsoft.com/licensing/news/work-iq-general-availability"
     kind: "blog"
+  - title: "Work IQ in Copilot Studio (Microsoft Copilot)"
+    url: "https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq"
+    kind: "learn"
 videos: []
 related: ["work-iq","m365-copilot-work-iq-apis-remote-mcp-server-support","user-profiles","spending-policies","m365-copilot-work-iq-apis-pay-as-you-go-usage"]
 controls:
@@ -77,23 +80,23 @@ controls:
       path: "Agents > Tools > Work IQ MCP > Policy"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
     api: null
-    note: "Tenant-wide on/off only in the initial release; changes can take up to 24 hours to apply."
+    note: "Initial policy controls are tenant-scoped; per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial surface. Changes can take up to 24 hours to apply."
   - governs: "Monthly policy and per-user Copilot Credit limits for users already covered by a Work IQ API spending policy"
     scope: "group"
     ui:
       surface: "Microsoft 365 admin center"
-      path: "Copilot > Cost Management > Configuration > Add spending policy"
+      path: "Copilot > Cost Management > Configuration > spending policy > Spending limits"
       docs: "https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits"
     api:
       kind: "graph"
       call: "PATCH /beta/copilot/costManagement/spendingPolicies/{id}"
       docs: "https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update"
-    note: "In the wizard, select the agents and services and set limits. The request body sets periodLimit and perUserLimit. Beta API. This operation updates limits on an existing policy; it does not select users or services."
+    note: "Select the existing policy and edit Spending limits. The request body sets periodLimit and perUserLimit. Beta API. This operation updates limits on an existing policy; it does not select users or services."
   - governs: "Blocking the /people profile paths separately from the rest of Work IQ MCP"
     scope: "tenant"
     ui: null
     api: null
-    note: "The Work IQ MCP policy evaluates resource paths, but only a tenant-wide on/off state is documented for administrators."
+    note: "Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths."
 confidence: "medium"
 created: "2026-12-12"
 updated: "2026-12-12"
@@ -107,19 +110,23 @@ changes:
     note: "Corrected: spending-policy API row narrowed to limits on existing policies; consent wording now names WorkIQAgent.Ask; profile-access comparison reworded; added the published Work IQ Tool API rate."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 62 statements contradicted, 0 unconfirmed; taken offline until corrected"
-version: 2
+  - date: "2026-12-12"
+    note: "Corrected: the Work IQ MCP policy is no longer described as on/off only; the gap is narrowed to blocking the three people paths. The spending-limit path now edits an existing policy; noted Copilot Studio's write-operations default."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 62 statements not yet confirmed"
+version: 3
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 2
+  version: 3
   model: "gpt-6.1-sol"
   engine: "copilot"
   claims: 62
-  confirmed: 61
+  confirmed: 60
   unconfirmed: 0
-  contradicted: 1
-  attempts: 2
-  hash: "e0b23b521d430461a66c7c2b54d18026"
+  contradicted: 2
+  attempts: 0
+  hash: "32ee196a1bfb6495ecd336cb89cb20c5"
 ---
 
 ## What's changing
@@ -147,7 +154,7 @@ Microsoft has not stated what happens on arrival. Plan on the basis that agents 
 - Work IQ MCP authenticates with Microsoft Entra ID and runs with the signed-in user's permissions. WorkIQ.Read and WorkIQ.Act require administrator consent; other Work IQ operations can use different permissions, including WorkIQAgent.Ask.
 
 **Autonomy & actions**
-- The new paths are reads. The Work IQ MCP default policy blocks mutation operations, which does not apply to reads; its documented guardrails include bounding collection reads to reduce large-scale data extraction risk.
+- The new paths are reads. The Work IQ MCP default policy blocks mutation operations, which does not apply to reads; its documented guardrails include bounding collection reads to reduce large-scale data extraction risk. The [Copilot Studio Work IQ page](https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features) separately says write operations are on by default, subject to organisational permissions and policies.
 
 **Change & support**
 - Agents that start using the new paths may give answers drawn from profile fields users did not expect, such as skills or HR attributes. Expect questions about why an agent knows a detail and how to correct it.
@@ -191,13 +198,13 @@ Microsoft has not stated what happens on arrival. Plan on the basis that agents 
 <table class="controls">
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
-<tr><td data-label="Control"><strong>Whether the Work IQ MCP policy layer is on for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Tenant-wide on/off only in the initial release; changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
-<tr><td data-label="Control"><strong>Monthly policy and per-user Copilot Credit limits for users already covered by a Work IQ API spending policy</strong><br><small>Group</small><br><small class="controls__note">In the wizard, select the agents and services and set limits. The request body sets periodLimit and perUserLimit. Beta API. This operation updates limits on an existing policy; it does not select users or services.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › Add spending policy <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Blocking the /people profile paths separately from the rest of Work IQ MCP</strong><br><small>Tenant</small><br><small class="controls__note">The Work IQ MCP policy evaluates resource paths, but only a tenant-wide on/off state is documented for administrators.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Whether the Work IQ MCP policy layer is on for the tenant</strong><br><small>Tenant</small><br><small class="controls__note">Initial policy controls are tenant-scoped; per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial surface. Changes can take up to 24 hours to apply.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Agents › Tools › Work IQ MCP › Policy <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
+<tr><td data-label="Control"><strong>Monthly policy and per-user Copilot Credit limits for users already covered by a Work IQ API spending policy</strong><br><small>Group</small><br><small class="controls__note">Select the existing policy and edit Spending limits. The request body sets periodLimit and perUserLimit. Beta API. This operation updates limits on an existing policy; it does not select users or services.</small></td><td data-label="Admin UI"><strong>Microsoft 365 admin center</strong><br>Copilot › Cost Management › Configuration › spending policy › Spending limits <a href="https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>Microsoft Graph</strong><br><code>PATCH /beta/copilot/costManagement/spendingPolicies/{id}</code> <a href="https://learn.microsoft.com/microsoft-365/copilot/extensibility/api/admin-settings/cost-management/spendingpolicy-update" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Blocking the /people profile paths separately from the rest of Work IQ MCP</strong><br><small>Tenant</small><br><small class="controls__note">Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><em class="controls__gap">Not yet documented</em></td></tr>
 </tbody>
 </table>
 
-The Work IQ MCP policy is tenant-wide in its initial release: Learn says per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial control surface. It evaluates the resource path of each request, including people resource paths, but the admin center documents only an on/off state, so a setting that blocks the `/people` paths alone is not documented. Policy never grants access beyond what the signed-in user can already reach.
+Initial policy controls are tenant-scoped; per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial surface. The policy evaluates the resource path of each request, including people resource paths, but Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths. Policy never grants access beyond what the signed-in user can already reach.
 
 Spending policies govern credits, not data: to stop a group's direct Work IQ API usage, exclude Work IQ API from every applicable spending policy, including the default policy; excluding it from one policy does not exclude it from others. WorkIQ.Read and WorkIQ.Act require administrator consent; other Work IQ operations can use different permissions, including WorkIQAgent.Ask. See [App consent](/concepts/app-consent/). Profile card visibility settings do not govern what Work IQ returns.
 
@@ -210,16 +217,14 @@ Spending policies govern credits, not data: to stop a group's direct Work IQ API
 - Where do the logged Work IQ tool invocations appear for audit, and do they record which profile was looked up?
 
 <!-- rationale
-risk: Medium. Agents can look up any colleague's full profile by email or object ID; access is limited to what the signed-in user may see, but the documented Work IQ MCP policy control is a tenant-wide on or off.
+risk: Medium. Agents can look up any colleague's full profile by email or object ID; access is limited to what the signed-in user may see, but Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths.
 cost: Variable. Work IQ API usage, including the remote MCP server, is billed in Copilot Credits through usage-based billing; Microsoft publishes a general Work IQ Tool API rate of 0.1 Copilot Credits per API call, but no billing documentation specific to the people paths.
 impact: Medium. Makers and users of agents and coding assistants connected to Work IQ MCP notice richer people answers; other users see no change.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] controls[0].note; controls[2].note; Governance controls; rationale: risk / applicability: Tenant-wide policy on/off is the only documented administrator control in the initial Work IQ MCP release. | Found: Administrators can enable supported mutation scenarios through tenant policy in the Microsoft 365 admin center when those capabilities are needed. ... Administrators can use policy to support scenarios such as: ... Block access to sensitive resource paths. | Fix: Remove 'only' and the claim that the policy is limited to on/off in both control notes, Governance controls and the risk rationale. Replace that limitation with: 'Initial policy controls are tenant-scoped; per-user, per-app, per-agent and scenario-specific policy templates are not part of the initial surface.' Keep only the narrower gap: 'Microsoft has not documented a UI setting or API operation specifically for blocking these three new people paths.' | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] Risk assessment: Autonomy & actions / default: The default Work IQ MCP policy blocks mutation operations, not read operations as a class. | Found: By default, mutation operations aren't allowed for safety. This restriction includes create, update, delete, and action requests that modify data, such as sending email. | Fix: Retain the MCP policy statement but add: 'The Copilot Studio Work IQ page separately says write operations are on by default, subject to organisational permissions and policies.' Cite https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/add-work-iq#work-iq-key-features for that differing description. | Source: https://learn.microsoft.com/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp
-- [supported, minor] controls[1].ui / admin-path: Microsoft 365 admin center > Copilot > Cost Management > Configuration > Add spending policy reaches the workflow for setting spending limits. | Found: In the Microsoft 365 admin center, go to Copilot > Cost Management. ... Select the Configuration tab and then select + Add spending policy. | Fix: For this row about users already covered by an existing policy, replace the UI path with 'Copilot > Cost Management > Configuration > spending policy > Spending limits'. Replace the wizard sentence in the note with 'Select the existing policy and edit Spending limits.' The cited page documents this under Edit spending policy. | Source: https://learn.microsoft.com/copilot/implement/usage-based-billing-manage-copilot-credits
+- [contradicted, minor] front matter: action / consistency: The prepare action rating fits a capability whose arrival behavior is unknown and whose existing-user behavior is not stated to change. | Found: action: "prepare"; "Microsoft has not stated what happens on arrival." The standard assigns review to a new capability with an unstated default when no source says existing behaviour will change. | Fix: Set action to "review": the documented facts do not establish that the new paths change existing behavior without an administrator or maker choosing to use them.
+- [contradicted, minor] Governance guidance: Before rollout, spending-policy bullet / consistency: The controls table covers the checklist instruction to review which security groups are covered by Work IQ API spending policies. | Found: "Review which security groups are covered by spending policies that include Work IQ API"; the spending-control row covers limits for "users already covered" and says its operation "does not select users or services." | Fix: Narrow that checklist bullet to: "Set monthly and per-user Copilot Credit limits for users already covered by a Work IQ API spending policy." The existing controls row covers that instruction; do not add a row.
 -->

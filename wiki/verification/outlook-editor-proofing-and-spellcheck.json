@@ -1,0 +1,502 @@
+{
+  "slug": "outlook-editor-proofing-and-spellcheck",
+  "roadmapId": 495466,
+  "title": "Outlook on the web: Editor spelling and grammar checking in GCC High and DoD",
+  "status": "held",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 1,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "hold",
+  "notes": [],
+  "hold": {
+    "reason": "failed",
+    "since": "2026-12-12",
+    "reasons": [
+      "2 blocking findings (claims 11, 30)"
+    ]
+  },
+  "counts": {
+    "claims": 36,
+    "confirmed": 33,
+    "unconfirmed": 1,
+    "contradicted": 2,
+    "blocker": 2,
+    "major": 0,
+    "minor": 4
+  },
+  "summary": "Hold: Microsoft explicitly documents that Editor is included in Outlook on the web when signed in with a Microsoft 365 account, contrary to the statement that its licensing is unpublished. The summary also presents the roadmap's target month as an established launch date.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing",
+      "type": "record",
+      "claim": "This roadmap item concerns Outlook Editor proofing and spellcheck.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"title\": \"Outlook: Editor (Proofing and Spellcheck)\", \"products\": [\"Outlook\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Why it matters",
+      "type": "record",
+      "claim": "Spelling and grammar checking happens automatically while composing an email.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automatic spelling and grammar checking when composing an email message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "What's changing; Risk assessment: Change & support; rationale: impact",
+      "type": "record",
+      "claim": "Corrections are underlined in the email draft.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Corrections are underlined on the draft",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "What's changing; Governance guidance: At rollout",
+      "type": "record",
+      "claim": "Clicking an underline reveals suggested corrections.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "clicking on them reveals suggested corrections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is October CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"October CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "title; front matter: clouds; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "The clouds listed for this item are GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: platforms; What's changing; Scope",
+      "type": "record",
+      "claim": "This item's platform is Web, rather than classic Outlook or new Outlook for Windows.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: defaultState; Why it matters; rationale: impact",
+      "type": "default",
+      "claim": "The change is on without an administrator enabling it, so users receive checking while composing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automatic spelling and grammar checking when composing an email message.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "summary",
+      "type": "date",
+      "claim": "The feature launched in October CY2025.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: supplied roadmap record status and date fields. It gives status Launched and targetDate October CY2025, but no actual launch date.",
+      "severity": "blocker",
+      "fix": "Replace 'Launched October CY2025' with 'Launched; roadmap target October CY2025'. The record establishes the status and target, not the actual launch month."
+    },
+    {
+      "n": 12,
+      "where": "What's changing; Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "behaviour",
+      "claim": "Microsoft lists Editor as a connected experience that analyses Office content to provide editing suggestions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
+      "quote": "Connected experiences that analyze your content are experiences that use your Office content to provide you with design recommendations, editing suggestions, data insights, and similar features.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Basic Editor functionality remains available offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
+      "quote": "Basic functionality of Editor remains available even if you're not connected to the internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "No Editor content or data is sent to Microsoft when using that basic functionality offline.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
+      "quote": "In both cases, no content or data related to your use of Editor is sent to Microsoft.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "behaviour",
+      "claim": "The government new Outlook release notes list offline browser-based spelling when Microsoft Proofing is disabled for GCC High.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+      "quote": "[GCC High] Offline browser-based spelling when Microsoft Proofing is disabled: Essential spell-checking is now provided when composing a message while not connected to the internet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Scope; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "The content-analysis privacy control is available for Office on Windows, Mac, iOS and Android, including their listed Outlook clients.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "Allow the use of connected experiences in Office that analyze content",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Why it matters; Governance guidance: Before rollout; Governance controls",
+      "type": "applicability",
+      "claim": "For Office apps in web browsers, including Outlook, the privacy-controls page lists only the optional connected experiences policy, not the content-analysis policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+      "quote": "For those Office apps in web browsers, the following privacy controls are available:\n\n- Allow the use of additional optional connected experiences in Office",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "The optional connected experiences policy for Office for the web is configured through Cloud Policy.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls",
+      "quote": "To configure this policy setting for Office for the web applications, you need to use Cloud Policy.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Why it matters; Risk assessment: Data exposure; Governance controls",
+      "type": "behaviour",
+      "claim": "Editor is not marked as an optional connected experience in Microsoft's connected experiences table.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
+      "quote": "| Editor ^[4]^^[5]^ | [Microsoft Editor checks grammar and more in documents, mail, and the web]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Risk assessment: Data exposure; Governance controls",
+      "type": "applicability",
+      "claim": "The optional connected experiences policy does not govern Editor as listed on the connected experiences page.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
+      "quote": "^[1]^ When users are signed in with a work or school account, these connected experiences are optional connected experiences",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "controls[0]; summary; Risk assessment: Change & support; Governance controls",
+      "type": "absence",
+      "claim": "Microsoft Learn documents no tenant-wide UI or automation switch specifically for Editor spelling and grammar checking in Outlook on the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Editor spelling grammar tenant disable policy; Outlook web Editor Set-OwaMailboxPolicy Cloud Policy. Opened Office web privacy controls, product privacy controls and Set-OwaMailboxPolicy; no Editor tenant switch documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft Learn has no admin page specifically for Editor in Outlook on the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook Editor spelling grammar admin policy; Editor Outlook on the web administrator role. Opened Office web privacy controls and the Editor support overview; found general privacy administration and end-user Editor guidance, not a feature admin page.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "controls[0].note; Risk assessment: Change & support; Governance controls",
+      "type": "command",
+      "claim": "The Set-OwaMailboxPolicy reference says SpellCheckerEnabled functions only in Exchange Server 2010, not Exchange Online.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+      "quote": "### -SpellCheckerEnabled\n\nThis parameter is functional only in Exchange Server 2010.",
+      "severity": "minor",
+      "fix": "Keep the reference limitation, but append: 'Microsoft's new Outlook policy-mapping page nevertheless recommends SpellCheckerEnabled for spell checker settings, conflicting with the parameter reference.' Cite https://learn.microsoft.com/microsoft-365-apps/outlook/manage/map-classic-outlook-policies-to-new-outlook."
+    },
+    {
+      "n": 24,
+      "where": "Risk assessment: Data exposure; Open questions",
+      "type": "absence",
+      "claim": "Microsoft Learn does not identify where this feature processes Outlook on the web draft text in GCC High and DoD.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Microsoft Editor Outlook web data processing GCC High DoD; Editor Outlook processed. Opened connected experiences, government Exchange service description and Editor support overview; none identifies this feature's government draft-processing location.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item describes no new sign-in, role or permission.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "Automatic spelling and grammar checking when composing an email message. Corrections are underlined on the draft, and clicking on them reveals suggested corrections.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Autonomy & actions; Governance guidance: At rollout; rationale: risk",
+      "type": "behaviour",
+      "claim": "The described corrections are suggestions that the user can choose to apply or ignore; the roadmap does not describe autonomous text changes.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193",
+      "quote": "Choose a suggestion to incorporate it into your document. If you don't like the suggestion, choose Ignore Once.",
+      "severity": "minor",
+      "fix": "Add https://support.microsoft.com/topic/620b24fc-9cc5-4a2f-a26b-9ff4e02cc193 to sources as 'How to spell check before sending emails in Outlook'; its Web section supports accepting or ignoring Editor suggestions."
+    },
+    {
+      "n": 27,
+      "where": "front matter: licensing.model; rationale: cost",
+      "type": "licensing",
+      "claim": "Editor in Outlook on the web uses an included licensing model.",
+      "status": "supported",
+      "source": "https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7",
+      "quote": "Editor is included in Outlook on the web and Outlook.com when you're signed in with your Microsoft 365 account.",
+      "severity": "minor",
+      "fix": "Keep licensing.model as included and add https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7 to sources as 'Microsoft Editor checks grammar and more in documents, mail, and the web'."
+    },
+    {
+      "n": 28,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The Exchange Online feature table marks Outlook on the web available across all its listed Business, Enterprise, F3, Exchange Online Plan 1/2 and Kiosk columns, subject to footnotes.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+      "quote": "Outlook on the web^1,^^10^, Outlook for iOS and Android^1,^^10^, Exchange ActiveSync and SMTP^10^ | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "availability",
+      "claim": "The government Exchange service description lists Outlook on the web as available in GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/exchange-online-for-us-government-environments",
+      "quote": "| Outlook on the web^1^ | Yes | Yes | Yes | Desktop Email Notifications are not supported for GCC. |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Microsoft has not published licensing specific to Editor in Outlook on the web.",
+      "status": "contradicted",
+      "source": "https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7",
+      "quote": "Editor is included in Outlook on the web and Outlook.com when you're signed in with your Microsoft 365 account.",
+      "severity": "blocker",
+      "fix": "Replace each claim that Editor licensing is unpublished with: 'Microsoft states that Editor is included in Outlook on the web when signed in with a Microsoft 365 account.' Cite https://support.microsoft.com/office/91ecbe1b-d021-4e9e-a82e-abc4cd7163d7. Keep the separate meter or charge documentation gap distinct."
+    },
+    {
+      "n": 31,
+      "where": "front matter: licensing.notes; Cost and licensing; rationale: cost",
+      "type": "absence",
+      "claim": "No separate meter or charge specifically for this Outlook on the web Editor feature is published.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Editor Outlook on the web licensing premium; Editor Outlook on the web meter charge. Opened Exchange Online service description and Editor support overview; the latter says included and neither specifies a separate feature meter or charge.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Scope: Admin roles",
+      "type": "absence",
+      "claim": "No administrator role is documented for configuring a feature-specific Editor switch in Outlook on the web.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Editor Outlook on the web administrator role; Outlook Editor tenant disable policy. Opened Office web privacy controls and Set-OwaMailboxPolicy; no feature-specific Editor switch or corresponding administrator role was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "controls[1].api; Governance guidance: After rollout; Governance controls",
+      "type": "command",
+      "claim": "Exchange PowerShell supports Set-MailboxSpellingConfiguration -Identity <MailboxIdParameter> -CheckBeforeSend $true to enable per-mailbox spelling checks when Send is clicked.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration?view=exchange-ps",
+      "quote": "The CheckBeforeSend parameter specifies whether Outlook on the web checks the spelling for every message when the user clicks Send in the new message form. Valid values are$true or $false. The default value is $false.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[1].ui",
+      "type": "absence",
+      "claim": "No admin UI for setting the per-mailbox CheckBeforeSend spelling option is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Outlook on the web spelling check before send user interface settings CheckBeforeSend. Read Set-/Get-MailboxSpellingConfiguration and Outlook spell-check support guidance; no admin UI route for CheckBeforeSend was documented.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[1].note; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "The Set-MailboxSpellingConfiguration reference describes per-user Outlook on the web spelling options but does not mention Editor.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: Editor in the complete Set-MailboxSpellingConfiguration reference. Read the full reference, including syntax and CheckBeforeSend; it describes Outlook on the web spelling checker options without naming Editor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "Governance guidance: Before rollout",
+      "type": "consistency",
+      "claim": "The checklist asks readers to check the Cloud Policy setting for content-analysing connected experiences, but the controls table has no corresponding row.",
+      "status": "contradicted",
+      "source": "page",
+      "quote": "Check whether your Cloud Policy configuration disables connected experiences that analyse content for desktop and mobile Office. / The controls table lists only the Editor tenant-switch gap and CheckBeforeSend.",
+      "severity": "minor",
+      "fix": "Replace that checklist bullet with: 'Record that the content-analysis privacy policy for desktop and mobile Office is not listed as available for Office apps in web browsers.' This removes the unmatched instruction to inspect a control without adding a row."
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T07:51:51.702Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 1,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=495466",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/connected-experiences",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/products-versions-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365-apps/privacy/office-web-privacy-controls",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-owamailboxpolicy?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/exchange-online-for-us-government-environments",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-new-gc",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration?view=exchange-ps",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 1,
+        "side": "api",
+        "governs": "Whether Outlook on the web checks spelling of each message when the user clicks Send",
+        "docs": "https://learn.microsoft.com/powershell/module/exchangepowershell/set-mailboxspellingconfiguration?view=exchange-ps",
+        "reachable": true,
+        "token": "Set-MailboxSpellingConfiguration",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

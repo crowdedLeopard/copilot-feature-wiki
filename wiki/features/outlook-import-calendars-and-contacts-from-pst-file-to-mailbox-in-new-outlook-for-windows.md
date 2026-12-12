@@ -81,16 +81,18 @@ changes:
     note: "Corrected: cited the June 12, 2026 release notes for calendar and contact import, narrowed the users rule to a qualifying licence on any signed-in account, and removed an unsupported claim about sharing."
   - date: "2026-12-10"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: passed: all 61 statements confirmed"
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 1 of 60 statements not yet confirmed"
 version: 2
 verification:
-  status: "verified"
-  date: "2026-12-10"
+  status: "verified-with-gaps"
+  date: "2026-12-12"
   version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 61
-  confirmed: 61
-  unconfirmed: 0
+  claims: 60
+  confirmed: 59
+  unconfirmed: 1
   contradicted: 0
   attempts: 0
   hash: "7e32306cd757d3a8fa2819bfa756f1c6"
@@ -185,4 +187,10 @@ If nobody acts, the tenant's Outlook on the web mailbox policies stay at `Allow`
 risk: Low. Data moves from a user's own .pst file into that user's mailbox, and the OutlookDataFile mailbox policy can stop imports (Deny) for organisations that do not want them.
 cost: Low. The feature is part of new Outlook for Windows, which needs a plan that includes the desktop Microsoft 365 apps; the cost is admin time to review the mailbox policy and brief users.
 impact: Low. Only users who keep calendars or contacts in .pst files, typically people moving from classic Outlook, will use or notice it.
+-->
+
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
+The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
+Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
+- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: Nothing runs on its own. | Found: Searched: new Outlook import automatically PST. Read the policy-management, control-pst-use and release-notes-outlook-new pages; they document user import but do not state this blanket absence of autonomous activity. | Fix: Remove 'Nothing runs on its own.' Retain the narrower supported statement that import is a step the user starts.
 -->

@@ -110,19 +110,23 @@ changes:
     note: "New briefing: rollback by Microsoft Entra group in cloud update, with the September 2026 change that devices no longer resume automatically."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 1 of 58 statements contradicted, 1 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected: audit records of rollback and resume are generated when auditing is enabled for Microsoft 365; removed the unsupported statement that rollback reads no new data."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 70 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 58
-  confirmed: 56
-  unconfirmed: 1
-  contradicted: 1
-  attempts: 1
-  hash: "7bde928f048e97670cc4e78370a7e507"
+  claims: 70
+  confirmed: 70
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "11f3f6be47b31d4ed332c35fb1f7780e"
 ---
 
 ## What's changing
@@ -144,7 +148,7 @@ The governance point is what happens afterwards. Because rolled-back devices now
 ## Risk assessment
 
 **Data exposure**
-- No change: rollback changes the installed version of Microsoft 365 Apps and reads no new organisational data.
+- Rollback changes the installed version of Microsoft 365 Apps.
 
 **Security & identity**
 - A rolled-back device runs an earlier version. Learn says the available targets can include an earlier version with the latest available security update, and admins can apply a newer security build while devices stay rolled back, so the exposure is a choice the admin controls.
@@ -204,7 +208,7 @@ The governance point is what happens afterwards. Because rolled-back devices now
 </tbody>
 </table>
 
-Rollback and resume are actions on the Monthly Enterprise profile, not settings with a default. Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation to start or resume a cloud update rollback at the time of writing (December 2026), so incident runbooks rely on the admin centre. Pause stops the remaining deployments for the whole profile, while rollback targets selected devices or groups; rollback can be started while the profile is paused. Each rollback or resume is recorded in the audit log as Device configuration updated (updateddeviceconfiguration). Global Reader can open the Microsoft 365 Apps admin center but does not support cloud update.
+Rollback and resume are actions on the Monthly Enterprise profile, not settings with a default. Microsoft Learn documents no PowerShell cmdlet or Microsoft Graph operation to start or resume a cloud update rollback at the time of writing (December 2026), so incident runbooks rely on the admin centre. Pause stops the remaining deployments for the whole profile, while rollback targets selected devices or groups; rollback can be started while the profile is paused. When auditing is enabled for Microsoft 365, rollback and resume actions are recorded in the audit log as Device configuration updated (updateddeviceconfiguration). Global Reader can open the Microsoft 365 Apps admin center but does not support cloud update.
 
 ## Open questions
 
@@ -219,11 +223,9 @@ cost: Low. Cloud update needs users on one of the Microsoft 365 or Office 365 pl
 impact: Low. Only users and devices in the groups an administrator targets see their Microsoft 365 Apps version change, and only during an incident.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Governance controls: paragraph after table / behaviour: Each rollback or resume is recorded in the audit log, without qualification. | Found: When auditing is enabled for Microsoft 365, cloud update audit records are generated for profile configuration changes, tenant-wide setting changes, and device actions that admins trigger. | Fix: Replace 'Each rollback or resume is recorded in the audit log as Device configuration updated (updateddeviceconfiguration).' with 'When auditing is enabled for Microsoft 365, rollback and resume actions are recorded in the audit log as Device configuration updated (updateddeviceconfiguration).' The condition is stated at https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview. | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-purview
-- [unsupported, major] Risk assessment: Data exposure / behaviour: Rollback reads no new organisational data. | Found: Searched: '"cloud update" "rollback" "data" "privacy"'; opened Pause and rollback, Requirements for cloud update, Overview of cloud update and New changes coming to cloud update. They describe version changes and targeting, but do not state that no new organisational data is read. | Fix: Replace 'No change: rollback changes the installed version of Microsoft 365 Apps and reads no new organisational data.' with 'Rollback changes the installed version of Microsoft 365 Apps.' The narrower statement is supported by https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] controls[3].api; Governance controls table / command: POST /v1.0/roleManagement/directory/roleAssignments assigns the Entra role that controls cloud update access. | Found: POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments { "@odata.type": "#microsoft.graph.unifiedRoleAssignment", "principalId": "<Object ID of user or group>", "roleDefinitionId": "<ID of role definition>", "directoryScopeId": "/" } | Fix: Keep the call unchanged. Append to controls[3].note and the rendered row note: 'The request body sets roleDefinitionId for the role, principalId for the recipient and directoryScopeId for the scope; use / for tenant scope.' The cited role-assignment page documents these properties. | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
+- [supported, minor] controls[1].note; Governance controls table / admin-path: The Manage rolled back devices pane has a Resume updates for all rolled back devices option for resuming every device. | Found: To resume all devices, turn on Resume updates for all rolled back devices, and then select Resume for All devices. | Fix: Replace the note with: 'To resume every device, turn on Resume updates for all rolled back devices, then select Resume for All devices on the same pane.' | Source: https://learn.microsoft.com/microsoft-365-apps/admin-center/cloud-update-pause-rollback
+- [supported, minor] controls[3].api; Governance controls table; controls[3].note / command: POST /v1.0/roleManagement/directory/roleAssignments assigns a Microsoft Entra role. | Found: Use the Create unifiedRoleAssignment API to assign the role. ... POST https://graph.microsoft.com/v1.0/roleManagement/directory/roleAssignments ... "principalId" ... "roleDefinitionId" ... "directoryScopeId": "/" | Fix: Append to controls[3].note: 'The Graph request body sets roleDefinitionId to the Office Apps Administrator role definition, principalId to the assignee, and directoryScopeId to / for tenant scope.' | Source: https://learn.microsoft.com/entra/identity/role-based-access-control/manage-roles-portal
 -->

@@ -1,0 +1,675 @@
+{
+  "slug": "microsoft-clipchamp-advanced-editing-from-camera",
+  "roadmapId": 468293,
+  "title": "Microsoft Clipchamp: switch from the camera recorder to the video editor for advanced editing",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 49,
+    "confirmed": 49,
+    "unconfirmed": 0,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 0,
+    "minor": 1
+  },
+  "summary": "The roadmap facts, product licensing and published control instructions are supported. Add the Clipchamp overview as a source for the statement that existing file governance applies to editing projects.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "summary; What's changing; Why it matters; Risk assessment; rationale: risk and impact",
+      "type": "record",
+      "claim": "The change provides a seamless switch from the camera capture experience to the Clipchamp editor for advanced editing.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "front matter: status; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "front matter: targetDate; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap target is June CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"June CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: releasePhase; What's changing; Scope",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: clouds; What's changing; Scope; Open questions",
+      "type": "record",
+      "claim": "The record lists only Worldwide (Standard Multi-Tenant), without establishing government-cloud availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"Worldwide (Standard Multi-Tenant)\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: platforms; summary; What's changing; Scope",
+      "type": "record",
+      "claim": "The listed platform is Web.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"Web\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The record supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-13T00:15:26.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-13T00:15:26\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "What's changing; Open questions",
+      "type": "record",
+      "claim": "The item does not identify the individual advanced editing capabilities.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "What's changing",
+      "type": "record",
+      "claim": "The item does not show where the camera-to-editor switch appears.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "What's changing; Risk assessment: Change & support; Governance guidance",
+      "type": "absence",
+      "claim": "Microsoft Learn does not describe this specific camera-to-editor switch or its presentation.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Clipchamp\" \"camera\" \"switch\" \"editor\"' and 'Clipchamp advanced editing from camera default rollout license price premium'; opened learn.microsoft.com/clipchamp/features-clipchamp and the Clipchamp service description. Neither describes this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Screen and camera recording are available from the Clipchamp homepage, player header and editor recorder.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/features-clipchamp",
+      "quote": "via the Screen recording and Camera recording buttons at the top of the Clipchamp homepage, in the header menu of the Clipchamp video player page, or the recorder in the Clipchamp video editor.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing",
+      "type": "behaviour",
+      "claim": "Video editing happens on the local machine.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "While video editing happens on the local machine, video projects are stored on OneDrive or SharePoint for collaboration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Why it matters; Risk assessment; rationale: risk",
+      "type": "behaviour",
+      "claim": "Clipchamp video projects are stored on OneDrive or SharePoint.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "While video editing happens on the local machine, video projects are stored on OneDrive or SharePoint for collaboration.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "applicability",
+      "claim": "Existing OneDrive and SharePoint file governance applies to Clipchamp video files and editing projects.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/",
+      "quote": "Video files and editing projects you own are stored in your OneDrive/SharePoint and can get managed like any other file type.",
+      "severity": "minor",
+      "fix": "Add https://learn.microsoft.com/clipchamp/ to sources and cite it for the statement that existing OneDrive and SharePoint file governance applies to video files and editing projects."
+    },
+    {
+      "n": 16,
+      "where": "Why it matters; Cost and licensing; rationale: cost",
+      "type": "cost",
+      "claim": "Videos and recordings consume the existing OneDrive and SharePoint file storage quota.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/clipchamp/faq",
+      "quote": "Videos consume the existing file storage quota from OneDrive and SharePoint.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap item describes no new sign-in, permission or connection.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "Risk assessment: Autonomy & actions",
+      "type": "record",
+      "claim": "The roadmap item mentions no automated action.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap item describes no new data source or sharing route.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "front matter: defaultState; What's changing; Why it matters; Open questions",
+      "type": "default",
+      "claim": "Microsoft has not stated the default arrival behavior of this switch, so its default state is unknown.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Clipchamp advanced editing from camera default rollout license price premium'; read the roadmap record, learn.microsoft.com/clipchamp/features-clipchamp and the Clipchamp service description. None states automatic availability or an enablement requirement for this switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.model; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "Included is the applicable product-level licensing model for this new option within Clipchamp.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description includes Clipchamp Standard with Microsoft 365 E3, E5, Business Premium and Business Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Clipchamp Standard is included for users subscribed to the following licenses: Microsoft 365 E3, Microsoft 365 E5, Microsoft 365 Business Premium, Microsoft 365 Business Standard",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope; rationale: cost",
+      "type": "licensing",
+      "claim": "The service description also lists Office 365 E3, E5, Business Premium and Business Standard as including Clipchamp Standard.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Office 365 E3, Office 365 E5, Office 365 Business Premium, and Office 365 Business Standard.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "A Premium add-on is available for users of the listed subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "For these users, a premium addon is also available.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "front matter: licensing.notes; Cost and licensing",
+      "type": "licensing",
+      "claim": "Both Standard and Premium are available as stand-alone subscriptions.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "Both standard and premium are also available as stand-alone subscriptions.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Webcam and screen capture are included in both Standard and Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "| Capture: Record webcam, screen, or combination | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "Transitions, filters and manual adjustments are available in both Standard and Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "| Transitions, Filters, and manual adjustments | Yes | Yes |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Cost and licensing",
+      "type": "licensing",
+      "claim": "The feature table gives Premium Stock availability as Some for Standard and All for Premium.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "| Stock: Premium Stock | Some | All |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Cost and licensing",
+      "type": "record",
+      "claim": "The roadmap item mentions no new charge.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "front matter: licensing.notes; Cost and licensing; Open questions",
+      "type": "absence",
+      "claim": "No price, meter or plan requirement specific to this switch is published, including whether its unspecified advanced capabilities need Premium.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Clipchamp advanced editing from camera default rollout license price premium'; opened the Clipchamp service description and features-clipchamp. The plan table covers recording and editing generally, not a separately priced or Premium-only camera-to-editor switch.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Scope: Platforms",
+      "type": "availability",
+      "claim": "The web-based Clipchamp tool is accessible from Microsoft Edge and Google Chrome.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+      "quote": "As a web-based tool, Clipchamp is accessible from the Microsoft Edge and Google Chrome browsers.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "controls[0].note; Scope: Roles; Governance controls",
+      "type": "role",
+      "claim": "License management requires at least a License Administrator or User Administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "You must be at least a License or User Administrator to assign licenses.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Scope: Roles",
+      "type": "role",
+      "claim": "Set-SPOTenant requires a SharePoint Online administrator.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+      "quote": "You must be a SharePoint Online administrator to run the cmdlet.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 34,
+      "where": "controls[0].ui; Governance guidance; Governance controls table",
+      "type": "admin-path",
+      "claim": "The Microsoft 365 admin center path Billing > Licenses > user or group > apps and services changes access to services.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+      "quote": "On the Licenses page, select the row for a specific user or group you want to change.\n3. In the details pane, select or deselect the apps and services that you want to give access to or remove access from.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 35,
+      "where": "controls[0].api; Governance guidance; Governance controls table",
+      "type": "command",
+      "claim": "Set-MgUserLicense -UserId \"<UPN>\" -AddLicenses $addLicenses -RemoveLicenses @() sets the user's disabled service plans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+      "quote": "Set-MgUserLicense -UserId \"belinda@litwareinc.com\" -AddLicenses $addLicenses -RemoveLicenses @()",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 36,
+      "where": "controls[0].governs and note; Governance guidance; Governance controls",
+      "type": "applicability",
+      "claim": "The Clipchamp service plan is the product-level entitlement being managed, rather than a setting specific to the camera-to-editor switch.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/entra/identity/users/licensing-service-plan-reference",
+      "quote": "Microsoft Clipchamp (a1ace008-72f3-4ea0-8dac-33b3a23a2472)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 37,
+      "where": "controls[0].note; Governance guidance: After rollout; Governance controls",
+      "type": "behaviour",
+      "claim": "DisabledPlans overwrites the user's existing disabled plans, so existing and newly disabled plans must be merged.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+      "quote": "The `DisabledPlans` property of the `-AddLicenses` parameter in `Set-MgUserLicense` will overwrite the user's existing `DisabledPlans` value.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 38,
+      "where": "controls[0].note; Governance controls table",
+      "type": "command",
+      "claim": "$addLicenses contains SkuId and DisabledPlans.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+      "quote": "$addLicenses = @(\n    @{\n        SkuId = $e5Sku.SkuId\n        DisabledPlans = $disabledPlans\n    }\n)",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 39,
+      "where": "controls[1].ui and api; summary; What's changing; Governance controls; Open questions",
+      "type": "absence",
+      "claim": "No separate admin UI setting or API for the camera-to-editor switch is documented on Microsoft Learn.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Clipchamp camera to editor switch tenant admin setting Microsoft Graph API' and 'Clipchamp camera advanced editing switch editor default enabled admin disable Graph API setting pricing license'; opened features-clipchamp and the service description. No switch-specific setting found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 40,
+      "where": "controls[2].ui; Governance controls table",
+      "type": "admin-path",
+      "claim": "MP4 sensitivity label support is enabled in the Microsoft Purview portal at Settings > Information Protection > MP4 video file support.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "1. Sign in to the Microsoft Purview portal.\n2. Go to **Settings > Information Protection > MP4 video file support**.\n3. Enable MP4 video file support.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 41,
+      "where": "controls[2].api; Governance controls table",
+      "type": "command",
+      "claim": "Set-SPOTenant -EnableSensitivityLabelForVideoFiles $true enables sensitivity label support for MP4 files.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Use the Set-SPOTenant cmdlet with the EnableSensitivityLabelForVideoFiles parameter:\nSet-SPOTenant -EnableSensitivityLabelForVideoFiles $true",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 42,
+      "where": "controls[2].note; Risk assessment: Data exposure; Governance controls table",
+      "type": "default",
+      "claim": "Sensitivity label support for MP4 files is not enabled by default.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Sensitivity label support for MP4 files isn't enabled by default. You must enable this support for your tenant before users can apply sensitivity labels to MP4 files.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 43,
+      "where": "controls[2].note; Risk assessment; Why it matters; Governance controls",
+      "type": "applicability",
+      "claim": "EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project labels.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 44,
+      "where": "controls[2].note; Risk assessment; Governance controls",
+      "type": "applicability",
+      "claim": "EnableSensitivityLabelForVideoFiles also controls whether MP4 exports inherit the Clipchamp project's label.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "EnableSensitivityLabelForVideoFiles controls whether Clipchamp applies or changes project labels and whether MP4 exports inherit the project's label.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 45,
+      "where": "controls[2].note; Governance controls",
+      "type": "behaviour",
+      "claim": "MP4 sensitivity label support can be disabled only with SharePoint Online PowerShell.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "You can disable sensitivity label support for MP4 files only by using SharePoint Online PowerShell. This setting can't be disabled from the Microsoft Purview portal.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 46,
+      "where": "controls[2].note; Governance controls",
+      "type": "command",
+      "claim": "For Multi-Geo, administrators must connect to each geo-location and run the command separately.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "For Microsoft 365 Multi-Geo, you must connect to each of your geo-locations and run the command separately.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 47,
+      "where": "controls[2].scope; Governance controls",
+      "type": "applicability",
+      "claim": "The video-label setting applies across the tenant, or to the connected geo-location in Multi-Geo.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "The setting applies across the tenant, or the connected geo-location in a Multi-Geo organization; review its effect before changing it.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 48,
+      "where": "Governance guidance: Before rollout",
+      "type": "command",
+      "claim": "Get-SPOTenant can read the current EnableSensitivityLabelForVideoFiles value.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+      "quote": "Get-SPOTenant | Select-Object EnableSensitivityLabelForVideoFiles",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 49,
+      "where": "Why it matters; rationale: impact",
+      "type": "record",
+      "claim": "The roadmap describes a camera-to-editor change, not other changes to the camera or to users outside that workflow.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "This aligns the capture experience in camera and editor by enabling a seamless switch to the Clipchamp editor to make videos more appealing and impactful using advanced edit capabilities.",
+      "severity": null,
+      "fix": null
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T07:51:48.773Z",
+    "summary": {
+      "links": 9,
+      "unreachable": 0,
+      "uiPaths": 2,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 2,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=468293",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/clipchamp/features-clipchamp",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/office365/servicedescriptions/windows-365-service-description/microsoft-clipchamp-service-description",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/clipchamp/faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/entra/identity/users/licensing-service-plan-reference",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/powershell/module/microsoft.online.sharepoint.powershell/set-spotenant",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [
+      {
+        "index": 0,
+        "side": "ui",
+        "governs": "Which users have the Microsoft Clipchamp service plan, and so the Clipchamp editor and its recorder",
+        "docs": "https://learn.microsoft.com/microsoft-365/admin/manage/assign-licenses-to-users",
+        "reachable": true,
+        "segments": [
+          "Billing",
+          "Licenses",
+          "user or group",
+          "apps and services"
+        ],
+        "missing": []
+      },
+      {
+        "index": 0,
+        "side": "api",
+        "governs": "Which users have the Microsoft Clipchamp service plan, and so the Clipchamp editor and its recorder",
+        "docs": "https://learn.microsoft.com/microsoft-365/enterprise/disable-access-to-services-with-microsoft-365-powershell",
+        "reachable": true,
+        "token": "Set-MgUserLicense",
+        "found": true
+      },
+      {
+        "index": 2,
+        "side": "ui",
+        "governs": "Whether users can apply sensitivity labels to MP4 videos in SharePoint and OneDrive",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "segments": [
+          "Settings",
+          "Information Protection",
+          "MP4 video file support"
+        ],
+        "missing": []
+      },
+      {
+        "index": 2,
+        "side": "api",
+        "governs": "Whether users can apply sensitivity labels to MP4 videos in SharePoint and OneDrive",
+        "docs": "https://learn.microsoft.com/purview/sensitivity-labels-sharepoint-onedrive-files",
+        "reachable": true,
+        "token": "Set-SPOTenant",
+        "found": true
+      }
+    ],
+    "roadmapDrift": []
+  },
+  "history": []
+}

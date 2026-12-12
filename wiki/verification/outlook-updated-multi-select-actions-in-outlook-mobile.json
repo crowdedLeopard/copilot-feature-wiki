@@ -1,0 +1,428 @@
+{
+  "slug": "outlook-updated-multi-select-actions-in-outlook-mobile",
+  "roadmapId": 525365,
+  "title": "Outlook for iOS: customisable toolbar when several emails are selected",
+  "status": "verified-with-gaps",
+  "date": "2026-12-12",
+  "version": 1,
+  "model": "gpt-6.1-sol",
+  "engine": "copilot",
+  "attempts": 0,
+  "standard": "8d9ea11d6387",
+  "writerStandard": "09a7e0bf2292",
+  "verifierVerdict": "pass",
+  "notes": [],
+  "hold": null,
+  "counts": {
+    "claims": 33,
+    "confirmed": 32,
+    "unconfirmed": 1,
+    "contradicted": 0,
+    "blocker": 0,
+    "major": 1,
+    "minor": 0
+  },
+  "summary": "The roadmap details, commercial licensing requirements and cited November fixes are supported. Searches found no documented administrator control or stated default for this toolbar. The illustrative list of bulk actions goes beyond the product documentation checked and should be narrowed.",
+  "claims": [
+    {
+      "n": 1,
+      "where": "title; summary; What's changing; Cost and licensing",
+      "type": "record",
+      "claim": "This is an update to the Outlook for iOS toolbar displayed when multiple emails are selected.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"products\": [\"Outlook\"], \"platforms\": [\"iOS\"]. \"We are updating the toolbar when selecting multiple emails\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 2,
+      "where": "summary; What's changing; Governance guidance; controls[0].note; rationale: impact",
+      "type": "record",
+      "claim": "Users can customise the order of the toolbar actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are updating the toolbar when selecting multiple emails so you can customize the order and placement of the actions to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 3,
+      "where": "summary; What's changing",
+      "type": "record",
+      "claim": "Users can customise the placement of the toolbar actions.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "so you can customize the order and placement of the actions to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 4,
+      "where": "front matter: status; summary; What's changing; Governance guidance",
+      "type": "record",
+      "claim": "The roadmap status is Launched.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"status\": \"Launched\", \"statusKey\": \"launched\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 5,
+      "where": "front matter: releasePhase; What's changing",
+      "type": "record",
+      "claim": "The release phase is General Availability.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"releasePhase\": [\"General Availability\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 6,
+      "where": "front matter: targetDate; What's changing",
+      "type": "record",
+      "claim": "The roadmap target is December CY2025.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"targetDate\": \"December CY2025\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 7,
+      "where": "front matter: previewDate",
+      "type": "record",
+      "claim": "The roadmap supplies no preview date.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"previewDate\": null",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 8,
+      "where": "front matter: platforms; What's changing; Scope; rationale: impact",
+      "type": "record",
+      "claim": "iOS is the only platform listed in this roadmap item; Android, desktop and web are not named.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"platforms\": [\"iOS\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 9,
+      "where": "front matter: clouds; What's changing; Scope",
+      "type": "record",
+      "claim": "The roadmap lists GCC, GCC High and DoD.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"clouds\": [\"GCC\", \"GCC High\", \"DoD\"]",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 10,
+      "where": "front matter: roadmapModified",
+      "type": "record",
+      "claim": "The roadmap modification timestamp is 2026-02-13T00:15:26.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "\"modified\": \"2026-02-13T00:15:26\"",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 11,
+      "where": "front matter: defaultState; Why it matters; Open questions",
+      "type": "default",
+      "claim": "The sources do not state whether the updated toolbar reaches every iOS user automatically.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS multi select toolbar default actions customize settings admin Intune API licensing price' and '\"Outlook\" \"multi-select toolbar\" default customize license'; read roadmap, Outlook mobile release notes and app configuration reference. No feature default stated.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 12,
+      "where": "controls[0].ui and .api; summary; Risk assessment; Scope: Admin roles; Governance controls",
+      "type": "absence",
+      "claim": "No administrator UI setting or API to fix or preset this toolbar's actions or order is documented.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS multi select toolbar customize order placement actions admin configuration default licensing'; also searched toolbar default/actions/admin/Intune/API. Opened Outlook app configuration reference and searched toolbar and multi-select; no matching control or role.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 13,
+      "where": "What's changing; front matter: confidence",
+      "type": "absence",
+      "claim": "Learn does not describe this updated multi-select toolbar; its feature description rests on the roadmap.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"multi-select\" \"toolbar\"' and '\"Outlook\" \"multi-select toolbar\" default customize license'; read release-note toolbar matches. Results concern desktop add-ins or compose toolbars, not this selection-toolbar update.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 14,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the set of actions carried by the updated multi-select toolbar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS multi select toolbar default actions customize settings admin Intune API licensing price' and '\"Outlook\" \"multi-select\" \"toolbar\"'; read roadmap and release-note toolbar matches. No action inventory for this update found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 15,
+      "where": "What's changing; Open questions",
+      "type": "absence",
+      "claim": "Microsoft has not published the initial order of the updated toolbar's actions.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS multi select toolbar default actions customize settings admin Intune API licensing price'; read roadmap, release-note toolbar matches and app configuration reference. No initial action order found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 16,
+      "where": "What's changing",
+      "type": "absence",
+      "claim": "Microsoft has not documented where users customise the updated multi-select toolbar.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: '\"Outlook\" \"multi-select\" \"toolbar\"' and '\"Outlook\" \"multi-select toolbar\" default customize license'; read roadmap and release-note toolbar matches. Customisation instructions found concern compose, not multi-email selection.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 17,
+      "where": "front matter: licensing.model and notes; Cost and licensing; rationale: cost",
+      "type": "licensing",
+      "claim": "The toolbar is an option within Outlook for iOS under the app's existing commercial subscription entitlement.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 18,
+      "where": "front matter: licensing.notes; Cost and licensing; Scope",
+      "type": "licensing",
+      "claim": "The FAQ generally requires commercial users to have an Office 365 or Microsoft 365 subscription including Office desktop applications.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "However, commercial users require an Office 365 or Microsoft 365 subscription that includes the Office desktop applications",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 19,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "The FAQ names Apps for Business, Business Standard, Apps for enterprise and Office 365 Enterprise E3 and E5.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "Microsoft 365 Apps for Business, Microsoft 365 Business Standard, Microsoft 365 Apps for enterprise, Office 365 Enterprise E3, Office 365 Enterprise E5",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 20,
+      "where": "Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "Corresponding Government and Education versions of those plans qualify.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "or the corresponding versions of those plans for Government or Education.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 21,
+      "where": "front matter: licensing.notes; Cost and licensing: Licence",
+      "type": "licensing",
+      "claim": "E1, F1, A1, Business Basic and Exchange Online-only users may use Outlook mobile on integrated screens of 10.1 inches diagonally or less.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+      "quote": "devices with integrated screens 10.1\" diagonally or less: Office 365 Enterprise E1, Office 365 F1, Office 365 A1, Microsoft 365 Business Basic, and if you only have an Exchange Online license (without Office).",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 22,
+      "where": "front matter: licensing.notes; Cost and licensing: Meter; rationale: cost",
+      "type": "absence",
+      "claim": "No separate licence, meter or charge specific to this toolbar is published in the checked sources.",
+      "status": "supported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS multi select toolbar default actions customize settings admin Intune API licensing price' and '\"Outlook\" \"multi-select toolbar\" default customize license'; read FAQ licensing section and roadmap. Only product-level licensing found.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 23,
+      "where": "What's changing; Scope: Rollout; Governance guidance",
+      "type": "behaviour",
+      "claim": "Outlook for iOS updates are available through the app store.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "You can check for updates by visiting the app store and searching for Microsoft Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 24,
+      "where": "Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft publishes Outlook mobile updates weekly.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "Updates are available from Microsoft on a weekly basis.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 25,
+      "where": "What's changing; Scope: Rollout",
+      "type": "behaviour",
+      "claim": "Microsoft often rolls Outlook mobile features out over time, so a documented change may not yet be available to a particular user.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "We often roll out features (and sometimes fixes) over a period of time. This allows us to ensure that things are working smoothly before releasing the feature to a wider audience.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 26,
+      "where": "Risk assessment: Change & support; Governance guidance: At rollout",
+      "type": "date",
+      "claim": "The 13 November 2026 iOS release notes record a fix for Delete being hidden when selecting multiple messages on iPhone.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## November 13, 2026\n*Build 5.2644.0*\n### iOS\n### Resolved issues\n- **Mail:** Fixed an issue where Delete could be hidden when selecting multiple messages on iPhone.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 27,
+      "where": "Risk assessment: Change & support",
+      "type": "date",
+      "claim": "The 20 November 2026 iOS release notes say selecting multiple messages is faster.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## November 20, 2026\n*Build 5.2645.0*\n### iOS\n### Resolved issues\n- **Mail:** Selecting multiple messages is faster, and selections remain intact after you return to Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 28,
+      "where": "Risk assessment: Change & support",
+      "type": "date",
+      "claim": "The 20 November 2026 iOS release notes say selections remain intact after returning to Outlook.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+      "quote": "## November 20, 2026\n*Build 5.2645.0*\n### iOS\n### Resolved issues\n- **Mail:** Selecting multiple messages is faster, and selections remain intact after you return to Outlook.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 29,
+      "where": "Why it matters; Risk assessment: Data exposure; rationale: risk",
+      "type": "record",
+      "claim": "The roadmap description names no change to mail access, sharing destinations or automation.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are updating the toolbar when selecting multiple emails so you can customize the order and placement of the actions to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 30,
+      "where": "Why it matters; Risk assessment: Security & identity",
+      "type": "record",
+      "claim": "The roadmap description names no new sign-in, permission, account or mailbox-authorisation behaviour.",
+      "status": "supported",
+      "source": "roadmap record",
+      "quote": "We are updating the toolbar when selecting multiple emails so you can customize the order and placement of the actions to suit your needs.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 31,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Administrators can deploy general Outlook mobile app configuration through Intune or another UEM tool.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "This capability is offered for both enrolled devices via any UEM provider and for devices that aren't enrolled when Outlook for iOS and Android has an Intune App Protection Policy applied.",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 32,
+      "where": "Governance controls",
+      "type": "behaviour",
+      "claim": "Published Outlook app configuration settings include Focused Inbox, Organize mail by thread and suggested replies.",
+      "status": "supported",
+      "source": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+      "quote": "| Focused Inbox | On |\n| Suggested replies | On |\n| Organize mail by thread | On |",
+      "severity": null,
+      "fix": null
+    },
+    {
+      "n": 33,
+      "where": "Why it matters: opening sentence",
+      "type": "behaviour",
+      "claim": "The existing iOS batch-selection experience supports the stated set of operations: delete, move, archive and mark.",
+      "status": "unsupported",
+      "source": null,
+      "quote": "Searched: 'Outlook iOS select multiple messages delete move archive mark read' and '\"Outlook for iOS\" \"multiple\" \"archive\" \"move\"'; read release-note selection passages. Delete is documented, but no product documentation found supports the full illustrative set.",
+      "severity": "major",
+      "fix": "Replace the opening sentence of Why it matters with: 'This changes the toolbar users see when selecting several emails at once.'"
+    }
+  ],
+  "precheck": {
+    "at": "2026-12-12T07:51:53.515Z",
+    "summary": {
+      "links": 4,
+      "unreachable": 0,
+      "uiPaths": 0,
+      "uiPathsWithMissingWords": 0,
+      "apiCalls": 0,
+      "apiCallsNotOnPage": 0,
+      "roadmapDrift": 0
+    },
+    "linkChecks": [
+      {
+        "url": "https://www.microsoft.com/microsoft-365/roadmap?id=525365",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/officeupdates/release-notes-outlook-mobile",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq",
+        "ok": true,
+        "status": 200
+      },
+      {
+        "url": "https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-configuration-with-microsoft-intune",
+        "ok": true,
+        "status": 200
+      }
+    ],
+    "controlChecks": [],
+    "roadmapDrift": []
+  },
+  "history": []
+}

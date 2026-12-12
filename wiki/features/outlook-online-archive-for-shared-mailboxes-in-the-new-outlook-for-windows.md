@@ -18,7 +18,7 @@ defaultState: "on"
 action: "none"
 licensing:
   model: "included"
-  notes: "Users need an Exchange Online licence to access a shared mailbox. The shared mailbox itself needs an Exchange Online Plan 2 licence when it uses in-place archiving. No licence specific to this view is published."
+  notes: "Users need an Exchange Online licence to access a shared mailbox. The Create a shared mailbox page specifies Exchange Online Plan 2 for a shared mailbox using in-place archiving; the Exchange Online limits page also documents Plan 1 with the Exchange Online Archiving add-on for auto-expanding archiving. No licence specific to this view is published."
 audiences: ["m365-admin","service-owner","change-adoption"]
 tags: ["new-outlook","shared-mailboxes","archive-mailboxes","exchange","outlook-mailbox-policies","gcc","gcc-high","dod"]
 sources:
@@ -76,7 +76,7 @@ controls:
       kind: "powershell"
       call: "Enable-Mailbox -Identity <username> -Archive"
       docs: "https://learn.microsoft.com/purview/enable-archive-mailboxes"
-    note: "Needs the Mail Recipients role. A shared mailbox using in-place archiving needs an Exchange Online Plan 2 licence. Disabled archives are deleted after 30 days."
+    note: "Needs the Mail Recipients role. The Create a shared mailbox page specifies Exchange Online Plan 2 for a shared mailbox using in-place archiving. Disabled archives are deleted after 30 days."
   - governs: "Whether mailboxes under an Outlook on the web mailbox policy, shared mailboxes included, open in new Outlook"
     scope: "other"
     ui: null
@@ -94,19 +94,23 @@ changes:
     note: "New briefing: launched folder-pane access to shared mailbox archives in new Outlook, with the Full Access, archive and mailbox policy controls and shared mailbox licensing."
   - date: "2026-12-12"
     note: "Checked against Microsoft Learn by gpt-6.1-sol: held: 2 of 52 statements contradicted, 2 unconfirmed; taken offline until corrected"
-version: 1
+  - date: "2026-12-12"
+    note: "Corrected the classic Outlook automapping statement (security-group Full Access does not automap), the Autonomy line and the cost rationale; qualified shared mailbox archive licensing and trimmed the ArchiveName checklist items."
+  - date: "2026-12-12"
+    note: "Checked against Microsoft Learn by gpt-6.1-sol: passed with 0 of 56 statements not yet confirmed"
+version: 2
 verification:
-  status: "held"
+  status: "verified-with-gaps"
   date: "2026-12-12"
-  version: 1
+  version: 2
   model: "gpt-6.1-sol"
   engine: "copilot"
-  claims: 52
-  confirmed: 48
-  unconfirmed: 2
-  contradicted: 2
-  attempts: 1
-  hash: "dfdb18225f0ef9030d46ddb792774ff5"
+  claims: 56
+  confirmed: 56
+  unconfirmed: 0
+  contradicted: 0
+  attempts: 0
+  hash: "305334d3bdc6e69debc963b98d2e9c0b"
 ---
 
 ## What's changing
@@ -119,9 +123,9 @@ The roadmap record lists the item as **Launched**, with a target of September CY
 
 ## Why it matters
 
-For teams that work from a shared mailbox with an archive, new Outlook now offers what Microsoft's troubleshooting article describes for classic Outlook, where delegates with Full Access have the primary and archive mailboxes auto-mapped. The same article states that Full Access permission is required for a delegate to access an archive mailbox, so the people to review are those holding Full Access on each archived shared mailbox.
+For teams that work from a shared mailbox with an archive, new Outlook now offers what Microsoft's troubleshooting article describes for classic Outlook, where delegates granted Full Access individually have the primary and archive mailboxes auto-mapped; Full Access granted through a security group does not automap those mailboxes. The same article states that Full Access permission is required for a delegate to access an archive mailbox, so the people to review are those holding Full Access on each archived shared mailbox.
 
-The practical consequences are licence and support ones. A shared mailbox that uses in-place archiving needs an Exchange Online Plan 2 licence, so archives enabled on unlicensed shared mailboxes are worth finding. Expect helpdesk calls of the form "the archive is missing", which Microsoft's troubleshooting article ties, for new Outlook, to the mailbox's `ArchiveName` value.
+The practical consequences are licence and support ones. The Create a shared mailbox page specifies an Exchange Online Plan 2 licence for a shared mailbox that uses in-place archiving, and the Exchange Online limits page also documents Exchange Online Plan 1 with an Exchange Online Archiving add-on licence for enabling auto-expanding archiving, so archives enabled on unlicensed shared mailboxes are worth finding. Expect helpdesk calls of the form "the archive is missing", which Microsoft's troubleshooting article ties, for new Outlook, to the mailbox's `ArchiveName` value.
 
 ## Risk assessment
 
@@ -132,7 +136,7 @@ The practical consequences are licence and support ones. A shared mailbox that u
 - No change to identity. Users sign in as themselves and act through their Full Access permission on the shared mailbox.
 
 **Autonomy & actions**
-- No change: the feature displays content and acts on nothing by itself.
+- The documented change is folder-pane access to the shared mailbox archive.
 
 **Change & support**
 - Whether a shared mailbox opens in new Outlook at all is decided by the Outlook on the web mailbox policy applied to that shared mailbox, not by the user's settings. A shared mailbox under a policy with `OneWinNativeOutlookEnabled` set to `$false` will not open there.
@@ -141,7 +145,7 @@ The practical consequences are licence and support ones. A shared mailbox that u
 ## Cost and licensing
 
 - **User licence**: the Exchange Online limits page states that to access a shared mailbox a user must have an Exchange Online licence, and that the shared mailbox doesn't require a separate licence.
-- **Shared mailbox licence for archiving**: the Create a shared mailbox page states that an Exchange Online Plan 2 licence is required when the shared mailbox uses in-place archiving, has more than 50 GB in use, or is on litigation hold. The Exchange Online limits page adds that an Exchange Online Plan 1 licence with an Exchange Online Archiving add-on lets you enable auto-expanding archiving.
+- **Shared mailbox licence for archiving**: the Create a shared mailbox page states that an Exchange Online Plan 2 licence is required when the shared mailbox uses in-place archiving or has more than 50 GB in use. The Exchange Online limits page adds that an Exchange Online Plan 1 licence with an Exchange Online Archiving add-on lets you enable auto-expanding archiving.
 - **Indirect costs**: finding shared mailboxes with archives and checking their licences, and helpdesk time for archives that do not appear.
 - **Not yet published**: Microsoft publishes no meter, charge or licence specific to this view at the time of writing (December 2026).
 
@@ -163,10 +167,9 @@ The practical consequences are licence and support ones. A shared mailbox that u
 
 ### At rollout
 - Tell shared mailbox members that the archive now appears as its own entry in the folder pane of new Outlook.
-- Route reports of a missing archive to the helpdesk, so the `ArchiveName` check below is run rather than archives being disabled and re-enabled.
+- Route reports of a missing archive to the helpdesk using Microsoft's troubleshooting article.
 
 ### After rollout
-- Fix archives that do not appear by checking and correcting the `ArchiveName` value, as Microsoft's troubleshooting article sets out.
 - Re-check Full Access membership on archived shared mailboxes when teams change.
 
 ## Governance controls
@@ -177,7 +180,7 @@ The practical consequences are licence and support ones. A shared mailbox that u
 <thead><tr><th>Control</th><th>Admin UI</th><th>API and automation</th></tr></thead>
 <tbody>
 <tr><td data-label="Control"><strong>Who can open the shared mailbox, and so its archive (Full Access)</strong><br><small>User</small><br><small class="controls__note">Remove-MailboxPermission takes the same syntax to withdraw access. -AutoMapping $false stops the mailbox opening automatically in Outlook.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Mailbox Delegation › Read and manage (Full Access) › Edit › Add members <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Add-MailboxPermission -Identity &lt;MailboxIdentity&gt; -User &lt;DelegateIdentity&gt; -AccessRights FullAccess -InheritanceType All</code> <a href="https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients" rel="noopener" class="controls__docs">Learn</a></td></tr>
-<tr><td data-label="Control"><strong>Whether a shared mailbox has an archive mailbox</strong><br><small>User</small><br><small class="controls__note">Needs the Mail Recipients role. A shared mailbox using in-place archiving needs an Exchange Online Plan 2 licence. Disabled archives are deleted after 30 days.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Others › Mailbox archive › Manage mailbox archive › Mailbox archive <a href="https://learn.microsoft.com/purview/enable-archive-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Enable-Mailbox -Identity &lt;username&gt; -Archive</code> <a href="https://learn.microsoft.com/purview/enable-archive-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
+<tr><td data-label="Control"><strong>Whether a shared mailbox has an archive mailbox</strong><br><small>User</small><br><small class="controls__note">Needs the Mail Recipients role. The Create a shared mailbox page specifies Exchange Online Plan 2 for a shared mailbox using in-place archiving. Disabled archives are deleted after 30 days.</small></td><td data-label="Admin UI"><strong>Exchange admin center</strong><br>Recipients › Mailboxes › mailbox › Others › Mailbox archive › Manage mailbox archive › Mailbox archive <a href="https://learn.microsoft.com/purview/enable-archive-mailboxes" rel="noopener" class="controls__docs">Learn</a></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Enable-Mailbox -Identity &lt;username&gt; -Archive</code> <a href="https://learn.microsoft.com/purview/enable-archive-mailboxes" rel="noopener" class="controls__docs">Learn</a></td></tr>
 <tr><td data-label="Control"><strong>Whether mailboxes under an Outlook on the web mailbox policy, shared mailboxes included, open in new Outlook</strong><br><small class="controls__note">Blank ($null) is equivalent to $true, so access is allowed by default. It governs access to the mailbox in new Outlook, not to the archive alone.</small></td><td data-label="Admin UI"><em class="controls__gap">Not yet documented</em></td><td data-label="API and automation"><strong>PowerShell</strong><br><code>Set-OwaMailboxPolicy -Identity &lt;PolicyIdentity&gt; -OneWinNativeOutlookEnabled $false</code> <a href="https://learn.microsoft.com/exchange/clients-and-mobile-in-exchange-online/outlook-on-the-web/enable-disable-employee-access-new-outlook" rel="noopener" class="controls__docs">Learn</a></td></tr>
 </tbody>
 </table>
@@ -194,19 +197,12 @@ The practical consequences are licence and support ones. A shared mailbox that u
 
 <!-- rationale
 risk: Low. Microsoft states Full Access permission is required to reach an archive mailbox, so the people exposed are those who already hold Full Access to the shared mailbox; no new permission is described.
-cost: Low. Nothing new is charged for the view itself; Microsoft already requires an Exchange Online Plan 2 licence on a shared mailbox that uses in-place archiving, so the cost is licence hygiene and support time.
+cost: Low. Microsoft has not published a charge specific to this view; the Create a shared mailbox page specifies an Exchange Online Plan 2 licence for a shared mailbox that uses in-place archiving, so the cost is licence hygiene and support time.
 impact: Medium. Members of shared mailboxes that have an archive, working in new Outlook for Windows, see an extra archive entry in the folder pane.
 -->
 
-<!-- verifier-findings (2026-12-12, held; checked by gpt-6.1-sol)
+<!-- verifier-findings (2026-12-12, verified-with-gaps; checked by gpt-6.1-sol)
 The independent check found fault only with the statements below. This is a correction: change what they name and carry the rest of the page over unchanged.
-Correct each of these with the smallest change that removes the fault: delete the statement, narrow it, or put the finding's own "Found" text or worded replacement in its place. Where a fix asks for more than that (a new row, an explanation, further references), do only the part that removes the fault. A correction adds no control rows.
-- [contradicted, blocker] Why it matters: classic Outlook automapping / behaviour: In classic Outlook, delegates with Full Access have the primary and archive mailboxes automatically mapped. | Found: Don't assign Full Access permission on the mailbox through a security group because Outlook won't automap the primary and archive mailboxes to the Outlook profile of each group member. | Fix: Replace the classic Outlook clause with: 'where delegates granted Full Access individually have the primary and archive mailboxes auto-mapped; Full Access granted through a security group does not automap those mailboxes.' | Source: https://learn.microsoft.com/troubleshoot/outlook/profiles-and-accounts/archive-mailbox-not-visible
-- [unsupported, major] Risk assessment: Autonomy & actions / behaviour: The feature acts on nothing by itself. | Found: Searched: '"online archive" "shared mailboxes" "autonomous" actions'; read roadmap 473439 and the shared-archive release note. They describe folder-pane access but do not state a guarantee about autonomous actions. | Fix: Replace 'No change: the feature displays content and acts on nothing by itself.' with 'The documented change is folder-pane access to the shared mailbox archive.'
-- [unsupported, blocker] rationale: cost / cost: Nothing new is charged for the view itself. | Found: Searched: '"online archive" "shared mailboxes" "no additional"', '"new Outlook" "shared mailboxes" "online archive" "license" "charge"'; read release notes and shared mailbox licensing pages. None states that this view has no additional charge. | Fix: Replace 'Nothing new is charged for the view itself' with 'Microsoft has not published a charge specific to this view'.
 These are minor and do not hold the page. Where removing the statement, or rewording it in the words the fix gives, settles one, do that; otherwise leave it as it is. A minor finding may also add a source link it names for a statement already on the page. It adds no row and nothing that needs research.
-- [supported, minor] front matter: licensing.notes; Why it matters; Cost and licensing; controls[1].note; rationale: cost / licensing: The Create a shared mailbox page requires Exchange Online Plan 2 for a shared mailbox using in-place archiving. | Found: An Exchange Online Plan 2 license is required in the following scenarios: The shared mailbox uses in-place archiving. | Fix: Qualify the Plan 2 requirement consistently in the licensing notes, prose, control note and rationale: 'The Create a shared mailbox page specifies Exchange Online Plan 2 for in-place archiving; the Exchange Online limits page also documents Exchange Online Plan 1 with the Exchange Online Archiving add-on for shared mailbox archive storage and auto-expanding archiving.' The limits URL is https://learn.microsoft.com/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits. | Source: https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox
-- [supported, minor] Cost and licensing: Shared mailbox licence for archiving / licensing: The Create a shared mailbox page requires Exchange Online Plan 2 for litigation hold. | Found: An Exchange Online Plan 2 license is required in the following scenarios: The shared mailbox is placed in litigation hold. | Fix: Remove ', or is on litigation hold' from the Plan 2-only list. The cited Exchange Online limits page also permits Exchange Online Plan 1 with the Exchange Online Archiving add-on for litigation hold. | Source: https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox
-- [supported, minor] controls[0].ui / admin-path: Full Access is assigned in EAC at Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members. | Found: Click Mailbox Delegation and configure one or more of the following permissions: Read and manage (Full Access) To assign permissions to delegates, click Edit under the appropriate permission, and then click Add members. | Fix: Add the qualification: 'The Create a shared mailbox article gives a different route: Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation > Add.' That article is already cited at https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients
-- [contradicted, minor] Governance guidance: After rollout; Governance controls table / consistency: The checklist's ArchiveName configuration check has a corresponding control row. | Found: After rollout: 'Fix archives that do not appear by checking and correcting the ArchiveName value'; the controls table covers only Full Access, archive enablement and OneWinNativeOutlookEnabled. | Fix: Remove the 'After rollout' bullet directing readers to check and correct ArchiveName; its setting has no row in the controls table. Replace the 'At rollout' missing-archive bullet with 'Route reports of a missing archive to the helpdesk using Microsoft's troubleshooting article.'
+- [supported, minor] controls[0].ui; Governance controls table / admin-path: The cited EAC path is Recipients > Mailboxes > mailbox > Mailbox Delegation > Read and manage (Full Access) > Edit > Add members. | Found: Click Mailbox Delegation and configure one or more of the following permissions: ... Read and manage (Full Access) ... click Edit under the appropriate permission, and then click Add members. | Fix: Keep the path supported by its cited reference. Add this note: 'Create a shared mailbox gives a different delegation route: Recipients > Mailboxes > shared mailbox > Edit > Mailbox permissions > Manage mailbox delegation > Add or Remove (https://learn.microsoft.com/microsoft-365/admin/email/create-a-shared-mailbox).' Both Microsoft pages were read; they give different routes. | Source: https://learn.microsoft.com/exchange/recipients-in-exchange-online/manage-permissions-for-recipients
 -->
